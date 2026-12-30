@@ -1,0 +1,32 @@
+"""Makes every sound effect from scratch. Run: python make_sounds.py <output folder>  (needs numpy)"""
+import numpy as np, wave, sys, os
+R = 44100; rng = np.random.default_rng(7); out = sys.argv[1]; os.makedirs(out, exist_ok=True)
+def save(n, x, g=.85):
+    x = x / max(1e-9, np.abs(x).max()) * g; f = min(200, len(x)); x[-f:] *= np.linspace(1, 0, f)
+    w = wave.open(f'{out}/{n}.wav', 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(R); w.writeframes((x * 32767).astype('<i2').tobytes()); w.close()
+def T(s): return np.arange(int(R * s)) / R
+def band(x, lo, hi):
+    F = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / R); F *= (1 / (1 + (lo / np.maximum(f, 1)) ** 4)) * (1 / (1 + (f / hi) ** 4)); return np.fft.irfft(F, len(x))
+for i, b in enumerate((1450, 1720, 1240)):      # steel on steel
+    t = T(.9); x = sum(a * np.sin(2 * np.pi * b * r * t + rng.random() * 6) * np.exp(-t * d) for r, a, d in ((1, 1, 7), (1.51, .8, 9), (2.27, .7, 12), (3.13, .6, 16), (4.4, .5, 24), (5.9, .35, 34)))
+    save(f'clang{i}', x + 2.2 * band(rng.normal(size=len(t)), 2500, 9000) * np.exp(-t * 90), .8)
+for i in range(3):                               # blade into a body
+    t = T(.35); x = np.sin(2 * np.pi * (95 - 20 * i / 3) * t * (1 - t * .8)) * np.exp(-t * 20) * 1.2
+    save(f'hit{i}', x + 1.6 * band(rng.normal(size=len(t)), 300, 2200) * np.exp(-t * 38) + .8 * band(rng.normal(size=len(t)), 1500, 6000) * np.exp(-((t - .03) / .02) ** 2))
+for i in range(3):                               # swing
+    t = T(.32); e = np.exp(-((t - .13) / .06) ** 2); save(f'whoosh{i}', band(rng.normal(size=len(t)), 350 + 120 * i, 1500 + 350 * i) * e, .5)
+for i in range(3):                               # footstep on dry ground
+    t = T(.14); save(f'step{i}', band(rng.normal(size=len(t)), 120, 900 + 200 * i) * np.exp(-t * 45), .35)
+t = T(.7); save('fall', np.sin(2 * np.pi * 60 * t) * np.exp(-t * 12) + 1.2 * band(rng.normal(size=len(t)), 80, 700) * np.exp(-t * 10), .7)
+t = T(2.2)                                       # war horn
+f = 146 + 10 * np.clip(t * 5, 0, 1); ph = 2 * np.pi * np.cumsum(f) / R; x = sum(np.sin(ph * k + .3 * np.sin(2 * np.pi * 5 * t)) / k ** 1.1 for k in range(1, 9))
+save('horn', x * np.clip(t * 8, 0, 1) * np.clip((2.2 - t) * 2.5, 0, 1), .55)
+bpm = 96; beat = 60 / bpm; L = int(R * beat * 16); x = np.zeros(L + R)  # nagara drum loop
+def drum(at, f0, g, d=9):
+    t = T(.9); s = (np.sin(2 * np.pi * (f0 * t + 6 * (1 - np.exp(-t * 30)))) * np.exp(-t * d) + .25 * band(rng.normal(size=len(t)), 300, 3000) * np.exp(-t * 60)) * g; k = int(at * beat * R); x[k:k + len(s)] += s
+for bar in range(4):
+    b = bar * 4
+    for o, f, g in ((0, 62, 1), (1.5, 62, .6), (2, 84, .7), (2.5, 84, .4), (3, 62, .8), (3.5, 110, .45), (3.75, 110, .4)): drum(b + o, f, g)
+    if bar == 3:
+        for k in range(8): drum(b + 2 + k * .25, 118, .25 + k * .04, 14)
+x[:R] += x[L:]; save('drums', x[:L], .6)

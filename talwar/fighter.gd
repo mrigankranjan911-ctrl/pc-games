@@ -1,0 +1,157 @@
+class_name Fighter
+extends RefCounted
+## One man in the fight: rules only, no pictures. FighterView draws him.
+
+enum State { READY, DRAW, SWING, RECOVER, BLOCK, REBOUND, STAGGER, DEAD }
+
+const SPEED_FORWARD := 4.4
+const SPEED_SIDE := 3.1
+const SPEED_BACK := 2.4
+
+var id := 0
+var team := 0
+var kind := 0                ## 0 footman, 1 soldier, 2 swordsman
+var is_player := false
+var hp := 100.0
+var max_hp := 100.0
+var armour := 0.0
+var skill := 0.5             ## 0 raw recruit, 1 master
+
+var pos := Vector3.ZERO
+var vel := Vector3.ZERO
+var yaw := 0.0
+var pitch := 0.0
+
+var state := State.READY
+var t := 0.0                 ## time spent in this state
+var dir := Combat.Dir.RIGHT  ## attack direction
+var guard := Combat.Dir.LEFT ## block direction, seen by this fighter
+var let_go := false
+var struck := false          ## this swing has already met something
+var stop_time := 0.0         ## brief freeze when steel meets something
+var kills := 0
+var blocks_made := 0
+var hits_landed := 0
+
+
+func forward() -> Vector3:
+	return Vector3(sin(yaw), 0, cos(yaw))
+
+
+func right() -> Vector3:
+	return Vector3(-cos(yaw), 0, sin(yaw))
+
+
+func alive() -> bool:
+	return state != State.DEAD
+
+
+func enter(s: int) -> void:
+	state = s
+	t = 0.0
+
+
+func attack(d: int) -> bool:
+	if state != State.READY and state != State.BLOCK and not (state == State.RECOVER and t > Combat.RECOVER * 0.5):
+		return false
+	dir = d
+	let_go = false
+	struck = false
+	enter(State.DRAW)
+	return true
+
+
+func release() -> void:
+	let_go = true
+
+
+func block(d: int) -> bool:
+	if state == State.BLOCK:
+		if guard != d:
+			guard = d
+			t = 0.0
+		return true
+	# Raising a block also cancels a drawn blow, which is how you feint.
+	if state == State.READY or state == State.DRAW or (state == State.RECOVER and t > Combat.RECOVER * 0.4):
+		guard = d
+		enter(State.BLOCK)
+		return true
+	return false
+
+
+func lower() -> void:
+	if state == State.BLOCK:
+		enter(State.READY)
+
+
+func swing_part() -> float:
+	return t / Combat.RELEASE
+
+
+## x = to the right, y = forward, each -1 to 1.
+func walk(wish: Vector2, dt: float) -> void:
+	if wish.length() > 1.0:
+		wish = wish.normalized()
+	var top := 1.0
+	match state:
+		State.DRAW: top = 0.85
+		State.SWING: top = 0.9
+		State.BLOCK: top = 0.62
+		State.STAGGER, State.REBOUND: top = 0.35
+		State.DEAD: top = 0.0
+	var want := right() * wish.x * SPEED_SIDE + forward() * wish.y * (SPEED_FORWARD if wish.y > 0.0 else SPEED_BACK)
+	vel = vel.move_toward(want * top, dt * (16.0 if alive() else 9.0))
+	pos += vel * dt
+
+
+func turn_to(wanted: float, dt: float) -> void:
+	var rate := 14.0 if is_player else 5.5
+	if state == State.SWING:
+		rate = 4.0 if is_player else 2.5
+	elif state == State.STAGGER:
+		rate *= 0.4
+	yaw = rotate_toward(yaw, wanted, rate * dt)
+
+
+func tick(dt: float) -> void:
+	if stop_time > 0.0:
+		stop_time -= dt
+		return
+	t += dt
+	match state:
+		State.DRAW:
+			if let_go and t >= Combat.WINDUP:
+				enter(State.SWING)
+		State.SWING:
+			if t >= Combat.RELEASE:
+				enter(State.RECOVER)
+		State.RECOVER:
+			if t >= Combat.RECOVER:
+				enter(State.READY)
+		State.REBOUND:
+			if t >= Combat.REBOUND:
+				enter(State.READY)
+		State.STAGGER:
+			if t >= Combat.STAGGER:
+				enter(State.READY)
+
+
+func swing_pose_at(part: float) -> Array:
+	return Combat.pitched(Combat.swing_pose(dir, part), pitch)
+
+
+## Where the blade is at a point in the swing: [guard, tip] in the world.
+func blade_at(part: float) -> Array:
+	var p := swing_pose_at(part)
+	var hand := to_world(p[0])
+	var along: Vector3 = p[1].normalized()
+	return [hand, hand + (right() * along.x + Vector3.UP * along.y + forward() * along.z) * Combat.BLADE]
+
+
+func to_world(v: Vector3) -> Vector3:
+	return pos + right() * v.x + Vector3.UP * v.y + forward() * v.z
+
+
+func angle_to(other: Vector3) -> float:
+	var d := other - pos
+	return wrapf(atan2(d.x, d.z) - yaw, -PI, PI)
