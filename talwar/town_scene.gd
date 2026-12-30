@@ -46,6 +46,7 @@ func _ready() -> void:
 	var g := w.gear()
 	var o := g.duplicate()
 	o.head = w.s.me.get("head", "f1" if w.s.me.sex == "f" else "m1")
+	o.own = w.s.me.get("own", {})
 	var realm := Color("c8262c") if w.my_realm() == "" else w.realm_colour(w.my_realm())
 	me.setup(Gear.look_of(o, w.s.me.sex, realm.to_html(false), 0.3), true)
 	me.position = town.start
@@ -229,7 +230,7 @@ func _inn() -> void:
 		w.s.path = []
 		w.step(1.0)
 		c._digest_quiet()
-		w.s.hp = 100.0
+		w.s.hp = w.full_hp()
 		c.close())
 	c._act(box, "Who's in town?", c._people.bind(id))
 	c._act(box, "Back to the street", c.close)
