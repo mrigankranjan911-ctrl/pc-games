@@ -58,4 +58,4 @@ Look for wrong facts for March 1658, wrong ages, anachronisms, and anything abou
 
 ## After batch 1
 
-Batch 2 will be village stories: a chain of three short events for each of the 81 villages. Claude will send the format once batch 1's in.
+Next is `nyx/NIGHT.md`.
