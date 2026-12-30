@@ -1,0 +1,1556 @@
+class_name World
+extends RefCounted
+## The whole campaign: places, people, trade, wars and the player's warband. No pictures in here, so tests can run years of it.
+## Everything that changes lives in the dictionary s, which is also the save file.
+
+const START := 0.0                       ## 1 March 1658
+const PACE := 27.0                       ## map pixels a warband covers in a day, about 50 km
+const KM := 1.87                         ## kilometres in a map pixel
+const TIER_POWER := [1.0, 1.7, 2.8, 4.4]
+const TIER_COST := [8, 25, 65, 150]
+const TIER_WAGE := [1, 2, 4, 8]          ## rupees a week
+const TIER_SKILL := [0.12, 0.34, 0.58, 0.82]
+const LANDS := ["sea", "plains", "desert", "hills", "forest", "delta", "coast", "mountain"]
+const DEEDS := ["battle", "honour", "learning", "trade", "justice", "peace", "fame", "cruelty", "lies"]
+const DHARMIC := ["H", "J", "B", "S"]
+const FAITHS := {H = "Hindu", M = "Muslim", X = "Christian", S = "Sikh", J = "Jain", B = "Buddhist"}
+const TROUBLE := {
+	bandits = "Bandits in the ravine take a tenth of everything.", tiger = "A tiger's taken nine people since the new moon.", tax = "The tax collector's come for the third time this year.",
+	debt = "The moneylender owns the seed grain now.", feud = "Two families have stopped speaking, and started sharpening.", drought = "The wells are down to mud.",
+	flood = "The river took the stores.", sick = "There's a fever, and no physician.", pirates = "Raiders come up on the tide and take people away.",
+}
+const MONTHS := [["March", 31], ["April", 30], ["May", 31], ["June", 30], ["July", 31], ["August", 31], ["September", 30], ["October", 31], ["November", 30], ["December", 31], ["January", 31], ["February", 28]]
+
+static var data := {}                    ## read once: table name -> id -> row
+static var land_im: Image
+static var grid: AStarGrid2D
+
+var s := {}
+var rng := RandomNumberGenerator.new()
+var news: Array[Dictionary] = []         ## things to show the player: {kind, ...}
+
+
+# --- Reading the data files ------------------------------------------------
+
+static func table(name: String, cols: Array) -> Dictionary:
+	var out := {}
+	var f := FileAccess.open("res://data/%s.txt" % name, FileAccess.READ)
+	while f and not f.eof_reached():
+		var line := f.get_line()
+		if line.strip_edges() == "" or line.begins_with("#"):
+			continue
+		var p := line.split("|")
+		var row := {}
+		for i in cols.size():
+			row[cols[i]] = p[i].strip_edges() if i < p.size() else ""
+		out[row.id] = row
+	return out
+
+
+static func bag(t: String) -> Dictionary:
+	var out := {}
+	for part in t.split(",", false):
+		var w := part.strip_edges().split(" ")
+		out[w[0]] = int(w[1]) if w.size() > 1 else 1
+	return out
+
+
+static func load_data() -> void:
+	if not data.is_empty():
+		return
+	data.goods = table("goods", ["id", "name", "price", "food"])
+	data.realms = table("realms", ["id", "name", "colour", "power", "aggr", "culture", "capital", "wars", "text"])
+	data.cities = table("cities", ["id", "name", "x", "y", "realm", "land", "people", "makes", "wants", "pic", "text"])
+	data.villages = table("villages", ["id", "name", "city", "bearing", "far", "samaj", "head", "makes", "trouble", "text"])
+	data.samaj = table("samaj", ["id", "name", "start", "colour", "good", "bad", "text"])
+	data.troops = table("troops", ["id", "samaj", "t0", "t1", "t2", "t3"])
+	data.lords = table("lords", ["id", "name", "realm", "rank", "city", "age", "samaj", "faith", "pic", "men", "temper", "wants", "text"])
+	data.kin = table("kin", ["id", "name", "sex", "age", "house", "tie", "pic", "samaj", "faith", "likes", "hates", "want", "fear", "secret", "text"])
+	data.comps = table("companions", ["id", "name", "sex", "age", "samaj", "faith", "pic", "city", "job", "fight", "skills", "want", "likes", "hates", "clash", "price", "text"])
+	for c: Dictionary in data.cities.values():
+		c.at = Vector2(float(c.x), float(c.y))
+		c.makes = bag(c.makes)
+		c.wants = bag(c.wants)
+	land_im = (load("res://assets/map/land.png") as Texture2D).get_image()
+	if land_im.is_compressed():
+		land_im.decompress()
+	land_im.convert(Image.FORMAT_L8)
+	for v: Dictionary in data.villages.values():
+		var way := Vector2.UP.rotated(deg_to_rad(float(v.bearing)))
+		var from: Vector2 = data.cities[v.city].at
+		v.at = from
+		for turn in 24:       # step round until it's on dry land and clear of its neighbours
+			var p := from + way.rotated(turn * 0.27 * (1 if turn % 2 else -1)) * maxf(float(v.far) * 30.0, 15.0)
+			var clear: bool = land_code(p) != 0
+			for o: Dictionary in data.villages.values():
+				if o != v and o.has("at") and (o.at as Vector2).distance_to(p) < 9.0:
+					clear = false
+			if clear:
+				v.at = p
+				break
+	for k: Dictionary in data.comps.values():
+		k.skills = bag(k.skills)
+	grid = AStarGrid2D.new()
+	grid.region = Rect2i(0, 0, land_im.get_width(), land_im.get_height())
+	grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	grid.update()
+	for y in land_im.get_height():
+		for x in land_im.get_width():
+			var k := land_im.get_pixel(x, y).r8
+			if k == 0:
+				grid.set_point_solid(Vector2i(x, y))
+			elif k == 7:
+				grid.set_point_weight_scale(Vector2i(x, y), 1.6)
+	data.events = _read_events()
+
+
+static func _read_events() -> Array:
+	var out: Array = []
+	var f := FileAccess.open("res://data/events.txt", FileAccess.READ)
+	var e := {}
+	while f and not f.eof_reached():
+		var line := f.get_line().strip_edges()
+		if line.begins_with("@"):
+			var w := line.substr(1).strip_edges().split(" ")
+			e = {id = w[0], lands = w[1].split(","), text = "", options = []}
+			out.append(e)
+		elif line.begins_with(":"):
+			e.text = line.substr(1).strip_edges()
+		elif line.begins_with(">"):
+			var p := line.substr(1).split("|")
+			e.options.append({text = p[0].strip_edges(), after = p[1].strip_edges(), does = p[2].strip_edges()})
+	return out
+
+
+static func land_code(p: Vector2) -> int:
+	var x := int(p.x / 8.0)
+	var y := int(p.y / 8.0)
+	if x < 0 or y < 0 or x >= land_im.get_width() or y >= land_im.get_height():
+		return 0
+	return land_im.get_pixel(x, y).r8
+
+
+static func land_at(p: Vector2) -> String:
+	var best := ""
+	var near := 46.0
+	for c: Dictionary in data.cities.values():
+		var d: float = (c.at as Vector2).distance_to(p)
+		if d < near:
+			near = d
+			best = c.land
+	if best != "":
+		return best
+	var k := land_code(p)
+	return LANDS[k] if k > 0 else "coast"
+
+
+## A way over land from a to b, as a list of points.
+static func route(a: Vector2, b: Vector2) -> Array:
+	var from := _dry(a)
+	var to := _dry(b)
+	var straight := true
+	var n := int(a.distance_to(b) / 8.0) + 1
+	for i in n:
+		if land_code(a.lerp(b, float(i) / n)) == 0:
+			straight = false
+			break
+	if straight:
+		return [b]
+	var pts := grid.get_id_path(from, to)
+	var out: Array = []
+	for i in range(3, pts.size() - 2, 3):
+		out.append(Vector2(pts[i]) * 8.0 + Vector2(4, 4))
+	out.append(b)
+	return out
+
+
+static func _dry(p: Vector2) -> Vector2i:
+	var c := Vector2i(clampi(int(p.x / 8), 0, grid.region.size.x - 1), clampi(int(p.y / 8), 0, grid.region.size.y - 1))
+	for r in 8:
+		for dy in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				var q := c + Vector2i(dx, dy)
+				if grid.is_in_boundsv(q) and not grid.is_point_solid(q):
+					return q
+	return c
+
+
+# --- A new game ------------------------------------------------------------
+
+func begin(hero: Dictionary, sd := 0) -> void:
+	load_data()
+	rng.seed = sd if sd else randi()
+	s = {
+		day = START, me = hero, money = 400, animals = 1, renown = 5, morale = 60.0, xp = 0, level = 1, points = 0,
+		skill = {sword = 1, command = 1, trade = 1, talk = 1, scout = 1}, hp = 100.0,
+		goods = {grain = 2}, paid = {}, troops = [], comps = {}, kin = {}, lords = {}, realms = {}, cities = {}, villages = {}, parties = [], wars = {},
+		samaj = {}, deeds = {}, serve = "", rank = 0, fiefs = [], quests = [], log = [], next_party = 1, next_event = 4.0, truce = {}, own = "", emperor = false, wild = hero.get("wild", 1), seen = {},
+	}
+	for d in DEEDS:
+		s.deeds[d] = 0
+	for id in data.samaj:
+		s.samaj[id] = int(data.samaj[id].start)
+	s.samaj[hero.samaj] += 15
+	for id in data.realms:
+		var r: Dictionary = data.realms[id]
+		s.realms[id] = {rel = 0, alive = true, target = "", think = rng.randf_range(4, 20)}
+		for o in r.wars.split(",", false):
+			s.wars[pair(id, o)] = START
+	for id in data.cities:
+		var c: Dictionary = data.cities[id]
+		var stock := {}
+		for g in data.goods:
+			stock[g] = base_mult(c, g) * rng.randf_range(0.88, 1.14)
+		s.cities[id] = {realm = c.realm, garrison = int(60 + sqrt(float(c.people)) * 9), full = int(60 + sqrt(float(c.people)) * 9), mult = stock, rel = 0, siege = 0.0, hire = 6 + int(sqrt(float(c.people)) / 2.0), talk = -99.0}
+	for id in data.villages:
+		s.villages[id] = {rel = 0, men = rng.randi_range(3, 8), burnt = -99.0, trouble = data.villages[id].trouble, quest = ""}
+	for id in data.lords:
+		var l: Dictionary = data.lords[id]
+		s.lords[id] = {rel = 0, realm = l.realm, men = int(l.men), held = "", met = false, party = -1, wait = rng.randf_range(0, 12), visit = -99.0}
+	for id in data.kin:
+		s.kin[id] = {love = 0, met = false, state = "", visit = -99.0, secret = false}
+	for id in data.comps:
+		s.comps[id] = {state = "", like = 30, love = 0, hurt = 0.0, met = false, talk = -99.0, secret = false, city = data.comps[id].city}
+	var home: Dictionary = data.cities[hero.home]
+	s.pos = home.at + Vector2(0, 12)
+	s.path = []
+	s.at = hero.home
+	add_men(data.realms[home.realm].culture, 0, 6)
+	if hero.past == "soldier":
+		s.skill.sword += 2
+		add_men(data.realms[home.realm].culture, 1, 4)
+	elif hero.past == "trader":
+		s.skill.trade += 2
+		s.money += 350
+		s.animals += 2
+	elif hero.past == "scholar":
+		s.skill.talk += 2
+		s.deeds.learning += 5
+		s.money += 100
+	elif hero.past == "noble":
+		s.skill.command += 1
+		s.skill.talk += 1
+		s.renown += 25
+		s.money -= 200
+	for i in 16:
+		spawn_bandits()
+	for i in 20:
+		spawn_caravan()
+	for id in s.lords:
+		if data.lords[id].rank != "zamindar" and rng.randf() < 0.45:
+			ride_out(id)
+	tell("You ride out of %s with a sword, a few men and somebody else's horse. The old Emperor's ill, and his four sons are at war." % home.name)
+
+
+static func base_mult(c: Dictionary, g: String) -> float:
+	if c.makes.has(g):
+		return 0.62
+	return 1.5 if c.wants.has(g) else 1.0
+
+
+func tell(text: String, big := false) -> void:
+	s.log.push_front([s.day, text])
+	if s.log.size() > 80:
+		s.log.pop_back()
+	news.append({kind = "news", text = text, big = big})
+
+
+static func pair(a: String, b: String) -> String:
+	return a + "+" + b if a < b else b + "+" + a
+
+
+func at_war(a: String, b: String) -> bool:
+	return a != b and s.wars.has(pair(a, b))
+
+
+func my_realm() -> String:
+	return s.own if s.own != "" else s.serve
+
+
+func hostile(realm: String) -> bool:
+	return my_realm() != "" and at_war(my_realm(), realm) or s.realms.get(realm, {rel = 0}).rel <= -60
+
+
+static func date(day: float) -> String:
+	var d := int(day)
+	var year := 1658
+	var i := 0
+	while d >= MONTHS[i][1]:
+		d -= MONTHS[i][1]
+		i += 1
+		if i == 10:
+			year += 1
+		if i == 12:
+			i = 0
+	return "%d %s %d" % [d + 1, MONTHS[i][0], year]
+
+
+func realm_name(id: String) -> String:
+	if id == "mine":
+		return s.own_name
+	return data.realms[id].name if data.realms.has(id) else "nobody"
+
+
+func realm_colour(id: String) -> Color:
+	return Color("d23b2e") if id == "mine" else Color(data.realms[id].colour)
+
+
+func realm_culture(id: String) -> String:
+	return data.realms[id].culture if data.realms.has(id) else "hindustani"
+
+
+func ruler_of(realm: String) -> String:
+	for id in data.lords:
+		if data.lords[id].realm == realm and data.lords[id].rank == "ruler":
+			return id
+	return ""
+
+
+func lord_name(id: String) -> String:
+	return data.lords[id].name
+
+
+# --- The warband -----------------------------------------------------------
+
+func add_men(culture: String, tier: int, n: int) -> void:
+	for t in s.troops:
+		if t.c == culture and t.t == tier:
+			t.n += n
+			return
+	s.troops.append({c = culture, t = tier, n = n, hurt = 0, xp = 0.0})
+	s.troops.sort_custom(func(a, b): return a.t > b.t if a.t != b.t else a.c < b.c)
+
+
+func men() -> int:
+	var n := 0
+	for t in s.troops:
+		n += t.n
+	return n
+
+
+func fit_men() -> int:
+	var n := 0
+	for t in s.troops:
+		n += t.n - t.hurt
+	return n
+
+
+func lose_men(n: int) -> void:
+	for i in n:
+		var pool: Array = s.troops.filter(func(t): return t.n > 0)
+		if pool.is_empty():
+			return
+		var t: Dictionary = pool[-1 - rng.randi() % mini(pool.size(), 2)]
+		t.n -= 1
+		t.hurt = mini(t.hurt, t.n)
+	tidy()
+
+
+func tidy() -> void:
+	s.troops = s.troops.filter(func(t): return t.n > 0)
+
+
+func max_men() -> int:
+	return 20 + s.skill.command * 8 + int(s.renown / 8.0) + (30 if s.own != "" else 0) + (15 if s.rank >= 2 else 0)
+
+
+func troop_name(t: Dictionary) -> String:
+	return data.troops[t.c]["t%d" % t.t]
+
+
+func with_me() -> Array:
+	return s.comps.keys().filter(func(id): return s.comps[id].state == "with")
+
+
+## The best the company has at something: you or a companion.
+func best(skill: String) -> int:
+	var n: int = {trade = s.skill.trade, talk = s.skill.talk, scout = s.skill.scout}.get(skill, 0)
+	for id in with_me():
+		n = maxi(n, data.comps[id].skills.get(skill, 0))
+	for id in s.kin:
+		if s.kin[id].state in ["wed", "lover"] and s.kin[id].get("rides", false) and data.kin[id].likes == skill:
+			n = maxi(n, 5)
+	return n
+
+
+func good(id: String) -> bool: return s.samaj[id] >= 60
+func bitter(id: String) -> bool: return s.samaj[id] <= 30
+
+
+func stand(id: String, n: float) -> void:
+	s.samaj[id] = clampf(s.samaj[id] + n, 0, 100)
+
+
+func cost_of(culture: String, tier: int) -> int:
+	var c: float = TIER_COST[tier]
+	var who: String = data.troops[culture].samaj
+	if who in ["rajputs", "afghans"]:
+		c *= 0.75 if good(who) else (1.25 if bitter(who) else 1.0)
+	return roundi(c)
+
+
+func upgrade_cost(t: Dictionary) -> int:
+	var c: float = TIER_COST[t.t + 1] * 0.45
+	return roundi(c * (0.75 if good("artisans") else (1.25 if bitter("artisans") else 1.0)))
+
+
+func xp_needed(tier: int) -> float:
+	return [30.0, 90.0, 220.0][tier]
+
+
+func can_upgrade(t: Dictionary) -> int:
+	return 0 if t.t >= 3 else mini(int(t.xp / xp_needed(t.t)), t.n)
+
+
+func upgrade(t: Dictionary) -> void:
+	var cost := upgrade_cost(t)
+	if can_upgrade(t) < 1 or s.money < cost:
+		return
+	s.money -= cost
+	t.n -= 1
+	t.xp -= xp_needed(t.t)
+	t.hurt = mini(t.hurt, t.n)
+	add_men(t.c, t.t + 1, 1)
+	tidy()
+
+
+func wages() -> int:
+	var w := 0
+	for t in s.troops:
+		w += t.n * TIER_WAGE[t.t]
+	for id in with_me():
+		w += 4 + int(data.comps[id].price) / 60
+	return w
+
+
+func power() -> float:
+	var p: float = 3.0 + s.skill.sword * 0.6
+	for t in s.troops:
+		p += (t.n - t.hurt) * TIER_POWER[t.t]
+	for id in with_me():
+		if s.comps[id].hurt <= 0.0:
+			p += float(data.comps[id].fight) / 24.0
+	return p * (0.8 + s.morale / 300.0)
+
+
+func party_power(p: Dictionary) -> float:
+	return p.men * p.q
+
+
+func load_max() -> int:
+	var n: float = 3 + s.animals * 2 + men() / 12.0
+	return int(n * (1.5 if good("banjaras") else (0.75 if bitter("banjaras") else 1.0)))
+
+
+func load_now() -> int:
+	var n := 0
+	for g in s.goods:
+		n += s.goods[g]
+	return n
+
+
+func food_days() -> float:
+	var stock: float = s.get("larder", 0.0)
+	for g in s.goods:
+		stock += s.goods[g] * int(data.goods[g].food)
+	return stock / maxf(1.0, eats())
+
+
+func eats() -> float:
+	return (men() + with_me().size() + 1) * 0.12 * (0.75 if good("herders") else (1.25 if bitter("herders") else 1.0))
+
+
+func speed() -> float:
+	var v: float = PACE * (1.0 + best("scout") * 0.025) * (1.0 - minf(men(), 120) * 0.0016)
+	if load_now() > load_max():
+		v *= 0.55
+	if good("marathas"): v *= 1.05
+	elif bitter("marathas"): v *= 0.95
+	var land := land_at(s.pos)
+	if land in ["hills", "forest", "mountain"]:
+		v *= 0.95 if good("forest") else (0.7 if bitter("forest") else 0.82)
+	return v
+
+
+# --- Time ------------------------------------------------------------------
+
+## Moves the whole world on. Returns the id of a party that has met the player, or -1.
+func step(days: float) -> int:
+	var before := int(s.day)
+	s.day += days
+	_move_me(days)
+	var met := _move_parties(days)
+	if int(s.day) != before:
+		_new_day()
+	return met
+
+
+func _move_me(days: float) -> void:
+	var left := speed() * days
+	while left > 0.0 and not s.path.is_empty():
+		var to: Vector2 = s.path[0]
+		var d: float = s.pos.distance_to(to)
+		if d <= left:
+			s.pos = to
+			left -= d
+			s.path.remove_at(0)
+			if s.path.is_empty() and s.get("goal", "") != "":
+				s.at = s.goal
+				s.goal = ""
+				news.append({kind = "arrive", at = s.at})
+		else:
+			s.pos = s.pos.move_toward(to, left)
+			left = 0.0
+
+
+func go(to: Vector2, place := "") -> void:
+	if place == "" and land_code(to) == 0:
+		return
+	s.path = route(s.pos, to)
+	s.goal = place
+	s.at = ""
+
+
+func new_party(kind: String, at: Vector2, n: int, q: float) -> Dictionary:
+	var p := {id = s.next_party, kind = kind, pos = at, path = [], men = n, q = q, wait = 0.0, realm = "", lord = "", goal = "", good = "", v = 1.0}
+	p.name = {bandits = "Bandits", caravan = "Caravan"}.get(kind, "Riders")
+	s.next_party += 1
+	s.parties.append(p)
+	return p
+
+
+func party(id: int) -> Dictionary:
+	for p in s.parties:
+		if p.id == id:
+			return p
+	return {}
+
+
+func spawn_bandits() -> void:
+	var v: Dictionary = data.villages.values()[rng.randi() % data.villages.size()]
+	var at: Vector2 = v.at + Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(15, 45)
+	if land_code(at) == 0:
+		return
+	var grow: float = 1.0 + minf(s.day / 200.0, 1.2)
+	var p := new_party("bandits", at, int(rng.randi_range(5, 15) * grow), rng.randf_range(0.9, 1.35))
+	p.home = v.at
+	p.name = {desert = "Desert raiders", hills = "Ravine dacoits", forest = "Forest robbers", delta = "River pirates", coast = "Beach raiders", mountain = "Pass robbers"}.get(land_at(at), "Highwaymen")
+
+
+func spawn_caravan() -> void:
+	var ids: Array = data.cities.keys()
+	var from: String = ids[rng.randi() % ids.size()]
+	var best_to := ""
+	var best_good := ""
+	var top := 0.0
+	for i in 6:
+		var to: String = ids[rng.randi() % ids.size()]
+		var gap: float = data.cities[from].at.distance_to(data.cities[to].at)
+		if to == from or gap > 700.0:
+			continue
+		for g in data.goods:
+			var gain: float = (s.cities[to].mult[g] - s.cities[from].mult[g]) * sqrt(float(data.goods[g].price)) / (gap + 150.0)
+			if gain > top:
+				top = gain
+				best_to = to
+				best_good = g
+	if best_to == "":
+		return
+	var p := new_party("caravan", data.cities[from].at, rng.randi_range(10, 26), 1.1)
+	p.realm = s.cities[from].realm
+	p.goal = best_to
+	p.good = best_good
+	p.v = 0.72
+	p.from = from
+	p.name = "%s caravan for %s" % [data.goods[best_good].name, data.cities[best_to].name]
+	p.path = route(p.pos, data.cities[best_to].at)
+	s.cities[from].mult[best_good] *= 1.04
+
+
+func ride_out(id: String) -> void:
+	var l: Dictionary = data.lords[id]
+	var st: Dictionary = s.lords[id]
+	if st.held != "" or st.party >= 0 or st.men < 8:
+		return
+	var city := seat(id)
+	if city == "":
+		return
+	var p := new_party("lord", data.cities[city].at + Vector2(rng.randf_range(-9, 9), 9), st.men, {ruler = 2.2, great = 1.95, zamindar = 1.5}[l.rank])
+	p.lord = id
+	p.realm = st.realm
+	p.name = l.name
+	p.v = 0.86
+	st.party = p.id
+
+
+## Where a lord lives: his own city, or any that his realm still holds.
+func seat(id: String) -> String:
+	var home: String = data.lords[id].city
+	if s.cities[home].realm == s.lords[id].realm:
+		return home
+	for c in s.cities:
+		if s.cities[c].realm == s.lords[id].realm:
+			return c
+	return ""
+
+
+func _move_parties(days: float) -> int:
+	var met := -1
+	for p in s.parties.duplicate():
+		if p.men <= 0:
+			continue
+		var pace: float = PACE * p.v * days
+		var me_near: float = p.pos.distance_to(s.pos)
+		# Chasing or running from the player.
+		var chase := false
+		if s.at == "" and p.wait <= 0.0 and me_near < 62.0 and (p.kind == "bandits" or p.kind == "lord" and hostile(p.realm)):
+			var mine := power()
+			var his := party_power(p)
+			if his > mine * 0.9:
+				chase = true
+				p.pos = p.pos.move_toward(s.pos, pace * (0.92 if p.kind == "bandits" else 0.9))
+			elif his < mine * 0.5 and me_near < 30.0:
+				chase = true
+				var off: Vector2 = p.pos + (p.pos - s.pos).normalized() * pace * 0.85
+				if land_code(off) != 0:
+					p.pos = off
+		if not chase:
+			var left := pace
+			while left > 0.0 and not p.path.is_empty():
+				var to: Vector2 = p.path[0]
+				var d: float = p.pos.distance_to(to)
+				if d <= left:
+					p.pos = to
+					left -= d
+					p.path.remove_at(0)
+					if p.path.is_empty():
+						_arrived(p)
+				else:
+					p.pos = p.pos.move_toward(to, left)
+					left = 0.0
+		p.wait -= days
+		if me_near < 7.0 and s.at == "" and (chase or s.get("hunt", -1) == p.id) and p.wait <= 0.0:
+			met = p.id
+	# Follow the party that the player has clicked on.
+	if s.get("hunt", -1) >= 0:
+		var h := party(s.hunt)
+		if h.is_empty() or h.pos.distance_to(s.pos) > 260.0:
+			s.hunt = -1
+			s.path = []
+		else:
+			s.path = [h.pos] if h.pos.distance_to(s.pos) < 60.0 else route(s.pos, h.pos)
+			if h.pos.distance_to(s.pos) < 7.0:
+				met = h.id
+	return met
+
+
+func _arrived(p: Dictionary) -> void:
+	if p.kind == "caravan":
+		var m: Dictionary = s.cities[p.goal].mult
+		m[p.good] = maxf(m[p.good] * 0.90, 0.4)
+		p.men = 0
+	elif p.kind == "lord" and p.goal == "home":
+		s.lords[p.lord].men = p.men
+		s.lords[p.lord].party = -1
+		s.lords[p.lord].wait = rng.randf_range(6, 20)
+		p.men = 0
+
+
+func _new_day() -> void:
+	s.parties = s.parties.filter(func(p): return p.men > 0)
+	_eat()
+	_heal()
+	if int(s.day) % 7 == 0:
+		_pay_day()
+	_markets()
+	_lords()
+	_clashes()
+	_realms()
+	_household()
+	for id in s.villages:
+		var v: Dictionary = s.villages[id]
+		if rng.randf() < 0.10 and v.men < 10 + v.rel / 10:
+			v.men += 1
+		if v.trouble == "none" and rng.randf() < 0.0012 * (1 + s.wild):
+			v.trouble = TROUBLE.keys()[rng.randi() % 9]
+	var gangs := 0
+	var carts := 0
+	for p in s.parties:
+		gangs += int(p.kind == "bandits")
+		carts += int(p.kind == "caravan")
+	if gangs < 14 + s.wild * 7 and rng.randf() < 0.5:
+		spawn_bandits()
+	if carts < 26 and rng.randf() < 0.9:
+		spawn_caravan()
+	for q in s.quests.duplicate():
+		if s.day > q.until:
+			s.quests.erase(q)
+			tell("Too late: %s" % q.text)
+			if q.has("lord"):
+				like_lord(q.lord, -8)
+	if s.at == "" and s.day >= s.next_event:
+		s.next_event = s.day + rng.randf_range(7, 13) - s.wild * 2
+		var here := land_at(s.pos)
+		var pool: Array = data.events.filter(func(e): return (e.lands[0] == "any" or here in e.lands) and s.day - s.seen.get(e.id, -999.0) > 90)
+		if not pool.is_empty():
+			var e: Dictionary = pool[rng.randi() % pool.size()]
+			s.seen[e.id] = s.day
+			news.append({kind = "event", event = e})
+	s.hp = minf(100.0, s.hp + 9.0 + best("heal") * 2.0)
+
+
+func _eat() -> void:
+	var need := eats()
+	var larder: float = s.get("larder", 0.0)
+	while larder < need:
+		var ate := false
+		for g in ["grain", "rice", "fruit"]:
+			if s.goods.get(g, 0) > 0:
+				s.goods[g] -= 1
+				if s.goods[g] == 0:
+					s.goods.erase(g)
+				larder += int(data.goods[g].food)
+				ate = true
+				break
+		if not ate:
+			break
+	if larder >= need:
+		s.larder = larder - need
+		s.hungry = 0
+		s.morale = move_toward(s.morale, 60.0, 1.0)
+	else:
+		s.larder = 0.0
+		if s.at != "" and data.cities.has(s.at):     # in a city the men can buy their own supper
+			s.money = maxi(0, s.money - ceili(need * 0.8))
+			return
+		s.hungry = s.get("hungry", 0) + 1
+		s.morale = maxf(0.0, s.morale - 7.0)
+		if s.hungry == 1:
+			tell("There's nothing left to eat. Buy grain, rice or dried fruit.", true)
+		if s.hungry > 2 and men() > 0:
+			lose_men(1 + men() / 14)
+			tell("Hungry men are walking home.")
+
+
+func _heal() -> void:
+	var rate: float = 0.10 + best("heal") * 0.022
+	rate *= 2.0 if good("outside") else (0.7 if bitter("outside") else 1.0)
+	for t in s.troops:
+		if t.hurt > 0:
+			var n: float = t.hurt * rate
+			t.hurt -= int(n) + int(rng.randf() < fmod(n, 1.0))
+		t.xp += t.n * (0.12 + best("train") * 0.10) * (1.25 if good("turks") else (0.75 if bitter("turks") else 1.0))
+	for id in s.comps:
+		s.comps[id].hurt = maxf(0.0, s.comps[id].hurt - 1.0 - best("heal") * 0.1)
+
+
+func _pay_day() -> void:
+	var due := wages()
+	var earned := 0
+	for v in s.fiefs:
+		var pay := 34 + int(s.villages[v].rel / 2.0)
+		if s.day - s.villages[v].burnt < 60:
+			pay = 0
+		pay = roundi(pay * (1.17 if good("kayasths") else (0.83 if bitter("kayasths") else 1.0)))
+		earned += pay
+	if s.own != "":
+		for c in s.cities:
+			if s.cities[c].realm == "mine":
+				earned += 60 + int(sqrt(float(data.cities[c].people)) * 9)
+	elif s.serve != "":
+		earned += 40 + men() * 2 if s.rank == 1 else 60
+	s.money += earned - due
+	if s.money < 0:
+		s.money = 0
+		s.morale = maxf(0.0, s.morale - 18.0)
+		tell("You can't pay the men. They're being polite about it, which is worse.", true)
+		if s.morale < 25.0:
+			lose_men(1 + men() / 8)
+	elif due + earned > 0:
+		tell("Pay day: %d rupees in, %d out." % [earned, due])
+
+
+func _markets() -> void:
+	for id in s.cities:
+		var m: Dictionary = s.cities[id].mult
+		var c: Dictionary = data.cities[id]
+		for g in m:
+			m[g] = clampf(lerpf(m[g], base_mult(c, g), 0.035) * rng.randf_range(0.975, 1.026), 0.35, 3.2)
+		var st: Dictionary = s.cities[id]
+		if st.garrison < st.full and st.siege <= 0.0 and rng.randf() < 0.6:
+			st.garrison += 1 + st.full / 90
+		if int(s.day) % 7 == 0:
+			st.hire = rng.randi_range(2, 7)
+
+
+# --- Trade -----------------------------------------------------------------
+
+func price(city: String, g: String, buying: bool) -> int:
+	var p: float = float(data.goods[g].price) * s.cities[city].mult[g]
+	if g in ["cotton", "silk", "muslin", "shawls"]:
+		p *= 0.875 if good("weavers") else (1.125 if bitter("weavers") else 1.0)
+	var edge: float = 0.19 - best("trade") * 0.011 - (0.03 if good("khatris") else 0.0) + (0.04 if bitter("khatris") else 0.0)
+	if data.cities[city].land == "coast" and not buying:
+		p *= 1.05 if good("firangis") else (0.95 if bitter("firangis") else 1.0)
+	return maxi(1, roundi(p * (1.0 + edge if buying else 1.0 - edge)))
+
+
+func buy(city: String, g: String) -> bool:
+	var p := price(city, g, true)
+	if s.money < p:
+		return false
+	s.money -= p
+	s.goods[g] = s.goods.get(g, 0) + 1
+	s.paid[g] = lerpf(s.paid.get(g, float(p)), float(p), 1.0 / s.goods[g])
+	s.cities[city].mult[g] *= 1.06
+	return true
+
+
+func sell(city: String, g: String) -> bool:
+	if s.goods.get(g, 0) < 1:
+		return false
+	var p := price(city, g, false)
+	s.money += p
+	var gain: float = p - s.paid.get(g, float(p))
+	if gain > 0:
+		s.deeds.trade += gain / 250.0
+		add_xp(gain / 12.0)
+	s.goods[g] -= 1
+	if s.goods[g] == 0:
+		s.goods.erase(g)
+	s.cities[city].mult[g] *= 0.94
+	return true
+
+
+## The best sale known for a good, for the rumours in the market.
+func rumour(city: String) -> String:
+	var top := 0.0
+	var text := "Nobody in the market's got anything to say."
+	for g in data.goods:
+		for c in s.cities:
+			var gap: float = data.cities[city].at.distance_to(data.cities[c].at)
+			if c == city or gap > 420.0:
+				continue
+			var gain: float = float(data.goods[g].price) * (s.cities[c].mult[g] - s.cities[city].mult[g]) / sqrt(gap)
+			if gain > top:
+				top = gain
+				text = "%s fetches %d rupees a load in %s, %d days away. It's %d here." % [data.goods[g].name, price(c, g, false), data.cities[c].name, ceili(gap / maxf(speed(), 5.0)), price(city, g, true)]
+	return text
+
+
+# --- Lords, wars and kingdoms ----------------------------------------------
+
+func _lords() -> void:
+	for id in s.lords:
+		var st: Dictionary = s.lords[id]
+		if st.held != "":
+			if rng.randf() < 0.02:
+				if st.held == "you":
+					tell("%s's family has paid, and he's gone home." % lord_name(id))
+					s.money += int(float(data.lords[id].men) * 4)
+				st.held = ""
+				st.men = int(float(data.lords[id].men) * 0.4)
+			continue
+		var full := int(data.lords[id].men)
+		if st.party < 0:
+			if st.men < full and rng.randf() < 0.75:
+				st.men += 1 + full / 45
+			st.wait -= 1
+			if st.wait <= 0 and st.men > full * 0.55:
+				ride_out(id)
+			continue
+		var p := party(st.party)
+		if p.is_empty():
+			st.party = -1
+			st.men = 5
+			continue
+		if not p.path.is_empty():
+			continue
+		_choose_road(id, p)
+
+
+func _choose_road(id: String, p: Dictionary) -> void:
+	var st: Dictionary = s.lords[id]
+	var full := int(data.lords[id].men)
+	var home := seat(id)
+	if home == "":
+		return
+	if p.men < full * 0.45 or rng.randf() < 0.05:
+		p.goal = "home"
+		p.path = route(p.pos, data.cities[home].at)
+		return
+	var target: String = s.realms[st.realm].target if s.realms.has(st.realm) else ""
+	if target != "" and data.lords[id].rank != "zamindar" or target != "" and rng.randf() < 0.3:
+		if p.pos.distance_to(data.cities[target].at) < 14.0:
+			return                       # already in the siege lines
+		p.goal = target
+		p.path = route(p.pos, data.cities[target].at + Vector2(rng.randf_range(-10, 10), rng.randf_range(6, 11)))
+		return
+	# Otherwise patrol his own country.
+	var near: Array = data.villages.keys().filter(func(v): return s.cities[data.villages[v].city].realm == st.realm)
+	if near.is_empty():
+		return
+	var v: String = near[rng.randi() % near.size()]
+	p.goal = "patrol"
+	p.path = route(p.pos, data.villages[v].at)
+
+
+func _clashes() -> void:
+	# Lords against lords and bandits.
+	var ps: Array = s.parties.filter(func(p): return p.kind != "caravan" and p.men > 0)
+	for i in ps.size():
+		for j in range(i + 1, ps.size()):
+			var a: Dictionary = ps[i]
+			var b: Dictionary = ps[j]
+			if a.men <= 0 or b.men <= 0 or a.pos.distance_squared_to(b.pos) > 330.0:
+				continue
+			var fight: bool = (a.kind == "lord" and b.kind == "lord" and at_war(a.realm, b.realm)) or (a.kind != b.kind and rng.randf() < 0.5)
+			if fight:
+				_auto(a, b)
+	# Bandits and caravans.
+	for b in ps:
+		if b.kind != "bandits" or b.men <= 0:
+			continue
+		for c in s.parties:
+			if c.kind == "caravan" and c.men > 0 and c.pos.distance_squared_to(b.pos) < 500.0 and rng.randf() < 0.25:
+				if party_power(b) > party_power(c) * rng.randf_range(0.6, 1.3):
+					s.cities[c.goal].mult[c.good] = minf(s.cities[c.goal].mult[c.good] * 1.12, 3.2)
+					c.men = 0
+				else:
+					b.men = int(b.men * 0.5)
+				break
+		if b.path.is_empty() and rng.randf() < 0.4 and b.men > 0:
+			var to: Vector2 = b.home + Vector2.from_angle(rng.randf() * TAU) * 40.0
+			if land_code(to) != 0:
+				b.path = [to]
+
+
+func _auto(a: Dictionary, b: Dictionary) -> void:
+	var pa := party_power(a) * rng.randf_range(0.8, 1.2)
+	var pb := party_power(b) * rng.randf_range(0.8, 1.2)
+	var win := a if pa > pb else b
+	var lose := b if pa > pb else a
+	var odds: float = minf(pa, pb) / maxf(maxf(pa, pb), 1.0)
+	win.men = maxi(3, int(win.men * (1.0 - 0.4 * odds)))
+	lose.men = int(lose.men * rng.randf_range(0.2, 0.5))
+	if lose.kind == "lord":
+		var id: String = lose.lord
+		var st: Dictionary = s.lords[id]
+		if win.kind == "lord":
+			if data.lords[id].rank != "zamindar":
+				tell("%s has beaten %s %s." % [win.name, lose.name, near_text(lose.pos)])
+			if rng.randf() < 0.3:
+				st.held = win.realm
+				tell("%s is a prisoner of %s." % [lose.name, realm_name(win.realm)])
+		st.party = -1
+		st.men = maxi(5, lose.men)
+		st.wait = rng.randf_range(15, 35)
+		lose.men = 0
+	elif lose.men < 5:
+		lose.men = 0
+
+
+func near_text(p: Vector2) -> String:
+	var best_c := ""
+	var d := INF
+	for c in data.cities:
+		if data.cities[c].at.distance_to(p) < d:
+			d = data.cities[c].at.distance_to(p)
+			best_c = c
+	return "near " + data.cities[best_c].name
+
+
+func _strength(realm: String) -> float:
+	var n := 0.0
+	for id in s.lords:
+		if s.lords[id].realm == realm and s.lords[id].held == "":
+			var p := party(s.lords[id].party) if s.lords[id].party >= 0 else {}
+			n += p.men if not p.is_empty() else s.lords[id].men
+	return n
+
+
+func _realms() -> void:
+	# Sieges
+	for c in s.cities:
+		var st: Dictionary = s.cities[c]
+		var outside := {}
+		for p in s.parties:
+			if p.kind == "lord" and p.men > 0 and at_war(p.realm, st.realm) and p.pos.distance_to(data.cities[c].at) < 16.0:
+				outside[p.realm] = outside.get(p.realm, 0.0) + party_power(p)
+		if outside.is_empty():
+			st.siege = maxf(0.0, st.siege - 1.0)
+			continue
+		var top := ""
+		for r in outside:
+			if top == "" or outside[r] > outside[top]:
+				top = r
+		if outside[top] < st.garrison * 1.2:
+			continue
+		if st.siege == 0.0:
+			tell("%s is under siege by %s." % [data.cities[c].name, realm_name(top)])
+		st.siege += 1.0
+		st.garrison = maxi(10, st.garrison - 2 - st.garrison / 60)
+		if st.siege >= 8.0 and rng.randf() < 0.22 and outside[top] * rng.randf_range(0.7, 1.3) > st.garrison * 1.6:
+			for p in s.parties:
+				if p.kind == "lord" and p.realm == top and p.pos.distance_to(data.cities[c].at) < 16.0:
+					p.men = int(p.men * 0.75)
+			take_city(c, top)
+	# Councils
+	for r in data.realms:
+		var st: Dictionary = s.realms[r]
+		if not st.alive:
+			continue
+		if not s.cities.values().any(func(x): return x.realm == r):
+			_fall(r)
+			continue
+		st.think -= 1
+		if st.target != "" and not at_war(r, s.cities[st.target].realm):
+			st.target = ""
+		if st.think > 0:
+			continue
+		st.think = rng.randf_range(14, 30)
+		_council(r, st)
+
+
+func _council(r: String, st: Dictionary) -> void:
+	var foes: Array = data.realms.keys().filter(func(o): return s.realms[o].alive and at_war(r, o))
+	if s.own != "" and at_war(r, "mine"):
+		foes.append("mine")
+	var mine := _strength(r)
+	st.target = ""
+	if not foes.is_empty() and rng.randf() < 0.35 + float(data.realms[r].aggr) * 0.6:
+		var score := 0.0
+		for c in s.cities:
+			if not s.cities[c].realm in foes:
+				continue
+			var near := INF
+			for h in s.cities:
+				if s.cities[h].realm == r:
+					near = minf(near, data.cities[h].at.distance_to(data.cities[c].at))
+			var v: float = mine / (s.cities[c].garrison * 1.6 + 30.0) / (near + 160.0) * rng.randf_range(0.7, 1.3)
+			if v > score:
+				score = v
+				st.target = c
+		if mine < 40:
+			st.target = ""
+	# Peace, when tired. War, when bored.
+	for o in foes:
+		if o == "mine":
+			continue
+		var months: float = (s.day - s.wars[pair(r, o)]) / 30.0
+		var throne: bool = r in ["dara", "aurangzeb", "murad", "shuja"] and o in ["dara", "aurangzeb", "murad", "shuja"]
+		if rng.randf() < (0.0 if throne else 0.03 * months) or (throne and mine < 25 and rng.randf() < 0.1):
+			s.wars.erase(pair(r, o))
+			s.truce[pair(r, o)] = s.day + 120
+			tell("%s and %s have made peace." % [cap(realm_name(r)), realm_name(o)])
+	if foes.size() < 2 and rng.randf() < float(data.realms[r].aggr) * (0.10 + 0.06 * s.wild):
+		var near: Array = []
+		for o in data.realms:
+			if o == r or not s.realms[o].alive or at_war(r, o) or s.truce.get(pair(r, o), -1.0) > s.day:
+				continue
+			if gap_between(r, o) < 330.0:
+				near.append(o)
+		if not near.is_empty():
+			declare(r, near[rng.randi() % near.size()])
+
+
+func declare(a: String, b: String) -> void:
+	s.wars[pair(a, b)] = s.day
+	tell("%s has gone to war with %s." % [cap(realm_name(a)), realm_name(b)], my_realm() in [a, b])
+
+
+static func cap(t: String) -> String:
+	return t.left(1).to_upper() + t.substr(1)
+
+
+func gap_between(a: String, b: String) -> float:
+	var d := INF
+	for x in s.cities:
+		if s.cities[x].realm == a:
+			for y in s.cities:
+				if s.cities[y].realm == b:
+					d = minf(d, data.cities[x].at.distance_to(data.cities[y].at))
+	return d
+
+
+func take_city(c: String, by: String) -> void:
+	var was: String = s.cities[c].realm
+	s.cities[c].realm = by
+	s.cities[c].siege = 0.0
+	s.cities[c].garrison = int(s.cities[c].full * 0.45)
+	tell("%s has fallen to %s." % [data.cities[c].name, realm_name(by)], true)
+	for v in s.fiefs.duplicate():
+		if data.villages[v].city == c and by != my_realm():
+			s.fiefs.erase(v)
+			tell("You've lost the village of %s with it." % data.villages[v].name)
+	if s.realms.has(was) and not s.cities.values().any(func(x): return x.realm == was):
+		_fall(was)
+
+
+func _fall(r: String) -> void:
+	s.realms[r].alive = false
+	s.realms[r].target = ""
+	tell("%s is finished. Its lords are looking for new masters." % cap(realm_name(r)), true)
+	for k in s.wars.keys():
+		if r in k.split("+"):
+			s.wars.erase(k)
+	if s.serve == r:
+		s.serve = ""
+		s.rank = 0
+	for id in s.lords:
+		if s.lords[id].realm == r:
+			var to: String = s.cities[data.lords[id].city].realm
+			if data.lords[id].rank == "ruler":
+				s.lords[id].held = to
+			else:
+				s.lords[id].realm = to
+				var p := party(s.lords[id].party) if s.lords[id].party >= 0 else {}
+				if not p.is_empty():
+					p.realm = to
+
+
+# --- People's opinions -----------------------------------------------------
+
+func like_lord(id: String, n: float) -> void:
+	s.lords[id].rel = clampf(s.lords[id].rel + n, -100, 100)
+
+
+func like_realm(id: String, n: float) -> void:
+	if s.realms.has(id):
+		s.realms[id].rel = clampf(s.realms[id].rel + n, -100, 100)
+
+
+## Something the player did. Companions and sweethearts all have a view on it.
+func deed(kind: String, n := 1.0) -> void:
+	s.deeds[kind] = s.deeds.get(kind, 0) + n
+	for id in with_me():
+		var c: Dictionary = data.comps[id]
+		if c.likes == kind:
+			s.comps[id].like = minf(100, s.comps[id].like + n * 2.5)
+		if c.hates == kind:
+			s.comps[id].like = maxf(-100, s.comps[id].like - n * 5.0)
+			if s.comps[id].like < 5:
+				leave(id)
+	for id in s.kin:
+		var k: Dictionary = s.kin[id]
+		if k.met and data.kin[id].likes == kind:
+			k.love = minf(100, k.love + n * 0.8)
+		elif k.met and data.kin[id].hates == kind:
+			k.love = maxf(-50, k.love - n * 2.5)
+
+
+func leave(id: String) -> void:
+	s.comps[id].state = "gone" if s.comps[id].love < 40 else "gone"
+	news.append({kind = "left", id = id})
+	tell("%s has left you." % data.comps[id].name, true)
+
+
+func add_xp(n: float) -> void:
+	s.xp += n
+	while s.xp >= 60.0 * s.level * s.level:
+		s.level += 1
+		s.points += 1
+		tell("You've learnt something. There's a skill point to spend under You.", true)
+
+
+func add_renown(n: float) -> void:
+	s.renown = maxf(0, s.renown + n)
+	if n >= 5:
+		deed("fame", n / 5.0)
+
+
+# --- Marriage, by the law of each faith ------------------------------------
+
+func spouses() -> Array:
+	return s.kin.keys().filter(func(id): return s.kin[id].state == "wed") + s.comps.keys().filter(func(id): return s.comps[id].get("bond", "") == "wed")
+
+
+func lovers() -> Array:
+	return s.kin.keys().filter(func(id): return s.kin[id].state == "lover") + s.comps.keys().filter(func(id): return s.comps[id].get("bond", "") == "lover")
+
+
+func person(id: String) -> Dictionary:
+	return data.kin[id] if data.kin.has(id) else data.comps[id]
+
+
+func heart(id: String) -> float:
+	return s.kin[id].love if s.kin.has(id) else s.comps[id].love
+
+
+func bond(id: String) -> String:
+	return s.kin[id].state if s.kin.has(id) else s.comps[id].get("bond", "")
+
+
+## Why this marriage can't happen, or "" if it can. A woman may have one husband, as was the law everywhere here but Malabar.
+func marriage_bar(id: String) -> String:
+	var p := person(id)
+	var mine: String = s.me.faith
+	var n := spouses().size()
+	if not may_court(id):
+		return "This isn't that sort of friendship."
+	if s.me.sex == "f":
+		if n > 0:
+			return "You're married already."
+	elif mine == "M" and n >= 4:
+		return "Your faith allows four wives, and you have four."
+	elif mine == "X" and n >= 1:
+		return "Your church allows one wife."
+	if mine in DHARMIC and not p.faith in DHARMIC:
+		return "Your priests will only marry you to a Hindu, Buddhist, Jain or Sikh."
+	return ""
+
+
+func may_court(id: String) -> bool:
+	var p := person(id)
+	return p.sex != s.me.sex and absi(int(p.age) - int(s.me.age)) <= 11 and not id in NOT_FOR_YOU
+
+
+## They like you well enough, but no. Everyone here has a life that isn't you.
+const NOT_FOR_YOU := ["zheng_lan", "meghna", "cornelia", "tulsi", "gupse", "khurshid", "ilyas", "clerk", "e_ava"]
+
+
+func dowry(id: String) -> int:
+	return {ruler = 2500, great = 1100, zamindar = 450}[data.lords[data.kin[id].house].rank]
+
+
+## What the family makes of the match, from about -50 to 150. They agree at 50.
+func family_view(id: String) -> Dictionary:
+	var k: Dictionary = data.kin[id]
+	var l: Dictionary = data.lords[k.house]
+	var why: Array = [["Your name", minf(s.renown / {ruler = 7.0, great = 5.0, zamindar = 3.0}[l.rank], 60)], ["What %s thinks of you" % l.name, s.lords[k.house].rel * 0.6], ["Your way with words", best("talk") * 2.0]]
+	if s.me.samaj == l.samaj:
+		why.append(["You're one of their own people", 18])
+	elif l.samaj in ["brahmins", "rajputs"] and s.me.samaj in ["outside", "weavers", "forest", "herders"]:
+		why.append(["What they say about your birth, which is their failing and not yours", -25])
+	if s.me.faith != l.faith:
+		why.append(["Another faith", -15])
+	if spouses().size() > 0:
+		why.append(["You have a wife already", -8 * spouses().size()])
+	if hostile(s.lords[k.house].realm):
+		why.append(["You're at war with them", -45])
+	if s.emperor:
+		why.append(["You're the Emperor", 80])
+	elif s.own != "":
+		why.append(["You're a king", 35])
+	elif s.fiefs.size() > 0:
+		why.append(["You hold land", 10])
+	var sum := 0.0
+	for w in why:
+		sum += w[1]
+	return {sum = sum, why = why}
+
+
+func wed(id: String, pay: bool) -> void:
+	if s.kin.has(id):
+		var k: Dictionary = data.kin[id]
+		if pay:
+			s.money -= dowry(id)
+			like_lord(k.house, 30)
+			like_realm(s.lords[k.house].realm, 10)
+			tell("You've married %s. %s calls you family now." % [k.name, lord_name(k.house)], true)
+		else:
+			like_lord(k.house, -60)
+			like_realm(s.lords[k.house].realm, -20)
+			tell("You and %s rode off before dawn, and were married by noon. %s has sworn something about your head." % [k.name, lord_name(k.house)], true)
+		s.kin[id].state = "wed"
+		s.kin[id].rides = true
+	else:
+		s.comps[id].bond = "wed"
+		tell("You've married %s, in front of the whole camp." % data.comps[id].name, true)
+	s.morale = minf(100, s.morale + 15)
+	add_renown(10 if pay else 4)
+
+
+## Living together unmarried. The highborn do it only for love, and their houses take it badly, unless you're emperor.
+func take_lover(id: String) -> void:
+	if s.kin.has(id):
+		s.kin[id].state = "lover"
+		s.kin[id].rides = true
+		var h: String = data.kin[id].house
+		if s.emperor:
+			tell("%s has come to live at your court. Her house has decided to be honoured." % data.kin[id].name, true)
+		else:
+			like_lord(h, -45)
+			like_realm(s.lords[h].realm, -12)
+			tell("%s has left home to ride with you. The house of %s is calling it an insult." % [data.kin[id].name, lord_name(h)], true)
+	else:
+		s.comps[id].bond = "lover"
+		tell("You and %s share a tent now. The camp's pretending that it hasn't noticed." % data.comps[id].name)
+
+
+func lover_needs(id: String) -> float:
+	return (55.0 if s.emperor else 85.0) if s.kin.has(id) else 55.0
+
+
+func _household() -> void:
+	var all := spouses() + lovers()
+	for id in all:
+		var st: Dictionary = s.kin[id] if s.kin.has(id) else s.comps[id]
+		var together: bool = st.get("rides", false) or st.get("state", "") == "with"
+		if not together or s.day - st.get("night", s.day) > 40:
+			if rng.randf() < 0.15:
+				st.love = maxf(0, st.love - 1)
+		if st.love < 15 and rng.randf() < 0.05:
+			if s.kin.has(id):
+				st.state = "gone"
+			else:
+				st.bond = ""
+				leave(id)
+			tell("%s has gone, and left a very short letter." % person(id).name, true)
+
+
+## An evening together. The game looks away.
+func evening(id: String) -> String:
+	var st: Dictionary = s.kin[id] if s.kin.has(id) else s.comps[id]
+	if s.day - st.get("night", -99.0) < 3:
+		return "%s is asleep already. It's been a long march." % person(id).name
+	st.night = s.day
+	st.love = minf(100, st.love + 4)
+	s.morale = minf(100, s.morale + 2)
+	for o in spouses() + lovers():
+		if o != id and heart(o) > 30 and rng.randf() < 0.35:
+			var ot: Dictionary = s.kin[o] if s.kin.has(o) else s.comps[o]
+			ot.love -= 3
+	return ["The lamp goes out. In the morning somebody's left your boots outside the tent, side by side, to be tactful.", "You talk until the watch changes, and then you don't talk.", "The flap's tied. Your captain finds something to do on the other side of camp.", "There's laughing for a while, then the lamp's out. You're late to the march, and nobody says a word."][rng.randi() % 4]
+
+
+# --- Service, land and the throne ------------------------------------------
+
+func join(realm: String, rank: int) -> void:
+	if s.serve != "" and s.serve != realm:
+		like_realm(s.serve, -30)
+		deed("lies", 3)
+	s.serve = realm
+	s.rank = rank
+	if rank >= 2:
+		grant_village(realm)
+	tell("You serve %s now, %s." % [realm_name(realm), "as a hired captain" if rank == 1 else "as a noble with land"], true)
+
+
+func grant_village(realm: String) -> void:
+	var pool: Array = data.villages.keys().filter(func(v): return s.cities[data.villages[v].city].realm == realm and not v in s.fiefs)
+	if not pool.is_empty():
+		pool.sort_custom(func(a, b): return data.villages[a].at.distance_squared_to(s.pos) < data.villages[b].at.distance_squared_to(s.pos))
+		s.fiefs.append(pool[0])
+		tell("The village of %s is yours to keep, and to answer for." % data.villages[pool[0]].name, true)
+
+
+func found(name_: String, city: String) -> void:
+	s.own = "mine"
+	s.own_name = name_
+	var was: String = s.cities[city].realm
+	s.serve = ""
+	s.rank = 0
+	take_city(city, "mine")
+	if s.realms.has(was) and s.realms[was].alive:
+		s.wars[pair("mine", was)] = s.day
+	add_renown(60)
+
+
+## What's still missing before the world calls you emperor.
+func throne_needs() -> Array:
+	var held := 0
+	for c in s.cities:
+		held += int(s.cities[c].realm == "mine")
+	var fond := 0
+	for id in s.lords:
+		fond += int(s.lords[id].rel >= 30 and s.lords[id].held == "")
+	return [["A kingdom of your own", s.own != ""], ["Delhi and Agra", s.cities.delhi.realm == "mine" and s.cities.agra.realm == "mine"], ["Twelve cities (you have %d)" % held, held >= 12],
+		["A great name: 800 renown (you have %d)" % int(s.renown), s.renown >= 800], ["Fifteen lords who wish you well (you have %d)" % fond, fond >= 15],
+		["Six communities at 60 or better (you have %d)" % s.samaj.values().filter(func(v): return v >= 60).size(), s.samaj.values().filter(func(v): return v >= 60).size() >= 6]]
+
+
+# --- Battles on the map ----------------------------------------------------
+
+## What the player's side sends in: one entry for each man, best first.
+func my_line(cap_ := 60) -> Array:
+	var out: Array = []
+	for id in with_me():
+		if s.comps[id].hurt <= 0.0:
+			var c: Dictionary = data.comps[id]
+			var f := float(c.fight) / 100.0
+			if f >= 0.3:
+				out.append({name = c.name, comp = id, kind = 3 if c.sex == "f" else (2 if f > 0.6 else 0), skill = f * 0.95, turban = data.samaj[c.samaj].colour})
+	for i in s.troops.size():
+		var t: Dictionary = s.troops[i]
+		for n in t.n - t.hurt:
+			if out.size() >= cap_:
+				return out
+			out.append(soldier(t.c, t.t, i))
+	return out
+
+
+static func soldier(culture: String, tier: int, troop := -1) -> Dictionary:
+	return {name = data.troops[culture]["t%d" % tier], troop = troop, kind = [0, 0, 2, 1][tier], skill = TIER_SKILL[tier], turban = data.samaj[data.troops[culture].samaj].colour, armour = 0.12 if tier == 3 else 0.0}
+
+
+## A line of n men whose average strength is about q.
+func their_line(culture: String, n: int, q: float, chief := "") -> Array:
+	var out: Array = []
+	for i in n:
+		var roll := q * rng.randf_range(0.5, 1.55)
+		var tier := 0 if roll < 1.3 else (1 if roll < 2.1 else (2 if roll < 3.2 else 3))
+		out.append(soldier(culture, tier))
+	if chief != "" and not out.is_empty():
+		out[0] = {name = chief, troop = -1, kind = 1, skill = 0.72, turban = "d8b24a", armour = 0.12, chief = true}
+	return out
+
+
+## Applies a battle's result to the warband. r: {won, share, fallen: {troop: n}, comps: [ids], kills}
+func after_battle(r: Dictionary, foe_men: int, foe_q: float) -> Dictionary:
+	var dead := 0
+	var hurt := 0
+	var save := 0.38 + best("heal") * 0.05
+	for i in r.fallen:
+		var t: Dictionary = s.troops[i]
+		for n in r.fallen[i]:
+			if rng.randf() < save:
+				t.hurt += 1
+				hurt += 1
+			else:
+				t.n -= 1
+				dead += 1
+		t.hurt = mini(t.hurt, t.n)
+	for id in r.comps:
+		s.comps[id].hurt = rng.randf_range(4, 14)
+	var worth: float = foe_men * foe_q
+	if r.won:
+		var xp := worth * 9.0 / maxf(1.0, men())
+		for t in s.troops:
+			t.xp += t.n * xp * (1.25 if good("turks") else 1.0)
+		add_renown(clampf(worth / 9.0 * clampf(worth / maxf(power(), 1.0), 0.4, 2.0), 1, 45))
+		s.morale = minf(100, s.morale + 8)
+		deed("battle", 1 + worth / 60.0)
+	else:
+		s.morale = maxf(0, s.morale - 14)
+	add_xp(worth * (0.9 if r.won else 0.3) + r.get("kills", 0) * 4.0)
+	tidy()
+	return {dead = dead, hurt = hurt}
+
+
+## Settles a fight without the 3D battle.
+func quick_fight(foe_men: int, foe_q: float, away := false) -> Dictionary:
+	var mine := power() * (0.85 if away else 1.0) * rng.randf_range(0.85, 1.15)
+	var his := foe_men * foe_q * rng.randf_range(0.85, 1.15)
+	var won := mine > his
+	var hurt := clampf((his / maxf(mine, 0.1)) * 0.55, 0.05, 0.9) if won else rng.randf_range(0.6, 0.9)
+	var fallen := {}
+	for i in s.troops.size():
+		var t: Dictionary = s.troops[i]
+		var n := 0
+		for k in t.n - t.hurt:
+			n += int(rng.randf() < hurt * [1.0, 0.85, 0.7, 0.5][t.t])
+		if n:
+			fallen[i] = n
+	var down: Array = with_me().filter(func(id): return s.comps[id].hurt <= 0 and rng.randf() < hurt * 0.4)
+	return {won = won, fallen = fallen, comps = down, kills = 0}
+
+
+## Beaten: the winners take what they like and leave you by the road.
+func robbed() -> void:
+	s.money = int(s.money * 0.45)
+	for g in s.goods.keys():
+		s.goods[g] = int(s.goods[g] / 3.0)
+		if s.goods[g] == 0:
+			s.goods.erase(g)
+	s.hp = 25.0
+	s.renown = maxf(0, s.renown - 3)
+	s.path = []
+	s.hunt = -1
+
+
+func beaten_party(p: Dictionary) -> int:
+	var loot := int(p.men * p.q * rng.randf_range(3.0, 6.0))
+	if p.kind == "caravan":
+		loot = 40
+		var n := mini(rng.randi_range(3, 6), maxi(0, load_max() - load_now()))
+		if n > 0:
+			s.goods[p.good] = s.goods.get(p.good, 0) + n
+		stand("banjaras", -6)
+		stand("khatris", -4)
+		like_realm(p.realm, -12)
+		deed("cruelty", 2)
+	elif p.kind == "lord":
+		var st: Dictionary = s.lords[p.lord]
+		st.party = -1
+		st.men = 5
+		st.wait = 30
+		like_lord(p.lord, -12)
+		like_realm(p.realm, -6)
+		if my_realm() != "":
+			for r in data.realms:
+				if at_war(r, p.realm):
+					like_realm(r, 6)
+		if rng.randf() < 0.45:
+			st.held = "you"
+			news.append({kind = "captive", id = p.lord})
+	else:
+		for r in s.cities:
+			if data.cities[r].at.distance_to(p.pos) < 70:
+				s.cities[r].rel += 2
+				like_realm(s.cities[r].realm, 1)
+		deed("justice", 1)
+		for q in s.quests:
+			if q.kind == "bandits" and p.pos.distance_to(q.pos) < 90:
+				q.done = true
+	p.men = 0
+	s.money += loot
+	return loot
+
+
+## Runs a list of effects such as "money -20, samaj jats 4, morale 5".
+func effects(text: String) -> void:
+	for part in text.split(",", false):
+		var w := part.strip_edges().split(" ", false)
+		if w.size() < 2:
+			continue
+		match w[0]:
+			"money": s.money = maxi(0, s.money + int(w[1]))
+			"renown": add_renown(float(w[1]))
+			"morale": s.morale = clampf(s.morale + float(w[1]), 0, 100)
+			"food": s.larder = s.get("larder", 0.0) + float(w[1]) * 3
+			"men":
+				if int(w[1]) < 0:
+					lose_men(-int(w[1]))
+				else:
+					add_men(realm_culture(s.cities[near_city()].realm), 0, int(w[1]))
+			"samaj": stand(w[1], float(w[2]))
+			"deed": deed(w[1], float(w[2]))
+			"wait": s.wait_until = s.day + float(w[1])
+			"goods":
+				s.goods[w[1]] = maxi(0, s.goods.get(w[1], 0) + int(w[2]))
+				if s.goods[w[1]] == 0:
+					s.goods.erase(w[1])
+
+
+func near_city() -> String:
+	var best_c := "delhi"
+	var d := INF
+	for c in data.cities:
+		if data.cities[c].at.distance_to(s.pos) < d:
+			d = data.cities[c].at.distance_to(s.pos)
+			best_c = c
+	return best_c
+
+
+# --- Saving ----------------------------------------------------------------
+
+func save(path: String) -> bool:
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	if f == null:
+		return false
+	f.store_var({version = 2, s = s})
+	return true
+
+
+func restore(path: String) -> bool:
+	load_data()
+	var f := FileAccess.open(path, FileAccess.READ)
+	if f == null:
+		return false
+	var d = f.get_var()
+	if not d is Dictionary or d.get("version") != 2:
+		return false
+	s = d.s
+	rng.randomize()
+	return true

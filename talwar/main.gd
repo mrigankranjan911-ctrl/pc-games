@@ -1,155 +1,165 @@
-extends Node3D
-## Runs the menus, camera, controls, sound and pictures around a Battle.
+extends Node
+## Title, character creator, settings, saves, music, and the switch between the campaign and a battle.
 
+const SAVE := "user://campaign.sav"
+const SETTINGS := ["easy_block", "warnings", "sensitivity", "volume", "music", "grass", "janta"]
 const LEVELS := [["Recruit", 0.15, 0.6], ["Soldier", 0.45, 0.85], ["Veteran", 0.78, 1.0]]
-const SIZES := [["Duel: 1 v 1", 1, 1], ["Skirmish: 10 v 10", 10, 10], ["Battle: 25 v 25", 25, 25]]
-const CONTROLS := "Move  W A S D
-Attack  Move the mouse in a direction, hold the left button to draw back, let go to strike.
-             Right or left cuts from that side, up chops down, down thrusts.
-Block  Hold the right button and move the mouse to the side the blow is coming from.
-             Up stops an overhead, down stops a thrust.
-Feint  Press block while your sword is drawn back.
-Orders  F1 Hold here   F2 Follow me   F3 Charge
-Pause  Esc"
+const SIZES := [["1 v 1", 1], ["10 v 10", 10], ["25 v 25", 25]]
+const LANDS := ["plains", "desert", "hills", "forest", "delta", "coast", "mountain"]
+## [harm to the player, seconds of warning, extra enemy skill]
+const WILD := [[0.55, 0.36, -0.12], [0.85, 0.30, 0.0], [1.1, 0.24, 0.12]]
+const CONTROLS := "Move: W A S D, and the mouse to look.
+Attack: move the mouse to a side, hold the left button to draw back, let go to strike. Up chops down, and down thrusts.
+Block: click the right button just before the blow lands. Any side will do, because only the timing counts. If you click too early your arm tires and the blow gets through. If you click at the last moment, he reels and you've a free cut.
+Ring: when somebody swings at you a ring closes. Block as it shuts.
+Feint: press block while your sword is drawn back.
+Orders: F1 hold here, F2 follow me, F3 charge.
+On the map: click to ride. Drag or use W A S D to look round, and the wheel to zoom. Shift goes faster, Space waits, Esc is the menu."
+const HOW := "You start with a handful of men. Fight bandits, help villages, trade and take pay from lords until people know your name.
 
-var battle: Battle
-var views: Array[FighterView] = []
-var playing := false
-var over := false
-var over_for := 0.0
-var level := 1
-var size_pick := 0
+Renown lets you lead more men and join a kingdom. An oath brings villages. A city in your own name brings a kingdom, and enemies.
+
+Men eat every day and are paid every week. Buy where a thing's made (green) and sell where it's wanted (gold).
+
+Companions, lovers and lords all remember what you do. Every one of them can say no."
+const PASTS := [["soldier", "Soldier", "Better sword, four old comrades"], ["trader", "Trader", "350 more rupees, bullocks, better prices"], ["scholar", "Scholar", "Talks well, and is trusted at court"], ["noble", "Poor noble", "A known name and an empty purse"]]
+const FOLK := {H = ["brahmins", "rajputs", "kayasths", "khatris", "jats", "herders", "artisans", "weavers", "outside", "forest", "banjaras", "marathas"],
+	M = ["sayyids", "afghans", "turks", "weavers", "artisans", "banjaras", "jats"], S = ["khatris", "jats", "artisans", "outside"], J = ["khatris"], X = ["firangis"]}
+const FACES := ["noor_l", "taja", "shin_saw", "zoon", "phoolmati", "vaidehi", "nayantara", "laleh"]
+
 var easy_block := false
 var warnings := true
 var sensitivity := 1.0
 var volume := 0.8
+var music := 0.5
+var grass := 1
+var janta := false
+var bot := false
 
-var cam := Camera3D.new()
-var look := 0.0
-var tilt := -0.23
-var shake := 0.0
-var flick := Vector2.ZERO
-var last_dir := Combat.Dir.RIGHT
-var hud := Hud.new()
-var menu := PanelContainer.new()
-var sounds := {}
-var voices: Array[AudioStreamPlayer3D] = []
-var next_voice := 0
-var drums := AudioStreamPlayer.new()
-var horn := AudioStreamPlayer.new()
-var bot := false              ## the computer plays for you; used for testing
-var world := Node3D.new()
+var ui := CanvasLayer.new()
+var root := Control.new()
+var screen: Control             ## title, creator or settings
+var campaign: Campaign
+var scene: BattleScene
+var after: Callable
+var last_spec := {}
+var tune := AudioStreamPlayer.new()
+var blip := AudioStreamPlayer.new()
+var hero := {}
+var name_box: LineEdit
+var practice := {size = 0, level = 1, land = 0}
 
 
 func _ready() -> void:
-	process_mode = PROCESS_MODE_ALWAYS
+	randomize()
+	World.load_data()
 	_load_settings()
-	add_child(Field.new())
-	add_child(world)
-	add_child(cam)
-	cam.fov = 68
-	cam.near = 0.08
-	cam.far = 420
-	cam.position = Vector3(-7, 2.2, -9)
-	cam.look_at(Vector3(0, 1.5, 12))
-	var layer := CanvasLayer.new()
-	add_child(layer)
-	hud.game = self
-	layer.add_child(hud)
-	var centre := CenterContainer.new()
-	centre.set_anchors_preset(Control.PRESET_FULL_RECT)
-	centre.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	layer.add_child(centre)
-	centre.add_child(menu)
-	for n in ["clang", "hit", "whoosh", "step"]:
-		sounds[n] = range(3).map(func(i): return load("res://assets/sounds/%s%d.wav" % [n, i]))
-	sounds.fall = [load("res://assets/sounds/fall.wav")]
-	for i in 24:
-		var v := AudioStreamPlayer3D.new()
-		v.unit_size = 5.0
-		v.max_distance = 60.0
-		add_child(v)
-		voices.append(v)
-	var loop: AudioStreamWAV = load("res://assets/sounds/drums.wav")
-	loop.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	loop.loop_end = int(loop.get_length() * loop.mix_rate)
-	drums.stream = loop
-	drums.volume_db = -15
-	add_child(drums)
-	horn.stream = load("res://assets/sounds/horn.wav")
-	horn.volume_db = -9
-	add_child(horn)
-	_apply_volume()
-	_title()
+	add_child(ui)
+	ui.layer = 5
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.theme = Kit.theme()
+	ui.add_child(root)
+	var m: AudioStreamWAV = load("res://assets/audio/music.wav")
+	m.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	m.loop_end = int(m.get_length() * m.mix_rate)
+	tune.stream = m
+	add_child(tune)
+	add_child(blip)
+	_apply()
+	tune.play()
+	title()
 	_test_options()
 
 
-# --- Menus ---------------------------------------------------------------
-
-func _panel(title: String, sub := "") -> VBoxContainer:
-	for c in menu.get_children():
-		menu.remove_child(c)
-		c.queue_free()
-	menu.show()
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.10, 0.07, 0.05, 0.90)
-	sb.border_color = Color(0.80, 0.58, 0.22)
-	sb.set_border_width_all(2)
-	sb.set_corner_radius_all(6)
-	sb.set_content_margin_all(26)
-	menu.add_theme_stylebox_override("panel", sb)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 10)
-	box.custom_minimum_size.x = 620
-	menu.add_child(box)
-	_label(box, title, 38, Hud.GOLD, true)
-	if sub != "":
-		_label(box, sub, 16, Color(0.9, 0.84, 0.74), true)
-	return box
+func sound(n: String) -> void:
+	blip.stream = load("res://assets/audio/%s.wav" % n)
+	blip.volume_db = -8
+	blip.play()
 
 
-func _label(box: Control, text: String, px: int, colour := Hud.INK, centre := false) -> void:
-	var l := Label.new()
-	l.text = text
-	l.add_theme_font_size_override("font_size", px)
-	l.add_theme_color_override("font_color", colour)
-	if centre:
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	box.add_child(l)
+func click() -> void:
+	sound("tap")
 
 
-func _button(box: Control, text: String, act: Callable) -> Button:
-	var b := Button.new()
-	b.text = text
-	b.custom_minimum_size.y = 40
-	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b.pressed.connect(act)
+func busy() -> bool:
+	return screen != null or scene != null
+
+
+# --- Screens ---------------------------------------------------------------
+
+func _clear() -> void:
+	if screen:
+		screen.queue_free()
+	screen = null
+
+
+func _screen(picture := "", dim := 0.35) -> Control:
+	_clear()
+	screen = Control.new()
+	screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.add_child(screen)
+	if picture != "":
+		var t := TextureRect.new()
+		t.texture = load("res://assets/scenes/%s.jpg" % picture)
+		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		t.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		screen.add_child(t)
+	var c := ColorRect.new()
+	c.color = Color(0.06, 0.02, 0.02, dim)
+	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	screen.add_child(c)
+	return screen
+
+
+func _box(head: String, wide := 620.0) -> VBoxContainer:
+	var mid := CenterContainer.new()
+	mid.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	screen.add_child(mid)
+	var p := Kit.panel(Kit.box("panel", 24, Vector4(34, 28, 34, 28), true))
+	p.custom_minimum_size.x = wide
+	mid.add_child(p)
+	var v := Kit.col(10)
+	p.add_child(v)
+	if head != "":
+		v.add_child(Kit.title(head, 32))
+	return v
+
+
+func _but(box: Control, text: String, f: Callable, tip := "", on := true) -> Button:
+	var b := Kit.button(text, func():
+		click()
+		f.call(), tip, on)
 	box.add_child(b)
 	return b
 
 
-func _choice(box: Control, name_: String, options: Array, now: int, act: Callable) -> void:
-	var row := HBoxContainer.new()
+func _pick(box: Control, head: String, names: Array, now: int, f: Callable, tips: Array = []) -> void:
+	var row := Kit.row(8)
 	box.add_child(row)
-	var l := Label.new()
-	l.text = name_
-	l.custom_minimum_size.x = 190
+	var l := Kit.label(head, 15, Kit.DIM)
+	l.custom_minimum_size.x = 110
 	row.add_child(l)
+	var flow := HFlowContainer.new()
+	flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	flow.add_theme_constant_override("h_separation", 6)
+	flow.add_theme_constant_override("v_separation", 6)
+	row.add_child(flow)
 	var group := ButtonGroup.new()
-	for i in options.size():
-		var b := _button(row, options[i], act.bind(i))
+	for i in names.size():
+		var b := _but(flow, names[i], f.bind(i), tips[i] if i < tips.size() else "")
 		b.toggle_mode = true
 		b.button_group = group
 		b.button_pressed = i == now
+		b.add_theme_color_override("font_pressed_color", Kit.GOLD)
 
 
-func _slider(box: Control, name_: String, now: float, low: float, high: float, act: Callable) -> void:
-	var row := HBoxContainer.new()
+func _slide(box: Control, head: String, now: float, low: float, high: float, f: Callable) -> void:
+	var row := Kit.row(8)
 	box.add_child(row)
-	var l := Label.new()
-	l.text = name_
-	l.custom_minimum_size.x = 190
+	var l := Kit.label(head, 15, Kit.DIM)
+	l.custom_minimum_size.x = 110
 	row.add_child(l)
 	var s := HSlider.new()
 	s.min_value = low
@@ -157,343 +167,329 @@ func _slider(box: Control, name_: String, now: float, low: float, high: float, a
 	s.step = 0.05
 	s.value = now
 	s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	s.custom_minimum_size.y = 28
-	s.value_changed.connect(act)
+	s.custom_minimum_size.y = 26
+	s.value_changed.connect(func(v):
+		f.call(v)
+		_save_settings())
 	row.add_child(s)
 
 
-func _title() -> void:
-	playing = false
-	get_tree().paused = false
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	drums.stop()
-	var box := _panel("TALWAR", "Combat test. Rough art, sword fighting only.")
-	_choice(box, "Fight", SIZES.map(func(s): return s[0]), size_pick, func(i): size_pick = i)
-	_choice(box, "Enemies", LEVELS.map(func(s): return s[0]), level, func(i): level = i)
-	_options(box)
-	_button(box, "FIGHT", start).grab_focus()
-	_button(box, "How to fight", _help)
-	_button(box, "Quit", func(): get_tree().quit())
+func title() -> void:
+	_end_battle()
+	if campaign:
+		campaign.queue_free()
+		campaign = null
+	var sc := _screen("title", 0.12)
+	var side := Kit.col(10)
+	side.set_anchors_and_offsets_preset(Control.PRESET_CENTER_LEFT)
+	side.offset_left = 90
+	side.offset_top = -210
+	side.custom_minimum_size.x = 330
+	sc.add_child(side)
+	var t := Kit.title("Talwar", 84)
+	t.add_theme_constant_override("outline_size", 14)
+	t.add_theme_color_override("font_outline_color", Color(0.12, 0.03, 0.02, 0.8))
+	side.add_child(t)
+	var sub := Kit.label("Hindustan, 1658. Four brothers want one throne.", 17, Kit.CREAM)
+	sub.add_theme_constant_override("outline_size", 8)
+	sub.add_theme_color_override("font_outline_color", Color(0.12, 0.03, 0.02, 0.8))
+	side.add_child(sub)
+	side.add_child(Kit.gap(0, 10))
+	if FileAccess.file_exists(SAVE):
+		_but(side, "Carry on", _load_game)
+	_but(side, "New campaign", _new_hero)
+	_but(side, "Practice fight", _practice)
+	_but(side, "How to play", _help.bind(title))
+	_but(side, "Settings", _settings.bind(title))
+	_but(side, "Quit", func(): get_tree().quit())
+	var v := Kit.label("Version %s" % ProjectSettings.get_setting("application/config/version"), 13, Kit.DIM)
+	v.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	v.offset_left = -130
+	v.offset_top = -34
+	sc.add_child(v)
 
 
-func _options(box: Control) -> void:
-	_choice(box, "Block direction", ["I choose it", "Automatic"], int(easy_block), func(i): easy_block = i == 1; _save_settings())
-	_choice(box, "Red warning arrow", ["Off", "On"], int(warnings), func(i): warnings = i == 1; _save_settings())
-	_slider(box, "Mouse speed", sensitivity, 0.2, 3.0, func(v): sensitivity = v; _save_settings())
-	_slider(box, "Sound", volume, 0.0, 1.0, func(v): volume = v; _apply_volume(); _save_settings())
+func _help(back: Callable) -> void:
+	_screen("title" if campaign == null and scene == null else "", 0.5)
+	var v := _box("How to play", 1060)
+	v.add_child(Kit.label(HOW, 15, Kit.CREAM, null, true))
+	v.add_child(Kit.title("Controls", 20))
+	v.add_child(Kit.label(CONTROLS, 14, Kit.CREAM, null, true))
+	_but(v, "Back", back)
 
 
-func _help() -> void:
-	var box := _panel("How to fight")
-	_label(box, CONTROLS, 17)
-	_button(box, "Back", _pause_menu if playing else _title).grab_focus()
-
-
-func _pause_menu() -> void:
-	get_tree().paused = true
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	var box := _panel("Paused")
-	_options(box)
-	_button(box, "Carry on", _resume).grab_focus()
-	_button(box, "How to fight", _help)
-	_button(box, "Start again", start)
-	_button(box, "Main menu", _title)
-
-
-func _resume() -> void:
-	menu.hide()
-	get_tree().paused = false
-	flick = Vector2.ZERO
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-
-
-func _finish() -> void:
-	over = true
-	var won := battle.winner() == 0
-	for v in views:
-		if v.f.alive():
-			v.cheer = true
-	hud.say("Victory!" if won else "Defeat", 3.0)
-	horn.play()
-
-
-func _result() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	var won := battle.winner() == 0
-	var me := battle.player
-	var box := _panel("Victory" if won else "Defeat", "%d of your side standing, %d of theirs." % [battle.count(0), battle.count(1)])
-	_label(box, "You: %d killed, %d blows landed, %d blocked, in %d seconds." % [me.kills, me.hits_landed, me.blocks_made, int(battle.time)], 18, Hud.INK, true)
-	_button(box, "Fight again", start).grab_focus()
-	_button(box, "Main menu", _title)
+func _settings(back: Callable) -> void:
+	_screen("title" if campaign == null and scene == null else "", 0.5)
+	var v := _box("Settings", 760)
+	_pick(v, "Blocking", ["By timing", "Automatic"], int(easy_block), func(i): easy_block = i == 1; _save_settings(), ["Click just before the blow lands", "Hold the right button and you'll block most blows"])
+	_pick(v, "Timing ring", ["Off", "On"], int(warnings), func(i): warnings = i == 1; _save_settings())
+	_pick(v, "Grass", ["None", "Some", "Plenty"], grass, func(i): grass = i; _save_settings(), ["Fastest", "", "Needs a graphics card"])
+	_pick(v, "Version", ["Full", "Janta (U/A)"], int(janta), func(i): janta = i == 1; _save_settings(), ["Nights in camp fade to black", "Leaves out lovers and nights in camp"])
+	_slide(v, "Mouse speed", sensitivity, 0.2, 3.0, func(x): sensitivity = x)
+	_slide(v, "Sound", volume, 0.0, 1.0, func(x): volume = x)
+	_slide(v, "Music", music, 0.0, 1.0, func(x): music = x)
+	_pick(v, "Screen", ["Window", "Full screen"], int(DisplayServer.window_get_mode() >= DisplayServer.WINDOW_MODE_FULLSCREEN), func(i): DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if i else DisplayServer.WINDOW_MODE_WINDOWED))
+	_but(v, "Back", back)
 
 
 func _load_settings() -> void:
 	var c := ConfigFile.new()
 	if c.load("user://settings.cfg") == OK:
-		easy_block = c.get_value("play", "easy_block", easy_block)
-		warnings = c.get_value("play", "warnings", warnings)
-		sensitivity = c.get_value("play", "sensitivity", sensitivity)
-		volume = c.get_value("play", "volume", volume)
+		for k in SETTINGS:
+			set(k, c.get_value("play", k, get(k)))
 
 
 func _save_settings() -> void:
 	var c := ConfigFile.new()
-	for k in ["easy_block", "warnings", "sensitivity", "volume"]:
+	for k in SETTINGS:
 		c.set_value("play", k, get(k))
 	c.save("user://settings.cfg")
+	_apply()
 
 
-func _apply_volume() -> void:
+func _apply() -> void:
 	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(volume, 0.0001)))
+	tune.volume_db = linear_to_db(maxf(music, 0.0001)) - 9
+	Field.grass_level = grass
 
 
-# --- The fight -----------------------------------------------------------
+# --- Practice --------------------------------------------------------------
 
-func start() -> void:
-	for v in views:
-		v.queue_free()
-	views.clear()
-	battle = Battle.new(randi())
-	battle.damage_to_player = LEVELS[level][2]
-	battle.line_up(SIZES[size_pick][1], SIZES[size_pick][2], LEVELS[level][1], true, 12.0 if size_pick == 0 else 34.0)
-	if bot:
-		battle.brains[battle.player.id] = Brain.new(battle.player, 5)
-	for f in battle.fighters:
-		var v := FighterView.new()
-		world.add_child(v)
-		v.setup(f)
-		views.append(v)
-	look = battle.player.yaw
-	tilt = -0.23
-	playing = true
-	over = false
-	over_for = 0.0
-	menu.hide()
-	get_tree().paused = false
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	hud.log_lines.clear()
-	hud.say("Defeat your opponent" if size_pick == 0 else "Charge!", 2.0)
-	horn.play()
-	drums.play()
-	_camera(1.0)
+func _practice() -> void:
+	_screen("akhara", 0.45)
+	var v := _box("Practice fight", 800)
+	_pick(v, "How many", SIZES.map(func(s): return s[0]), practice.size, func(i): practice.size = i)
+	_pick(v, "Against", LEVELS.map(func(s): return s[0]), practice.level, func(i): practice.level = i)
+	_pick(v, "Where", LANDS.map(func(s): return World.cap(s)), practice.land, func(i): practice.land = i)
+	_but(v, "Fight", start_practice)
+	_but(v, "Back", title)
 
 
-func _input(e: InputEvent) -> void:
-	if not playing or get_tree().paused:
+func start_practice() -> void:
+	var n: int = SIZES[practice.size][1]
+	var tier: int = practice.level + 1
+	var a: Array = []
+	var b: Array = []
+	for i in n:
+		b.append(World.soldier("afghan", tier))
+		if i:
+			a.append(World.soldier("rajput", 2))
+	_clear()
+	fight({mine = a, theirs = b, land = LANDS[practice.land], place = "", seed = randi() % 9999, title = "Beat him" if n == 1 else "Charge!",
+		hero = {kind = 2, hp = 100.0, sword = 3, turban = "c8262c", name = "You"}, harm = LEVELS[practice.level][2], colours = [Color("c8262c"), Color("2f6f5a")]}, _practice_over)
+
+
+func _practice_over(r: Dictionary) -> void:
+	_screen("c_return" if r.won else "ravines", 0.5)
+	var v := _box("You won" if r.won else "You lost", 560)
+	v.add_child(Kit.label("You brought down %d, blocked %d and timed %d of them perfectly, in %d seconds." % [r.kills, r.blocks, r.parries, int(r.time)], 16, Kit.CREAM, null, true))
+	_but(v, "Again", start_practice)
+	_but(v, "Change the fight", _practice)
+	_but(v, "Main menu", title)
+
+
+# --- A new life --------------------------------------------------------------
+
+func _new_hero() -> void:
+	hero = {name = "", sex = "m", age = 23, faith = "H", samaj = "rajputs", home = "delhi", past = "soldier", face = "-", wild = 1}
+	_creator()
+
+
+func _creator() -> void:
+	if name_box and is_instance_valid(name_box):
+		hero.name = name_box.text
+	_screen("village", 0.55)
+	var v := _box("Who are you?", 1180)
+	var row := Kit.row(26)
+	v.add_child(row)
+	var left := Kit.col(8)
+	left.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	row.add_child(left)
+	left.add_child(Kit.portrait("women/%s_t.jpg" % hero.face, 230, true) if hero.face != "-" else Crest.new().make(hero.name if hero.name != "" else "Sword", 230))
+	if hero.sex == "f":
+		_but(left, "Another face", func():
+			hero.face = FACES[(FACES.find(hero.face) + 1) % FACES.size()]
+			_creator())
+	else:
+		var n := Kit.label("Men's portraits are still being painted, so you carry a shield for now.", 12, Kit.DIM, null, true)
+		n.custom_minimum_size.x = 230
+		left.add_child(n)
+	var f := Kit.col(8)
+	f.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(f)
+	var nr := Kit.row(8)
+	f.add_child(nr)
+	var nl := Kit.label("Name", 15, Kit.DIM)
+	nl.custom_minimum_size.x = 110
+	nr.add_child(nl)
+	name_box = LineEdit.new()
+	name_box.max_length = 24
+	name_box.text = hero.name
+	name_box.placeholder_text = "Your name"
+	name_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	nr.add_child(name_box)
+	_pick(f, "You are", ["A man", "A woman"], int(hero.sex == "f"), func(i):
+		hero.sex = "f" if i else "m"
+		hero.face = FACES[0] if i else "-"
+		_creator())
+	_slide(f, "Age: %d" % hero.age, hero.age, 21, 30, func(x): hero.age = int(x))
+	var sl: HSlider = f.get_child(-1).get_child(1)
+	sl.step = 1
+	sl.value_changed.connect(func(x): f.get_child(2).get_child(0).text = "Age: %d" % int(x))
+	var fs: Array = FOLK.keys()
+	_pick(f, "Faith", fs.map(func(k): return World.FAITHS[k]), fs.find(hero.faith), func(i):
+		hero.faith = fs[i]
+		if not hero.samaj in FOLK[hero.faith]:
+			hero.samaj = FOLK[hero.faith][0]
+		_creator(), ["Any number of wives, of Hindu, Buddhist, Jain or Sikh families", "Up to four wives, of any faith", "Any number of wives, of Hindu, Buddhist, Jain or Sikh families", "Any number of wives, of Hindu, Buddhist, Jain or Sikh families", "One wife"])
+	var sm: Array = FOLK[hero.faith]
+	_pick(f, "People", sm.map(func(k): return World.data.samaj[k].name), sm.find(hero.samaj), func(i): hero.samaj = sm[i], sm.map(func(k): return World.data.samaj[k].text))
+	var homes: Array = World.data.cities.keys().filter(func(c): return World.data.cities[c].realm == "dara")
+	_pick(f, "Home", homes.map(func(c): return World.data.cities[c].name), homes.find(hero.home), func(i): hero.home = homes[i])
+	_pick(f, "Before this", PASTS.map(func(p): return p[1]), PASTS.map(func(p): return p[0]).find(hero.past), func(i): hero.past = PASTS[i][0], PASTS.map(func(p): return p[2]))
+	_pick(f, "The world is", ["Calm", "Normal", "Wild"], hero.wild, func(i): hero.wild = i, ["Fewer shocks, gentler blows", "", "More trouble, harder fights"])
+	var foot := Kit.row(8)
+	v.add_child(foot)
+	_but(foot, "Ride out", begin)
+	_but(foot, "Back", title)
+
+
+func begin() -> void:
+	if name_box and is_instance_valid(name_box):
+		hero.name = name_box.text.strip_edges()
+	if hero.name == "":
+		hero.name = "Veer" if hero.sex == "m" else "Chandni"
+	var w := World.new()
+	w.begin(hero)
+	_open(w)
+	campaign.city(hero.home)
+
+
+func _open(w: World) -> void:
+	_clear()
+	campaign = Campaign.new()
+	campaign.app = self
+	campaign.w = w
+	root.add_child(campaign)
+
+
+func _load_game() -> void:
+	var w := World.new()
+	if not w.restore(SAVE):
+		_screen("title", 0.5)
+		var v := _box("That save won't open", 560)
+		v.add_child(Kit.label("It comes from another version of the game, or the file's damaged. Your old file hasn't been touched.", 16, Kit.CREAM, null, true))
+		_but(v, "Back", title)
 		return
-	if e is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		var m: Vector2 = e.relative
-		look -= m.x * 0.0028 * sensitivity
-		tilt = clampf(tilt - m.y * 0.0024 * sensitivity, -0.9, 0.7)
-		flick += m
-		var me := battle.player
-		if me and me.alive() and me.state == Fighter.State.BLOCK and not easy_block and flick.length() > 14.0:
-			last_dir = Combat.direction_from_mouse(flick, last_dir)
-			me.block(last_dir)
+	_open(w)
+	if w.s.at != "":
+		campaign._back_home()
 
 
-func _unhandled_input(e: InputEvent) -> void:
-	if not playing:
+func pause_campaign() -> void:
+	if campaign == null or not campaign.fight.is_empty():
 		return
-	if e.is_action_pressed("ui_cancel") and not over:
-		if get_tree().paused:
-			_resume()
+	_screen("", 0.5)
+	var v := _box("Paused", 460)
+	_but(v, "Carry on", _clear)
+	_but(v, "Save", func():
+		var ok := campaign.w.save(SAVE)
+		_clear()
+		campaign.say("Saved." if ok else "Couldn't save. Is the disk full?", true))
+	_but(v, "How to play", _help.bind(pause_campaign))
+	_but(v, "Settings", _settings.bind(pause_campaign))
+	_but(v, "Save and leave", func():
+		if campaign.w.save(SAVE):
+			title())
+
+
+# --- Battles -----------------------------------------------------------------
+
+func fight(spec: Dictionary, then: Callable) -> void:
+	var wild: Array = WILD[campaign.w.s.wild if campaign else 1]
+	spec.harm = spec.get("harm", wild[0])
+	spec.warning = wild[1]
+	spec.skill = wild[2] if campaign else 0.0
+	after = then
+	scene = BattleScene.new()
+	scene.app = self
+	scene.spec = spec
+	scene.ended.connect(_fought)
+	if campaign:
+		campaign.hide()
+	tune.stop()
+	add_child(scene)
+
+
+func _fought(r: Dictionary) -> void:
+	_end_battle()
+	after.call(r)
+
+
+func _end_battle() -> void:
+	if scene:
+		scene.queue_free()
+		scene = null
+	_clear()
+	if campaign:
+		campaign.show()
+	if not tune.playing:
+		tune.play()
+
+
+func pause_battle() -> void:
+	scene.set_paused(true)
+	_screen("", 0.4)
+	var v := _box("Paused", 460)
+	_but(v, "Carry on", resume_battle)
+	_but(v, "Controls", _help.bind(pause_battle))
+	_but(v, "Settings", _settings.bind(pause_battle))
+	_but(v, "Sound the retreat" if campaign else "Give up", func(): scene.finish(true), "You leave the field. Some of the men won't.")
+
+
+func resume_battle() -> void:
+	_clear()
+	scene.set_paused(false)
+
+
+func _unhandled_key_input(e: InputEvent) -> void:
+	if e.pressed and e.keycode == KEY_ESCAPE and screen and (scene or campaign):
+		if scene:
+			resume_battle()
 		else:
-			_pause_menu()
+			_clear()
 		get_viewport().set_input_as_handled()
-		return
-	if get_tree().paused or battle.player == null or not battle.player.alive():
-		return
-	if e is InputEventKey and e.pressed and not e.echo and battle.fighters.size() > 2:
-		var o: int = {KEY_F1: Battle.Order.HOLD, KEY_F2: Battle.Order.FOLLOW, KEY_F3: Battle.Order.CHARGE}.get(e.keycode, -1)
-		if o >= 0:
-			battle.give(o)
-			hud.say(Battle.ORDER_NAMES[o] + "!", 1.2)
-			horn.play()
 
 
-func _physics_process(dt: float) -> void:
-	if not playing or get_tree().paused:
-		return
-	var me := battle.player
-	var wish := Vector2.ZERO
-	if not bot and me.alive():
-		wish = Vector2(float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A)),
-			float(Input.is_physical_key_pressed(KEY_W)) - float(Input.is_physical_key_pressed(KEY_S)))
-		_sword(me)
-		me.pitch = clampf(tilt + 0.23, -0.6, 0.6)
-	battle.step(dt, wish, look)
-	_show_events()
-	if not over and battle.winner() >= 0:
-		_finish()
-	if over:
-		var was := over_for
-		over_for += dt
-		if was < 3.2 and over_for >= 3.2:
-			_result()
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT and scene and scene.playing and not scene.paused and not bot:
+		pause_battle()
 
 
-var _left := false
-var _right := false
-var _want_attack := 0.0
-
-func _sword(me: Fighter) -> void:
-	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
-		return
-	var left := Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
-	var right := Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
-	_want_attack -= get_physics_process_delta_time()
-	if right:
-		if me.state != Fighter.State.BLOCK:
-			var d := last_dir
-			if easy_block:
-				var threat := battle.threat_to(me)
-				d = Combat.block_for(threat.dir) if threat else Combat.Dir.LEFT
-			else:
-				d = Combat.direction_from_mouse(flick, last_dir)
-			if me.block(d):
-				last_dir = d
-		elif easy_block:
-			var threat := battle.threat_to(me)
-			if threat:
-				me.block(Combat.block_for(threat.dir))
-	elif me.state == Fighter.State.BLOCK:
-		me.lower()
-	if left and not _left:
-		last_dir = Combat.direction_from_mouse(flick, last_dir)
-		_want_attack = 0.25   # a click slightly too early still counts
-	if _want_attack > 0.0 and not right and me.attack(last_dir):
-		_want_attack = 0.0
-	if not left and me.state == Fighter.State.DRAW:
-		me.release()
-	_left = left
-	_right = right
-
-
-func _show_events() -> void:
-	for e in battle.events:
-		var who: Fighter = e.who
-		var mine: bool = who.is_player or (e.has("on") and e.on.is_player)
-		match e.what:
-			"swing":
-				_sound("whoosh", who.pos + Vector3(0, 1.4, 0), -8.0 if who.is_player else -13.0)
-			"block":
-				_sound("clang", e.at, 2.0 if mine else -5.0)
-				_burst(e.at, Color(1.0, 0.80, 0.35), 10, 3.4, 0.022, true)
-				if mine:
-					shake = maxf(shake, 0.35)
-			"hit":
-				_sound("hit", e.at, 2.0 if mine else -5.0)
-				_burst(e.at, Color(0.42, 0.02, 0.01), 14, 2.4, 0.03, false)
-				views[e.on.id].on_hit(e.head)
-				if e.on.is_player:
-					hud.hurt = 1.0
-					shake = maxf(shake, 0.9)
-				elif who.is_player:
-					shake = maxf(shake, 0.3)
-					hud.add_log("%d damage, %s%s" % [int(e.amount), Combat.DIR_NAMES[who.dir], ", to the head" if e.head else ""], Hud.GOLD)
-				if e.dead:
-					_sound("fall", e.on.pos, -3.0)
-					if who.is_player:
-						hud.say("Enemy down", 0.9)
-					elif e.on.is_player:
-						hud.say("You have fallen", 2.5)
-	battle.events.clear()
-
-
-func _sound(n: String, at: Vector3, db: float) -> void:
-	var v := voices[next_voice]
-	next_voice = (next_voice + 1) % voices.size()
-	v.stream = sounds[n].pick_random()
-	v.pitch_scale = randf_range(0.92, 1.09)
-	v.volume_db = db
-	v.position = at
-	v.play()
-
-
-func _burst(at: Vector3, colour: Color, n: int, speed: float, size: float, glow: bool) -> void:
-	var p := CPUParticles3D.new()
-	p.one_shot = true
-	p.explosiveness = 1.0
-	p.amount = n
-	p.lifetime = 0.45
-	p.direction = Vector3.UP
-	p.spread = 85
-	p.initial_velocity_min = speed * 0.4
-	p.initial_velocity_max = speed
-	p.gravity = Vector3(0, -9, 0)
-	var m := SphereMesh.new()
-	m.radius = size
-	m.height = size * 2
-	m.radial_segments = 5
-	m.rings = 3
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = colour
-	if glow:
-		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.material = mat
-	p.mesh = m
-	world.add_child(p)
-	p.global_position = at
-	p.emitting = true
-	p.finished.connect(p.queue_free)
-
-
-func _process(dt: float) -> void:
-	flick = flick.lerp(Vector2.ZERO, 1.0 - exp(-dt * 7.0))
-	if not playing or get_tree().paused:
-		return
-	for v in views:
-		v.sync(dt, 1.0)
-		if v.step_due and v.position.distance_squared_to(cam.position) < 200.0:
-			_sound("step", v.position, -14.0 if v.f.is_player else -19.0)
-	_camera(dt)
-
-
-func _camera(dt: float) -> void:
-	var me := battle.player
-	if bot:
-		look = lerp_angle(look, me.yaw, 1.0 - exp(-dt * 5.0))
-	shake = move_toward(shake, 0.0, dt * 3.0)
-	var ahead := Vector3(sin(look) * cos(tilt), sin(tilt), cos(look) * cos(tilt))
-	var side := Vector3(-cos(look), 0, sin(look))
-	var up_by := 2.12 if me.alive() else 2.6
-	var back := 2.6 if me.alive() else 4.2
-	var at := me.pos + Vector3(0, up_by, 0) + side * 0.45 - ahead * back
-	at.y = maxf(at.y, 0.3)
-	at += Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)) * 0.035 * shake * shake
-	cam.position = cam.position.lerp(at, 1.0 - exp(-dt * 26.0))
-	cam.look_at(cam.position + ahead)
-	for v in views:   # nobody's back fills the screen
-		v.visible = v.f.is_player or cam.position.distance_squared_to(v.position + Vector3(0, 1.5, 0)) > 1.5
-
-
-# --- Testing from the command line: -- --bot --fight=1 --shots=folder ----
+# --- Testing: -- --bot --fight=1 --land=2 --shots=folder ---------------------
 
 func _test_options() -> void:
-	var args := OS.get_cmdline_user_args()
-	for a in args:
+	for a in OS.get_cmdline_user_args():
 		if a == "--bot":
 			bot = true
+		if a.begins_with("--land="):
+			practice.land = int(a.trim_prefix("--land="))
 		if a.begins_with("--fight="):
-			size_pick = int(a.trim_prefix("--fight="))
-			start.call_deferred()
-		if a == "--help-page":
-			_help()
+			practice.size = int(a.trim_prefix("--fight="))
+			start_practice.call_deferred()
 		if a.begins_with("--shots="):
 			_shots(a.trim_prefix("--shots="))
 
 
 func _shots(folder: String) -> void:
-	# Skips drawing between pictures. Needs --fixed-fps 60, and would have to go if the game used GPU particles.
-	for i in 18:
+	for i in 14:
 		RenderingServer.render_loop_enabled = false
 		var from := Time.get_ticks_usec()
-		for n in 40:
+		for n in 50:
 			await get_tree().process_frame
-		var each := (Time.get_ticks_usec() - from) / 40000.0
+		var each := (Time.get_ticks_usec() - from) / 50000.0
 		RenderingServer.render_loop_enabled = true
-		for n in 4:
+		for n in 3:
 			await RenderingServer.frame_post_draw
 		print("game logic %.1f ms a frame, %d draw calls, %d triangles" % [each, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)])
 		get_viewport().get_texture().get_image().save_png("%s/%02d.png" % [folder, i])

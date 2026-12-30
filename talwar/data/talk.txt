@@ -1,0 +1,98 @@
+# Things people ask you when you sit down with them. > what you say | what you're showing them you care about
+@ army
+: "If you had a thousand horsemen, where would you take them tomorrow?"
+> "Straight at the biggest army I could find." | battle
+> "Home. I'd let them plough." | peace
+> "Round the villages that've been squeezed twice this year, and I'd ask for the money back." | justice
+> "To market. Do you know what a horse costs?" | trade
+
+@ fool
+: "What's the most foolish thing you've ever kept a promise about?"
+> "I walked forty miles to give back a borrowed knife." | honour
+> "I promised a man I'd read his book. All of it." | learning
+> "I don't, if it's foolish." | lies
+> "I told a crowd that I'd ride into Agra backwards. They still sing about it." | fame
+
+@ river
+: "There's a boat, a storm and room for one more. A pandit, a trader and a thief are on the bank."
+> "The thief. The others will be missed, and someone'll come for them." | justice
+> "The pandit. He's got a library in his head." | learning
+> "The trader, and I'd ask what the seat was worth." | trade
+> "I'd get out, and that makes it two." | honour
+
+@ night
+: "Can't you sleep either?"
+> "I keep counting the ones who didn't come back." | peace
+> "I'm working out tomorrow's fight." | battle
+> "I was trying to remember a line of Kabir." | learning
+> "They were singing about me at the fire. I was listening to the words." | fame
+
+@ throne
+: "Four brothers, one throne. Who should have it?"
+> "Whichever of them has read the most." | learning
+> "Whichever of them wins. That's how you find out." | battle
+> "The one that the farmers would miss." | justice
+> "Whoever pays his debts. That leaves nobody." | trade
+
+@ gift
+: "Somebody's sent you a parrot that swears. What do you do with it?"
+> "Take it to court. We'd be famous in a week." | fame
+> "Let it go. It's got better places to swear." | peace
+> "Sell it to a man I don't like." | trade
+> "Teach it some Persian verses, and then see what it does with them." | learning
+
+@ mother
+: "What would your mother say, if she could see you now?"
+> "That I should've kept my word to be home by harvest." | honour
+> "Eat something. And who's that you're fighting?" | peace
+> "She'd ask who does the sweeping here, and what they're paid." | justice
+> "She'd be telling the neighbours." | fame
+
+@ wall
+: "Look at that fort. What do you see?"
+> "A way in. There, where the wall's been mended." | battle
+> "Eleven years of somebody else's back." | justice
+> "Good stone, badly priced." | trade
+> "The date over the gate's wrong. It's a hundred years older than that." | learning
+
+@ insult
+: "A man's called your grandfather a goat-thief, at dinner, in front of everyone."
+> "Outside, with swords, before the sweet." | honour
+> "He was one. They were very good goats." | peace
+> "I'd laugh. Then I'd have his bridge tax looked at." | lies
+> "I'd answer in verse, and it'd be all over the city by morning." | fame
+
+@ rich
+: "You find a chest of gold in a field. The farmer hasn't noticed."
+> "It's his field. I'd fetch him a spade." | justice
+> "I'd buy the field." | trade
+> "I'd say nothing, and dig at night." | lies
+> "I'd ask who buried it, and why he never came back." | learning
+
+@ grave
+: "What do you want on your stone?"
+> "Nothing. I'd like to be outlived by a mango tree." | peace
+> "'He came when he said that he would.'" | honour
+> "The names of my battles. They may need the back as well." | battle
+> "Something that makes people laugh, and then go and look me up." | fame
+
+@ rule
+: "If you could make one law, and it stuck?"
+> "Anyone may drink from any well." | justice
+> "No tolls between here and the sea." | trade
+> "Every village keeps a school, and nobody's turned away at the door." | learning
+> "No fighting before the harvest's in." | peace
+
+@ horse
+: "Why do you sit your horse like that?"
+> "So that I can turn in the saddle and cut behind me." | battle
+> "I was taught by a clerk, out of a book." | learning
+> "It looks well from a balcony." | fame
+> "She's got a sore shoulder. I'm trying to keep off it." | peace
+
+@ truth
+: "Shall I tell you what people say about you?"
+> "Yes, and who said it, and I'll thank them." | honour
+> "Only if it scans." | fame
+> "Tell me what they say about the price of salt." | trade
+> "I know what they say. I started most of it." | lies

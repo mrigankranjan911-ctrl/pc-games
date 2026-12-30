@@ -4,7 +4,7 @@ extends Control
 
 var game
 var hurt := 0.0
-var hurt_from := 0.0
+var parry_glow := 0.0
 var note := ""
 var note_left := 0.0
 var log_lines: Array[Dictionary] = []
@@ -40,6 +40,7 @@ func add_log(text: String, colour: Color) -> void:
 
 func _process(dt: float) -> void:
 	hurt = move_toward(hurt, 0.0, dt * 1.6)
+	parry_glow = move_toward(parry_glow, 0.0, dt * 2.5)
 	note_left -= dt
 	for l in log_lines:
 		l.left -= dt
@@ -62,6 +63,34 @@ func _arrow(centre: Vector2, d: int, far: float, big: float, colour: Color) -> v
 	draw_polyline(PackedVector2Array([pts[0], pts[1], pts[2], pts[0]]), Color(0, 0, 0, 0.6 * colour.a), 1.5, true)
 
 
+## The ring closes on the middle as a blow comes in. Block when it turns gold.
+func _ring(b: Battle, me: Fighter, mid: Vector2) -> void:
+	if me.state == Fighter.State.BLOCK:
+		var k := clampf(1.0 - me.t / Combat.GUARD_TIME, 0.0, 1.0)
+		draw_arc(mid, 26.0, -PI / 2.0, -PI / 2.0 + TAU * k, 40, Color(BLUE, 0.95), 4.0, true)
+		if k <= 0.0:
+			draw_arc(mid, 26.0, 0, TAU, 40, Color(0.6, 0.6, 0.6, 0.5), 2.0, true)
+	elif me.guard_rest > 0.0:
+		draw_arc(mid, 26.0, 0, TAU, 40, Color(0.6, 0.6, 0.6, 0.4), 2.0, true)
+	if parry_glow > 0.0:
+		draw_arc(mid, 26.0 + (1.0 - parry_glow) * 40.0, 0, TAU, 48, Color(1, 0.95, 0.7, parry_glow), 5.0, true)
+	if not game.warnings:
+		return
+	for f in b.fighters:
+		if f.team == me.team or not f.alive() or f.pos.distance_squared_to(me.pos) > 9.0 or absf(f.angle_to(me.pos)) > 0.8:
+			continue
+		var left := f.lands_in()
+		if left > 0.9 or left < -0.02:
+			continue
+		var now := left <= Combat.GUARD_TIME - 0.05
+		var perfect := left <= Combat.PARRY_TIME
+		draw_arc(mid, 26.0 + maxf(left, 0.0) * 150.0, 0, TAU, 48, Color(1, 1, 1, 0.95) if perfect else (Color(GOLD, 0.95) if now else Color(RED, 0.75)), 3.5, true)
+		var way := wrapf(me.angle_to(f.pos), -PI, PI)
+		if absf(way) > 1.0:    # somebody behind you
+			var p := mid + Vector2(sin(-way), -cos(way)) * 74.0
+			draw_circle(p, 8.0, Color(RED, 0.9))
+
+
 func _draw() -> void:
 	var b: Battle = game.battle
 	if b == null or not game.playing:
@@ -78,15 +107,9 @@ func _draw() -> void:
 			if (me.state == Fighter.State.DRAW or me.state == Fighter.State.SWING) and me.dir == d:
 				on = true
 				c = GOLD if me.state == Fighter.State.SWING or me.t >= Combat.WINDUP else Color(GOLD, 0.55)
-			elif me.state == Fighter.State.BLOCK and me.guard == d:
-				on = true
-				c = BLUE
 			_arrow(mid, d, 30, 17 if on else 9, c)
 		draw_circle(mid, 2.0, Color(1, 1, 1, 0.7))
-		if game.warnings:
-			var threat := b.threat_to(me)
-			if threat:
-				_arrow(mid, Combat.block_for(threat.dir), 62, 20, Color(RED, 0.95 if threat.state == Fighter.State.SWING else 0.65))
+		_ring(b, me, mid)
 		# Health
 		var w := 260.0
 		var at := Vector2(28, size.y - 48)
@@ -99,7 +122,7 @@ func _draw() -> void:
 	var theirs := b.count(1)
 	_text(Vector2(mid.x - 150, 38), str(mine), 26, FighterView.COLOURS[0].lightened(0.25), HORIZONTAL_ALIGNMENT_RIGHT, 130)
 	_text(Vector2(mid.x - 20, 36), "v", 18, INK, HORIZONTAL_ALIGNMENT_CENTER, 40)
-	_text(Vector2(mid.x + 20, 38), str(theirs), 26, FighterView.COLOURS[1].lightened(0.45), HORIZONTAL_ALIGNMENT_LEFT, 130)
+	_text(Vector2(mid.x + 20, 38), str(theirs), 26, FighterView.COLOURS[1].lightened(0.4), HORIZONTAL_ALIGNMENT_LEFT, 130)
 	if mine > 1 or b.fighters.size() > 2:
 		var line: String = "F1 Hold    F2 Follow    F3 Charge       Now: " + Battle.ORDER_NAMES[b.order]
 		_text(Vector2(size.x - 420, size.y - 32), line, 15, Color(INK, 0.85), HORIZONTAL_ALIGNMENT_RIGHT, 392)

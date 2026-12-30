@@ -1,200 +1,377 @@
 class_name Field
 extends Node3D
-## The battleground: dry plain, scrub, trees, low hills and evening light.
+## The battleground. Seven kinds of land, each with its own ground, grass, trees, light and weather.
+
+const SPAN := 240.0
+const CELLS := 121
+const LANDS := {
+	plains = {soil = Color(0.72, 0.55, 0.36), sod = Color(0.66, 0.70, 0.34), grass = 0.62, tall = 1.0, low = Color(0.10, 0.14, 0.04), high = Color(0.39, 0.41, 0.16), dry = Color(0.58, 0.50, 0.26),
+		trees = [["broad", 60], ["neem", 60], ["bush", 110]], leaf = Color(0.64, 0.64, 0.48), leaf2 = Color(0.84, 0.72, 0.43), rocks = 40, hills = 9.0, bumps = 0.7, sun = Color(1.0, 0.88, 0.70), sky = Color(0.25, 0.46, 0.74), haze = Color(0.90, 0.80, 0.66), fog = 0.0022},
+	desert = {soil = Color(1.02, 0.76, 0.47), sod = Color(0.94, 0.76, 0.48), grass = 0.34, tall = 0.9, low = Color(0.30, 0.24, 0.10), high = Color(0.57, 0.42, 0.24), dry = Color(0.69, 0.57, 0.34),
+		trees = [["babul", 54], ["bush", 70]], leaf = Color(0.67, 0.60, 0.41), leaf2 = Color(0.84, 0.68, 0.38), rocks = 60, hills = 15.0, bumps = 1.2, sun = Color(1.0, 0.90, 0.72), sky = Color(0.27, 0.50, 0.78), haze = Color(0.96, 0.83, 0.62), fog = 0.0030},
+	hills = {soil = Color(0.70, 0.52, 0.38), sod = Color(0.70, 0.64, 0.34), grass = 0.55, tall = 1.15, low = Color(0.16, 0.15, 0.05), high = Color(0.48, 0.39, 0.18), dry = Color(0.65, 0.52, 0.27),
+		trees = [["neem", 48], ["babul", 40], ["bush", 130]], leaf = Color(0.59, 0.57, 0.40), leaf2 = Color(0.84, 0.66, 0.36), rocks = 150, hills = 38.0, bumps = 1.5, sun = Color(1.0, 0.86, 0.66), sky = Color(0.26, 0.45, 0.72), haze = Color(0.88, 0.76, 0.62), fog = 0.0020},
+	forest = {soil = Color(0.52, 0.38, 0.26), sod = Color(0.48, 0.56, 0.27), grass = 0.72, tall = 1.3, low = Color(0.05, 0.09, 0.03), high = Color(0.25, 0.33, 0.12), dry = Color(0.43, 0.42, 0.20),
+		trees = [["sal", 210], ["broad", 60], ["bush", 170]], leaf = Color(0.50, 0.59, 0.40), leaf2 = Color(0.74, 0.71, 0.38), rocks = 50, hills = 22.0, bumps = 1.0, sun = Color(1.0, 0.93, 0.76), sky = Color(0.34, 0.54, 0.74), haze = Color(0.72, 0.78, 0.68), fog = 0.0048},
+	delta = {soil = Color(0.50, 0.42, 0.31), sod = Color(0.46, 0.62, 0.28), grass = 0.84, tall = 1.25, low = Color(0.05, 0.12, 0.03), high = Color(0.29, 0.44, 0.14), dry = Color(0.47, 0.52, 0.22),
+		trees = [["palm", 90], ["broad", 60], ["bush", 100]], leaf = Color(0.53, 0.66, 0.41), leaf2 = Color(0.76, 0.76, 0.41), rocks = 6, hills = 2.5, bumps = 0.4, sun = Color(1.0, 0.95, 0.84), sky = Color(0.42, 0.60, 0.76), haze = Color(0.80, 0.86, 0.84), fog = 0.0042},
+	coast = {soil = Color(0.98, 0.82, 0.60), sod = Color(0.68, 0.72, 0.40), grass = 0.46, tall = 1.0, low = Color(0.12, 0.18, 0.05), high = Color(0.39, 0.45, 0.19), dry = Color(0.62, 0.57, 0.31),
+		trees = [["palm", 130], ["bush", 90]], leaf = Color(0.62, 0.69, 0.44), leaf2 = Color(0.84, 0.76, 0.41), rocks = 22, hills = 4.0, bumps = 0.6, sun = Color(1.0, 0.94, 0.80), sky = Color(0.22, 0.52, 0.80), haze = Color(0.86, 0.88, 0.84), fog = 0.0022},
+	mountain = {soil = Color(0.74, 0.72, 0.72), sod = Color(0.98, 1.0, 1.04), grass = 0.22, tall = 0.8, low = Color(0.20, 0.20, 0.10), high = Color(0.48, 0.39, 0.27), dry = Color(0.60, 0.52, 0.36),
+		trees = [["deodar", 200], ["bush", 24]], leaf = Color(0.59, 0.64, 0.59), leaf2 = Color(0.80, 0.76, 0.59), rocks = 130, hills = 62.0, bumps = 1.4, sun = Color(1.0, 0.95, 0.90), sky = Color(0.20, 0.42, 0.74), haze = Color(0.84, 0.88, 0.94), fog = 0.0026},
+}
+const GROUND_SHADER := "
+shader_type spatial;
+render_mode diffuse_burley, specular_disabled;
+uniform sampler2D grassy : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D dirt : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D ground_mask : filter_linear_mipmap, repeat_enable;
+uniform vec3 soil : source_color;
+uniform vec3 sod : source_color;
+uniform float amount = 0.6;
+uniform float snow = 0.0;
+varying vec3 w;
+varying vec3 n;
+void vertex() { w = VERTEX; n = NORMAL; }
+void fragment() {
+	float mask = texture(ground_mask, w.xz / 47.0).r * 0.65 + texture(ground_mask, w.xz / 13.0 + 0.37).r * 0.35;
+	float far = smoothstep(25.0, 90.0, distance(w, CAMERA_POSITION_WORLD));
+	vec3 g = mix(texture(grassy, w.xz / 3.1).rgb, texture(grassy, w.xz / 17.0).rgb, 0.25 + far * 0.6);
+	vec3 d = mix(texture(dirt, w.xz / 3.7).rgb, texture(dirt, w.zx / 21.0).rgb, 0.3 + far * 0.55);
+	float k = smoothstep(1.0 - amount - 0.16, 1.0 - amount + 0.10, mask + (g.g - 0.45) * 0.35);
+	k *= smoothstep(0.62, 0.86, n.y);
+	vec3 sod_col = mix(g * sod * 0.95, vec3(0.40, 0.41, 0.42) * (0.75 + 0.6 * d.g), snow);
+	ALBEDO = mix(d * soil * 0.72, sod_col, k) * (0.86 + 0.28 * texture(ground_mask, w.xz / 90.0).r);
+	ROUGHNESS = 1.0;
+}"
+
+var land := "plains"
+var seed_ := 1526
+var place := ""                 ## "village" or "city" puts buildings behind the enemy
+var colours := [Color(0.85, 0.42, 0.06), Color(0.10, 0.30, 0.22)]
+var L: Dictionary
+var grass: ShaderMaterial
+var noise := FastNoiseLite.new()
+static var grass_level := 2     ## 0 off, 1 light, 2 full
+
+
+func height(x: float, z: float) -> float:
+	var r := sqrt(x * x + z * z)
+	var h: float = noise.get_noise_2d(x * 1.7, z * 1.7) * L.bumps * smoothstep(-10.0, 30.0, r)
+	var far := smoothstep(66.0, 210.0, r)
+	if far > 0.0:
+		h += (noise.get_noise_2d(x * 0.55 + 300.0, z * 0.55) * 0.5 + 0.5) * float(L.hills) * far * 1.6 + absf(noise.get_noise_2d(x * 1.1, z * 1.1 + 500.0)) * float(L.hills) * 0.5 * far
+	return h
+
 
 func _ready() -> void:
+	L = LANDS[land]
+	noise.seed = seed_
+	noise.frequency = 0.012
+	noise.fractal_octaves = 4
 	var rng := RandomNumberGenerator.new()
-	rng.seed = 1526
+	rng.seed = seed_
+	_light()
+	var mask := _mask()
+	_ground(mask)
+	_grass(mask)
+	for t in L.trees:
+		_plant(t[0], t[1], rng)
+	_rocks(rng)
+	for team in 2:
+		for i in 5:
+			_banner(Vector3((i - 2) * 9.0, 0, (-27.0 if team == 0 else 27.0)), colours[team])
+	if place == "city":
+		_wall(rng)
+	elif place == "village":
+		_huts(rng)
+
+
+func _light() -> void:
 	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-32, -128, 0)
-	sun.light_color = Color(1.0, 0.86, 0.66)
+	sun.rotation_degrees = Vector3(-36, -128, 0)
+	sun.light_color = L.sun
 	sun.light_energy = 1.0
 	sun.shadow_enabled = true
+	sun.shadow_opacity = 0.88
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
-	sun.directional_shadow_max_distance = 42.0
+	sun.directional_shadow_max_distance = 60.0
 	add_child(sun)
-	var sky_mat := ProceduralSkyMaterial.new()
-	sky_mat.sky_top_color = Color(0.28, 0.46, 0.68)
-	sky_mat.sky_horizon_color = Color(0.93, 0.78, 0.60)
-	sky_mat.ground_horizon_color = Color(0.80, 0.66, 0.50)
-	sky_mat.ground_bottom_color = Color(0.45, 0.36, 0.27)
-	sky_mat.sky_curve = 0.12
+	var sky := ProceduralSkyMaterial.new()
+	sky.sky_top_color = L.sky
+	sky.sky_horizon_color = L.haze
+	sky.ground_horizon_color = L.haze
+	sky.ground_bottom_color = (L.haze as Color).darkened(0.4)
+	sky.sky_curve = 0.13
 	var env := Environment.new()
 	env.background_mode = Environment.BG_SKY
 	env.sky = Sky.new()
-	env.sky.sky_material = sky_mat
+	env.sky.sky_material = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	env.ambient_light_energy = 0.42
+	env.ambient_light_energy = 0.5
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.fog_enabled = true
-	env.fog_light_color = Color(0.87, 0.74, 0.58)
-	env.fog_density = 0.0022
+	env.fog_light_color = (L.haze as Color).darkened(0.06)
+	env.fog_density = L.fog
 	env.fog_sky_affect = 0.0
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
 
-	var ground := MeshInstance3D.new()
-	var plane := PlaneMesh.new()
-	plane.size = Vector2(500, 500)
-	ground.mesh = plane
-	var gm := StandardMaterial3D.new()
-	gm.albedo_texture = _dirt()
-	gm.uv1_scale = Vector3(60, 60, 60)
-	gm.roughness = 1.0
-	gm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
-	ground.material_override = gm
-	add_child(ground)
 
-	_scatter(_tuft(), 1500, 4.0, 75.0, 0.6, 1.5, rng)
-	_scatter(_rock(), 90, 30.0, 95.0, 0.4, 1.8, rng)
-	for i in 34:
-		_tree(rng)
-	var hill := StandardMaterial3D.new()
-	hill.albedo_color = Color(0.36, 0.28, 0.20)
-	hill.roughness = 1.0
-	for i in 22:
-		var a := TAU * i / 22.0 + rng.randf_range(-0.1, 0.1)
-		var h := MeshInstance3D.new()
-		var s := SphereMesh.new()
-		s.radial_segments = 14
-		s.rings = 7
-		h.mesh = s
-		h.material_override = hill
-		h.scale = Vector3(rng.randf_range(50, 90), rng.randf_range(14, 40), rng.randf_range(40, 70))
-		h.position = Vector3(cos(a) * 205, -3, sin(a) * 205)
-		add_child(h)
-	for team in 2:
-		for i in 5:
-			_banner(Vector3((i - 2) * 9.0, 0, (-27.0 if team == 0 else 27.0)), FighterView.COLOURS[team])
-
-
-func _dirt() -> ImageTexture:
+## Where grass grows and where it doesn't. Shared by the ground and the grass, so they agree.
+func _mask() -> ImageTexture:
 	var n := FastNoiseLite.new()
-	n.seed = 4
-	n.frequency = 0.012
-	n.fractal_octaves = 5
-	var fine := FastNoiseLite.new()
-	fine.seed = 9
-	fine.frequency = 0.25
-	var im := Image.create(256, 256, true, Image.FORMAT_RGB8)
-	for y in 256:
-		for x in 256:
-			# Fold the noise so the tile has no seams.
-			var u := absf(x - 128.0)
-			var v := absf(y - 128.0)
-			var k := clampf(0.5 + n.get_noise_2d(u, v) * 0.9 + fine.get_noise_2d(x, y) * 0.13, 0.0, 1.0)
-			im.set_pixel(x, y, Color(0.25, 0.18, 0.11).lerp(Color(0.46, 0.35, 0.22), k).lerp(Color(0.24, 0.25, 0.10), clampf(0.42 - k, 0.0, 1.0) * 1.4))
-	im.generate_mipmaps()
-	return ImageTexture.create_from_image(im)
+	n.seed = seed_ + 5
+	n.frequency = 0.02
+	n.fractal_octaves = 4
+	return ImageTexture.create_from_image(n.get_seamless_image(256, 256))
 
 
-func _tuft() -> Mesh:
+func _ground(mask: Texture2D) -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for i in 7:
-		var a := TAU * i / 7.0
-		var out := Vector3(cos(a), 0, sin(a))
-		var side := Vector3(-out.z, 0, out.x) * 0.014
-		var base := out * 0.04
-		st.set_normal(Vector3.UP)
-		st.set_color(Color(0.38, 0.34, 0.15))
-		st.add_vertex(base - side)
-		st.add_vertex(base + side)
-		st.set_color(Color(0.74, 0.64, 0.34))
-		st.add_vertex(base + out * 0.12 + Vector3(0, 0.24 + 0.08 * (i % 3), 0))
-	var m := StandardMaterial3D.new()
-	m.vertex_color_use_as_albedo = true
-	m.vertex_color_is_srgb = true
-	m.cull_mode = BaseMaterial3D.CULL_DISABLED
-	m.roughness = 1.0
-	st.set_material(m)
-	return st.commit()
+	var around := 120
+	var radii: Array[float] = [0.0]
+	while radii[-1] < 430.0:
+		radii.append(radii[-1] + maxf(1.3, radii[-1] * 0.052))
+	for r in radii:
+		for a in around + 1:
+			var x := cos(TAU * a / around) * r
+			var z := sin(TAU * a / around) * r
+			st.add_vertex(Vector3(x, height(x, z), z))
+	for i in radii.size() - 1:
+		for a in around:
+			var p := i * (around + 1) + a
+			for q in [p, p + around + 1, p + around + 2, p, p + around + 2, p + 1]:
+				st.add_index(q)
+	st.generate_normals()
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	var m := ShaderMaterial.new()
+	m.shader = Shader.new()
+	m.shader.code = GROUND_SHADER
+	m.set_shader_parameter("grassy", load("res://assets/field/ground_grass.jpg"))
+	m.set_shader_parameter("dirt", load("res://assets/field/ground_dirt.jpg"))
+	m.set_shader_parameter("ground_mask", mask)
+	m.set_shader_parameter("soil", L.soil)
+	m.set_shader_parameter("sod", L.sod)
+	m.set_shader_parameter("amount", maxf(L.grass, 0.6 if land == "mountain" else 0.0))
+	m.set_shader_parameter("snow", 1.0 if land == "mountain" else 0.0)
+	mi.material_override = m
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(mi)
 
 
-func _rock() -> Mesh:
-	var s := SphereMesh.new()
-	s.radial_segments = 7
-	s.rings = 4
-	s.radius = 0.5
-	s.height = 0.7
-	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(0.50, 0.42, 0.34)
-	m.roughness = 1.0
-	s.material = m
-	return s
-
-
-func _scatter(mesh: Mesh, n: int, from: float, to: float, small: float, big: float, rng: RandomNumberGenerator) -> void:
+func _grass(mask: Texture2D) -> void:
+	if grass_level == 0:
+		return
+	var im := Image.create(CELLS, CELLS, false, Image.FORMAT_RF)
+	for y in CELLS:
+		for x in CELLS:
+			im.set_pixel(x, y, Color(height(((x + 0.5) / CELLS - 0.5) * SPAN, ((y + 0.5) / CELLS - 0.5) * SPAN), 0, 0))
+	grass = ShaderMaterial.new()
+	grass.shader = Shader.new()
+	grass.shader.code = Flora.GRASS_SHADER
+	grass.set_shader_parameter("ground_h", ImageTexture.create_from_image(im))
+	grass.set_shader_parameter("ground_mask", mask)
+	grass.set_shader_parameter("h_span", SPAN)
+	grass.set_shader_parameter("amount", L.grass)
+	for k in ["tall", "low", "high", "dry"]:
+		grass.set_shader_parameter(k, L[k])
+	var span := 46.0 if grass_level == 2 else 34.0
+	grass.set_shader_parameter("span", span)
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.mesh = mesh
-	mm.instance_count = n
-	for i in n:
-		var a := rng.randf() * TAU
-		var r := sqrt(rng.randf_range(from * from, to * to))
-		var s := rng.randf_range(small, big)
-		mm.set_instance_transform(i, Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s, s)), Vector3(cos(a) * r, 0, sin(a) * r)))
+	mm.mesh = Flora.grass_clump()
+	mm.instance_count = 21000 if grass_level == 2 else 7000
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 3
+	for i in mm.instance_count:
+		mm.set_instance_transform(i, Transform3D(Basis(Vector3.UP, rng.randf() * TAU), Vector3(rng.randf() * span, 0, rng.randf() * span)))
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = mm
+	node.material_override = grass
+	node.custom_aabb = AABB(Vector3(-300, -20, -300), Vector3(600, 80, 600))
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(node)
 
 
-func _tree(rng: RandomNumberGenerator) -> void:
-	var a := rng.randf() * TAU
-	var r := rng.randf_range(66, 110)
-	var root := Node3D.new()
-	root.position = Vector3(cos(a) * r, 0, sin(a) * r)
-	root.scale = Vector3.ONE * rng.randf_range(0.8, 1.5)
-	add_child(root)
-	var bark := StandardMaterial3D.new()
-	bark.albedo_color = Color(0.30, 0.21, 0.14)
-	var leaf := StandardMaterial3D.new()
-	leaf.albedo_color = Color(0.12, 0.19, 0.06).lerp(Color(0.22, 0.24, 0.09), rng.randf())
-	leaf.roughness = 1.0
-	var trunk := MeshInstance3D.new()
-	var c := CylinderMesh.new()
-	c.top_radius = 0.16
-	c.bottom_radius = 0.32
-	c.height = 3.4
-	c.radial_segments = 7
-	trunk.mesh = c
-	trunk.position.y = 1.7
-	trunk.material_override = bark
-	root.add_child(trunk)
-	for i in 6:
-		var b := MeshInstance3D.new()
-		var s := SphereMesh.new()
-		s.radial_segments = 9
-		s.rings = 5
-		b.mesh = s
-		b.material_override = leaf
-		b.scale = Vector3(rng.randf_range(2.2, 3.6), rng.randf_range(1.3, 2.0), rng.randf_range(2.2, 3.6))
-		b.position = Vector3(rng.randf_range(-1.6, 1.6), rng.randf_range(3.4, 4.8), rng.randf_range(-1.6, 1.6))
-		root.add_child(b)
+func _process(_dt: float) -> void:
+	var cam := get_viewport().get_camera_3d()
+	if cam and grass:
+		var ahead := -cam.global_basis.z
+		grass.set_shader_parameter("eye", cam.global_position + Vector3(ahead.x, 0, ahead.z).normalized() * 13.0)
+
+
+func _spread(meshes: Array, n: int, from: float, to: float, small: float, big: float, rng: RandomNumberGenerator, shadow: bool, clump := 0.0, sink := 0.0) -> void:
+	var mms: Array[MultiMesh] = []
+	for m: Mesh in meshes:
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = m
+		mm.instance_count = ceili(float(n) / meshes.size())
+		mms.append(mm)
+	var centre := Vector2.ZERO
+	for i in mms.size() * mms[0].instance_count:
+		var p := Vector2.ZERO
+		for attempt in 12:
+			if clump > 0.0 and i % 5 and centre != Vector2.ZERO:
+				p = centre + Vector2(rng.randfn(), rng.randfn()) * clump
+			else:
+				p = Vector2.from_angle(rng.randf() * TAU) * sqrt(rng.randf_range(from * from, to * to))
+				centre = p
+			if p.length() > from and not (place != "" and p.y > 20.0 and p.y < 110.0 and absf(p.x) < 75.0):
+				break
+		var s := rng.randf_range(small, big)
+		mms[i % mms.size()].set_instance_transform(i / mms.size(), Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s * rng.randf_range(0.9, 1.12), s)), Vector3(p.x, height(p.x, p.y) - sink * s, p.y)))
+	for mm in mms:
+		var node := MultiMeshInstance3D.new()
+		node.multimesh = mm
+		if not shadow:
+			node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(node)
+
+
+func _plant(kind: String, n: int, rng: RandomNumberGenerator) -> void:
+	var pic: String = {broad = "leaf_broad", sal = "leaf_broad", bush = "leaf_fine", neem = "leaf_fine", babul = "leaf_fine", palm = "frond", deodar = "needles"}[kind]
+	var mat := Flora.leaf_material(pic, L.leaf, L.leaf2, 0.05 if kind == "bush" else 0.13)
+	var meshes: Array = []
+	for i in 3:
+		var m := Flora.tree(kind, seed_ + i * 17 + kind.length())
+		m.surface_set_material(1, mat)
+		meshes.append(m)
+	if kind == "bush":
+		_spread(meshes, n, 24.0, 120.0, 0.7, 1.7, rng, false, 5.0)
+	else:
+		_spread(meshes, n, 50.0 if land == "forest" else 61.0, 165.0, 0.8, 1.35, rng, true, 11.0)
+
+
+func _rocks(rng: RandomNumberGenerator) -> void:
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = load("res://assets/field/ground_dirt.jpg")
+	m.albedo_color = Color(0.95, 0.88, 0.80) if land != "desert" else Color(1.0, 0.82, 0.62)
+	m.roughness = 1.0
+	var meshes: Array = []
+	for i in 3:
+		var r := Flora.rock(i + 2)
+		r.surface_set_material(0, m)
+		meshes.append(r)
+	_spread(meshes, L.rocks, 26.0, 130.0, 0.4, 2.6, rng, true, 4.0, 0.12)
+
+
+func _material(c: Color, pic := "ground_dirt.jpg", scale_ := 0.4) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = load("res://assets/field/" + pic)
+	m.albedo_color = c
+	m.uv1_triplanar = true
+	m.uv1_scale = Vector3.ONE * scale_
+	m.roughness = 1.0
+	return m
+
+
+func _solid(mesh: Mesh, m: Material, at: Vector3, turn := 0.0) -> void:
+	var n := MeshInstance3D.new()
+	n.mesh = mesh
+	n.material_override = m
+	n.position = at
+	n.rotation.y = turn
+	add_child(n)
+
+
+func _box(size: Vector3) -> BoxMesh:
+	var b := BoxMesh.new()
+	b.size = size
+	return b
+
+
+## A city wall with towers, a pointed gate and domes showing over the top.
+func _wall(rng: RandomNumberGenerator) -> void:
+	var stone := _material(Color(0.95, 0.50, 0.36) if land in ["plains", "desert"] else Color(0.80, 0.68, 0.55))
+	var pale := _material(Color(1.25, 1.17, 1.05))
+	var dark := StandardMaterial3D.new()
+	dark.albedo_color = Color(0.10, 0.06, 0.04)
+	var z := 64.0
+	_solid(_box(Vector3(150, 11, 3)), stone, Vector3(0, 4.0, z))
+	var merlon := _box(Vector3(1.5, 1.5, 0.8))
+	for i in 50:
+		_solid(merlon, stone, Vector3(-73.5 + i * 3.0, 10.2, z - 1.0))
+	for x in [-72, -36, -9, 9, 36, 72]:
+		var c := CylinderMesh.new()
+		c.top_radius = 4.0
+		c.bottom_radius = 4.8
+		c.height = 16.0
+		_solid(c, stone, Vector3(x, 6.5, z - 1.0))
+		var d := SphereMesh.new()
+		d.radius = 3.4
+		d.height = 5.6
+		d.is_hemisphere = true
+		_solid(d, pale, Vector3(x, 14.4, z - 1.0))
+	_solid(_box(Vector3(6.0, 6.5, 0.6)), dark, Vector3(0, 3.0, z - 1.6))
+	var arch := CylinderMesh.new()
+	arch.top_radius = 3.0
+	arch.bottom_radius = 3.0
+	arch.height = 0.6
+	var n := MeshInstance3D.new()
+	n.mesh = arch
+	n.material_override = dark
+	n.position = Vector3(0, 6.2, z - 1.6)
+	n.rotation.x = PI / 2.0
+	add_child(n)
+	for i in 9:
+		var r := rng.randf_range(4.0, 9.0)
+		var x := rng.randf_range(-65, 65)
+		var back := z + rng.randf_range(16, 45)
+		var h := rng.randf_range(9, 17)
+		_solid(_box(Vector3(r * 2.2, h * 2.0, r * 2.2)), pale if i % 2 else stone, Vector3(x, 0, back))
+		var d := SphereMesh.new()
+		d.radius = r
+		d.height = r * 2.1
+		_solid(d, pale, Vector3(x, h + r * 0.4, back))
+		var spike := CylinderMesh.new()
+		spike.top_radius = 0.02
+		spike.bottom_radius = 0.3
+		spike.height = 3.0
+		_solid(spike, dark, Vector3(x, h + r * 1.4 + 1.4, back))
+
+
+func _huts(rng: RandomNumberGenerator) -> void:
+	var mud := _material(Color(1.15, 0.85, 0.62))
+	var thatch := _material(Color(1.0, 0.86, 0.52), "ground_grass.jpg", 0.6)
+	var door := StandardMaterial3D.new()
+	door.albedo_color = Color(0.13, 0.08, 0.05)
+	for i in 16:
+		var x := (i % 8 - 3.5) * 13.0 + rng.randf_range(-3, 3)
+		var z := 62.0 + (i / 8) * 13.0 + rng.randf_range(-3, 3)
+		var turn := rng.randf_range(-0.4, 0.4)
+		var size := Vector3(rng.randf_range(4.5, 7.0), 2.6, rng.randf_range(4.0, 5.0))
+		var y := height(x, z)
+		_solid(_box(size + Vector3(0, 1.0, 0)), mud, Vector3(x, y + 0.8, z), turn)
+		var roof := PrismMesh.new()
+		roof.size = Vector3(size.z + 1.6, 2.0, size.x + 1.2)
+		_solid(roof, thatch, Vector3(x, y + 3.5, z), turn + PI / 2.0)
+		_solid(_box(Vector3(1.0, 1.8, 0.1)), door, Vector3(x, y + 0.9, z) + Vector3(0, 0, -size.z / 2.0 - 0.03).rotated(Vector3.UP, turn), turn)
 
 
 func _banner(at: Vector3, colour: Color) -> void:
-	var pole := MeshInstance3D.new()
-	var c := CylinderMesh.new()
-	c.top_radius = 0.03
-	c.bottom_radius = 0.04
-	c.height = 5.0
-	pole.mesh = c
-	pole.position = at + Vector3(0, 2.5, 0)
+	at.y = height(at.x, at.z)
+	var pole := CylinderMesh.new()
+	pole.top_radius = 0.03
+	pole.bottom_radius = 0.045
+	pole.height = 5.4
 	var wood := StandardMaterial3D.new()
 	wood.albedo_color = Color(0.32, 0.22, 0.13)
-	pole.material_override = wood
-	add_child(pole)
+	_solid(pole, wood, at + Vector3(0, 2.6, 0))
 	var flag := MeshInstance3D.new()
-	var p := PrismMesh.new()
-	p.size = Vector3(1.3, 1.8, 0.03)
-	p.left_to_right = 0.5
+	var p := PlaneMesh.new()
+	p.size = Vector2(1.9, 1.3)
+	p.subdivide_width = 8
+	p.orientation = PlaneMesh.FACE_Z
 	flag.mesh = p
-	var cloth := StandardMaterial3D.new()
-	cloth.albedo_color = colour
-	flag.material_override = cloth
-	flag.position = at + Vector3(0.92, 4.2, 0)
-	flag.rotation.z = -PI / 2.0
+	var m := ShaderMaterial.new()
+	m.shader = Shader.new()
+	m.shader.code = "shader_type spatial; render_mode cull_disabled; uniform vec3 c : source_color; void vertex() { float k = VERTEX.x + 0.95; VERTEX.z += sin(TIME * 5.0 - k * 3.2 + MODEL_MATRIX[3].x) * 0.16 * k; VERTEX.y *= 1.0 - k * 0.42; } void fragment() { ALBEDO = c; ROUGHNESS = 0.9; }"
+	m.set_shader_parameter("c", colour)
+	flag.material_override = m
+	flag.position = at + Vector3(0.97, 4.6, 0)
 	add_child(flag)

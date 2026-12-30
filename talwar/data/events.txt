@@ -1,0 +1,119 @@
+@ holyman any
+: A fakir's sitting in the middle of the road. He won't move for you, or for the bullocks.
+> Sit down with him | You share a mango and some silence. The men look better rested than they have in weeks. | morale 8, deed learning 1
+> Go round him | It takes an hour. He waves. |
+> Move him | He's lighter than he looks. Nobody in the line's talking to you now. | morale -10, deed cruelty 1
+
+@ well plains,desert,hills
+: The village lets your men drink at the well. Then the drummer's boy walks up with his pot, and an old man picks up a stick.
+> Take the boy's pot and fill it yourself | You drink from it after him. Nobody says anything, and it's the loudest thing you've heard all month. | samaj outside 8, samaj brahmins -5, deed justice 2
+> Pay the old man to look away | He looks away for four rupees. It's always been a question of the price. | money -4, samaj outside 3
+> Keep riding | The boy walks two miles to the river. He knows the way. | samaj outside -4
+
+@ wedding plains,desert,delta
+: A wedding party's got the road blocked. The groom's horse has sat down.
+> Lend them yours | You arrive at a wedding on foot, and it's the best entrance of the night. | renown 4, morale 6, food 6
+> Help lift the horse | It bites your captain. Everyone agrees that it's lucky. | morale 6
+> Push through | Someone's aunt says something about your mother. It's very well put. | morale -4, renown -1
+
+@ deserter any
+: Your guards catch a boy going over the fence with his bedding. He's very young, and he misses his dog.
+> Send him home with a week's pay | Two other men had their bedding rolled. They unroll it. | money -6, morale 6, deed honour 1
+> Put him back in line | He stays. He sleeps near the fence. | morale -2
+> Flog him in front of the men | It's quiet afterwards. Three more go that night, and they're better at it. | men -3, deed cruelty 2, morale -6
+
+@ salt desert,coast
+: A Banjara's cart has a broken axle, and four sacks of salt are leaking in the sun.
+> Lend him your carpenter | He pays in salt. They always remember an axle. | samaj banjaras 6, goods salt 1
+> Buy the salt cheap | You both know what you're doing. | money -30, goods salt 3, samaj banjaras -3
+> Wish him luck | He wishes you a broken axle, in three languages. |
+
+@ tigress forest,hills
+: Something's taken a bullock in the night, and left the head facing your tent.
+> Go after it with spears | You get the tiger. You nearly don't. | renown 8, deed battle 2, men -1
+> Double the fires | Nobody sleeps, and nobody's eaten. | morale -4
+> Tie out a goat and leave early | The goat's got a very bad opinion of you. | goods grain -1
+
+@ letter any
+: A runner's dying of fever by the road. He has a sealed letter in his turban, and he asks you to carry it on.
+> Carry it unopened | The man it's for reads it twice, and gives you his ring. | renown 3, money 80, deed honour 2
+> Open it | It's a price list. You've broken a dead man's word for a price list. | deed honour -2, deed trade 1
+> Leave it with him | He holds on to it. |
+
+@ dice any
+: Your men are playing dice with some mercenaries from the next camp, and they've started losing their boots.
+> Play for them | The dice are loaded. So are yours. | money 45, morale 6
+> Stop the game | You save the boots, and lose the evening. | morale -3
+> Let them learn | They learn. There's a lot of barefoot marching to think about it in. | morale -6
+
+@ singers any
+: Two singers, a Muslim and a Hindu, ask to camp with you. One's songs are about God, and so are the other's, and neither will say whose.
+> Give them the best place by the fire | An old soldier who's never cried cries. | morale 10, deed learning 1
+> Ask for something livelier | They know a song about a governor and a goat. | morale 7
+> Send them on | You can hear them from the next field all night. | morale -2
+
+@ toll hills,mountain,desert
+: Forty men with matchlocks are asking for a small gift, for keeping the road safe from people like themselves.
+> Pay them | It's cheaper than bandages. | money -35
+> Laugh, and draw your sword | They laugh too, and go. One of them comes back to ask if you're hiring. | renown 3, men 1, deed battle 1
+> Ask who their chief is | You know his cousin. Everyone does. You all have tea. | samaj afghans 4
+
+@ flood delta,coast
+: The river's come over the bank in the night. There's a family on a roof, and your grain's in the wrong cart.
+> Go for the roof | You get all five, and the grandmother's hen. | goods grain -2, goods rice -2, renown 6, deed justice 1, morale 5
+> Go for the grain | It's dry. So's the talk at supper. | morale -7, deed cruelty 1
+> Do both, with a rope | You lose half of each. Nobody dies. | goods grain -1, renown 3
+
+@ clerk any
+: A revenue clerk's hiding behind your tents. There are eleven farmers coming up the road, with the eleventh carrying a rope.
+> Hand him his own ledger and make him read it to them | It takes an hour. By the end he's crossing things out himself. | samaj jats 6, samaj kayasths -2, deed justice 2
+> Hide him | He's very grateful. He writes down your name, which worries you. | samaj kayasths 6, samaj jats -5
+> Point | It's a short chase. | samaj jats 4, samaj kayasths -6, deed cruelty 1
+
+@ horse plains,desert,hills
+: A dealer wants to sell you a grey mare. She's beautiful, and he keeps standing in front of her left side.
+> Look at her left side | It's the wrong mare's brand, painted over. He gives you a very good price for your silence. | money 40, deed trade 1
+> Buy her | She's blind on the left, and she's never once been frightened. The men name her Vizier. | money -60, morale 6
+> Move on | He finds somebody with a bigger hat. |
+
+@ sick any
+: There's fever at the back of the line. The physician says two days' rest. The captain says that he's heard that before.
+> Rest two days | The river, the shade, and nobody dies. | wait 2, morale 6
+> March, and carry them | Two don't make it. | men -2, morale -5
+> Leave them at the village | The village takes them in. That says something about the village. | men -3, money -10
+
+@ shrine any
+: There's a saint's tomb by the road, with threads tied to the screen by people of every faith there is.
+> Tie one | You don't tell anyone what you asked for. | morale 5
+> Pay for the roof to be mended | The keeper's been asking for eleven years. | money -50, samaj sayyids 4, samaj artisans 4, renown 3
+> Ride by | |
+
+@ comet any
+: There's a light in the sky with a tail on it. Half of the camp says it's for one prince, and half says that it's for another.
+> Say that it's for them | It's a good answer. They sing it all the way down the road. | morale 9
+> Ask the learned man to explain it | He does. It's a stone, he thinks. Everyone's a bit disappointed. | deed learning 2, morale -2
+> Take bets | It leaves on Thursday. You'd said Thursday. | money 30
+
+@ smith any
+: A smith's made a new sort of sword-hilt, and he wants a soldier with a name to carry it.
+> Carry it | It's a very good hilt. | renown 3, samaj artisans 4
+> Order twenty | Nobody's ever ordered twenty. He sits down. | money -80, samaj artisans 8, morale 6
+> Tell him it's crooked | It is, by a hair. He goes home and makes it again, and he hates you, and it's perfect. | deed learning 1
+
+@ boundary plains,delta
+: Two headmen want you to say where the boundary is. Each has brought a grandfather who remembers it.
+> Walk the line with both grandfathers | They stop at the same tree, and argue about who planted it. | renown 4, deed justice 2, samaj jats 3
+> Toss a coin | It's quick, and nobody can say it was bought. | renown 1
+> Ask each one what it's worth to him | It's worth nine rupees and a goat. | money 9, deed trade 1, deed honour -1
+
+@ sutra any
+: A Brahmin and a leatherworker's son are both asking to teach your drummer boys to read. The Brahmin won't sit in the same tent.
+> Hire the leatherworker's son | By the new moon they can all write a rude word, and spell it right. | samaj outside 7, samaj brahmins -4, deed learning 2, money -10
+> Hire the Brahmin | He's strict and good. Two of the drummer boys sit outside, and listen through the cloth. | samaj brahmins 6, samaj outside -4, deed learning 1, money -10
+> Two tents, one book | They pass it back and forth. By the third day they're arguing about a comma. | samaj outside 3, samaj brahmins 1, deed learning 2, money -20
+
+@ exiles any
+: Thirty people are walking the other way with everything they own. An army came through. They don't know whose.
+> Feed them | They eat like people who've stopped expecting to. | goods grain -2, morale 5, deed justice 1, renown 3
+> Take the ones who can fight | Six step forward. One of them's holding a rolling pin, and you believe her. | men 6
+> Ask which way the army went | They all point in different directions. | 

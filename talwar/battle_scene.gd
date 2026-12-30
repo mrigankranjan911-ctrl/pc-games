@@ -1,0 +1,339 @@
+class_name BattleScene
+extends Node3D
+## One battle on the field: camera, controls, sound and pictures around the Battle rules.
+## spec: {mine: [men], theirs: [men], hero: {}, land, place, seed, colours: [2], title, harm, warning, skill}
+
+signal ended(result: Dictionary)
+
+var app
+var spec := {}
+var battle: Battle
+var views: Array[FighterView] = []
+var field: Field
+var playing := false
+var paused := false
+var over := false
+var over_for := 0.0
+var done := false
+var ground := 0.0
+
+var easy_block: bool:
+	get: return app.easy_block
+var warnings: bool:
+	get: return app.warnings
+var sensitivity: float:
+	get: return app.sensitivity
+var bot: bool:
+	get: return app.bot
+
+var cam := Camera3D.new()
+var look := 0.0
+var tilt := -0.23
+var shake := 0.0
+var flick := Vector2.ZERO
+var last_dir := Combat.Dir.RIGHT
+var hud := Hud.new()
+var layer := CanvasLayer.new()
+var sounds := {}
+var voices: Array[AudioStreamPlayer3D] = []
+var next_voice := 0
+var drums := AudioStreamPlayer.new()
+var horn := AudioStreamPlayer.new()
+var world := Node3D.new()
+
+
+func _ready() -> void:
+	field = Field.new()
+	field.land = spec.get("land", "plains")
+	field.place = spec.get("place", "")
+	field.seed_ = spec.get("seed", 1526)
+	field.colours = spec.get("colours", FighterView.COLOURS)
+	FighterView.COLOURS = field.colours
+	add_child(field)
+	add_child(world)
+	add_child(cam)
+	cam.fov = 68
+	cam.near = 0.08
+	cam.far = 460
+	cam.current = true
+	add_child(layer)
+	hud.game = self
+	layer.add_child(hud)
+	for n in ["clang", "hit", "whoosh", "step"]:
+		sounds[n] = range(3).map(func(i): return load("res://assets/sounds/%s%d.wav" % [n, i]))
+	sounds.fall = [load("res://assets/sounds/fall.wav")]
+	for i in 24:
+		var v := AudioStreamPlayer3D.new()
+		v.unit_size = 5.0
+		v.max_distance = 60.0
+		add_child(v)
+		voices.append(v)
+	var loop: AudioStreamWAV = load("res://assets/sounds/drums.wav")
+	loop.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	loop.loop_end = int(loop.get_length() * loop.mix_rate)
+	drums.stream = loop
+	drums.volume_db = -15
+	add_child(drums)
+	horn.stream = load("res://assets/sounds/horn.wav")
+	horn.volume_db = -9
+	add_child(horn)
+
+	battle = Battle.new(spec.get("seed", randi()))
+	battle.damage_to_player = spec.get("harm", 0.85)
+	battle.warning = spec.get("warning", 0.30)
+	battle.level_skill = spec.get("skill", 0.0)
+	battle.line_up_from(spec.mine, spec.theirs, spec.hero, 12.0 if spec.mine.size() + spec.theirs.size() < 4 else 40.0)
+	if bot:
+		battle.brains[battle.player.id] = Brain.new(battle.player, 5)
+	for f in battle.fighters:
+		_view(f)
+	look = battle.player.yaw
+	playing = true
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	hud.say(spec.get("title", "Charge!"), 2.5)
+	horn.play()
+	drums.play()
+	_camera(1.0)
+
+
+func _view(f: Fighter) -> void:
+	var v := FighterView.new()
+	world.add_child(v)
+	v.setup(f)
+	views.append(v)
+
+
+func _exit_tree() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+func _finish() -> void:
+	over = true
+	var won := battle.winner() == 0
+	for v in views:
+		if v.f.alive():
+			v.cheer = true
+	hud.say("Victory!" if won else "Defeat", 3.0)
+	horn.play()
+
+
+## Counts up who fell. fled: the player gave the order to run.
+func finish(fled: bool) -> void:
+	if done:
+		return
+	done = true
+	playing = false
+	var fallen := {}
+	var comps: Array = []
+	for f in battle.fighters:
+		if f.team == 0 and not f.is_player and (not f.alive() or (fled and randf() < 0.3)):
+			if f.troop >= 0:
+				fallen[f.troop] = fallen.get(f.troop, 0) + 1
+			elif f.look.has("comp"):
+				comps.append(f.look.comp)
+	var me := battle.player
+	ended.emit({won = battle.winner() == 0 and not fled, fled = fled, fallen = fallen, comps = comps, kills = me.kills, blocks = me.blocks_made, parries = me.parries, hp = me.hp, time = battle.time,
+		left = battle.count(1), here = battle.count(0)})
+
+
+func set_paused(on: bool) -> void:
+	paused = on
+	flick = Vector2.ZERO
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if on else Input.MOUSE_MODE_CAPTURED
+	for v in views:
+		v.process_mode = Node.PROCESS_MODE_DISABLED if on else Node.PROCESS_MODE_INHERIT
+
+
+func _input(e: InputEvent) -> void:
+	if not playing or paused:
+		return
+	if e is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		var m: Vector2 = e.relative
+		look -= m.x * 0.0028 * sensitivity
+		tilt = clampf(tilt - m.y * 0.0024 * sensitivity, -0.9, 0.7)
+		flick += m
+
+
+func _unhandled_input(e: InputEvent) -> void:
+	if not playing:
+		return
+	if e.is_action_pressed("ui_cancel") and not over:
+		app.pause_battle()
+		get_viewport().set_input_as_handled()
+		return
+	if paused or battle.player == null or not battle.player.alive():
+		return
+	if e is InputEventKey and e.pressed and not e.echo and battle.fighters.size() > 2:
+		var o: int = {KEY_F1: Battle.Order.HOLD, KEY_F2: Battle.Order.FOLLOW, KEY_F3: Battle.Order.CHARGE}.get(e.keycode, -1)
+		if o >= 0:
+			battle.give(o)
+			hud.say(Battle.ORDER_NAMES[o] + "!", 1.2)
+			horn.play()
+
+
+func _physics_process(dt: float) -> void:
+	if not playing or paused:
+		return
+	var me := battle.player
+	var wish := Vector2.ZERO
+	if not bot and me.alive():
+		wish = Vector2(float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A)),
+			float(Input.is_physical_key_pressed(KEY_W)) - float(Input.is_physical_key_pressed(KEY_S)))
+		_sword(me)
+		me.pitch = clampf(tilt + 0.23, -0.6, 0.6)
+	for i in (3 if not me.alive() and Input.is_physical_key_pressed(KEY_SPACE) else 1):
+		battle.step(dt, wish, look)
+	_show_events()
+	if not over and battle.winner() >= 0:
+		_finish()
+	if over:
+		var was := over_for
+		over_for += dt
+		if was < 3.0 and over_for >= 3.0:
+			finish(false)
+
+
+var _left := false
+var _right := false
+var _want_attack := 0.0
+var _want_block := 0.0
+
+func _sword(me: Fighter) -> void:
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		return
+	var left := Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+	var right := Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
+	_want_attack -= get_physics_process_delta_time()
+	# Blocking is all in the timing: a fresh click raises a fresh guard, and any side will do.
+	if right and not _right:
+		_want_block = 0.12
+	_want_block -= get_physics_process_delta_time()
+	if easy_block and right:
+		var threat := battle.threat_to(me)
+		if threat and threat.lands_in() < 0.15 and me.state != Fighter.State.BLOCK:
+			me.guard_rest = 0.0
+			_want_block = 0.05
+		elif me.state == Fighter.State.BLOCK and me.t > 0.3 and threat == null:
+			me.lower()
+	if _want_block > 0.0:
+		var threat := battle.threat_to(me)
+		if me.block(Combat.block_for(threat.dir) if threat else Combat.Dir.LEFT):
+			_want_block = 0.0
+	if not right and me.state == Fighter.State.BLOCK and me.t > Combat.GUARD_TIME:
+		me.lower()
+	if left and not _left:
+		last_dir = Combat.direction_from_mouse(flick, last_dir)
+		_want_attack = 0.25   # a click slightly too early still counts
+	if _want_attack > 0.0 and not right and me.attack(last_dir):
+		_want_attack = 0.0
+	if not left and me.state == Fighter.State.DRAW:
+		me.release()
+	_left = left
+	_right = right
+
+
+func _show_events() -> void:
+	for e in battle.events:
+		var who: Fighter = e.who
+		var mine: bool = who.is_player or (e.has("on") and e.on.is_player)
+		match e.what:
+			"arrive":
+				_view(who)
+			"swing":
+				_sound("whoosh", who.pos + Vector3(0, 1.4, 0), -8.0 if who.is_player else -13.0)
+			"block":
+				_sound("clang", e.at, 2.0 if mine else -5.0)
+				_burst(e.at, Color(1.0, 0.80, 0.35), 24 if e.perfect and mine else 10, 5.0 if e.perfect and mine else 3.4, 0.022, true)
+				if mine:
+					shake = maxf(shake, 0.35)
+				if e.on.is_player and e.perfect:
+					hud.parry_glow = 1.0
+					hud.add_log("Perfect block. He's open!", Hud.BLUE)
+			"hit":
+				_sound("hit", e.at, 2.0 if mine else -5.0)
+				_burst(e.at, Color(0.42, 0.02, 0.01), 14, 2.4, 0.03, false)
+				views[e.on.id].on_hit(e.head)
+				if e.on.is_player:
+					hud.hurt = 1.0
+					shake = maxf(shake, 0.9)
+				elif who.is_player:
+					shake = maxf(shake, 0.3)
+					hud.add_log("%d damage, %s%s" % [int(e.amount), Combat.DIR_NAMES[who.dir], ", to the head" if e.head else ""], Hud.GOLD)
+				if e.dead:
+					_sound("fall", e.on.pos, -3.0)
+					if who.is_player:
+						hud.say("Enemy down", 0.9)
+					elif e.on.is_player:
+						hud.say("You're down. Your men fight on. Hold Space to hurry.", 4.0)
+	battle.events.clear()
+
+
+func _sound(n: String, at: Vector3, db: float) -> void:
+	at.y += field.height(at.x, at.z)
+	var v := voices[next_voice]
+	next_voice = (next_voice + 1) % voices.size()
+	v.stream = sounds[n].pick_random()
+	v.pitch_scale = randf_range(0.92, 1.09)
+	v.volume_db = db
+	v.position = at
+	v.play()
+
+
+func _burst(at: Vector3, colour: Color, n: int, speed: float, size: float, glow: bool) -> void:
+	var p := CPUParticles3D.new()
+	p.one_shot = true
+	p.explosiveness = 1.0
+	p.amount = n
+	p.lifetime = 0.45
+	p.direction = Vector3.UP
+	p.spread = 85
+	p.initial_velocity_min = speed * 0.4
+	p.initial_velocity_max = speed
+	p.gravity = Vector3(0, -9, 0)
+	var m := SphereMesh.new()
+	m.radius = size
+	m.height = size * 2
+	m.radial_segments = 5
+	m.rings = 3
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = colour
+	if glow:
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.material = mat
+	p.mesh = m
+	world.add_child(p)
+	p.global_position = at + Vector3(0, field.height(at.x, at.z), 0)
+	p.emitting = true
+	p.finished.connect(p.queue_free)
+
+
+func _process(dt: float) -> void:
+	flick = flick.lerp(Vector2.ZERO, 1.0 - exp(-dt * 7.0))
+	if not playing or paused:
+		return
+	for v in views:
+		if v.dead_for < 6.0:
+			v.lift = field.height(v.f.pos.x, v.f.pos.z)
+			v.sync(dt, 1.0)
+		if v.step_due and v.position.distance_squared_to(cam.position) < 200.0:
+			_sound("step", v.position, -14.0 if v.f.is_player else -19.0)
+	_camera(dt)
+
+
+func _camera(dt: float) -> void:
+	var me := battle.player
+	if bot:
+		look = lerp_angle(look, me.yaw, 1.0 - exp(-dt * 5.0))
+	shake = move_toward(shake, 0.0, dt * 3.0)
+	var ahead := Vector3(sin(look) * cos(tilt), sin(tilt), cos(look) * cos(tilt))
+	var side := Vector3(-cos(look), 0, sin(look))
+	var up_by := 2.12 if me.alive() else 2.6
+	var back := 2.6 if me.alive() else 4.2
+	ground = lerpf(ground, field.height(me.pos.x, me.pos.z), 1.0 - exp(-dt * 9.0))
+	var at := me.pos + Vector3(0, up_by, 0) + side * 0.45 - ahead * back
+	at.y = maxf(at.y + ground, field.height(at.x, at.z) + 0.3)
+	at += Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)) * 0.035 * shake * shake
+	cam.position = cam.position.lerp(at, 1.0 - exp(-dt * 26.0))
+	cam.look_at(cam.position + ahead)
+	for v in views:   # nobody's back fills the screen
+		v.visible = v.f.is_player or cam.position.distance_squared_to(v.position + Vector3(0, 1.5, 0)) > 1.5

@@ -10,11 +10,12 @@ const SPEED_BACK := 2.4
 
 var id := 0
 var team := 0
-var kind := 0                ## 0 footman, 1 soldier, 2 swordsman
+var kind := 0                ## 0 footman, 1 soldier, 2 swordsman, 3 woman in light armour
 var is_player := false
 var hp := 100.0
 var max_hp := 100.0
 var armour := 0.0
+var might := 1.0             ## how hard he hits
 var skill := 0.5             ## 0 raw recruit, 1 master
 
 var pos := Vector3.ZERO

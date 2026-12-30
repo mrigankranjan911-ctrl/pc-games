@@ -18,6 +18,10 @@ var damage_to_player := 1.0
 var warning := 0.30          ## how long an enemy gives himself away before he strikes at the player
 var rng := RandomNumberGenerator.new()
 var _near: Array[Fighter] = []
+var reserves := [[], []]      ## men still coming up the road, each a dictionary as World.soldier makes
+var cap := 28
+var level_skill := 0.0        ## added to the enemy, for the difficulty setting
+var _call := 0.0
 
 
 func _init(s := 1) -> void:
@@ -30,7 +34,7 @@ func add(team: int, kind: int, skill: float, at: Vector3, yaw: float, human := f
 	f.team = team
 	f.kind = kind
 	f.skill = skill
-	f.armour = [0.0, 0.28, 0.14][kind]
+	f.armour = [0.0, 0.28, 0.14, 0.14][kind]
 	f.pos = at
 	f.yaw = yaw
 	f.is_player = human
@@ -60,8 +64,61 @@ func line_up(mine: int, theirs: int, skill: float, with_player := true, apart :=
 			add(team, kind, s, at, 0.0 if team == 0 else PI, human)
 
 
-func count(team: int) -> int:
+## Two lines made from lists of men. The player stands in front of the first.
+func line_up_from(mine: Array, theirs: Array, hero: Dictionary, apart := 40.0) -> void:
+	var me := add(0, hero.get("kind", 2), 0.6, Vector3(0, 0, -apart / 2.0 + 3.0), 0.0, true)
+	_dress(me, hero)
+	me.hp = clampf(hero.get("hp", 100.0), 15.0, 100.0)
+	me.might = 1.0 + hero.get("sword", 1) * 0.04
+	for team in 2:
+		var men: Array = mine if team == 0 else theirs
+		var now := mini(men.size(), cap)
+		var across := mini(now, 14)
+		for i in now:
+			var x := (i % across - (across - 1) / 2.0) * 1.8
+			var z := (-1.0 if team == 0 else 1.0) * (apart / 2.0 + (i / across) * 2.4)
+			_recruit(team, men[i], Vector3(x + rng.randf_range(-0.3, 0.3), 0, z + rng.randf_range(-0.4, 0.4)))
+		reserves[team] = men.slice(now)
+
+
+func _dress(f: Fighter, d: Dictionary) -> void:
+	f.name = d.get("name", "")
+	f.troop = d.get("troop", -1)
+	f.armour += d.get("armour", 0.0)
+	f.look = d
+
+
+func _recruit(team: int, d: Dictionary, at: Vector3) -> Fighter:
+	var skill := clampf(float(d.skill) + rng.randf_range(-0.07, 0.07) + (level_skill if team == 1 else 0.0), 0.02, 0.97)
+	var f := add(team, d.kind, skill, at, 0.0 if team == 0 else PI)
+	_dress(f, d)
+	return f
+
+
+## Fresh men come up from behind when a line thins out.
+func _reinforce(dt: float) -> void:
+	_call -= dt
+	if _call > 0.0:
+		return
+	_call = 2.0
+	for team in 2:
+		if reserves[team].is_empty() or on_field(team) > cap * 0.7:
+			continue
+		for i in mini(7, reserves[team].size()):
+			var f := _recruit(team, reserves[team].pop_front(), Vector3((i - 3) * 1.9, 0, (-1.0 if team == 0 else 1.0) * 50.0))
+			events.append({what = "arrive", who = f})
+
+
+func on_field(team: int) -> int:
 	var n := 0
+	for f in fighters:
+		if f.team == team and f.alive():
+			n += 1
+	return n
+
+
+func count(team: int) -> int:
+	var n: int = reserves[team].size()
 	for f in fighters:
 		if f.team == team and f.alive():
 			n += 1
@@ -161,6 +218,7 @@ func threat_to(me: Fighter) -> Fighter:
 
 func step(dt: float, wish := Vector2.ZERO, look := 0.0) -> void:
 	time += dt
+	_reinforce(dt)
 	for f in fighters:
 		if not f.alive():
 			if f.vel != Vector3.ZERO:
@@ -170,8 +228,7 @@ func step(dt: float, wish := Vector2.ZERO, look := 0.0) -> void:
 			f.turn_to(look, dt)
 			f.walk(wish, dt)
 		else:
-			var w: Vector2 = brains[f.id].step(self, dt)
-			f.walk(w, dt)
+			f.walk(brains[f.id].step(self, dt) if brains.has(f.id) else Vector2.ZERO, dt)
 		var before := f.swing_part() if f.state == Fighter.State.SWING else 0.0
 		var was := f.state
 		f.tick(dt)
@@ -234,7 +291,7 @@ func _meet(f: Fighter, o: Fighter, part: float, head: bool, blade: Array) -> voi
 		events.append({what = "block", who = f, on = o, at = at, perfect = f.parried})
 		return
 	var towards := (o.pos - f.pos).normalized()
-	var amount := Combat.damage(f.dir, part, (f.vel - o.vel).dot(towards), head, o.armour)
+	var amount := Combat.damage(f.dir, part, (f.vel - o.vel).dot(towards), head, o.armour) * f.might
 	if kept == Combat.Guard.STALE:
 		amount *= Combat.STALE_CUT
 	if o.is_player:

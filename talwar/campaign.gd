@@ -1,0 +1,1343 @@
+class_name Campaign
+extends Control
+## The campaign on screen: map, top bar, and a page for each place, meeting and list.
+
+const DAY_SECS := 2.2
+var app
+var w := World.new()
+var map := CampaignMap.new()
+var top := HBoxContainer.new()
+var foot: Label
+var shroud := ColorRect.new()
+var host := CenterContainer.new()
+var page: PanelContainer
+var open := false                 ## a page is showing, so time stands still
+var waiting := false
+var feed: Array = []
+var feed_box := VBoxContainer.new()
+var fight := {}                   ## what the present battle is about
+var talk_bits: Array = []
+var stat_labels := {}
+var queue: Array = []
+var beat := 0.0
+
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	theme = Kit.theme()
+	World.load_data()
+	talk_bits = _read_talk()
+	add_child(map)
+	map.w = w
+	map.ride.connect(_ride)
+	map.centre_now.call_deferred()
+	_build_top()
+	feed_box.position = Vector2(18, 70)
+	feed_box.mouse_filter = MOUSE_FILTER_IGNORE
+	add_child(feed_box)
+	foot = Kit.label("", 15, Kit.CREAM)
+	foot.set_anchors_and_offsets_preset(PRESET_BOTTOM_WIDE)
+	foot.offset_top = -40
+	foot.offset_bottom = -14
+	foot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	foot.add_theme_constant_override("outline_size", 4)
+	foot.add_theme_color_override("font_outline_color", Color(0.08, 0.04, 0.03, 0.9))
+	add_child(foot)
+	shroud.color = Color(0.05, 0.02, 0.02, 0.45)
+	shroud.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	add_child(shroud)
+	host.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	host.offset_top = 48
+	add_child(host)
+	close()
+
+
+func _read_talk() -> Array:
+	var out: Array = []
+	var f := FileAccess.open("res://data/talk.txt", FileAccess.READ)
+	while f and not f.eof_reached():
+		var l := f.get_line().strip_edges()
+		if l.begins_with("@"):
+			out.append({says = "", picks = []})
+		elif l.begins_with(":"):
+			out[-1].says = l.substr(1).strip_edges()
+		elif l.begins_with(">"):
+			var p := l.substr(1).split("|")
+			out[-1].picks.append([p[0].strip_edges(), p[1].strip_edges()])
+	return out
+
+
+# --- Frame of the screen ---------------------------------------------------
+
+func _build_top() -> void:
+	var bar := Kit.panel(Kit.box("chip", 9, Vector4(14, 5, 10, 6)))
+	bar.set_anchors_and_offsets_preset(PRESET_TOP_WIDE)
+	bar.offset_left = 8
+	bar.offset_right = -8
+	bar.offset_top = 6
+	bar.add_child(top)
+	add_child(bar)
+	top.add_theme_constant_override("separation", 8)
+	for k in [["date", "play"], ["money", "gold"], ["men", "men"], ["food", "health"], ["renown", "iqbal"], ["morale", "people"]]:
+		top.add_child(Kit.icon(k[1], 17))
+		var l := Kit.label("", 14, Kit.CREAM, Kit.semi)
+		stat_labels[k[0]] = l
+		top.add_child(l)
+	top.add_child(Kit.gap())
+	for b in [["You", _you], ["Warband", _warband], ["Kingdoms", _kingdoms], ["Journal", _journal], ["Camp", _camp], ["Menu", func(): app.pause_campaign()]]:
+		var bt := Kit.button(b[0], b[1])
+		bt.add_theme_font_size_override("font_size", 14)
+		top.add_child(bt)
+
+
+func refresh() -> void:
+	stat_labels.date.text = World.date(w.s.day)
+	stat_labels.money.text = "%d rupees" % w.s.money
+	stat_labels.men.text = "%d of %d" % [w.men(), w.max_men()] + (" (%d hurt)" % (w.men() - w.fit_men()) if w.fit_men() < w.men() else "")
+	var fd := w.food_days()
+	stat_labels.food.text = "%d days' food" % int(fd)
+	stat_labels.food.add_theme_color_override("font_color", Kit.ROSE if fd < 4 else Kit.CREAM)
+	stat_labels.renown.text = "%d renown" % int(w.s.renown)
+	stat_labels.morale.text = "spirits %d" % int(w.s.morale)
+
+
+func _process(dt: float) -> void:
+	refresh()
+	for f in feed:
+		f.left -= dt
+		f.label.modulate.a = clampf(f.left, 0, 1)
+	for f in feed.filter(func(x): return x.left <= 0):
+		f.label.queue_free()
+		feed.erase(f)
+	if open or app.busy():
+		return
+	var moving: bool = not w.s.path.is_empty() or w.s.get("hunt", -1) >= 0
+	var hold: bool = w.s.get("wait_until", 0.0) > w.s.day
+	var fast := 4.0 if Input.is_physical_key_pressed(KEY_SHIFT) else 1.0
+	foot.text = "Riding.  Hold Shift to go faster, Space to stop." if moving else ("Waiting.  Space to stop." if waiting or hold else "Click a city, a village or a rider to go there.  Space to wait.")
+	if map.hover.has("place"):
+		foot.text = _place_tip(map.hover.place)
+	elif map.hover.has("band"):
+		var p := w.party(map.hover.band)
+		foot.text = "%s, %d men. %s" % [p.name, p.men, _odds_text(w.power(), w.party_power(p))]
+	if not (moving or waiting or hold):
+		return
+	var met := w.step(minf(dt, 0.1) / DAY_SECS * fast)
+	_digest()
+	if met >= 0 and not open:
+		meet(met)
+
+
+func _place_tip(id: String) -> String:
+	var at: Vector2 = World.data.cities[id].at if World.data.cities.has(id) else World.data.villages[id].at
+	var days: float = w.s.pos.distance_to(at) / w.speed()
+	if World.data.cities.has(id):
+		return "%s, held by %s. About %.1f days away." % [World.data.cities[id].name, w.realm_name(w.s.cities[id].realm), days]
+	var v: Dictionary = World.data.villages[id]
+	return "%s, a village near %s. About %.1f days away." % [v.name, World.data.cities[v.city].name, days]
+
+
+func _digest() -> void:
+	while not w.news.is_empty():
+		var n: Dictionary = w.news.pop_front()
+		match n.kind:
+			"news": say(n.text, n.get("big", false))
+			"arrive", "event", "captive", "left": queue.append(n)
+	if not open and not queue.is_empty():
+		var n: Dictionary = queue.pop_front()
+		match n.kind:
+			"arrive":
+				waiting = false
+				if World.data.cities.has(n.at):
+					city(n.at)
+				else:
+					village(n.at)
+			"event": event(n.event)
+			"captive": captive(n.id)
+			"left":
+				var c: Dictionary = World.data.comps[n.id]
+				var box := _page(c.name, _face(c), "%s has packed, and is standing by the road.\n\n\"I said that I'd ride with you. I didn't say that I'd watch.\"" % c.name)
+				_act(box, "Let them go", close)
+
+
+func say(text: String, big := false) -> void:
+	var l := Kit.label(text, 16 if big else 14, Kit.GOLD if big else Kit.CREAM, Kit.semi if big else Kit.body)
+	l.add_theme_constant_override("outline_size", 4)
+	l.add_theme_color_override("font_outline_color", Color(0.08, 0.04, 0.03, 0.9))
+	l.mouse_filter = MOUSE_FILTER_IGNORE
+	feed_box.add_child(l)
+	feed.append({label = l, left = 11.0 if big else 7.0})
+	if feed.size() > 9:
+		feed[0].left = minf(feed[0].left, 0.3)
+
+
+func _unhandled_key_input(e: InputEvent) -> void:
+	if app.busy() or not e.pressed or e.echo:
+		return
+	if e.keycode == KEY_ESCAPE:
+		if open and w.s.at == "" and fight.is_empty():
+			close()
+		elif not open:
+			app.pause_campaign()
+		get_viewport().set_input_as_handled()
+	elif e.keycode == KEY_SPACE and not open:
+		if not w.s.path.is_empty() or waiting:
+			w.s.path = []
+			w.s.goal = ""
+			w.s.hunt = -1
+			waiting = false
+		else:
+			waiting = true
+
+
+func _ride(at: Vector2, place: String, band: int) -> void:
+	if open:
+		return
+	waiting = false
+	w.s.hunt = band
+	if band >= 0:
+		w.s.at = ""
+		w.s.path = [w.party(band).pos]
+		return
+	if place != "":
+		if w.s.at == place:
+			w.news.append({kind = "arrive", at = place})
+			_digest()
+			return
+		at = World.data.cities[place].at if World.data.cities.has(place) else World.data.villages[place].at
+	w.go(at, place)
+
+
+func close() -> void:
+	open = false
+	shroud.hide()
+	host.hide()
+	fight = {}
+	if not queue.is_empty():
+		_digest.call_deferred()
+
+
+# --- Building a page -------------------------------------------------------
+
+func _page(title: String, picture: Control, text := "", wide := 980.0) -> VBoxContainer:
+	open = true
+	for c in host.get_children():
+		host.remove_child(c)
+		c.queue_free()
+	shroud.show()
+	host.show()
+	page = Kit.panel(Kit.box("panel", 24, Vector4(32, 26, 32, 26), true))
+	page.custom_minimum_size = Vector2(wide, 0)
+	host.add_child(page)
+	var row := Kit.row(24)
+	page.add_child(row)
+	if picture:
+		var hold := VBoxContainer.new()
+		hold.add_child(picture)
+		row.add_child(hold)
+	var box := Kit.col(9)
+	row.add_child(box)
+	box.add_child(Kit.title(title, 30))
+	if text != "":
+		box.add_child(Kit.label(text, 16, Kit.CREAM, null, true))
+	return box
+
+
+func _face(p: Dictionary, wide := 230.0) -> Control:
+	var path := ""
+	if p.get("pic", "-") not in ["-", ""]:
+		path = "women/%s_t.jpg" % p.pic if ResourceLoader.exists("res://assets/women/%s_t.jpg" % p.pic) else "men/%s.jpg" % p.pic
+	if path != "" and ResourceLoader.exists("res://assets/" + path):
+		return Kit.portrait(path, wide, p.get("sex", "m") == "f")
+	return Crest.new().make(p.get("name", "?"), wide)
+
+
+func _scene(pic: String, wide := 330.0) -> Control:
+	var f := Kit.panel(Kit.box("card", 24, Vector4(9, 9, 9, 9)))
+	f.add_child(Kit.picture("scenes/%s.jpg" % pic, Vector2(wide, wide * 1.16), true))
+	return f
+
+
+func _act(box: Control, text: String, f: Callable, tip := "", on := true) -> Button:
+	var b := Kit.button(text, func():
+		app.click()
+		f.call(), tip, on)
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	box.add_child(b)
+	return b
+
+
+func _flow(box: Control) -> HFlowContainer:
+	var h := HFlowContainer.new()
+	h.add_theme_constant_override("h_separation", 8)
+	h.add_theme_constant_override("v_separation", 8)
+	box.add_child(h)
+	return h
+
+
+func _scroll(box: Control, tall: float) -> VBoxContainer:
+	var sc := ScrollContainer.new()
+	sc.custom_minimum_size.y = tall
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.size_flags_horizontal = SIZE_EXPAND_FILL
+	box.add_child(sc)
+	var v := Kit.col(6)
+	sc.add_child(v)
+	return v
+
+
+func _note(box: Control, text: String, c := Kit.DIM) -> void:
+	box.add_child(Kit.label(text, 14, c, null, true))
+
+
+func _tell(title: String, picture: Control, text: String, next: Callable, label := "Go on") -> void:
+	var box := _page(title, picture, text)
+	_act(box, label, next)
+
+
+func _odds_text(mine: float, his: float) -> String:
+	var r := mine / maxf(his, 0.1)
+	if r > 2.5: return "You'd walk over them."
+	if r > 1.4: return "The odds are with you."
+	if r > 0.8: return "It'd be close."
+	return "They'd be too strong for you." if r > 0.45 else "It'd be the end of you."
+
+
+# --- Cities ----------------------------------------------------------------
+
+func city(id: String) -> void:
+	var c: Dictionary = World.data.cities[id]
+	var st: Dictionary = w.s.cities[id]
+	w.s.at = id
+	_check_quests(id)
+	_digest_quiet()
+	if w.hostile(st.realm):
+		var box := _page(c.name, _scene(c.pic), c.text)
+		_note(box, "%s holds it with %d men on the walls, and you're an enemy here. %s" % [World.cap(w.realm_name(st.realm)), st.garrison, _odds_text(w.power(), st.garrison * 1.7 * 1.25)], Kit.ROSE)
+		_act(box, "Storm the gate", storm.bind(id), "Fight the garrison under its own walls", w.fit_men() >= 10)
+		_act(box, "Slip in after dark and trade", _sneak.bind(id))
+		_act(box, "Ride on", _go_out)
+		return
+	_city_home(id)
+
+
+func _sneak(id: String) -> void:
+	if w.rng.randf() < 0.45 + w.best("talk") * 0.05:
+		w.s.sneaking = true
+		_market(id)
+	else:
+		_ambush(int(8 + w.men() * 0.3), 1.8, w.realm_culture(w.s.cities[id].realm), "The gate watch", "A guard remembers your face. Then he remembers the price on it.")
+
+
+func _city_home(id: String) -> void:
+	var c: Dictionary = World.data.cities[id]
+	var st: Dictionary = w.s.cities[id]
+	var box := _page(c.name, _scene(c.pic), c.text)
+	var home: bool = st.realm == "mine"
+	_note(box, ("Yours, with %d men on the walls." % st.garrison) if home else "Held by %s, with %d men on the walls.%s" % [w.realm_name(st.realm), st.garrison, " It's under siege." if st.siege > 0 else ""])
+	_note(box, w.rumour(id))
+	var h := _flow(box)
+	_act(h, "Market", _market.bind(id))
+	_act(h, "Hire soldiers", _hire.bind(id))
+	_act(h, "Sarai: who's in town?", _people.bind(id))
+	_act(h, "Court", _court.bind(id))
+	_act(h, "Rest until morning", func():
+		w.s.path = []
+		w.step(1.0)
+		_digest_quiet()
+		w.s.hp = 100.0
+		_city_home(id))
+	if id == "delhi" and home or w.s.emperor and home:
+		_act(box, "The Peacock Throne", _throne)
+	_act(box, "Leave", _go_out)
+
+
+func _digest_quiet() -> void:
+	for n in w.news.duplicate():
+		if n.kind == "news":
+			say(n.text, n.get("big", false))
+			w.news.erase(n)
+
+
+func _go_out() -> void:
+	var at: Vector2 = w.s.pos
+	for d in [Vector2(0, 9), Vector2(9, 0), Vector2(-9, 0), Vector2(0, -9)]:
+		if World.land_code(at + d) != 0:
+			w.s.pos = at + d
+			break
+	w.s.at = ""
+	w.s.sneaking = false
+	close()
+
+
+func _market(id: String) -> void:
+	var c: Dictionary = World.data.cities[id]
+	var box := _page("%s market" % c.name, null, "You're carrying %d of %d loads, and you have %d rupees. One load is what a bullock can carry." % [w.load_now(), w.load_max(), w.s.money])
+	_note(box, w.rumour(id))
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 26)
+	grid.add_theme_constant_override("v_separation", 4)
+	box.add_child(grid)
+	for g in World.data.goods:
+		var row := Kit.row(8)
+		grid.add_child(row)
+		var made: bool = c.makes.has(g)
+		var want: bool = c.wants.has(g)
+		var n := Kit.label(World.data.goods[g].name, 15, Kit.GREEN if made else (Kit.GOLD if want else Kit.CREAM))
+		n.custom_minimum_size.x = 158
+		n.tooltip_text = "Made here, so it's cheap." if made else ("Wanted here, so it sells well." if want else "")
+		n.mouse_filter = MOUSE_FILTER_PASS
+		row.add_child(n)
+		var have := Kit.label(str(w.s.goods.get(g, 0)) if w.s.goods.get(g, 0) else "", 15, Kit.GOLD, Kit.semi)
+		have.custom_minimum_size.x = 26
+		have.tooltip_text = "You paid about %d a load." % int(w.s.paid.get(g, 0))
+		have.mouse_filter = MOUSE_FILTER_PASS
+		row.add_child(have)
+		var pb := w.price(id, g, true)
+		var ps := w.price(id, g, false)
+		var b := Kit.button("Buy %d" % pb, _deal.bind(id, g, true), "Hold Shift to buy five", w.s.money >= pb and w.load_now() < w.load_max())
+		b.custom_minimum_size.x = 96
+		row.add_child(b)
+		var s := Kit.button("Sell %d" % ps, _deal.bind(id, g, false), "Hold Shift to sell five", w.s.goods.get(g, 0) > 0)
+		s.custom_minimum_size.x = 96
+		row.add_child(s)
+	_note(box, "Green is made here. Gold is wanted here.")
+	var h := _flow(box)
+	_act(h, "Buy a pack bullock for 45 rupees (you have %d)" % w.s.animals, func():
+		w.s.money -= 45
+		w.s.animals += 1
+		_market(id), "Each one carries two loads", w.s.money >= 45)
+	_act(h, "Back", _go_out if w.s.get("sneaking", false) else _city_home.bind(id))
+
+
+func _deal(id: String, g: String, buying: bool) -> void:
+	for i in (5 if Input.is_physical_key_pressed(KEY_SHIFT) else 1):
+		if buying and w.load_now() >= w.load_max():
+			break
+		if not (w.buy(id, g) if buying else w.sell(id, g)):
+			break
+	app.sound("cash")
+	_market(id)
+
+
+func _hire(id: String) -> void:
+	var st: Dictionary = w.s.cities[id]
+	var cul := w.realm_culture(st.realm)
+	var box := _page("Men looking for work", _scene("akhara", 260), "They're sitting outside the wrestling pit, pretending that they aren't waiting. You've room for %d more, and %d rupees." % [maxi(0, w.max_men() - w.men()), w.s.money])
+	for t in [1, 2]:
+		var cost := w.cost_of(cul, t) * 13 / 10
+		var n: int = st.hire if t == 1 else st.hire / 3
+		_act(box, "%s: %d here, %d rupees each, %d a week" % [World.data.troops[cul]["t%d" % t], n, cost, World.TIER_WAGE[t]], func():
+			w.s.money -= cost
+			st.hire -= 1 if t == 1 else 3
+			w.add_men(cul, t, 1)
+			_hire(id), "", n > 0 and w.s.money >= cost and w.men() < w.max_men())
+	_act(box, "Back", _city_home.bind(id))
+
+
+func _people(id: String) -> void:
+	var box := _page("The sarai in %s" % World.data.cities[id].name, _scene("caravanserai" if id != "burhanpur" else "act_gossip", 260), "Travellers, stables, one good cook, and a great many opinions.")
+	var v := _scroll(box, 330)
+	var none := true
+	for cid in w.s.comps:
+		var c: Dictionary = World.data.comps[cid]
+		var st: Dictionary = w.s.comps[cid]
+		if st.city == id and st.state == "":
+			none = false
+			_person_row(v, c, "%s, %d. %s." % [c.name, int(c.age), c.job], companion.bind(cid, id))
+	if none:
+		_note(v, "Nobody you'd want to share a tent with. Other cities have other people.")
+	_act(box, "Back", _city_home.bind(id))
+
+
+func _person_row(v: Control, p: Dictionary, text: String, f: Callable) -> void:
+	var row := Kit.row(12)
+	v.add_child(row)
+	row.add_child(_face(p, 58))
+	var b := _act(row, text, f)
+	b.size_flags_horizontal = SIZE_EXPAND_FILL
+	b.size_flags_vertical = SIZE_SHRINK_CENTER
+
+
+func _skills_text(c: Dictionary) -> String:
+	var names := {fight = "fighting", trade = "trade", heal = "healing", scout = "scouting", train = "training", talk = "talking", learn = "learning"}
+	var parts: Array = ["fighting %d" % (int(c.fight) / 10)]
+	for k in c.skills:
+		parts.append("%s %d" % [names[k], c.skills[k]])
+	return ", ".join(parts)
+
+
+func companion(cid: String, at: String) -> void:
+	var c: Dictionary = World.data.comps[cid]
+	var st: Dictionary = w.s.comps[cid]
+	st.met = true
+	var box := _page(c.name, _face(c), c.text)
+	_note(box, "%s, %s, aged %d. Good at: %s." % [World.data.samaj[c.samaj].name, World.FAITHS[c.faith], int(c.age), _skills_text(c)])
+	_note(box, "Admires %s, and can't stand %s. Gets on badly with %s." % [_deed_name(c.likes), _deed_name(c.hates), World.data.comps[c.clash].name])
+	var price := int(c.price)
+	if w.with_me().size() >= 8 + w.s.skill.command:
+		_note(box, "You've as many companions as you can lead. Command would help.", Kit.ROSE)
+	else:
+		_act(box, "Ride with me. I'll pay %d rupees now" % price, func():
+			w.s.money -= price
+			st.state = "with"
+			app.sound("good")
+			w.tell("%s rides with you." % c.name, true)
+			_digest_quiet()
+			_people(at), "", w.s.money >= price)
+	_act(box, "Sit and talk", _talk.bind(cid, companion.bind(cid, at)), "", w.s.day - st.talk > 2)
+	_act(box, "Back", _people.bind(at))
+
+
+func _deed_name(d: String) -> String:
+	return {battle = "courage in battle", honour = "a kept word", learning = "learning", trade = "a good bargain", justice = "justice", peace = "peace", fame = "a famous name", cruelty = "cruelty", lies = "broken promises", poverty = "an empty purse"}[d]
+
+
+# --- Talking ---------------------------------------------------------------
+
+func _talk(id: String, back: Callable) -> void:
+	var p := w.person(id)
+	var st: Dictionary = w.s.kin[id] if w.s.kin.has(id) else w.s.comps[id]
+	if w.s.kin.has(id):
+		st.visit = w.s.day
+	else:
+		st.talk = w.s.day
+	var bit: Dictionary = talk_bits[w.rng.randi() % talk_bits.size()]
+	var box := _page(p.name, _face(p), bit.says)
+	var picks: Array = bit.picks.duplicate()
+	picks.shuffle()
+	for k in picks:
+		_act(box, k[0], _answered.bind(id, k, back))
+
+
+func _answered(id: String, k: Array, back: Callable) -> void:
+	var p := w.person(id)
+	var st: Dictionary = w.s.kin[id] if w.s.kin.has(id) else w.s.comps[id]
+	var key := "love" if w.s.kin.has(id) else "like"
+	var n := 2.0
+	var says := "%s thinks about it, and nods."
+	if k[1] == p.likes:
+		n = 9.0
+		says = ["%s laughs out loud, and moves over to make room for you.", "%s looks at you properly for the first time.", "\"Say that again,\" says %s. You do. It's still good."][w.rng.randi() % 3]
+	elif k[1] == p.hates or k[1] in ["lies", "cruelty"]:
+		n = -8.0
+		says = "%s gets up. \"Well. It's late.\" It isn't late."
+	elif w.rng.randf() < 0.4:
+		n = 4.0
+		says = "\"Hm,\" says %s. It's a better sort of hm than last time."
+	st[key] = clampf(st[key] + n, -50, 100)
+	if key == "like" and w.may_court(id) and n > 0:
+		st.love = minf(100, st.love + n * 0.7)
+	var text: String = says % p.name.split(" ")[0]
+	if st[key] > 45 and not st.get("secret", false) and n > 0:
+		st.secret = true
+		if p.has("secret") and p.secret != "none":
+			text += "\n\nLater, when the lamp's low, you're told something. %s." % p.secret
+		elif p.has("fear"):
+			text += "\n\nLater, when the lamp's low: \"What I'm most afraid of? %s.\"" % World.cap(p.fear)
+	_tell(p.name, _face(p), text, back)
+
+
+# --- Court, lords and families ---------------------------------------------
+
+func _court(id: String) -> void:
+	var st: Dictionary = w.s.cities[id]
+	var box := _page("The court of %s" % World.data.cities[id].name, _scene("darbar" if id != "delhi" else "throne", 260), "The hall smells of rosewater and wet umbrellas. Everyone's standing in order of importance, and everyone thinks that there's been a mistake.")
+	var v := _scroll(box, 340)
+	for l in World.data.lords.values():
+		var ls: Dictionary = w.s.lords[l.id]
+		var away: bool = ls.party >= 0
+		if l.city == id and ls.realm == st.realm and ls.held == "":
+			_person_row(v, l, "%s, %s%s" % [l.name, {ruler = "ruler", great = "great noble", zamindar = "zamindar"}[l.rank], " (away with his men)" if away else ""], lord.bind(l.id, _court.bind(id)))
+			for k in World.data.kin.values():
+				if k.house == l.id and w.s.kin[k.id].state in ["", "promised"]:
+					_person_row(v, k, "%s, %d. %s of %s" % [k.name, int(k.age), World.cap(k.tie), l.name], kin.bind(k.id, _court.bind(id)))
+	for lid in w.s.lords:
+		if w.s.lords[lid].held == st.realm:
+			_note(v, "In the cells: %s." % w.lord_name(lid))
+	_act(box, "Back", _city_home.bind(id))
+
+
+func lord(id: String, back: Callable) -> void:
+	var l: Dictionary = World.data.lords[id]
+	var st: Dictionary = w.s.lords[id]
+	st.met = true
+	var box := _page(l.name, _face(l), l.text)
+	_note(box, "%s of %s, aged %d, %s. He leads up to %d men, and he thinks %s of you." % [{ruler = "Ruler", great = "Great noble", zamindar = "Zamindar"}[l.rank], w.realm_name(st.realm), int(l.age), World.FAITHS[l.faith], int(l.men), _rel_text(st.rel)])
+	if st.party >= 0 and w.s.at != "":
+		_note(box, "He's out with his men, so you're talking to his steward.")
+		_act(box, "Back", back)
+		return
+	var free: bool = w.s.day - st.visit > 12
+	_act(box, "Give him a gift worth %d rupees" % _gift(l), func():
+		w.s.money -= _gift(l)
+		st.visit = w.s.day
+		var n := 6 + w.best("talk")
+		w.like_lord(id, n)
+		_tell(l.name, _face(l), "He turns it over twice, looking for the maker's name. He's pleased, and he's trying not to be.", lord.bind(id, back)), "You can do this once every twelve days", free and w.s.money >= _gift(l))
+	if not w.s.quests.any(func(q): return q.get("lord", "") == id):
+		_act(box, "Is there anything you need done?", _task.bind(id, back), "", st.rel > -20)
+	for q in w.s.quests.duplicate():
+		if q.get("lord", "") == id and q.get("done", false):
+			_act(box, "It's done: %s" % q.text, _paid.bind(q, back))
+	if l.rank == "ruler":
+		var realm: String = st.realm
+		if w.s.own == "" and w.s.serve != realm:
+			_act(box, "I'll fight for you, for pay", func():
+				w.join(realm, 1)
+				_digest_quiet()
+				_tell(l.name, _face(l), "He looks at your men, and then at your boots. \"Forty rupees a week, and two for each man. Try not to lose them all in the first month.\"", back), "Weekly pay. His wars become yours", w.s.renown >= 15 and w.s.realms[realm].rel > -30)
+		if w.s.serve == realm and w.s.rank == 1:
+			_act(box, "Take my oath, and give me land", func():
+				w.join(realm, 2)
+				_digest_quiet()
+				_tell(l.name, _face(l), "You put your hands between his. There's a robe, a horse, and a clerk with a paper. A village somewhere has a new master, and it hasn't been told.", back), "Needs 120 renown", w.s.renown >= 120)
+		if w.s.serve == realm:
+			_act(box, "I'm leaving your service", func():
+				w.s.serve = ""
+				w.s.rank = 0
+				w.s.fiefs.clear()
+				w.like_realm(realm, -20)
+				w.deed("honour", -2)
+				back.call())
+		if w.s.own != "" and w.at_war("mine", realm):
+			_act(box, "Offer peace for 600 rupees", func():
+				w.s.money -= 600
+				w.s.wars.erase(World.pair("mine", realm))
+				w.s.truce[World.pair("mine", realm)] = w.s.day + 120
+				w.deed("peace", 3)
+				_tell(l.name, _face(l), "He signs with his left hand, so that he can say it was a mistake.", back), "", w.s.money >= 600)
+	_act(box, "Back", back)
+
+
+func _gift(l: Dictionary) -> int:
+	return {ruler = 250, great = 120, zamindar = 50}[l.rank]
+
+
+func _rel_text(r: float) -> String:
+	if r >= 50: return "the world"
+	if r >= 20: return "well"
+	if r > -10: return "nothing much"
+	return "badly" if r > -50 else "about you a good deal, and none of it kind"
+
+
+func _task(id: String, back: Callable) -> void:
+	var l: Dictionary = World.data.lords[id]
+	var pick := w.rng.randi() % 3
+	var q := {}
+	var text := ""
+	if pick == 0:
+		var near: Array = World.data.villages.values().filter(func(v): return v.city == l.city)
+		var v: Dictionary = near[w.rng.randi() % near.size()]
+		var gang := w.new_party("bandits", v.at + Vector2(14, 8), int(8 + w.s.renown / 12.0 + w.rng.randi() % 6), 1.2)
+		gang.home = v.at
+		gang.name = "The gang near %s" % v.name
+		q = {kind = "bandits", lord = id, pos = v.at, until = w.s.day + 30, text = "Clear the gang near %s for %s" % [v.name, l.name], pay = 120 + int(w.s.renown)}
+		text = "\"There's a gang near %s. They've stopped my rents twice, and the second time they gave me a receipt. Thirty days.\"" % v.name
+	elif pick == 1:
+		var others: Array = World.data.lords.values().filter(func(o): return o.id != id and w.s.lords[o.id].realm == w.s.lords[id].realm and o.city != l.city)
+		if others.is_empty():
+			others = World.data.lords.values().filter(func(o): return o.id != id and o.rank != "ruler")
+		var o: Dictionary = others[w.rng.randi() % others.size()]
+		q = {kind = "letter", lord = id, to = o.city, until = w.s.day + 60, pos = World.data.cities[o.city].at, text = "Take a letter from %s to %s" % [l.name, World.data.cities[o.city].name], pay = 70 + int(w.s.pos.distance_to(World.data.cities[o.city].at) / 3.0)}
+		text = "\"Take this to %s, in %s. It's sealed. I'll know.\"" % [o.name, World.data.cities[o.city].name]
+	else:
+		var g: String = World.data.cities[l.city].wants.keys()[w.rng.randi() % World.data.cities[l.city].wants.size()]
+		var n := 3 + w.rng.randi() % 3
+		q = {kind = "goods", lord = id, good = g, n = n, until = w.s.day + 70, pos = World.data.cities[l.city].at, text = "Bring %d loads of %s to %s in %s" % [n, World.data.goods[g].name.to_lower(), l.name, World.data.cities[l.city].name], pay = int(n * float(World.data.goods[g].price) * 1.9)}
+		text = "\"Can you find me %d loads of %s? I've a wedding, an army and a mother-in-law, and they all want it.\"" % [n, World.data.goods[g].name.to_lower()]
+	var box := _page(l.name, _face(l), text)
+	_note(box, "He'll pay %d rupees." % q.pay)
+	_act(box, "I'll do it", func():
+		w.s.quests.append(q)
+		back.call())
+	_act(box, "Not this time", back)
+
+
+func _check_quests(place: String) -> void:
+	for q in w.s.quests.duplicate():
+		if q.kind == "letter" and q.to == place:
+			w.s.quests.erase(q)
+			w.s.money += q.pay
+			w.like_lord(q.lord, 8)
+			w.add_renown(3)
+			w.add_xp(25)
+			w.deed("honour", 1)
+			w.tell("Letter delivered. You're paid %d rupees." % q.pay, true)
+		elif q.kind == "goods" and World.data.lords[q.lord].city == place and w.s.goods.get(q.good, 0) >= q.n:
+			w.effects("goods %s -%d" % [q.good, q.n])
+			q.done = true
+
+
+func _paid(q: Dictionary, back: Callable) -> void:
+	w.s.quests.erase(q)
+	w.s.money += q.pay
+	w.like_lord(q.lord, 12)
+	w.like_realm(w.s.lords[q.lord].realm, 4)
+	w.add_renown(5)
+	w.add_xp(40)
+	w.deed("honour", 1)
+	app.sound("cash")
+	_tell(World.data.lords[q.lord].name, _face(World.data.lords[q.lord]), "He counts out %d rupees himself, which is an honour, and does it slowly, which isn't." % q.pay, back)
+
+
+func kin(id: String, back: Callable) -> void:
+	var k: Dictionary = World.data.kin[id]
+	var st: Dictionary = w.s.kin[id]
+	st.met = true
+	var l: Dictionary = World.data.lords[k.house]
+	var box := _page(k.name, _face(k), k.text)
+	_note(box, "%s, %s, aged %d, %s of %s. Wants %s. Admires %s." % [World.data.samaj[k.samaj].name, World.FAITHS[k.faith], int(k.age), k.tie, l.name, k.want, _deed_name(k.likes)])
+	var her := "She" if k.sex == "f" else "He"
+	if w.may_court(id):
+		box.add_child(_heart(st.love))
+	_act(box, "Sit and talk", _talk.bind(id, kin.bind(id, back)), "Once every five days", w.s.day - st.visit > 5 and w.s.lords[k.house].rel > -50)
+	if w.may_court(id) and st.state in ["", "promised"]:
+		var bar := w.marriage_bar(id)
+		var view := w.family_view(id)
+		var cost := w.dowry(id)
+		if st.love >= 40:
+			_note(box, "The family will agree at 50. You're at %d." % int(view.sum))
+			_act(box, "Ask the family for this marriage (%d rupees in gifts)" % cost, _ask_family.bind(id, back), _why_text(view, bar), bar == "" and view.sum >= 50 and w.s.money >= cost)
+		if st.love >= 70 and bar == "" and view.sum < 50:
+			_act(box, "Run away together", func():
+				w.wed(id, false)
+				_digest_quiet()
+				_tell(k.name, _scene("wedding", 260), "Two horses, one lamp, and a priest who's been paid to be asleep and then paid again to wake up. %s doesn't look back once. You do, twice." % k.name.split(" ")[0], back), "Her family won't forgive it" if k.sex == "f" else "His family won't forgive it")
+		if st.love >= 40:
+			var need := w.lover_needs(id)
+			_act(box, "Come and live with me, without a wedding", _ask_lover.bind(id, back), "%s'd have to love you very deeply, and the family will take offence" % her if not w.s.emperor else "You're the Emperor. The family will call it an honour", true if need else false)
+		if bar != "" and st.love >= 40:
+			_note(box, bar, Kit.ROSE)
+	_act(box, "Back", back)
+
+
+func _why_text(view: Dictionary, bar: String) -> String:
+	if bar != "":
+		return bar
+	return "\n".join(view.why.map(func(x): return "%+d  %s" % [int(x[1]), x[0]]))
+
+
+func _heart(v: float) -> Control:
+	var r := Kit.row(8)
+	r.add_child(Kit.label("Love", 14, Kit.DIM))
+	r.add_child(Kit.bar(maxf(v, 0), 220, Kit.ROSE, 9))
+	return r
+
+
+func _ask_family(id: String, back: Callable) -> void:
+	var k: Dictionary = World.data.kin[id]
+	w.wed(id, true)
+	app.sound("love")
+	_digest_quiet()
+	_tell("A wedding", _scene("wedding", 300), "Three days, four hundred guests, one elephant with opinions. %s leans over while the priest's looking for his place. \"%s,\" you're told, \"and don't you forget it.\"\n\n%s will ride with you now." % [k.name, World.cap(k.want), k.name.split(" ")[0]], back)
+
+
+func _ask_lover(id: String, back: Callable) -> void:
+	var p := w.person(id)
+	var n: String = p.name.split(" ")[0]
+	if w.heart(id) < w.lover_needs(id):
+		var st: Dictionary = w.s.kin[id] if w.s.kin.has(id) else w.s.comps[id]
+		st.love -= 6
+		_tell(p.name, _face(p), "\"No,\" says %s, not unkindly. \"I like you. I don't like you more than I like being able to go home.\"" % n, back)
+		return
+	w.take_lover(id)
+	app.sound("love")
+	_digest_quiet()
+	_tell(p.name, _face(p), "%s is quiet for a long time.\n\n\"Yes,\" you're told. \"Not because you asked. I'd decided on Tuesday.\"" % n, back)
+
+
+# --- Villages --------------------------------------------------------------
+
+func village(id: String) -> void:
+	var v: Dictionary = World.data.villages[id]
+	var st: Dictionary = w.s.villages[id]
+	w.s.at = id
+	var realm: String = w.s.cities[v.city].realm
+	var burnt: bool = w.s.day - st.burnt < 60
+	var pic: String = "famine" if burnt else {delta = "river", coast = "hooghly", mountain = "pirpanjal", desert = "road"}.get(World.data.cities[v.city].land, "village")
+	var box := _page(v.name, _scene(pic), v.text if not burnt else "There's a dog, two walls and a smell of wet ash. It'll be a village again. It isn't one now.")
+	_note(box, "%s. Headman: %s. %s They think %s of you.%s" % [World.data.samaj[v.samaj].name, v.head, "It makes %s." % World.data.goods[v.makes].name.to_lower(), _rel_text(st.rel), " This village is yours." if id in w.s.fiefs else ""])
+	if burnt:
+		_act(box, "Leave them grain (2 loads)", func():
+			w.effects("goods grain -2")
+			st.burnt -= 25
+			st.rel += 15
+			w.deed("justice", 2)
+			village(id), "", w.s.goods.get("grain", 0) >= 2)
+		_act(box, "Ride on", _go_out)
+		return
+	if st.trouble != "none":
+		_note(box, World.TROUBLE[st.trouble], Kit.ROSE)
+		_act(box, "Help them", _trouble.bind(id))
+	var cul := "forest" if v.samaj == "forest" else w.realm_culture(realm)
+	var cost := w.cost_of(cul, 0)
+	var n: int = maxi(0, st.men + (2 if w.good("jats") else (-2 if w.bitter("jats") else 0)))
+	_act(box, "Take on young men: %d willing, %d rupees each" % [n, cost], func():
+		var take := mini(mini(n, w.s.money / cost), w.max_men() - w.men())
+		w.add_men(cul, 0, take)
+		w.s.money -= take * cost
+		st.men -= take
+		say("%d men join you." % take)
+		village(id), "", n > 0 and w.s.money >= cost and w.men() < w.max_men() and st.rel > -30)
+	var g: String = v.makes
+	var p := roundi(float(World.data.goods[g].price) * 0.66)
+	_act(box, "Buy %s straight from them, %d rupees a load" % [World.data.goods[g].name.to_lower(), p], func():
+		w.s.money -= p
+		w.s.goods[g] = w.s.goods.get(g, 0) + 1
+		w.s.paid[g] = p
+		st.sold = [w.s.day, st.get("sold", [0, 0])[1] + 1 if w.s.day - st.get("sold", [-99, 0])[0] < 12 else 1]
+		village(id), "Cheaper than any market, but they only have a few loads", w.s.money >= p and w.load_now() < w.load_max() and (w.s.day - st.get("sold", [-99, 0])[0] > 12 or st.sold[1] < 3))
+	_act(box, "Buy food: grain at 11 rupees a load", func():
+		w.s.money -= 11
+		w.s.goods.grain = w.s.goods.get("grain", 0) + 1
+		village(id), "", w.s.money >= 11 and w.load_now() < w.load_max())
+	_act(box, "Burn it and take everything", _burn.bind(id), "They'll fight. Decent people will hear about it")
+	_act(box, "Ride on", _go_out)
+
+
+func _trouble(id: String) -> void:
+	var v: Dictionary = World.data.villages[id]
+	var st: Dictionary = w.s.villages[id]
+	var box := _page(v.name, _scene({tiger = "tiger", bandits = "dacoits", pirates = "pirates", flood = "flood", sick = "hakim", tax = "accounts", drought = "famine"}.get(st.trouble, "village")), World.TROUBLE[st.trouble])
+	match st.trouble:
+		"bandits", "pirates":
+			var n := int(7 + minf(w.s.renown / 10.0, 26) + w.rng.randi() % 5)
+			_note(box, "%s says that there are about %d of them. %s" % [v.head, n, _odds_text(w.power(), n * 1.25)])
+			_act(box, "Go after them", func():
+				fight = {why = "village", village = id, men = n, q = 1.25}
+				_battle(w.their_line("hindustani", n, 1.25, "Their chief"), "village", "Clear them out!"))
+		"tiger":
+			_act(box, "Hunt it on foot", func():
+				if w.rng.randf() < 0.5 + w.best("scout") * 0.05 + w.s.skill.sword * 0.03:
+					_helped(id, "It comes out of the cane very fast, and it looks at you as if you owe it something. Afterwards your hands shake for an hour. The children want to touch your sleeve.", 10, "battle")
+				else:
+					w.s.hp = 30.0
+					w.lose_men(2)
+					_tell(v.name, _scene("tiger"), "It was behind you. Two men are dead, and you've got a shoulder that'll tell you when it's going to rain.", village.bind(id)))
+		"tax":
+			_act(box, "Have a quiet word with the collector", func():
+				if w.rng.randf() < 0.35 + w.best("talk") * 0.07:
+					_helped(id, "You talk about roads, weather, and how easily a man can fall off one in the other. He finds a mistake in his sums.", 6, "justice")
+				else:
+					w.like_realm(w.s.cities[v.city].realm, -6)
+					_tell(v.name, _scene("accounts"), "He writes down everything you say, and then he reads it back to you. It sounds worse.", village.bind(id)))
+			_act(box, "Pay it for them (90 rupees)", func():
+				w.s.money -= 90
+				_helped(id, "The headman says nothing at all, and sends his daughter's wedding sweets out to your men.", 5, "justice"), "", w.s.money >= 90)
+			_act(box, "Throw him in the pond", func():
+				w.like_realm(w.s.cities[v.city].realm, -14)
+				w.stand("kayasths", -4)
+				w.stand("jats", 5)
+				_helped(id, "He can't swim. It's a shallow pond. It takes him some time to find that out.", 6, "justice"))
+		"debt":
+			_act(box, "Go through the moneylender's book with him", func():
+				if w.rng.randf() < 0.3 + w.best("trade") * 0.08:
+					_helped(id, "On page nine he's charged interest on the interest on a goat. By page twelve he's offered to close the account.", 5, "learning")
+				else:
+					_tell(v.name, _scene("mint"), "It's all in order. That's the worst thing about it.", village.bind(id)))
+			_act(box, "Buy the debt (130 rupees)", func():
+				w.s.money -= 130
+				w.stand("khatris", 2)
+				_helped(id, "You burn the paper in the square. People watch it as if it were a puppet show.", 9, "justice"), "", w.s.money >= 130)
+		"feud":
+			_act(box, "Sit both families down", func():
+				if w.rng.randf() < 0.35 + w.best("talk") * 0.07:
+					_helped(id, "It's about a buffalo. It was always about a buffalo. The buffalo died in 1641.", 6, "peace")
+				else:
+					w.lose_men(1)
+					_tell(v.name, _scene("chowk"), "Somebody brings up the buffalo. You lose a man getting everybody out of the room.", village.bind(id)))
+		"drought", "flood":
+			_act(box, "Give them four loads of grain or rice", func():
+				var left := 4
+				for g in ["grain", "rice"]:
+					var n := mini(left, w.s.goods.get(g, 0))
+					w.effects("goods %s -%d" % [g, n])
+					left -= n
+				_helped(id, "They take it without a word, and line up without being told. An old woman's counting the children, twice.", 8, "justice"), "You have %d" % (w.s.goods.get("grain", 0) + w.s.goods.get("rice", 0)), w.s.goods.get("grain", 0) + w.s.goods.get("rice", 0) >= 4)
+		"sick":
+			_act(box, "Stay four days and nurse them", func():
+				for i in 4:
+					w.step(1.0)
+				_digest_quiet()
+				if w.rng.randf() < 0.25 + w.best("heal") * 0.08:
+					_helped(id, "It was the well. You dig another, on the other side of the shrine, and on the fourth morning somebody asks for breakfast.", 8, "learning")
+				else:
+					_tell(v.name, _scene("hakim"), "You do what you can. It isn't enough, and they thank you for it, which is hard to listen to.", village.bind(id)), "A good healer helps")
+	_act(box, "Not now", village.bind(id))
+
+
+func _helped(id: String, text: String, renown: float, kind: String) -> void:
+	var v: Dictionary = World.data.villages[id]
+	var st: Dictionary = w.s.villages[id]
+	st.trouble = "none"
+	st.rel = mini(100, st.rel + 30)
+	st.men += 5
+	w.add_renown(renown)
+	w.add_xp(35)
+	w.deed(kind, 2)
+	w.stand(v.samaj, 4)
+	w.like_realm(w.s.cities[v.city].realm, 2)
+	app.sound("good")
+	_digest_quiet()
+	_tell(v.name, _scene("village"), text, village.bind(id))
+
+
+func _burn(id: String) -> void:
+	fight = {why = "burn", village = id, men = 14, q = 0.9}
+	_battle(w.their_line("hindustani", 14, 0.9, World.data.villages[id].head), "village", "They're only farmers")
+
+
+# --- Meetings on the road --------------------------------------------------
+
+func meet(pid: int) -> void:
+	var p := w.party(pid)
+	w.s.hunt = -1
+	w.s.path = []
+	if p.is_empty():
+		return
+	var foe: bool = p.kind == "bandits" or p.kind == "lord" and w.hostile(p.realm)
+	var l: Dictionary = World.data.lords.get(p.lord, {})
+	var pic := _face(l) if not l.is_empty() else _scene("dacoits" if p.kind == "bandits" else "road", 250)
+	var text := ""
+	match p.kind:
+		"bandits": text = "\"Your money, your bullocks and that nice coat. We'll leave you the boots.\""
+		"caravan": text = "The guards have closed up round the bullocks. A fat man on a thin horse is smiling at you very hard."
+		"lord": text = "\"You're a long way from anywhere that likes you,\" says %s." % p.name if foe else "%s lifts a hand, and his column stops." % p.name
+	var box := _page(p.name, pic, text)
+	_note(box, "%d men against your %d. %s" % [p.men, w.fit_men(), _odds_text(w.power(), w.party_power(p))])
+	var spec := {why = "party", party = pid, men = p.men, q = p.q}
+	if foe or p.kind == "caravan":
+		_act(box, "Lead the attack" if foe else "Rob them", func():
+			fight = spec
+			_battle(w.their_line(w.realm_culture(p.realm) if p.realm != "" else "hindustani", p.men, p.q, p.name if p.lord != "" else ""), "", "Charge!"), "Fight it yourself")
+		_act(box, "Send the men in without you", func():
+			fight = spec
+			_settle(w.quick_fight(p.men, p.q, true)), "Quicker, and it costs more men", w.fit_men() > 0)
+	if p.kind == "lord" and not foe:
+		_act(box, "Stop and talk", lord.bind(p.lord, meet.bind(pid)))
+	if foe:
+		var cost := int(p.men * p.q * 5)
+		_act(box, "Pay them off (%d rupees)" % cost, func():
+			w.s.money -= cost
+			p.wait = 4.0
+			w.add_renown(-2)
+			close(), "", w.s.money >= cost and p.kind == "bandits")
+		_act(box, "Run", func():
+			if w.rng.randf() < 0.45 + w.best("scout") * 0.05:
+				p.wait = 2.5
+				say("You lose them in the dust.")
+				close()
+			else:
+				w.lose_men(1 + w.men() / 10)
+				p.wait = 1.5
+				say("They catch the back of your line.", true)
+				close())
+	else:
+		_act(box, "Ride on", func():
+			p.wait = 2.0
+			close())
+
+
+func _ambush(n: int, q: float, cul: String, who: String, text: String) -> void:
+	var box := _page(who, _scene("dacoits", 250), text)
+	_act(box, "Fight", func():
+		fight = {why = "ambush", men = n, q = q}
+		_battle(w.their_line(cul, n, q), "city", "Cut your way out!"))
+
+
+func storm(id: String) -> void:
+	var st: Dictionary = w.s.cities[id]
+	fight = {why = "storm", city = id, men = st.garrison, q = 1.7}
+	_battle(w.their_line(w.realm_culture(st.realm), st.garrison, 1.7, "The commander"), "city", "Take the gate!")
+
+
+# --- Battle ----------------------------------------------------------------
+
+func _battle(foes: Array, place: String, title: String) -> void:
+	var cul := {}
+	for t in w.s.troops:
+		cul = t
+	var spec := {
+		mine = w.my_line(120), theirs = foes, title = title, land = World.land_at(w.s.pos), place = place, seed = int(w.s.pos.x * 7 + w.s.pos.y * 13),
+		colours = [Color("c8262c") if w.my_realm() == "" else w.realm_colour(w.my_realm()), _foe_colour()],
+		hero = {kind = 3 if w.s.me.sex == "f" else 2, hp = w.s.hp, sword = w.s.skill.sword, turban = World.data.samaj[w.s.me.samaj].colour, name = w.s.me.name},
+	}
+	app.fight(spec, _settle)
+
+
+func _foe_colour() -> Color:
+	match fight.why:
+		"party":
+			var p := w.party(fight.party)
+			return w.realm_colour(p.realm) if p.realm != "" else Color(0.30, 0.25, 0.22)
+		"storm": return w.realm_colour(w.s.cities[fight.city].realm)
+	return Color(0.30, 0.27, 0.24)
+
+
+func _settle(r: Dictionary) -> void:
+	var f := fight
+	if r.has("hp"):
+		w.s.hp = clampf(r.hp, 15.0, 100.0)
+	var toll := w.after_battle(r, f.men, f.q)
+	var lines: Array = []
+	if r.get("kills", 0) > 0:
+		lines.append("You brought down %d yourself, with %d perfect blocks." % [r.kills, r.get("parries", 0)])
+	lines.append("%d of your men are dead, and %d are hurt." % [toll.dead, toll.hurt])
+	if not r.comps.is_empty():
+		lines.append("Hurt too: %s." % ", ".join(r.comps.map(func(c): return World.data.comps[c].name)))
+	var next: Callable = _after_road
+	if r.won:
+		app.sound("fanfare")
+		match f.why:
+			"party":
+				var p := w.party(f.party)
+				var what := {caravan = "the caravan", bandits = "the gang", lord = "the column"}[p.kind] as String
+				lines.append("There are %d rupees in %s." % [w.beaten_party(p), what])
+			"village":
+				_helped(f.village, "%s\n\nThey've killed a goat for you. It's the only goat." % " ".join(lines), 6, "justice")
+				fight = {}
+				return
+			"burn":
+				var v: Dictionary = World.data.villages[f.village]
+				w.s.villages[f.village].burnt = w.s.day
+				w.s.villages[f.village].rel -= 60
+				w.s.money += 90
+				w.effects("goods %s 2, goods grain 2" % v.makes)
+				w.stand(v.samaj, -12)
+				w.like_realm(w.s.cities[v.city].realm, -30)
+				w.deed("cruelty", 5)
+				lines.append("You take ninety rupees, some grain and a cooking pot. Nobody in your line sings that night.")
+			"storm":
+				next = _taken.bind(f.city)
+				lines.append("The gate's open.")
+			"ambush": lines.append("You're over the wall before the drums start.")
+	else:
+		app.sound("bad")
+		match f.why:
+			"party":
+				var p := w.party(f.party)
+				p.men = maxi(3, r.get("left", int(p.men * 0.6)))
+				p.wait = 6.0
+			"storm": w.s.cities[f.city].garrison = maxi(8, r.get("left", int(f.men * 0.7)))
+		if r.get("fled", false):
+			lines.append("You got away with what could run.")
+			w.s.morale = maxf(0, w.s.morale - 5)
+		else:
+			w.robbed()
+			lines.append("They took your purse and most of your stores, and left you for dead. It's becoming a habit of yours not to be.")
+	fight = {}
+	_digest_quiet()
+	_tell("Victory" if r.won else ("You ran" if r.get("fled", false) else "Beaten"), _scene("c_return" if r.won else "ravines", 260), "\n\n".join(lines), next)
+
+
+func _after_road() -> void:
+	if World.data.cities.has(w.s.at) or World.data.villages.has(w.s.at):
+		_go_out()
+	else:
+		close()
+
+
+func _taken(id: String) -> void:
+	var c: Dictionary = World.data.cities[id]
+	var box := _page("%s is yours" % c.name, _scene(c.pic), "The keys are heavier than they look. Everyone in the square's waiting to hear whose name they should shout.")
+	if w.s.own != "":
+		w.take_city(id, "mine")
+		w.add_renown(30)
+		_act(box, "Mine", _city_home.bind(id))
+	else:
+		if w.s.serve != "":
+			_act(box, "The name of %s" % w.realm_name(w.s.serve), func():
+				var r: String = w.s.serve
+				w.take_city(id, r)
+				w.like_realm(r, 30)
+				w.add_renown(30)
+				w.s.rank = 2
+				w.grant_village(r)
+				w.s.money += 600
+				_digest_quiet()
+				_city_home(id), "Land, money and thanks")
+		var name_box := LineEdit.new()
+		name_box.text = "%s's kingdom" % w.s.me.name
+		name_box.max_length = 28
+		box.add_child(name_box)
+		_act(box, "My own", func():
+			w.found(name_box.text if name_box.text.strip_edges() != "" else "Your kingdom", id)
+			app.sound("fanfare")
+			_digest_quiet()
+			_city_home(id), "Found your own kingdom. Everyone will notice")
+
+
+func captive(id: String) -> void:
+	var l: Dictionary = World.data.lords[id]
+	var box := _page(l.name, _face(l), "He's standing in the mud, being dignified about it. His sword's on the ground, with the hilt towards you.")
+	var price := int(l.men) * 7
+	_act(box, "Let him go, with his sword", func():
+		w.s.lords[id].held = ""
+		w.like_lord(id, 30)
+		w.deed("honour", 4)
+		w.add_renown(6)
+		close())
+	_act(box, "Ask his family for %d rupees" % price, func():
+		w.s.lords[id].held = ""
+		w.s.money += price
+		w.deed("trade", 1)
+		close())
+	_act(box, "Hand him to your king", func():
+		w.s.lords[id].held = w.s.serve
+		w.like_realm(w.s.serve, 14)
+		w.like_lord(id, -25)
+		close(), "", w.s.serve != "")
+	_act(box, "Keep him", close, "He can't fight you while you hold him. His family will pay in the end")
+
+
+func event(e: Dictionary) -> void:
+	var pics := {comet = "comet", holyman = "saint", wedding = "wedding", tigress = "tiger", flood = "flood", singers = "mushaira", exiles = "famine", clerk = "accounts", sutra = "schoolroom", smith = "bazaar", shrine = "bhangarh", sick = "hakim", horse = "horsefair"}
+	var p: String = pics.get(e.id, "road")
+	if not ResourceLoader.exists("res://assets/scenes/%s.jpg" % p):
+		p = "road"
+	var box := _page("On the road", _scene(p, 300), e.text)
+	for o in e.options:
+		_act(box, o.text, func():
+			w.effects(o.does)
+			_digest_quiet()
+			if o.after == "":
+				close()
+			else:
+				_tell("On the road", _scene(p, 300), o.after, close))
+
+
+# --- Lists -----------------------------------------------------------------
+
+func _warband() -> void:
+	if app.busy() or not fight.is_empty(): return
+	var box := _page("Your warband", null, "%d men, %d a week in pay. They're %s." % [w.men(), w.wages(), "singing" if w.s.morale > 70 else ("steady" if w.s.morale > 40 else ("grumbling" if w.s.morale > 20 else "counting the exits"))])
+	var row := Kit.row(24)
+	box.add_child(row)
+	var left := _scroll(row, 400)
+	left.add_child(Kit.title("Soldiers", 20))
+	for t in w.s.troops:
+		var r := Kit.row(8)
+		left.add_child(r)
+		var l := Kit.label("%d  %s%s" % [t.n, w.troop_name(t), " (%d hurt)" % t.hurt if t.hurt else ""], 15)
+		l.size_flags_horizontal = SIZE_EXPAND_FILL
+		r.add_child(l)
+		if t.t < 3:
+			var n := w.can_upgrade(t)
+			r.add_child(Kit.button("Promote %d (%d)" % [n, w.upgrade_cost(t)] if n else "Training", func():
+				w.upgrade(t)
+				_warband(), "Costs %d rupees each. Battle and drill make men ready." % w.upgrade_cost(t), n > 0 and w.s.money >= w.upgrade_cost(t)))
+		r.add_child(Kit.button("Dismiss", func():
+			t.n -= 1
+			t.hurt = mini(t.hurt, t.n)
+			w.tidy()
+			_warband()))
+	if w.s.troops.is_empty():
+		_note(left, "Nobody. Villages have young men, and cities have old soldiers.")
+	var right := _scroll(row, 400)
+	right.add_child(Kit.title("Companions", 20))
+	for id in w.with_me():
+		var c: Dictionary = World.data.comps[id]
+		var st: Dictionary = w.s.comps[id]
+		_person_row(right, c, "%s, %s%s" % [c.name, c.job.to_lower(), " (hurt, %d days)" % ceili(st.hurt) if st.hurt > 0 else ""], _my_companion.bind(id))
+	for id in w.s.kin:
+		if w.s.kin[id].state in ["wed", "lover"]:
+			_person_row(right, World.data.kin[id], "%s, your %s" % [World.data.kin[id].name, _tie(id)], _my_love.bind(id))
+	if w.with_me().is_empty():
+		_note(right, "Look for companions at the sarai in each city.")
+	_act(box, "Close", _back_home)
+
+
+func _tie(id: String) -> String:
+	if w.bond(id) == "lover":
+		return "lover"
+	return "wife" if w.person(id).sex == "f" else "husband"
+
+
+func _back_home() -> void:
+	if World.data.cities.has(w.s.at):
+		city(w.s.at)
+	elif World.data.villages.has(w.s.at):
+		village(w.s.at)
+	else:
+		close()
+
+
+func _my_companion(id: String) -> void:
+	var c: Dictionary = World.data.comps[id]
+	var st: Dictionary = w.s.comps[id]
+	var box := _page(c.name, _face(c), c.text)
+	_note(box, "Good at: %s. Admires %s, and can't stand %s." % [_skills_text(c), _deed_name(c.likes), _deed_name(c.hates)])
+	_note(box, "Thinks %s of you." % _rel_text(st.like - 20))
+	if w.may_court(id):
+		box.add_child(_heart(st.love))
+	_act(box, "Sit and talk", _talk.bind(id, _my_companion.bind(id)), "Every two days", w.s.day - st.talk > 2)
+	if w.may_court(id) and st.love >= 35 and w.bond(id) == "":
+		_act(box, "Share my tent", _ask_lover.bind(id, _my_companion.bind(id)))
+	if w.may_court(id) and st.love >= 55 and w.bond(id) != "wed":
+		var bar := w.marriage_bar(id)
+		_act(box, "Marry me", func():
+			w.wed(id, false)
+			app.sound("love")
+			_digest_quiet()
+			_tell("A wedding in camp", _scene("wedding", 280), "The cook does the garlands. The drummer does the speech. Somebody's horse eats part of the garlands, and part of the speech.", _my_companion.bind(id)), bar, bar == "")
+	if w.bond(id) != "" and not app.janta:
+		_act(box, "Spend the evening together", func(): _tell(c.name, _face(c), w.evening(id), _my_companion.bind(id)))
+	_act(box, "It's time we parted", func():
+		st.state = ""
+		st.city = w.near_city()
+		st.bond = ""
+		_warband())
+	_act(box, "Back", _warband)
+
+
+func _my_love(id: String) -> void:
+	var k: Dictionary = World.data.kin[id]
+	var st: Dictionary = w.s.kin[id]
+	var box := _page(k.name, _face(k), k.text)
+	_note(box, "Your %s, of the house of %s. Wants %s, and is afraid of %s." % [_tie(id), World.data.lords[k.house].name, k.want, k.fear])
+	box.add_child(_heart(st.love))
+	_act(box, "Sit and talk", _talk.bind(id, _my_love.bind(id)), "Every five days", w.s.day - st.visit > 5)
+	if st.get("rides", false):
+		if not app.janta:
+			_act(box, "Spend the evening together", func(): _tell(k.name, _face(k), w.evening(id), _my_love.bind(id)))
+		if not w.s.fiefs.is_empty() or w.s.own != "":
+			_act(box, "Stay at home and run the estate", func():
+				st.rides = false
+				_my_love(id))
+	else:
+		_note(box, "At home, running the estate better than you did.")
+		_act(box, "Ride with me again", func():
+			st.rides = true
+			_my_love(id))
+	_act(box, "Back", _warband)
+
+
+func _you() -> void:
+	if app.busy() or not fight.is_empty(): return
+	var me: Dictionary = w.s.me
+	var box := _page(me.name, _face({name = me.name, pic = me.face, sex = me.sex}), "%s, %s, aged %d. %s" % [World.data.samaj[me.samaj].name, World.FAITHS[me.faith], int(me.age) + int(w.s.day / 365), "Emperor of Hindustan." if w.s.emperor else ("Ruler of %s." % w.realm_name("mine") if w.s.own != "" else ("In the service of %s." % w.realm_name(w.s.serve) if w.s.serve != "" else "Nobody's servant."))])
+	var row := Kit.row(22)
+	box.add_child(row)
+	var a := Kit.col(5)
+	row.add_child(a)
+	a.add_child(Kit.title("Skills", 20))
+	_note(a, "Level %d. Points to spend: %d. Next level at %d, you have %d." % [w.s.level, w.s.points, int(60.0 * w.s.level * w.s.level), int(w.s.xp)])
+	for k in [["sword", "Sword", "You hit harder"], ["command", "Command", "8 more men, and one more companion"], ["trade", "Trade", "Better prices"], ["talk", "Talk", "Courts and quarrels go your way"], ["scout", "Scouting", "Ride faster, see further, get away"]]:
+		var r := Kit.row(8)
+		a.add_child(r)
+		var l := Kit.label("%s %d" % [k[1], w.s.skill[k[0]]], 15)
+		l.custom_minimum_size.x = 110
+		r.add_child(l)
+		r.add_child(Kit.button("+", func():
+			w.s.skill[k[0]] += 1
+			w.s.points -= 1
+			_you(), k[2], w.s.points > 0 and w.s.skill[k[0]] < 10))
+		r.add_child(Kit.label(k[2], 13, Kit.DIM))
+	if not w.s.fiefs.is_empty():
+		_note(a, "Your villages: %s." % ", ".join(w.s.fiefs.map(func(v): return World.data.villages[v].name)))
+	var b := _scroll(row, 380)
+	b.add_child(Kit.title("How people see you", 20))
+	for id in World.data.samaj:
+		var d: Dictionary = World.data.samaj[id]
+		var r := Kit.row(8)
+		b.add_child(r)
+		var sw := ColorRect.new()
+		sw.color = Color(d.colour)
+		sw.custom_minimum_size = Vector2(12, 12)
+		sw.size_flags_vertical = SIZE_SHRINK_CENTER
+		r.add_child(sw)
+		var l := Kit.label(d.name, 14)
+		l.size_flags_horizontal = SIZE_EXPAND_FILL
+		l.tooltip_text = "%s\n\nAt 60 or more: %s.\nAt 30 or less: %s." % [d.text, d.good, d.bad]
+		l.mouse_filter = MOUSE_FILTER_PASS
+		r.add_child(l)
+		r.add_child(Kit.bar(w.s.samaj[id], 90, Kit.feel(w.s.samaj[id])))
+	_act(box, "Close", _back_home)
+
+
+func _kingdoms() -> void:
+	if app.busy() or not fight.is_empty(): return
+	var box := _page("The kingdoms", null)
+	var v := _scroll(box, 470)
+	var ids: Array = (["mine"] if w.s.own != "" else []) + World.data.realms.keys()
+	for id in ids:
+		if id != "mine" and not w.s.realms[id].alive:
+			continue
+		var r := Kit.row(12)
+		v.add_child(r)
+		var sw := ColorRect.new()
+		sw.color = w.realm_colour(id)
+		sw.custom_minimum_size = Vector2(8, 46)
+		r.add_child(sw)
+		var held: Array = w.s.cities.keys().filter(func(c): return w.s.cities[c].realm == id).map(func(c): return World.data.cities[c].name)
+		var foes: Array = (World.data.realms.keys() + ["mine"]).filter(func(o): return w.at_war(id, o)).map(func(o): return w.realm_name(o))
+		var t := Kit.col(1)
+		r.add_child(t)
+		var lord_: String = w.ruler_of(id) if id != "mine" else ""
+		t.add_child(Kit.label("%s%s" % [World.cap(w.realm_name(id)), "  ·  %s" % w.lord_name(lord_) if lord_ != "" and World.cap(w.realm_name(id)) != w.lord_name(lord_) else ""], 17, Kit.GOLD, Kit.semi))
+		if id != "mine":
+			_note(t, World.data.realms[id].text)
+		_note(t, "Holds %s.%s%s" % [", ".join(held), " At war with %s." % ", ".join(foes) if not foes.is_empty() else "", " Thinks %s of you." % _rel_text(w.s.realms[id].rel) if id != "mine" else ""], Kit.CREAM)
+	_act(box, "Close", _back_home)
+
+
+func _journal() -> void:
+	if app.busy() or not fight.is_empty(): return
+	var box := _page("Journal", null)
+	box.add_child(Kit.title("Promises", 20))
+	if w.s.quests.is_empty():
+		_note(box, "None. Lords at court usually need something.")
+	for q in w.s.quests:
+		_note(box, "%s. %d days left.%s" % [q.text, int(q.until - w.s.day), " Done. Go and collect." if q.get("done", false) else ""], Kit.CREAM)
+	box.add_child(Kit.title("The road to the throne", 20))
+	for n in w.throne_needs():
+		_note(box, ("Done: " if n[1] else "Still to do: ") + n[0], Kit.GREEN if n[1] else Kit.DIM)
+	box.add_child(Kit.title("News", 20))
+	var v := _scroll(box, 190)
+	for l in w.s.log:
+		_note(v, "%s: %s" % [World.date(l[0]), l[1]])
+	_act(box, "Close", _back_home)
+
+
+func _camp() -> void:
+	if app.busy() or not fight.is_empty(): return
+	if w.s.at != "":
+		say("You're in a town. There are beds.")
+		return
+	var box := _page("Camp", _scene("c_winter" if World.land_at(w.s.pos) == "mountain" else "morning", 280), "Fires, tents, somebody tuning something. The men are arguing about which of the four princes snores.")
+	_act(box, "Drill the men for three days", func():
+		for i in 3:
+			w.step(1.0)
+		for t in w.s.troops:
+			t.xp += t.n * (1.2 + w.best("train") * 0.5)
+		_digest_quiet()
+		_camp())
+	var loves := (w.spouses() + w.lovers()).filter(func(id): return w.s.comps[id].state == "with" if w.s.comps.has(id) else w.s.kin[id].get("rides", false))
+	for id in loves:
+		_act(box, "Go and find %s" % w.person(id).name.split(" ")[0], _my_companion.bind(id) if w.s.comps.has(id) else _my_love.bind(id))
+	var pals := w.with_me().filter(func(id): return w.s.day - w.s.comps[id].talk > 2)
+	if not pals.is_empty():
+		var pal: String = pals[w.rng.randi() % pals.size()]
+		_act(box, "Sit by the fire with %s" % World.data.comps[pal].name, _talk.bind(pal, _camp))
+	_act(box, "Strike camp", close)
+
+
+func _throne() -> void:
+	if w.s.emperor:
+		_tell("The Peacock Throne", _scene("throne"), "It's cold, it's hard, and there's a ruby that catches your sleeve. Every morning there's a queue.", _city_home.bind(w.s.at))
+		return
+	var box := _page("The Peacock Throne", _scene("throne"), "Seven years to make, and more gold than some countries have. It's empty this morning. It's looking at you.")
+	var ready := true
+	for n in w.throne_needs():
+		ready = ready and n[1]
+		_note(box, ("Done: " if n[1] else "Still to do: ") + n[0], Kit.GREEN if n[1] else Kit.DIM)
+	_act(box, "Sit down", func():
+		w.s.emperor = true
+		w.add_renown(500)
+		app.sound("fanfare")
+		w.tell("Your name's been read from every pulpit in Hindustan. You're the Emperor.", true)
+		_digest_quiet()
+		_tell("Emperor", _scene("crowning"), "They read your name out, and they put it on the coins, and the drums go on until it's dark. An old man near the back says that he remembers you, from when you had six men and somebody else's horse.\n\nNow you've only got to keep it.", _city_home.bind("delhi")), "", ready)
+	_act(box, "Not yet", _city_home.bind(w.s.at))

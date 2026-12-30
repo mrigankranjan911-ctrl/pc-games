@@ -2,14 +2,13 @@ class_name FighterView
 extends Node3D
 ## Draws one fighter: walking clips on the legs, ArmModifier on the sword arm.
 
-const MODELS := ["footman", "soldier", "swordsman"]
+const MODELS := ["footman", "soldier", "swordsman", "woman"]
 const CLIPS := {
 	idle = "idle-sword", jog = "jog", walk = "walk", back = "walk-backwards", left = "strafe-left", right = "strafe-right",
 	hit0 = "hit-chest", hit1 = "hit-head", die0 = "death-b", die1 = "death-c", die2 = "death-d", win = "victory",
 }
 const LOOPS := ["idle", "jog", "walk", "back", "left", "right", "win"]
-const COLOURS := [Color(0.85, 0.42, 0.06), Color(0.10, 0.30, 0.22)]
-const TINTS := [Color(1.0, 0.80, 0.58), Color(0.34, 0.62, 0.50)]
+static var COLOURS := [Color(0.85, 0.42, 0.06), Color(0.10, 0.30, 0.22)]
 static var library: AnimationLibrary
 static var team_mats := {}
 
@@ -23,6 +22,7 @@ var step_due := false
 var shown: Array = Combat.GUARD
 var dead_for := -1.0
 var cheer := false
+var lift := 0.0              ## height of the ground here
 var flinch := 0.0
 var _last := -1
 
@@ -78,10 +78,11 @@ func _dress() -> void:
 		var n := m.resource_name
 		if n != "Team" and not n.begins_with("MI_Ranger") and not n.begins_with("MI_Peasant"):
 			continue
-		var key := "%s/%d/%d/%s" % [n, f.kind, f.team, f.is_player]
+		var turban: String = "a3101a" if f.is_player and not f.look.has("turban") else f.look.get("turban", "")
+		var key := "%s/%d/%d/%s/%s" % [n, f.kind, f.team, turban, COLOURS[f.team]]
 		if not team_mats.has(key):
 			var c: BaseMaterial3D = m.duplicate()
-			c.albedo_color = (Color(0.62, 0.03, 0.05) if f.is_player else COLOURS[f.team]) if n == "Team" else TINTS[f.team]
+			c.albedo_color = (Color(turban) if turban != "" else COLOURS[f.team]) if n == "Team" else Color.WHITE.lerp(COLOURS[f.team].lightened(0.25), 0.72)
 			team_mats[key] = c
 		body.set_surface_override_material(i, team_mats[key])
 
@@ -102,7 +103,7 @@ func on_hit(head: bool) -> void:
 
 
 func sync(dt: float, _alpha: float) -> void:
-	position = f.pos
+	position = f.pos + Vector3(0, lift, 0)
 	rotation.y = f.yaw
 	step_due = false
 	if not f.alive():
