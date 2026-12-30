@@ -1,0 +1,719 @@
+@ road_001 plains
+: A warning: the bridge ropes are fraying. If a cart crosses at dusk, the whole span may go with it. The ox is patient. The driver is not.
+> [kind] Help the people first. | They work together, and the road opens before dark. | wait 1, morale 3, deed justice 1
+> [coin] Pay for the repair and write a receipt. | The receipt is clear. The price is not kind. | money -10, deed trade 1
+> [hard] Order the column through. | The road clears. Nobody thanks you. | morale -2, deed cruelty 1
+
+@ road_002 desert
+: A warning: the grain sacks have a sour smell. If the store is opened tomorrow, the rot will spread. She has no shoes and will not sit down.
+> [kind] Ask who will pay for the loss. | The driver brings bread to the men who helped. | wait 1, morale 3, deed justice 1
+> [coin] Buy the load before it spoils. | The work is done, though the clerk keeps the change. | money -11, deed trade 1
+> [hard] Leave it for the next rider. | You ride on. The trouble stays behind, for now. | morale -3, deed cruelty 1
+
+@ road_003 hills
+: A warning: the village dogs have gone silent. Someone is moving through the fields before the raid. It knows more than the horse thief.
+> [kind] Keep the animals safe and clear the way. | The child is safe, and the column loses an hour. | wait 1, morale 3, deed justice 1
+> [coin] Hire a local guide to find another crossing. | You save the carts and lose a little daylight. | money -12, deed trade 1
+> [hard] Take what the army needs and move on. | Your men move quickly; the village closes its doors. | morale -4, deed cruelty 1
+
+@ road_004 forest
+: A warning: the river has covered the lower path. If the baggage train follows, it may be stranded overnight. The bullocks are breathing hard.
+> [kind] Give the family a place by the fire. | The mahout wakes up and apologises to everyone. | wait 1, morale 3, deed justice 1
+> [coin] Pay the herder to lead the carts around. | The guide knows the path and charges for knowing it. | money -13, deed trade 1
+> [hard] Make the guard answer before you decide. | The guard answers. His family hears about it later. | morale -5, deed cruelty 1
+
+@ road_005 delta
+: A warning: the fever is moving from tent to tent. The next water stop could carry it farther. He has a cracked drum and a very clear price.
+> [kind] Help the people first. | They work together, and the road opens before dark. | wait 1, morale 3, deed justice 1
+> [coin] Pay for the repair and write a receipt. | The receipt is clear. The price is not kind. | money -14, deed trade 1
+> [hard] Order the column through. | The road clears. Nobody thanks you. | morale -6, deed cruelty 1
+
+@ road_006 coast
+: A warning: the powder has been left in damp cloth. One careless spark could take the cart and its guards. Neither remembers who bought it.
+> [kind] Ask who will pay for the loss. | The driver brings bread to the men who helped. | wait 1, morale 3, deed justice 1
+> [coin] Buy the load before it spoils. | The work is done, though the clerk keeps the change. | money -15, deed trade 1
+> [hard] Leave it for the next rider. | You ride on. The trouble stays behind, for now. | morale -2, deed cruelty 1
+
+@ road_007 mountain
+: A warning: the well stones are shifting. Another heavy bucket may bring the lining down. He is hungry and knows the road to the next well.
+> [kind] Keep the animals safe and clear the way. | The child is safe, and the column loses an hour. | wait 1, morale 3, deed justice 1
+> [coin] Hire a local guide to find another crossing. | You save the carts and lose a little daylight. | money -16, deed trade 1
+> [hard] Take what the army needs and move on. | Your men move quickly; the village closes its doors. | morale -3, deed cruelty 1
+
+@ road_008 plains
+: A warning: the old man says the roof beam is cracked. The rain will test it before dawn. The goats have voted against your route.
+> [kind] Give the family a place by the fire. | The mahout wakes up and apologises to everyone. | wait 1, morale 3, deed justice 1
+> [coin] Pay the herder to lead the carts around. | The guide knows the path and charges for knowing it. | money -17, deed trade 1
+> [hard] Make the guard answer before you decide. | The guard answers. His family hears about it later. | morale -4, deed cruelty 1
+
+@ road_009 desert
+: A warning: the bridge ropes are fraying. If a cart crosses at dusk, the whole span may go with it. The seal is broken. The writing is still legible.
+> [kind] Help the people first. | They work together, and the road opens before dark. | wait 1, morale 3, deed justice 1
+> [coin] Pay for the repair and write a receipt. | The receipt is clear. The price is not kind. | money -18, deed trade 1
+> [hard] Order the column through. | The road clears. Nobody thanks you. | morale -5, deed cruelty 1
+
+@ road_010 hills
+: A warning: the grain sacks have a sour smell. If the store is opened tomorrow, the rot will spread. Its mahout is asleep in the shade.
+> [kind] Ask who will pay for the loss. | The driver brings bread to the men who helped. | wait 1, morale 3, deed justice 1
+> [coin] Buy the load before it spoils. | The work is done, though the clerk keeps the change. | money -19, deed trade 1
+> [hard] Leave it for the next rider. | You ride on. The trouble stays behind, for now. | morale -6, deed cruelty 1
+
+@ road_011 forest
+: A warning: the village dogs have gone silent. Someone is moving through the fields before the raid. The potter wants the broken pieces counted.
+> [kind] Keep the animals safe and clear the way. | The child is safe, and the column loses an hour. | wait 1, morale 3, deed justice 1
+> [coin] Hire a local guide to find another crossing. | You save the carts and lose a little daylight. | money -20, deed trade 1
+> [hard] Take what the army needs and move on. | Your men move quickly; the village closes its doors. | morale -2, deed cruelty 1
+
+@ road_012 delta
+: A warning: the river has covered the lower path. If the baggage train follows, it may be stranded overnight. He has one sandal and an empty matchlock.
+> [kind] Give the family a place by the fire. | The mahout wakes up and apologises to everyone. | wait 1, morale 3, deed justice 1
+> [coin] Pay the herder to lead the carts around. | The guide knows the path and charges for knowing it. | money -21, deed trade 1
+> [hard] Make the guard answer before you decide. | The guard answers. His family hears about it later. | morale -3, deed cruelty 1
+
+@ road_013 coast
+: A warning: the fever is moving from tent to tent. The next water stop could carry it farther. The ox is patient. The driver is not.
+> [kind] Help the people first. | They work together, and the road opens before dark. | wait 1, morale 3, deed justice 1
+> [coin] Pay for the repair and write a receipt. | The receipt is clear. The price is not kind. | money -22, deed trade 1
+> [hard] Order the column through. | The road clears. Nobody thanks you. | morale -4, deed cruelty 1
+
+@ road_014 mountain
+: A warning: the powder has been left in damp cloth. One careless spark could take the cart and its guards. She has no shoes and will not sit down.
+> [kind] Ask who will pay for the loss. | The driver brings bread to the men who helped. | wait 1, morale 3, deed justice 1
+> [coin] Buy the load before it spoils. | The work is done, though the clerk keeps the change. | money -23, deed trade 1
+> [hard] Leave it for the next rider. | You ride on. The trouble stays behind, for now. | morale -5, deed cruelty 1
+
+@ road_015 plains
+: A warning: the well stones are shifting. Another heavy bucket may bring the lining down. It knows more than the horse thief.
+> [kind] Keep the animals safe and clear the way. | The child is safe, and the column loses an hour. | wait 1, morale 3, deed justice 1
+> [coin] Hire a local guide to find another crossing. | You save the carts and lose a little daylight. | money -24, deed trade 1
+> [hard] Take what the army needs and move on. | Your men move quickly; the village closes its doors. | morale -6, deed cruelty 1
+
+@ road_016 desert
+: A warning: the old man says the roof beam is cracked. The rain will test it before dawn. The bullocks are breathing hard.
+> [kind] Give the family a place by the fire. | The mahout wakes up and apologises to everyone. | wait 1, morale 3, deed justice 1
+> [coin] Pay the herder to lead the carts around. | The guide knows the path and charges for knowing it. | money -25, deed trade 1
+> [hard] Make the guard answer before you decide. | The guard answers. His family hears about it later. | morale -2, deed cruelty 1
+
+@ road_017 hills
+: A warning: the bridge ropes are fraying. If a cart crosses at dusk, the whole span may go with it. He has a cracked drum and a very clear price.
+> [kind] Help the people first. | They work together, and the road opens before dark. | wait 1, morale 3, deed justice 1
+> [coin] Pay for the repair and write a receipt. | The receipt is clear. The price is not kind. | money -26, deed trade 1
+> [hard] Order the column through. | The road clears. Nobody thanks you. | morale -3, deed cruelty 1
+
+@ road_018 forest
+: A warning: the grain sacks have a sour smell. If the store is opened tomorrow, the rot will spread. Neither remembers who bought it.
+> [kind] Ask who will pay for the loss. | The driver brings bread to the men who helped. | wait 1, morale 3, deed justice 1
+> [coin] Buy the load before it spoils. | The work is done, though the clerk keeps the change. | money -27, deed trade 1
+> [hard] Leave it for the next rider. | You ride on. The trouble stays behind, for now. | morale -4, deed cruelty 1
+
+@ road_019 delta
+: A warning: the village dogs have gone silent. Someone is moving through the fields before the raid. He is hungry and knows the road to the next well.
+> [kind] Keep the animals safe and clear the way. | The child is safe, and the column loses an hour. | wait 1, morale 3, deed justice 1
+> [coin] Hire a local guide to find another crossing. | You save the carts and lose a little daylight. | money -10, deed trade 1
+> [hard] Take what the army needs and move on. | Your men move quickly; the village closes its doors. | morale -5, deed cruelty 1
+
+@ road_020 coast
+: A warning: the river has covered the lower path. If the baggage train follows, it may be stranded overnight. The goats have voted against your route.
+> [kind] Give the family a place by the fire. | The mahout wakes up and apologises to everyone. | wait 1, morale 3, deed justice 1
+> [coin] Pay the herder to lead the carts around. | The guide knows the path and charges for knowing it. | money -11, deed trade 1
+> [hard] Make the guard answer before you decide. | The guard answers. His family hears about it later. | morale -6, deed cruelty 1
+
+@ road_021 mountain
+: A letter is caught under a stone beside the road.
+> [kind] Help the people first. | They work together, and the road opens before dark. | wait 0, morale 3, deed justice 1
+> [coin] Pay for the repair and write a receipt. | The receipt is clear. The price is not kind. | money -12, deed trade 1
+> [hard] Order the column through. | The road clears. Nobody thanks you. | morale -2, deed lies 1
+
+@ road_022 plains
+: An elephant has stopped at the bridge and refuses to move.
+> [kind] Ask who will pay for the loss. | The driver brings bread to the men who helped. | wait 0, morale 3, deed justice 1
+> [coin] Buy the load before it spoils. | The work is done, though the clerk keeps the change. | money -13, deed trade 1
+> [hard] Leave it for the next rider. | You ride on. The trouble stays behind, for now. | morale -3, deed lies 1
+
+@ road_023 desert
+: A potter's load has spilled into the dust. One jar still holds water.
+> [kind] Keep the animals safe and clear the way. | The child is safe, and the column loses an hour. | wait 0, morale 3, deed justice 1
+> [coin] Hire a local guide to find another crossing. | You save the carts and lose a little daylight. | money -14, deed trade 1
+> [hard] Take what the army needs and move on. | Your men move quickly; the village closes its doors. | morale -4, deed lies 1
+
+@ road_024 hills
+: A deserter asks for a cup of water before he gives you his name.
+> [kind] Give the family a place by the fire. | The mahout wakes up and apologises to everyone. | wait 0, morale 3, deed justice 1
+> [coin] Pay the herder to lead the carts around. | The guide knows the path and charges for knowing it. | money -15, deed trade 1
+> [hard] Make the guard answer before you decide. | The guard answers. His family hears about it later. | morale -5, deed lies 1
+
+@ road_025 forest
+: A cart wheel has split on the road. The driver says the axle was fine yesterday.
+> [kind] Help the people first. | They work together, and the road opens before dark. | wait 0, morale 3, deed justice 1
+> [coin] Pay for the repair and write a receipt. | The receipt is clear. The price is not kind. | money -16, deed trade 1
+> [hard] Order the column through. | The road clears. Nobody thanks you. | morale -6, deed lies 1
+
+@ road_026 delta
+: A woman at the roadside is looking for her son. He followed the levy carts.
+> [kind] Ask who will pay for the loss. | The driver brings bread to the men who helped. | wait 0, morale 3, deed justice 1
+> [coin] Buy the load before it spoils. | The work is done, though the clerk keeps the change. | money -17, deed trade 1
+> [hard] Leave it for the next rider. | You ride on. The trouble stays behind, for now. | morale -2, deed lies 1
+
+@ road_027 coast
+: A horse has wandered into the line with a silk saddle and no rider.
+> [kind] Keep the animals safe and clear the way. | The child is safe, and the column loses an hour. | wait 0, morale 3, deed justice 1
+> [coin] Hire a local guide to find another crossing. | You save the carts and lose a little daylight. | money -18, deed trade 1
+> [hard] Take what the army needs and move on. | Your men move quickly; the village closes its doors. | morale -3, deed lies 1
+
+@ road_028 mountain
+: The rain has turned the track to black paste. A grain cart is sinking.
+> [kind] Give the family a place by the fire. | The mahout wakes up and apologises to everyone. | wait 0, morale 3, deed justice 1
+> [coin] Pay the herder to lead the carts around. | The guide knows the path and charges for knowing it. | money -19, deed trade 1
+> [hard] Make the guard answer before you decide. | The guard answers. His family hears about it later. | morale -4, deed lies 1
+
+@ road_029 plains
+: A drummer asks for payment before he will warn the next village.
+> [kind] Help the people first. | They work together, and the road opens before dark. | wait 0, morale 3, deed justice 1
+> [coin] Pay for the repair and write a receipt. | The receipt is clear. The price is not kind. | money -20, deed trade 1
+> [hard] Order the column through. | The road clears. Nobody thanks you. | morale -5, deed lies 1
+
+@ road_030 desert
+: Two soldiers are disputing a copper pot as if it were a fort.
+> [kind] Ask who will pay for the loss. | The driver brings bread to the men who helped. | wait 0, morale 3, deed justice 1
+> [coin] Buy the load before it spoils. | The work is done, though the clerk keeps the change. | money -21, deed trade 1
+> [hard] Leave it for the next rider. | You ride on. The trouble stays behind, for now. | morale -6, deed lies 1
+
+@ road_031 hills
+: A child has followed the column since dawn and will not say why.
+> [kind] Keep the animals safe and clear the way. | The child is safe, and the column loses an hour. | wait 0, morale 3, deed justice 1
+> [coin] Hire a local guide to find another crossing. | You save the carts and lose a little daylight. | money -22, deed trade 1
+> [hard] Take what the army needs and move on. | Your men move quickly; the village closes its doors. | morale -2, deed lies 1
+
+@ road_032 forest
+: A flock of goats blocks the pass. The herder asks for a path around your baggage.
+> [kind] Give the family a place by the fire. | The mahout wakes up and apologises to everyone. | wait 0, morale 3, deed justice 1
+> [coin] Pay the herder to lead the carts around. | The guide knows the path and charges for knowing it. | money -23, deed trade 1
+> [hard] Make the guard answer before you decide. | The guard answers. His family hears about it later. | morale -3, deed lies 1
+
+@ road_033 delta
+: A letter is caught under a stone beside the road.
+> [kind] Help the people first. | They work together, and the road opens before dark. | wait 0, morale 3, deed justice 1
+> [coin] Pay for the repair and write a receipt. | The receipt is clear. The price is not kind. | money -24, deed trade 1
+> [hard] Order the column through. | The road clears. Nobody thanks you. | morale -4, deed lies 1
+
+@ road_034 coast
+: An elephant has stopped at the bridge and refuses to move.
+> [kind] Ask who will pay for the loss. | The driver brings bread to the men who helped. | wait 0, morale 3, deed justice 1
+> [coin] Buy the load before it spoils. | The work is done, though the clerk keeps the change. | money -25, deed trade 1
+> [hard] Leave it for the next rider. | You ride on. The trouble stays behind, for now. | morale -5, deed lies 1
+
+@ road_035 mountain
+: A potter's load has spilled into the dust. One jar still holds water.
+> [kind] Keep the animals safe and clear the way. | The child is safe, and the column loses an hour. | wait 0, morale 3, deed justice 1
+> [coin] Hire a local guide to find another crossing. | You save the carts and lose a little daylight. | money -26, deed trade 1
+> [hard] Take what the army needs and move on. | Your men move quickly; the village closes its doors. | morale -6, deed lies 1
+
+@ road_036 plains
+: A deserter asks for a cup of water before he gives you his name.
+> [kind] Give the family a place by the fire. | The mahout wakes up and apologises to everyone. | wait 0, morale 3, deed justice 1
+> [coin] Pay the herder to lead the carts around. | The guide knows the path and charges for knowing it. | money -27, deed trade 1
+> [hard] Make the guard answer before you decide. | The guard answers. His family hears about it later. | morale -2, deed lies 1
+
+@ road_037 desert
+: A cart wheel has split on the road. The driver says the axle was fine yesterday.
+> [kind] Help the people first. | They work together, and the road opens before dark. | wait 0, morale 3, deed justice 1
+> [coin] Pay for the repair and write a receipt. | The receipt is clear. The price is not kind. | money -10, deed trade 1
+> [hard] Order the column through. | The road clears. Nobody thanks you. | morale -3, deed lies 1
+
+@ road_038 hills
+: A woman at the roadside is looking for her son. He followed the levy carts.
+> [kind] Ask who will pay for the loss. | The driver brings bread to the men who helped. | wait 0, morale 3, deed justice 1
+> [coin] Buy the load before it spoils. | The work is done, though the clerk keeps the change. | money -11, deed trade 1
+> [hard] Leave it for the next rider. | You ride on. The trouble stays behind, for now. | morale -4, deed lies 1
+
+@ road_039 forest
+: A horse has wandered into the line with a silk saddle and no rider.
+> [kind] Keep the animals safe and clear the way. | The child is safe, and the column loses an hour. | wait 0, morale 3, deed justice 1
+> [coin] Hire a local guide to find another crossing. | You save the carts and lose a little daylight. | money -12, deed trade 1
+> [hard] Take what the army needs and move on. | Your men move quickly; the village closes its doors. | morale -5, deed lies 1
+
+@ road_040 delta
+: The rain has turned the track to black paste. A grain cart is sinking.
+> [kind] Give the family a place by the fire. | The mahout wakes up and apologises to everyone. | wait 0, morale 3, deed justice 1
+> [coin] Pay the herder to lead the carts around. | The guide knows the path and charges for knowing it. | money -13, deed trade 1
+> [hard] Make the guard answer before you decide. | The guard answers. His family hears about it later. | morale -6, deed lies 1
+
+@ road_041 coast
+: A drummer asks for payment before he will warn the next village.
+> [kind] Help the people first. | They work together, and the road opens before dark. | wait 0, morale 3, deed justice 1
+> [coin] Pay for the repair and write a receipt. | The receipt is clear. The price is not kind. | money -14, deed trade 1
+> [hard] Order the column through. | The road clears. Nobody thanks you. | morale -2, deed lies 1
+
+@ road_042 mountain
+: Two soldiers are disputing a copper pot as if it were a fort.
+> [kind] Ask who will pay for the loss. | The driver brings bread to the men who helped. | wait 0, morale 3, deed justice 1
+> [coin] Buy the load before it spoils. | The work is done, though the clerk keeps the change. | money -15, deed trade 1
+> [hard] Leave it for the next rider. | You ride on. The trouble stays behind, for now. | morale -3, deed lies 1
+
+@ road_043 plains
+: A child has followed the column since dawn and will not say why.
+> [kind] Keep the animals safe and clear the way. | The child is safe, and the column loses an hour. | wait 0, morale 3, deed justice 1
+> [coin] Hire a local guide to find another crossing. | You save the carts and lose a little daylight. | money -16, deed trade 1
+> [hard] Take what the army needs and move on. | Your men move quickly; the village closes its doors. | morale -4, deed lies 1
+
+@ road_044 desert
+: A flock of goats blocks the pass. The herder asks for a path around your baggage.
+> [kind] Give the family a place by the fire. | The mahout wakes up and apologises to everyone. | wait 0, morale 3, deed justice 1
+> [coin] Pay the herder to lead the carts around. | The guide knows the path and charges for knowing it. | money -17, deed trade 1
+> [hard] Make the guard answer before you decide. | The guard answers. His family hears about it later. | morale -5, deed lies 1
+
+@ road_045 hills
+: A letter is caught under a stone beside the road.
+> [kind] Help the people first. | They work together, and the road opens before dark. | wait 0, morale 3, deed justice 1
+> [coin] Pay for the repair and write a receipt. | The receipt is clear. The price is not kind. | money -18, deed trade 1
+> [hard] Order the column through. | The road clears. Nobody thanks you. | morale -6, deed lies 1
+
+@ road_046 forest
+: An elephant has stopped at the bridge and refuses to move.
+> [kind] Ask who will pay for the loss. | The driver brings bread to the men who helped. | wait 0, morale 3, deed justice 1
+> [coin] Buy the load before it spoils. | The work is done, though the clerk keeps the change. | money -19, deed trade 1
+> [hard] Leave it for the next rider. | You ride on. The trouble stays behind, for now. | morale -2, deed lies 1
+
+@ road_047 delta
+: A potter's load has spilled into the dust. One jar still holds water.
+> [kind] Keep the animals safe and clear the way. | The child is safe, and the column loses an hour. | wait 0, morale 3, deed justice 1
+> [coin] Hire a local guide to find another crossing. | You save the carts and lose a little daylight. | money -20, deed trade 1
+> [hard] Take what the army needs and move on. | Your men move quickly; the village closes its doors. | morale -3, deed lies 1
+
+@ road_048 coast
+: A deserter asks for a cup of water before he gives you his name.
+> [kind] Give the family a place by the fire. | The mahout wakes up and apologises to everyone. | wait 0, morale 3, deed justice 1
+> [coin] Pay the herder to lead the carts around. | The guide knows the path and charges for knowing it. | money -21, deed trade 1
+> [hard] Make the guard answer before you decide. | The guard answers. His family hears about it later. | morale -4, deed lies 1
+
+@ road_049 mountain
+: A cart wheel has split on the road. The driver says the axle was fine yesterday.
+> [kind] Help the people first. | They work together, and the road opens before dark. | wait 0, morale 3, deed justice 1
+> [coin] Pay for the repair and write a receipt. | The receipt is clear. The price is not kind. | money -22, deed trade 1
+> [hard] Order the column through. | The road clears. Nobody thanks you. | morale -5, deed lies 1
+
+@ road_050 plains
+: A woman at the roadside is looking for her son. He followed the levy carts.
+> [kind] Ask who will pay for the loss. | The driver brings bread to the men who helped. | wait 0, morale 3, deed justice 1
+> [coin] Buy the load before it spoils. | The work is done, though the clerk keeps the change. | money -23, deed trade 1
+> [hard] Leave it for the next rider. | You ride on. The trouble stays behind, for now. | morale -6, deed lies 1
+
+@ road_051 desert
+: A horse has wandered into the line with a silk saddle and no rider.
+> [kind] Keep the animals safe and clear the way. | The child is safe, and the column loses an hour. | wait 0, morale 3, deed justice 1
+> [coin] Hire a local guide to find another crossing. | You save the carts and lose a little daylight. | money -24, deed trade 1
+> [hard] Take what the army needs and move on. | Your men move quickly; the village closes its doors. | morale -2, deed lies 1
+
+@ road_052 hills
+: The rain has turned the track to black paste. A grain cart is sinking.
+> [kind] Give the family a place by the fire. | The mahout wakes up and apologises to everyone. | wait 0, morale 3, deed justice 1
+> [coin] Pay the herder to lead the carts around. | The guide knows the path and charges for knowing it. | money -25, deed trade 1
+> [hard] Make the guard answer before you decide. | The guard answers. His family hears about it later. | morale -3, deed lies 1
+
+@ road_053 forest
+: A drummer asks for payment before he will warn the next village.
+> [kind] Help the people first. | They work together, and the road opens before dark. | wait 0, morale 3, deed justice 1
+> [coin] Pay for the repair and write a receipt. | The receipt is clear. The price is not kind. | money -26, deed trade 1
+> [hard] Order the column through. | The road clears. Nobody thanks you. | morale -4, deed lies 1
+
+@ road_054 delta
+: Two soldiers are disputing a copper pot as if it were a fort.
+> [kind] Ask who will pay for the loss. | The driver brings bread to the men who helped. | wait 0, morale 3, deed justice 1
+> [coin] Buy the load before it spoils. | The work is done, though the clerk keeps the change. | money -27, deed trade 1
+> [hard] Leave it for the next rider. | You ride on. The trouble stays behind, for now. | morale -5, deed lies 1
+
+@ road_055 coast
+: A child has followed the column since dawn and will not say why.
+> [kind] Keep the animals safe and clear the way. | The child is safe, and the column loses an hour. | wait 0, morale 3, deed justice 1
+> [coin] Hire a local guide to find another crossing. | You save the carts and lose a little daylight. | money -10, deed trade 1
+> [hard] Take what the army needs and move on. | Your men move quickly; the village closes its doors. | morale -6, deed lies 1
+
+@ road_056 mountain
+: A flock of goats blocks the pass. The herder asks for a path around your baggage.
+> [kind] Give the family a place by the fire. | The mahout wakes up and apologises to everyone. | wait 0, morale 3, deed justice 1
+> [coin] Pay the herder to lead the carts around. | The guide knows the path and charges for knowing it. | money -11, deed trade 1
+> [hard] Make the guard answer before you decide. | The guard answers. His family hears about it later. | morale -2, deed lies 1
+
+@ road_057 plains
+: A letter is caught under a stone beside the road.
+> [kind] Help the people first. | They work together, and the road opens before dark. | wait 0, morale 3, deed justice 1
+> [coin] Pay for the repair and write a receipt. | The receipt is clear. The price is not kind. | money -12, deed trade 1
+> [hard] Order the column through. | The road clears. Nobody thanks you. | morale -3, deed lies 1
+
+@ road_058 desert
+: An elephant has stopped at the bridge and refuses to move.
+> [kind] Ask who will pay for the loss. | The driver brings bread to the men who helped. | wait 0, morale 3, deed justice 1
+> [coin] Buy the load before it spoils. | The work is done, though the clerk keeps the change. | money -13, deed trade 1
+> [hard] Leave it for the next rider. | You ride on. The trouble stays behind, for now. | morale -4, deed lies 1
+
+@ road_059 hills
+: A potter's load has spilled into the dust. One jar still holds water.
+> [kind] Keep the animals safe and clear the way. | The child is safe, and the column loses an hour. | wait 0, morale 3, deed justice 1
+> [coin] Hire a local guide to find another crossing. | You save the carts and lose a little daylight. | money -14, deed trade 1
+> [hard] Take what the army needs and move on. | Your men move quickly; the village closes its doors. | morale -5, deed lies 1
+
+@ road_060 forest
+: A deserter asks for a cup of water before he gives you his name.
+> [kind] Give the family a place by the fire. | The mahout wakes up and apologises to everyone. | wait 0, morale 3, deed justice 1
+> [coin] Pay the herder to lead the carts around. | The guide knows the path and charges for knowing it. | money -15, deed trade 1
+> [hard] Make the guard answer before you decide. | The guard answers. His family hears about it later. | morale -6, deed lies 1
+
+@ city_agra_01 city
+: A warning: the market scale has been filed down. If no one checks it, tomorrow's grain price will start a riot in Agra.
+> [honest] Ask both sides to state the amount. | The clerk writes it down. The seller changes his story once. | wait 1, deed justice 1
+> [coin] Pay the smaller claim. | The argument stops. The other claimant keeps the receipt. | money -8, deed peace 1
+> [hard] Let the guard decide. | The guard decides quickly. The market remembers longer. | morale -2, deed cruelty 1
+
+@ city_delhi_02 city
+: A warning: the market scale has been filed down. If no one checks it, tomorrow's grain price will start a riot in Delhi.
+> [honest] Ask both sides to state the amount. | The clerk writes it down. The seller changes his story once. | wait 1, deed justice 1
+> [coin] Pay the smaller claim. | The argument stops. The other claimant keeps the receipt. | money -9, deed peace 1
+> [hard] Let the guard decide. | The guard decides quickly. The market remembers longer. | morale -2, deed cruelty 1
+
+@ city_kabul_03 city
+: A warning: the market scale has been filed down. If no one checks it, tomorrow's grain price will start a riot in Kabul.
+> [honest] Ask both sides to state the amount. | The clerk writes it down. The seller changes his story once. | wait 1, deed justice 1
+> [coin] Pay the smaller claim. | The argument stops. The other claimant keeps the receipt. | money -10, deed peace 1
+> [hard] Let the guard decide. | The guard decides quickly. The market remembers longer. | morale -2, deed cruelty 1
+
+@ city_lahore_04 city
+: A warning: the market scale has been filed down. If no one checks it, tomorrow's grain price will start a riot in Lahore.
+> [honest] Ask both sides to state the amount. | The clerk writes it down. The seller changes his story once. | wait 1, deed justice 1
+> [coin] Pay the smaller claim. | The argument stops. The other claimant keeps the receipt. | money -11, deed peace 1
+> [hard] Let the guard decide. | The guard decides quickly. The market remembers longer. | morale -2, deed cruelty 1
+
+@ city_multan_05 city
+: A warning: the market scale has been filed down. If no one checks it, tomorrow's grain price will start a riot in Multan.
+> [honest] Ask both sides to state the amount. | The clerk writes it down. The seller changes his story once. | wait 1, deed justice 1
+> [coin] Pay the smaller claim. | The argument stops. The other claimant keeps the receipt. | money -12, deed peace 1
+> [hard] Let the guard decide. | The guard decides quickly. The market remembers longer. | morale -2, deed cruelty 1
+
+@ city_srinagar_06 city
+: A warning: the market scale has been filed down. If no one checks it, tomorrow's grain price will start a riot in Srinagar.
+> [honest] Ask both sides to state the amount. | The clerk writes it down. The seller changes his story once. | wait 1, deed justice 1
+> [coin] Pay the smaller claim. | The argument stops. The other claimant keeps the receipt. | money -13, deed peace 1
+> [hard] Let the guard decide. | The guard decides quickly. The market remembers longer. | morale -2, deed cruelty 1
+
+@ city_ahmedabad_07 city
+: A warning: the market scale has been filed down. If no one checks it, tomorrow's grain price will start a riot in Ahmedabad.
+> [honest] Ask both sides to state the amount. | The clerk writes it down. The seller changes his story once. | wait 1, deed justice 1
+> [coin] Pay the smaller claim. | The argument stops. The other claimant keeps the receipt. | money -14, deed peace 1
+> [hard] Let the guard decide. | The guard decides quickly. The market remembers longer. | morale -2, deed cruelty 1
+
+@ city_amber_08 city
+: A warning: the market scale has been filed down. If no one checks it, tomorrow's grain price will start a riot in Amber.
+> [honest] Ask both sides to state the amount. | The clerk writes it down. The seller changes his story once. | wait 1, deed justice 1
+> [coin] Pay the smaller claim. | The argument stops. The other claimant keeps the receipt. | money -15, deed peace 1
+> [hard] Let the guard decide. | The guard decides quickly. The market remembers longer. | morale -2, deed cruelty 1
+
+@ city_aurangabad_09 city
+: A warning: the market scale has been filed down. If no one checks it, tomorrow's grain price will start a riot in Aurangabad.
+> [honest] Ask both sides to state the amount. | The clerk writes it down. The seller changes his story once. | wait 1, deed justice 1
+> [coin] Pay the smaller claim. | The argument stops. The other claimant keeps the receipt. | money -16, deed peace 1
+> [hard] Let the guard decide. | The guard decides quickly. The market remembers longer. | morale -2, deed cruelty 1
+
+@ city_bijapur_10 city
+: A warning: the market scale has been filed down. If no one checks it, tomorrow's grain price will start a riot in Bijapur.
+> [honest] Ask both sides to state the amount. | The clerk writes it down. The seller changes his story once. | wait 1, deed justice 1
+> [coin] Pay the smaller claim. | The argument stops. The other claimant keeps the receipt. | money -17, deed peace 1
+> [hard] Let the guard decide. | The guard decides quickly. The market remembers longer. | morale -2, deed cruelty 1
+
+@ city_burhanpur_11 city
+: At Burhanpur, a seller asks you to settle a dispute over a sack of rice.
+> [honest] Ask both sides to state the amount. | The clerk writes it down. The seller changes his story once. | wait 1, deed justice 1
+> [coin] Pay the smaller claim. | The argument stops. The other claimant keeps the receipt. | money -18, deed peace 1
+> [hard] Let the guard decide. | The guard decides quickly. The market remembers longer. | morale -2, deed cruelty 1
+
+@ city_calicut_12 city
+: At Calicut, a porter asks you to settle a dispute over a broken scale.
+> [honest] Ask both sides to state the amount. | The clerk writes it down. The seller changes his story once. | wait 1, deed justice 1
+> [coin] Pay the smaller claim. | The argument stops. The other claimant keeps the receipt. | money -19, deed peace 1
+> [hard] Let the guard decide. | The guard decides quickly. The market remembers longer. | morale -2, deed cruelty 1
+
+@ city_cuttack_13 city
+: At Cuttack, a clerk asks you to settle a dispute over a lost purse.
+> [honest] Ask both sides to state the amount. | The clerk writes it down. The seller changes his story once. | wait 1, deed justice 1
+> [coin] Pay the smaller claim. | The argument stops. The other claimant keeps the receipt. | money -20, deed peace 1
+> [hard] Let the guard decide. | The guard decides quickly. The market remembers longer. | morale -2, deed cruelty 1
+
+@ city_deogarh_14 city
+: At Deogarh, a widow asks you to settle a dispute over a late wage.
+> [honest] Ask both sides to state the amount. | The clerk writes it down. The seller changes his story once. | wait 1, deed justice 1
+> [coin] Pay the smaller claim. | The argument stops. The other claimant keeps the receipt. | money -21, deed peace 1
+> [hard] Let the guard decide. | The guard decides quickly. The market remembers longer. | morale -2, deed cruelty 1
+
+@ city_dhaka_15 city
+: At Dhaka, a guard asks you to settle a dispute over a cart space.
+> [honest] Ask both sides to state the amount. | The clerk writes it down. The seller changes his story once. | wait 1, deed justice 1
+> [coin] Pay the smaller claim. | The argument stops. The other claimant keeps the receipt. | money -22, deed peace 1
+> [hard] Let the guard decide. | The guard decides quickly. The market remembers longer. | morale -2, deed cruelty 1
+
+@ city_garhgaon_16 city
+: At Garhgaon, a seller asks you to settle a dispute over a sack of rice.
+> [honest] Ask both sides to state the amount. | The clerk writes it down. The seller changes his story once. | wait 1, deed justice 1
+> [coin] Pay the smaller claim. | The argument stops. The other claimant keeps the receipt. | money -23, deed peace 1
+> [hard] Let the guard decide. | The guard decides quickly. The market remembers longer. | morale -2, deed cruelty 1
+
+@ city_goa_17 city
+: At Goa, a porter asks you to settle a dispute over a broken scale.
+> [honest] Ask both sides to state the amount. | The clerk writes it down. The seller changes his story once. | wait 1, deed justice 1
+> [coin] Pay the smaller claim. | The argument stops. The other claimant keeps the receipt. | money -24, deed peace 1
+> [hard] Let the guard decide. | The guard decides quickly. The market remembers longer. | morale -2, deed cruelty 1
+
+@ city_golconda_18 city
+: At Golconda, a clerk asks you to settle a dispute over a lost purse.
+> [honest] Ask both sides to state the amount. | The clerk writes it down. The seller changes his story once. | wait 1, deed justice 1
+> [coin] Pay the smaller claim. | The argument stops. The other claimant keeps the receipt. | money -25, deed peace 1
+> [hard] Let the guard decide. | The guard decides quickly. The market remembers longer. | morale -2, deed cruelty 1
+
+@ city_jodhpur_19 city
+: At Jodhpur, a widow asks you to settle a dispute over a late wage.
+> [honest] Ask both sides to state the amount. | The clerk writes it down. The seller changes his story once. | wait 1, deed justice 1
+> [coin] Pay the smaller claim. | The argument stops. The other claimant keeps the receipt. | money -26, deed peace 1
+> [hard] Let the guard decide. | The guard decides quickly. The market remembers longer. | morale -2, deed cruelty 1
+
+@ city_madras_20 city
+: At Madras, a guard asks you to settle a dispute over a cart space.
+> [honest] Ask both sides to state the amount. | The clerk writes it down. The seller changes his story once. | wait 1, deed justice 1
+> [coin] Pay the smaller claim. | The argument stops. The other claimant keeps the receipt. | money -27, deed peace 1
+> [hard] Let the guard decide. | The guard decides quickly. The market remembers longer. | morale -2, deed cruelty 1
+
+@ city_madurai_21 city
+: At Madurai, a seller asks you to settle a dispute over a sack of rice.
+> [honest] Ask both sides to state the amount. | The clerk writes it down. The seller changes his story once. | wait 1, deed justice 1
+> [coin] Pay the smaller claim. | The argument stops. The other claimant keeps the receipt. | money -8, deed peace 1
+> [hard] Let the guard decide. | The guard decides quickly. The market remembers longer. | morale -2, deed cruelty 1
+
+@ city_patna_22 city
+: At Patna, a porter asks you to settle a dispute over a broken scale.
+> [honest] Ask both sides to state the amount. | The clerk writes it down. The seller changes his story once. | wait 1, deed justice 1
+> [coin] Pay the smaller claim. | The argument stops. The other claimant keeps the receipt. | money -9, deed peace 1
+> [hard] Let the guard decide. | The guard decides quickly. The market remembers longer. | morale -2, deed cruelty 1
+
+@ city_rajgad_23 city
+: At Rajgad, a clerk asks you to settle a dispute over a lost purse.
+> [honest] Ask both sides to state the amount. | The clerk writes it down. The seller changes his story once. | wait 1, deed justice 1
+> [coin] Pay the smaller claim. | The argument stops. The other claimant keeps the receipt. | money -10, deed peace 1
+> [hard] Let the guard decide. | The guard decides quickly. The market remembers longer. | morale -2, deed cruelty 1
+
+@ city_rajmahal_24 city
+: At Rajmahal, a widow asks you to settle a dispute over a late wage.
+> [honest] Ask both sides to state the amount. | The clerk writes it down. The seller changes his story once. | wait 1, deed justice 1
+> [coin] Pay the smaller claim. | The argument stops. The other claimant keeps the receipt. | money -11, deed peace 1
+> [hard] Let the guard decide. | The guard decides quickly. The market remembers longer. | morale -2, deed cruelty 1
+
+@ city_srirangapatna_25 city
+: At Srirangapatna, a guard asks you to settle a dispute over a cart space.
+> [honest] Ask both sides to state the amount. | The clerk writes it down. The seller changes his story once. | wait 1, deed justice 1
+> [coin] Pay the smaller claim. | The argument stops. The other claimant keeps the receipt. | money -12, deed peace 1
+> [hard] Let the guard decide. | The guard decides quickly. The market remembers longer. | morale -2, deed cruelty 1
+
+@ city_surat_26 city
+: At Surat, a seller asks you to settle a dispute over a sack of rice.
+> [honest] Ask both sides to state the amount. | The clerk writes it down. The seller changes his story once. | wait 1, deed justice 1
+> [coin] Pay the smaller claim. | The argument stops. The other claimant keeps the receipt. | money -13, deed peace 1
+> [hard] Let the guard decide. | The guard decides quickly. The market remembers longer. | morale -2, deed cruelty 1
+
+@ city_udaipur_27 city
+: At Udaipur, a porter asks you to settle a dispute over a broken scale.
+> [honest] Ask both sides to state the amount. | The clerk writes it down. The seller changes his story once. | wait 1, deed justice 1
+> [coin] Pay the smaller claim. | The argument stops. The other claimant keeps the receipt. | money -14, deed peace 1
+> [hard] Let the guard decide. | The guard decides quickly. The market remembers longer. | morale -2, deed cruelty 1
+
+@ city_agra_28 city
+: At Agra, a clerk asks you to settle a dispute over a lost purse.
+> [honest] Ask both sides to state the amount. | The clerk writes it down. The seller changes his story once. | wait 1, deed justice 1
+> [coin] Pay the smaller claim. | The argument stops. The other claimant keeps the receipt. | money -15, deed peace 1
+> [hard] Let the guard decide. | The guard decides quickly. The market remembers longer. | morale -2, deed cruelty 1
+
+@ city_delhi_29 city
+: At Delhi, a widow asks you to settle a dispute over a late wage.
+> [honest] Ask both sides to state the amount. | The clerk writes it down. The seller changes his story once. | wait 1, deed justice 1
+> [coin] Pay the smaller claim. | The argument stops. The other claimant keeps the receipt. | money -16, deed peace 1
+> [hard] Let the guard decide. | The guard decides quickly. The market remembers longer. | morale -2, deed cruelty 1
+
+@ city_kabul_30 city
+: At Kabul, a guard asks you to settle a dispute over a cart space.
+> [honest] Ask both sides to state the amount. | The clerk writes it down. The seller changes his story once. | wait 1, deed justice 1
+> [coin] Pay the smaller claim. | The argument stops. The other claimant keeps the receipt. | money -17, deed peace 1
+> [hard] Let the guard decide. | The guard decides quickly. The market remembers longer. | morale -2, deed cruelty 1
+
+@ camp_001 camp
+: A warning: the water skins smell of smoke. If the camp drinks before they are checked, the whole line may fall ill.
+> [kind] Put a steady hand on it. | Someone makes tea, someone finds a blanket, and the argument loses steam. | morale 4, deed peace 1
+> [honest] Ask everyone what they saw. | The story changes twice. The third version is useful. | wait 1, deed learning 1
+> [coin] Pay for a quick fix. | The repair is quick. The price arrives with interest. | money -6, deed trade 1
+
+@ camp_002 camp
+: A warning: the water skins smell of smoke. If the camp drinks before they are checked, the whole line may fall ill.
+> [kind] Put a steady hand on it. | Someone makes tea, someone finds a blanket, and the argument loses steam. | morale 4, deed peace 1
+> [honest] Ask everyone what they saw. | The story changes twice. The third version is useful. | wait 1, deed learning 1
+> [coin] Pay for a quick fix. | The repair is quick. The price arrives with interest. | money -7, deed trade 1
+
+@ camp_003 camp
+: A warning: the water skins smell of smoke. If the camp drinks before they are checked, the whole line may fall ill.
+> [kind] Put a steady hand on it. | Someone makes tea, someone finds a blanket, and the argument loses steam. | morale 4, deed peace 1
+> [honest] Ask everyone what they saw. | The story changes twice. The third version is useful. | wait 1, deed learning 1
+> [coin] Pay for a quick fix. | The repair is quick. The price arrives with interest. | money -8, deed trade 1
+
+@ camp_004 camp
+: A warning: the water skins smell of smoke. If the camp drinks before they are checked, the whole line may fall ill.
+> [kind] Put a steady hand on it. | Someone makes tea, someone finds a blanket, and the argument loses steam. | morale 4, deed peace 1
+> [honest] Ask everyone what they saw. | The story changes twice. The third version is useful. | wait 1, deed learning 1
+> [coin] Pay for a quick fix. | The repair is quick. The price arrives with interest. | money -9, deed trade 1
+
+@ camp_005 camp
+: A warning: the water skins smell of smoke. If the camp drinks before they are checked, the whole line may fall ill.
+> [kind] Put a steady hand on it. | Someone makes tea, someone finds a blanket, and the argument loses steam. | morale 4, deed peace 1
+> [honest] Ask everyone what they saw. | The story changes twice. The third version is useful. | wait 1, deed learning 1
+> [coin] Pay for a quick fix. | The repair is quick. The price arrives with interest. | money -10, deed trade 1
+
+@ camp_006 camp
+: A warning: the water skins smell of smoke. If the camp drinks before they are checked, the whole line may fall ill.
+> [kind] Put a steady hand on it. | Someone makes tea, someone finds a blanket, and the argument loses steam. | morale 4, deed peace 1
+> [honest] Ask everyone what they saw. | The story changes twice. The third version is useful. | wait 1, deed learning 1
+> [coin] Pay for a quick fix. | The repair is quick. The price arrives with interest. | money -11, deed trade 1
+
+@ camp_007 camp
+: A warning: the water skins smell of smoke. If the camp drinks before they are checked, the whole line may fall ill.
+> [kind] Put a steady hand on it. | Someone makes tea, someone finds a blanket, and the argument loses steam. | morale 4, deed peace 1
+> [honest] Ask everyone what they saw. | The story changes twice. The third version is useful. | wait 1, deed learning 1
+> [coin] Pay for a quick fix. | The repair is quick. The price arrives with interest. | money -12, deed trade 1
+
+@ camp_008 camp
+: A warning: the water skins smell of smoke. If the camp drinks before they are checked, the whole line may fall ill.
+> [kind] Put a steady hand on it. | Someone makes tea, someone finds a blanket, and the argument loses steam. | morale 4, deed peace 1
+> [honest] Ask everyone what they saw. | The story changes twice. The third version is useful. | wait 1, deed learning 1
+> [coin] Pay for a quick fix. | The repair is quick. The price arrives with interest. | money -13, deed trade 1
+
+@ camp_009 camp
+: A warning: the water skins smell of smoke. If the camp drinks before they are checked, the whole line may fall ill.
+> [kind] Put a steady hand on it. | Someone makes tea, someone finds a blanket, and the argument loses steam. | morale 4, deed peace 1
+> [honest] Ask everyone what they saw. | The story changes twice. The third version is useful. | wait 1, deed learning 1
+> [coin] Pay for a quick fix. | The repair is quick. The price arrives with interest. | money -14, deed trade 1
+
+@ camp_010 camp
+: A warning: the water skins smell of smoke. If the camp drinks before they are checked, the whole line may fall ill.
+> [kind] Put a steady hand on it. | Someone makes tea, someone finds a blanket, and the argument loses steam. | morale 4, deed peace 1
+> [honest] Ask everyone what they saw. | The story changes twice. The third version is useful. | wait 1, deed learning 1
+> [coin] Pay for a quick fix. | The repair is quick. The price arrives with interest. | money -15, deed trade 1
+
+@ camp_011 camp
+: At the camp edge, the cook has lost the salt chest.
+> [kind] Put a steady hand on it. | Someone makes tea, someone finds a blanket, and the argument loses steam. | morale 4, deed peace 1
+> [honest] Ask everyone what they saw. | The story changes twice. The third version is useful. | wait 1, deed learning 1
+> [coin] Pay for a quick fix. | The repair is quick. The price arrives with interest. | money -16, deed trade 1
+
+@ camp_012 camp
+: At the camp edge, the deserter is hiding by the water skins.
+> [kind] Put a steady hand on it. | Someone makes tea, someone finds a blanket, and the argument loses steam. | morale 4, deed peace 1
+> [honest] Ask everyone what they saw. | The story changes twice. The third version is useful. | wait 1, deed learning 1
+> [coin] Pay for a quick fix. | The repair is quick. The price arrives with interest. | money -17, deed trade 1
+
+@ camp_013 camp
+: At the camp edge, the two companions are arguing over a blanket.
+> [kind] Put a steady hand on it. | Someone makes tea, someone finds a blanket, and the argument loses steam. | morale 4, deed peace 1
+> [honest] Ask everyone what they saw. | The story changes twice. The third version is useful. | wait 1, deed learning 1
+> [coin] Pay for a quick fix. | The repair is quick. The price arrives with interest. | money -18, deed trade 1
+
+@ camp_014 camp
+: At the camp edge, the a child is born in the baggage train.
+> [kind] Put a steady hand on it. | Someone makes tea, someone finds a blanket, and the argument loses steam. | morale 4, deed peace 1
+> [honest] Ask everyone what they saw. | The story changes twice. The third version is useful. | wait 1, deed learning 1
+> [coin] Pay for a quick fix. | The repair is quick. The price arrives with interest. | money -19, deed trade 1
+
+@ camp_015 camp
+: At the camp edge, the elephant has eaten the cook's tent rope.
+> [kind] Put a steady hand on it. | Someone makes tea, someone finds a blanket, and the argument loses steam. | morale 4, deed peace 1
+> [honest] Ask everyone what they saw. | The story changes twice. The third version is useful. | wait 1, deed learning 1
+> [coin] Pay for a quick fix. | The repair is quick. The price arrives with interest. | money -6, deed trade 1
+
+@ camp_016 camp
+: At the camp edge, the soldier is coughing through the night.
+> [kind] Put a steady hand on it. | Someone makes tea, someone finds a blanket, and the argument loses steam. | morale 4, deed peace 1
+> [honest] Ask everyone what they saw. | The story changes twice. The third version is useful. | wait 1, deed learning 1
+> [coin] Pay for a quick fix. | The repair is quick. The price arrives with interest. | money -7, deed trade 1
+
+@ camp_017 camp
+: At the camp edge, the singer has asked for a place near the fire.
+> [kind] Put a steady hand on it. | Someone makes tea, someone finds a blanket, and the argument loses steam. | morale 4, deed peace 1
+> [honest] Ask everyone what they saw. | The story changes twice. The third version is useful. | wait 1, deed learning 1
+> [coin] Pay for a quick fix. | The repair is quick. The price arrives with interest. | money -8, deed trade 1
+
+@ camp_018 camp
+: At the camp edge, the a pot of lentils is missing.
+> [kind] Put a steady hand on it. | Someone makes tea, someone finds a blanket, and the argument loses steam. | morale 4, deed peace 1
+> [honest] Ask everyone what they saw. | The story changes twice. The third version is useful. | wait 1, deed learning 1
+> [coin] Pay for a quick fix. | The repair is quick. The price arrives with interest. | money -9, deed trade 1
+
+@ camp_019 camp
+: At the camp edge, the horse has gone lame.
+> [kind] Put a steady hand on it. | Someone makes tea, someone finds a blanket, and the argument loses steam. | morale 4, deed peace 1
+> [honest] Ask everyone what they saw. | The story changes twice. The third version is useful. | wait 1, deed learning 1
+> [coin] Pay for a quick fix. | The repair is quick. The price arrives with interest. | money -10, deed trade 1
+
+@ camp_020 camp
+: At the camp edge, the guard found an unfamiliar seal.
+> [kind] Put a steady hand on it. | Someone makes tea, someone finds a blanket, and the argument loses steam. | morale 4, deed peace 1
+> [honest] Ask everyone what they saw. | The story changes twice. The third version is useful. | wait 1, deed learning 1
+> [coin] Pay for a quick fix. | The repair is quick. The price arrives with interest. | money -11, deed trade 1
+
+@ camp_021 camp
+: At the camp edge, the cook has lost the salt chest.
+> [kind] Put a steady hand on it. | Someone makes tea, someone finds a blanket, and the argument loses steam. | morale 4, deed peace 1
+> [honest] Ask everyone what they saw. | The story changes twice. The third version is useful. | wait 1, deed learning 1
+> [coin] Pay for a quick fix. | The repair is quick. The price arrives with interest. | money -12, deed trade 1
+
+@ camp_022 camp
+: At the camp edge, the deserter is hiding by the water skins.
+> [kind] Put a steady hand on it. | Someone makes tea, someone finds a blanket, and the argument loses steam. | morale 4, deed peace 1
+> [honest] Ask everyone what they saw. | The story changes twice. The third version is useful. | wait 1, deed learning 1
+> [coin] Pay for a quick fix. | The repair is quick. The price arrives with interest. | money -13, deed trade 1
+
+@ camp_023 camp
+: At the camp edge, the two companions are arguing over a blanket.
+> [kind] Put a steady hand on it. | Someone makes tea, someone finds a blanket, and the argument loses steam. | morale 4, deed peace 1
+> [honest] Ask everyone what they saw. | The story changes twice. The third version is useful. | wait 1, deed learning 1
+> [coin] Pay for a quick fix. | The repair is quick. The price arrives with interest. | money -14, deed trade 1
+
+@ camp_024 camp
+: At the camp edge, the a child is born in the baggage train.
+> [kind] Put a steady hand on it. | Someone makes tea, someone finds a blanket, and the argument loses steam. | morale 4, deed peace 1
+> [honest] Ask everyone what they saw. | The story changes twice. The third version is useful. | wait 1, deed learning 1
+> [coin] Pay for a quick fix. | The repair is quick. The price arrives with interest. | money -15, deed trade 1
+
+@ camp_025 camp
+: At the camp edge, the elephant has eaten the cook's tent rope.
+> [kind] Put a steady hand on it. | Someone makes tea, someone finds a blanket, and the argument loses steam. | morale 4, deed peace 1
+> [honest] Ask everyone what they saw. | The story changes twice. The third version is useful. | wait 1, deed learning 1
+> [coin] Pay for a quick fix. | The repair is quick. The price arrives with interest. | money -16, deed trade 1
+
+@ camp_026 camp
+: At the camp edge, the soldier is coughing through the night.
+> [kind] Put a steady hand on it. | Someone makes tea, someone finds a blanket, and the argument loses steam. | morale 4, deed peace 1
+> [honest] Ask everyone what they saw. | The story changes twice. The third version is useful. | wait 1, deed learning 1
+> [coin] Pay for a quick fix. | The repair is quick. The price arrives with interest. | money -17, deed trade 1
+
+@ camp_027 camp
+: At the camp edge, the singer has asked for a place near the fire.
+> [kind] Put a steady hand on it. | Someone makes tea, someone finds a blanket, and the argument loses steam. | morale 4, deed peace 1
+> [honest] Ask everyone what they saw. | The story changes twice. The third version is useful. | wait 1, deed learning 1
+> [coin] Pay for a quick fix. | The repair is quick. The price arrives with interest. | money -18, deed trade 1
+
+@ camp_028 camp
+: At the camp edge, the a pot of lentils is missing.
+> [kind] Put a steady hand on it. | Someone makes tea, someone finds a blanket, and the argument loses steam. | morale 4, deed peace 1
+> [honest] Ask everyone what they saw. | The story changes twice. The third version is useful. | wait 1, deed learning 1
+> [coin] Pay for a quick fix. | The repair is quick. The price arrives with interest. | money -19, deed trade 1
+
+@ camp_029 camp
+: At the camp edge, the horse has gone lame.
+> [kind] Put a steady hand on it. | Someone makes tea, someone finds a blanket, and the argument loses steam. | morale 4, deed peace 1
+> [honest] Ask everyone what they saw. | The story changes twice. The third version is useful. | wait 1, deed learning 1
+> [coin] Pay for a quick fix. | The repair is quick. The price arrives with interest. | money -6, deed trade 1
+
+@ camp_030 camp
+: At the camp edge, the guard found an unfamiliar seal.
+> [kind] Put a steady hand on it. | Someone makes tea, someone finds a blanket, and the argument loses steam. | morale 4, deed peace 1
+> [honest] Ask everyone what they saw. | The story changes twice. The third version is useful. | wait 1, deed learning 1
+> [coin] Pay for a quick fix. | The repair is quick. The price arrives with interest. | money -7, deed trade 1
