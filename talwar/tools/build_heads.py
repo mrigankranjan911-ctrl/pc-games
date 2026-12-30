@@ -95,7 +95,7 @@ def build(name, sex, mix, extra, hair=(.03, .02, .017), beard=0., moustache=0., 
     r = np.random.default_rng(7).random((N_, N_)); r = (r + np.roll(r, 1, 0) + np.roll(r, 2, 0) + np.roll(r, 3, 0) + np.roll(r, 4, 0)) / 5; r = np.clip((r - .5) * 2.2 + .5, 0, 1)
     im[PX[:, 0], PX[:, 1]] = paint(PP, PL, r[PX[:, 0], PX[:, 1]])[0]
     # swatches along the top for eyes, hair and gold
-    hcol = np.array(hair) * (1 - age_grey) + np.array([.33, .32, .30]) * age_grey; SW = [(.75, .71, .67), (.02, .012, .008), (.10, .045, .02), (.004, .003, .003), tuple(hcol * .9), (.75, .45, .12)]
+    hcol = np.array(hair) * (1 - age_grey) + np.array([.33, .32, .30]) * age_grey; SW = [(.50, .46, .42), (.02, .012, .008), (.042, .020, .010), (.004, .003, .003), tuple(hcol * .9), (.75, .45, .12)]
     for i, k in enumerate(SW): im[N_ - 90:, i * 90:(i + 1) * 90] = (*k, 0)
     for i in range(90): im[N_ - 90 + i, 360:450, :3] = hcol * (.5 + r[i, 100:190, None] * 1.1)
     srgb = np.where(im[..., :3] < .0031308, im[..., :3] * 12.92, 1.055 * np.maximum(im[..., :3], 1e-6) ** (1 / 2.4) - .055)
@@ -122,7 +122,7 @@ def build(name, sex, mix, extra, hair=(.03, .02, .017), beard=0., moustache=0., 
             for j in range(14):
                 f = 2 * math.pi * j / 14; pv.append((c + er * .985 * np.array([math.sin(t) * math.cos(f), math.sin(t) * math.sin(f), math.cos(t)])).tolist())
         for i in range(R):
-            k = 3 if i < 1 else (2 if i < 2 else (1 if i < 3 else 0))
+            k = 3 if i < 1 else (2 if i < 3 else (1 if i < 4 else 0))
             for j in range(14): fs.append([i * 14 + j, i * 14 + (j + 1) % 14, (i + 1) * 14 + (j + 1) % 14, (i + 1) * 14 + j][::-1]); us.append([sw(k)] * 4)
         add(pv, fs, us)
         if sex == 'female': ball([.80 * s, ec[1] - .42, .2], [.035, .06, .035], 5, 8, 5)

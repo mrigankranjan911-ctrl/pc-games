@@ -4,12 +4,13 @@ class_name Flora
 const LEAF_SHADER := "
 shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_disabled;
-uniform sampler2D leaves : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
-uniform vec3 dye : source_color = vec3(1.0);
-uniform vec3 dye2 : source_color = vec3(1.0);
+uniform sampler2D leaves : filter_linear_mipmap_anisotropic, repeat_disable;
+uniform vec3 dye = vec3(1.0);
+uniform vec3 dye2 = vec3(1.0);
 uniform float sway = 0.12;
 varying float shade;
 varying vec3 tint;
+%s
 void vertex() {
 	vec3 w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	float k = COLOR.r;
@@ -25,9 +26,10 @@ void fragment() {
 	vec4 c = texture(leaves, UV);
 	if (c.a < 0.42) discard;
 	if (!FRONT_FACING) NORMAL = -NORMAL;
-	ALBEDO = c.rgb * tint * mix(0.30, 1.05, shade);
+	vec3 k = c.rgb * tint * mix(0.42, 1.12, shade);
+	ALBEDO = lit(k);
 	ROUGHNESS = 1.0;
-	BACKLIGHT = c.rgb * tint * 0.35 * shade;
+	BACKLIGHT = lit(k * vec3(1.05, 1.1, 0.7)) * 0.6 * shade;
 }"
 
 const GRASS_SHADER := "
@@ -40,12 +42,13 @@ uniform sampler2D ground_mask : filter_linear, repeat_enable;
 uniform float h_low = 0.0;
 uniform float h_range = 1.0;
 uniform float h_span = 240.0;
-uniform vec3 low : source_color;
-uniform vec3 high : source_color;
-uniform vec3 dry : source_color;
+uniform vec3 low;
+uniform vec3 high;
+uniform vec3 dry;
 uniform float amount = 1.0;
 uniform float tall = 1.0;
 varying vec3 tint;
+%s
 void vertex() {
 	vec3 at = MODEL_MATRIX[3].xyz;
 	vec2 p = eye.xz + mod(at.xz - eye.xz + span * 0.5, span) - span * 0.5;
@@ -69,9 +72,9 @@ void vertex() {
 }
 void fragment() {
 	if (!FRONT_FACING) NORMAL = -NORMAL;
-	ALBEDO = tint;
+	ALBEDO = lit(tint);
 	ROUGHNESS = 1.0;
-	BACKLIGHT = tint * 0.3;
+	BACKLIGHT = lit(tint) * 0.5;
 }"
 
 static var _bark: StandardMaterial3D
@@ -90,10 +93,10 @@ static func bark() -> StandardMaterial3D:
 static func leaf_material(pic: String, dye: Color, dye2: Color, sway := 0.12) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = Shader.new()
-	m.shader.code = LEAF_SHADER
+	m.shader.code = LEAF_SHADER.replace("%s", Look.COLOUR)
 	m.set_shader_parameter("leaves", load("res://assets/field/%s.png" % pic))
-	m.set_shader_parameter("dye", dye)
-	m.set_shader_parameter("dye2", dye2)
+	m.set_shader_parameter("dye", Vector3(dye.r, dye.g, dye.b))
+	m.set_shader_parameter("dye2", Vector3(dye2.r, dye2.g, dye2.b))
 	m.set_shader_parameter("sway", sway)
 	return m
 

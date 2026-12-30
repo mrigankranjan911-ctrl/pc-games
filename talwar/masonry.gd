@@ -177,7 +177,7 @@ func awning(o: Vector3, r: Vector3, n: Vector3, w: float, y: float, out: float, 
 func meshes(into: Node3D) -> void:
 	if shader == null:
 		shader = Shader.new()
-		shader.code = CODE
+		shader.code = CODE.replace("%s", Look.COLOUR)
 	var m := ShaderMaterial.new()
 	m.shader = shader
 	for k in v:
@@ -201,6 +201,7 @@ shader_type spatial;
 render_mode diffuse_burley, specular_schlick_ggx, cull_disabled;
 varying flat int kind;
 varying vec3 w;
+%s
 float h2(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
 float noise(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
 	return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
@@ -211,12 +212,14 @@ void fragment() {
 	vec2 flatp = abs(NORMAL.y) > 2.0 ? w.xz : UV;
 	float big = noise(w.xz * 0.45 + w.y * 0.6);
 	float fine = noise(UV * 9.0);
+	float h = 0.0;
 	ROUGHNESS = 0.95; SPECULAR = 0.15; METALLIC = 0.0;
 	if (kind == 0 || kind == 6) {
 		c *= 0.86 + 0.18 * big + 0.07 * (fine - 0.5) * near;
 		float streak = noise(vec2(UV.x * 3.1, UV.y * 0.35));
 		c *= 1.0 - 0.16 * smoothstep(0.55, 0.9, streak);
 		c *= mix(vec3(0.70, 0.62, 0.54), vec3(1.0), smoothstep(0.0, 0.9, w.y + big * 0.5));
+		h = (noise(UV * 3.0) * 0.6 + fine * 0.4) * 0.018;
 		if (kind == 6) c *= 0.88 + 0.24 * noise(UV * vec2(3.0, 14.0));
 	} else if (kind == 1) {
 		vec2 b = vec2(UV.x / 0.66, UV.y / 0.32);
@@ -225,6 +228,7 @@ void fragment() {
 		float edge = min(min(f.x, 1.0 - f.x) * 0.66, min(f.y, 1.0 - f.y) * 0.32);
 		c *= 0.84 + 0.26 * h2(id + 7.0);
 		c *= 1.0 - 0.38 * near * (1.0 - smoothstep(0.0, 0.028, edge));
+		h = smoothstep(0.0, 0.035, edge) * 0.022 + h2(id) * 0.008 + fine * 0.004;
 		c *= 0.86 + 0.2 * big;
 		c *= mix(vec3(0.74, 0.68, 0.62), vec3(1.0), smoothstep(0.0, 1.0, w.y + big * 0.5));
 	} else if (kind == 2) { c *= 0.80 + 0.30 * noise(UV * vec2(30.0, 2.5)); }
@@ -236,9 +240,17 @@ void fragment() {
 		vec2 b = w.xz / vec2(0.86, 0.58); b.x += 0.5 * mod(floor(b.y), 2.0); vec2 f = fract(b);
 		float edge = min(min(f.x, 1.0 - f.x), min(f.y, 1.0 - f.y));
 		c *= 0.84 + 0.24 * h2(floor(b)); c *= 1.0 - 0.28 * near * (1.0 - smoothstep(0.0, 0.05, edge));
+		h = smoothstep(0.0, 0.07, edge) * 0.016 + noise(w.xz * 9.0) * 0.004;
 		c = mix(c, vec3(0.60, 0.48, 0.36), 0.55 * smoothstep(0.45, 0.75, noise(w.xz * 0.22)));
 	} else { c *= 0.70 + 0.5 * noise(UV * vec2(26.0, 2.0)); c *= 0.85 + 0.2 * big; }
-	ALBEDO = c * 0.72;
+	ALBEDO = lit(c * 0.72);
 	if (!FRONT_FACING) NORMAL = -NORMAL;
+	if (near > 0.1 && h > 0.0) {
+		vec3 dx = dFdx(VERTEX); vec3 dy = dFdy(VERTEX);
+		vec3 r1 = cross(dy, NORMAL); vec3 r2 = cross(NORMAL, dx);
+		float det = dot(dx, r1);
+		h *= near;
+		NORMAL = normalize(abs(det) * NORMAL - sign(det) * (dFdx(h) * r1 + dFdy(h) * r2));
+	}
 }
 "

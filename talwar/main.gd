@@ -2,7 +2,7 @@ extends Node
 ## Title, character creator, settings, saves, music, and the switch between the campaign and a battle.
 
 const SAVE := "user://campaign.sav"
-const SETTINGS := ["easy_block", "warnings", "sensitivity", "volume", "music", "grass", "janta"]
+const SETTINGS := ["easy_block", "warnings", "sensitivity", "volume", "music", "grass", "quality", "janta"]
 const PRACTICE_KIT := [
 	["Sword and shield", {weapon = "talwar", side = "mace", shield = "steel", coat = "mail", hat = "rajput", head = "m1"}],
 	["Sword only", {weapon = "talwar", coat = "jama", hat = "rajput", head = "m1"}],
@@ -50,6 +50,7 @@ var sensitivity := 1.0
 var volume := 0.8
 var music := 0.5
 var grass := 1
+var quality := 1               ## 0 old renderer, 1 good, 2 best
 var janta := false
 var bot := false
 
@@ -71,6 +72,10 @@ func _ready() -> void:
 	randomize()
 	World.load_data()
 	_load_settings()
+	if _right_renderer():
+		return
+	Look.level = quality
+	Look.apply(get_viewport())
 	add_child(ui)
 	ui.layer = 5
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -240,6 +245,7 @@ func _settings(back: Callable) -> void:
 	var v := _box("Settings", 760)
 	_pick(v, "Blocking", ["By timing", "Automatic"], int(easy_block), func(i): easy_block = i == 1; _save_settings(), ["Click just before the blow lands", "Hold the right button and you'll block most blows"])
 	_pick(v, "Timing ring", ["Off", "On"], int(warnings), func(i): warnings = i == 1; _save_settings())
+	_pick(v, "Picture", ["Fast", "Good", "Best"], quality, _set_quality, ["For old computers. The game starts again to change to this", "", "Needs a proper graphics card"])
 	_pick(v, "Grass", ["None", "Some", "Plenty"], grass, func(i): grass = i; _save_settings(), ["Fastest", "", "Needs a graphics card"])
 	_pick(v, "Version", ["Full", "Janta (U/A)"], int(janta), func(i): janta = i == 1; _save_settings(), ["Nights in camp fade to black", "Leaves out lovers and nights in camp"])
 	_slide(v, "Mouse speed", sensitivity, 0.2, 3.0, func(x): sensitivity = x)
@@ -247,6 +253,32 @@ func _settings(back: Callable) -> void:
 	_slide(v, "Music", music, 0.0, 1.0, func(x): music = x)
 	_pick(v, "Screen", ["Window", "Full screen"], int(DisplayServer.window_get_mode() >= DisplayServer.WINDOW_MODE_FULLSCREEN), func(i): DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if i else DisplayServer.WINDOW_MODE_WINDOWED))
 	_but(v, "Back", back)
+
+
+## The renderer is chosen when the game starts, so the game starts itself again when it's the wrong one.
+func _right_renderer() -> bool:
+	var args := OS.get_cmdline_args()
+	if OS.has_feature("editor") or "--rendering-method" in args or DisplayServer.get_name() == "headless":
+		return false
+	if quality == 0 and Look.rich():
+		OS.set_restart_on_exit(true, PackedStringArray(["--rendering-method", "gl_compatibility"]))
+		get_tree().quit()
+		return true
+	return false
+
+
+func _set_quality(i: int) -> void:
+	var was := quality
+	quality = i
+	_save_settings()
+	Look.level = i
+	if (i == 0) != (was == 0) and not OS.has_feature("editor"):
+		if campaign:
+			campaign.w.save(SAVE)
+		OS.set_restart_on_exit(true, PackedStringArray(["--rendering-method", "gl_compatibility" if i == 0 else "forward_plus"]))
+		get_tree().quit()
+		return
+	Look.apply(get_viewport())
 
 
 func _load_settings() -> void:

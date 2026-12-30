@@ -22,6 +22,7 @@ func _init() -> void:
 	var world := Node3D.new()
 	root.add_child(world)
 	world.add_child(Field.new())
+	Look.apply(root)
 	var cam := Camera3D.new()
 	world.add_child(cam)
 	cam.fov = 40
