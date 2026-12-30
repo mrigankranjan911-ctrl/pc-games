@@ -338,6 +338,7 @@ func _city_home(id: String) -> void:
 	_note(box, w.rumour(id))
 	var h := _flow(box)
 	_act(h, "Market", _market.bind(id))
+	_act(h, "Armourers and horse dealers", _armoury.bind(id, "weapon"), "Weapons, shields, armour and horses")
 	_act(h, "Hire soldiers", _hire.bind(id))
 	_act(h, "Sarai: who's in town?", _people.bind(id))
 	_act(h, "Court", _court.bind(id))
@@ -962,9 +963,16 @@ func _battle(foes: Array, place: String, title: String) -> void:
 	var spec := {
 		mine = w.my_line(120), theirs = foes, title = title, land = World.land_at(w.s.pos), place = place, seed = int(w.s.pos.x * 7 + w.s.pos.y * 13),
 		colours = [Color("c8262c") if w.my_realm() == "" else w.realm_colour(w.my_realm()), _foe_colour()],
-		hero = {kind = 3 if w.s.me.sex == "f" else 2, hp = w.s.hp, sword = w.s.skill.sword, turban = World.data.samaj[w.s.me.samaj].colour, name = w.s.me.name},
+		hero = {sex = w.s.me.sex, gear = _my_gear(), hp = w.s.hp, sword = w.s.skill.sword, turban = World.data.samaj[w.s.me.samaj].colour, name = w.s.me.name},
 	}
+	fight.foes = foes
 	app.fight(spec, _settle)
+
+
+func _my_gear() -> Dictionary:
+	var g: Dictionary = w.gear().duplicate()
+	g.head = w.s.me.get("head", "f1" if w.s.me.sex == "f" else "m1")
+	return g
 
 
 func _foe_colour() -> Color:
@@ -990,6 +998,10 @@ func _settle(r: Dictionary) -> void:
 	var next: Callable = _after_road
 	if r.won:
 		app.sound("fanfare")
+		var found: Array = w.loot(f.get("foes", [])) if f.why != "burn" else []
+		if not found.is_empty():
+			w.s.bag.append_array(found)
+			lines.append("From the field: %s. It's in your bag." % ", ".join(found.map(func(x): return Gear.find(x[0], x[1]).name.to_lower())))
 		match f.why:
 			"party":
 				var p := w.party(f.party)
@@ -1254,7 +1266,113 @@ func _you() -> void:
 		l.mouse_filter = MOUSE_FILTER_PASS
 		r.add_child(l)
 		r.add_child(Kit.bar(w.s.samaj[id], 90, Kit.feel(w.s.samaj[id])))
-	_act(box, "Close", _back_home)
+	var foot := _flow(box)
+	_act(foot, "What you carry and wear", _bag)
+	_act(foot, "Close", _back_home)
+
+
+# --- Gear ----------------------------------------------------------------------
+
+const GROUPS := [["weapon", "Weapons"], ["shield", "Shields"], ["coat", "Coats and armour"], ["hat", "Headgear"], ["horse", "Horses"]]
+
+func _facts(slot: String, g: String) -> String:
+	var d := Gear.find(slot, g)
+	match slot:
+		"weapon", "side":
+			if d.has("bow"):
+				return "Damage %d, %d arrows" % [d.hurt[0], d.arrows]
+			var best: int = d.hurt.max()
+			return "Damage %d, %s, %s%s" % [best, "short" if d.reach < 0.75 else ("very long" if d.reach > 1.2 else "normal reach"), "fast" if d.slow < 0.97 else ("slow" if d.slow > 1.07 else "normal speed"), ", beats armour" if d.through > 0.5 else (", breaks shields" if d.get("breaks", 1.0) > 2.0 else "")]
+		"shield": return "Takes %d before it breaks" % d.hp
+		"coat", "hat": return "Stops %d%% of a blow%s" % [int(d.armour * 100), ", heavy" if d.get("weight", 0.0) > 0.07 else ""]
+		"horse": return "%d km an hour, health %d" % [int(d.top * 3.6), d.hp]
+	return ""
+
+
+func _armoury(id: String, slot: String) -> void:
+	var box := _page("Armourers of %s" % World.data.cities[id].name, null, "You have %d rupees. What you replace goes into your bag, and you can sell it here." % w.s.money)
+	var tabs := _flow(box)
+	for g in GROUPS:
+		_act(tabs, ("• " if g[0] == slot else "") + g[1], _armoury.bind(id, g[0]))
+	_act(tabs, ("• " if slot == "sell" else "") + "Sell from your bag (%d)" % w.s.bag.size(), _armoury.bind(id, "sell"))
+	var list := _scroll(box, 330)
+	if slot == "sell":
+		if w.s.bag.is_empty():
+			_note(list, "Your bag's empty.")
+		for i in w.s.bag.size():
+			var x: Array = w.s.bag[i]
+			var p := w.gear_price(x[0], x[1], false)
+			_gear_row(list, x[0], x[1], "Sell for %d" % p, func():
+				w.s.money += p
+				w.s.bag.remove_at(i)
+				app.sound("coin")
+				_armoury(id, "sell"), true)
+	else:
+		for x in w.armoury(id):
+			if x[0] == slot:
+				var p := w.gear_price(slot, x[1], true)
+				_gear_row(list, slot, x[1], "Buy for %d" % p, func():
+					w.s.money -= p
+					w.gear()
+					w.s.bag.append([slot, x[1]])
+					app.sound("coin")
+					_wear_from_bag(w.s.bag.size() - 1, slot)
+					_armoury(id, slot), w.s.money >= p)
+	_act(_flow(box), "Back", _city_home.bind(id))
+
+
+func _gear_row(list: Control, slot: String, g: String, label: String, f: Callable, ok: bool) -> void:
+	var d := Gear.find(slot, g)
+	var r := Kit.row(12)
+	list.add_child(r)
+	var c := Kit.col(0)
+	c.size_flags_horizontal = SIZE_EXPAND_FILL
+	r.add_child(c)
+	var worn: bool = w.gear().get(slot, "") == g or (slot == "weapon" and w.s.gear.side == g)
+	c.add_child(Kit.label(d.name + ("   (you have this on)" if worn else ""), 16, Kit.GOLD, Kit.semi))
+	c.add_child(Kit.label(_facts(slot, g) + ". " + d.text, 13, Kit.CREAM, null, true))
+	var b := Kit.button(label, f, "", ok)
+	b.custom_minimum_size.x = 130
+	b.size_flags_vertical = SIZE_SHRINK_CENTER
+	r.add_child(b)
+
+
+func _wear_from_bag(i: int, slot: String) -> void:
+	var x: Array = w.s.bag[i]
+	w.s.bag.remove_at(i)
+	w.wear(slot, x[1])
+
+
+func _bag() -> void:
+	var g := w.gear()
+	var box := _page("What you carry", null, "The coat and headgear stop part of every blow. In battle, Q changes weapon.")
+	var row := Kit.row(24)
+	box.add_child(row)
+	var a := _scroll(row, 350)
+	a.add_child(Kit.title("On you", 20))
+	for k in Gear.SLOTS:
+		var id: String = g.get(k[0], "")
+		var has := id != "" and id != "none"
+		if has:
+			_gear_row(a, k[0], id, "Take off", func():
+				w.wear(k[0], "none" if k[0] == "hat" else ("kurta" if k[0] == "coat" else ("stick" if k[0] == "weapon" else "")))
+				_bag(), not (k[0] == "coat" and id == "kurta") and not (k[0] == "weapon" and id == "stick"))
+		else:
+			_note(a, "%s: nothing" % k[1])
+	var b := _scroll(row, 350)
+	b.add_child(Kit.title("In your bag", 20))
+	if w.s.bag.is_empty():
+		_note(b, "Nothing. Armourers sell gear in every city, and the fallen leave some behind.")
+	for i in w.s.bag.size():
+		var x: Array = w.s.bag[i]
+		_gear_row(b, x[0], x[1], "Put on", func():
+			_wear_from_bag(i, x[0])
+			_bag(), true)
+		if x[0] == "weapon":
+			_act(b, "Carry the %s as your second weapon" % Gear.find("weapon", x[1]).name.to_lower(), func():
+				_wear_from_bag(i, "side")
+				_bag())
+	_act(_flow(box), "Back", _you)
 
 
 func _kingdoms() -> void:

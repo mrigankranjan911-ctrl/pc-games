@@ -3,6 +3,14 @@ extends Node
 
 const SAVE := "user://campaign.sav"
 const SETTINGS := ["easy_block", "warnings", "sensitivity", "volume", "music", "grass", "janta"]
+const PRACTICE_KIT := [
+	["Sword and shield", {weapon = "talwar", side = "mace", shield = "steel", coat = "mail", hat = "rajput", head = "m1"}],
+	["Sword only", {weapon = "talwar", coat = "jama", hat = "rajput", head = "m1"}],
+	["Spear", {weapon = "spear", side = "talwar", coat = "padded", hat = "rajput", head = "m1"}],
+	["Bow", {weapon = "bow", side = "talwar", coat = "jama", hat = "rajput", head = "m1"}],
+	["Horse and sword", {weapon = "talwar", side = "spear", shield = "hide", coat = "mail", hat = "rajput", head = "m1", horse = "marwari"}],
+	["Horse and bow", {weapon = "turkbow", side = "talwar", coat = "padded", hat = "rajput", head = "m1", horse = "marwari"}],
+]
 const LEVELS := [["Recruit", 0.15, 0.6], ["Soldier", 0.45, 0.85], ["Veteran", 0.78, 1.0]]
 const SIZES := [["1 v 1", 1], ["10 v 10", 10], ["25 v 25", 25]]
 const LANDS := ["plains", "desert", "hills", "forest", "delta", "coast", "mountain"]
@@ -261,6 +269,7 @@ func _practice() -> void:
 	_pick(v, "How many", SIZES.map(func(s): return s[0]), practice.size, func(i): practice.size = i)
 	_pick(v, "Against", LEVELS.map(func(s): return s[0]), practice.level, func(i): practice.level = i)
 	_pick(v, "Where", LANDS.map(func(s): return World.cap(s)), practice.land, func(i): practice.land = i)
+	_pick(v, "You carry", PRACTICE_KIT.map(func(s): return s[0]), practice.get("kit", 0), func(i): practice.kit = i)
 	_but(v, "Fight", start_practice)
 	_but(v, "Back", title)
 
@@ -276,7 +285,7 @@ func start_practice() -> void:
 			a.append(World.soldier("rajput", 2))
 	_clear()
 	fight({mine = a, theirs = b, land = LANDS[practice.land], place = "", seed = randi() % 9999, title = "Beat him" if n == 1 else "Charge!",
-		hero = {kind = 2, hp = 100.0, sword = 3, turban = "c8262c", name = "You"}, harm = LEVELS[practice.level][2], colours = [Color("c8262c"), Color("2f6f5a")]}, _practice_over)
+		hero = {hp = 100.0, sword = 3, turban = "c8262c", name = "You", gear = PRACTICE_KIT[practice.get("kit", 0)][1]}, harm = LEVELS[practice.level][2], colours = [Color("c8262c"), Color("2f6f5a")]}, _practice_over)
 
 
 func _practice_over(r: Dictionary) -> void:

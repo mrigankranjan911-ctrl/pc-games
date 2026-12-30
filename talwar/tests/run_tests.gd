@@ -4,11 +4,12 @@ extends SceneTree
 var failures := 0
 
 
+## Name a part to run only that: -- arms
 func _init() -> void:
-	rules()
-	single_blows()
-	duels()
-	battles()
+	var only := OS.get_cmdline_user_args()
+	for part: Callable in [rules, single_blows, duels, battles, arms]:
+		if only.is_empty() or part.get_method() in only:
+			part.call()
 	print("TESTS FAILED: %d" % failures if failures else "ALL TESTS PASSED")
 	quit(1 if failures else 0)
 
@@ -29,7 +30,7 @@ func rules() -> void:
 	check(Combat.guard_result(0.35, 0.0) == Combat.Guard.BLOCKED, "a little early still blocks")
 	check(Combat.guard_result(1.00, 0.0) == Combat.Guard.STALE, "holding the guard up goes stale")
 	check(Combat.guard_result(0.12, 2.5) == Combat.Guard.OPEN, "no blocking behind you")
-	check(Combat.damage(1, 0.5, 4.0, false, 0.0) > Combat.damage(1, 0.5, 0.0, false, 0.0), "moving in hits harder")
+	check(Combat.damage(27.0, 0.5, 4.0, false, 0.0) > Combat.damage(27.0, 0.5, 0.0, false, 0.0), "moving in hits harder")
 
 
 ## One attacker and one still man, every direction, a range of distances.
@@ -117,3 +118,37 @@ func battles() -> void:
 			wins += int(b.winner() == 0)
 			secs += b.time
 		print("  battle %d v %d: first side wins %d of 6, %.0f s, rules cost %.2f ms a step (worst %.1f)" % [size, size, wins, secs / 6, cost / 1000.0 / steps, worst / 1000.0])
+
+
+## Every culture and tier with its real weapons, shields, bows and horses.
+func arms() -> void:
+	for pair in [["rajput", "turk"], ["afghan", "deccani"], ["southern", "eastern"], ["forest", "firangi"], ["hindustani", "turk"]]:
+		var secs := 0.0
+		var wins := 0
+		var count := {}
+		var cost := 0
+		var steps := 0
+		for s in 4:
+			seed(s + 5)
+			var lines := [[], []]
+			for t in 2:
+				for i in 25:
+					lines[t].append({skill = 0.45, gear = Gear.outfit(pair[t], 1 + i % 3, randf())})
+			var b := Battle.new(s + 3)
+			b.line_up_from(lines[0], lines[1], {gear = {weapon = "talwar", coat = "mail", horse = "marwari" if s % 2 else ""}})
+			b.player.is_player = false
+			b.brains[b.player.id] = Brain.new(b.player, 3)
+			while b.winner() < 0 and b.time < 240.0:
+				var t0 := Time.get_ticks_usec()
+				b.step(1.0 / 60.0)
+				cost += Time.get_ticks_usec() - t0
+				steps += 1
+				for e in b.events:
+					count[e.what] = count.get(e.what, 0) + 1
+				b.events.clear()
+			check(b.winner() >= 0, "%s v %s ends (left %d v %d)" % [pair[0], pair[1], b.count(0), b.count(1)])
+			for f in b.fighters:
+				check(f.pos.is_finite() and f.pos.length() < 400.0, "nobody leaves the field")
+			wins += int(b.winner() == 0)
+			secs += b.time
+		print("  %s v %s: first wins %d of 4, %.0f s, %.2f ms a step, %s" % [pair[0], pair[1], wins, secs / 4, cost / 1000.0 / steps, count])

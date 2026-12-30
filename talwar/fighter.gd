@@ -14,7 +14,17 @@ var kind := 0                ## 0 footman, 1 soldier, 2 swordsman, 3 woman in li
 var is_player := false
 var hp := 100.0
 var max_hp := 100.0
-var armour := 0.0
+var armour := 0.0            ## body
+var helmet := 0.0            ## head
+var weapon: Dictionary = Gear.WEAPONS.talwar
+var other := {}              ## the second weapon, on the belt or the back
+var shield := {}
+var shield_hp := 0.0
+var arrows := 0
+var weight := 0.0            ## slows him down
+var horse: Horse
+var sex := "m"
+var kit := {}                ## the ids of all this, for the picture
 var might := 1.0             ## how hard he hits
 var skill := 0.5             ## 0 raw recruit, 1 master
 
@@ -79,10 +89,12 @@ func release(warning := 0.0) -> void:
 
 ## Seconds until this man's blow lands, or a large number if none is on its way.
 func lands_in() -> float:
+	if weapon.has("bow"):
+		return 99.0
 	if state == State.DRAW and let_go:
-		return maxf(maxf(tell, Combat.WINDUP - t), 0.0) + Combat.RELEASE * Combat.CONTACT
+		return maxf(maxf(tell, windup() - t), 0.0) + Combat.RELEASE * weapon.slow * Combat.CONTACT
 	if state == State.SWING and not struck:
-		return Combat.RELEASE * Combat.CONTACT - t
+		return Combat.RELEASE * weapon.slow * Combat.CONTACT - t
 	return 99.0
 
 
@@ -107,7 +119,50 @@ func lower() -> void:
 
 
 func swing_part() -> float:
-	return t / Combat.RELEASE
+	return t / (Combat.RELEASE * weapon.slow)
+
+
+func windup() -> float:
+	return Combat.BOW_DRAW * weapon.slow if weapon.has("bow") else Combat.WINDUP * weapon.slow
+
+
+## How far off he can hit a man, body to body.
+func reach() -> float:
+	return weapon.reach + 0.88 + (0.35 if horse else 0.0)
+
+
+func seat() -> float:
+	return Combat.SEAT if horse else 0.0
+
+
+## Takes up the other weapon.
+func swap() -> bool:
+	if other.is_empty() or state not in [State.READY, State.BLOCK, State.RECOVER]:
+		return false
+	var w := weapon
+	weapon = other
+	other = w
+	enter(State.RECOVER)
+	return true
+
+
+func has_shield() -> bool:
+	return not shield.is_empty() and not weapon.has("bow")
+
+
+func equip(o: Dictionary) -> void:
+	kit = o
+	weapon = Gear.find("weapon", o.get("weapon", "talwar"))
+	other = Gear.find("side", o.get("side", ""))
+	shield = Gear.find("shield", o.get("shield", ""))
+	shield_hp = shield.get("hp", 0)
+	var coat: Dictionary = Gear.find("coat", o.get("coat", "kurta"))
+	armour = coat.armour
+	helmet = Gear.find("hat", o.get("hat", "plain")).armour
+	weight = coat.weight + shield.get("weight", 0.0)
+	arrows = maxi(weapon.get("arrows", 0), other.get("arrows", 0))
+	if o.get("horse", "") != "":
+		horse = Horse.new(Gear.HORSES[o.horse], yaw)
 
 
 ## x = to the right, y = forward, each -1 to 1.
@@ -121,6 +176,14 @@ func walk(wish: Vector2, dt: float) -> void:
 		State.BLOCK: top = 0.62
 		State.STAGGER, State.REBOUND: top = 0.35
 		State.DEAD: top = 0.0
+	if horse:
+		horse.ride(wish if alive() else Vector2.ZERO, dt)
+		vel = horse.forward() * horse.v
+		pos += vel * dt
+		return
+	if has_shield() and state == State.BLOCK:
+		top = 0.72
+	top *= 1.0 - weight
 	var want := right() * wish.x * SPEED_SIDE + forward() * wish.y * (SPEED_FORWARD if wish.y > 0.0 else SPEED_BACK)
 	vel = vel.move_toward(want * top, dt * (16.0 if alive() else 9.0))
 	pos += vel * dt
@@ -133,6 +196,8 @@ func turn_to(wanted: float, dt: float) -> void:
 	elif state == State.STAGGER:
 		rate *= 0.4
 	yaw = rotate_toward(yaw, wanted, rate * dt)
+	if horse:      # nobody can face backwards in the saddle
+		yaw = horse.yaw + clampf(wrapf(yaw - horse.yaw, -PI, PI), -2.1, 2.1)
 
 
 func tick(dt: float) -> void:
@@ -144,10 +209,10 @@ func tick(dt: float) -> void:
 	tell -= dt
 	match state:
 		State.DRAW:
-			if let_go and tell <= 0.0 and t >= Combat.WINDUP:
+			if let_go and tell <= 0.0 and t >= windup() and not weapon.has("bow"):
 				enter(State.SWING)
 		State.SWING:
-			if t >= Combat.RELEASE:
+			if t >= Combat.RELEASE * weapon.slow:
 				enter(State.RECOVER)
 		State.RECOVER:
 			if t >= Combat.RECOVER:
@@ -169,11 +234,11 @@ func blade_at(part: float) -> Array:
 	var p := swing_pose_at(part)
 	var hand := to_world(p[0])
 	var along: Vector3 = p[1].normalized()
-	return [hand, hand + (right() * along.x + Vector3.UP * along.y + forward() * along.z) * Combat.BLADE]
+	return [hand, hand + (right() * along.x + Vector3.UP * along.y + forward() * along.z) * weapon.reach]
 
 
 func to_world(v: Vector3) -> Vector3:
-	return pos + right() * v.x + Vector3.UP * v.y + forward() * v.z
+	return pos + right() * v.x + Vector3.UP * (v.y + seat()) + forward() * v.z
 
 
 func angle_to(other: Vector3) -> float:

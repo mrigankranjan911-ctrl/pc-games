@@ -183,7 +183,7 @@ func begin(hero: Dictionary, sd := 0) -> void:
 	s = {
 		day = START, me = hero, money = 400, animals = 1, renown = 5, morale = 60.0, xp = 0, level = 1, points = 0,
 		skill = {sword = 1, command = 1, trade = 1, talk = 1, scout = 1}, hp = 100.0,
-		goods = {grain = 2}, paid = {}, troops = [], comps = {}, kin = {}, lords = {}, realms = {}, cities = {}, villages = {}, parties = [], wars = {},
+		goods = {grain = 2}, gear = start_gear(hero), bag = [], paid = {}, troops = [], comps = {}, kin = {}, lords = {}, realms = {}, cities = {}, villages = {}, parties = [], wars = {},
 		samaj = {}, deeds = {}, serve = "", rank = 0, fiefs = [], quests = [], log = [], next_party = 1, next_event = 4.0, truce = {}, own = "", emperor = false, wild = hero.get("wild", 1), seen = {},
 	}
 	for d in DEEDS:
@@ -1360,6 +1360,72 @@ func throne_needs() -> Array:
 		["Six communities at 60 or better (you have %d)" % s.samaj.values().filter(func(v): return v >= 60).size(), s.samaj.values().filter(func(v): return v >= 60).size() >= 6]]
 
 
+# --- Gear --------------------------------------------------------------------
+
+static func start_gear(hero: Dictionary) -> Dictionary:
+	var g := {weapon = "talwar", side = "", shield = "", coat = "jama", hat = "plain", horse = ""}
+	match hero.get("past", ""):
+		"soldier": g.merge({shield = "hide", coat = "padded"}, true)
+		"trader", "merchant": g.merge({horse = "tattu"}, true)
+		"hunter": g.merge({side = "bow"}, true)
+	if hero.get("sex", "m") == "f":
+		g.hat = "veil"
+	return g
+
+
+## Older saves have no gear.
+func gear() -> Dictionary:
+	if not s.has("gear"):
+		s.gear = start_gear(s.me)
+		s.bag = []
+	return s.gear
+
+
+## What a city's armourers have this week: big cities stock better things.
+func armoury(id: String) -> Array:
+	var c: Dictionary = data.cities[id]
+	var r := RandomNumberGenerator.new()
+	r.seed = hash(id) + int(s.day / 7.0) * 7919
+	var top := 90.0 + float(c.people) * 9.0
+	var out: Array = []
+	for slot in ["weapon", "shield", "coat", "hat", "horse"]:
+		for g in Gear.TABLES[slot]:
+			var p: int = Gear.TABLES[slot][g].price
+			if p > 0 and (p < 60 or (p < top * r.randf_range(0.5, 1.6) and r.randf() < 0.75)):
+				out.append([slot, g])
+	return out
+
+
+func gear_price(slot: String, g: String, buying: bool) -> int:
+	var p: float = Gear.find(slot, g).price
+	var k: float = 1.0 - s.skill.trade * 0.02
+	return maxi(1, int(p * k)) if buying else maxi(1, int(p * (0.40 + s.skill.trade * 0.02)))
+
+
+## Puts a thing on. What you had there goes in the bag.
+func wear(slot: String, g: String) -> void:
+	var old: String = gear().get(slot, "")
+	if old != "" and Gear.find(slot, old).get("price", 0) > 0:
+		s.bag.append([("weapon" if slot == "side" else slot), old])
+	s.gear[slot] = g
+
+
+## What the fallen leave. Better enemies leave better things.
+func loot(foes: Array) -> Array:
+	var out: Array = []
+	var pick := foes.duplicate()
+	pick.shuffle()
+	for d in pick.slice(0, 3 + int(s.skill.scout / 3.0)):
+		var g: Dictionary = d.get("gear", {})
+		var slots := ["weapon", "shield", "coat", "hat", "horse"].filter(func(k): return g.get(k, "") != "" and Gear.find(k, g[k]).get("price", 0) >= 25)
+		if slots.is_empty() or rng.randf() > 0.6:
+			continue
+		slots.sort_custom(func(a, b): return Gear.find(a, g[a]).price > Gear.find(b, g[b]).price)
+		var k: String = slots[0] if rng.randf() < 0.35 else slots[rng.randi() % slots.size()]
+		out.append([k, g[k]])
+	return out
+
+
 # --- Battles on the map ----------------------------------------------------
 
 ## What the player's side sends in: one entry for each man, best first.
@@ -1370,7 +1436,13 @@ func my_line(cap_ := 60) -> Array:
 			var c: Dictionary = data.comps[id]
 			var f := float(c.fight) / 100.0
 			if f >= 0.3:
-				out.append({name = c.name, comp = id, kind = 3 if c.sex == "f" else (2 if f > 0.6 else 0), skill = f * 0.95, turban = data.samaj[c.samaj].colour})
+				var cul: String = realm_culture(data.cities[c.city].realm) if c.samaj != "firangis" else "firangi"
+				var g := Gear.outfit(cul, 3 if f > 0.75 else (2 if f > 0.55 else 1), fmod(absf(hash(id)) * 0.00001, 1.0))
+				if c.sex == "f":
+					g.merge({hat = "veil" if f < 0.6 else "afghan", head = ["f1", "f2", "f3"][hash(id) % 3]}, true)
+				if int(c.age) >= 50 and c.sex == "m":
+					g.head = "m4"
+				out.append({name = c.name, comp = id, sex = c.sex, skill = f * 0.95, turban = data.samaj[c.samaj].colour, gear = g, roll = fmod(absf(hash(id)) * 0.00013, 1.0)})
 	for i in s.troops.size():
 		var t: Dictionary = s.troops[i]
 		for n in t.n - t.hurt:
@@ -1381,7 +1453,8 @@ func my_line(cap_ := 60) -> Array:
 
 
 static func soldier(culture: String, tier: int, troop := -1) -> Dictionary:
-	return {name = data.troops[culture]["t%d" % tier], troop = troop, kind = [0, 0, 2, 1][tier], skill = TIER_SKILL[tier], turban = data.samaj[data.troops[culture].samaj].colour, armour = 0.12 if tier == 3 else 0.0}
+	var roll := randf()
+	return {name = data.troops[culture]["t%d" % tier], troop = troop, skill = TIER_SKILL[tier], turban = data.samaj[data.troops[culture].samaj].colour, gear = Gear.outfit(culture, tier, roll), roll = roll}
 
 
 ## A line of n men whose average strength is about q.
@@ -1392,7 +1465,7 @@ func their_line(culture: String, n: int, q: float, chief := "") -> Array:
 		var tier := 0 if roll < 1.3 else (1 if roll < 2.1 else (2 if roll < 3.2 else 3))
 		out.append(soldier(culture, tier))
 	if chief != "" and not out.is_empty():
-		out[0] = {name = chief, troop = -1, kind = 1, skill = 0.72, turban = "d8b24a", armour = 0.12, chief = true}
+		out[0] = {name = chief, troop = -1, skill = 0.72, turban = "d8b24a", chief = true, roll = rng.randf(), gear = {weapon = "damascus", shield = "steel", coat = "plate" if q > 1.5 else "mail", hat = "mughal", head = "m3", horse = "turki" if q > 1.4 else ""}}
 	return out
 
 

@@ -34,9 +34,10 @@ func add(team: int, kind: int, skill: float, at: Vector3, yaw: float, human := f
 	f.team = team
 	f.kind = kind
 	f.skill = skill
-	f.armour = [0.0, 0.28, 0.14, 0.14][kind]
 	f.pos = at
 	f.yaw = yaw
+	f.sex = "f" if kind == 3 else "m"
+	f.equip([{}, {coat = "mail", hat = "helmet"}, {coat = "jama"}, {coat = "jama"}][kind])
 	f.is_player = human
 	fighters.append(f)
 	if human:
@@ -71,12 +72,22 @@ func line_up_from(mine: Array, theirs: Array, hero: Dictionary, apart := 40.0) -
 	me.hp = clampf(hero.get("hp", 100.0), 15.0, 100.0)
 	me.might = 1.0 + hero.get("sword", 1) * 0.04
 	for team in 2:
-		var men: Array = mine if team == 0 else theirs
+		var men: Array = (mine if team == 0 else theirs).duplicate()
+		var foot := men.filter(func(m): return m.get("gear", {}).get("horse", "") == "")
+		var riders := men.filter(func(m): return m.get("gear", {}).get("horse", "") != "")
+		var archers := foot.filter(func(m): return Gear.find("weapon", m.get("gear", {}).get("weapon", "talwar")).has("bow"))
+		men = foot.filter(func(m): return not m in archers) + archers
+		for i in riders.size():      # a wing on each side
+			men.insert(mini(i * 2, men.size()), riders[i])
 		var now := mini(men.size(), cap)
 		var across := mini(now, 14)
 		for i in now:
 			var x := (i % across - (across - 1) / 2.0) * 1.8
 			var z := (-1.0 if team == 0 else 1.0) * (apart / 2.0 + (i / across) * 2.4)
+			if men[i].get("gear", {}).get("horse", "") != "":
+				var r := riders.find(men[i])
+				x = (13.5 + (r / 2 % 5) * 2.4) * (1 if r % 2 else -1)
+				z = (-1.0 if team == 0 else 1.0) * (apart / 2.0 + 2.0 + (r / 10) * 4.0)
 			_recruit(team, men[i], Vector3(x + rng.randf_range(-0.3, 0.3), 0, z + rng.randf_range(-0.4, 0.4)))
 		reserves[team] = men.slice(now)
 
@@ -84,13 +95,16 @@ func line_up_from(mine: Array, theirs: Array, hero: Dictionary, apart := 40.0) -
 func _dress(f: Fighter, d: Dictionary) -> void:
 	f.name = d.get("name", "")
 	f.troop = d.get("troop", -1)
-	f.armour += d.get("armour", 0.0)
+	f.sex = d.get("sex", f.sex)
+	if d.has("gear"):
+		f.equip(d.gear)
+	f.armour = minf(f.armour + d.get("armour", 0.0), 0.8)
 	f.look = d
 
 
 func _recruit(team: int, d: Dictionary, at: Vector3) -> Fighter:
 	var skill := clampf(float(d.skill) + rng.randf_range(-0.07, 0.07) + (level_skill if team == 1 else 0.0), 0.02, 0.97)
-	var f := add(team, d.kind, skill, at, 0.0 if team == 0 else PI)
+	var f := add(team, d.get("kind", 0), skill, at, 0.0 if team == 0 else PI)
 	_dress(f, d)
 	return f
 
@@ -204,7 +218,7 @@ func threat_to(me: Fighter) -> Fighter:
 		if f.team == me.team or (f.state != Fighter.State.DRAW and f.state != Fighter.State.SWING) or f.struck:
 			continue
 		var d := f.pos.distance_to(me.pos)
-		if d > 3.1 or absf(f.angle_to(me.pos)) > 0.8 or absf(me.angle_to(f.pos)) > 1.5:
+		if f.weapon.has("bow") or d > f.reach() + 1.3 or absf(f.angle_to(me.pos)) > 0.8 or absf(me.angle_to(f.pos)) > 1.5:
 			continue
 		if f.state == Fighter.State.SWING:
 			if f.swing_part() > Combat.LIVE_TO:
@@ -232,20 +246,165 @@ func step(dt: float, wish := Vector2.ZERO, look := 0.0) -> void:
 		var before := f.swing_part() if f.state == Fighter.State.SWING else 0.0
 		var was := f.state
 		f.tick(dt)
+		if f.state == Fighter.State.DRAW and f.let_go and f.weapon.has("bow") and f.tell <= 0.0:
+			_shoot(f)
 		if f.state == Fighter.State.SWING:
 			if was != Fighter.State.SWING:
 				events.append({what = "swing", who = f})
 			if not f.struck:
 				_sweep(f, before, f.swing_part())
+		if f.horse and f.horse.v > 4.0:
+			_trample(f)
+	_fly(dt)
 	_push_apart()
+
+
+# --- Arrows ------------------------------------------------------------------
+
+var arrows: Array[Dictionary] = []
+var aim := Vector3.FORWARD       ## where the player is looking, for the bow
+
+func _shoot(f: Fighter) -> void:
+	var pull := clampf(f.t / f.windup(), 0.0, 1.0)
+	f.enter(Fighter.State.RECOVER)
+	if pull < 0.35 or f.arrows <= 0:
+		return
+	f.arrows -= 1
+	var from := f.to_world(Vector3(0.05, 1.52, 0.55))
+	var way := aim
+	var brain: Brain = brains.get(f.id)
+	if brain:
+		way = brain.shot(from)
+	arrows.append({pos = from, vel = way.normalized() * Combat.ARROW_SPEED * (0.45 + 0.55 * pull) + f.vel * 0.7, by = f, hurt = f.weapon.hurt[0] * (0.35 + 0.65 * pull * pull), life = 5.0, id = randi()})
+	events.append({what = "loose", who = f})
+
+
+func _fly(dt: float) -> void:
+	for a in arrows:
+		a.life -= dt
+		a.vel.y -= 9.8 * dt
+		var to: Vector3 = a.pos + a.vel * dt
+		var by: Fighter = a.by
+		var hit: Fighter = null
+		var where := ""
+		var near := INF
+		for o in fighters:
+			if o.team == by.team or not o.alive():
+				continue
+			var d := Vector2(o.pos.x - to.x, o.pos.z - to.z)
+			if d.length_squared() > 4.0:
+				continue
+			var w := _touch(o, a.pos, to, 0.0)
+			if w != "" and d.length_squared() < near:
+				near = d.length_squared()
+				hit = o
+				where = w
+		if hit:
+			a.life = 0.0
+			var facing := absf(hit.angle_to(hit.pos - a.vel))
+			if hit.has_shield() and facing < hit.shield.arc and where != "horse" and (hit.state == Fighter.State.BLOCK or (facing < 0.7 and rng.randf() < 0.3)):
+				_hurt_shield(hit, a.hurt * 0.5)
+				events.append({what = "block", who = by, on = hit, at = to, perfect = false, arrow = true})
+			else:
+				_wound(by, hit, a.hurt * by.might, by.weapon.get("through", 0.1), where, to, a.vel.normalized() * 0.5, true)
+		elif to.y < 0.02:
+			a.life = 0.0
+			events.append({what = "stuck", who = by, at = to, way = a.vel.normalized()})
+		a.pos = to
+	arrows = arrows.filter(func(x): return x.life > 0.0)
+
+
+# --- Blows -------------------------------------------------------------------
+
+## Which part of a man a line passes through: head, body, horse or nothing.
+func _touch(o: Fighter, a: Vector3, b: Vector3, fat: float) -> String:
+	var up := o.seat()
+	var lean := o.forward() * 0.04
+	var h := Combat.segment_distance(a, b, o.pos + Vector3(0, 1.62 + up, 0) + lean, o.pos + Vector3(0, 1.70 + up, 0) + lean) - Combat.HEAD_RADIUS - fat
+	var d := Combat.segment_distance(a, b, o.pos + Vector3(0, 0.25 if up == 0.0 else 0.6 + up, 0), o.pos + Vector3(0, 1.38 + up, 0) + lean) - Combat.BODY_RADIUS - fat
+	if minf(h, d) <= 0.0:
+		return "head" if h < d else "body"
+	if o.horse:
+		var f := o.horse.forward()
+		if Combat.segment_distance(a, b, o.pos + Vector3(0, 1.05, 0) - f * 0.75, o.pos + Vector3(0, 1.15, 0) + f * 0.85) < 0.36 + fat:
+			return "horse"
+	return ""
+
+
+func _hurt_shield(o: Fighter, n: float) -> void:
+	o.shield_hp -= n
+	if o.shield_hp <= 0.0 and not o.shield.is_empty():
+		o.shield = {}
+		events.append({what = "shield_broken", who = o})
+
+
+func _wound(f: Fighter, o: Fighter, amount: float, through: float, where: String, at: Vector3, push: Vector3, arrow := false) -> void:
+	if where == "horse":
+		o.horse.hp -= amount * 0.9
+		events.append({what = "horse_hit", who = f, on = o, at = at})
+		if o.horse.hp <= 0.0:
+			_unhorse(o)
+		return
+	amount *= 1.0 - (o.helmet if where == "head" else o.armour) * (1.0 - through)
+	if arrow and where == "head":
+		amount *= 1.7
+	if o.is_player:
+		amount *= damage_to_player
+	o.hp -= amount
+	if not o.horse:
+		o.vel += push
+	f.hits_landed += 1
+	if o.hp <= 0.0:
+		o.hp = 0.0
+		o.enter(Fighter.State.DEAD)
+		o.vel += push * 0.8
+		f.kills += 1
+		if o.horse:
+			events.append({what = "loose_horse", who = o, horse = o.horse})
+			o.horse = null
+	elif not (arrow and o.state == Fighter.State.SWING):
+		o.enter(Fighter.State.STAGGER)
+	events.append({what = "hit", who = f, on = o, at = at, head = where == "head", amount = amount, dead = not o.alive(), way = push, arrow = arrow})
+
+
+func _unhorse(o: Fighter) -> void:
+	var h := o.horse
+	events.append({what = "horse_down", who = o, horse = h})
+	o.horse = null
+	o.vel = h.forward() * h.v * 0.5
+	o.pos += o.right() * 0.7
+	o.hp = maxf(o.hp - 8.0, 1.0)
+	o.enter(Fighter.State.STAGGER)
+
+
+func _trample(f: Fighter) -> void:
+	var h := f.horse
+	var nose := f.pos + h.forward() * 1.15
+	for o in fighters:
+		if o.team == f.team or not o.alive() or o.horse or h.trampled.has(o.id) or nose.distance_squared_to(o.pos) > 0.95:
+			continue
+		h.trampled[o.id] = 1.2
+		# A levelled spear stops a horse.
+		if o.weapon.model == "spear" and o.weapon.reach > 1.0 and absf(o.angle_to(f.pos)) < 0.6 and o.state in [Fighter.State.READY, Fighter.State.DRAW] and h.v > 5.0:
+			h.hp -= 30.0 + h.v * 7.0
+			h.v *= 0.25
+			h.rear = 1.0
+			events.append({what = "horse_hit", who = o, on = f, at = nose + Vector3(0, 1.2, 0)})
+			if h.hp <= 0.0:
+				_unhorse(f)
+				return
+			continue
+		_wound(f, o, h.v * 3.0, 0.4, "body", o.pos + Vector3(0, 1.1, 0), h.forward() * h.v * 0.55)
+		h.v *= 0.80
 
 
 func _sweep(f: Fighter, from: float, to: float) -> void:
 	if to < Combat.LIVE_FROM or from > Combat.LIVE_TO:
 		return
 	_near.clear()
+	var far: float = f.weapon.reach + 1.7 + (0.6 if f.horse else 0.0)
 	for o in fighters:
-		if o.team != f.team and o.alive() and o.pos.distance_squared_to(f.pos) < 6.5:
+		if o.team != f.team and o.alive() and o.pos.distance_squared_to(f.pos) < far * far:
 			_near.append(o)
 	if _near.is_empty():
 		return
@@ -256,27 +415,32 @@ func _sweep(f: Fighter, from: float, to: float) -> void:
 			continue
 		var blade := f.blade_at(part)
 		var best: Fighter = null
-		var head := false
+		var where := ""
 		var near := INF
 		for o in _near:
-			var lean := o.forward() * 0.04
-			var d := Combat.segment_distance(blade[0], blade[1], o.pos + Vector3(0, 0.25, 0), o.pos + Vector3(0, 1.38, 0) + lean) - Combat.BODY_RADIUS
-			var h := Combat.segment_distance(blade[0], blade[1], o.pos + Vector3(0, 1.62, 0) + lean, o.pos + Vector3(0, 1.70, 0) + lean) - Combat.HEAD_RADIUS
-			var closest := minf(d, h)
-			if closest <= 0.0 and f.pos.distance_to(o.pos) < near:
+			if f.pos.distance_to(o.pos) >= near:
+				continue
+			var w := _touch(o, blade[0], blade[1], 0.06 if f.horse else 0.0)
+			if w != "":
 				near = f.pos.distance_to(o.pos)
 				best = o
-				head = h < d
+				where = w
 		if best:
-			_meet(f, best, part, head, blade)
+			_meet(f, best, part, where, blade)
 			return
 
 
-func _meet(f: Fighter, o: Fighter, part: float, head: bool, blade: Array) -> void:
+func _meet(f: Fighter, o: Fighter, part: float, where: String, blade: Array) -> void:
 	f.struck = true
-	var chest := o.pos + Vector3(0, 1.66 if head else 1.2, 0)
+	var head := where == "head"
+	var chest := o.pos + Vector3(0, (1.66 if head else 1.2) + (0.0 if where == "horse" else o.seat()), 0)
 	var at: Vector3 = Geometry3D.get_closest_point_to_segment(chest, blade[0], blade[1])
-	var kept := Combat.guard_result(o.t, o.angle_to(f.pos)) if o.state == Fighter.State.BLOCK else Combat.Guard.OPEN
+	var towards := (o.pos - f.pos).normalized()
+	var base: float = f.weapon.hurt[f.dir]
+	var angle := absf(o.angle_to(f.pos))
+	var kept := Combat.guard_result(o.t, angle) if o.state == Fighter.State.BLOCK and where != "horse" else Combat.Guard.OPEN
+	if kept in [Combat.Guard.OPEN, Combat.Guard.STALE] and o.state == Fighter.State.BLOCK and where != "horse" and o.has_shield() and o.t >= Combat.BLOCK_RAISE and angle < o.shield.arc:
+		kept = Combat.Guard.BLOCKED
 	if kept >= Combat.Guard.BLOCKED:
 		o.guard = Combat.block_for(f.dir)
 		f.parried = kept == Combat.Guard.PARRIED
@@ -287,27 +451,17 @@ func _meet(f: Fighter, o: Fighter, part: float, head: bool, blade: Array) -> voi
 		if f.parried:
 			o.parries += 1
 			o.enter(Fighter.State.READY)
-		f.vel -= f.forward() * (2.4 if f.parried else 1.4)
+		elif o.has_shield():
+			_hurt_shield(o, base * f.weapon.get("breaks", 1.0))
+		if not f.horse:
+			f.vel -= f.forward() * (2.4 if f.parried else 1.4)
 		events.append({what = "block", who = f, on = o, at = at, perfect = f.parried})
 		return
-	var towards := (o.pos - f.pos).normalized()
-	var amount := Combat.damage(f.dir, part, (f.vel - o.vel).dot(towards), head, o.armour) * f.might
+	var amount := Combat.damage(base, part, (f.vel - o.vel).dot(towards), head, 0.0) * f.might
 	if kept == Combat.Guard.STALE:
 		amount *= Combat.STALE_CUT
-	if o.is_player:
-		amount *= damage_to_player
-	o.hp -= amount
-	o.vel += towards * 1.8
-	f.stop_time = 0.07
-	f.hits_landed += 1
-	if o.hp <= 0.0:
-		o.hp = 0.0
-		o.vel += towards * 1.6
-		o.enter(Fighter.State.DEAD)
-		f.kills += 1
-	else:
-		o.enter(Fighter.State.STAGGER)
-	events.append({what = "hit", who = f, on = o, at = at, head = head, amount = amount, dead = not o.alive(), way = towards})
+	f.stop_time = 0.0 if f.horse else 0.07
+	_wound(f, o, amount, f.weapon.through, where, at, towards * 1.8)
 
 
 func _push_apart() -> void:
@@ -318,15 +472,17 @@ func _push_apart() -> void:
 			continue
 		for j in range(i + 1, n):
 			var b := fighters[j]
-			if absf(a.pos.x - b.pos.x) > 0.8 or absf(a.pos.z - b.pos.z) > 0.8 or not b.alive():
+			var wide := 0.8 + (0.35 if a.horse else 0.0) + (0.35 if b.horse else 0.0)
+			if absf(a.pos.x - b.pos.x) > wide or absf(a.pos.z - b.pos.z) > wide or not b.alive():
 				continue
 			var d := b.pos - a.pos
 			var gap := d.length()
-			var want := 0.72 if a.team != b.team else 0.8
+			var want := wide - (0.08 if a.team != b.team else 0.0)
 			if gap < want:
 				var push := (d / gap if gap > 0.01 else Vector3(1, 0, 0)) * (want - gap) * 0.5
-				a.pos -= push
-				b.pos += push
+				var share := 1.0 if a.horse == null and b.horse == null or a.horse and b.horse else (0.3 if a.horse else 1.7)
+				a.pos -= push * share
+				b.pos += push * (2.0 - share)
 		a.pos.y = 0.0
 		var flat := Vector2(a.pos.x, a.pos.z)
 		if flat.length() > FIELD:

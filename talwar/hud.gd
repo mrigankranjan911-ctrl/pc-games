@@ -63,6 +63,22 @@ func _arrow(centre: Vector2, d: int, far: float, big: float, colour: Color) -> v
 	draw_polyline(PackedVector2Array([pts[0], pts[1], pts[2], pts[0]]), Color(0, 0, 0, 0.6 * colour.a), 1.5, true)
 
 
+func _bar(at: Vector2, part: float, label: String, colour: Color) -> void:
+	draw_rect(Rect2(at + Vector2(0, -11), Vector2(160, 13)), Color(0, 0, 0, 0.55))
+	draw_rect(Rect2(at + Vector2(1, -10), Vector2(158 * clampf(part, 0.0, 1.0), 11)), colour)
+	_text(at + Vector2(168, 1), label, 13, Color(INK, 0.8))
+
+
+## The bow's sight closes as the string comes back.
+func _cross(me: Fighter, mid: Vector2) -> void:
+	var pull := clampf(me.t / me.windup(), 0.0, 1.0) if me.state == Fighter.State.DRAW else 0.0
+	var gap := lerpf(26.0, 6.0, pull)
+	var c := GOLD if pull >= 1.0 else Color(INK, 0.85)
+	for way in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
+		draw_line(mid + way * gap, mid + way * (gap + 9.0), Color(0, 0, 0, 0.6), 4.0)
+		draw_line(mid + way * gap, mid + way * (gap + 9.0), c, 2.0)
+
+
 ## The ring closes on the middle as a blow comes in. Block when it turns gold.
 func _ring(b: Battle, me: Fighter, mid: Vector2) -> void:
 	if me.state == Fighter.State.BLOCK:
@@ -101,12 +117,14 @@ func _draw() -> void:
 		draw_texture_rect(vignette, Rect2(Vector2.ZERO, size), false, Color(1, 1, 1, hurt * 0.42))
 	# Compass
 	if me and me.alive():
-		for d in 4:
+		if me.weapon.has("bow"):
+			_cross(me, mid)
+		for d in (0 if me.weapon.has("bow") else 4):
 			var on := false
 			var c := Color(1, 1, 1, 0.16)
 			if (me.state == Fighter.State.DRAW or me.state == Fighter.State.SWING) and me.dir == d:
 				on = true
-				c = GOLD if me.state == Fighter.State.SWING or me.t >= Combat.WINDUP else Color(GOLD, 0.55)
+				c = GOLD if me.state == Fighter.State.SWING or me.t >= me.windup() else Color(GOLD, 0.55)
 			_arrow(mid, d, 30, 17 if on else 9, c)
 		draw_circle(mid, 2.0, Color(1, 1, 1, 0.7))
 		_ring(b, me, mid)
@@ -117,6 +135,19 @@ func _draw() -> void:
 		draw_rect(Rect2(at, Vector2(w * me.hp / me.max_hp, 18)), RED.lerp(Color(0.55, 0.72, 0.28), me.hp / me.max_hp))
 		draw_rect(Rect2(at - Vector2(3, 3), Vector2(w + 6, 24)), Color(GOLD, 0.7), false, 1.5)
 		_text(at + Vector2(6, 14), "%d" % ceili(me.hp), 14, INK)
+		var y := at.y - 14.0
+		if me.horse:
+			_bar(Vector2(28, y), me.horse.hp / me.horse.kind.hp, "Horse", Color("a5794a"))
+			y -= 22.0
+		if not me.shield.is_empty():
+			_bar(Vector2(28, y), me.shield_hp / me.shield.hp, "Shield", Color("8a9aa8"))
+			y -= 22.0
+		var arms: String = me.weapon.name
+		if me.weapon.has("bow"):
+			arms += "   %d arrows" % me.arrows
+		if not me.other.is_empty():
+			arms += "      Q: " + me.other.name
+		_text(Vector2(28, y), arms, 15, Color(INK, 0.9))
 	# Numbers left
 	var mine := b.count(0)
 	var theirs := b.count(1)

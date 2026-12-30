@@ -24,7 +24,9 @@ enum Guard { OPEN, STALE, BLOCKED, PARRIED }
 const BLOCK_ARC := 1.25     ## radians either side of straight ahead
 const BODY_RADIUS := 0.27
 const HEAD_RADIUS := 0.17
-const BASE_DAMAGE := [27.0, 27.0, 33.0, 25.0]
+const SEAT := 0.66          ## how much higher a rider sits
+const ARROW_SPEED := 46.0
+const BOW_DRAW := 0.85      ## seconds to a full draw
 
 ## Each pose: hand, blade direction, cutting edge direction, turn of the chest (positive = to the right).
 const GUARD := [Vector3(0.27, 1.08, 0.33), Vector3(-0.12, 0.72, 0.68), Vector3(0, -0.6, 0.8), 0.15]
@@ -46,6 +48,11 @@ const FOLLOW := [
 	[Vector3(-0.02, 0.92, 0.42), Vector3(-0.12, -0.55, 0.82), Vector3(0, -0.8, -0.6), -0.35],
 	[Vector3(0.04, 1.38, 0.68), Vector3(-0.02, 0.0, 1), Vector3(0, -1, 0), -0.55],
 ]
+## Drawing a bow: the right hand on the string, by the ear at full draw. The left hand holds the bow out.
+const BOW_READY := [Vector3(0.20, 1.02, 0.30), Vector3(0, 1, 0), Vector3(0, 0, 1), 0.35]
+const BOW_NOCK := [Vector3(-0.02, 1.44, 0.42), Vector3(0, 1, 0), Vector3(0, 0, 1), 0.75]
+const BOW_FULL := [Vector3(0.13, 1.53, -0.02), Vector3(0, 1, 0), Vector3(0, 0, 1), 1.10]
+const BOW_HAND := Vector3(-0.06, 1.47, 0.64)
 ## Which side the defender guards, seen by the defender.
 const PARRY := [
 	[Vector3(-0.27, 1.06, 0.36), Vector3(-0.12, 0.98, 0.15), Vector3(-0.8, 0, 0.6), -0.35],
@@ -100,14 +107,14 @@ static func pitched(pose: Array, pitch: float) -> Array:
 
 
 ## Early and late contact is weaker. Moving into the blow makes it stronger, backing away softens it.
-static func damage(dir: int, t: float, closing_speed: float, head: bool, armour: float) -> float:
+static func damage(base: float, t: float, closing_speed: float, head: bool, armour: float) -> float:
 	var arc := 1.0
 	if t < 0.35:
 		arc = 0.55
 	elif t > 0.75:
 		arc = 0.75
-	var speed := clampf(1.0 + closing_speed * 0.09, 0.6, 1.6)
-	return BASE_DAMAGE[dir] * arc * speed * (1.7 if head else 1.0) * (1.0 - armour)
+	var speed := clampf(1.0 + closing_speed * 0.09, 0.6, 1.9)
+	return base * arc * speed * (1.7 if head else 1.0) * (1.0 - armour)
 
 
 ## Blocking is all timing: any side will do, if the guard has only just gone up.

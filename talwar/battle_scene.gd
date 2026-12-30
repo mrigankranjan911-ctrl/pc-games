@@ -30,6 +30,8 @@ var cam := Camera3D.new()
 var look := 0.0
 var tilt := -0.23
 var shake := 0.0
+var saddle := 0.0
+var pull := 0.0
 var flick := Vector2.ZERO
 var last_dir := Combat.Dir.RIGHT
 var hud := Hud.new()
@@ -100,8 +102,55 @@ func _view(f: Fighter) -> void:
 	var v := FighterView.new()
 	world.add_child(v)
 	v.setup(f)
+	if v.mount:
+		world.add_child(v.mount)
 	views.append(v)
 
+
+var strays: Array = []       ## horses without riders
+var flying := {}             ## arrow id -> model
+
+func _lose_horse(who: Fighter, dead: bool) -> void:
+	var m := views[who.id].unhorse()
+	if m == null:
+		return
+	m.at = who.pos
+	strays.append(m)
+	if dead:
+		m.fall()
+	else:
+		m.gone = 0.0
+
+
+func _arrows() -> void:
+	var seen := {}
+	for a in battle.arrows:
+		seen[a.id] = true
+		if not flying.has(a.id):
+			flying[a.id] = _arrow_model()
+		var n: Node3D = flying[a.id]
+		_point(n, a.pos + Vector3(0, field.height(a.pos.x, a.pos.z), 0), a.vel)
+	for id in flying.keys():
+		if not seen.has(id):
+			flying[id].queue_free()
+			flying.erase(id)
+
+
+func _arrow_model() -> Node3D:
+	var n := People.scene("arm_arrow")
+	People.paint(n, People.cloth(Color.WHITE, Color.WHITE, Color.WHITE))
+	n.scale = Vector3(1.6, 1.0, 1.6)
+	world.add_child(n)
+	return n
+
+
+func _point(n: Node3D, at: Vector3, way: Vector3) -> void:
+	way = way.normalized()
+	var side := way.cross(Vector3.UP).normalized() if absf(way.y) < 0.98 else Vector3.RIGHT
+	n.transform = Transform3D(Basis(side, way, side.cross(way)) * Basis.from_scale(Vector3(1.6, 1, 1.6)), at - way * 0.6)
+
+
+var stuck: Array[Node3D] = []
 
 func _exit_tree() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -140,7 +189,7 @@ func set_paused(on: bool) -> void:
 	paused = on
 	flick = Vector2.ZERO
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if on else Input.MOUSE_MODE_CAPTURED
-	for v in views:
+	for v in views + strays:
 		v.process_mode = Node.PROCESS_MODE_DISABLED if on else Node.PROCESS_MODE_INHERIT
 
 
@@ -163,6 +212,10 @@ func _unhandled_input(e: InputEvent) -> void:
 		return
 	if paused or battle.player == null or not battle.player.alive():
 		return
+	if e is InputEventKey and e.pressed and not e.echo and e.physical_keycode in [KEY_Q, KEY_X] or e is InputEventMouseButton and e.pressed and e.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+		if battle.player.swap():
+			hud.say(battle.player.weapon.name, 0.8)
+			_sound("whoosh", battle.player.pos + Vector3(0, 1.2, 0), -14.0)
 	if e is InputEventKey and e.pressed and not e.echo and battle.fighters.size() > 2:
 		var o: int = {KEY_F1: Battle.Order.HOLD, KEY_F2: Battle.Order.FOLLOW, KEY_F3: Battle.Order.CHARGE}.get(e.keycode, -1)
 		if o >= 0:
@@ -180,7 +233,11 @@ func _physics_process(dt: float) -> void:
 		wish = Vector2(float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A)),
 			float(Input.is_physical_key_pressed(KEY_W)) - float(Input.is_physical_key_pressed(KEY_S)))
 		_sword(me)
+		if me.horse and Input.is_physical_key_pressed(KEY_SHIFT):
+			wish.y = clampf(wish.y, -1.0, 0.45)      # hold him to a trot
 		me.pitch = clampf(tilt + 0.23, -0.6, 0.6)
+		if me.weapon.has("bow"):
+			_aim_bow(me)
 	for i in (3 if not me.alive() and Input.is_physical_key_pressed(KEY_SPACE) else 1):
 		battle.step(dt, wish, look)
 	_show_events()
@@ -191,6 +248,25 @@ func _physics_process(dt: float) -> void:
 		over_for += dt
 		if was < 3.0 and over_for >= 3.0:
 			finish(false)
+
+
+## The arrow goes where the middle of the screen points.
+func _aim_bow(me: Fighter) -> void:
+	var ahead := -cam.global_basis.z
+	var to := cam.position + ahead * 60.0
+	var near := 60.0
+	for o in battle.fighters:
+		if o.team == me.team or not o.alive():
+			continue
+		var at := o.pos + Vector3(0, 1.2 + o.seat() + field.height(o.pos.x, o.pos.z), 0)
+		var along := (at - cam.position).dot(ahead)
+		if along > 3.0 and along < near and (cam.position + ahead * along).distance_to(at) < 1.0:
+			near = along
+			to = cam.position + ahead * along
+	var from := me.to_world(Vector3(0.05, 1.52, 0.55)) + Vector3(0, ground, 0)
+	var way := to - from
+	battle.aim = way.normalized()
+	me.pitch = clampf(asin(clampf(battle.aim.y, -1.0, 1.0)), -0.8, 0.8)
 
 
 var _left := false
@@ -221,6 +297,18 @@ func _sword(me: Fighter) -> void:
 			_want_block = 0.0
 	if not right and me.state == Fighter.State.BLOCK and me.t > Combat.GUARD_TIME:
 		me.lower()
+	if me.weapon.has("bow"):
+		if left and not _left:
+			_want_attack = 0.25
+		if _want_attack > 0.0 and me.arrows > 0 and me.attack(Combat.Dir.THRUST):
+			_want_attack = 0.0
+		if right and me.state == Fighter.State.DRAW:      # ease the string
+			me.enter(Fighter.State.READY)
+		elif not left and me.state == Fighter.State.DRAW:
+			me.release()
+		_left = left
+		_right = right
+		return
 	if left and not _left:
 		last_dir = Combat.direction_from_mouse(flick, last_dir)
 		_want_attack = 0.25   # a click slightly too early still counts
@@ -241,6 +329,32 @@ func _show_events() -> void:
 				_view(who)
 			"swing":
 				_sound("whoosh", who.pos + Vector3(0, 1.4, 0), -8.0 if who.is_player else -13.0)
+			"loose":
+				_sound("whoosh", who.pos + Vector3(0, 1.4, 0), -6.0 if who.is_player else -14.0)
+			"stuck":
+				var n := _arrow_model()
+				_point(n, e.at + Vector3(0, field.height(e.at.x, e.at.z), 0) + e.way * 0.1, e.way)
+				stuck.append(n)
+				if stuck.size() > 90:
+					stuck.pop_front().queue_free()
+			"horse_hit":
+				_sound("hit", e.at, -1.0 if mine else -6.0)
+				_burst(e.at, Color(0.42, 0.02, 0.01), 10, 2.4, 0.03, false)
+				if who.is_player:
+					hud.add_log("You hit the horse", Hud.GOLD)
+			"horse_down":
+				_lose_horse(who, true)
+				_sound("fall", who.pos, 0.0)
+				if who.is_player:
+					hud.say("Your horse is down. Up, and fight on foot!", 2.5)
+					shake = 1.0
+			"loose_horse":
+				_lose_horse(who, false)
+			"shield_broken":
+				_sound("clang", who.pos + Vector3(0, 1.3, 0), 0.0 if mine else -6.0)
+				views[who.id].drop_shield()
+				if who.is_player:
+					hud.say("Your shield is broken", 1.6)
 			"block":
 				_sound("clang", e.at, 2.0 if mine else -5.0)
 				_burst(e.at, Color(1.0, 0.80, 0.35), 24 if e.perfect and mine else 10, 5.0 if e.perfect and mine else 3.4, 0.022, true)
@@ -258,7 +372,7 @@ func _show_events() -> void:
 					shake = maxf(shake, 0.9)
 				elif who.is_player:
 					shake = maxf(shake, 0.3)
-					hud.add_log("%d damage, %s%s" % [int(e.amount), Combat.DIR_NAMES[who.dir], ", to the head" if e.head else ""], Hud.GOLD)
+					hud.add_log("%d damage, %s%s" % [int(e.amount), "arrow" if e.get("arrow", false) else Combat.DIR_NAMES[who.dir], ", to the head" if e.head else ""], Hud.GOLD)
 				if e.dead:
 					_sound("fall", e.on.pos, -3.0)
 					if who.is_player:
@@ -311,10 +425,19 @@ func _process(dt: float) -> void:
 	flick = flick.lerp(Vector2.ZERO, 1.0 - exp(-dt * 7.0))
 	if not playing or paused:
 		return
+	_arrows()
+	for m: HorseView in strays:
+		if m.gone < 25.0:
+			m.wander(dt)
+			m.position = m.at + Vector3(0, field.height(m.at.x, m.at.z), 0)
+		elif not m.dead:
+			m.visible = false
 	for v in views:
 		if v.dead_for < 6.0:
 			v.lift = field.height(v.f.pos.x, v.f.pos.z)
 			v.sync(dt, 1.0)
+		if v.mount:
+			v.mount.visible = v.visible or v.dead_for >= 0.0
 		if v.step_due and v.position.distance_squared_to(cam.position) < 200.0:
 			_sound("step", v.position, -14.0 if v.f.is_player else -19.0)
 	_camera(dt)
@@ -327,10 +450,13 @@ func _camera(dt: float) -> void:
 	shake = move_toward(shake, 0.0, dt * 3.0)
 	var ahead := Vector3(sin(look) * cos(tilt), sin(tilt), cos(look) * cos(tilt))
 	var side := Vector3(-cos(look), 0, sin(look))
-	var up_by := 2.12 if me.alive() else 2.6
-	var back := 2.6 if me.alive() else 4.2
+	saddle = lerpf(saddle, 1.0 if me.horse else 0.0, 1.0 - exp(-dt * 4.0))
+	pull = lerpf(pull, 1.0 if me.weapon.has("bow") and me.state == Fighter.State.DRAW else 0.0, 1.0 - exp(-dt * 6.0))
+	var up_by := (2.12 if me.alive() else 2.6) + 0.72 * saddle
+	var back := (2.6 if me.alive() else 4.2) + 1.35 * saddle - 0.8 * pull
+	cam.fov = 68.0 - 14.0 * pull + (clampf(me.horse.v / 10.0, 0.0, 1.0) * 7.0 if me.horse else 0.0)
 	ground = lerpf(ground, field.height(me.pos.x, me.pos.z), 1.0 - exp(-dt * 9.0))
-	var at := me.pos + Vector3(0, up_by, 0) + side * 0.45 - ahead * back
+	var at := me.pos + Vector3(0, up_by, 0) + side * (0.45 + 0.2 * pull) - ahead * back
 	at.y = maxf(at.y + ground, field.height(at.x, at.z) + 0.3)
 	at += Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)) * 0.035 * shake * shake
 	cam.position = cam.position.lerp(at, 1.0 - exp(-dt * 26.0))

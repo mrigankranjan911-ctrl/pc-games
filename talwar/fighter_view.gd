@@ -2,20 +2,11 @@ class_name FighterView
 extends Node3D
 ## Draws one fighter: walking clips on the legs, ArmModifier on the sword arm.
 
-const MODELS := ["footman", "soldier", "swordsman", "woman"]
-const CLIPS := {
-	idle = "idle-sword", jog = "jog", walk = "walk", back = "walk-backwards", left = "strafe-left", right = "strafe-right",
-	hit0 = "hit-chest", hit1 = "hit-head", die0 = "death-b", die1 = "death-c", die2 = "death-d", win = "victory",
-}
-const LOOPS := ["idle", "jog", "walk", "back", "left", "right", "win"]
 static var COLOURS := [Color(0.85, 0.42, 0.06), Color(0.10, 0.30, 0.22)]
-static var library: AnimationLibrary
-static var team_mats := {}
 
 var f: Fighter
 var player: AnimationPlayer
 var arm := ArmModifier.new()
-var body: MeshInstance3D
 var clip := ""
 var step_clock := 0.0
 var step_due := false
@@ -23,68 +14,119 @@ var shown: Array = Combat.GUARD
 var dead_for := -1.0
 var cheer := false
 var lift := 0.0              ## height of the ground here
-var flinch := 0.0
-var _last := -1
-
-
-static func _load_library(sk_path: String) -> void:
-	library = AnimationLibrary.new()
-	for key: String in CLIPS:
-		var scene: Node = load("res://assets/anims/%s.glb" % CLIPS[key]).instantiate()
-		var ap: AnimationPlayer = scene.find_children("*", "AnimationPlayer", true, false)[0]
-		var a: Animation = ap.get_animation(ap.get_animation_list()[0]).duplicate(true)
-		for i in range(a.get_track_count() - 1, -1, -1):
-			var bone := String(a.track_get_path(i).get_concatenated_subnames())
-			var place := a.track_get_type(i) == Animation.TYPE_POSITION_3D
-			if bone == "head":
-				bone = "Head"
-			if bone.contains("leaf") or a.track_get_type(i) == Animation.TYPE_SCALE_3D or (place and bone != "pelvis"):
-				a.remove_track(i)
-			else:
-				a.track_set_path(i, NodePath(sk_path + ":" + bone))
-		a.loop_mode = Animation.LOOP_LINEAR if key in LOOPS else Animation.LOOP_NONE
-		library.add_animation(key, a)
-		scene.free()
+var skeleton: Skeleton3D
+var cloth: ShaderMaterial
+var mount: HorseView
+var arms := {}               ## models by name
+var worn := {}               ## where a thing hangs when it isn't in use
+var held := ""
+var arrow: Node3D
+var skinned: MeshInstance3D
+var fall_from := 0.0
+var shield_model: Node3D
 
 
 func setup(fighter: Fighter) -> void:
 	f = fighter
-	var model: Node3D = load("res://assets/models/%s.glb" % MODELS[f.kind]).instantiate()
-	add_child(model)
-	var sk: Skeleton3D = model.find_children("*", "Skeleton3D", true, false)[0]
-	if library == null:
-		_load_library(str(model.get_path_to(sk)))
+	var kit := f.kit
+	var side: String = f.look.get("turban", "")
+	if side == "" or f.team == 1 or f.troop >= 0:
+		side = COLOURS[f.team].to_html(false)
+	var roll: float = f.look.get("roll", fmod(f.id * 0.618, 1.0))
+	var o := kit.duplicate()
+	if not o.has("coat"):
+		o.coat = "kurta"
+	if not o.has("head"):
+		o.head = ["f1", "f2", "f3"][f.id % 3] if f.sex == "f" else ["m1", "m2", "m3", "m7", "m8"][f.id % 5]
+	if f.sex == "f" and o.head[0] != "f":
+		o.head = ["f1", "f2", "f3"][f.id % 3]
+	var look := Gear.look_of(o, f.sex, side, roll)
+	if o.coat in ["padded", "mail", "plate"] and not o.has("dye"):      # soldiers of a house wear its colour
+		look.dye = COLOURS[f.team].lerp(Color(look.dye), 0.45).to_html(false)
+		look.dye2 = side
+	var made := People.make(look)
+	add_child(made.node)
+	skeleton = made.skeleton
+	cloth = made.material
 	player = AnimationPlayer.new()
-	model.add_child(player)
+	made.node.add_child(player)
 	player.root_node = NodePath("..")
-	player.add_animation_library("", library)
+	player.add_animation_library("", Clips.fighting(str(made.node.get_path_to(skeleton))))
 	player.playback_default_blend_time = 0.18
-	body = sk.find_children("*", "MeshInstance3D", true, false)[0]
-	_dress()
-	sk.add_child(arm)
-	var sword: Node3D = load("res://assets/models/talwar.glb").instantiate()
-	sk.add_child(sword)
-	arm.sword = sword
-	_play("idle", 1.0)
+	skeleton.add_child(arm)
+	if kit.get("shield", "") != "":
+		shield_model = _thing("shield_" + Gear.SHIELDS[kit.shield].model, People.cloth(Color.WHITE, Color(side), Color(side)))
+	for w in [f.weapon, f.other]:
+		if not w.is_empty() and not arms.has(w.model):
+			arms[w.model] = _thing("arm_" + w.model, cloth)
+	if f.arrows > 0:
+		var q := _thing("arm_quiver", cloth)
+		_hang(q, "spine_02", Vector3(-0.12, 0.10, -0.17), Vector3(0.1, 0, -0.45))
+		arrow = _thing("arm_arrow", cloth)
+		arrow.visible = false
+	if f.horse:
+		mount = HorseView.new()
+		mount.setup(f.horse, side)
+	_take()
+	_play("ride" if f.horse else "idle", 1.0)
 	player.seek(randf() * 2.0)
 	var s := 0.96 + fmod(f.id * 0.37, 0.09)
-	scale = Vector3(s, s, s)
+	made.node.scale = Vector3(s, s, s)
 	sync(0.0, 1.0)
 
 
-func _dress() -> void:
-	for i in body.mesh.get_surface_count():
-		var m: BaseMaterial3D = body.mesh.surface_get_material(i)
-		var n := m.resource_name
-		if n != "Team" and not n.begins_with("MI_Ranger") and not n.begins_with("MI_Peasant"):
-			continue
-		var turban: String = "a3101a" if f.is_player and not f.look.has("turban") else f.look.get("turban", "")
-		var key := "%s/%d/%d/%s/%s" % [n, f.kind, f.team, turban, COLOURS[f.team]]
-		if not team_mats.has(key):
-			var c: BaseMaterial3D = m.duplicate()
-			c.albedo_color = (Color(turban) if turban != "" else COLOURS[f.team]) if n == "Team" else Color.WHITE.lerp(COLOURS[f.team].lightened(0.25), 0.72)
-			team_mats[key] = c
-		body.set_surface_override_material(i, team_mats[key])
+func _thing(path: String, m: Material) -> Node3D:
+	var n := People.scene(path)
+	People.paint(n, m)
+	skeleton.add_child(n)
+	return n
+
+
+## Fixes a thing to a bone, placed in body space at rest.
+func _hang(n: Node3D, bone: String, at: Vector3, turn: Vector3) -> void:
+	var on := BoneAttachment3D.new()
+	on.bone_name = bone
+	skeleton.add_child(on)
+	n.reparent(on, false)
+	var rest := skeleton.get_bone_global_rest(skeleton.find_bone(bone))
+	n.transform = rest.affine_inverse() * Transform3D(Basis.from_euler(turn), rest.origin + at)
+
+
+## Puts the weapon in use in his hand and the other on his belt or back.
+func _take() -> void:
+	held = f.weapon.model
+	for m: String in arms:
+		var n: Node3D = arms[m]
+		if m == held:
+			var was := n.get_parent()
+			n.reparent(skeleton, false)
+			if was != skeleton:
+				was.queue_free()
+		elif m in ["spear", "bow"]:
+			_hang(n, "spine_02", Vector3(0.05, 0.0 if m == "bow" else -0.35, -0.16), Vector3(0, PI / 2.0 if m == "bow" else 0.0, 0.5))
+		else:
+			_hang(n, "pelvis", Vector3(0.20, 0.06, 0.06), Vector3(-2.2, 0, 0.12))
+	var bow: bool = f.weapon.has("bow")
+	arm.sword = null if bow else arms[held]
+	arm.is_shield = not bow and shield_model != null
+	arm.off_hand = arms[held] if bow else shield_model
+
+
+func drop_shield() -> void:
+	if shield_model:
+		shield_model.queue_free()
+		shield_model = null
+		arm.off_hand = null
+		arm.is_shield = false
+
+
+## Falls out of the saddle.
+func unhorse() -> HorseView:
+	var m := mount
+	mount = null
+	fall_from = Combat.SEAT
+	clip = ""
+	return m
 
 
 func _play(c: String, speed: float, blend := 0.18) -> void:
@@ -95,7 +137,6 @@ func _play(c: String, speed: float, blend := 0.18) -> void:
 
 
 func on_hit(head: bool) -> void:
-	flinch = 1.0
 	if f.alive():
 		clip = ""
 		player.play("hit1" if head else "hit0", 0.05)
@@ -103,8 +144,18 @@ func on_hit(head: bool) -> void:
 
 
 func sync(dt: float, _alpha: float) -> void:
-	position = f.pos + Vector3(0, lift, 0)
-	rotation.y = f.yaw
+	if f.weapon.model != held:
+		_take()
+	fall_from = move_toward(fall_from, 0.0, dt * 2.6)
+	position = f.pos + Vector3(0, lift + fall_from, 0)
+	rotation = Vector3(0, f.yaw, 0)
+	if mount:
+		mount.position = f.pos + Vector3(0, lift, 0)
+		mount.sync(dt)
+		# The hips follow the horse, the chest follows the eyes.
+		rotation.y = f.horse.yaw
+		position += Vector3(0, Combat.SEAT, 0) + mount.basis * (mount.bob() + Vector3(0, 0, 0.02))
+		rotation.z = mount.bank * 0.7
 	step_due = false
 	if not f.alive():
 		if dead_for < 0.0:
@@ -123,6 +174,9 @@ func sync(dt: float, _alpha: float) -> void:
 func _legs(dt: float) -> void:
 	var local := Vector2(f.vel.dot(f.right()), f.vel.dot(f.forward()))
 	var speed := local.length()
+	if mount:
+		_ride(dt)
+		return
 	var hips := 0.0
 	if f.state == Fighter.State.STAGGER and f.t < 0.3:
 		pass
@@ -133,7 +187,9 @@ func _legs(dt: float) -> void:
 	else:
 		var a := atan2(local.x, local.y)   # 0 ahead, positive to the right
 		if absf(a) < 1.1:
-			if speed > 2.3:
+			if speed > 5.4:
+				_play("sprint", clampf(speed / 6.0, 0.8, 1.2))
+			elif speed > 2.3:
 				_play("jog", clampf(speed / 3.7, 0.7, 1.3))
 			else:
 				_play("walk", clampf(speed / 1.35, 0.7, 1.7))
@@ -152,7 +208,22 @@ func _legs(dt: float) -> void:
 	arm.lean = lerpf(arm.lean, clampf(local.y * 0.035, -0.05, 0.16), 1.0 - exp(-dt * 8.0))
 
 
+func _ride(dt: float) -> void:
+	step_due = false
+	if not (f.state == Fighter.State.STAGGER and f.t < 0.3):
+		_play("ride", 1.0)
+	arm.hips = 0.0
+	var gallop := clampf(f.horse.v / 9.0, 0.0, 1.0)
+	arm.lean = lerpf(arm.lean, 0.10 + gallop * 0.22 - (0.25 if f.horse.rear > 0.0 else 0.0), 1.0 - exp(-dt * 5.0))
+	step_due = mount.beat_due
+
+
 func _arm(dt: float) -> void:
+	if f.weapon.has("bow") and not cheer:
+		_bow(dt)
+		return
+	if arrow:
+		arrow.visible = false
 	var goal: Array = Combat.GUARD
 	var rate := 12.0
 	match f.state:
@@ -179,6 +250,94 @@ func _arm(dt: float) -> void:
 		arm.weight = move_toward(arm.weight, 0.0, dt * 3.0)
 	else:
 		arm.weight = move_toward(arm.weight, 0.55 if f.state == Fighter.State.STAGGER else 1.0, dt * 6.0)
+	if mount and rate < 50.0:
+		goal = goal.duplicate()
 	shown = Combat.mix(shown, goal, 1.0 - exp(-dt * rate))
 	arm.pose = shown
+	if mount:      # the sword arm works from the shoulders, so turn with the look
+		arm.pose = shown.duplicate()
+		var turn := wrapf(f.yaw - f.horse.yaw, -PI, PI)
+		var by := Basis(Vector3.UP, -turn)
+		for i in 3:
+			arm.pose[i] = by * shown[i]
+		arm.pose[3] = shown[3] - turn
+	_other_hand(dt)
 	arm.pitch = lerpf(arm.pitch, f.pitch, 1.0 - exp(-dt * 12.0))
+
+
+## The left hand: shield, spear shaft, reins, or nothing.
+func _other_hand(dt: float) -> void:
+	var to := Vector3(-0.30, 1.05, 0.22)
+	var up := Vector3(0.25, 0.9, 0.3)
+	var front := Vector3(-0.35, 0.0, 1.0)
+	var w := 0.0
+	if arm.is_shield:
+		w = 1.0
+		to = Vector3(-0.27, 1.14, 0.27)
+		front = Vector3(-0.55, 0.05, 0.85)
+		match f.state:
+			Fighter.State.BLOCK:
+				to = Vector3(-0.08, 1.36, 0.42)
+				front = Vector3(-0.05, 0.1, 1.0)
+			Fighter.State.SWING, Fighter.State.DRAW:
+				to = Vector3(-0.30, 1.18, 0.22)
+				front = Vector3(-0.7, 0.05, 0.75)
+	elif mount:
+		w = 0.9
+		to = Vector3(-0.06, 1.12, 0.36)
+		front = Vector3(0.2, 0.0, 1.0)
+	elif held == "spear" and f.state != Fighter.State.STAGGER:
+		w = 0.95
+		to = shown[0] + shown[1].normalized() * (0.34 if f.dir != Combat.Dir.THRUST or f.state != Fighter.State.SWING else 0.10) + Vector3(0, 0, 0.0)
+		up = shown[1]
+		front = Vector3(0.6, -0.2, 0.6)
+	if cheer:
+		w = 0.0
+	_left(to, up, front, w, dt, 14.0)
+
+
+func _left(to: Vector3, up: Vector3, front: Vector3, w: float, dt: float, rate: float) -> void:
+	var k := 1.0 - exp(-dt * rate)
+	if held == "spear" and not arm.is_shield:
+		k = 1.0
+	arm.left = arm.left.lerp(to, k) if arm.left_weight > 0.02 else to
+	arm.left_up = arm.left_up.lerp(up, k)
+	arm.left_front = arm.left_front.lerp(front, k)
+	arm.left_weight = move_toward(arm.left_weight, w * arm.weight, dt * 6.0)
+
+
+func _bow(dt: float) -> void:
+	var goal: Array = Combat.BOW_READY
+	var to := Vector3(-0.28, 1.08, 0.34)
+	var up := Vector3(0.45, 0.85, 0.2)
+	var rate := 10.0
+	var drawing := f.state == Fighter.State.DRAW
+	if drawing:
+		var pull := clampf(f.t / f.windup(), 0.0, 1.0)
+		goal = Combat.pitched(Combat.mix(Combat.BOW_NOCK, Combat.BOW_FULL, smoothstep(0.15, 1.0, pull)), f.pitch)
+		to = Combat.pitched([Combat.BOW_HAND, Vector3.UP, Vector3.UP, 0.0], f.pitch)[0]
+		up = Vector3(0.12, 1.0, 0.0)
+		rate = 16.0
+	elif f.state == Fighter.State.RECOVER and f.t < 0.2:
+		goal = Combat.mix(Combat.BOW_FULL, Combat.BOW_READY, 0.15)
+		to = Combat.BOW_HAND
+		rate = 20.0
+	arm.weight = move_toward(arm.weight, 0.55 if f.state == Fighter.State.STAGGER else 1.0, dt * 6.0)
+	shown = Combat.mix(shown, goal, 1.0 - exp(-dt * rate))
+	arm.pose = shown.duplicate()
+	var turn := wrapf(f.yaw - f.horse.yaw, -PI, PI) if mount else 0.0
+	var by := Basis(Vector3.UP, -turn)
+	if mount:
+		for i in 3:
+			arm.pose[i] = by * shown[i]
+		arm.pose[3] = shown[3] - turn
+	arm.pitch = 0.0
+	_left(by * to, by * up, by * Vector3(0, 0, 1), 1.0, dt, 14.0)
+	if arrow:
+		arrow.visible = drawing and f.arrows > 0
+		if arrow.visible:      # nocked: tail at the string hand, head past the bow
+			var a := ArmModifier.flip(arm.pose[0]) + Vector3(0, 0.0, 0.09)
+			var b := ArmModifier.flip(arm.left) + Vector3(0.0, 0.05, 0.08)
+			var way := (b - a).normalized()
+			var side := way.cross(Vector3.UP).normalized()
+			arrow.transform = Transform3D(Basis(side, way, side.cross(way)), a)
