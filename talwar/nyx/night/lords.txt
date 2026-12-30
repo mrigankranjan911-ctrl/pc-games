@@ -1,0 +1,801 @@
+id|moment|line
+bahadur|hello|Welcome to lahore. Good. I was getting tired of the gate.
+bahadur|friend|You have kept faith with me so far. Stand beside me and we can settle it before sunset.
+bahadur|foe|You have made yourself an enemy. You have brought men. I have brought a road out.
+bahadur|boast|My sword is ready. The men behind it are better. I can promise battle, and I can prove it.
+bahadur|gossip|I hear Pandit Mahadev Kaul has been asking after Bahadur Khan Rohilla. If you want my fort, come close enough to ask.
+bahadur|war|Our realm is at war with Aurangzeb. I will remember who stood firm when the first horse fell.
+bahadur|beaten|You have beaten me. I will remember who stood firm when the first horse fell.
+bahadur|mercy|You let me go. I will remember the terms, not the gesture.
+bahadur|ransom|You kept me for ransom. I will remember who stood firm when the first horse fell.
+bahadur|emperor|You took the throne. If you want my fort, come close enough to ask. I will judge the reign by what happens to the villages.
+kartarpur|hello|Welcome to lahore. You may sit. The chair is sound; I had it checked.
+kartarpur|friend|You have kept faith with me so far. Tell me what you want, and I will tell you what I can give.
+kartarpur|foe|You have made yourself an enemy. You have come a long way to say that. Say the rest.
+kartarpur|boast|I have fewer men than I wanted and more than I can feed. I can promise justice, and I can prove it.
+kartarpur|gossip|I hear Rao Firoz Mewati has been asking after Bhai Bidhi Chand's nephew, Lal Singh. I will not hide the cost from you. That is the whole offer.
+kartarpur|war|Our realm is at war with Murad Bakhsh. You have my word. It is not the same as a victory.
+kartarpur|beaten|You have beaten me. You have my word. It is not the same as a victory.
+kartarpur|mercy|You let me go. I will remember the terms, not the gesture.
+kartarpur|ransom|You kept me for ransom. You have my word. It is not the same as a victory.
+kartarpur|emperor|You took the throne. I will not hide the cost from you. That is the whole offer. I will judge the reign by what happens to the villages.
+sinsini|hello|Welcome to agra. You may sit. The chair is sound; I had it checked.
+sinsini|friend|You have kept faith with me so far. Tell me what you want, and I will tell you what I can give.
+sinsini|foe|You have made yourself an enemy. You have come a long way to say that. Say the rest.
+sinsini|boast|I have fewer men than I wanted and more than I can feed. I can promise justice, and I can prove it.
+sinsini|gossip|I hear Babu Kunwar Dhir Singh has been asking after Chaudhuri Bhagwant Dalal. I will not hide the cost from you. That is the whole offer.
+sinsini|war|Our realm is at war with Shah Shuja. You have my word. It is not the same as a victory.
+sinsini|beaten|You have beaten me. You have my word. It is not the same as a victory.
+sinsini|mercy|You let me go. I will remember the terms, not the gesture.
+sinsini|ransom|You kept me for ransom. You have my word. It is not the same as a victory.
+sinsini|emperor|You took the throne. I will not hide the cost from you. That is the whole offer. I will judge the reign by what happens to the villages.
+dara|hello|Welcome to delhi. The road into delhi is old. My house is older.
+dara|friend|You have kept faith with me so far. You remember my name now. Keep it useful.
+dara|foe|You have made yourself an enemy. I do not need your approval. I need your answer.
+dara|boast|My men will not ride under a borrowed banner. I can promise learning, and I can prove it.
+dara|gossip|I hear Gajapati Mukunda Deva has been asking after Dara Shukoh. I have heard you are careful with your promises. I hope that is true.
+dara|war|Our realm is at war with Aurangzeb. You have won today. Do not confuse that with having won me.
+dara|beaten|You have beaten me. You have won today. Do not confuse that with having won me.
+dara|mercy|You let me go. I will remember the terms, not the gesture.
+dara|ransom|You kept me for ransom. You have won today. Do not confuse that with having won me.
+dara|emperor|You took the throne. I have heard you are careful with your promises. I hope that is true. I will judge the reign by what happens to the villages.
+diler|hello|Welcome to agra. Good. I was getting tired of the gate.
+diler|friend|You have kept faith with me so far. Stand beside me and we can settle it before sunset.
+diler|foe|You have made yourself an enemy. You have brought men. I have brought a road out.
+diler|boast|My sword is ready. The men behind it are better. I can promise gold, and I can prove it.
+diler|gossip|I hear Madanna Pant has been asking after Diler Khan Daudzai. If you want my fort, come close enough to ask.
+diler|war|Our realm is at war with Murad Bakhsh. I will remember who stood firm when the first horse fell.
+diler|beaten|You have beaten me. I will remember who stood firm when the first horse fell.
+diler|mercy|You let me go. I will remember the terms, not the gesture.
+diler|ransom|You kept me for ransom. I will remember who stood firm when the first horse fell.
+diler|emperor|You took the throne. If you want my fort, come close enough to ask. I will judge the reign by what happens to the villages.
+jafar|hello|Welcome to delhi. Come in. The cook has made too much rice again.
+jafar|friend|You have kept faith with me so far. You brought good news, I hope. The bad kind has already eaten.
+jafar|foe|You have made yourself an enemy. If you have come to insult me, wait until I finish lunch.
+jafar|boast|My men are ready. The cook is not. Guess which one I worry about. I can promise gold, and I can prove it.
+jafar|gossip|I hear Neknam Khan has been asking after Jafar Khan. I have lost a battle, not my sense of humour. One is more expensive.
+jafar|war|Our realm is at war with Shah Shuja. If you mean to ransom me, include the horse. He is very attached.
+jafar|beaten|You have beaten me. If you mean to ransom me, include the horse. He is very attached.
+jafar|mercy|You let me go. I will remember the terms, not the gesture.
+jafar|ransom|You kept me for ransom. If you mean to ransom me, include the horse. He is very attached.
+jafar|emperor|You took the throne. I have lost a battle, not my sense of humour. One is more expensive. I will judge the reign by what happens to the villages.
+khattak|hello|Welcome to kabul. Good. I was getting tired of the gate.
+khattak|friend|You have kept faith with me so far. Stand beside me and we can settle it before sunset.
+khattak|foe|You have made yourself an enemy. You have brought men. I have brought a road out.
+khattak|boast|My sword is ready. The men behind it are better. I can promise fame, and I can prove it.
+khattak|gossip|I hear Raja Bahroz of Kharagpur has been asking after Khushal Khan Khattak. If you want my fort, come close enough to ask.
+khattak|war|Our realm is at war with Aurangzeb. I will remember who stood firm when the first horse fell.
+khattak|beaten|You have beaten me. I will remember who stood firm when the first horse fell.
+khattak|mercy|You let me go. I will remember the terms, not the gesture.
+khattak|ransom|You kept me for ransom. I will remember who stood firm when the first horse fell.
+khattak|emperor|You took the throne. If you want my fort, come close enough to ask. I will judge the reign by what happens to the villages.
+mahabat|hello|Welcome to kabul. Speak plainly. I have three letters waiting.
+mahabat|friend|You have kept faith with me so far. You have my attention. Spend it carefully.
+mahabat|foe|You have made yourself an enemy. No. The answer is still no.
+mahabat|boast|I do not boast. The numbers are enough. I can promise honour, and I can prove it.
+mahabat|gossip|I hear Rana Raj Singh has been asking after Lahrasp Mahabat Khan. The court is watching. So am I.
+mahabat|war|Our realm is at war with Murad Bakhsh. Release me or name your price. Do not make a ceremony of it.
+mahabat|beaten|You have beaten me. Release me or name your price. Do not make a ceremony of it.
+mahabat|mercy|You let me go. I will remember the terms, not the gesture.
+mahabat|ransom|You kept me for ransom. Release me or name your price. Do not make a ceremony of it.
+mahabat|emperor|You took the throne. The court is watching. So am I. I will judge the reign by what happens to the villages.
+sial|hello|Welcome to multan. The road into multan is old. My house is older.
+sial|friend|You have kept faith with me so far. You remember my name now. Keep it useful.
+sial|foe|You have made yourself an enemy. I do not need your approval. I need your answer.
+sial|boast|My men will not ride under a borrowed banner. I can promise honour, and I can prove it.
+sial|gossip|I hear Shah Shuja has been asking after Mehr Ghazi Sial. I have heard you are careful with your promises. I hope that is true.
+sial|war|Our realm is at war with Shah Shuja. You have won today. Do not confuse that with having won me.
+sial|beaten|You have beaten me. You have won today. Do not confuse that with having won me.
+sial|mercy|You let me go. I will remember the terms, not the gesture.
+sial|ransom|You kept me for ransom. You have won today. Do not confuse that with having won me.
+sial|emperor|You took the throne. I have heard you are careful with your promises. I hope that is true. I will judge the reign by what happens to the villages.
+langah|hello|Welcome to multan. Good. I was getting tired of the gate.
+langah|friend|You have kept faith with me so far. Stand beside me and we can settle it before sunset.
+langah|foe|You have made yourself an enemy. You have brought men. I have brought a road out.
+langah|boast|My sword is ready. The men behind it are better. I can promise battle, and I can prove it.
+langah|gossip|I hear Sultan Ali Adil Shah has been asking after Mir Dost Ali Baluch. If you want my fort, come close enough to ask.
+langah|war|Our realm is at war with Aurangzeb. I will remember who stood firm when the first horse fell.
+langah|beaten|You have beaten me. I will remember who stood firm when the first horse fell.
+langah|mercy|You let me go. I will remember the terms, not the gesture.
+langah|ransom|You kept me for ransom. I will remember who stood firm when the first horse fell.
+langah|emperor|You took the throne. If you want my fort, come close enough to ask. I will judge the reign by what happens to the villages.
+hazara|hello|Welcome to kabul. Speak plainly. I have three letters waiting.
+hazara|friend|You have kept faith with me so far. You have my attention. Spend it carefully.
+hazara|foe|You have made yourself an enemy. No. The answer is still no.
+hazara|boast|I do not boast. The numbers are enough. I can promise peace, and I can prove it.
+hazara|gossip|I hear Bhai Bidhi Chand's nephew, Lal Singh has been asking after Mir Yazdan Bakhsh. The court is watching. So am I.
+hazara|war|Our realm is at war with Murad Bakhsh. Release me or name your price. Do not make a ceremony of it.
+hazara|beaten|You have beaten me. Release me or name your price. Do not make a ceremony of it.
+hazara|mercy|You let me go. I will remember the terms, not the gesture.
+hazara|ransom|You kept me for ransom. Release me or name your price. Do not make a ceremony of it.
+hazara|emperor|You took the throne. The court is watching. So am I. I will judge the reign by what happens to the villages.
+kaul|hello|Welcome to srinagar. You may sit. The chair is sound; I had it checked.
+kaul|friend|You have kept faith with me so far. Tell me what you want, and I will tell you what I can give.
+kaul|foe|You have made yourself an enemy. You have come a long way to say that. Say the rest.
+kaul|boast|I have fewer men than I wanted and more than I can feed. I can promise learning, and I can prove it.
+kaul|gossip|I hear Mehr Ghazi Sial has been asking after Pandit Mahadev Kaul. I will not hide the cost from you. That is the whole offer.
+kaul|war|Our realm is at war with Shah Shuja. You have my word. It is not the same as a victory.
+kaul|beaten|You have beaten me. You have my word. It is not the same as a victory.
+kaul|mercy|You let me go. I will remember the terms, not the gesture.
+kaul|ransom|You kept me for ransom. You have my word. It is not the same as a victory.
+kaul|emperor|You took the throne. I will not hide the cost from you. That is the whole offer. I will judge the reign by what happens to the villages.
+bhadawar|hello|Welcome to agra. Good. I was getting tired of the gate.
+bhadawar|friend|You have kept faith with me so far. Stand beside me and we can settle it before sunset.
+bhadawar|foe|You have made yourself an enemy. You have brought men. I have brought a road out.
+bhadawar|boast|My sword is ready. The men behind it are better. I can promise honour, and I can prove it.
+bhadawar|gossip|I hear Raja Inayatullah of Rajauri has been asking after Raja Badan Singh Bhadauria. If you want my fort, come close enough to ask.
+bhadawar|war|Our realm is at war with Aurangzeb. I will remember who stood firm when the first horse fell.
+bhadawar|beaten|You have beaten me. I will remember who stood firm when the first horse fell.
+bhadawar|mercy|You let me go. I will remember the terms, not the gesture.
+bhadawar|ransom|You kept me for ransom. I will remember who stood firm when the first horse fell.
+bhadawar|emperor|You took the throne. If you want my fort, come close enough to ask. I will judge the reign by what happens to the villages.
+bundela|hello|Welcome to agra. Bring the map. The road has changed since the last report.
+bundela|friend|You have kept faith with me so far. A good offer is one I can explain to my treasurer.
+bundela|foe|You have made yourself an enemy. You have made one mistake. I am deciding whether to profit from it.
+bundela|boast|My men are paid. That is why they are here. I can promise land, and I can prove it.
+bundela|gossip|I hear Asakaran Rathore has been asking after Raja Champat Rai Bundela. I know who is writing your letters. Do you?
+bundela|war|Our realm is at war with Dara Shukoh. We can both leave with something, if neither of us hurries.
+bundela|beaten|You have beaten me. We can both leave with something, if neither of us hurries.
+bundela|mercy|You let me go. I will remember the terms, not the gesture.
+bundela|ransom|You kept me for ransom. We can both leave with something, if neither of us hurries.
+bundela|emperor|You took the throne. I know who is writing your letters. Do you? I will judge the reign by what happens to the villages.
+kahlur|hello|Welcome to lahore. You may sit. The chair is sound; I had it checked.
+kahlur|friend|You have kept faith with me so far. Tell me what you want, and I will tell you what I can give.
+kahlur|foe|You have made yourself an enemy. You have come a long way to say that. Say the rest.
+kahlur|boast|I have fewer men than I wanted and more than I can feed. I can promise peace, and I can prove it.
+kahlur|gossip|I hear Chandrarao More's cousin, Prataprao has been asking after Raja Dip Chand of Kahlur. I will not hide the cost from you. That is the whole offer.
+kahlur|war|Our realm is at war with Shah Shuja. You have my word. It is not the same as a victory.
+kahlur|beaten|You have beaten me. You have my word. It is not the same as a victory.
+kahlur|mercy|You let me go. I will remember the terms, not the gesture.
+kahlur|ransom|You kept me for ransom. You have my word. It is not the same as a victory.
+kahlur|emperor|You took the throne. I will not hide the cost from you. That is the whole offer. I will judge the reign by what happens to the villages.
+rajauri|hello|Welcome to srinagar. Bring the map. The road has changed since the last report.
+rajauri|friend|You have kept faith with me so far. A good offer is one I can explain to my treasurer.
+rajauri|foe|You have made yourself an enemy. You have made one mistake. I am deciding whether to profit from it.
+rajauri|boast|My men are paid. That is why they are here. I can promise peace, and I can prove it.
+rajauri|gossip|I hear Krishnappa Nayaka's heir, Varadappa has been asking after Raja Inayatullah of Rajauri. I know who is writing your letters. Do you?
+rajauri|war|Our realm is at war with Aurangzeb. We can both leave with something, if neither of us hurries.
+rajauri|beaten|You have beaten me. We can both leave with something, if neither of us hurries.
+rajauri|mercy|You let me go. I will remember the terms, not the gesture.
+rajauri|ransom|You kept me for ransom. We can both leave with something, if neither of us hurries.
+rajauri|emperor|You took the throne. I know who is writing your letters. Do you? I will judge the reign by what happens to the villages.
+katehr|hello|Welcome to delhi. The road into delhi is old. My house is older.
+katehr|friend|You have kept faith with me so far. You remember my name now. Keep it useful.
+katehr|foe|You have made yourself an enemy. I do not need your approval. I need your answer.
+katehr|boast|My men will not ride under a borrowed banner. I can promise land, and I can prove it.
+katehr|gossip|I hear Mirza Raja Jai Singh has been asking after Raja Kirat Singh Katehriya. I have heard you are careful with your promises. I hope that is true.
+katehr|war|Our realm is at war with Murad Bakhsh. You have won today. Do not confuse that with having won me.
+katehr|beaten|You have beaten me. You have won today. Do not confuse that with having won me.
+katehr|mercy|You let me go. I will remember the terms, not the gesture.
+katehr|ransom|You kept me for ransom. You have won today. Do not confuse that with having won me.
+katehr|emperor|You took the throne. I have heard you are careful with your promises. I hope that is true. I will judge the reign by what happens to the villages.
+raghunath|hello|Welcome to delhi. Bring the map. The road has changed since the last report.
+raghunath|friend|You have kept faith with me so far. A good offer is one I can explain to my treasurer.
+raghunath|foe|You have made yourself an enemy. You have made one mistake. I am deciding whether to profit from it.
+raghunath|boast|My men are paid. That is why they are here. I can promise justice, and I can prove it.
+raghunath|gossip|I hear Qilich Khan Bahadur has been asking after Raja Raghunath. I know who is writing your letters. Do you?
+raghunath|war|Our realm is at war with Shah Shuja. We can both leave with something, if neither of us hurries.
+raghunath|beaten|You have beaten me. We can both leave with something, if neither of us hurries.
+raghunath|mercy|You let me go. I will remember the terms, not the gesture.
+raghunath|ransom|You kept me for ransom. We can both leave with something, if neither of us hurries.
+raghunath|emperor|You took the throne. I know who is writing your letters. Do you? I will judge the reign by what happens to the villages.
+mewat|hello|Welcome to delhi. Come in. The cook has made too much rice again.
+mewat|friend|You have kept faith with me so far. You brought good news, I hope. The bad kind has already eaten.
+mewat|foe|You have made yourself an enemy. If you have come to insult me, wait until I finish lunch.
+mewat|boast|My men are ready. The cook is not. Guess which one I worry about. I can promise gold, and I can prove it.
+mewat|gossip|I hear Raja Raghunath Malla has been asking after Rao Firoz Mewati. I have lost a battle, not my sense of humour. One is more expensive.
+mewat|war|Our realm is at war with Aurangzeb. If you mean to ransom me, include the horse. He is very attached.
+mewat|beaten|You have beaten me. If you mean to ransom me, include the horse. He is very attached.
+mewat|mercy|You let me go. I will remember the terms, not the gesture.
+mewat|ransom|You kept me for ransom. If you mean to ransom me, include the horse. He is very attached.
+mewat|emperor|You took the throne. I have lost a battle, not my sense of humour. One is more expensive. I will judge the reign by what happens to the villages.
+afzal|hello|Welcome to bijapur. You may speak. Choose the words you want remembered.
+afzal|friend|You have kept faith with me so far. I can be useful. I can also be difficult.
+afzal|foe|You have made yourself an enemy. I have not forgotten the last man who tested me.
+afzal|boast|My soldiers do not need to like the work. They need to finish it. I can promise battle, and I can prove it.
+afzal|gossip|I hear Rao Rai Singh Rathore has been asking after Afzal Khan. You will learn the difference between a warning and a threat.
+afzal|war|Our realm is at war with the Marathas. The gate is open. The street is not safe yet.
+afzal|beaten|You have beaten me. The gate is open. The street is not safe yet.
+afzal|mercy|You let me go. I will remember the terms, not the gesture.
+afzal|ransom|You kept me for ransom. The gate is open. The street is not safe yet.
+afzal|emperor|You took the throne. You will learn the difference between a warning and a threat. I will judge the reign by what happens to the villages.
+agent|hello|Welcome to madras. The guards are at the door. I am told they are on my side.
+agent|friend|You have kept faith with me so far. Perhaps we might settle this without raising our voices.
+agent|foe|You have made yourself an enemy. I did not say I was afraid. I said the wall is thin.
+agent|boast|My men are ready. I have checked twice. I can promise gold, and I can prove it.
+agent|gossip|I hear Shivappa Nayaka of Keladi has been asking after Agent Greenhill. I will remember this if there is a next time.
+agent|war|Our realm is at war with the court. Let us discuss the ransom before anyone becomes impatient.
+agent|beaten|You have beaten me. Let us discuss the ransom before anyone becomes impatient.
+agent|mercy|You let me go. I will remember the terms, not the gesture.
+agent|ransom|You kept me for ransom. Let us discuss the ransom before anyone becomes impatient.
+agent|emperor|You took the throne. I will remember this if there is a next time. I will judge the reign by what happens to the villages.
+allahwardi|hello|Welcome to rajmahal. Bring the map. The road has changed since the last report.
+allahwardi|friend|You have kept faith with me so far. A good offer is one I can explain to my treasurer.
+allahwardi|foe|You have made yourself an enemy. You have made one mistake. I am deciding whether to profit from it.
+allahwardi|boast|My men are paid. That is why they are here. I can promise land, and I can prove it.
+allahwardi|gossip|I hear Vijayaraghava Nayak has been asking after Allah Wardi Khan. I know who is writing your letters. Do you?
+allahwardi|war|Our realm is at war with the Ahoms. We can both leave with something, if neither of us hurries.
+allahwardi|beaten|You have beaten me. We can both leave with something, if neither of us hurries.
+allahwardi|mercy|You let me go. I will remember the terms, not the gesture.
+allahwardi|ransom|You kept me for ransom. We can both leave with something, if neither of us hurries.
+allahwardi|emperor|You took the throne. I know who is writing your letters. Do you? I will judge the reign by what happens to the villages.
+durgadas|hello|Welcome to jodhpur. You may sit. The chair is sound; I had it checked.
+durgadas|friend|You have kept faith with me so far. Tell me what you want, and I will tell you what I can give.
+durgadas|foe|You have made yourself an enemy. You have come a long way to say that. Say the rest.
+durgadas|boast|I have fewer men than I wanted and more than I can feed. I can promise honour, and I can prove it.
+durgadas|gossip|I hear Jafar Khan has been asking after Asakaran Rathore. I will not hide the cost from you. That is the whole offer.
+durgadas|war|Our realm is at war with Aurangzeb. You have my word. It is not the same as a victory.
+durgadas|beaten|You have beaten me. You have my word. It is not the same as a victory.
+durgadas|mercy|You let me go. I will remember the terms, not the gesture.
+durgadas|ransom|You kept me for ransom. You have my word. It is not the same as a victory.
+durgadas|emperor|You took the throne. I will not hide the cost from you. That is the whole offer. I will judge the reign by what happens to the villages.
+aurangzeb|hello|Welcome to aurangabad. Speak plainly. I have three letters waiting.
+aurangzeb|friend|You have kept faith with me so far. You have my attention. Spend it carefully.
+aurangzeb|foe|You have made yourself an enemy. No. The answer is still no.
+aurangzeb|boast|I do not boast. The numbers are enough. I can promise throne, and I can prove it.
+aurangzeb|gossip|I hear Raja Badan Singh Bhadauria has been asking after Aurangzeb. The court is watching. So am I.
+aurangzeb|war|Our realm is at war with Dara Shukoh. Release me or name your price. Do not make a ceremony of it.
+aurangzeb|beaten|You have beaten me. Release me or name your price. Do not make a ceremony of it.
+aurangzeb|mercy|You let me go. I will remember the terms, not the gesture.
+aurangzeb|ransom|You kept me for ransom. Release me or name your price. Do not make a ceremony of it.
+aurangzeb|emperor|You took the throne. The court is watching. So am I. I will judge the reign by what happens to the villages.
+bardhaman|hello|Welcome to rajmahal. Bring the map. The road has changed since the last report.
+bardhaman|friend|You have kept faith with me so far. A good offer is one I can explain to my treasurer.
+bardhaman|foe|You have made yourself an enemy. You have made one mistake. I am deciding whether to profit from it.
+bardhaman|boast|My men are paid. That is why they are here. I can promise gold, and I can prove it.
+bardhaman|gossip|I hear Afzal Khan has been asking after Babu Abu Ray. I know who is writing your letters. Do you?
+bardhaman|war|Our realm is at war with Dara Shukoh. We can both leave with something, if neither of us hurries.
+bardhaman|beaten|You have beaten me. We can both leave with something, if neither of us hurries.
+bardhaman|mercy|You let me go. I will remember the terms, not the gesture.
+bardhaman|ransom|You kept me for ransom. We can both leave with something, if neither of us hurries.
+bardhaman|emperor|You took the throne. I know who is writing your letters. Do you? I will judge the reign by what happens to the villages.
+rohtaszam|hello|Welcome to patna. The road into patna is old. My house is older.
+rohtaszam|friend|You have kept faith with me so far. You remember my name now. Keep it useful.
+rohtaszam|foe|You have made yourself an enemy. I do not need your approval. I need your answer.
+rohtaszam|boast|My men will not ride under a borrowed banner. I can promise land, and I can prove it.
+rohtaszam|gossip|I hear Baduli Phukan has been asking after Babu Kunwar Dhir Singh. I have heard you are careful with your promises. I hope that is true.
+rohtaszam|war|Our realm is at war with the Ahoms. You have won today. Do not confuse that with having won me.
+rohtaszam|beaten|You have beaten me. You have won today. Do not confuse that with having won me.
+rohtaszam|mercy|You let me go. I will remember the terms, not the gesture.
+rohtaszam|ransom|You kept me for ransom. You have won today. Do not confuse that with having won me.
+rohtaszam|emperor|You took the throne. I have heard you are careful with your promises. I hope that is true. I will judge the reign by what happens to the villages.
+borphukan|hello|Welcome to garhgaon. The road into garhgaon is old. My house is older.
+borphukan|friend|You have kept faith with me so far. You remember my name now. Keep it useful.
+borphukan|foe|You have made yourself an enemy. I do not need your approval. I need your answer.
+borphukan|boast|My men will not ride under a borrowed banner. I can promise land, and I can prove it.
+borphukan|gossip|I hear Governor Francisco de Melo has been asking after Baduli Phukan. I have heard you are careful with your promises. I hope that is true.
+borphukan|war|Our realm is at war with Shah Shuja. You have won today. Do not confuse that with having won me.
+borphukan|beaten|You have beaten me. You have won today. Do not confuse that with having won me.
+borphukan|mercy|You let me go. I will remember the terms, not the gesture.
+borphukan|ransom|You kept me for ransom. You have won today. Do not confuse that with having won me.
+borphukan|emperor|You took the throne. I have heard you are careful with your promises. I hope that is true. I will judge the reign by what happens to the villages.
+ghorpade|hello|Welcome to bijapur. You may speak. Choose the words you want remembered.
+ghorpade|friend|You have kept faith with me so far. I can be useful. I can also be difficult.
+ghorpade|foe|You have made yourself an enemy. I have not forgotten the last man who tested me.
+ghorpade|boast|My soldiers do not need to like the work. They need to finish it. I can promise land, and I can prove it.
+ghorpade|gossip|I hear Maharaja Jaswant Singh has been asking after Baji Ghorpade of Mudhol. You will learn the difference between a warning and a threat.
+ghorpade|war|Our realm is at war with the Marathas. The gate is open. The street is not safe yet.
+ghorpade|beaten|You have beaten me. The gate is open. The street is not safe yet.
+ghorpade|mercy|You let me go. I will remember the terms, not the gesture.
+ghorpade|ransom|You kept me for ransom. The gate is open. The street is not safe yet.
+ghorpade|emperor|You took the throne. You will learn the difference between a warning and a threat. I will judge the reign by what happens to the villages.
+sylhet|hello|Welcome to dhaka. Come in. The cook has made too much rice again.
+sylhet|friend|You have kept faith with me so far. You brought good news, I hope. The bad kind has already eaten.
+sylhet|foe|You have made yourself an enemy. If you have come to insult me, wait until I finish lunch.
+sylhet|boast|My men are ready. The cook is not. Guess which one I worry about. I can promise peace, and I can prove it.
+sylhet|gossip|I hear Netaji Palkar has been asking after Champa's father, Raja Barua. I have lost a battle, not my sense of humour. One is more expensive.
+sylhet|war|Our realm is at war with Dara Shukoh. If you mean to ransom me, include the horse. He is very attached.
+sylhet|beaten|You have beaten me. If you mean to ransom me, include the horse. He is very attached.
+sylhet|mercy|You let me go. I will remember the terms, not the gesture.
+sylhet|ransom|You kept me for ransom. If you mean to ransom me, include the horse. He is very attached.
+sylhet|emperor|You took the throne. I have lost a battle, not my sense of humour. One is more expensive. I will judge the reign by what happens to the villages.
+more|hello|Welcome to rajgad. The road into rajgad is old. My house is older.
+more|friend|You have kept faith with me so far. You remember my name now. Keep it useful.
+more|foe|You have made yourself an enemy. I do not need your approval. I need your answer.
+more|boast|My men will not ride under a borrowed banner. I can promise honour, and I can prove it.
+more|gossip|I hear Raja Bairam of Baglan has been asking after Chandrarao More's cousin, Prataprao. I have heard you are careful with your promises. I hope that is true.
+more|war|Our realm is at war with the Marathas. You have won today. Do not confuse that with having won me.
+more|beaten|You have beaten me. You have won today. Do not confuse that with having won me.
+more|mercy|You let me go. I will remember the terms, not the gesture.
+more|ransom|You kept me for ransom. You have won today. Do not confuse that with having won me.
+more|emperor|You took the throne. I have heard you are careful with your promises. I hope that is true. I will judge the reign by what happens to the villages.
+arrah|hello|Welcome to patna. Bring the map. The road has changed since the last report.
+arrah|friend|You have kept faith with me so far. A good offer is one I can explain to my treasurer.
+arrah|foe|You have made yourself an enemy. You have made one mistake. I am deciding whether to profit from it.
+arrah|boast|My men are paid. That is why they are here. I can promise gold, and I can prove it.
+arrah|gossip|I hear Rao Akhairaj Deora has been asking after Chaudhuri Ram Narayan. I know who is writing your letters. Do you?
+arrah|war|Our realm is at war with Dara Shukoh. We can both leave with something, if neither of us hurries.
+arrah|beaten|You have beaten me. We can both leave with something, if neither of us hurries.
+arrah|mercy|You let me go. I will remember the terms, not the gesture.
+arrah|ransom|You kept me for ransom. We can both leave with something, if neither of us hurries.
+arrah|emperor|You took the throne. I know who is writing your letters. Do you? I will judge the reign by what happens to the villages.
+dalavay|hello|Welcome to srirangapatna. Good. I was getting tired of the gate.
+dalavay|friend|You have kept faith with me so far. Stand beside me and we can settle it before sunset.
+dalavay|foe|You have made yourself an enemy. You have brought men. I have brought a road out.
+dalavay|boast|My sword is ready. The men behind it are better. I can promise battle, and I can prove it.
+dalavay|gossip|I hear Shahaji Bhonsle has been asking after Dalavay Hamparajaiah. If you want my fort, come close enough to ask.
+dalavay|war|Our realm is at war with Madurai. I will remember who stood firm when the first horse fell.
+dalavay|beaten|You have beaten me. I will remember who stood firm when the first horse fell.
+dalavay|mercy|You let me go. I will remember the terms, not the gesture.
+dalavay|ransom|You kept me for ransom. I will remember who stood firm when the first horse fell.
+dalavay|emperor|You took the throne. If you want my fort, come close enough to ask. I will judge the reign by what happens to the villages.
+khurda|hello|Welcome to cuttack. The road into cuttack is old. My house is older.
+khurda|friend|You have kept faith with me so far. You remember my name now. Keep it useful.
+khurda|foe|You have made yourself an enemy. I do not need your approval. I need your answer.
+khurda|boast|My men will not ride under a borrowed banner. I can promise honour, and I can prove it.
+khurda|gossip|I hear Swargadeo Jayadhwaj Singha has been asking after Gajapati Mukunda Deva. I have heard you are careful with your promises. I hope that is true.
+khurda|war|Our realm is at war with Dara Shukoh. You have won today. Do not confuse that with having won me.
+khurda|beaten|You have beaten me. You have won today. Do not confuse that with having won me.
+khurda|mercy|You let me go. I will remember the terms, not the gesture.
+khurda|ransom|You kept me for ransom. You have won today. Do not confuse that with having won me.
+khurda|emperor|You took the throne. I have heard you are careful with your promises. I hope that is true. I will judge the reign by what happens to the villages.
+govgoa|hello|Welcome to goa. The road into goa is old. My house is older.
+govgoa|friend|You have kept faith with me so far. You remember my name now. Keep it useful.
+govgoa|foe|You have made yourself an enemy. I do not need your approval. I need your answer.
+govgoa|boast|My men will not ride under a borrowed banner. I can promise gold, and I can prove it.
+govgoa|gossip|I hear Chaudhuri Bhagwant Dalal has been asking after Governor Francisco de Melo. I have heard you are careful with your promises. I hope that is true.
+govgoa|war|Our realm is at war with Calicut. You have won today. Do not confuse that with having won me.
+govgoa|beaten|You have beaten me. You have won today. Do not confuse that with having won me.
+govgoa|mercy|You let me go. I will remember the terms, not the gesture.
+govgoa|ransom|You kept me for ransom. You have won today. Do not confuse that with having won me.
+govgoa|emperor|You took the throne. I have heard you are careful with your promises. I hope that is true. I will judge the reign by what happens to the villages.
+kanthirava|hello|Welcome to srirangapatna. Good. I was getting tired of the gate.
+kanthirava|friend|You have kept faith with me so far. Stand beside me and we can settle it before sunset.
+kanthirava|foe|You have made yourself an enemy. You have brought men. I have brought a road out.
+kanthirava|boast|My sword is ready. The men behind it are better. I can promise battle, and I can prove it.
+kanthirava|gossip|I hear Mir Dost Ali Baluch has been asking after Kanthirava Narasaraja Wodeyar. If you want my fort, come close enough to ask.
+kanthirava|war|Our realm is at war with Madurai. I will remember who stood firm when the first horse fell.
+kanthirava|beaten|You have beaten me. I will remember who stood firm when the first horse fell.
+kanthirava|mercy|You let me go. I will remember the terms, not the gesture.
+kanthirava|ransom|You kept me for ransom. I will remember who stood firm when the first horse fell.
+kanthirava|emperor|You took the throne. If you want my fort, come close enough to ask. I will judge the reign by what happens to the villages.
+kolathiri|hello|Welcome to calicut. The road into calicut is old. My house is older.
+kolathiri|friend|You have kept faith with me so far. You remember my name now. Keep it useful.
+kolathiri|foe|You have made yourself an enemy. I do not need your approval. I need your answer.
+kolathiri|boast|My men will not ride under a borrowed banner. I can promise gold, and I can prove it.
+kolathiri|gossip|I hear Raja Kirat Singh Katehriya has been asking after Kolathiri Rama Varma. I have heard you are careful with your promises. I hope that is true.
+kolathiri|war|Our realm is at war with the Portuguese. You have won today. Do not confuse that with having won me.
+kolathiri|beaten|You have beaten me. You have won today. Do not confuse that with having won me.
+kolathiri|mercy|You let me go. I will remember the terms, not the gesture.
+kolathiri|ransom|You kept me for ransom. You have won today. Do not confuse that with having won me.
+kolathiri|emperor|You took the throne. I have heard you are careful with your promises. I hope that is true. I will judge the reign by what happens to the villages.
+gingee|hello|Welcome to madras. The guards are at the door. I am told they are on my side.
+gingee|friend|You have kept faith with me so far. Perhaps we might settle this without raising our voices.
+gingee|foe|You have made yourself an enemy. I did not say I was afraid. I said the wall is thin.
+gingee|boast|My men are ready. I have checked twice. I can promise home, and I can prove it.
+gingee|gossip|I hear Aurangzeb has been asking after Krishnappa Nayaka's heir, Varadappa. I will remember this if there is a next time.
+gingee|war|Our realm is at war with Mysore. Let us discuss the ransom before anyone becomes impatient.
+gingee|beaten|You have beaten me. Let us discuss the ransom before anyone becomes impatient.
+gingee|mercy|You let me go. I will remember the terms, not the gesture.
+gingee|ransom|You kept me for ransom. Let us discuss the ransom before anyone becomes impatient.
+gingee|emperor|You took the throne. I will remember this if there is a next time. I will judge the reign by what happens to the villages.
+ramsingh|hello|Welcome to amber. You may sit. The chair is sound; I had it checked.
+ramsingh|friend|You have kept faith with me so far. Tell me what you want, and I will tell you what I can give.
+ramsingh|foe|You have made yourself an enemy. You have come a long way to say that. Say the rest.
+ramsingh|boast|I have fewer men than I wanted and more than I can feed. I can promise honour, and I can prove it.
+ramsingh|gossip|I hear Chaudhuri Ram Narayan has been asking after Kunwar Ram Singh. I will not hide the cost from you. That is the whole offer.
+ramsingh|war|Our realm is at war with Shah Shuja. You have my word. It is not the same as a victory.
+ramsingh|beaten|You have beaten me. You have my word. It is not the same as a victory.
+ramsingh|mercy|You let me go. I will remember the terms, not the gesture.
+ramsingh|ransom|You kept me for ransom. You have my word. It is not the same as a victory.
+ramsingh|emperor|You took the throne. I will not hide the cost from you. That is the whole offer. I will judge the reign by what happens to the villages.
+jadhav|hello|Welcome to aurangabad. Good. I was getting tired of the gate.
+jadhav|friend|You have kept faith with me so far. Stand beside me and we can settle it before sunset.
+jadhav|foe|You have made yourself an enemy. You have brought men. I have brought a road out.
+jadhav|boast|My sword is ready. The men behind it are better. I can promise battle, and I can prove it.
+jadhav|gossip|I hear Kunwar Ram Singh has been asking after Lakhuji Jadhav's grandson, Pilaji. If you want my fort, come close enough to ask.
+jadhav|war|Our realm is at war with Dara Shukoh. I will remember who stood firm when the first horse fell.
+jadhav|beaten|You have beaten me. I will remember who stood firm when the first horse fell.
+jadhav|mercy|You let me go. I will remember the terms, not the gesture.
+jadhav|ransom|You kept me for ransom. I will remember who stood firm when the first horse fell.
+jadhav|emperor|You took the throne. If you want my fort, come close enough to ask. I will judge the reign by what happens to the villages.
+madanna|hello|Welcome to golconda. Bring the map. The road has changed since the last report.
+madanna|friend|You have kept faith with me so far. A good offer is one I can explain to my treasurer.
+madanna|foe|You have made yourself an enemy. You have made one mistake. I am deciding whether to profit from it.
+madanna|boast|My men are paid. That is why they are here. I can promise office, and I can prove it.
+madanna|gossip|I hear Murad Bakhsh has been asking after Madanna Pant. I know who is writing your letters. Do you?
+madanna|war|Our realm is at war with the court. We can both leave with something, if neither of us hurries.
+madanna|beaten|You have beaten me. We can both leave with something, if neither of us hurries.
+madanna|mercy|You let me go. I will remember the terms, not the gesture.
+madanna|ransom|You kept me for ransom. We can both leave with something, if neither of us hurries.
+madanna|emperor|You took the throne. I know who is writing your letters. Do you? I will judge the reign by what happens to the villages.
+jaswant|hello|Welcome to jodhpur. The road into jodhpur is old. My house is older.
+jaswant|friend|You have kept faith with me so far. You remember my name now. Keep it useful.
+jaswant|foe|You have made yourself an enemy. I do not need your approval. I need your answer.
+jaswant|boast|My men will not ride under a borrowed banner. I can promise honour, and I can prove it.
+jaswant|gossip|I hear Raghunatha Setupati has been asking after Maharaja Jaswant Singh. I have heard you are careful with your promises. I hope that is true.
+jaswant|war|Our realm is at war with Aurangzeb. You have won today. Do not confuse that with having won me.
+jaswant|beaten|You have beaten me. You have won today. Do not confuse that with having won me.
+jaswant|mercy|You let me go. I will remember the terms, not the gesture.
+jaswant|ransom|You kept me for ransom. You have won today. Do not confuse that with having won me.
+jaswant|emperor|You took the throne. I have heard you are careful with your promises. I hope that is true. I will judge the reign by what happens to the villages.
+darbhanga|hello|Welcome to patna. Bring the map. The road has changed since the last report.
+darbhanga|friend|You have kept faith with me so far. A good offer is one I can explain to my treasurer.
+darbhanga|foe|You have made yourself an enemy. You have made one mistake. I am deciding whether to profit from it.
+darbhanga|boast|My men are paid. That is why they are here. I can promise learning, and I can prove it.
+darbhanga|gossip|I hear Raja Roop Singh of Kishangarh has been asking after Mahesh Thakur's grandson, Raja Shubhankar. I know who is writing your letters. Do you?
+darbhanga|war|Our realm is at war with the Ahoms. We can both leave with something, if neither of us hurries.
+darbhanga|beaten|You have beaten me. We can both leave with something, if neither of us hurries.
+darbhanga|mercy|You let me go. I will remember the terms, not the gesture.
+darbhanga|ransom|You kept me for ransom. We can both leave with something, if neither of us hurries.
+darbhanga|emperor|You took the throne. I know who is writing your letters. Do you? I will judge the reign by what happens to the villages.
+mirjumla|hello|Welcome to aurangabad. Bring the map. The road has changed since the last report.
+mirjumla|friend|You have kept faith with me so far. A good offer is one I can explain to my treasurer.
+mirjumla|foe|You have made yourself an enemy. You have made one mistake. I am deciding whether to profit from it.
+mirjumla|boast|My men are paid. That is why they are here. I can promise gold, and I can prove it.
+mirjumla|gossip|I hear Rawal Karan Solanki has been asking after Mir Jumla. I know who is writing your letters. Do you?
+mirjumla|war|Our realm is at war with Dara Shukoh. We can both leave with something, if neither of us hurries.
+mirjumla|beaten|You have beaten me. We can both leave with something, if neither of us hurries.
+mirjumla|mercy|You let me go. I will remember the terms, not the gesture.
+mirjumla|ransom|You kept me for ransom. We can both leave with something, if neither of us hurries.
+mirjumla|emperor|You took the throne. I know who is writing your letters. Do you? I will judge the reign by what happens to the villages.
+jaisingh|hello|Welcome to amber. Speak plainly. I have three letters waiting.
+jaisingh|friend|You have kept faith with me so far. You have my attention. Spend it carefully.
+jaisingh|foe|You have made yourself an enemy. No. The answer is still no.
+jaisingh|boast|I do not boast. The numbers are enough. I can promise land, and I can prove it.
+jaisingh|gossip|I hear Siddi Fateh Khan of Janjira has been asking after Mirza Raja Jai Singh. The court is watching. So am I.
+jaisingh|war|Our realm is at war with Shah Shuja. Release me or name your price. Do not make a ceremony of it.
+jaisingh|beaten|You have beaten me. Release me or name your price. Do not make a ceremony of it.
+jaisingh|mercy|You let me go. I will remember the terms, not the gesture.
+jaisingh|ransom|You kept me for ransom. Release me or name your price. Do not make a ceremony of it.
+jaisingh|emperor|You took the throne. The court is watching. So am I. I will judge the reign by what happens to the villages.
+murad|hello|Welcome to ahmedabad. Good. I was getting tired of the gate.
+murad|friend|You have kept faith with me so far. Stand beside me and we can settle it before sunset.
+murad|foe|You have made yourself an enemy. You have brought men. I have brought a road out.
+murad|boast|My sword is ready. The men behind it are better. I can promise battle, and I can prove it.
+murad|gossip|I hear Virji Vora has been asking after Murad Bakhsh. If you want my fort, come close enough to ask.
+murad|war|Our realm is at war with Dara Shukoh. I will remember who stood firm when the first horse fell.
+murad|beaten|You have beaten me. I will remember who stood firm when the first horse fell.
+murad|mercy|You let me go. I will remember the terms, not the gesture.
+murad|ransom|You kept me for ransom. I will remember who stood firm when the first horse fell.
+murad|emperor|You took the throne. If you want my fort, come close enough to ask. I will judge the reign by what happens to the villages.
+shantidas|hello|Welcome to ahmedabad. Bring the map. The road has changed since the last report.
+shantidas|friend|You have kept faith with me so far. A good offer is one I can explain to my treasurer.
+shantidas|foe|You have made yourself an enemy. You have made one mistake. I am deciding whether to profit from it.
+shantidas|boast|My men are paid. That is why they are here. I can promise gold, and I can prove it.
+shantidas|gossip|I hear Khushal Khan Khattak has been asking after Nagarsheth Shantidas Jhaveri. I know who is writing your letters. Do you?
+shantidas|war|Our realm is at war with Dara Shukoh. We can both leave with something, if neither of us hurries.
+shantidas|beaten|You have beaten me. We can both leave with something, if neither of us hurries.
+shantidas|mercy|You let me go. I will remember the terms, not the gesture.
+shantidas|ransom|You kept me for ransom. We can both leave with something, if neither of us hurries.
+shantidas|emperor|You took the throne. I know who is writing your letters. Do you? I will judge the reign by what happens to the villages.
+neknam|hello|Welcome to golconda. You may sit. The chair is sound; I had it checked.
+neknam|friend|You have kept faith with me so far. Tell me what you want, and I will tell you what I can give.
+neknam|foe|You have made yourself an enemy. You have come a long way to say that. Say the rest.
+neknam|boast|I have fewer men than I wanted and more than I can feed. I can promise honour, and I can prove it.
+neknam|gossip|I hear Raja Champat Rai Bundela has been asking after Neknam Khan. I will not hide the cost from you. That is the whole offer.
+neknam|war|Our realm is at war with the court. You have my word. It is not the same as a victory.
+neknam|beaten|You have beaten me. You have my word. It is not the same as a victory.
+neknam|mercy|You let me go. I will remember the terms, not the gesture.
+neknam|ransom|You kept me for ransom. You have my word. It is not the same as a victory.
+neknam|emperor|You took the throne. I will not hide the cost from you. That is the whole offer. I will judge the reign by what happens to the villages.
+netaji|hello|Welcome to rajgad. Good. I was getting tired of the gate.
+netaji|friend|You have kept faith with me so far. Stand beside me and we can settle it before sunset.
+netaji|foe|You have made yourself an enemy. You have brought men. I have brought a road out.
+netaji|boast|My sword is ready. The men behind it are better. I can promise battle, and I can prove it.
+netaji|gossip|I hear Agent Greenhill has been asking after Netaji Palkar. If you want my fort, come close enough to ask.
+netaji|war|Our realm is at war with Bijapur. I will remember who stood firm when the first horse fell.
+netaji|beaten|You have beaten me. I will remember who stood firm when the first horse fell.
+netaji|mercy|You let me go. I will remember the terms, not the gesture.
+netaji|ransom|You kept me for ransom. I will remember who stood firm when the first horse fell.
+netaji|emperor|You took the throne. If you want my fort, come close enough to ask. I will judge the reign by what happens to the villages.
+koch|hello|Welcome to garhgaon. Bring the map. The road has changed since the last report.
+koch|friend|You have kept faith with me so far. A good offer is one I can explain to my treasurer.
+koch|foe|You have made yourself an enemy. You have made one mistake. I am deciding whether to profit from it.
+koch|boast|My men are paid. That is why they are here. I can promise land, and I can prove it.
+koch|gossip|I hear Baji Ghorpade of Mudhol has been asking after Pran Narayan of Koch Bihar. I know who is writing your letters. Do you?
+koch|war|Our realm is at war with Shah Shuja. We can both leave with something, if neither of us hurries.
+koch|beaten|You have beaten me. We can both leave with something, if neither of us hurries.
+koch|mercy|You let me go. I will remember the terms, not the gesture.
+koch|ransom|You kept me for ransom. We can both leave with something, if neither of us hurries.
+koch|emperor|You took the throne. I know who is writing your letters. Do you? I will judge the reign by what happens to the villages.
+manipur|hello|Welcome to garhgaon. Good. I was getting tired of the gate.
+manipur|friend|You have kept faith with me so far. Stand beside me and we can settle it before sunset.
+manipur|foe|You have made yourself an enemy. You have brought men. I have brought a road out.
+manipur|boast|My sword is ready. The men behind it are better. I can promise battle, and I can prove it.
+manipur|gossip|I hear Kanthirava Narasaraja Wodeyar has been asking after Prince Khunjaoba's brother, Paikhomba. If you want my fort, come close enough to ask.
+manipur|war|Our realm is at war with Shah Shuja. I will remember who stood firm when the first horse fell.
+manipur|beaten|You have beaten me. I will remember who stood firm when the first horse fell.
+manipur|mercy|You let me go. I will remember the terms, not the gesture.
+manipur|ransom|You kept me for ransom. I will remember who stood firm when the first horse fell.
+manipur|emperor|You took the throne. If you want my fort, come close enough to ask. I will judge the reign by what happens to the villages.
+qilich|hello|Welcome to burhanpur. Good. I was getting tired of the gate.
+qilich|friend|You have kept faith with me so far. Stand beside me and we can settle it before sunset.
+qilich|foe|You have made yourself an enemy. You have brought men. I have brought a road out.
+qilich|boast|My sword is ready. The men behind it are better. I can promise battle, and I can prove it.
+qilich|gossip|I hear Mahesh Thakur's grandson, Raja Shubhankar has been asking after Qilich Khan Bahadur. If you want my fort, come close enough to ask.
+qilich|war|Our realm is at war with Dara Shukoh. I will remember who stood firm when the first horse fell.
+qilich|beaten|You have beaten me. I will remember who stood firm when the first horse fell.
+qilich|mercy|You let me go. I will remember the terms, not the gesture.
+qilich|ransom|You kept me for ransom. I will remember who stood firm when the first horse fell.
+qilich|emperor|You took the throne. If you want my fort, come close enough to ask. I will judge the reign by what happens to the villages.
+setupati|hello|Welcome to madurai. The road into madurai is old. My house is older.
+setupati|friend|You have kept faith with me so far. You remember my name now. Keep it useful.
+setupati|foe|You have made yourself an enemy. I do not need your approval. I need your answer.
+setupati|boast|My men will not ride under a borrowed banner. I can promise honour, and I can prove it.
+setupati|gossip|I hear Pran Narayan of Koch Bihar has been asking after Raghunatha Setupati. I have heard you are careful with your promises. I hope that is true.
+setupati|war|Our realm is at war with Mysore. You have won today. Do not confuse that with having won me.
+setupati|beaten|You have beaten me. You have won today. Do not confuse that with having won me.
+setupati|mercy|You let me go. I will remember the terms, not the gesture.
+setupati|ransom|You kept me for ransom. You have won today. Do not confuse that with having won me.
+setupati|emperor|You took the throne. I have heard you are careful with your promises. I hope that is true. I will judge the reign by what happens to the villages.
+chandrapur|hello|Welcome to deogarh. You may sit. The chair is sound; I had it checked.
+chandrapur|friend|You have kept faith with me so far. Tell me what you want, and I will tell you what I can give.
+chandrapur|foe|You have made yourself an enemy. You have come a long way to say that. Say the rest.
+chandrapur|boast|I have fewer men than I wanted and more than I can feed. I can promise peace, and I can prove it.
+chandrapur|gossip|I hear Raja Kok Shah has been asking after Raja Babaji Ballal Shah. I will not hide the cost from you. That is the whole offer.
+chandrapur|war|Our realm is at war with the court. You have my word. It is not the same as a victory.
+chandrapur|beaten|You have beaten me. You have my word. It is not the same as a victory.
+chandrapur|mercy|You let me go. I will remember the terms, not the gesture.
+chandrapur|ransom|You kept me for ransom. You have my word. It is not the same as a victory.
+chandrapur|emperor|You took the throne. I will not hide the cost from you. That is the whole offer. I will judge the reign by what happens to the villages.
+kharagpur|hello|Welcome to patna. Good. I was getting tired of the gate.
+kharagpur|friend|You have kept faith with me so far. Stand beside me and we can settle it before sunset.
+kharagpur|foe|You have made yourself an enemy. You have brought men. I have brought a road out.
+kharagpur|boast|My sword is ready. The men behind it are better. I can promise honour, and I can prove it.
+kharagpur|gossip|I hear Rao Chhatrasal Hada has been asking after Raja Bahroz of Kharagpur. If you want my fort, come close enough to ask.
+kharagpur|war|Our realm is at war with the Ahoms. I will remember who stood firm when the first horse fell.
+kharagpur|beaten|You have beaten me. I will remember who stood firm when the first horse fell.
+kharagpur|mercy|You let me go. I will remember the terms, not the gesture.
+kharagpur|ransom|You kept me for ransom. I will remember who stood firm when the first horse fell.
+kharagpur|emperor|You took the throne. If you want my fort, come close enough to ask. I will judge the reign by what happens to the villages.
+baglan|hello|Welcome to surat. The guards are at the door. I am told they are on my side.
+baglan|friend|You have kept faith with me so far. Perhaps we might settle this without raising our voices.
+baglan|foe|You have made yourself an enemy. I did not say I was afraid. I said the wall is thin.
+baglan|boast|My men are ready. I have checked twice. I can promise peace, and I can prove it.
+baglan|gossip|I hear Shaista Khan has been asking after Raja Bairam of Baglan. I will remember this if there is a next time.
+baglan|war|Our realm is at war with Dara Shukoh. Let us discuss the ransom before anyone becomes impatient.
+baglan|beaten|You have beaten me. Let us discuss the ransom before anyone becomes impatient.
+baglan|mercy|You let me go. I will remember the terms, not the gesture.
+baglan|ransom|You kept me for ransom. Let us discuss the ransom before anyone becomes impatient.
+baglan|emperor|You took the throne. I will remember this if there is a next time. I will judge the reign by what happens to the villages.
+koksingh|hello|Welcome to deogarh. Come in. The cook has made too much rice again.
+koksingh|friend|You have kept faith with me so far. You brought good news, I hope. The bad kind has already eaten.
+koksingh|foe|You have made yourself an enemy. If you have come to insult me, wait until I finish lunch.
+koksingh|boast|My men are ready. The cook is not. Guess which one I worry about. I can promise peace, and I can prove it.
+koksingh|gossip|I hear the Zamorin has been asking after Raja Kok Shah. I have lost a battle, not my sense of humour. One is more expensive.
+koksingh|war|Our realm is at war with the court. If you mean to ransom me, include the horse. He is very attached.
+koksingh|beaten|You have beaten me. If you mean to ransom me, include the horse. He is very attached.
+koksingh|mercy|You let me go. I will remember the terms, not the gesture.
+koksingh|ransom|You kept me for ransom. If you mean to ransom me, include the horse. He is very attached.
+koksingh|emperor|You took the throne. I have lost a battle, not my sense of humour. One is more expensive. I will judge the reign by what happens to the villages.
+mayurbhanj|hello|Welcome to cuttack. Good. I was getting tired of the gate.
+mayurbhanj|friend|You have kept faith with me so far. Stand beside me and we can settle it before sunset.
+mayurbhanj|foe|You have made yourself an enemy. You have brought men. I have brought a road out.
+mayurbhanj|boast|My sword is ready. The men behind it are better. I can promise land, and I can prove it.
+mayurbhanj|gossip|I hear Dara Shukoh has been asking after Raja Krishna Bhanj. If you want my fort, come close enough to ask.
+mayurbhanj|war|Our realm is at war with Dara Shukoh. I will remember who stood firm when the first horse fell.
+mayurbhanj|beaten|You have beaten me. I will remember who stood firm when the first horse fell.
+mayurbhanj|mercy|You let me go. I will remember the terms, not the gesture.
+mayurbhanj|ransom|You kept me for ransom. I will remember who stood firm when the first horse fell.
+mayurbhanj|emperor|You took the throne. If you want my fort, come close enough to ask. I will judge the reign by what happens to the villages.
+bishnupur|hello|Welcome to rajmahal. You may sit. The chair is sound; I had it checked.
+bishnupur|friend|You have kept faith with me so far. Tell me what you want, and I will tell you what I can give.
+bishnupur|foe|You have made yourself an enemy. You have come a long way to say that. Say the rest.
+bishnupur|boast|I have fewer men than I wanted and more than I can feed. I can promise fame, and I can prove it.
+bishnupur|gossip|I hear Mir Yazdan Bakhsh has been asking after Raja Raghunath Malla. I will not hide the cost from you. That is the whole offer.
+bishnupur|war|Our realm is at war with the Ahoms. You have my word. It is not the same as a victory.
+bishnupur|beaten|You have beaten me. You have my word. It is not the same as a victory.
+bishnupur|mercy|You let me go. I will remember the terms, not the gesture.
+bishnupur|ransom|You kept me for ransom. You have my word. It is not the same as a victory.
+bishnupur|emperor|You took the throne. I will not hide the cost from you. That is the whole offer. I will judge the reign by what happens to the villages.
+kishangarh|hello|Welcome to amber. Good. I was getting tired of the gate.
+kishangarh|friend|You have kept faith with me so far. Stand beside me and we can settle it before sunset.
+kishangarh|foe|You have made yourself an enemy. You have brought men. I have brought a road out.
+kishangarh|boast|My sword is ready. The men behind it are better. I can promise honour, and I can prove it.
+kishangarh|gossip|I hear Raja Raghunath has been asking after Raja Roop Singh of Kishangarh. If you want my fort, come close enough to ask.
+kishangarh|war|Our realm is at war with Murad Bakhsh. I will remember who stood firm when the first horse fell.
+kishangarh|beaten|You have beaten me. I will remember who stood firm when the first horse fell.
+kishangarh|mercy|You let me go. I will remember the terms, not the gesture.
+kishangarh|ransom|You kept me for ransom. I will remember who stood firm when the first horse fell.
+kishangarh|emperor|You took the throne. If you want my fort, come close enough to ask. I will judge the reign by what happens to the villages.
+bhushana|hello|Welcome to dhaka. Bring the map. The road has changed since the last report.
+bhushana|friend|You have kept faith with me so far. A good offer is one I can explain to my treasurer.
+bhushana|foe|You have made yourself an enemy. You have made one mistake. I am deciding whether to profit from it.
+bhushana|boast|My men are paid. That is why they are here. I can promise land, and I can prove it.
+bhushana|gossip|I hear Babu Abu Ray has been asking after Raja Satrajit's heir, Mukunda Ray. I know who is writing your letters. Do you?
+bhushana|war|Our realm is at war with the Ahoms. We can both leave with something, if neither of us hurries.
+bhushana|beaten|You have beaten me. We can both leave with something, if neither of us hurries.
+bhushana|mercy|You let me go. I will remember the terms, not the gesture.
+bhushana|ransom|You kept me for ransom. We can both leave with something, if neither of us hurries.
+bhushana|emperor|You took the throne. I know who is writing your letters. Do you? I will judge the reign by what happens to the villages.
+rajsingh|hello|Welcome to udaipur. The road into udaipur is old. My house is older.
+rajsingh|friend|You have kept faith with me so far. You remember my name now. Keep it useful.
+rajsingh|foe|You have made yourself an enemy. I do not need your approval. I need your answer.
+rajsingh|boast|My men will not ride under a borrowed banner. I can promise honour, and I can prove it.
+rajsingh|gossip|I hear Dalavay Hamparajaiah has been asking after Rana Raj Singh. I have heard you are careful with your promises. I hope that is true.
+rajsingh|war|Our realm is at war with the court. You have won today. Do not confuse that with having won me.
+rajsingh|beaten|You have beaten me. You have won today. Do not confuse that with having won me.
+rajsingh|mercy|You let me go. I will remember the terms, not the gesture.
+rajsingh|ransom|You kept me for ransom. You have won today. Do not confuse that with having won me.
+rajsingh|emperor|You took the throne. I have heard you are careful with your promises. I hope that is true. I will judge the reign by what happens to the villages.
+sirohi|hello|Welcome to jodhpur. The road into jodhpur is old. My house is older.
+sirohi|friend|You have kept faith with me so far. You remember my name now. Keep it useful.
+sirohi|foe|You have made yourself an enemy. I do not need your approval. I need your answer.
+sirohi|boast|My men will not ride under a borrowed banner. I can promise honour, and I can prove it.
+sirohi|gossip|I hear Lakhuji Jadhav's grandson, Pilaji has been asking after Rao Akhairaj Deora. I have heard you are careful with your promises. I hope that is true.
+sirohi|war|Our realm is at war with Aurangzeb. You have won today. Do not confuse that with having won me.
+sirohi|beaten|You have beaten me. You have won today. Do not confuse that with having won me.
+sirohi|mercy|You let me go. I will remember the terms, not the gesture.
+sirohi|ransom|You kept me for ransom. You have won today. Do not confuse that with having won me.
+sirohi|emperor|You took the throne. I have heard you are careful with your promises. I hope that is true. I will judge the reign by what happens to the villages.
+bundi|hello|Welcome to udaipur. Good. I was getting tired of the gate.
+bundi|friend|You have kept faith with me so far. Stand beside me and we can settle it before sunset.
+bundi|foe|You have made yourself an enemy. You have brought men. I have brought a road out.
+bundi|boast|My sword is ready. The men behind it are better. I can promise battle, and I can prove it.
+bundi|gossip|I hear Nagarsheth Shantidas Jhaveri has been asking after Rao Chhatrasal Hada. If you want my fort, come close enough to ask.
+bundi|war|Our realm is at war with Shah Shuja. I will remember who stood firm when the first horse fell.
+bundi|beaten|You have beaten me. I will remember who stood firm when the first horse fell.
+bundi|mercy|You let me go. I will remember the terms, not the gesture.
+bundi|ransom|You kept me for ransom. I will remember who stood firm when the first horse fell.
+bundi|emperor|You took the throne. If you want my fort, come close enough to ask. I will judge the reign by what happens to the villages.
+idar|hello|Welcome to ahmedabad. You may sit. The chair is sound; I had it checked.
+idar|friend|You have kept faith with me so far. Tell me what you want, and I will tell you what I can give.
+idar|foe|You have made yourself an enemy. You have come a long way to say that. Say the rest.
+idar|boast|I have fewer men than I wanted and more than I can feed. I can promise peace, and I can prove it.
+idar|gossip|I hear Raja Babaji Ballal Shah has been asking after Rao Punja of Idar. I will not hide the cost from you. That is the whole offer.
+idar|war|Our realm is at war with Dara Shukoh. You have my word. It is not the same as a victory.
+idar|beaten|You have beaten me. You have my word. It is not the same as a victory.
+idar|mercy|You let me go. I will remember the terms, not the gesture.
+idar|ransom|You kept me for ransom. You have my word. It is not the same as a victory.
+idar|emperor|You took the throne. I will not hide the cost from you. That is the whole offer. I will judge the reign by what happens to the villages.
+nagaur|hello|Welcome to jodhpur. The road into jodhpur is old. My house is older.
+nagaur|friend|You have kept faith with me so far. You remember my name now. Keep it useful.
+nagaur|foe|You have made yourself an enemy. I do not need your approval. I need your answer.
+nagaur|boast|My men will not ride under a borrowed banner. I can promise land, and I can prove it.
+nagaur|gossip|I hear Raja Satrajit's heir, Mukunda Ray has been asking after Rao Rai Singh Rathore. I have heard you are careful with your promises. I hope that is true.
+nagaur|war|Our realm is at war with Dara Shukoh. You have won today. Do not confuse that with having won me.
+nagaur|beaten|You have beaten me. You have won today. Do not confuse that with having won me.
+nagaur|mercy|You let me go. I will remember the terms, not the gesture.
+nagaur|ransom|You kept me for ransom. You have won today. Do not confuse that with having won me.
+nagaur|emperor|You took the throne. I have heard you are careful with your promises. I hope that is true. I will judge the reign by what happens to the villages.
+patan|hello|Welcome to ahmedabad. Come in. The cook has made too much rice again.
+patan|friend|You have kept faith with me so far. You brought good news, I hope. The bad kind has already eaten.
+patan|foe|You have made yourself an enemy. If you have come to insult me, wait until I finish lunch.
+patan|boast|My men are ready. The cook is not. Guess which one I worry about. I can promise home, and I can prove it.
+patan|gossip|I hear Rawat Jhala Bhan has been asking after Rawal Karan Solanki. I have lost a battle, not my sense of humour. One is more expensive.
+patan|war|Our realm is at war with Dara Shukoh. If you mean to ransom me, include the horse. He is very attached.
+patan|beaten|You have beaten me. If you mean to ransom me, include the horse. He is very attached.
+patan|mercy|You let me go. I will remember the terms, not the gesture.
+patan|ransom|You kept me for ransom. If you mean to ransom me, include the horse. He is very attached.
+patan|emperor|You took the throne. I have lost a battle, not my sense of humour. One is more expensive. I will judge the reign by what happens to the villages.
+jhala|hello|Welcome to udaipur. Good. I was getting tired of the gate.
+jhala|friend|You have kept faith with me so far. Stand beside me and we can settle it before sunset.
+jhala|foe|You have made yourself an enemy. You have brought men. I have brought a road out.
+jhala|boast|My sword is ready. The men behind it are better. I can promise honour, and I can prove it.
+jhala|gossip|I hear Sultan Abdullah Qutb Shah has been asking after Rawat Jhala Bhan. If you want my fort, come close enough to ask.
+jhala|war|Our realm is at war with the court. I will remember who stood firm when the first horse fell.
+jhala|beaten|You have beaten me. I will remember who stood firm when the first horse fell.
+jhala|mercy|You let me go. I will remember the terms, not the gesture.
+jhala|ransom|You kept me for ransom. I will remember who stood firm when the first horse fell.
+jhala|emperor|You took the throne. If you want my fort, come close enough to ask. I will judge the reign by what happens to the villages.
+shuja|hello|Welcome to rajmahal. Come in. The cook has made too much rice again.
+shuja|friend|You have kept faith with me so far. You brought good news, I hope. The bad kind has already eaten.
+shuja|foe|You have made yourself an enemy. If you have come to insult me, wait until I finish lunch.
+shuja|boast|My men are ready. The cook is not. Guess which one I worry about. I can promise throne, and I can prove it.
+shuja|gossip|I hear Bahadur Khan Rohilla has been asking after Shah Shuja. I have lost a battle, not my sense of humour. One is more expensive.
+shuja|war|Our realm is at war with the Ahoms. If you mean to ransom me, include the horse. He is very attached.
+shuja|beaten|You have beaten me. If you mean to ransom me, include the horse. He is very attached.
+shuja|mercy|You let me go. I will remember the terms, not the gesture.
+shuja|ransom|You kept me for ransom. If you mean to ransom me, include the horse. He is very attached.
+shuja|emperor|You took the throne. I have lost a battle, not my sense of humour. One is more expensive. I will judge the reign by what happens to the villages.
+shahaji|hello|Welcome to bijapur. Bring the map. The road has changed since the last report.
+shahaji|friend|You have kept faith with me so far. A good offer is one I can explain to my treasurer.
+shahaji|foe|You have made yourself an enemy. You have made one mistake. I am deciding whether to profit from it.
+shahaji|boast|My men are paid. That is why they are here. I can promise land, and I can prove it.
+shahaji|gossip|I hear Lahrasp Mahabat Khan has been asking after Shahaji Bhonsle. I know who is writing your letters. Do you?
+shahaji|war|Our realm is at war with the Marathas. We can both leave with something, if neither of us hurries.
+shahaji|beaten|You have beaten me. We can both leave with something, if neither of us hurries.
+shahaji|mercy|You let me go. I will remember the terms, not the gesture.
+shahaji|ransom|You kept me for ransom. We can both leave with something, if neither of us hurries.
+shahaji|emperor|You took the throne. I know who is writing your letters. Do you? I will judge the reign by what happens to the villages.
+shaista|hello|Welcome to burhanpur. The road into burhanpur is old. My house is older.
+shaista|friend|You have kept faith with me so far. You remember my name now. Keep it useful.
+shaista|foe|You have made yourself an enemy. I do not need your approval. I need your answer.
+shaista|boast|My men will not ride under a borrowed banner. I can promise fame, and I can prove it.
+shaista|gossip|I hear Raja Dip Chand of Kahlur has been asking after Shaista Khan. I have heard you are careful with your promises. I hope that is true.
+shaista|war|Our realm is at war with Dara Shukoh. You have won today. Do not confuse that with having won me.
+shaista|beaten|You have beaten me. You have won today. Do not confuse that with having won me.
+shaista|mercy|You let me go. I will remember the terms, not the gesture.
+shaista|ransom|You kept me for ransom. You have won today. Do not confuse that with having won me.
+shaista|emperor|You took the throne. I have heard you are careful with your promises. I hope that is true. I will judge the reign by what happens to the villages.
+shivaji|hello|Welcome to rajgad. Bring the map. The road has changed since the last report.
+shivaji|friend|You have kept faith with me so far. A good offer is one I can explain to my treasurer.
+shivaji|foe|You have made yourself an enemy. You have made one mistake. I am deciding whether to profit from it.
+shivaji|boast|My men are paid. That is why they are here. I can promise land, and I can prove it.
+shivaji|gossip|I hear Allah Wardi Khan has been asking after Shivaji Bhonsle. I know who is writing your letters. Do you?
+shivaji|war|Our realm is at war with Bijapur. We can both leave with something, if neither of us hurries.
+shivaji|beaten|You have beaten me. We can both leave with something, if neither of us hurries.
+shivaji|mercy|You let me go. I will remember the terms, not the gesture.
+shivaji|ransom|You kept me for ransom. We can both leave with something, if neither of us hurries.
+shivaji|emperor|You took the throne. I know who is writing your letters. Do you? I will judge the reign by what happens to the villages.
+keladi|hello|Welcome to goa. You may sit. The chair is sound; I had it checked.
+keladi|friend|You have kept faith with me so far. Tell me what you want, and I will tell you what I can give.
+keladi|foe|You have made yourself an enemy. You have come a long way to say that. Say the rest.
+keladi|boast|I have fewer men than I wanted and more than I can feed. I can promise justice, and I can prove it.
+keladi|gossip|I hear Champa's father, Raja Barua has been asking after Shivappa Nayaka of Keladi. I will not hide the cost from you. That is the whole offer.
+keladi|war|Our realm is at war with Madurai. You have my word. It is not the same as a victory.
+keladi|beaten|You have beaten me. You have my word. It is not the same as a victory.
+keladi|mercy|You let me go. I will remember the terms, not the gesture.
+keladi|ransom|You kept me for ransom. You have my word. It is not the same as a victory.
+keladi|emperor|You took the throne. I will not hide the cost from you. That is the whole offer. I will judge the reign by what happens to the villages.
+siddi|hello|Welcome to goa. Good. I was getting tired of the gate.
+siddi|friend|You have kept faith with me so far. Stand beside me and we can settle it before sunset.
+siddi|foe|You have made yourself an enemy. You have brought men. I have brought a road out.
+siddi|boast|My sword is ready. The men behind it are better. I can promise honour, and I can prove it.
+siddi|gossip|I hear Kolathiri Rama Varma has been asking after Siddi Fateh Khan of Janjira. If you want my fort, come close enough to ask.
+siddi|war|Our realm is at war with the Marathas. I will remember who stood firm when the first horse fell.
+siddi|beaten|You have beaten me. I will remember who stood firm when the first horse fell.
+siddi|mercy|You let me go. I will remember the terms, not the gesture.
+siddi|ransom|You kept me for ransom. I will remember who stood firm when the first horse fell.
+siddi|emperor|You took the throne. If you want my fort, come close enough to ask. I will judge the reign by what happens to the villages.
+qutbshah|hello|Welcome to golconda. The guards are at the door. I am told they are on my side.
+qutbshah|friend|You have kept faith with me so far. Perhaps we might settle this without raising our voices.
+qutbshah|foe|You have made yourself an enemy. I did not say I was afraid. I said the wall is thin.
+qutbshah|boast|My men are ready. I have checked twice. I can promise gold, and I can prove it.
+qutbshah|gossip|I hear Mir Jumla has been asking after Sultan Abdullah Qutb Shah. I will remember this if there is a next time.
+qutbshah|war|Our realm is at war with the court. Let us discuss the ransom before anyone becomes impatient.
+qutbshah|beaten|You have beaten me. Let us discuss the ransom before anyone becomes impatient.
+qutbshah|mercy|You let me go. I will remember the terms, not the gesture.
+qutbshah|ransom|You kept me for ransom. Let us discuss the ransom before anyone becomes impatient.
+qutbshah|emperor|You took the throne. I will remember this if there is a next time. I will judge the reign by what happens to the villages.
+adilshah|hello|Welcome to bijapur. Come in. The cook has made too much rice again.
+adilshah|friend|You have kept faith with me so far. You brought good news, I hope. The bad kind has already eaten.
+adilshah|foe|You have made yourself an enemy. If you have come to insult me, wait until I finish lunch.
+adilshah|boast|My men are ready. The cook is not. Guess which one I worry about. I can promise fame, and I can prove it.
+adilshah|gossip|I hear Prince Khunjaoba's brother, Paikhomba has been asking after Sultan Ali Adil Shah. I have lost a battle, not my sense of humour. One is more expensive.
+adilshah|war|Our realm is at war with the Marathas. If you mean to ransom me, include the horse. He is very attached.
+adilshah|beaten|You have beaten me. If you mean to ransom me, include the horse. He is very attached.
+adilshah|mercy|You let me go. I will remember the terms, not the gesture.
+adilshah|ransom|You kept me for ransom. If you mean to ransom me, include the horse. He is very attached.
+adilshah|emperor|You took the throne. I have lost a battle, not my sense of humour. One is more expensive. I will judge the reign by what happens to the villages.
+jayadhwaj|hello|Welcome to garhgaon. Good. I was getting tired of the gate.
+jayadhwaj|friend|You have kept faith with me so far. Stand beside me and we can settle it before sunset.
+jayadhwaj|foe|You have made yourself an enemy. You have brought men. I have brought a road out.
+jayadhwaj|boast|My sword is ready. The men behind it are better. I can promise land, and I can prove it.
+jayadhwaj|gossip|I hear Raja Krishna Bhanj has been asking after Swargadeo Jayadhwaj Singha. If you want my fort, come close enough to ask.
+jayadhwaj|war|Our realm is at war with Shah Shuja. I will remember who stood firm when the first horse fell.
+jayadhwaj|beaten|You have beaten me. I will remember who stood firm when the first horse fell.
+jayadhwaj|mercy|You let me go. I will remember the terms, not the gesture.
+jayadhwaj|ransom|You kept me for ransom. I will remember who stood firm when the first horse fell.
+jayadhwaj|emperor|You took the throne. If you want my fort, come close enough to ask. I will judge the reign by what happens to the villages.
+zamorin|hello|Welcome to calicut. Speak plainly. I have three letters waiting.
+zamorin|friend|You have kept faith with me so far. You have my attention. Spend it carefully.
+zamorin|foe|You have made yourself an enemy. No. The answer is still no.
+zamorin|boast|I do not boast. The numbers are enough. I can promise peace, and I can prove it.
+zamorin|gossip|I hear Rao Punja of Idar has been asking after the Zamorin. The court is watching. So am I.
+zamorin|war|Our realm is at war with the Portuguese. Release me or name your price. Do not make a ceremony of it.
+zamorin|beaten|You have beaten me. Release me or name your price. Do not make a ceremony of it.
+zamorin|mercy|You let me go. I will remember the terms, not the gesture.
+zamorin|ransom|You kept me for ransom. Release me or name your price. Do not make a ceremony of it.
+zamorin|emperor|You took the throne. The court is watching. So am I. I will judge the reign by what happens to the villages.
+tirumala|hello|Welcome to madurai. The road into madurai is old. My house is older.
+tirumala|friend|You have kept faith with me so far. You remember my name now. Keep it useful.
+tirumala|foe|You have made yourself an enemy. I do not need your approval. I need your answer.
+tirumala|boast|My men will not ride under a borrowed banner. I can promise fame, and I can prove it.
+tirumala|gossip|I hear Shivaji Bhonsle has been asking after Tirumala Nayak. I have heard you are careful with your promises. I hope that is true.
+tirumala|war|Our realm is at war with Mysore. You have won today. Do not confuse that with having won me.
+tirumala|beaten|You have beaten me. You have won today. Do not confuse that with having won me.
+tirumala|mercy|You let me go. I will remember the terms, not the gesture.
+tirumala|ransom|You kept me for ransom. You have won today. Do not confuse that with having won me.
+tirumala|emperor|You took the throne. I have heard you are careful with your promises. I hope that is true. I will judge the reign by what happens to the villages.
+tanjore|hello|Welcome to madurai. Come in. The cook has made too much rice again.
+tanjore|friend|You have kept faith with me so far. You brought good news, I hope. The bad kind has already eaten.
+tanjore|foe|You have made yourself an enemy. If you have come to insult me, wait until I finish lunch.
+tanjore|boast|My men are ready. The cook is not. Guess which one I worry about. I can promise learning, and I can prove it.
+tanjore|gossip|I hear Tirumala Nayak has been asking after Vijayaraghava Nayak. I have lost a battle, not my sense of humour. One is more expensive.
+tanjore|war|Our realm is at war with Mysore. If you mean to ransom me, include the horse. He is very attached.
+tanjore|beaten|You have beaten me. If you mean to ransom me, include the horse. He is very attached.
+tanjore|mercy|You let me go. I will remember the terms, not the gesture.
+tanjore|ransom|You kept me for ransom. If you mean to ransom me, include the horse. He is very attached.
+tanjore|emperor|You took the throne. I have lost a battle, not my sense of humour. One is more expensive. I will judge the reign by what happens to the villages.
+virji|hello|Welcome to surat. Speak plainly. I have three letters waiting.
+virji|friend|You have kept faith with me so far. You have my attention. Spend it carefully.
+virji|foe|You have made yourself an enemy. No. The answer is still no.
+virji|boast|I do not boast. The numbers are enough. I can promise gold, and I can prove it.
+virji|gossip|I hear Diler Khan Daudzai has been asking after Virji Vora. The court is watching. So am I.
+virji|war|Our realm is at war with Dara Shukoh. Release me or name your price. Do not make a ceremony of it.
+virji|beaten|You have beaten me. Release me or name your price. Do not make a ceremony of it.
+virji|mercy|You let me go. I will remember the terms, not the gesture.
+virji|ransom|You kept me for ransom. Release me or name your price. Do not make a ceremony of it.
+virji|emperor|You took the throne. The court is watching. So am I. I will judge the reign by what happens to the villages.
