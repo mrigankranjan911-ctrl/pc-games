@@ -1,0 +1,41 @@
+# id|kind|args|days|what you promised|how it ends|like|effects
+q_e_uzbek_work|pay|18|6|Settle Alim Bahadur's horse-lord expense|The receipt is signed. Alim Bahadur counts the coins twice, then puts them away.|3|money -18, deed trade 1
+q_ayla_work|goods|rice 2|7|Bring supplies for Ayla near multan|The load arrives. Ayla checks the seals and shares the food with the drivers.|4|goods rice 2, deed justice 1
+q_gupse_work|village||8|Reach lahore and help Gupse|The headman confirms the matter is settled. Gupse leaves before the tea goes cold.|5|renown 2, deed peace 1
+q_taqarrub_work|fight|7 1.6|9|Ride with Hakim Daud to deal with the road gang|The gang breaks and scatters. Hakim Daud checks the wounded before counting the gear.|6|morale 2, renown 2, deed battle 1
+q_itibar_work|pay|46|10|Settle Itibar Khan's keeper of keys expense|The receipt is signed. Itibar Khan counts the coins twice, then puts them away.|7|money -46, deed trade 1
+q_khurshid_work|goods|grain 3|11|Bring supplies for Khurshid Mir near srinagar|The load arrives. Khurshid Mir checks the seals and shares the food with the drivers.|8|goods grain 3, deed justice 1
+q_lalkhan_work|village||12|Reach agra and help Lal Khan|The headman confirms the matter is settled. Lal Khan leaves before the tea goes cold.|3|renown 2, deed peace 1
+q_leyla_work|fight|11 1.4|13|Ride with Leyla Hatun to deal with the road gang|The gang breaks and scatters. Leyla Hatun checks the wounded before counting the gear.|4|morale 2, renown 2, deed battle 1
+q_farid_work|pay|32|14|Settle Mulla Farid's astronomer expense|The receipt is signed. Mulla Farid counts the coins twice, then puts them away.|5|money -32, deed trade 1
+q_barha_work|goods|salt 1|15|Bring supplies for Sayyid Mahmud Barha near delhi|The load arrives. Sayyid Mahmud Barha checks the seals and shares the food with the drivers.|6|goods salt 1, deed justice 1
+q_guard_work|village||16|Reach kabul and help Sultan Kakar|The headman confirms the matter is settled. Sultan Kakar leaves before the tea goes cold.|7|renown 2, deed peace 1
+q_qaravul_work|fight|4 1.2|17|Ride with Toqta the Falconer to deal with the road gang|The gang breaks and scatters. Toqta the Falconer checks the wounded before counting the gear.|8|morale 2, renown 2, deed battle 1
+q_bakhtawar_work|pay|18|18|Settle Bakhtawar's fixer expense|The receipt is signed. Bakhtawar counts the coins twice, then puts them away.|3|money -18, deed trade 1
+q_bhairav_work|goods|paper 2|19|Bring supplies for Bhairav Singh near amber|The load arrives. Bhairav Singh checks the seals and shares the food with the drivers.|4|goods paper 2, deed justice 1
+q_cornelia_work|village||20|Reach cuttack and help Cornelia van Dijk|The headman confirms the matter is settled. Cornelia van Dijk leaves before the tea goes cold.|5|renown 2, deed peace 1
+q_bernier_work|fight|8 1.0|21|Ride with François Bernier to deal with the road gang|The gang breaks and scatters. François Bernier checks the wounded before counting the gear.|6|morale 2, renown 2, deed battle 1
+q_clerk_work|pay|46|22|Settle Govind's runaway clerk expense|The receipt is signed. Govind counts the coins twice, then puts them away.|7|money -46, deed trade 1
+q_gulnaz_work|goods|cotton 3|23|Bring supplies for Gulnaz Bakhtiari near bijapur|The load arrives. Gulnaz Bakhtiari checks the seals and shares the food with the drivers.|8|goods cotton 3, deed justice 1
+q_hakimbeg_work|village||24|Reach ahmedabad and help Hakim Beg|The headman confirms the matter is settled. Hakim Beg leaves before the tea goes cold.|3|renown 2, deed peace 1
+q_saint_work|fight|12 1.8|6|Ride with Haridas Baba to deal with the road gang|The gang breaks and scatters. Haridas Baba checks the wounded before counting the gear.|4|morale 2, renown 2, deed battle 1
+q_ilyas_work|pay|32|7|Settle Ilyas's courier expense|The receipt is signed. Ilyas counts the coins twice, then puts them away.|5|money -32, deed trade 1
+q_jamuna_work|goods|rice 1|8|Bring supplies for Jamuna Jadhav near rajgad|The load arrives. Jamuna Jadhav checks the seals and shares the food with the drivers.|6|goods rice 1, deed justice 1
+q_juliana_work|village||9|Reach goa and help Juliana Dias|The headman confirms the matter is settled. Juliana Dias leaves before the tea goes cold.|7|renown 2, deed peace 1
+q_ketaki_work|fight|5 1.6|10|Ride with Ketaki to deal with the road gang|The gang breaks and scatters. Ketaki checks the wounded before counting the gear.|8|morale 2, renown 2, deed battle 1
+q_kishandas_work|pay|18|11|Settle Kishan Das's newswriter expense|The receipt is signed. Kishan Das counts the coins twice, then puts them away.|3|money -18, deed trade 1
+q_e_china_work|goods|grain 2|12|Bring supplies for Lin Bo near calicut|The load arrives. Lin Bo checks the seals and shares the food with the drivers.|4|goods grain 2, deed justice 1
+q_meghna_work|village||13|Reach dhaka and help Meghna Sen|The headman confirms the matter is settled. Meghna Sen leaves before the tea goes cold.|5|renown 2, deed peace 1
+q_e_persia_work|fight|9 1.4|14|Ride with Mirza Rustam Isfahani to deal with the road gang|The gang breaks and scatters. Mirza Rustam Isfahani checks the wounded before counting the gear.|6|morale 2, renown 2, deed battle 1
+q_mubarak_work|pay|46|15|Settle Mubarak Ali's quartermaster expense|The receipt is signed. Mubarak Ali counts the coins twice, then puts them away.|7|money -46, deed trade 1
+q_e_ottoman_work|goods|salt 3|16|Bring supplies for Mustafa Rumi near surat|The load arrives. Mustafa Rumi checks the seals and shares the food with the drivers.|8|goods salt 3, deed justice 1
+q_e_ava_work|village||17|Reach dhaka and help Nay Myo|The headman confirms the matter is settled. Nay Myo leaves before the tea goes cold.|3|renown 2, deed peace 1
+q_e_siam_work|fight|13 1.2|18|Ride with Phra Chai to deal with the road gang|The gang breaks and scatters. Phra Chai checks the wounded before counting the gear.|4|morale 2, renown 2, deed battle 1
+q_ponni_work|pay|32|19|Settle Ponni's pearl-diver expense|The receipt is signed. Ponni counts the coins twice, then puts them away.|5|money -32, deed trade 1
+q_rampyari_work|goods|paper 1|20|Bring supplies for Rampyari Godara near udaipur|The load arrives. Rampyari Godara checks the seals and shares the food with the drivers.|6|goods paper 1, deed justice 1
+q_revati_work|village||21|Reach deogarh and help Revati Gond|The headman confirms the matter is settled. Revati Gond leaves before the tea goes cold.|7|renown 2, deed peace 1
+q_samudra_work|fight|6 1.0|22|Ride with Samudra to deal with the road gang|The gang breaks and scatters. Samudra checks the wounded before counting the gear.|8|morale 2, renown 2, deed battle 1
+q_sukhlal_work|pay|18|23|Settle Sukhlal's candle-maker, maybe expense|The receipt is signed. Sukhlal counts the coins twice, then puts them away.|3|money -18, deed trade 1
+q_english_work|goods|cotton 2|24|Bring supplies for Tom Hasker near madras|The load arrives. Tom Hasker checks the seals and shares the food with the drivers.|4|goods cotton 2, deed justice 1
+q_e_aceh_work|village||6|Reach calicut and help Tuan Rahim|The headman confirms the matter is settled. Tuan Rahim leaves before the tea goes cold.|5|renown 2, deed peace 1
+q_tulsi_work|fight|10 1.8|7|Ride with Tulsi Dai to deal with the road gang|The gang breaks and scatters. Tulsi Dai checks the wounded before counting the gear.|6|morale 2, renown 2, deed battle 1
