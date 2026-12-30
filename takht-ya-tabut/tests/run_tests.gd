@@ -122,6 +122,10 @@ func check_fair_death() -> void:
 
 
 func check_save() -> void:
+	for o in Career.ORIGIN:
+		var c := Sim.new()
+		c.new_career(o, "mughal", "", "Normal", 3)
+		check(c.court().filter(func(x): return c.can_court(x)).size() >= 3, o + " can court somebody at eighteen")
 	var g := Sim.new()
 	g.new_game("R", "", "Normal", 5)
 	var bot := Bot.new(g)

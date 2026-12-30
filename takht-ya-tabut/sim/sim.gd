@@ -194,6 +194,12 @@ func _career_world(st: Dictionary) -> void:
 	var b := make_person(st.group, "m", 20)
 	S.C[b].merge({"kin": "brother", "role": "brother", "faith": st.faith, "want": "command", "fear": "being forgotten", "traits": ["brave", "ambitious", "merry"], "bio": "Your cousin. He came along because you were going. He's keeping count of who's paid for dinner."}, true)
 	S.heir = b
+	# three women of about your own age are at court from the first day
+	var young: Array = S.pool.keys().filter(func(x): return Data.people[x].sex == "f" and Data.people[x].age <= 24)
+	for i in 3:
+		var w: String = pick(young)
+		young.erase(w)
+		add_person(w)
 	for g in Data.GROUPS: S.mood[g] = 50.0
 	S.mood[st.group] = 58.0
 	for cat in Data.laws: S.law[cat] = Data.laws[cat].keys()[1] if cat == "land" else Data.laws[cat].keys()[0]
@@ -667,7 +673,7 @@ func _people() -> void:
 	if S.heir == "" or not alive(S.heir): S.heir = best_heir()
 	# courts draw people as they rise
 	var want := mini(26, 9 + mine().size())
-	if career.on(): want = 14
+	if career.on(): want = 18
 	if court().size() < want and roll(20):
 		# more women than men are written, so choose which first or the army has nobody to lead it
 		var sex := "f" if roll(50) else "m"
@@ -845,7 +851,7 @@ func scheme(kind: String, target: String) -> String:
 
 func can_court(id: String) -> bool:
 	var c := ch(id)
-	return c.size() > 0 and c.alive and c.sex != me().sex and c.get("kin", "") == "" and not c.get("widow", false) and age(c) >= 21 and age(me()) >= 21 and absi(age(c) - age(me())) <= 12
+	return c.size() > 0 and c.alive and c.sex != me().sex and c.get("kin", "") == "" and not c.get("widow", false) and age(c) >= 21 and age(me()) >= 18 and absi(age(c) - age(me())) <= 12
 
 
 func _schemes() -> void:

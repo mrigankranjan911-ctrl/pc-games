@@ -70,7 +70,7 @@ whose problem is other kings), **Rule** (twelve or more: an emperor whose proble
 - **Her story follows her want:** an army, land, gold, a post, learning, fame, peace or faith. There's a scene when she reaches for it, and
   months later a second one about what came of it. What she does with it can help the realm, scandalise it, or both.
 - **She isn't waiting for you.** She can propose, compare notes with your other lover, be lured away by another king, be found out, or saddle her horse and go.
-- Scenes fade to black. Courting needs both to be 21 or over and no more than 12 years apart. Women who arrive late in your life are nearer your age.
+- Scenes fade to black. You can court from 18, the day a career starts. Every woman is 21 or over, and no more than 12 years apart from you. Women who arrive late in your life are nearer your age.
 - All love together is at most a fifth of the event draw, so it never crowds out the realm.
 
 ## Fair death: the promise
