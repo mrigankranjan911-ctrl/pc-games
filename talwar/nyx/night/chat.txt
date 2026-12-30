@@ -1,0 +1,419 @@
+@ nyx_001
+: "A clerk brings you two tax rolls for the same lane. Which do you read first?"
+> "I would put riders on the road before dark." | battle
+> "I would apply the same rule to the man with a seal." | justice
+> "I would keep the promise, even if it costs me." | honour
+> "I would tell a small lie and keep the receipt." | lies
+
+@ nyx_002
+: "The river is up and a boat of grain is stuck. Who gets the first rope?"
+> "I would buy time with a fair price, not a hidden fee." | trade
+> "I would learn why the last plan failed." | learning
+> "I would leave a road better than I found it." | fame
+> "I would rather sleep without hearing the wounded." | peace
+
+@ nyx_003
+: "A caravan wants a safe road and a soldier wants an escort. Which promise comes first?"
+> "I would tell a small lie and keep the receipt." | lies
+> "I would put riders on the road before dark." | battle
+> "I would apply the same rule to the man with a seal." | justice
+> "I would keep the promise, even if it costs me." | honour
+
+@ nyx_004
+: "Snow has closed the pass. The horses are eating the seed grain. What do you do?"
+> "I would rather sleep without hearing the wounded." | peace
+> "I would buy time with a fair price, not a hidden fee." | trade
+> "I would learn why the last plan failed." | learning
+> "I would leave a road better than I found it." | fame
+
+@ nyx_005
+: "A well is low and a caravan is thirsty. Who gets the next bucket?"
+> "I would keep the promise, even if it costs me." | honour
+> "I would tell a small lie and keep the receipt." | lies
+> "I would put riders on the road before dark." | battle
+> "I would apply the same rule to the man with a seal." | justice
+
+@ nyx_006
+: "A bridge needs repair before spring traffic. Who pays for the timber?"
+> "I would leave a road better than I found it." | fame
+> "I would rather sleep without hearing the wounded." | peace
+> "I would buy time with a fair price, not a hidden fee." | trade
+> "I would learn why the last plan failed." | learning
+
+@ nyx_007
+: "The headman says the crop is short. The collector says the account is not. Who do you believe?"
+> "I would apply the same rule to the man with a seal." | justice
+> "I would keep the promise, even if it costs me." | honour
+> "I would tell a small lie and keep the receipt." | lies
+> "I would put riders on the road before dark." | battle
+
+@ nyx_008
+: "A seller has been using a bent scale. The buyer has been using a false weight. Who is fined?"
+> "I would learn why the last plan failed." | learning
+> "I would leave a road better than I found it." | fame
+> "I would rather sleep without hearing the wounded." | peace
+> "I would buy time with a fair price, not a hidden fee." | trade
+
+@ nyx_009
+: "The commander asks for terms. Your officers want the gate opened by force. What do you offer?"
+> "I would put riders on the road before dark." | battle
+> "I would apply the same rule to the man with a seal." | justice
+> "I would keep the promise, even if it costs me." | honour
+> "I would tell a small lie and keep the receipt." | lies
+
+@ nyx_010
+: "A rider has fallen and your scouts say the enemy is near. Do you stop?"
+> "I would buy time with a fair price, not a hidden fee." | trade
+> "I would learn why the last plan failed." | learning
+> "I would leave a road better than I found it." | fame
+> "I would rather sleep without hearing the wounded." | peace
+
+@ nyx_011
+: "You gave your word before learning the price. What matters now?"
+> "I would tell a small lie and keep the receipt." | lies
+> "I would put riders on the road before dark." | battle
+> "I would apply the same rule to the man with a seal." | justice
+> "I would keep the promise, even if it costs me." | honour
+
+@ nyx_012
+: "Your best horse is lame and your poorest soldier is walking. Who rides?"
+> "I would rather sleep without hearing the wounded." | peace
+> "I would buy time with a fair price, not a hidden fee." | trade
+> "I would learn why the last plan failed." | learning
+> "I would leave a road better than I found it." | fame
+
+@ nyx_013
+: "A widow asks for a hearing while a noble asks for the same hour. Who waits?"
+> "I would keep the promise, even if it costs me." | honour
+> "I would tell a small lie and keep the receipt." | lies
+> "I would put riders on the road before dark." | battle
+> "I would apply the same rule to the man with a seal." | justice
+
+@ nyx_014
+: "The seal is real but the message may be false. What is your first move?"
+> "I would leave a road better than I found it." | fame
+> "I would rather sleep without hearing the wounded." | peace
+> "I would buy time with a fair price, not a hidden fee." | trade
+> "I would learn why the last plan failed." | learning
+
+@ nyx_015
+: "A man has taken grain from a village and says the army will repay it. What happens?"
+> "I would apply the same rule to the man with a seal." | justice
+> "I would keep the promise, even if it costs me." | honour
+> "I would tell a small lie and keep the receipt." | lies
+> "I would put riders on the road before dark." | battle
+
+@ nyx_016
+: "The court wants praise. The singer has brought a verse about unpaid wages. What do you hear?"
+> "I would learn why the last plan failed." | learning
+> "I would leave a road better than I found it." | fame
+> "I would rather sleep without hearing the wounded." | peace
+> "I would buy time with a fair price, not a hidden fee." | trade
+
+@ nyx_017
+: "Two rulers claim the same ferry. The river has no interest in either claim."
+> "I would put riders on the road before dark." | battle
+> "I would apply the same rule to the man with a seal." | justice
+> "I would keep the promise, even if it costs me." | honour
+> "I would tell a small lie and keep the receipt." | lies
+
+@ nyx_018
+: "A lender offers to cancel a village's debt for one year's crop. Do you accept?"
+> "I would buy time with a fair price, not a hidden fee." | trade
+> "I would learn why the last plan failed." | learning
+> "I would leave a road better than I found it." | fame
+> "I would rather sleep without hearing the wounded." | peace
+
+@ nyx_019
+: "A clerk asks for a fee not written in the order. How do you answer?"
+> "I would tell a small lie and keep the receipt." | lies
+> "I would put riders on the road before dark." | battle
+> "I would apply the same rule to the man with a seal." | justice
+> "I would keep the promise, even if it costs me." | honour
+
+@ nyx_020
+: "The army has food for one more day. The household has invited the camp to dinner."
+> "I would rather sleep without hearing the wounded." | peace
+> "I would buy time with a fair price, not a hidden fee." | trade
+> "I would learn why the last plan failed." | learning
+> "I would leave a road better than I found it." | fame
+
+@ nyx_021
+: "The courier is exhausted and the letter is marked urgent. Do you wake the governor?"
+> "I would keep the promise, even if it costs me." | honour
+> "I would tell a small lie and keep the receipt." | lies
+> "I would put riders on the road before dark." | battle
+> "I would apply the same rule to the man with a seal." | justice
+
+@ nyx_022
+: "The upper households have built a wall around the water. The lower lane is dry."
+> "I would leave a road better than I found it." | fame
+> "I would rather sleep without hearing the wounded." | peace
+> "I would buy time with a fair price, not a hidden fee." | trade
+> "I would learn why the last plan failed." | learning
+
+@ nyx_023
+: "The toll keeper says the bridge belongs to his family. The road says otherwise."
+> "I would apply the same rule to the man with a seal." | justice
+> "I would keep the promise, even if it costs me." | honour
+> "I would tell a small lie and keep the receipt." | lies
+> "I would put riders on the road before dark." | battle
+
+@ nyx_024
+: "Two houses want an alliance. The woman asks for time alone before answering."
+> "I would learn why the last plan failed." | learning
+> "I would leave a road better than I found it." | fame
+> "I would rather sleep without hearing the wounded." | peace
+> "I would buy time with a fair price, not a hidden fee." | trade
+
+@ nyx_025
+: "Her brother-in-law claims the land. She has the deed and the keys."
+> "I would put riders on the road before dark." | battle
+> "I would apply the same rule to the man with a seal." | justice
+> "I would keep the promise, even if it costs me." | honour
+> "I would tell a small lie and keep the receipt." | lies
+
+@ nyx_026
+: "The captive knows the road but asks for medicine before speaking."
+> "I would buy time with a fair price, not a hidden fee." | trade
+> "I would learn why the last plan failed." | learning
+> "I would leave a road better than I found it." | fame
+> "I would rather sleep without hearing the wounded." | peace
+
+@ nyx_027
+: "The horse is found. The thief says he stole it to pay a debt."
+> "I would tell a small lie and keep the receipt." | lies
+> "I would put riders on the road before dark." | battle
+> "I would apply the same rule to the man with a seal." | justice
+> "I would keep the promise, even if it costs me." | honour
+
+@ nyx_028
+: "The cook has stretched the lentils with water and a good explanation."
+> "I would rather sleep without hearing the wounded." | peace
+> "I would buy time with a fair price, not a hidden fee." | trade
+> "I would learn why the last plan failed." | learning
+> "I would leave a road better than I found it." | fame
+
+@ nyx_029
+: "The map is old. The guide is new. The river has moved."
+> "I would keep the promise, even if it costs me." | honour
+> "I would tell a small lie and keep the receipt." | lies
+> "I would put riders on the road before dark." | battle
+> "I would apply the same rule to the man with a seal." | justice
+
+@ nyx_030
+: "A grain buyer offers cash before harvest. The farmer wants a written price."
+> "I would leave a road better than I found it." | fame
+> "I would rather sleep without hearing the wounded." | peace
+> "I would buy time with a fair price, not a hidden fee." | trade
+> "I would learn why the last plan failed." | learning
+
+@ nyx_031
+: "The figures are neat. The village names are wrong."
+> "I would apply the same rule to the man with a seal." | justice
+> "I would keep the promise, even if it costs me." | honour
+> "I would tell a small lie and keep the receipt." | lies
+> "I would put riders on the road before dark." | battle
+
+@ nyx_032
+: "The mason asks for more lime. The treasurer says the first load was enough."
+> "I would learn why the last plan failed." | learning
+> "I would leave a road better than I found it." | fame
+> "I would rather sleep without hearing the wounded." | peace
+> "I would buy time with a fair price, not a hidden fee." | trade
+
+@ nyx_033
+: "The ferry is broken and the patrol is on the far bank."
+> "I would put riders on the road before dark." | battle
+> "I would apply the same rule to the man with a seal." | justice
+> "I would keep the promise, even if it costs me." | honour
+> "I would tell a small lie and keep the receipt." | lies
+
+@ nyx_034
+: "The temple store has grain. The temple kitchen also has a long queue."
+> "I would buy time with a fair price, not a hidden fee." | trade
+> "I would learn why the last plan failed." | learning
+> "I would leave a road better than I found it." | fame
+> "I would rather sleep without hearing the wounded." | peace
+
+@ nyx_035
+: "The healer asks to treat prisoners and soldiers in the same tent."
+> "I would tell a small lie and keep the receipt." | lies
+> "I would put riders on the road before dark." | battle
+> "I would apply the same rule to the man with a seal." | justice
+> "I would keep the promise, even if it costs me." | honour
+
+@ nyx_036
+: "Two companions blame each other for losing the baggage cart."
+> "I would rather sleep without hearing the wounded." | peace
+> "I would buy time with a fair price, not a hidden fee." | trade
+> "I would learn why the last plan failed." | learning
+> "I would leave a road better than I found it." | fame
+
+@ nyx_037
+: "A dealer offers a fine mare with no papers and a very tired story."
+> "I would keep the promise, even if it costs me." | honour
+> "I would tell a small lie and keep the receipt." | lies
+> "I would put riders on the road before dark." | battle
+> "I would apply the same rule to the man with a seal." | justice
+
+@ nyx_038
+: "A minor clerk has evidence against a powerful lord."
+> "I would leave a road better than I found it." | fame
+> "I would rather sleep without hearing the wounded." | peace
+> "I would buy time with a fair price, not a hidden fee." | trade
+> "I would learn why the last plan failed." | learning
+
+@ nyx_039
+: "The village asks you to remove the gang. The gang says it is collecting old taxes."
+> "I would apply the same rule to the man with a seal." | justice
+> "I would keep the promise, even if it costs me." | honour
+> "I would tell a small lie and keep the receipt." | lies
+> "I would put riders on the road before dark." | battle
+
+@ nyx_040
+: "The soldiers want leave for a festival. The border scouts report movement."
+> "I would learn why the last plan failed." | learning
+> "I would leave a road better than I found it." | fame
+> "I would rather sleep without hearing the wounded." | peace
+> "I would buy time with a fair price, not a hidden fee." | trade
+
+@ nyx_041
+: "The teacher asks for paper. The accountant asks what paper teaches."
+> "I would put riders on the road before dark." | battle
+> "I would apply the same rule to the man with a seal." | justice
+> "I would keep the promise, even if it costs me." | honour
+> "I would tell a small lie and keep the receipt." | lies
+
+@ nyx_042
+: "A captain offers passage but wants to choose who travels."
+> "I would buy time with a fair price, not a hidden fee." | trade
+> "I would learn why the last plan failed." | learning
+> "I would leave a road better than I found it." | fame
+> "I would rather sleep without hearing the wounded." | peace
+
+@ nyx_043
+: "The merchants ask for guards. The guards ask for their wages first."
+> "I would tell a small lie and keep the receipt." | lies
+> "I would put riders on the road before dark." | battle
+> "I would apply the same rule to the man with a seal." | justice
+> "I would keep the promise, even if it costs me." | honour
+
+@ nyx_044
+: "A storehouse is burning and the owner says the grain is insured."
+> "I would rather sleep without hearing the wounded." | peace
+> "I would buy time with a fair price, not a hidden fee." | trade
+> "I would learn why the last plan failed." | learning
+> "I would leave a road better than I found it." | fame
+
+@ nyx_045
+: "A child has found a seal and says it fell from a noble's sleeve."
+> "I would keep the promise, even if it costs me." | honour
+> "I would tell a small lie and keep the receipt." | lies
+> "I would put riders on the road before dark." | battle
+> "I would apply the same rule to the man with a seal." | justice
+
+@ nyx_046
+: "The courtyard is crowded. The road outside is full of hungry travellers."
+> "I would leave a road better than I found it." | fame
+> "I would rather sleep without hearing the wounded." | peace
+> "I would buy time with a fair price, not a hidden fee." | trade
+> "I would learn why the last plan failed." | learning
+
+@ nyx_047
+: "The roof leaks over the books. The builder asks for advance payment."
+> "I would apply the same rule to the man with a seal." | justice
+> "I would keep the promise, even if it costs me." | honour
+> "I would tell a small lie and keep the receipt." | lies
+> "I would put riders on the road before dark." | battle
+
+@ nyx_048
+: "The horses are fed. The stable hands are not."
+> "I would learn why the last plan failed." | learning
+> "I would leave a road better than I found it." | fame
+> "I would rather sleep without hearing the wounded." | peace
+> "I would buy time with a fair price, not a hidden fee." | trade
+
+@ nyx_049
+: "The gate is nearly open. The city has asked for one more day."
+> "I would put riders on the road before dark." | battle
+> "I would apply the same rule to the man with a seal." | justice
+> "I would keep the promise, even if it costs me." | honour
+> "I would tell a small lie and keep the receipt." | lies
+
+@ nyx_050
+: "A captured lord's family offers silver and asks for a safe return."
+> "I would buy time with a fair price, not a hidden fee." | trade
+> "I would learn why the last plan failed." | learning
+> "I would leave a road better than I found it." | fame
+> "I would rather sleep without hearing the wounded." | peace
+
+@ nyx_051
+: "The crop is ready and the army is marching past."
+> "I would tell a small lie and keep the receipt." | lies
+> "I would put riders on the road before dark." | battle
+> "I would apply the same rule to the man with a seal." | justice
+> "I would keep the promise, even if it costs me." | honour
+
+@ nyx_052
+: "A courtier brings a gift and asks for nothing. What do you suspect?"
+> "I would rather sleep without hearing the wounded." | peace
+> "I would buy time with a fair price, not a hidden fee." | trade
+> "I would learn why the last plan failed." | learning
+> "I would leave a road better than I found it." | fame
+
+@ nyx_053
+: "A useful rumor could prevent a battle. It may also be a lie."
+> "I would keep the promise, even if it costs me." | honour
+> "I would tell a small lie and keep the receipt." | lies
+> "I would put riders on the road before dark." | battle
+> "I would apply the same rule to the man with a seal." | justice
+
+@ nyx_054
+: "The clerk found a missing page and asks whether to enter it in the record."
+> "I would leave a road better than I found it." | fame
+> "I would rather sleep without hearing the wounded." | peace
+> "I would buy time with a fair price, not a hidden fee." | trade
+> "I would learn why the last plan failed." | learning
+
+@ nyx_055
+: "A trader wants a monopoly on salt. He promises cheaper prices."
+> "I would apply the same rule to the man with a seal." | justice
+> "I would keep the promise, even if it costs me." | honour
+> "I would tell a small lie and keep the receipt." | lies
+> "I would put riders on the road before dark." | battle
+
+@ nyx_056
+: "A deserter asks to go home. His captain asks for punishment."
+> "I would learn why the last plan failed." | learning
+> "I would leave a road better than I found it." | fame
+> "I would rather sleep without hearing the wounded." | peace
+> "I would buy time with a fair price, not a hidden fee." | trade
+
+@ nyx_057
+: "The new survey gives one village's well to another village."
+> "I would put riders on the road before dark." | battle
+> "I would apply the same rule to the man with a seal." | justice
+> "I would keep the promise, even if it costs me." | honour
+> "I would tell a small lie and keep the receipt." | lies
+
+@ nyx_058
+: "The borrower has died. The lender says the debt belongs to the son."
+> "I would buy time with a fair price, not a hidden fee." | trade
+> "I would learn why the last plan failed." | learning
+> "I would leave a road better than I found it." | fame
+> "I would rather sleep without hearing the wounded." | peace
+
+@ nyx_059
+: "The message says your brother is ill. The seal belongs to your enemy."
+> "I would tell a small lie and keep the receipt." | lies
+> "I would put riders on the road before dark." | battle
+> "I would apply the same rule to the man with a seal." | justice
+> "I would keep the promise, even if it costs me." | honour
+
+@ nyx_060
+: "The nobles offer a crown if you promise not to change anything."
+> "I would rather sleep without hearing the wounded." | peace
+> "I would buy time with a fair price, not a hidden fee." | trade
+> "I would learn why the last plan failed." | learning
+> "I would leave a road better than I found it." | fame
