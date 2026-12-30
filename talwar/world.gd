@@ -108,6 +108,12 @@ static func load_data() -> void:
 		if c.size() == 3 and not row.begins_with("#"):
 			data.voices[c[0] + "/" + c[1]] = c[2]
 	data.talks = _read_talks()
+	data.promises = table("promises", ["id", "kind", "args", "days", "text", "after", "like", "does"])
+	data.people = table("people", ["id", "traits", "past", "want", "fear", "secret", "family", "ends", "wed"])
+	for id in data.people:
+		if data.comps.has(id):
+			data.comps[id].secret = data.people[id].secret
+			data.comps[id].fear = data.people[id].fear
 
 
 ## Conversations: {who, moment, needs: [what, n], says, picks: [[tone, line, answer, changes]]}
@@ -145,11 +151,19 @@ func speak(id: String, when: String, gap := 2.0) -> void:
 	news.append({kind = "news", text = "%s: \"%s\"" % [data.comps[id].name.split(" ")[0], line], big = false})
 
 
+## The words for a first night in camp, if there are any.
+func camp_talk(id: String) -> Dictionary:
+	for t in data.talks:
+		if t.who == id and t.moment == "camp" and not id + "/camp" in s.get_or_add("talked", []):
+			return t
+	return {}
+
+
 ## The next conversation somebody has ready for you.
 func next_talk(id: String) -> Dictionary:
 	var had: Array = s.get_or_add("talked", [])
 	for t in data.talks:
-		if t.who != id or (id + "/" + t.moment) in had:
+		if t.who != id or (id + "/" + t.moment) in had or not _time_for(t.moment, id):
 			continue
 		if not t.needs.is_empty():
 			var st: Dictionary = s.kin[id] if s.kin.has(id) else s.comps[id]
@@ -157,6 +171,84 @@ func next_talk(id: String) -> Dictionary:
 				continue
 		return t
 	return {}
+
+
+## Is this the right time for that conversation?
+func _time_for(moment: String, id: String) -> bool:
+	if s.kin.has(id):
+		return true
+	var st: Dictionary = s.comps[id]
+	var here: bool = st.state == "with"
+	var days: float = s.day - st.get("since", s.day)
+	var tie: String = st.get("bond", "")
+	match moment:
+		"stranger": return not here
+		"road1": return here
+		"road2": return here and days > 8
+		"trouble": return here and days > 16
+		"secret": return here
+		"quarrel": return here and (days > 45 or s.comps[data.comps[id].clash].state == "with" and days > 5)
+		"parting": return here and days > 150 and tie == "" and st.like < 35
+		"love1", "love2", "love3": return here and tie == "" and may_court(id)
+		"camp": return false       # only once you share a tent
+	return true
+
+
+# --- Promises to your companions ----------------------------------------------
+
+## Something you've said you'll do for one of your people.
+func promise(what: String, who: String) -> Dictionary:
+	var d: Dictionary = data.promises[what]
+	var a: Array = d.args.split(" ", false)
+	var q := {kind = d.kind, promise = what, who = who, until = s.day + float(d.days), pos = s.pos, text = d.text}
+	match d.kind:
+		"pay":
+			q.n = int(a[0])
+			q.text += " (%d rupees, at the next village or city)" % q.n
+		"goods":
+			q.good = a[0]
+			q.n = int(a[1])
+			q.text += " (%d of %s, brought to a village or city)" % [q.n, data.goods[q.good].name.to_lower()]
+		"city": q.text += " (in any city)"
+		"village": q.text += " (at any village)"
+		"fight":
+			var at: Vector2 = s.pos
+			for i in 24:
+				at = s.pos + Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(24, 50)
+				if land_code(at) != 0:
+					break
+			var gang := new_party("bandits", at, int(a[0]), float(a[1]))
+			gang.home = at
+			gang.name = "The men you're after"
+			q.gang = gang.id
+	s.quests.append(q)
+	return q
+
+
+## Is this promise kept, now that we're at this place?
+func promise_met(q: Dictionary, place: String) -> bool:
+	match q.kind:
+		"pay": return s.money >= q.n
+		"goods": return s.goods.get(q.good, 0) >= q.n
+		"city": return data.cities.has(place)
+		"village": return data.villages.has(place)
+	return false
+
+
+func promise_kept(q: Dictionary) -> String:
+	var d: Dictionary = data.promises[q.promise]
+	s.quests.erase(q)
+	if q.kind == "pay":
+		s.money -= q.n
+	elif q.kind == "goods":
+		effects("goods %s -%d" % [q.good, q.n])
+	effects(d.does)
+	var st: Dictionary = s.comps[q.who]
+	st.like = clampf(st.like + float(d.like), -100, 100)
+	if may_court(q.who) and float(d.like) > 0:
+		st.love = minf(100, st.love + float(d.like))
+	add_xp(20)
+	return d.after
 
 
 static func _read_events() -> Array:
@@ -745,6 +837,9 @@ func _new_day() -> void:
 			tell("Too late: %s" % q.text)
 			if q.has("lord"):
 				like_lord(q.lord, -8)
+			elif q.has("who"):
+				s.comps[q.who].like -= 8.0
+				deed("lies", 0.5)
 	if s.at == "" and s.day >= s.next_event:
 		s.next_event = s.day + rng.randf_range(7, 13) - s.wild * 2
 		var here := land_at(s.pos)
@@ -1262,7 +1357,7 @@ func marriage_bar(id: String) -> String:
 
 func may_court(id: String) -> bool:
 	var p := person(id)
-	return p.sex != s.me.sex and absi(int(p.age) - int(s.me.age)) <= 11 and not id in NOT_FOR_YOU
+	return p.sex != s.me.sex and int(p.age) >= 21 and absi(int(p.age) - int(s.me.age)) <= 11 and not id in NOT_FOR_YOU and data.people.get(id, {}).get("wed", "") != "no"
 
 
 ## They like you well enough, but no. Everyone here has a life that isn't you.
@@ -1629,8 +1724,10 @@ func beaten_party(p: Dictionary) -> int:
 				s.cities[r].rel += 2
 				like_realm(s.cities[r].realm, 1)
 		deed("justice", 1)
-		for q in s.quests:
-			if q.kind == "bandits" and p.pos.distance_to(q.pos) < 90:
+		for q in s.quests.duplicate():
+			if q.get("gang", -1) == p.id:
+				tell("%s: %s" % [data.comps[q.who].name.split(" ")[0], promise_kept(q)], true)
+			elif q.kind == "bandits" and p.pos.distance_to(q.pos) < 90:
 				q.done = true
 	p.men = 0
 	s.money += loot

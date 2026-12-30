@@ -1,0 +1,30 @@
+# What you agree to when a companion asks. id|kind|args|days|what you promised|how it ends|like|effects
+# kinds: pay N (settle it at the next village or city), city, village (get there), goods NAME N (bring them to a village), fight N quality (a gang turns up near you)
+ford_child|village||6|Get the child from the ford home|The child's home. Her mother hands you a cucumber, very formally, and shuts the door.|6|deed justice 1
+ford_rope|fight|6 1.1|15|Take back the ferry rope|The rope's back on the ferry. It's a good rope. You can see why they wanted it.|4|renown 3
+ford_boat|pay|25|10|Pay for a boat at the ford|A boat, a boatman, and his opinion of the government. You only paid for the first two.|3|deed peace 1
+empty_village|village||20|Stand by Moti while he tells them|He tells them. Nobody throws anything. An old man asks him to eat, which is worse, and he eats.|9|deed honour 1
+dry_powder|goods|cotton 1|20|Find dry cloth for the powder|The powder's wrapped up like a baby. Manucci has told it that he's proud of it.|4|morale 2
+save_powder|pay|30|12|Hire bullocks to pull the powder cart out|Out it comes, with a noise like a kiss. One wheel has stayed behind.|5|morale 3
+wet_shot|city||25|Find a gunsmith who'll look at the wet gun|"Who fired this?" says the gunsmith. Everyone looks at a different part of the ceiling.|1|money -20
+uncle_terms|city||40|Have the uncle's promise put in writing, before a qazi|The qazi reads it twice. "There are eleven lies here," he says, "but the date's right." Uday keeps the paper.|6|deed honour 1
+ford_rotation|village||8|Hold the ford by turns until the army's over|Three companies, two hours each, and nobody drowned. Haidar writes nothing in his list tonight.|7|morale 5
+ford_pay|pay|60|8|Pay both companies at the ford|They're paid, on the day, in coin. Two of the men bite it.|4|morale 4
+pilgrims_pass|pay|20|8|Pay the pilgrims' passage|They're over. They've promised to mention you at Kashi, and one of them asks how it's spelt.|5|deed peace 1
+toll_fight|fight|7 1.1|12|Take the ferry back from the toll guards|The boat's free. Harinath doesn't sing about it, and you notice.|-2|samaj weavers 2
+toll_law|city||25|Find out what law the toll guards are quoting|There isn't one. The clerk checks under T, and then, to be kind, under everything else.|7|deed justice 2
+wounded_enemy|pay|40|10|Pay for medicine for the wounded men from the other camp|Eleven of them walk home. Two come back and join you, which nobody had planned.|6|men 2
+physician_pass|city||30|Get Yasaman written leave to treat anyone|It's stamped. She folds it into her medicine chest, between the opium and the honey.|8|deed learning 2
+road_clinic|village||10|See Yasaman safely to the next village|She set up under a tree. By noon there was a queue, and by evening somebody had brought her a goat.|3|deed peace 1
+grain_boy|village||10|Take the grain boy home to his village|He talks all the way. He's going to be a wrestler now. His mother looks at Ganga for a long time.|6|samaj jats 3
+tax_fine|city||30|Challenge the boy's fine at the city court|Struck out. The guard is fined for having bad handwriting, which was the only thing they could prove.|7|deed justice 2
+guard_bout|fight|5 1.2|15|Meet the tax guard and his friends|He brought friends. They've gone home now, and some of them walked.|2|renown 4
+junk_claim|city||40|Have Zheng Lan's contract read by a judge|"It's hers," says the judge. He says it again in Dutch, for the people at the back.|9|deed justice 2
+seize_junks|fight|10 1.4|30|Take the junks from the merchant's men|You've got them. She looks at the ships for a while, and then at you, and it isn't gratitude.|-3|money 200
+crew_wages|pay|90|20|Pay Zheng Lan's crew|Every man paid, by name. She knows all of the names.|7|morale 2
+toll_contract|village||12|Get Bijli's carts past the toll with the contract|He reads the witness marks, and then he reads your face. The pole goes up.|6|samaj banjaras 4
+toll_block|fight|8 1.1|12|Clear the men off Bijli's road|The road's open. The bullocks didn't look round once.|3|samaj banjaras 2
+toll_receipt|pay|35|12|Pay the toll, and get a receipt|He's never written a receipt before. Bijli spells "extortion" for him.|5|samaj banjaras 3
+protect_letter|city||40|Find a safe place for the original letter|A Jain banker locks it up. He doesn't ask what it is. He asks how heavy it is.|7|deed honour 1
+written_order|city||40|Get the port officer's order in writing|"I never gave such an order," says the port officer, in writing. That'll do nicely.|7|deed justice 1
+no_copy|village||15|Get Tewabech away before the letter's copied|You're gone before the ink's dry, and it's somebody else's ink.|5|deed honour 1

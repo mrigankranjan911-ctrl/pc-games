@@ -28,10 +28,10 @@ func _init() -> void:
 			var from: Vector2 = World.data.cities[a].at
 			for p in World.route(from, World.data.cities[b].at):
 				check((p as Vector2).is_finite(), "routes are finite")
-	years()
-	trade()
-	marriage()
-	saving()
+	var only := OS.get_cmdline_user_args()
+	for part: String in ["years", "trade", "marriage", "saving", "talking"]:
+		if only.is_empty() or part in only:
+			call(part)
 	print("WORLD TESTS FAILED: %d" % failures if failures else "ALL WORLD TESTS PASSED")
 	quit(1 if failures else 0)
 
@@ -129,3 +129,53 @@ func saving() -> void:
 	var o := World.new()
 	check(o.restore("user://test.sav") and str(o.s) == str(w.s), "loads the same world back")
 	DirAccess.remove_absolute("user://test.sav")
+
+
+## Every conversation is well formed, comes at the right time, and every promise can be kept.
+func talking() -> void:
+	for t in World.data.talks:
+		var at: String = t.who + "/" + t.moment
+		check(World.data.comps.has(t.who) or World.data.kin.has(t.who), at + " is somebody")
+		check(t.says != "" and t.picks.size() >= 3, at + " has words and choices")
+		for k in t.picks:
+			check(k[1] != "" and k[2] != "", at + " answers everything")
+			for c: String in k[3].split(",", false):
+				var a := c.strip_edges().split(" ")
+				check(a[0] in ["like", "love", "learn", "quest", "leave", "goto"], at + " changes: " + c)
+				check(a[0] != "quest" or World.data.promises.has(a[1]), at + " promise: " + c)
+	var w := World.new()
+	w.begin(hero(), 5)
+	w.s.money = 9999
+	var had: Array = w.s.get_or_add("talked", [])
+	for id in World.data.people:
+		var st: Dictionary = w.s.comps[id]
+		check(w.next_talk(id).get("moment", "") == "stranger", id + " starts as a stranger")
+		had.append(id + "/stranger")
+		check(w.next_talk(id).is_empty(), id + " says no more until hired")
+		st.state = "with"
+		st.since = w.s.day
+		st.like = 60.0
+		var order: Array = []
+		for d in 60:
+			w.s.day += 5
+			var t := w.next_talk(id)
+			if not t.is_empty():
+				order.append(t.moment)
+				had.append(id + "/" + t.moment)
+		check(order.slice(0, 1) == ["road1"] and "quarrel" in order and not "parting" in order, "%s talks in a sensible order and doesn't leave a friend: %s" % [id, order])
+		st.love = 60.0
+		if w.may_court(id):
+			check(not w.next_talk(id).is_empty() or "love3" in order or "love1" in order or not w.camp_talk(id).is_empty(), id + " has love talks")
+		check(w.camp_talk(id).is_empty() == (World.data.people[id].wed == "no"), id + " and the camp")
+		st.state = ""
+	for n in World.data.promises:
+		var q := w.promise(n, "moti")
+		if q.kind == "goods":
+			w.s.goods[q.good] = q.n
+		if q.kind == "fight":
+			w.beaten_party(w.party(q.gang))
+			check(not q in w.s.quests, n + " is kept by winning")
+		else:
+			check(w.promise_met(q, "delhi" if q.kind == "city" else "najafgarh"), n + " can be kept")
+			check(w.promise_kept(q) != "", n + " ends in words")
+	check(w.s.quests.is_empty(), "no promises left over")

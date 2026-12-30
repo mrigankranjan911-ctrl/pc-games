@@ -527,6 +527,7 @@ func companion(cid: String, at: String) -> void:
 		_act(box, "Ride with me. I'll pay %d rupees now" % price, func():
 			w.s.money -= price
 			st.state = "with"
+			st.since = w.s.day
 			app.sound("good")
 			w.tell("%s rides with you." % c.name, true)
 			_digest_quiet()
@@ -582,6 +583,9 @@ func _converse(id: String, t: Dictionary, back: Callable) -> void:
 						st.secret = true
 						if p.has("secret") and p.secret != "none":
 							more = "\n\nYou know something about %s now that not many do. %s." % [p.name.split(" ")[0], p.secret]
+					"quest":
+						var q := w.promise(a[1], id)
+						more = "\n\nYou've promised: %s. %d days." % [q.text[0].to_lower() + q.text.substr(1), int(q.until - w.s.day)]
 					"leave":
 						if w.s.comps.has(id) and st.state == "with":
 							w.leave(id)
@@ -747,9 +751,18 @@ func _check_quests(place: String) -> void:
 			w.add_xp(25)
 			w.deed("honour", 1)
 			w.tell("Letter delivered. You're paid %d rupees." % q.pay, true)
-		elif q.kind == "goods" and World.data.lords[q.lord].city == place and w.s.goods.get(q.good, 0) >= q.n:
+		elif q.kind == "goods" and q.has("lord") and World.data.lords[q.lord].city == place and w.s.goods.get(q.good, 0) >= q.n:
 			w.effects("goods %s -%d" % [q.good, q.n])
 			q.done = true
+	_check_promises(place)
+
+
+## Promises to your own people are settled as soon as you can.
+func _check_promises(place: String) -> void:
+	for q in w.s.quests.duplicate():
+		if q.has("promise") and w.promise_met(q, place):
+			w.tell("%s: %s" % [World.data.comps[q.who].name.split(" ")[0], w.promise_kept(q)], true)
+			app.sound("good")
 
 
 func _paid(q: Dictionary, back: Callable) -> void:
@@ -1275,10 +1288,13 @@ func _my_companion(id: String) -> void:
 	var box := _page(c.name, _face(c), c.text)
 	_note(box, "Good at: %s. Admires %s, and can't stand %s." % [_skills_text(c), _deed_name(c.likes), _deed_name(c.hates)])
 	_note(box, "Thinks %s of you." % _rel_text(st.like - 20))
+	if World.data.people.has(id):
+		var deep: Dictionary = World.data.people[id]
+		_note(box, "%s. %s" % [World.cap(deep.traits), deep.past])
 	if w.may_court(id):
 		box.add_child(_heart(st.love))
 	_act(box, "Sit and talk", _talk.bind(id, _my_companion.bind(id)), "Every two days", w.s.day - st.talk > 2)
-	if w.may_court(id) and st.love >= 35 and w.bond(id) == "":
+	if w.may_court(id) and st.love >= 35 and w.bond(id) == "" and World.data.people.get(id, {}).get("wed", "") != "wife":
 		_act(box, "Share my tent", _ask_lover.bind(id, _my_companion.bind(id)))
 	if w.may_court(id) and st.love >= 55 and w.bond(id) != "wed":
 		var bar := w.marriage_bar(id)
@@ -1288,7 +1304,10 @@ func _my_companion(id: String) -> void:
 			_digest_quiet()
 			_tell("A wedding in camp", _scene("wedding", 280), "The cook does the garlands. The drummer does the speech. Somebody's horse eats part of the garlands, and part of the speech.", _my_companion.bind(id)), bar, bar == "")
 	if w.bond(id) != "" and not app.janta:
-		_act(box, "Spend the evening together", func(): _tell(c.name, _face(c), w.evening(id), _my_companion.bind(id)))
+		_act(box, "Spend the evening together", func():
+			var t := w.camp_talk(id)
+			var after := _converse.bind(id, t, _my_companion.bind(id)) if not t.is_empty() else _my_companion.bind(id)
+			_tell(c.name, _face(c), w.evening(id), after))
 	_act(box, "It's time we parted", func():
 		if w.voice(id, "farewell") != "":
 			w.tell("%s: \"%s\"" % [c.name.split(" ")[0], w.voice(id, "farewell")])

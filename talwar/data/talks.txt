@@ -1,35 +1,543 @@
-# Conversations that remember. Format in nyx/BATCH-2.md. These are Claude's starter talks; Nyx's batch 2 replaces and adds to them.
+# Conversations that remember, by Nyx (batch 2) and Claude. Format in nyx/BATCH-2.md.
 @ moti stranger
-: You walk like a man who's never been listened to by a deer.
-> [honest] I haven't. Teach me. | Then take off the boots. | like 4
-> [boast] Deer run from me. | They do. So does dinner. | like -2
-> [coin] A hundred rupees to track for me. | For coin I'll find your enemy. For the boots, your road home. | like 1
-> [leave] Another time. | The path'll be here. I may not. |
+: Your horse is making a great show of not seeing the path.
+> [honest] I can learn. Show me. | Walk where the grass is pressed down. A man who wants to be unseen still leaves a road. | like 4
+> [boast] I make my own tracks. | Then you'll be easy to follow. | like -2
+> [coin] I'll pay for a guide. | Pay the village first. I can wait. | like 2
+> [leave] I'll come back. | Paths move. I might not. |
+
+@ moti road1
+: Rain changed the ford last night. The tax road hasn't noticed.
+> [learned] How can you tell? | Broken reeds. The water took the soft bank. | like 2
+> [boast] The road will do. | Roads do what rulers tell them. Rivers don't. | like -2
+> [kind] Warn the villages. | Already did. You can help carry the grain. | like 3
+
+@ moti road2
+: That crow has been following us since Deogarh.
+> [tease] It likes your company. | It likes your food. Don't make me choose. | like 2
+> [honest] What does it know? | That a rider's tired. Crows know a lot about tired. | like 1
+> [coin] I'll buy it from you. | You can't buy a crow. You can buy millet. | like -1
+
+@ moti trouble
+: The ford is blocked. Someone's taken the ferry rope and left a child on the far bank.
+> [kind] Get the child first. | Good. I'll go through the water. You keep the horse here. | like 4, quest ford_child
+> [hard] Take the rope back by force. | And if they're guarding it? | like -1, quest ford_rope
+> [coin] Pay for a boat. | If there is a boat. I'll check the reeds. | like 1, quest ford_boat
 
 @ moti secret needs like 40
-: You asked who burned the village at the ford. I showed them the way there.
-> [kind] You didn't light it. | I knew what they carried. | like 6, learn secret
-> [hard] Then you've something to pay back. | Yes. Give me the chance and I'll pay it. | like 3
-> [turn away] Say nothing. | He nods, and sleeps a little further from the fire. | like -5
+: I once led a tax party to a village that I thought was empty.
+: It wasn't. I still hear the cooking pots they left behind.
+> [kind] You can help the next village. | If they let me. I won't ask them to forget. | like 5, learn secret
+> [hard] Tell them yourself. | I will. Stay close in case they throw stones. | like 3, learn secret, quest empty_village
+> [turn away] I won't make you perform regret. | Thank you. That is not the same as forgiveness. | like 2, learn secret
+
+@ moti quarrel
+: Hasker says the forest path is a shorter road to Madras.
+> [honest] He hasn't learned the forest yet. | He'll learn when the trees stop moving for him. | like 3
+> [boast] I'll show him the short way. | Show him the safe way. The short one's a story he can tell later. | like 1
+> [hard] Let him go alone. | No. Then someone has to find him. | like -2
+
+@ moti parting
+: I am going back to the ford.
+> [kind] I owe the village a visit. | Then come without a banner. They remember banners. | like 3, leave
+> [coin] Take this for the road. | I'll take grain to the families. Keep the coin for your men. | like 1, leave
+> [leave] Go in peace. | Peace is a thing people have to make. | leave
 
 @ manucci stranger
-: You have the look of a man who needs a gunner. I'm the best in Delhi. There are two of us, and the other one has a cough.
-> [tease] And before Delhi? | Before Delhi I was a stowaway. I was excellent at that too. | like 4
-> [hard] Have you ever hit anything? | A wall. It was a very large wall, and very far away, and it was the wrong one. | like 2
-> [learned] What do they teach a gunner in Venice? | To stand to one side. | like 3
-> [leave] I'll think about it. | Think quickly. I have debts that walk about. |
+: I can load a matchlock, dress a wound, and read a letter if the ink is large.
+> [honest] Which one do you trust most? | The letter. It is least likely to bleed on me. | like 3
+> [boast] I can do all three better. | Then you can do the loading. The powder is damp. | like -2
+> [coin] I need a gunner. | I need a wage and a dry place to sleep. | like 2
+> [leave] We will talk later. | Write it down. I forget promises that aren't written. |
 
-@ manucci road1 needs like 25
-: Yesterday I cured a camel. Today the whole camp says that I'm a doctor. I haven't said that I'm not.
-> [honest] Tell them before someone's really ill. | You're right. I'll tell them tomorrow. After supper. | like 2
-> [boast] Then I'll tell them you trained in Padua. | In Padua! I'll need a longer coat. | like 7
-> [hard] If a man dies of it, you'll answer to me. | He stops smiling. "Then I'd better read the book," he says. He has a book. | like -1, love 0
+@ manucci road1
+: Bernier says every road is a medical question.
+> [tease] And what do you say? | It is a question about tolls. The answer is always money. | like 2
+> [learned] He does observe carefully. | He observes me too carefully. I am still deciding if that is medicine. | like 1
+> [hard] He can walk behind us. | He will write that down as a symptom. | like -1
 
-@ manucci secret needs like 45
-: The prince pays his European gunners eighty rupees a month. I told him I was nineteen, and a master of my trade. One of those was true.
-> [kind] You've learnt since. | "I have," he says. "It's a dreadful way to learn." He names two men, and doesn't tell a story about either. | like 6, learn secret
-> [tease] Which one? | "The one with the birthday." | like 4, learn secret
-> [turn away] I'd rather not have known. | "No," he says. "That's why I tell people it's funny." | like -4, learn secret
+@ manucci road2
+: I have seen three kinds of powder. The fourth was mostly mud.
+> [honest] Show me how you test it. | Keep it dry, keep it away from the fire, and never test it with your face. | like 3
+> [boast] I have fired worse. | That is not a sentence a gunner should say proudly. | like -2
+> [coin] Can we sell the bad lot? | We can. Then someone else dies with a clean ledger. | like -3
+
+@ manucci trouble
+: The powder cart is wet. The match cord is nearly gone.
+> [hard] Make the shot count. | I can. But I want a dry cloth and a man holding the cord. | like 1, quest dry_powder
+> [kind] Pull the cart out. | Yes. Guns are replaceable. Men are difficult. | like 4, quest save_powder
+> [brave] Fire now. | Then stand behind me, not beside me. | like -2, quest wet_shot
+
+@ manucci secret needs like 40
+: I once told a wounded man I was a physician.
+: I knew how to stop the bleeding. I did not know why he was shaking.
+> [kind] You stayed with him. | I did. A real doctor came before morning. | like 5, learn secret
+> [hard] Don't claim a title you haven't earned. | I won't. I would still like to earn it. | like 3, learn secret
+> [turn away] You can tell me when you are ready. | I am ready now. I only wanted not to be laughed at. | like 4, learn secret
+
+@ manucci quarrel
+: Bernier says I am an impostor with a gun.
+> [honest] Is he wrong? | About the gun, yes. About the rest, I am working on it. | like 3
+> [hard] Make him prove it. | He has books. I have seen his handwriting. This could take years. | like 1
+> [boast] You are more useful than he is. | Today, perhaps. Don't make a habit of choosing sides for me. | like -1
+
+@ manucci parting
+: I have found a ship going west. I have not decided whether to board it.
+> [kind] Decide for yourself. | I will. That is why I came this far. | like 3, leave
+> [coin] Stay and I'll raise your pay. | A better wage is an argument. It is not the whole argument. | like 1
+> [leave] Good luck, Niccolao. | I will need it. I would prefer not to. | leave
+
+@ rival stranger
+: My uncle has my fort. I am told this is a poor opening line.
+> [honest] It is a clear one. | Good. I have had enough of people explaining it for me. | like 3
+> [boast] Then take it back. | I intend to. I am looking for men who know the difference between a plan and a cheer. | like 1
+> [coin] What will you pay? | A share of what is mine. Not a promise against somebody else's. | like 2
+> [leave] We can speak later. | I will still have the same fort. |
+
+@ rival road1
+: My uncle's riders are two days behind us.
+> [brave] Let them catch up. | They can. I want them to see I chose this road. | like 2
+> [learned] We should change course. | We should. I was testing whether you would ask. | like 3
+> [boast] I am not afraid of them. | That is not what I asked. | like -1
+
+@ rival road2
+: I remember the stones in the courtyard better than the faces.
+> [kind] Tell me what you miss. | The rain tank. It kept the whole fort alive in summer. | like 2
+> [turn away] We can leave the past there. | It is not there. My uncle has it. | like -1
+> [learned] Could it be repaired? | Yes. The masons know the old joints. The question is who pays. | like 3
+
+@ rival trouble
+: A messenger says my uncle offers safe passage if I return alone.
+> [honest] What do you want to do? | Refuse. But I needed to hear myself say it. | like 4
+> [coin] Ask for the fort in writing. | He would write one promise and keep another. Still, ask. | like 2, quest uncle_terms
+> [hard] Burn the letter. | No. It is proof he knows where I am. | like -2
+
+@ rival secret needs like 40
+: I had my uncle's seal in my hand once.
+: One mark from it could have put me back inside the fort. I left it on his desk.
+> [honest] You chose not to forge it. | I chose not to become the story he tells about me. | like 5, learn secret
+> [hard] You could still take it honestly. | Then I would need men, and a siege, and time. Not a borrowed seal. | like 3, learn secret
+> [kind] You needn't prove your claim to me. | I know. I want to prove it to myself. | like 4, learn secret
+
+@ rival quarrel
+: Haidar says I am a boy with a sword and no patience.
+> [tease] Is he wrong? | I am a man with a sword and very little patience. | like 2
+> [learned] He has buried two armies. Listen to him. | I do. I simply want him to listen back. | like 3
+> [hard] He can take it up with me. | He has. He says you are volunteering to be the example. | like -2
+
+@ rival parting
+: I found a road north. My uncle's gate is still there.
+> [brave] Go with your head up. | I will go with witnesses and a plan. Pride is not armour. | like 3, leave
+> [coin] I can lend men. | Lend them because they choose to come. I will not buy my own name. | like 2, leave
+> [leave] May you find your home. | A home is more than a gate. I will remember that. | leave
+
+@ haidar stranger
+: If you want a soldier who says yes to every order, hire a younger man.
+> [honest] I want one who tells me when it is foolish. | Then you may be paying for silence as well as speech. | like 4
+> [brave] I want to win. | So did the men whose names I still carry. | like 1
+> [coin] I'll pay well. | Pay the living on time. The dead have stopped asking. | like 2
+> [leave] I'll find you another day. | I will still be old. |
+
+@ haidar road1
+: The men are listening for the next order.
+> [learned] Do they trust me? | They are waiting to see whether you can change your mind. | like 3
+> [boast] They will follow me anywhere. | Men say that before the first river. | like -2
+> [kind] Let them rest first. | Good. Tired men hear only the loudest mistake. | like 4
+
+@ haidar road2
+: We passed a shrine. I knew the captain who paid for its roof.
+> [kind] Was he a good man? | He kept his word. That is enough for a soldier to remember. | like 2
+> [faith] Shall we stop and pray? | If the men wish. The dead do not need a crowd. | like 2
+> [hard] We have no time. | Then tell them why. A command without a reason grows teeth. | like -1
+
+@ haidar trouble
+: Two companies are arguing over who must hold the ford.
+> [hard] Draw lots. | Men will call it fair until the first one drowns. | like -1
+> [honest] Ask who can hold it longest. | Better. And put another company in reserve. | like 4, quest ford_rotation
+> [coin] Pay the first company extra. | Pay both. One holds and one pulls them out. | like 2, quest ford_pay
+
+@ haidar secret needs like 40
+: I keep the names of the dead in my sash.
+: If I forget one, I think I will start forgetting why I brought the others home.
+> [kind] Tell me a name. | Rahim. He laughed when the rain came in sideways. | like 5, learn secret
+> [learned] I can keep the list safe. | No. You can ask me about them. That is safer. | like 3, learn secret
+> [turn away] I will sit with you. | Then sit quietly. That is what I need. | like 4, learn secret
+
+@ haidar quarrel
+: Uday Karan calls caution a way to grow old.
+> [tease] You have grown old. | I grew old by not mistaking noise for courage. | like 2
+> [honest] He is right to want his home. | And I am right to ask how many men he will spend to reach it. | like 3
+> [hard] Tell him to obey. | I would rather he answer. A silent officer is a dangerous one. | like -1
+
+@ haidar parting
+: My son has sent for me. I should go before the next campaign.
+> [kind] Go. He should see you. | He will. I will tell him the army has learned to wait. | like 3, leave
+> [coin] Name your price to stay. | It is not a price. It is a year I cannot give him back. | like -2, leave
+> [leave] Ride safely. | Keep the men safe. That is how you honour me. | leave
+
+@ harinath stranger
+: I can sing for your court. I cannot make it a good court.
+> [tease] Can you make it a better one? | For one verse, perhaps. Then the ministers return. | like 2
+> [honest] Sing what you see. | That is how a singer becomes a witness. I will consider it. | like 3
+> [coin] I will pay for a song. | Pay the musicians too. The singer is rarely the whole band. | like 1
+> [leave] Another time. | I will keep the tune. |
+
+@ harinath road1
+: A good song keeps a beat even when the road does not.
+> [learned] Teach me the rhythm. | Listen to the wheel. It is complaining in seven beats. | like 2
+> [boast] I know better songs. | You know louder ones. | like -1
+> [kind] Sing for the tired men. | They are tired of being brave. I can sing them home instead. | like 3
+
+@ harinath road2
+: The old Emperor once gave me an elephant.
+> [tease] Did it sing? | No. It ate. That was the most honest performance. | like 2
+> [honest] Why give it away? | The temple kitchen had more mouths than I had room. | like 3
+> [coin] You should have sold it. | Perhaps. But I am not good at selling what I have been given. | like -1
+
+@ harinath trouble
+: A boatwoman says the toll guards have stopped a family of pilgrims.
+> [kind] Pay their passage. | I can sing while you pay. People listen longer when they are angry. | like 3, quest pilgrims_pass
+> [hard] Take the boat by force. | If a guard falls in, the river will not ask who was right. | like -2, quest toll_fight
+> [honest] Ask the guards what law they cite. | Good. A written rule can be argued with. A sword only argues once. | like 4, quest toll_law
+
+@ harinath secret needs like 40
+: I have paid Tulsi's ferry toll for families who had no money.
+: I told her it was for the music. She knew I was lying.
+> [kind] Let me help next time. | Then help the family, not the story you tell about it. | like 5, learn secret
+> [coin] We can make it a public charity. | No. Then someone will put their seal on it and call it theirs. | like -1, learn secret
+> [honest] Why hide it? | They needed a boat, not a benefactor. | like 3, learn secret
+
+@ harinath quarrel
+: Tulsi says I turn every kindness into a song.
+> [tease] She has a point. | She does. I am trying to learn when not to sing. | like 2
+> [honest] Ask what she wants instead. | I did. She wants the toll paid on time, and no verse about it. | like 4
+> [hard] She should be grateful. | There. That is why she is angry. | like -3
+
+@ harinath parting
+: I have been asked to sing at a house that may not survive the week.
+> [kind] Go. A song may help. | It may. Or it may give them one quiet hour. | like 3, leave
+> [coin] Stay. I will double your fee. | Keep the coin. I will take the quiet hour. | like -2, leave
+> [leave] Give them my respects. | I will give them a song they can carry. | leave
+
+@ yasaman stranger
+: Sit down. You have been pretending not to limp since the gate.
+> [honest] I did not want to look weak. | A limp is not a confession. Sit. | like 3
+> [boast] It is only a scratch. | Then you will not mind if I clean it. | like 1
+> [coin] Name your fee. | First, wash your hands. Then we can discuss money. | like 2
+> [leave] I am fine. | You are free to be wrong on your own time. |
+
+@ yasaman road1
+: A caravan brought paper from Isfahan. The ink is good enough for a prescription.
+> [learned] Do you miss Tabriz? | Every day. I still chose to leave. | like 3
+> [tease] Does the paper cure anything? | No. It makes people listen when I tell them to drink water. | like 2
+> [coin] Can we sell the paper? | We can. I would rather use it for the patients. | like -1
+
+@ yasaman road2
+: A good physician asks what the patient ate before asking what they fear.
+> [honest] And what did I eat? | Too little. Your hands are cold and you are avoiding the question. | like 2
+> [boast] I fear nothing. | That is not an answer about food. | like -1
+> [kind] What do you need for the clinic? | Clean linen, a steady roof, and permission to refuse a bad patron. | like 4
+
+@ yasaman trouble
+: The guards will not let me treat the wounded men from the other camp.
+> [hard] Treat them anyway. | I will. You keep the guards outside the tent. | like 2, quest wounded_enemy
+> [coin] Pay the guards to look away. | I will not pay a bribe that makes this a favour. I will ask for written leave. | like 3, quest physician_pass
+> [turn away] We cannot risk it. | Then I will work from the road. I am not asking you to come. | like -2, quest road_clinic
+
+@ yasaman secret needs like 40
+: I have been treating men from both camps without writing their names.
+: If either prince learns that, he may call it treason.
+> [kind] You protected patients. | I protected my work. The patients were part of it. | like 5, learn secret
+> [brave] I will stand with you. | Stand between me and the guards, not in front of me. | like 3, learn secret
+> [hard] Stop before you are caught. | I will choose when to stop. I wanted you to know the risk. | like 1, learn secret
+
+@ yasaman quarrel
+: Haridas says healing a soldier only returns him to war.
+> [honest] He is right about the war. | He is wrong that a wound should decide who lives. | like 4
+> [faith] Perhaps both of you can be right. | That is a comfort for a sermon. I need clean water. | like 1
+> [hard] Tell him to keep out of your work. | I can answer him myself. | like -1
+
+@ yasaman parting
+: I am going to Golconda. The clinic needs a roof before the rains.
+> [kind] I will help you find one. | Find the building. I will decide who enters it. | like 3, leave
+> [coin] I can buy the house for you. | Buy it for the patients, and put my name nowhere on the deed. | like 2, leave
+> [leave] May your clinic last. | It will, if the roof holds and the people come. | leave
+
+@ yasaman love1 needs love 10
+: You ask questions as if you can bear an answer you dislike.
+> [flatter] I like hearing you speak. | Then listen when I speak about my work, too. | love 6
+> [tease] I ask because you frighten me. | Good. Fear can make a person pay attention. | love 3
+> [honest] I am drawn to you. | I have noticed. I am still deciding what that means. | love 9
+
+@ yasaman love2 needs love 24
+: I could build a clinic here. I could also leave tomorrow.
+> [kind] I will help, either way. | That is the first offer that leaves me room to choose. | love 9
+> [coin] Stay and I will provide everything. | I do not want to be provided for. I want a partner in the work. | love -6
+> [learned] What would make you stay? | A clinic with its own keys, and your respect when I say no. | love 6
+
+@ yasaman love3 needs love 42
+: I care for you. I will not abandon my patients or become your possession.
+> [honest] Build your clinic; choose me if you still want me. | Yes. Beside you, with my own keys and my own work. | love 12
+> [kind] Take time. I will not press you. | I want time, and I want to keep seeing you. | love 6
+> [leave] I hear you. No promise is owed. | Thank you. I will remember that you let the answer be mine. | love 3
+
+@ yasaman camp needs love 50
+: I will lock the medicine chest. Then we can leave the day outside.
+: At dawn, she is already up, checking the bandages and setting water to boil.
+> [kind] I will bring tea. | Bring clean cups. I will bring the tea. | love 6
+> [tease] You are awake before the birds. | They are not responsible for the patients. | love 3
+> [honest] I am glad you stayed. | So am I. Now help me carry this water. | love 6
+
+@ ganga stranger
+: If you are here to ask whether I can wrestle, you can save the question.
+> [tease] Can you? | I can. That was the question you were trying not to ask. | like 3
+> [boast] I can beat you. | Then put your coin down and choose a referee. | like 2
+> [honest] What do you want from this camp? | A bout people remember for the right reason. | like 3
+> [leave] I will think of a better question. | Good. I can wait. |
+
+@ ganga road1
+: There is a wrestling pit by the grain market. The ground is hard but fair.
+> [brave] We should go. | We should ask the women who run the market first. | like 3
+> [boast] I will fight anyone there. | You can. I decide whether I want to watch. | like -1
+> [kind] I will bring water. | Bring enough for the porters too. They are working in this heat. | like 2
+
+@ ganga road2
+: My brother says the soldiers are taking the best horses.
+> [honest] Is he afraid? | He is angry. People call it fear when they do not want to listen. | like 3
+> [hard] We will take them back. | We will ask for payment first. Then we will decide what to take back. | like 2
+> [coin] I can buy him a horse. | Buy him a choice. A horse is only useful if he can keep it. | like -1
+
+@ ganga trouble
+: A tax guard has grabbed a boy who was selling grain without a license.
+> [hard] Break his grip. | I will. You make sure the boy gets away from the horse. | like 2, quest grain_boy
+> [honest] Ask what the fine is. | And write it down. If it is invented, we can challenge it. | like 3, quest tax_fine
+> [brave] Challenge him to a bout. | Not for the boy. This is about the guard and the law. | like -1, quest guard_bout
+
+@ ganga secret needs like 40
+: I once threw a tax guard to stop him hitting a tenant.
+: My father paid the fine. I paid the tenant’s lost day.
+> [kind] You both stood up for him. | My father stood beside me. The tenant still lost work. | like 5, learn secret
+> [brave] You should have fought him. | I did. I am telling you what it cost after. | like 3, learn secret
+> [hard] The guard deserved worse. | Maybe. But I wanted the boy safe, not a story about my strength. | like 2, learn secret
+
+@ ganga quarrel
+: Mubarak says a camp cannot feed every family that follows an army.
+> [honest] He is right about the stores. | Then he should say that. He calls hunger a discipline problem. | like 3
+> [coin] I will pay for grain. | Pay the sellers fairly, and do not make me the poster on the sack. | like 2
+> [hard] Tell him to feed them. | I can tell him. I cannot make him respect them. | like -1
+
+@ ganga parting
+: The market has offered me a purse for a public bout.
+> [kind] Take it if you want. | I do. I will set the terms and split the purse with the porters. | like 3, leave
+> [boast] Fight under my banner. | I will fight under my own name. That is the point. | like -2, leave
+> [leave] Win it your way. | I plan to. | leave
+
+@ ganga love1 needs love 10
+: You looked at me after the bout. Most people look at the winner.
+> [honest] I was looking at you. | Then say so plainly. I like plain words. | love 9
+> [tease] I was checking the referee. | You are a poor liar. At least you are a funny one. | love 3
+> [flatter] You were magnificent. | I know. Tell me something I do not know. | love 6
+
+@ ganga love2 needs love 24
+: I want my own purse and my own road. I do not want to be your camp’s entertainment.
+> [kind] I will back your choices. | Then stand beside me when the crowd gets rude. Do not speak for me. | love 9
+> [coin] I can arrange a title and a house. | I did not ask you to arrange my life. | love -9
+> [honest] What do you want me to do? | Ask before you promise anything with my name on it. | love 6
+
+@ ganga love3 needs love 42
+: I want you. I still want the road, the purse and the right to leave.
+> [honest] Yes. Those stay yours. | Then yes. I choose this, and I choose you. | love 12
+> [kind] Take your time. | I want time, not distance. Let us keep walking together. | love 6
+> [leave] I will not ask you to give up your life. | Good. I would have said no if you had. | love 3
+
+@ ganga camp needs love 50
+: She ties the purse shut and puts it beside her boots.
+: In the morning, she asks whether the road to the market is clear.
+> [kind] I will walk with you. | Walk with me, not ahead of me. | love 6
+> [tease] I thought you wanted a day off. | I do. That is why I am going to the market, not the training pit. | love 3
+> [honest] I am glad we chose this. | So am I. Keep choosing it, one day at a time. | love 6
+
+@ zheng_lan stranger
+: I need a crew that can tie a knot and keep a confidence.
+> [honest] I can keep a confidence. | We will see. Knots are easier to test. | like 2
+> [brave] I can fight. | Every land captain says that. Can you listen at sea? | like 1
+> [coin] I pay on time. | Then we have a start. Show me the purse. | like 3
+> [leave] I have no ship. | I asked for a crew, not a ship. |
+
+@ zheng_lan road1
+: The Dutch anchor where they can see the English. The English do the same.
+> [learned] Does it help either of them? | It helps the shipwrights. It gives them work twice. | like 2
+> [tease] And you? | I anchor where neither expects me. | like 3
+> [hard] We should drive them off. | You can. First find a harbor that wants you there. | like -1
+
+@ zheng_lan road2
+: A ship is not a horse. It will not follow you inland.
+> [honest] What would you do inland? | Find a road back to the water. I am good at that. | like 3
+> [boast] I can command anything. | Then command the tide to wait. | like -2
+> [learned] What does a captain need? | A crew that can disagree before the ship leaves shore. | like 2
+
+@ zheng_lan trouble
+: A merchant claims the junks belong to him. My crew says he paid for one.
+> [honest] Let the crew show the contract. | Good. We read the same paper before anyone draws a blade. | like 4, quest junk_claim
+> [hard] Take the ships and settle it later. | That is how men start calling themselves pirates. | like -3, quest seize_junks
+> [coin] Pay the merchant to go away. | Pay the crew first. They are the ones who sail. | like 2, quest crew_wages
+
+@ zheng_lan secret needs like 40
+: One of the junks is mine by contract. The other owners say I stole it.
+: I have the paper. I have not shown it because my brother signed as witness.
+> [honest] Let me read it with you. | Read it. Do not decide for me. | like 4, learn secret
+> [kind] I will protect your brother. | Protect him by keeping his name out of it until I choose. | like 3, learn secret
+> [coin] Sell the claim and be done. | I would rather lose a ship than sell my brother’s word. | like -2, learn secret
+
+@ zheng_lan quarrel
+: Lin Bo says a fleet is no place for a woman to command.
+> [hard] He can leave the ship. | He can. I would rather make him answer the crew. | like 2
+> [honest] What did the crew say? | They asked who knew the channel. Lin did not. | like 3
+> [tease] Ask him to steer. | I did. He asked where the sea was. | like 1
+
+@ zheng_lan parting
+: My brother sent word from the coast. I am going to find him.
+> [kind] I hope the two of you meet safely. | So do I. I will bring my crew home with me. | like 3, leave
+> [coin] I can buy your claim. | No. The paper is mine, and so is the decision. | like -2, leave
+> [leave] Keep the wind at your back. | I will keep a hand on the rudder. | leave
+
+@ bijli stranger
+: If you want grain, ask for grain. If you want a secret, pay by weight.
+> [tease] How do you weigh a secret? | The same way as salt. You find out what it costs when it spills. | like 2
+> [coin] I need a guide. | I need the route, the load and the payment date. | like 3
+> [honest] What do you want? | A fair contract and an army that leaves the carts alone. | like 3
+> [leave] I will return with a better offer. | Bring the date as well as the offer. |
+
+@ bijli road1
+: The well at the next stop is low.
+> [learned] Can we make it to the river? | Yes, if we leave before noon and do not let the horses drink first. | like 3
+> [brave] We can risk it. | You can. The people in the carts did not agree to risk it. | like -2
+> [kind] Who needs water most? | The bullocks. A thirsty cart does not move. | like 2
+
+@ bijli road2
+: You have been counting my carts.
+> [honest] I wanted to know how much we carry. | Then count the people too. They are part of the load, not cargo. | like 4
+> [boast] I could take them all. | You could try. Your soldiers would get thirsty before my bullocks. | like 1
+> [coin] I am checking the value. | Then you are counting the wrong thing. | like -2
+
+@ bijli trouble
+: The toll collector wants twice the agreed fee and has put his men across the road.
+> [honest] Show him the contract. | I will. You stand where he can see the witness marks. | like 3, quest toll_contract
+> [hard] Move his men. | Move the carts first. Then we decide what the men are worth. | like 1, quest toll_block
+> [coin] Pay now and claim it later. | I can pay. But put the extra in writing, so he cannot charge it again. | like 2, quest toll_receipt
+
+@ bijli secret needs like 40
+: I hid a family of debtors in a grain cart.
+: The creditor would have taken their daughter as payment. I said the load was millet.
+> [kind] You got them out. | I got them one road. They still need a life after it. | like 5, learn secret
+> [hard] The creditor will come after you. | He already has. That is why I need you to keep your word. | like 3, learn secret
+> [coin] I can buy the debt. | Buy the paper, not the family. And let them decide where they go. | like 4, learn secret
+
+@ bijli quarrel
+: Itibar says a contract is only worth what a lord can enforce.
+> [honest] He is right about enforcement. | He forgets that carts can choose another road. | like 3
+> [coin] We will pay him to honor it. | We will pay what we agreed. No more for his memory. | like 2
+> [hard] Put him off the road. | I want the road open, not a new toll in another man’s hands. | like -1
+
+@ bijli parting
+: My caravan is leaving for Marwar.
+> [kind] You have safe passage. | Then keep your soldiers off the grain carts. That is what safe means. | like 3, leave
+> [coin] Take this as a bonus. | I will share it with the drivers. They did the work. | like 2, leave
+> [leave] May the road be kind. | Roads are not kind. People can be. | leave
+
+@ bijli love1 needs love 10
+: You asked my drivers what they wanted before you offered them a wage.
+> [honest] They know the road better than I do. | That is a good reason to ask. It is also a good reason to like you. | love 9
+> [flatter] You make every bargain fair. | I make them clear. Fairness takes more than clever words. | love 6
+> [tease] I wanted them to praise me. | They did not. You survived. | love 3
+
+@ bijli love2 needs love 24
+: My people come first. Some travel with me; some will never leave the road.
+> [kind] I will make room for them. | Make room for their choices. They do not owe you a salute. | love 9
+> [coin] I can give you a permanent house. | A house is not a gift if I cannot decide when to leave it. | love -6
+> [honest] What would partnership mean? | You keep your promises, and I keep my routes. We meet by choice. | love 6
+
+@ bijli love3 needs love 42
+: I want you, if you understand that I will keep my caravan and my own purse.
+> [honest] I understand. Yes, if you still choose me. | I do. I choose you, and I keep my purse. | love 12
+> [kind] Take time; I will not ask twice. | I want to say yes. Let me see how we travel together first. | love 6
+> [leave] You owe me no answer. | Then I can give you an honest one. I want this. | love 9
+
+@ bijli camp needs love 50
+: She secures the caravan accounts before she sits beside you.
+: By morning, she has checked the bullocks and sent the drivers to breakfast.
+> [kind] I saved you tea. | Good. I saved you a place on the road. | love 6
+> [tease] Not even one morning off? | The caravan is not a season. It is people’s food. | love 3
+> [honest] I like waking up beside you. | Then keep liking me when I wake you to move the carts. | love 6
+
+@ tewabech stranger
+: You may address me by name. You may not open the letter.
+> [honest] I would not open another ruler’s letter. | Good. You understand the first rule of an embassy. | like 3
+> [flatter] The letter is less interesting than its bearer. | Then speak to the bearer as a person, not a dispatch. | like 2
+> [coin] I can pay for the message. | It is not for sale. The passage may be. | like -2
+> [leave] I will wait. | Waiting is often the first useful thing a visitor does. |
+
+@ tewabech road1
+: The Portuguese keep asking whether I will return with their ships.
+> [honest] Will you? | Only if the terms protect the people travelling with me. | like 3
+> [boast] We can provide our own ships. | We can. I am asking whether you can provide a safe harbor. | like 2
+> [hard] They can be made to agree. | That is how a negotiation becomes a rescue mission. | like -1
+
+@ tewabech road2
+: A letter can cross a sea. It cannot answer for the person carrying it.
+> [kind] What do you want for yourself? | A route home and the right to choose who travels beside me. | like 4
+> [learned] Is that written in the letter? | No. That is why I am telling you. | like 3
+> [coin] I can arrange a ship. | Arrange a captain who will take my instructions. Then we can speak. | like 1
+
+@ tewabech trouble
+: The port officer says the letter must be copied before I can leave.
+> [hard] Refuse him. | I have. Now I need a witness and a safe place for the original. | like 2, quest protect_letter
+> [honest] Ask him for the order in writing. | Yes. A seal can make a threat answerable. | like 4, quest written_order
+> [coin] Pay for the copy. | If the copy is controlled, the message is controlled. No. | like -2, quest no_copy
+
+@ tewabech secret needs like 40
+: The king’s letter is official. There is another folded inside it, written by my aunt.
+: She asks me to come home before the court decides I am more useful abroad.
+> [kind] You should choose your own return. | I am choosing. I want to finish this negotiation, then decide. | like 4, learn secret
+> [honest] Do you trust me with it? | I do. Do not show it to anyone without asking me. | like 5, learn secret
+> [hard] Ignore it. The mission comes first. | My aunt is not a mission. Neither am I. | like -2, learn secret
+
+@ tewabech quarrel
+: Haridas says a letter is a poor substitute for a person.
+> [honest] He is right. It is not the person. | He is kind to say so. I still need the letter delivered. | like 3
+> [tease] He is a saint. He trusts voices. | And you trust contracts. Both can be broken. | like 2
+> [hard] Tell him to mind his business. | No. He asked because he cares. I can answer for myself. | like -1
+
+@ tewabech parting
+: The letter is delivered. I am deciding whether to go home.
+> [kind] Choose when you are ready. | I will. No one has asked me that in a long time. | like 4, leave
+> [coin] I can secure a ship today. | Secure the passage. I will choose the date and the captain. | like 2, leave
+> [leave] May your road be safe. | May yours leave room for other people’s answers. | leave
+
+@ tewabech love1 needs love 10
+: You ask what I want before you offer what you can give.
+> [honest] I want to know you. | Then learn the part of me that is not the embassy. | love 9
+> [flatter] You are unlike anyone here. | That is a lonely compliment. Try asking what I enjoy. | love 3
+> [kind] I want you to have room to choose. | That is the beginning of a good answer. | love 6
+
+@ tewabech love2 needs love 24
+: I may return to Ethiopia. I will not promise a life in your camp.
+> [honest] I can travel with you if you want. | Perhaps. First I need to finish the work and speak with my aunt. | love 9
+> [coin] I can give you a title here. | A title is not a home, and I did not ask for one. | love -6
+> [kind] I will wait for your decision. | Wait with me, then. Do not wait as if I owe you a result. | love 6
+
+@ tewabech love3 needs love 42
+: I love you. If we marry, I will still choose my work, my home and my companions.
+> [honest] I ask you to marry me, with those choices intact. | Yes. I choose you, and I choose the terms of my own life. | love 12
+> [kind] I love you. Take the time you need. | I want time to finish this mission. I am not refusing you. | love 6
+> [leave] I hear you. I will not press you. | Thank you. Now I can answer freely: yes, if we keep those terms. | love 9
+
+@ tewabech camp needs love 50
+: The marriage papers are signed. She sets the embassy letter safely aside before joining you by the fire.
+: In the morning, she asks the captain to bring the ship’s schedule, then asks whether you want breakfast.
+> [kind] I will come with you to the harbor. | Come if you want to. I will be there either way. | love 6
+> [tease] You are already negotiating. | I have been negotiating since I arrived. Now I am also married. | love 3
+> [honest] I am glad we chose this. | So am I. We will keep choosing it, and we will keep speaking plainly. | love 6
 
 @ gulchehra stranger
 : They told me that you'd be taller. They always say that about soldiers. Sit down, it'll matter less.
