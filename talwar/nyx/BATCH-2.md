@@ -3,9 +3,13 @@
 Do this after batch 1. Same rules and same place, in `talwar/nyx/batch-2/` on your branch `nyx/batch-2`.
 This is the character work: research, histories, traits, and conversations where the player's choice changes the answer and what happens next.
 
-**Send the first 10 companions alone, then stop.** Claude will run them through the game and tell you what to change before you write the other 82 people.
-The first 10: moti, manucci, rival, haidar, harinath, yasaman, ganga, zheng_lan, bijli, tewabech.
-After that: the other 40 companions, then the 42 relatives in `kin.txt`.
+**One kingdom first.** The game is being finished end to end for Dara Shukoh's kingdom: Delhi, Agra, Lahore, Kabul, Multan and Srinagar. So its people come first.
+
+1. **Send these 10 alone, then stop:** companions manucci, barha, leyla, gupse, ganga, harinath, taqarrub, ayla, and relatives gulchehra and bhagwanti. Claude runs them through the game and says what to change.
+2. **Then the rest of this kingdom:** companions farid, guard, e_uzbek, qaravul, khurshid, itibar, lalkhan, and relatives nasrin, rupmati, charumati, indumati, vasanti, nawabbai, sharika, amrita, mehro.
+3. **Everyone else** waits until this kingdom works.
+
+If you've already written others, send them too. Nothing's wasted.
 
 ## File 1: `people.txt`
 
