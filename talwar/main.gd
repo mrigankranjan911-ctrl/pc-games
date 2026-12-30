@@ -34,7 +34,9 @@ Men eat every day and are paid every week. Buy where a thing's made (green) and 
 
 A king passes laws, picks governors and hears petitions. Rule badly and lords plot, and cities go. With Delhi, Agra, ten more cities and enough friends, you can be crowned Emperor.
 
-Companions, lovers and lords all remember what you do. Every one of them can say no."
+Companions, lovers and lords all remember what you do. Every one of them can say no.
+
+People have heard about your past too. How your vow stands is under You, Your past."
 const FOLK := {H = ["brahmins", "rajputs", "kayasths", "khatris", "jats", "herders", "artisans", "weavers", "outside", "forest", "banjaras", "marathas"],
 	M = ["sayyids", "afghans", "turks", "weavers", "artisans", "banjaras", "jats"], S = ["khatris", "jats", "artisans", "outside"], J = ["khatris"], X = ["firangis"]}
 const MEN := ["player_m1", "player_m2", "player_m3", "player_m4", "player_m5", "player_m6", "player_m7", "player_m8"]

@@ -69,7 +69,8 @@ func line_up(mine: int, theirs: int, skill: float, with_player := true, apart :=
 func line_up_from(mine: Array, theirs: Array, hero: Dictionary, apart := 40.0) -> void:
 	var me := add(0, hero.get("kind", 2), 0.6, Vector3(0, 0, -apart / 2.0 + 3.0), 0.0, true)
 	_dress(me, hero)
-	me.hp = clampf(hero.get("hp", 100.0), 15.0, 100.0)
+	me.max_hp = hero.get("full", 100.0)
+	me.hp = clampf(hero.get("hp", 100.0), 15.0, me.max_hp)
 	me.might = 1.0 + hero.get("sword", 1) * 0.04
 	for team in 2:
 		var men: Array = (mine if team == 0 else theirs).duplicate()
@@ -109,7 +110,8 @@ func line_up_siege(f: Fort, mine: Array, theirs: Array, hero: Dictionary) -> voi
 	var h: Dictionary = strip.call(hero)
 	var me := add(0, h.get("kind", 2), 0.6, Vector3(0, 0, -f.half.y - 44.0), 0.0, true)
 	_dress(me, h)
-	me.hp = clampf(h.get("hp", 100.0), 15.0, 100.0)
+	me.max_hp = h.get("full", 100.0)
+	me.hp = clampf(h.get("hp", 100.0), 15.0, me.max_hp)
 	me.might = 1.0 + h.get("sword", 1) * 0.04
 	garrison = theirs.size()
 	var up := 0

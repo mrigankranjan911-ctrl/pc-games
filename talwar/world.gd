@@ -110,6 +110,8 @@ static func load_data() -> void:
 	data.talks = _read_talks()
 	data.petitions = _read_events("petitions")
 	Story.read()
+	data.street = _by_kind("street")
+	data.siege_says = _by_kind("siege_says")
 	data.promises = table("promises", ["id", "kind", "args", "days", "text", "after", "like", "does"])
 	data.people = table("people", ["id", "traits", "past", "want", "fear", "secret", "family", "ends", "wed"])
 	for id in data.people:
@@ -312,6 +314,19 @@ func promise_kept(q: Dictionary) -> String:
 	return d.after
 
 
+## Lines sorted by who says them, or when.
+static func _by_kind(from: String) -> Dictionary:
+	var out := {}
+	for l in Story._lines(from):
+		out.get_or_add(l[0], []).append(l[1])
+	return out
+
+
+func siege_line(moment: String) -> String:
+	var pool: Array = data.siege_says.get(moment, [""])
+	return pool[rng.randi() % pool.size()]
+
+
 static func _read_events(from := "events") -> Array:
 	var out: Array = []
 	var f := FileAccess.open("res://data/%s.txt" % from, FileAccess.READ)
@@ -426,6 +441,7 @@ func begin(hero: Dictionary, sd := 0) -> void:
 	add_men(data.realms[home.realm].culture, 0, 6)
 	if hero.has("story"):
 		Story.live(self)
+		s.hp = full_hp()
 	elif hero.past == "soldier":
 		s.skill.sword += 2
 		add_men(data.realms[home.realm].culture, 1, 4)
@@ -916,9 +932,12 @@ func _new_day() -> void:
 	if s.at == "" and s.day >= s.next_event:
 		s.next_event = s.day + rng.randf_range(7, 13) - s.wild * 2
 		var here := land_at(s.pos)
-		var pool: Array = data.events.filter(func(e): return (e.lands[0] == "any" or here in e.lands) and s.day - s.seen.get(e.id, -999.0) > 90)
+		var pool: Array = data.events.filter(func(e): return (e.lands[0] == "any" or here in e.lands or e.lands[0].begins_with("tag:") and e.lands[0].substr(4) in s.me.get("story", [])) and s.day - s.seen.get(e.id, -999.0) > 90)
 		if not pool.is_empty():
 			var e: Dictionary = pool[rng.randi() % pool.size()]
+			var mine := pool.filter(func(x): return x.lands[0].begins_with("tag:"))
+			if not mine.is_empty() and rng.randf() < 0.2:
+				e = mine[rng.randi() % mine.size()]
 			s.seen[e.id] = s.day
 			news.append({kind = "event", event = e})
 	s.hp = minf(full_hp(), s.hp + (9.0 + best("heal") * 2.0) * (1.0 + s.get("mend", 0.0) / 100.0))

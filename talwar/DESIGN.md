@@ -2,7 +2,7 @@
 
 Mount & Blade: Warband, but richer, in the India of March 1658. Asked for by Mrigank on 30 Dec 2026. Free hand on design.
 
-## Where it stands: 0.5.0
+## Where it stands: 0.6.0
 
 One kingdom, Dara Shukoh's, from first steps to the throne. The other kingdoms are alive on the map (they trade, fight, take cities and send armies) and are visited through menus.
 
@@ -27,6 +27,9 @@ One kingdom, Dara Shukoh's, from first steps to the throne. The other kingdoms a
 - **Skills:** sword, command, trade, talk, charisma, scouting.
 - **Communities** each hold their own opinion of you, moved by what you do and what laws you pass.
 - **Ruling:** standing runs from 0 to 100. Kind laws cost money, hard ones cost loyalty. Low standing brings plots, lost lords and lost cities. In tests over two years, kind kings held nearly everything, middling ones lost some, and hard ones were left with one city.
+- **Who you are:** four pages. Your people, faith and home; a face you shape with sliders, which is the face that fights and walks about; a past of eight picks (63 so far, some only open to some people), each with something good and something bad; and a last look.
+- **Your past is remembered.** Lords, companions and relatives bring it up once each, when they meet you, know you or love you, and lords who come to fight you use it. Your answer counts. Some picks bring their own events. The last pick is a vow that the game checks: keeping it gives 40 renown and two skill points, and breaking it costs you. A two-year vow is 730 days.
+- **People in the street** have something to say if you stop them.
 - **Two versions, one switch.** Full: nights fade to black. Janta (U/A): no lovers and no nights in camp.
 
 ## Warband, feature by feature
@@ -53,13 +56,16 @@ Claude owns the code and checks everything. Nyx (ChatGPT) writes people, talk, e
 
 ## Next
 
-Nyx's night batch; the other town styles (Rajput, Deccani, southern temple, eastern river, foreign quarter) one kingdom at a time; muskets and elephants; tournaments; building in villages.
+Nyx's second try at companions, relatives and village stories (`nyx/REDO.md`; the first was mostly copied, so it isn't in); the other town styles (Rajput, Deccani, southern temple, eastern river, foreign quarter) one kingdom at a time; muskets and elephants; tournaments; building in villages.
 
 ## Still missing in the art
 
 About 38 lords have a painted shield instead of a portrait until Nyx's arrive.
 
+## Pictures
+
+Three settings. **Good** (the start) and **Best** use the newer renderer, with soft shadows, a moving sky and wet ground. **Fast** uses the old one. If the game runs slowly it draws fewer pixels by itself.
+
 ## Minimum computer assumed
 
-Windows 10, 64-bit, 4-core processor, 8 GB memory, graphics from about 2017 onwards that support OpenGL 3.3.
-Not yet proven on a real laptop.
+Windows 10, 64-bit, 4-core processor, 8 GB memory. For Good: a graphics chip from about 2018 onwards with Vulkan. For Fast: anything with OpenGL 3.3. Only ever run on a computer without a graphics card, so all of this is an estimate until somebody plays it.

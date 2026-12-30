@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | Bodies, skeleton and some clothes; props; horse | [Quaternius](https://quaternius.com), from the [Mesh2Motion art repository](https://github.com/Mesh2Motion/mesh2motion-assets) | CC0 |
 | Walking, working, riding, hit, death and victory clips | [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app) | CC0 |
-| Heads | Shaped by `tools/build_heads.py` from the [MakeHuman](https://github.com/makehumancommunity/makehuman) base mesh | CC0 |
+| Heads | Shaped by `tools/build_heads.py` and `tools/build_face.py` (the face you make yourself) from the [MakeHuman](https://github.com/makehumancommunity/makehuman) base mesh | CC0 |
 | Coats, armour, turbans, helmets, weapons, shields, saddles | Made in code by the scripts in `tools/` | Ours |
 | Towns, villages, walls, gates, ram | Made in code (`town.gd`, `masonry.gd`, `fort.gd`) | Ours |
 | Ground, grass and trees | Painted in code by `tools/make_field_art.py` | Ours |
@@ -15,6 +15,6 @@
 | Music and page sounds (`assets/audio`) | From Takht, synthesised in code | Ours |
 | Battle sounds | Made in code by `tools/make_sounds.py` | Ours |
 | Gloock, Inter (fonts) | Google Fonts | SIL Open Font License, `assets/fonts/` |
-| Writing | Written for this game by Claude and ChatGPT. The princes, kings and some nobles of 1658 are real people, and what happens to them here is invented | Ours |
+| Writing | Written for this game by Claude and ChatGPT (street talk, siege talk, 25 petitions, ten companions). The princes, kings and some nobles of 1658 are real people, and what happens to them here is invented | Ours |
 
 Made with Godot Engine (MIT licence, https://godotengine.org/license).

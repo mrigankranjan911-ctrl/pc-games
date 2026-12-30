@@ -23,6 +23,9 @@ var foot := AudioStreamPlayer.new()
 var ready_ := false
 var rng := RandomNumberGenerator.new()
 var hut_folk := {}
+var bubble := StyleBoxFlat.new()
+
+const KINDS := {beggar = "a beggar", child = "a child", clerk = "a clerk", drunk = "a man who's leaning", farmer = "a farmer", foreigner = "a foreigner", guard = "a guard", mulla = "a mulla", porter = "a porter", priest = "a priest", seller = "a stallholder", singer = "a singer", soldier = "a soldier", widow = "a widow"}
 var horses: Array[HorseView] = []
 
 const WORK := {fruit = "farm-harvest"}
@@ -30,6 +33,10 @@ const SELLERS := ["Pepper! Straight off the boat!", "Feel that. Go on, feel it. 
 
 
 func _ready() -> void:
+	bubble.bg_color = Color(0.96, 0.89, 0.74, 0.94)
+	bubble.border_color = Color("8c622c")
+	bubble.set_border_width_all(2)
+	bubble.set_corner_radius_all(8)
 	rng.seed = hash(id) + int(w.s.day)
 	town.id = id
 	town.seed_ = absi(hash(id)) % 99991
@@ -159,18 +166,18 @@ func _city_folk() -> void:
 		l.dye = realm
 		l.dye2 = realm
 		l.hat = "helmet"
-		_add(at, 0.0 if i < 2 else PI, l, "idle-a", true)
+		_give_words(_add(at, 0.0 if i < 2 else PI, l, "idle-a", true), "guard")
 	# Shopkeepers calling, customers looking
 	for i in shops.size():
 		var s: Dictionary = shops[i]
 		if i % 3 == 0:
-			_add(s.seat, s.face, _look("m"), "sitting-talking" if false else "sit-ground-idle")
+			_give_words(_add(s.seat, s.face, _look("m"), "sit-ground-idle"), "seller")
 		elif i % 4 == 1:
 			var p := _add(s.at + Vector3(0, 0, rng.randf_range(-0.8, 0.8)), s.face + PI + rng.randf_range(-0.4, 0.4), _look("f" if rng.randf() < 0.45 else "m"), ["idle-talking", "idle-listening", "idle-a"][i % 3])
 			p.called = ""
 	_walkers(22 if town.size > 200 else 15)
 	_add(Vector3(3.8, 0, town._cross + 3.8), 2.4, _look("m"), "drumming")
-	_add(Vector3(5.2, 0, town._cross + 2.6), 2.9, _look("f"), "dance-reach-hip")
+	_give_words(_add(Vector3(5.2, 0, town._cross + 2.6), 2.9, _look("f"), "dance-reach-hip"), "singer")
 	for i in 3:
 		_add(Vector3(6.8 + i * 0.8, 0, town._cross + 0.2 - i * 0.9), -0.7 - i * 0.2, _look("f" if i == 1 else "m"), "idle-listening")
 
@@ -188,6 +195,8 @@ func _walkers(n: int) -> void:
 		p.pace = rng.randf_range(0.95, 1.45)
 		p.walk_clip = "walk-female" if sex == "f" else ["walk-relaxed", "walk-formal", "walk-relaxed", "walk-large"][i % 4]
 		p.idle_clip = "idle-a"
+		var said: Array = (["widow", "farmer", "porter"] if town.is_city else ["farmer", "widow"]) if sex == "f" else (["porter", "clerk", "soldier", "farmer", "mulla", "priest", "beggar", "drunk", "singer"] if town.is_city else ["farmer", "porter", "soldier", "beggar"])
+		_give_words(p, said[rng.randi() % said.size()])
 
 
 func _village_folk() -> void:
@@ -274,7 +283,35 @@ func _unhandled_input(e: InputEvent) -> void:
 				c._go_out()
 
 
+## What this passer-by has to say. Nobody says the same thing twice in one visit.
+func _chat(p: Person, kind: String) -> void:
+	if p.get_meta("left", 0.0) > 0.0:
+		return
+	var pool: Array = World.data.street.get(kind, [])
+	if pool.is_empty():
+		return
+	var said: Array = w.s.get_or_add("heard", [])
+	var fresh := pool.filter(func(l): return not hash(l) in said)
+	if fresh.is_empty():
+		for l in pool:
+			said.erase(hash(l))
+		fresh = pool
+	var l: String = fresh[rng.randi() % fresh.size()]
+	said.append(hash(l))
+	p.set_meta("says", l)
+	p.set_meta("left", 3.0 + l.length() * 0.05)
+
+
+func _give_words(p: Person, kind: String) -> void:
+	p.set_meta("kind", kind)
+	p.talk = _chat.bind(p, kind)
+
+
 func speak(p: Person) -> void:
+	if p.has_meta("kind"):
+		app.click()
+		p.talk.call()
+		return
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	app.click()
 	p.talk.call()
@@ -301,9 +338,14 @@ func _process(dt: float) -> void:
 	for p in crowd:
 		p.live(dt, me.position)
 		var d := p.position.distance_to(me.position)
+		if p.has_meta("left"):
+			p.set_meta("left", p.get_meta("left") - dt)
+		if p.has_meta("kind"):
+			d += 0.8       # somebody with business comes first
 		if p.talk.is_valid() and d < best:
 			best = d
 			near = p
+		d = p.position.distance_to(me.position)
 		if d < 0.62 and d > 0.01 and p.position.y < 0.3:
 			me.position += (me.position - p.position).normalized() * (0.62 - d)
 	for h in horses:
@@ -358,6 +400,12 @@ func _draw_hud() -> void:
 		hud.draw_string_outline(font, at, text, al, wide, px, 6, Color(0, 0, 0, 0.7))
 		hud.draw_string(font, at, text, al, wide, px, colour)
 	for p in crowd:
+		if p.get_meta("left", 0.0) > 0.0 and p.position.distance_to(me.position) < 13.0 and not cam.is_position_behind(p.position + Vector3(0, 2.0, 0)):
+			var b := cam.unproject_position(p.position + Vector3(0, 2.05, 0)).clamp(Vector2(230, 90), s - Vector2(230, 170))
+			var words: String = p.get_meta("says")
+			var tall := font.get_multiline_string_size(words, HORIZONTAL_ALIGNMENT_CENTER, 400, 17).y
+			hud.draw_style_box(bubble, Rect2(b - Vector2(214, tall + 8), Vector2(428, tall + 18)))
+			hud.draw_multiline_string(font, b + Vector2(-200, 16 - tall), words, HORIZONTAL_ALIGNMENT_CENTER, 400, 17, -1, Color(0.16, 0.08, 0.05))
 		if p.called == "" or p.position.distance_to(me.position) > 13.0:
 			continue
 		var at := p.position + Vector3(0, 2.15, 0)
@@ -367,5 +415,6 @@ func _draw_hud() -> void:
 		var on := p == near
 		line.call(q - Vector2(160, 0), p.called, 17 if on else 14, Color(0.98, 0.80, 0.38) if on else Color(1, 0.95, 0.85, 0.8), 320.0)
 	if near:
-		line.call(Vector2(0, s.y * 0.80), "E   Talk to %s" % (near.called[0].to_lower() + near.called.substr(1) if near.called.begins_with("The ") or near.called.begins_with("A ") or near.called.begins_with("Young") else near.called.split(",")[0]), 21, Color(1, 0.95, 0.85), s.x)
+		var who: String = near.get_meta("kind", "")
+		line.call(Vector2(0, s.y * 0.80), "E   Talk to %s" % (KINDS[who] if who != "" else near.called[0].to_lower() + near.called.substr(1) if near.called.begins_with("The ") or near.called.begins_with("A ") or near.called.begins_with("Young") else near.called.split(",")[0]), 21, Color(1, 0.95, 0.85), s.x)
 	line.call(Vector2(24, s.y - 24), "WASD walk    Shift run    E talk    Tab everything in one list    L leave    Esc pause", 14, Color(1, 0.95, 0.85, 0.85))

@@ -350,6 +350,11 @@ func _siege(id: String) -> void:
 	var k: Dictionary = w.s.camp_at
 	var box := _page("The siege of %s" % c.name, _scene("siege"), ["Your tents are up. Theirs is the better view.", "They're singing on the wall tonight. It's meant for you, and it's quite good.", "It's gone quiet inside. A dog was barking last week, and now it isn't.", "A woman lowers a basket from the wall every evening. Your men have begun putting bread in it."][mini(k.days / 6, 3)])
 	_note(box, "Day %d. %d men on the walls, %s. You've food for %d days." % [k.days, st.garrison, "fed and cheerful" if k.days < 10 else ("on half rations" if k.days < 20 else "eating the horses"), int(w.food_days())])
+	if k.days >= 10:
+		if k.get("word_day", -9) != k.days:
+			k.word_day = k.days
+			k.word = w.siege_line("hunger")
+		_note(box, "Word from inside: \"%s\"" % k.word)
 	var how: String = w.best_way()
 	_note(box, "If you stormed it now: %s" % _odds_text(w.power(), w.storm_power(id, how)), Kit.CREAM)
 	if k.work != "":
@@ -409,7 +414,7 @@ func _parley(id: String) -> void:
 		w.s.camp_at = {}
 		_tell("A white cloth on the gate", _scene(World.data.cities[id].pic), "He asks for a day to think. Then he asks for an hour. Then the gate opens, and he's wearing his best coat.", _taken.bind(id))
 	else:
-		_tell("The commander on the wall", null, ["\"I can't hear you,\" he shouts. \"Come closer.\" You've heard about the ones who came closer.", "He says he'll surrender when the river runs uphill, and that he's sent a man to look.", "\"My mother held this wall in her day,\" he calls down. \"She'd want to know who your people are.\"", "He doesn't answer. Somebody empties a pot."][w.rng.randi() % 4], _siege.bind(id))
+		_tell("The commander on the wall", null, ["\"I can't hear you,\" he shouts. \"Come closer.\" You've heard about the ones who came closer.", "He says he'll surrender when the river runs uphill, and that he's sent a man to look.", "\"My mother held this wall in her day,\" he calls down. \"She'd want to know who your people are.\"", "He doesn't answer. Somebody empties a pot.", "\"%s\"" % w.siege_line("insult"), "\"%s\"" % w.siege_line("insult"), "\"%s\"" % w.siege_line("parley")][w.rng.randi() % 7], _siege.bind(id))
 
 
 func _sneak(id: String) -> void:
@@ -1197,7 +1202,7 @@ func _battle(foes: Array, place: String, title: String) -> void:
 	var spec := {
 		mine = w.my_line(120), theirs = foes, title = title, land = World.land_at(w.s.pos), place = place, seed = int(w.s.pos.x * 7 + w.s.pos.y * 13),
 		colours = [Color("c8262c") if w.my_realm() == "" else w.realm_colour(w.my_realm()), _foe_colour()],
-		hero = {sex = w.s.me.sex, gear = _my_gear(), hp = w.s.hp, sword = w.s.skill.sword, turban = World.data.samaj[w.s.me.samaj].colour, name = w.s.me.name},
+		hero = {sex = w.s.me.sex, gear = _my_gear(), hp = w.s.hp, full = w.full_hp(), sword = w.s.skill.sword, turban = World.data.samaj[w.s.me.samaj].colour, name = w.s.me.name},
 	}
 	if fight.why == "storm":
 		spec.siege = {city = fight.city, prep = fight.how, size = float(World.data.cities[fight.city].people)}
@@ -1309,6 +1314,8 @@ func _after_road() -> void:
 func _taken(id: String) -> void:
 	var c: Dictionary = World.data.cities[id]
 	var box := _page("%s is yours" % c.name, _scene(c.pic), "The keys are heavier than they look. Everyone in the square's waiting to hear whose name they should shout.")
+	_note(box, w.siege_line("yield"))
+	_note(box, w.siege_line("mercy"))
 	if w.s.own != "":
 		w.take_city(id, "mine")
 		w.add_renown(30)
