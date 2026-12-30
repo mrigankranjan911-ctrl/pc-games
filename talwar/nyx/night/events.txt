@@ -717,3 +717,364 @@
 > [kind] Put a steady hand on it. | Someone makes tea, someone finds a blanket, and the argument loses steam. | morale 4, deed peace 1
 > [honest] Ask everyone what they saw. | The story changes twice. The third version is useful. | wait 1, deed learning 1
 > [coin] Pay for a quick fix. | The repair is quick. The price arrives with interest. | money -7, deed trade 1
+
+@ extra_city_1 city
+: A shopkeeper has locked the lane to stop a rival's cart.
+> Ask both merchants to unload in turn | The lane clears; both claim you chose the other first. | deed justice 1
+> Pay for a second handcart | The goods move and the cart becomes yours. | money -18
+> Ride around | Your horse fits where your reputation does not. | renown -1
+
+@ extra_city_2 city
+: A clerk's ink has run into the tax figures.
+> Have the roll copied from witnesses | It takes all morning and saves the wrong total. | deed justice 1
+> Accept the damaged copy | The district pays twice next month. | money 25
+> Send it back unsigned | The clerk dries it near a lamp and burns a corner. | wait 1
+
+@ extra_city_3 city
+: A well rope snaps in the market.
+> Buy a new rope | The queue returns to arguing about place. | money -12
+> Ask the guild to provide one | They do, and ask for a written thanks. | deed trade 1
+> Use the stable rope | The horses drink from a bucket. | morale -2
+
+@ extra_city_4 city
+: A spice seller says his measure is honest.
+> Weigh it against the public stone | The measure is short by a finger. | deed justice 1
+> Fine him lightly | He pays and blames the stone. | money 8
+> Let buyers decide | They decide to buy elsewhere. | deed trade -1
+
+@ extra_city_5 city
+: A night watch asks for oil for its lamps.
+> Buy the oil | The lane stays lit and the treasurer sighs. | money -10
+> Collect it from shops | They give oil and remember the levy. | morale -2
+> Reduce the watch route | Fewer lamps burn; fewer guards complain. | renown -1
+
+@ extra_city_6 city
+: A mason has found an old drain under a shop.
+> Pay him to clear it | The street dries and one cellar fills. | money -20
+> Order the shopkeeper to clear it | He hires the mason at a worse price. | money 5
+> Cover it again | The smell returns by supper. | morale -3
+
+@ extra_city_7 city
+: A porter says the warehouse tally is wrong.
+> Count the sacks again | One sack is missing and the porter is not. | deed justice 1
+> Trust the warehouse clerk | The ledger balances; the store does not. | goods grain -1
+> Pay the porter for the warning | He leaves with silver and a new job. | money -6, renown 2
+
+@ extra_city_8 city
+: A seller's child is asleep beneath the counter.
+> Leave the family space to close early | The stall shuts; the child wakes at home. | deed honour 1
+> Buy the remaining fruit | The child gets carried, the fruit gets bruised. | money -5, goods fruit 1
+> Send a guard to watch the stall | The guard buys dates and stays. | morale 1
+
+@ extra_city_9 city
+: A petitioner's papers are in the wrong order.
+> Hear the case anyway | The clerk winces; the petitioner speaks clearly. | deed justice 1
+> Send them to the back | The queue shortens, the case does not. | morale -2
+> Ask a scribe to sort them | The scribe finds a missing page. | money -4
+
+@ extra_city_10 city
+: A farrier has no nails left.
+> Send a boy to the smith | He returns with nails and a story about a dog. | money -3
+> Pay for imported nails | The horses are shod before dusk. | money -16
+> Use rope until morning | One mount loses a shoe outside the gate. | men -1
+
+@ extra_city_11 city
+: A fruit cart tips over on the steps.
+> Help gather the fruit | The seller gives your men the bruised ones. | food 2, renown 2
+> Pay for the broken basket | The seller buys a better cart. | money -7
+> Keep the road clear | The fruit rolls into a drain. | morale -1
+
+@ extra_city_12 city
+: A town crier has lost his voice.
+> Ask a drummer to announce the order | Everyone hears it, including your enemies. | renown 2
+> Pay a singer to read it | The order is remembered with a tune. | money -4
+> Post the order on the gate | The literate read it. Others ask the guard. | wait 1
+
+@ extra_city_13 city
+: A shopkeeper claims a soldier broke his shutter.
+> Hear both accounts | The soldier pays for the hinge. | deed justice 1
+> Make the army pay | The captain signs the receipt. | money -8
+> Move the patrol | The shutter stays broken. | morale -2
+
+@ extra_city_14 city
+: A water seller has doubled his price.
+> Set a ceiling for today | The queue moves; the seller keeps his cart. | deed justice 1
+> Buy the whole load | The camp gets water and the street gets none. | money -15
+> Let the market settle it | The price falls after sunset. | wait 1
+
+@ extra_city_15 city
+: A calligrapher offers to copy your order beautifully.
+> Pay for copies | Three offices can read the same mistake. | money -9
+> Use the rough draft | The order is clear, if not pretty. | deed learning 1
+> undefined
+
+@ extra_city_16 city
+: A courier asks for a fresh horse.
+> Give him the best mount | He reaches the next city before dark. | men -1, deed honour 1
+> Give him a mule | He arrives tomorrow and is offended. | money -4
+> Ask him to wait | The dispatch reaches you again next week. | wait 4
+
+@ extra_city_17 city
+: A guard found a purse under a bench.
+> Return it through the watch | The owner returns with two witnesses and one coin missing. | deed justice 1
+> Keep it for the city chest | The chest gains a little; the owner loses a month. | money 12
+> Ask the guard to find the owner | He does, after questioning every bench. | wait 1
+
+@ extra_city_18 city
+: A spice chest blocks the drain before rain.
+> Move it now | The merchant helps and loses a corner of saffron. | goods saffron 1
+> Charge the owner for labor | He pays and hires his own porters. | money 6
+> Leave it to the watch | The water finds the shop first. | goods grain -1
+
+@ extra_city_19 city
+: A judge asks for a quiet room to hear witnesses.
+> Lend the store room | The case is heard; the grain is moved twice. | deed justice 1
+> Use the guard house | Witnesses speak under helmets. | morale -2
+> Delay until court day | The witnesses go home. | wait 3
+
+@ extra_city_20 city
+: A drummer wants his arrears before the festival.
+> Pay the arrears | He plays loudly enough to wake the treasurer. | money -5, morale 4
+> Give him a meal and a date | He accepts the meal and remembers the date. | food -2
+> Send him away | He drums outside the gate anyway. | morale -1
+
+@ extra_city_21 city
+: A shopkeeper has locked the lane to stop a rival's cart.
+> Ask both merchants to unload in turn | The lane clears; both claim you chose the other first. | deed justice 1
+> Pay for a second handcart | The goods move and the cart becomes yours. | money -18
+> Ride around | Your horse fits where your reputation does not. | renown -1
+
+@ extra_city_22 city
+: A clerk's ink has run into the tax figures.
+> Have the roll copied from witnesses | It takes all morning and saves the wrong total. | deed justice 1
+> Accept the damaged copy | The district pays twice next month. | money 25
+> Send it back unsigned | The clerk dries it near a lamp and burns a corner. | wait 1
+
+@ extra_city_23 city
+: A well rope snaps in the market.
+> Buy a new rope | The queue returns to arguing about place. | money -12
+> Ask the guild to provide one | They do, and ask for a written thanks. | deed trade 1
+> Use the stable rope | The horses drink from a bucket. | morale -2
+
+@ extra_city_24 city
+: A spice seller says his measure is honest.
+> Weigh it against the public stone | The measure is short by a finger. | deed justice 1
+> Fine him lightly | He pays and blames the stone. | money 8
+> Let buyers decide | They decide to buy elsewhere. | deed trade -1
+
+@ extra_city_25 city
+: A night watch asks for oil for its lamps.
+> Buy the oil | The lane stays lit and the treasurer sighs. | money -10
+> Collect it from shops | They give oil and remember the levy. | morale -2
+> Reduce the watch route | Fewer lamps burn; fewer guards complain. | renown -1
+
+@ extra_city_26 city
+: A mason has found an old drain under a shop.
+> Pay him to clear it | The street dries and one cellar fills. | money -20
+> Order the shopkeeper to clear it | He hires the mason at a worse price. | money 5
+> Cover it again | The smell returns by supper. | morale -3
+
+@ extra_city_27 city
+: A porter says the warehouse tally is wrong.
+> Count the sacks again | One sack is missing and the porter is not. | deed justice 1
+> Trust the warehouse clerk | The ledger balances; the store does not. | goods grain -1
+> Pay the porter for the warning | He leaves with silver and a new job. | money -6, renown 2
+
+@ extra_city_28 city
+: A seller's child is asleep beneath the counter.
+> Leave the family space to close early | The stall shuts; the child wakes at home. | deed honour 1
+> Buy the remaining fruit | The child gets carried, the fruit gets bruised. | money -5, goods fruit 1
+> Send a guard to watch the stall | The guard buys dates and stays. | morale 1
+
+@ extra_city_29 city
+: A petitioner's papers are in the wrong order.
+> Hear the case anyway | The clerk winces; the petitioner speaks clearly. | deed justice 1
+> Send them to the back | The queue shortens, the case does not. | morale -2
+> Ask a scribe to sort them | The scribe finds a missing page. | money -4
+
+@ extra_city_30 city
+: A farrier has no nails left.
+> Send a boy to the smith | He returns with nails and a story about a dog. | money -3
+> Pay for imported nails | The horses are shod before dusk. | money -16
+> Use rope until morning | One mount loses a shoe outside the gate. | men -1
+
+@ extra_camp_1 camp
+: Rain is leaking through the cook tent.
+> Move the fire under a cart | The stew survives; the cart does not. | food 3
+> Issue spare canvas | The cook gets a roof and asks for a second one. | goods cloth -1
+> Eat cold tonight | Nobody complains until the first spoonful. | morale -3
+
+@ extra_camp_2 camp
+: A mule has eaten the corner of a dispatch.
+> Send the courier with the remaining page | The order reaches camp with a bite missing. | deed honour 1
+> Make the clerk copy it again | The mule watches the ink dry. | wait 1
+> Ask the mule what it learned | It has learned nothing and looks pleased. | morale 1
+
+@ extra_camp_3 camp
+: Two tents argue over one cooking pot.
+> Give each half the evening | Both meals are late and equally salty. | morale 2
+> Buy another pot | The quartermaster asks why it has a dent already. | money -6
+> Take the pot for the officers | The officers eat first and hear about it all night. | morale -4
+
+@ extra_camp_4 camp
+: A sentry has found a snake in the grain tent.
+> Move the grain and the snake | The grain stays dry; the snake keeps the tent. | food -1
+> Call the healer | He identifies it, then leaves. | wait 1
+> Let the cat decide | The cat refuses the appointment. | morale 1
+
+@ extra_camp_5 camp
+: A soldier's boot has split at the toe.
+> Issue a spare pair | The boots are a size too small and still welcome. | goods cloth -1
+> Send him to the cobbler | The march waits while the cobbler swears. | wait 1
+> Wrap it with a strip of tent cloth | The boot holds until the next village. | goods cloth -1
+
+@ extra_camp_6 camp
+: The cook says the flour is full of grit.
+> Sift it slowly | Supper is late and better. | food -2, morale 2
+> Buy fresh flour | The baker charges for the sack and the cart. | money -10
+> Serve it as porridge | The men chew thoughtfully. | morale -2
+
+@ extra_camp_7 camp
+: A horse has stolen a ration bag.
+> Take the bag back | The horse bites the quartermaster. | food 1
+> Let it finish | The horse is pleased; the tally is not. | food -2
+> Charge the owner | He says the horse has no purse. | morale -1
+
+@ extra_camp_8 camp
+: The pay chest is short by a few rupees.
+> Count the coins again | The missing money is under the ledger. | money 4
+> Ask the guards | Everyone becomes very alert. | morale -2
+> Borrow from the cook | He lends it at one onion per rupee. | food -1
+
+@ extra_camp_9 camp
+: A feverish soldier asks for water.
+> Send him to the physician | The physician asks why the water is warm. | deed honour 1
+> Move his bed into shade | He sleeps through the next roll call. | wait 1
+> Keep him on duty | The sentry post goes quiet. | men -1
+
+@ extra_camp_10 camp
+: The musicians have no dry reeds.
+> Buy fresh reeds in town | The songs return; so does the bill. | money -4, morale 3
+> Let them sing without instruments | They sing loudly and miss the tune. | morale 2
+> Cancel the music | The quiet is useful for one hour. | morale -2
+
+@ extra_camp_11 camp
+: A new recruit says his mother is ill.
+> Give him leave and pay | He leaves with a full purse and returns late. | money -8, wait 2
+> Send a letter with the courier | He waits by the post tent all day. | renown 1
+> Tell the captain to decide | The captain asks you what you think. | wait 1
+
+@ extra_camp_12 camp
+: The camp dog has delivered puppies beneath a cart.
+> Move the cart gently | The puppies sleep through the meeting. | morale 3
+> Ask the farrier to build a box | He builds one too large. | money -2
+> Keep watch nearby | Nobody sleeps well, including the dog. | morale 1
+
+@ extra_camp_13 camp
+: A cook has hidden onions for tomorrow.
+> Take them for tonight's stew | The cook serves dinner and keeps count. | food 2, morale -1
+> Leave them for breakfast | The men discover restraint is difficult. | food 1
+> Buy onions from the village | The farmer asks what your banner means. | money -3
+
+@ extra_camp_14 camp
+: The night picket hears wheels beyond the firelight.
+> Send a scout | It is a cart carrying turnips. | deed learning 1
+> Wake the whole camp | The turnips arrive to a very large audience. | morale -2
+> Let the cart pass | It leaves a wheel track toward the river. | deed learning 1
+
+@ extra_camp_15 camp
+: The quartermaster found three extra blankets.
+> Give them to the sick | The healthy men complain from cold. | deed honour 1
+> Auction them | The highest bidder is the man who lost them. | money 6
+> Keep them in the store | The store gets warmer. | goods cloth 1
+
+@ extra_camp_16 camp
+: A tent pole broke during the night.
+> Cut a spare spear shaft | The tent stands; the spear is shorter. | men -1
+> Ask the carpenter to mend it | He uses the cook's last good spoon as a wedge. | money -2
+> Sleep under the cart | The cart leaks less than the tent. | morale 1
+
+@ extra_camp_17 camp
+: The camp well tastes of mud.
+> Dig a shallow settling pit | The water clears after an afternoon. | wait 1
+> Buy casks from the trader | The casks arrive full of a different problem. | money -8
+> Boil it before use | The firewood pile shrinks. | food -1
+
+@ extra_camp_18 camp
+: A messenger insists the order is urgent but cannot read it.
+> Find a reader | The reader says it is a request for socks. | deed learning 1
+> Send him straight on | He rides with great purpose and no answer. | renown 1
+> Ask the sender to rewrite it | The sender replies with a second urgent note. | wait 2
+
+@ extra_camp_19 camp
+: A soldier has traded his blanket for a chicken.
+> Return the blanket and buy the chicken | The chicken becomes a camp mascot. | money -2, morale 2
+> Let the bargain stand | He sleeps beside the chicken. | morale 1
+> Take the chicken for the cook | The soldier asks for his blanket back. | food 1, morale -2
+
+@ extra_camp_20 camp
+: A cook asks who ate the last sweet.
+> Blame the officers | The officers deny it with sticky fingers. | morale 2
+> Replace the sweet | The cook accepts the coin and remembers the face. | money -1
+> End the inquiry | The cook puts away the empty plate. | morale -1
+
+@ extra_camp_21 camp
+: Rain is leaking through the cook tent.
+> Move the fire under a cart | The stew survives; the cart does not. | food 3
+> Issue spare canvas | The cook gets a roof and asks for a second one. | goods cloth -1
+> Eat cold tonight | Nobody complains until the first spoonful. | morale -3
+
+@ extra_camp_22 camp
+: A mule has eaten the corner of a dispatch.
+> Send the courier with the remaining page | The order reaches camp with a bite missing. | deed honour 1
+> Make the clerk copy it again | The mule watches the ink dry. | wait 1
+> Ask the mule what it learned | It has learned nothing and looks pleased. | morale 1
+
+@ extra_camp_23 camp
+: Two tents argue over one cooking pot.
+> Give each half the evening | Both meals are late and equally salty. | morale 2
+> Buy another pot | The quartermaster asks why it has a dent already. | money -6
+> Take the pot for the officers | The officers eat first and hear about it all night. | morale -4
+
+@ extra_camp_24 camp
+: A sentry has found a snake in the grain tent.
+> Move the grain and the snake | The grain stays dry; the snake keeps the tent. | food -1
+> Call the healer | He identifies it, then leaves. | wait 1
+> Let the cat decide | The cat refuses the appointment. | morale 1
+
+@ extra_camp_25 camp
+: A soldier's boot has split at the toe.
+> Issue a spare pair | The boots are a size too small and still welcome. | goods cloth -1
+> Send him to the cobbler | The march waits while the cobbler swears. | wait 1
+> Wrap it with a strip of tent cloth | The boot holds until the next village. | goods cloth -1
+
+@ extra_camp_26 camp
+: The cook says the flour is full of grit.
+> Sift it slowly | Supper is late and better. | food -2, morale 2
+> Buy fresh flour | The baker charges for the sack and the cart. | money -10
+> Serve it as porridge | The men chew thoughtfully. | morale -2
+
+@ extra_camp_27 camp
+: A horse has stolen a ration bag.
+> Take the bag back | The horse bites the quartermaster. | food 1
+> Let it finish | The horse is pleased; the tally is not. | food -2
+> Charge the owner | He says the horse has no purse. | morale -1
+
+@ extra_camp_28 camp
+: The pay chest is short by a few rupees.
+> Count the coins again | The missing money is under the ledger. | money 4
+> Ask the guards | Everyone becomes very alert. | morale -2
+> Borrow from the cook | He lends it at one onion per rupee. | food -1
+
+@ extra_camp_29 camp
+: A feverish soldier asks for water.
+> Send him to the physician | The physician asks why the water is warm. | deed honour 1
+> Move his bed into shade | He sleeps through the next roll call. | wait 1
+> Keep him on duty | The sentry post goes quiet. | men -1
+
+@ extra_camp_30 camp
+: The musicians have no dry reeds.
+> Buy fresh reeds in town | The songs return; so does the bill. | money -4, morale 3
+> Let them sing without instruments | They sing loudly and miss the tune. | morale 2
+> Cancel the music | The quiet is useful for one hour. | morale -2
+
