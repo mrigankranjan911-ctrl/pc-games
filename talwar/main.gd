@@ -413,6 +413,11 @@ func pause_campaign() -> void:
 			title())
 
 
+## The street has its own sky and camera, so the map's music goes quieter.
+func streets(on: bool) -> void:
+	tune.volume_db = linear_to_db(maxf(music, 0.0001)) - (16 if on else 9)
+
+
 # --- Battles -----------------------------------------------------------------
 
 func fight(spec: Dictionary, then: Callable) -> void:

@@ -48,6 +48,7 @@ void fragment() {
 var land := "plains"
 var seed_ := 1526
 var place := ""                 ## "village" or "city" puts buildings behind the enemy
+var level := 0.0                ## flat out to here, for a town
 var colours := [Color(0.85, 0.42, 0.06), Color(0.10, 0.30, 0.22)]
 var L: Dictionary
 var grass: ShaderMaterial
@@ -57,8 +58,8 @@ static var grass_level := 2     ## 0 off, 1 light, 2 full
 
 func height(x: float, z: float) -> float:
 	var r := sqrt(x * x + z * z)
-	var h: float = noise.get_noise_2d(x * 1.7, z * 1.7) * L.bumps * smoothstep(-10.0, 30.0, r)
-	var far := smoothstep(66.0, 210.0, r)
+	var h: float = noise.get_noise_2d(x * 1.7, z * 1.7) * L.bumps * (smoothstep(-10.0, 30.0, r) if level == 0.0 else smoothstep(level, level + 25.0, r))
+	var far := smoothstep(66.0 + level, 210.0 + level, r)
 	if far > 0.0:
 		h += (noise.get_noise_2d(x * 0.55 + 300.0, z * 0.55) * 0.5 + 0.5) * float(L.hills) * far * 1.6 + absf(noise.get_noise_2d(x * 1.1, z * 1.1 + 500.0)) * float(L.hills) * 0.5 * far
 	return h
@@ -66,6 +67,8 @@ func height(x: float, z: float) -> float:
 
 func _ready() -> void:
 	L = LANDS[land]
+	if place in ["town", "hamlet"]:
+		level = 104.0 if place == "town" else 42.0
 	noise.seed = seed_
 	noise.frequency = 0.012
 	noise.fractal_octaves = 4
@@ -74,10 +77,13 @@ func _ready() -> void:
 	_light()
 	var mask := _mask()
 	_ground(mask)
-	_grass(mask)
+	if place != "town":
+		_grass(mask)
 	for t in L.trees:
 		_plant(t[0], t[1], rng)
 	_rocks(rng)
+	if level > 0.0:
+		return
 	for team in 2:
 		for i in 5:
 			_banner(Vector3((i - 2) * 9.0, 0, (-27.0 if team == 0 else 27.0)), colours[team])
@@ -156,7 +162,7 @@ func _ground(mask: Texture2D) -> void:
 	m.set_shader_parameter("ground_mask", mask)
 	m.set_shader_parameter("soil", L.soil)
 	m.set_shader_parameter("sod", L.sod)
-	m.set_shader_parameter("amount", maxf(L.grass, 0.6 if land == "mountain" else 0.0))
+	m.set_shader_parameter("amount", maxf(L.grass, 0.6 if land == "mountain" else 0.0) * (1.0 if level == 0.0 else 0.62))
 	m.set_shader_parameter("snow", 1.0 if land == "mountain" else 0.0)
 	mi.material_override = m
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -176,7 +182,7 @@ func _grass(mask: Texture2D) -> void:
 	grass.set_shader_parameter("ground_h", ImageTexture.create_from_image(im))
 	grass.set_shader_parameter("ground_mask", mask)
 	grass.set_shader_parameter("h_span", SPAN)
-	grass.set_shader_parameter("amount", L.grass)
+	grass.set_shader_parameter("amount", L.grass * (0.55 if place == "hamlet" else 1.0))
 	for k in ["tall", "low", "high", "dry"]:
 		grass.set_shader_parameter(k, L[k])
 	var span := 46.0 if grass_level == 2 else 34.0
@@ -213,6 +219,9 @@ func _spread(meshes: Array, n: int, from: float, to: float, small: float, big: f
 		mm.instance_count = ceili(float(n) / meshes.size())
 		mms.append(mm)
 	var centre := Vector2.ZERO
+	if level > 0.0:
+		from = level + 3.0
+		to = maxf(to, level + 95.0)
 	for i in mms.size() * mms[0].instance_count:
 		var p := Vector2.ZERO
 		for attempt in 12:
@@ -221,7 +230,7 @@ func _spread(meshes: Array, n: int, from: float, to: float, small: float, big: f
 			else:
 				p = Vector2.from_angle(rng.randf() * TAU) * sqrt(rng.randf_range(from * from, to * to))
 				centre = p
-			if p.length() > from and not (place != "" and p.y > 20.0 and p.y < 110.0 and absf(p.x) < 75.0):
+			if p.length() > from and not (level == 0.0 and place != "" and p.y > 20.0 and p.y < 110.0 and absf(p.x) < 75.0):
 				break
 		var s := rng.randf_range(small, big)
 		mms[i % mms.size()].set_instance_transform(i / mms.size(), Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s * rng.randf_range(0.9, 1.12), s)), Vector3(p.x, height(p.x, p.y) - sink * s, p.y)))

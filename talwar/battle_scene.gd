@@ -235,7 +235,7 @@ func _physics_process(dt: float) -> void:
 		_sword(me)
 		if me.horse and Input.is_physical_key_pressed(KEY_SHIFT):
 			wish.y = clampf(wish.y, -1.0, 0.45)      # hold him to a trot
-		me.pitch = clampf(tilt + 0.23, -0.6, 0.6)
+		me.pitch = clampf(tilt + 0.23 + _lean(me, dt), -0.8, 0.7)
 		if me.weapon.has("bow"):
 			_aim_bow(me)
 	for i in (3 if not me.alive() and Input.is_physical_key_pressed(KEY_SPACE) else 1):
@@ -248,6 +248,23 @@ func _physics_process(dt: float) -> void:
 		over_for += dt
 		if was < 3.0 and over_for >= 3.0:
 			finish(false)
+
+
+var lean := 0.0
+
+## From the saddle a cut leans down to a man on foot, and up from the ground at a rider.
+func _lean(me: Fighter, dt: float) -> float:
+	var want := 0.0
+	var near: float = me.reach() + 1.6
+	for o in battle.fighters:
+		if o.team == me.team or not o.alive() or o.seat() == me.seat():
+			continue
+		var d := o.pos.distance_to(me.pos)
+		if d < near and absf(me.angle_to(o.pos)) < 1.6:
+			near = d
+			want = atan2(o.seat() - me.seat() - 0.12, maxf(d, 0.9))
+	lean = lerpf(lean, want, 1.0 - exp(-dt * 10.0))
+	return lean
 
 
 ## The arrow goes where the middle of the screen points.
@@ -265,6 +282,8 @@ func _aim_bow(me: Fighter) -> void:
 			to = cam.position + ahead * along
 	var from := me.to_world(Vector3(0.05, 1.52, 0.55)) + Vector3(0, ground, 0)
 	var way := to - from
+	# The eye allows for the arrow's fall up to 30 paces. Further off, aim high.
+	way.y += 4.9 * pow(minf(way.length(), 30.0) / Combat.ARROW_SPEED, 2.0) if near < 60.0 else 0.0
 	battle.aim = way.normalized()
 	me.pitch = clampf(asin(clampf(battle.aim.y, -1.0, 1.0)), -0.8, 0.8)
 

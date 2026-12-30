@@ -109,7 +109,8 @@ func _process(dt: float) -> void:
 	for f in feed.filter(func(x): return x.left <= 0):
 		f.label.queue_free()
 		feed.erase(f)
-	if open or app.busy():
+	foot.visible = street == null
+	if open or app.busy() or street:
 		return
 	var moving: bool = not w.s.path.is_empty() or w.s.get("hunt", -1) >= 0
 	var hold: bool = w.s.get("wait_until", 0.0) > w.s.day
@@ -172,10 +173,12 @@ func say(text: String, big := false) -> void:
 
 
 func _unhandled_key_input(e: InputEvent) -> void:
-	if app.busy() or not e.pressed or e.echo:
+	if app.busy() or not e.pressed or e.echo or (street and not open):
 		return
 	if e.keycode == KEY_ESCAPE:
-		if open and w.s.at == "" and fight.is_empty():
+		if open and street:
+			close()
+		elif open and w.s.at == "" and fight.is_empty():
 			close()
 		elif not open:
 			app.pause_campaign()
@@ -329,13 +332,50 @@ func _sneak(id: String) -> void:
 		_ambush(int(8 + w.men() * 0.3), 1.8, w.realm_culture(w.s.cities[id].realm), "The gate watch", "A guard remembers your face. Then he remembers the price on it.")
 
 
+## Back to wherever you were: the street, or the list of things to do.
 func _city_home(id: String) -> void:
+	if street:
+		close()
+	else:
+		_city_menu(id)
+
+
+var street: TownScene
+
+func _enter(id: String) -> void:
+	close()
+	app.streets(true)
+	street = TownScene.new()
+	street.app = app
+	street.c = self
+	street.w = w
+	street.id = id
+	map.hide()
+	app.add_child(street)
+
+
+func _exit_tree() -> void:
+	if street:
+		street.queue_free()
+
+
+func _leave_street() -> void:
+	if street:
+		street.queue_free()
+		street = null
+		map.show()
+		app.streets(false)
+
+
+func _city_menu(id: String) -> void:
 	var c: Dictionary = World.data.cities[id]
 	var st: Dictionary = w.s.cities[id]
 	var box := _page(c.name, _scene(c.pic), c.text)
 	var home: bool = st.realm == "mine"
 	_note(box, ("Yours, with %d men on the walls." % st.garrison) if home else "Held by %s, with %d men on the walls.%s" % [w.realm_name(st.realm), st.garrison, " It's under siege." if st.siege > 0 else ""])
 	_note(box, w.rumour(id))
+	if street == null:
+		_act(box, "Walk the streets", _enter.bind(id), "Go in on foot. Everything below is also somewhere in the city")
 	var h := _flow(box)
 	_act(h, "Market", _market.bind(id))
 	_act(h, "Armourers and horse dealers", _armoury.bind(id, "weapon"), "Weapons, shields, armour and horses")
@@ -350,6 +390,8 @@ func _city_home(id: String) -> void:
 		_city_home(id))
 	if id == "delhi" and home or w.s.emperor and home:
 		_act(box, "The Peacock Throne", _throne)
+	if street:
+		_act(box, "Back to the street", close)
 	_act(box, "Leave", _go_out)
 
 
@@ -361,6 +403,7 @@ func _digest_quiet() -> void:
 
 
 func _go_out() -> void:
+	_leave_street()
 	var at: Vector2 = w.s.pos
 	for d in [Vector2(0, 9), Vector2(9, 0), Vector2(-9, 0), Vector2(0, -9)]:
 		if World.land_code(at + d) != 0:
@@ -790,6 +833,13 @@ func _ask_lover(id: String, back: Callable) -> void:
 # --- Villages --------------------------------------------------------------
 
 func village(id: String) -> void:
+	if street and w.s.at == id:
+		close()
+	else:
+		village_menu(id)
+
+
+func village_menu(id: String) -> void:
 	var v: Dictionary = World.data.villages[id]
 	var st: Dictionary = w.s.villages[id]
 	w.s.at = id
@@ -804,9 +854,11 @@ func village(id: String) -> void:
 			st.burnt -= 25
 			st.rel += 15
 			w.deed("justice", 2)
-			village(id), "", w.s.goods.get("grain", 0) >= 2)
+			village_menu(id), "", w.s.goods.get("grain", 0) >= 2)
 		_act(box, "Ride on", _go_out)
 		return
+	if street == null:
+		_act(box, "Walk into the village", _enter.bind(id))
 	if st.trouble != "none":
 		_note(box, World.TROUBLE[st.trouble], Kit.ROSE)
 		_act(box, "Help them", _trouble.bind(id))
@@ -819,7 +871,7 @@ func village(id: String) -> void:
 		w.s.money -= take * cost
 		st.men -= take
 		say("%d men join you." % take)
-		village(id), "", n > 0 and w.s.money >= cost and w.men() < w.max_men() and st.rel > -30)
+		village_menu(id), "", n > 0 and w.s.money >= cost and w.men() < w.max_men() and st.rel > -30)
 	var g: String = v.makes
 	var p := roundi(float(World.data.goods[g].price) * 0.66)
 	_act(box, "Buy %s straight from them, %d rupees a load" % [World.data.goods[g].name.to_lower(), p], func():
@@ -827,12 +879,14 @@ func village(id: String) -> void:
 		w.s.goods[g] = w.s.goods.get(g, 0) + 1
 		w.s.paid[g] = p
 		st.sold = [w.s.day, st.get("sold", [0, 0])[1] + 1 if w.s.day - st.get("sold", [-99, 0])[0] < 12 else 1]
-		village(id), "Cheaper than any market, but they only have a few loads", w.s.money >= p and w.load_now() < w.load_max() and (w.s.day - st.get("sold", [-99, 0])[0] > 12 or st.sold[1] < 3))
+		village_menu(id), "Cheaper than any market, but they only have a few loads", w.s.money >= p and w.load_now() < w.load_max() and (w.s.day - st.get("sold", [-99, 0])[0] > 12 or st.sold[1] < 3))
 	_act(box, "Buy food: grain at 11 rupees a load", func():
 		w.s.money -= 11
 		w.s.goods.grain = w.s.goods.get("grain", 0) + 1
-		village(id), "", w.s.money >= 11 and w.load_now() < w.load_max())
+		village_menu(id), "", w.s.money >= 11 and w.load_now() < w.load_max())
 	_act(box, "Burn it and take everything", _burn.bind(id), "They'll fight. Decent people will hear about it")
+	if street:
+		_act(box, "Back to the village", close)
 	_act(box, "Ride on", _go_out)
 
 
@@ -1004,6 +1058,7 @@ func _battle(foes: Array, place: String, title: String) -> void:
 		hero = {sex = w.s.me.sex, gear = _my_gear(), hp = w.s.hp, sword = w.s.skill.sword, turban = World.data.samaj[w.s.me.samaj].colour, name = w.s.me.name},
 	}
 	fight.foes = foes
+	_leave_street()
 	app.fight(spec, _settle)
 
 

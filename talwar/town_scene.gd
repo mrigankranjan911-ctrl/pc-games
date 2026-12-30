@@ -1,0 +1,370 @@
+class_name TownScene
+extends Node3D
+## Walking about in a city or a village: you, the crowd, and the people worth talking to.
+
+var app
+var c: Campaign
+var w: World
+var id := ""
+var town := Town.new()
+var me := Person.new()
+var crowd: Array[Person] = []
+var cam := Camera3D.new()
+var look := 0.0
+var tilt := -0.12
+var vel := Vector3.ZERO
+var near: Person
+var hud := Control.new()
+var layer := CanvasLayer.new()
+var asked := false
+var step_clock := 0.0
+var steps: Array = []
+var foot := AudioStreamPlayer.new()
+var ready_ := false
+var rng := RandomNumberGenerator.new()
+var hut_folk := {}
+var horses: Array[HorseView] = []
+
+const WORK := {fruit = "farm-harvest"}
+const SELLERS := ["Pepper! Straight off the boat!", "Feel that. Go on, feel it. That's muslin.", "Brass! It'll outlive your sons!", "Pots! If it breaks, you were holding it wrong.", "Grain, grain, honest weight!", "Mangoes from Malihabad, sahib!"]
+
+
+func _ready() -> void:
+	rng.seed = hash(id) + int(w.s.day)
+	town.id = id
+	town.seed_ = absi(hash(id)) % 99991
+	if World.data.cities.has(id):
+		var d: Dictionary = World.data.cities[id]
+		town.land = d.land
+		town.size = float(d.people)
+	else:
+		town.is_city = false
+		town.size = 12 + absi(hash(id)) % 7
+		town.land = World.data.cities[World.data.villages[id].city].land
+	add_child(town)
+	add_child(me)
+	var g := w.gear()
+	var o := g.duplicate()
+	o.head = w.s.me.get("head", "f1" if w.s.me.sex == "f" else "m1")
+	var realm := Color("c8262c") if w.my_realm() == "" else w.realm_colour(w.my_realm())
+	me.setup(Gear.look_of(o, w.s.me.sex, realm.to_html(false), 0.3), true)
+	me.position = town.start
+	if town.is_city:
+		_city_folk()
+	else:
+		_village_folk()
+	add_child(cam)
+	cam.fov = 64
+	cam.near = 0.1
+	cam.far = 420
+	cam.current = true
+	add_child(layer)
+	layer.layer = 0
+	layer.add_child(hud)
+	hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud.draw.connect(_draw_hud)
+	for i in 3:
+		steps.append(load("res://assets/sounds/step%d.wav" % i))
+	foot.volume_db = -20
+	add_child(foot)
+	ready_ = true
+	_camera(1.0)
+	grab()
+
+
+func grab() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _exit_tree() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+# --- Who's about ---------------------------------------------------------------
+
+func _culture() -> String:
+	return w.realm_culture(World.data.cities[id if town.is_city else World.data.villages[id].city].realm)
+
+
+func _look(sex: String, coat := "", rich := false) -> Dictionary:
+	var cul := _culture()
+	if rng.randf() < 0.5:
+		cul = "hindustani"
+	if town.is_city and rng.randf() < 0.05:
+		cul = "firangi"
+	var roll := rng.randf()
+	if sex == "f":
+		return {body = "f_ghagra" if rng.randf() < 0.7 else "f_jama", head = ["f1", "f2", "f3"][rng.randi() % 3], hat = "veil", dye = Color(town.pick(Town.CLOTHS)).lightened(rng.randf() * 0.2).to_html(false), dye2 = town.pick(Town.CLOTHS), print = 0.8 if rng.randf() < 0.5 else 0.0}
+	var heads: Array = Gear.FACES_OF[cul]
+	return {body = {jama = "m_jama", kurta = "m_kurta", padded = "m_padded", mail = "m_mail"}[coat if coat != "" else ("jama" if rich or rng.randf() < 0.3 else "kurta")], head = "m4" if rng.randf() < 0.16 else heads[int(roll * 97) % heads.size()],
+		hat = Gear.HATS[Gear.HAT_OF[cul]].model, dye = People.CLOTH[rng.randi() % People.CLOTH.size()], dye2 = town.pick(Town.CLOTHS), print = 0.9 if rich else 0.0}
+
+
+func _add(at: Vector3, yaw: float, look_: Dictionary, idle := "idle-a", sword := false) -> Person:
+	var p := Person.new()
+	add_child(p)
+	p.setup(look_, sword)
+	p.position = at
+	p.rotation.y = yaw
+	p.start(idle)
+	crowd.append(p)
+	return p
+
+
+## Somebody you can talk to.
+func _key(at: Vector3, yaw: float, called: String, look_: Dictionary, talk: Callable, idle := "idle-a", sword := false) -> Person:
+	var p := _add(at, yaw, look_, idle, sword)
+	p.called = called
+	p.talk = talk
+	return p
+
+
+func _city_folk() -> void:
+	var st: Dictionary = w.s.cities[id]
+	var shops := town.shops
+	var realm: String = w.realm_colour(st.realm).to_html(false)
+	# The ones that matter, near the square where you can find them
+	var by := shops.duplicate()
+	by.sort_custom(func(a, b): return absf(a.at.z - town._cross) < absf(b.at.z - town._cross))
+	var trades := [["The grain and cloth merchant", func(): c._market(id), "idle-talking"], ["The armourer", func(): c._armoury(id, "weapon"), "idle-foldarms"], ["The coat and turban maker", func(): c._armoury(id, "coat"), "idle-a"]]
+	for i in trades.size():
+		var s: Dictionary = by[i * 2 % by.size()]
+		_key(s.at - Vector3(sin(s.face), 0, cos(s.face)) * 0.2, s.face, trades[i][0], _look("m", "jama", true), trades[i][1], trades[i][2])
+	var sarai: Vector3 = town.spots.sarai.at
+	_key(sarai + Vector3(-3.0, 0, 3.0), PI, "The horse dealer", _look("m", "jama", true), func(): c._armoury(id, "horse"), "idle-foldarms")
+	for i in 3:
+		var h := HorseView.new()
+		var hk: Dictionary = Gear.HORSES.values()[(i + absi(hash(id))) % 4]
+		h.setup(Horse.new(hk, -0.4 + i * 0.5), realm)
+		add_child(h)
+		h.position = sarai + Vector3(-7.0 - i * 2.6 + (0 if i < 2 else 1.0), 0.02, 5.0 + i * 1.3)
+		town.M.solids.append({at = Vector2(h.position.x, h.position.z), half = Vector2(0.7, 1.0), turn = 0.0, top = 1.8})
+		horses.append(h)
+	_key(Vector3(4.6, 0, -town.half.y + 13.0), -0.6 + PI, "The recruiting officer", _look("m", "mail"), func(): c._hire(id), "idle-foldarms", true)
+	var court: Vector3 = town.spots.court.at
+	_key(court + Vector3(-3.4, 0, 2.0), PI, "The doorkeeper of the court", _look("m", "jama", true), func(): c._court(id), "idle-a", true)
+	if id == "delhi":
+		_key(court + Vector3(3.4, 0, 2.0), PI, "The keeper of the throne", _look("m", "jama", true), c._throne, "idle-a")
+	_key(sarai + Vector3(3.5, 0, 1.0), PI, "The innkeeper", _look("m", "kurta"), _inn, "idle-talking")
+	_key(town.spots.gate.at + Vector3(-3.6, 0, 2.0), 0.4, "The gatekeeper", _look("m", "mail"), _gate_talk, "idle-foldarms", true)
+	var here: Array = w.s.comps.keys().filter(func(k): return w.s.comps[k].city == id and w.s.comps[k].state == "")
+	for i in here.size():
+		var k: Dictionary = World.data.comps[here[i]]
+		_key(sarai + Vector3(-4.0 + i * 2.4, 0, 6.2 + (i % 2) * 1.4), PI + (i - 1) * 0.3, k.name, comp_look(k), c.companion.bind(here[i], id), ["idle-a", "idle-foldarms", "idle-listening"][i % 3], float(k.fight) > 45)
+	for i in 4:       # guards at the gates
+		var at: Vector3 = (town.spots.gate.at if i < 2 else court + Vector3(0, 0, 5.0)) + Vector3(2.9 if i % 2 else -2.9, 0, 0.0)
+		var l := _look("m", "mail")
+		l.dye = realm
+		l.dye2 = realm
+		l.hat = "helmet"
+		_add(at, 0.0 if i < 2 else PI, l, "idle-a", true)
+	# Shopkeepers calling, customers looking
+	for i in shops.size():
+		var s: Dictionary = shops[i]
+		if i % 3 == 0:
+			_add(s.seat, s.face, _look("m"), "sitting-talking" if false else "sit-ground-idle")
+		elif i % 4 == 1:
+			var p := _add(s.at + Vector3(0, 0, rng.randf_range(-0.8, 0.8)), s.face + PI + rng.randf_range(-0.4, 0.4), _look("f" if rng.randf() < 0.45 else "m"), ["idle-talking", "idle-listening", "idle-a"][i % 3])
+			p.called = ""
+	_walkers(22 if town.size > 200 else 15)
+	_add(Vector3(3.8, 0, town._cross + 3.8), 2.4, _look("m"), "drumming")
+	_add(Vector3(5.2, 0, town._cross + 2.6), 2.9, _look("f"), "dance-reach-hip")
+	for i in 3:
+		_add(Vector3(6.8 + i * 0.8, 0, town._cross + 0.2 - i * 0.9), -0.7 - i * 0.2, _look("f" if i == 1 else "m"), "idle-listening")
+
+
+func _walkers(n: int) -> void:
+	for i in n:
+		var way: Array = town.ways[i % town.ways.size()]
+		var t := rng.randf()
+		var sex := "f" if rng.randf() < 0.42 else "m"
+		var p := _add((way[0] as Vector3).lerp(way[1], t), 0.0, _look(sex, "", rng.randf() < 0.3))
+		var side := Vector3(rng.randf_range(-0.9, 0.9), 0, 0) if absf(way[0].x - way[1].x) < 1.0 else Vector3(0, 0, rng.randf_range(-0.9, 0.9))
+		p.line = [way[0] + side, way[1] + side]
+		p.position += side
+		p.there = rng.randf() < 0.5
+		p.pace = rng.randf_range(0.95, 1.45)
+		p.walk_clip = "walk-female" if sex == "f" else ["walk-relaxed", "walk-formal", "walk-relaxed", "walk-large"][i % 4]
+		p.idle_clip = "idle-a"
+
+
+func _village_folk() -> void:
+	var v: Dictionary = World.data.villages[id]
+	var st: Dictionary = w.s.villages[id]
+	var h: Dictionary = town.spots.headman
+	var old := _look("m", "jama")
+	old.head = "m4"
+	_key(h.at, h.face, "%s, the headman" % v.head, old, func(): c.village_menu(id), "idle-a")
+	if st.trouble != "none":
+		_key(town.spots.well.at, town.spots.well.face, "A worried woman at the well", _look("f"), c._trouble.bind(id), "idle-talking")
+	var y: Dictionary = town.spots.young
+	for i in 3:
+		var p := _key(y.at + Vector3(i * 1.1, 0, (i % 2) * 0.8), y.face - i * 0.5, "Young men looking for work" if i == 1 else "", _look("m", "kurta"), func(): c.village_menu(id), ["idle-foldarms", "idle-talking", "idle-listening"][i])
+		if i != 1:
+			p.talk = Callable()
+	_add(town.spots.store.at, town.spots.store.face, _look("m", "kurta"), "farm-harvest")
+	_add(Vector3(-7.4, 0, 2.0), 0.8, _look("m"), "sit-ground-idle")
+	_add(Vector3(-8.0, 0, 3.6), 1.4, _look("m"), "sit-ground-idle")
+	_add(Vector3(11.5, 0, 6.0), 2.0, _look("m", "kurta"), "chop-wood")
+	_add(Vector3(-11.0, 0, -4.0), 2.6, _look("f"), "farm-watering")
+	for i in 3:
+		_add(Vector3(-22.0 + i * 20.0, 0, 38.5), PI, _look("f" if i % 2 else "m", "kurta"), "farm-plantseed")
+	_walkers(9)
+
+
+## How a companion looks in three dimensions.
+func comp_look(k: Dictionary) -> Dictionary:
+	for d in w.comp_men([k.id]):
+		return Gear.look_of(d.gear, k.sex, d.turban, d.roll)
+	return _look(k.sex)
+
+
+# --- Small talk ----------------------------------------------------------------
+
+func _inn() -> void:
+	var box := c._page("The sarai", c._scene("caravanserai", 260), "\"A bed's two rupees, and the bugs are free,\" says the innkeeper. \"They all say they're going to Agra. Nobody ever says why.\"")
+	c._note(box, w.rumour(id))
+	c._act(box, "Rest until morning", func():
+		w.s.path = []
+		w.step(1.0)
+		c._digest_quiet()
+		w.s.hp = 100.0
+		c.close())
+	c._act(box, "Who's in town?", c._people.bind(id))
+	c._act(box, "Back to the street", c.close)
+
+
+func _gate_talk() -> void:
+	var box := c._page("The gate", null, "The gatekeeper has a list, and you're not on it, and it doesn't matter.")
+	c._act(box, "Leave the city", c._go_out)
+	c._act(box, "What should I see here?", func():
+		c._tell("The gatekeeper", null, World.data.cities[id].text, c.close))
+	c._act(box, "Stay a while", c.close)
+
+
+# --- Moving about --------------------------------------------------------------
+
+func busy() -> bool:
+	return c.open or app.screen != null
+
+
+func _input(e: InputEvent) -> void:
+	if busy() or not e is InputEventMouseMotion or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		return
+	look -= e.relative.x * 0.0028 * app.sensitivity
+	tilt = clampf(tilt - e.relative.y * 0.0024 * app.sensitivity, -0.9, 0.5)
+
+
+func _unhandled_input(e: InputEvent) -> void:
+	if busy() or not visible:
+		return
+	if e.is_action_pressed("ui_cancel"):
+		app.pause_campaign()
+		get_viewport().set_input_as_handled()
+	elif e is InputEventKey and e.pressed and not e.echo:
+		match e.physical_keycode:
+			KEY_E, KEY_ENTER:
+				if near:
+					speak(near)
+			KEY_TAB:
+				c._city_menu(id) if town.is_city else c.village_menu(id)
+			KEY_L:
+				c._go_out()
+
+
+func speak(p: Person) -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	app.click()
+	p.talk.call()
+
+
+func _process(dt: float) -> void:
+	if not ready_ or not visible:
+		return
+	dt = minf(dt, 0.05)
+	var stop := busy()
+	if stop:
+		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		asked = true
+	elif asked:
+		asked = false
+		grab()
+	var wish := Vector2.ZERO
+	if not stop:
+		wish = Vector2(float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A)), float(Input.is_physical_key_pressed(KEY_W)) - float(Input.is_physical_key_pressed(KEY_S)))
+	walk(wish, Input.is_physical_key_pressed(KEY_SHIFT), dt)
+	near = null
+	var best := 3.4
+	for p in crowd:
+		p.live(dt, me.position)
+		var d := p.position.distance_to(me.position)
+		if p.talk.is_valid() and d < best:
+			best = d
+			near = p
+		if d < 0.62 and d > 0.01 and p.position.y < 0.3:
+			me.position += (me.position - p.position).normalized() * (0.62 - d)
+	for h in horses:
+		h.sync(dt)
+	_camera(dt)
+	hud.queue_redraw()
+
+
+func walk(wish: Vector2, run: bool, dt: float) -> void:
+	var ahead := Vector3(sin(look), 0, cos(look))
+	var right := Vector3(-cos(look), 0, sin(look))
+	var want := (ahead * wish.y + right * wish.x).limit_length(1.0) * (5.2 if run else 2.6)
+	vel = vel.lerp(want, 1.0 - exp(-dt * 9.0))
+	me.position = town.keep_out(me.position + vel * dt, 0.34)
+	me.position.y = 0.0 if town.is_city else maxf(town.field.height(me.position.x, me.position.z), 0.0)
+	var v := vel.length()
+	if v > 0.4:
+		me.rotation.y = lerp_angle(me.rotation.y, atan2(vel.x, vel.z), 1.0 - exp(-dt * 11.0))
+	if v < 0.35:
+		me.play("idle-a")
+	elif v < 3.4:
+		me.play("f/walk", v / 1.45)
+	else:
+		me.play("f/jog", v / 4.0)
+	step_clock += v * dt
+	if step_clock > (0.85 if v < 3.4 else 1.4):
+		step_clock = 0.0
+		foot.stream = steps.pick_random()
+		foot.pitch_scale = randf_range(0.9, 1.1)
+		foot.play()
+
+
+func _camera(dt: float) -> void:
+	var ahead := Vector3(sin(look) * cos(tilt), sin(tilt), cos(look) * cos(tilt))
+	var side := Vector3(-cos(look), 0, sin(look))
+	var head := me.position + Vector3(0, 1.62, 0)
+	var at := head + side * 0.42 - ahead * 3.0 + Vector3(0, 0.22, 0)
+	at.y = maxf(at.y, 0.25)
+	at = head.lerp(at, town.clear_way(head, at))
+	cam.position = cam.position.lerp(at, 1.0 - exp(-dt * 18.0))
+	cam.look_at(cam.position + ahead)
+	me.visible = cam.position.distance_to(head) > 0.7
+
+
+func _draw_hud() -> void:
+	if busy():
+		return
+	var font: Font = Kit.semi
+	var s := hud.size
+	var line := func(at: Vector2, text: String, px: int, colour: Color, wide := -1.0) -> void:
+		var al := HORIZONTAL_ALIGNMENT_CENTER if wide > 0.0 else HORIZONTAL_ALIGNMENT_LEFT
+		hud.draw_string_outline(font, at, text, al, wide, px, 6, Color(0, 0, 0, 0.7))
+		hud.draw_string(font, at, text, al, wide, px, colour)
+	for p in crowd:
+		if p.called == "" or p.position.distance_to(me.position) > 13.0:
+			continue
+		var at := p.position + Vector3(0, 2.15, 0)
+		if cam.is_position_behind(at):
+			continue
+		var q := cam.unproject_position(at)
+		var on := p == near
+		line.call(q - Vector2(160, 0), p.called, 17 if on else 14, Color(0.98, 0.80, 0.38) if on else Color(1, 0.95, 0.85, 0.8), 320.0)
+	if near:
+		line.call(Vector2(0, s.y * 0.80), "E   Talk to %s" % (near.called[0].to_lower() + near.called.substr(1) if near.called.begins_with("The ") or near.called.begins_with("A ") or near.called.begins_with("Young") else near.called.split(",")[0]), 21, Color(1, 0.95, 0.85), s.x)
+	line.call(Vector2(24, s.y - 24), "WASD walk    Shift run    E talk    Tab everything in one list    L leave    Esc pause", 14, Color(1, 0.95, 0.85, 0.85))

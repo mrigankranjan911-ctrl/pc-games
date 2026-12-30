@@ -1491,24 +1491,29 @@ func loot(foes: Array) -> Array:
 ## What the player's side sends in: one entry for each man, best first.
 func my_line(cap_ := 60) -> Array:
 	var out: Array = []
-	for id in with_me():
-		if s.comps[id].hurt <= 0.0:
-			var c: Dictionary = data.comps[id]
-			var f := float(c.fight) / 100.0
-			if f >= 0.3:
-				var cul: String = realm_culture(data.cities[c.city].realm) if c.samaj != "firangis" else "firangi"
-				var g := Gear.outfit(cul, 3 if f > 0.75 else (2 if f > 0.55 else 1), fmod(absf(hash(id)) * 0.00001, 1.0))
-				if c.sex == "f":
-					g.merge({hat = "veil" if f < 0.6 else "afghan", head = ["f1", "f2", "f3"][hash(id) % 3]}, true)
-				if int(c.age) >= 50 and c.sex == "m":
-					g.head = "m4"
-				out.append({name = c.name, comp = id, sex = c.sex, skill = f * 0.95, turban = data.samaj[c.samaj].colour, gear = g, roll = fmod(absf(hash(id)) * 0.00013, 1.0)})
+	out.append_array(comp_men(with_me().filter(func(id): return s.comps[id].hurt <= 0.0 and float(data.comps[id].fight) >= 30)))
 	for i in s.troops.size():
 		var t: Dictionary = s.troops[i]
 		for n in t.n - t.hurt:
 			if out.size() >= cap_:
 				return out
 			out.append(soldier(t.c, t.t, i))
+	return out
+
+
+## Companions as fighters, with what they wear.
+func comp_men(ids: Array) -> Array:
+	var out: Array = []
+	for id: String in ids:
+		var c: Dictionary = data.comps[id]
+		var f := float(c.fight) / 100.0
+		var cul: String = realm_culture(data.cities[c.city].realm) if c.samaj != "firangis" else "firangi"
+		var g := Gear.outfit(cul, 3 if f > 0.75 else (2 if f > 0.55 else 1), fmod(absf(hash(id)) * 0.00001, 1.0))
+		if c.sex == "f":
+			g.merge({hat = "veil" if f < 0.6 else "afghan", head = ["f1", "f2", "f3"][hash(id) % 3]}, true)
+		if int(c.age) >= 50 and c.sex == "m":
+			g.head = "m4"
+		out.append({name = c.name, comp = id, sex = c.sex, skill = f * 0.95, turban = data.samaj[c.samaj].colour, gear = g, roll = fmod(absf(hash(id)) * 0.00013, 1.0)})
 	return out
 
 
