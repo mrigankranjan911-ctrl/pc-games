@@ -339,7 +339,8 @@ func current() -> Dictionary:
 			out.sure = pl.named
 		out.merge({"title": fill(q.dyn.title, q), "text": fill(q.dyn.text, q), "img": q.dyn.img})
 		for o in q.dyn.opts:
-			out.opts.append({"t": fill(o.t, q), "tip": fill(o.get("tip", ""), q), "chance": o.get("chance", -1), "die": o.get("chance_die", -1.0), "ok": g.S.gold >= o.get("need", 0)})
+			out.opts.append({"t": fill(o.t, q), "tip": fill(o.get("tip", ""), q), "chance": o.get("chance", -1), "die": o.get("chance_die", -1.0), "cost": o.get("need", 0), "ok": g.S.gold >= o.get("need", 0)})
+		_credit(out.opts)
 		return out
 	var e: Dictionary = Data.events[q.ev]
 	out.merge({"title": fill(e.title, q), "text": fill(e.text, q), "img": e.img, "cat": e.cat, "who": ""})
@@ -348,8 +349,19 @@ func current() -> Dictionary:
 	for i in e.opts.size():
 		var o: Dictionary = e.opts[i]
 		if not o["if"].all(func(c): return test(c)): continue
-		out.opts.append({"i": i, "t": fill(o.t, q), "by": g.S.office.get(o.by, "") if o.by != "" else "", "tip": hint(o.ok[1], q) if o.sk == "" else "%s against %d" % [Sim.SKILL_NAME[o.sk], o.d], "chance": chance(o) if o.sk != "" else -1, "die": -1.0, "ok": g.S.gold >= need_gold(o.ok[1])})
+		out.opts.append({"i": i, "t": fill(o.t, q), "by": g.S.office.get(o.by, "") if o.by != "" else "", "tip": hint(o.ok[1], q) if o.sk == "" else "%s against %d" % [Sim.SKILL_NAME[o.sk], o.d], "chance": chance(o) if o.sk != "" else -1, "die": -1.0, "cost": need_gold(o.ok[1]), "ok": g.S.gold >= need_gold(o.ok[1])})
+	_credit(out.opts)
 	return out
+
+
+## Somebody always lends to a king: when he can't pay for anything on the card, the cheapest choice is open on credit.
+func _credit(opts: Array) -> void:
+	if opts.is_empty() or opts.any(func(o): return o.ok): return
+	var least: Dictionary = opts[0]
+	for o in opts:
+		if o.cost < least.cost: least = o
+	least.ok = true
+	least.tip = ("You'll borrow the money. " + least.tip).strip_edges()
 
 
 ## Take an option. Gives back what happened.
@@ -358,6 +370,10 @@ func choose(n: int) -> Dictionary:
 	var q: Dictionary = g.S.queue.pop_front()
 	g.S.cards += 1
 	var before := snap()
+	var short: float = card.opts[n].cost - g.S.gold
+	if short > 0:
+		g.S.debt += short
+		g.S.gold += short
 	if q.has("dyn"):
 		var t := g.act(q.dyn.opts[n].act)
 		return {"text": fill(t, q), "changes": diff(before), "won": true}

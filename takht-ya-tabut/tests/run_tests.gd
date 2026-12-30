@@ -72,6 +72,9 @@ func check_every_choice() -> void:
 				var card := g.ev.current()
 				for t in [card.title, card.text, g.ev.fill(e.opts[n][branch][0], q)]:
 					check(left.search(t) == null, "%s leaves a gap in: %s" % [id, t.left(80)])
+				g.S.gold = 0.0
+				check(g.ev.current().opts.any(func(o): return o.ok), "%s: a beggar can still choose" % id)
+				g.S.gold = 300.0
 				g.S.queue.clear()
 				g.ev.apply(e.opts[n][branch][1], q, e.title)
 
