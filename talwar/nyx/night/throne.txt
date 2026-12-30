@@ -1,0 +1,285 @@
+# id|moment|scene in talks.txt format
+@ throne_dara_useful useful
+: Your men kept the ford open and your account names the dead. My father will hear the report; the court will hear who did the work.
+> [learned] Let the record speak. | Keep it legible. The court has enough mysteries. | renown 4
+> [boast] The road is mine. | Roads remember feet, not banners. | renown -2
+
+@ throne_dara_dangerous dangerous
+: Your banners gather faster than your letters. I would rather speak before the two become one problem.
+> [honest] I want a place in the settlement. | Then tell me what you will defend when it costs you. | like 4
+> [hard] Send the imperial army. | I may. First I want to know if this is a request. | like -3
+
+@ throne_dara_equal equal
+: We have both buried men for a throne that belongs to my father. Sit. Tell me what peace would cost in grain and names.
+> [peace] Let the princes stand down. | I will ask. You must make it possible. | deed peace 2
+> [boast] Give me the throne. | You have mistaken a chair for a kingdom. | like -4
+
+@ throne_shuja_useful useful
+: You kept the eastern road open and did not eat the seed rice. I have heard worse reports from governors in finer robes.
+> [coin] Pay the men on time. | Sensible. My treasurer will dislike you. | money 80
+> [boast] I did more than your officers. | Perhaps. Do not say so where they can hear. | like -2
+
+@ throne_shuja_dangerous dangerous
+: A strong captain is welcome at supper. A strong captain writing to Agra is a guest with one foot outside.
+> [honest] I write to whoever answers. | Then write to me first. I am less patient than my cooks. | like 3
+> [leave] I owe no prince a letter. | Everyone owes somebody a letter. Usually the postman. | like -2
+
+@ throne_shuja_equal equal
+: You hold the crossings and I have the boats. We can count each other's men or eat before supper goes cold.
+> [trade] Put crossings in a treaty. | Done, if your riders stop charging my ferrymen twice. | deed peace 1
+> [boast] I can take the boats. | Try. The river has swallowed better plans. | like -3
+
+@ throne_aurangzeb_useful useful
+: Your men marched on half rations and your report names the dead. Keep discipline. Leave praise to men who need it.
+> [hard] Give me the next command. | I will give you a task. Command is earned in the result. | like 3
+> [flatter] Your judgment is unmatched. | I did not ask for a mirror. | like -3
+
+@ throne_aurangzeb_dangerous dangerous
+: You have won twice and recruited after each victory. Patterns can be interrupted.
+> [honest] I am not marching against you. | Then you understand why I asked. Keep your word where men can see. | like 3
+> [brave] Try to stop me. | I am trying to understand you. That is cheaper. | like -4
+
+@ throne_aurangzeb_equal equal
+: I will not call you brother. I will hear terms that can be carried by men who must live with them.
+> [justice] No reprisals on towns. | Put it in the agreement and name the officer enforcing it. | deed justice 2
+> [boast] You will kneel. | Then this meeting saved us no time. | like -4
+
+@ throne_murad_useful useful
+: You ride well and your fellows followed you into the dust. Next time ride where I can see you.
+> [brave] I will take the front. | That is where I am. We shall see who arrives first. | deed battle 1
+> [honest] I prefer a plan. | Plans are welcome. They should also move. | like 2
+
+@ throne_murad_dangerous dangerous
+: They say you have more men than yesterday. Bring them here and we'll settle if they are yours or merely hungry.
+> [tease] Hungry men are still men. | Yes, and louder. | like 2
+> [hard] I will not be summoned. | Then do not come. I have other roads. | like -3
+
+@ throne_murad_equal equal
+: You have a crown's worth of allies. I have a crown and a horse. Let us see which gets tired first.
+> [honest] Neither needs another battle. | I need one fewer enemy. Start there. | deed peace 1
+> [boast] Your crown is borrowed. | Every crown is borrowed until the next man takes it. | like 1
+
+@ shahjahan_1 audience
+: The fever has slowed my hand. It has not made my sons subtle. Tell me what you saw, not what you want me to believe.
+> [honest] The armies are moving. | I know. Which road will they use? | like 3
+> [flatter] Your sons will obey. | Then you have not met my sons. | like -2
+
+@ shahjahan_2 audience
+: Dara has the court, Aurangzeb the Deccan, Shuja Bengal, Murad Gujarat. Which one has the right?
+> [learned] The one who can keep the realm. | Useful. Every victor says so. | like 2
+> [faith] Blood decides. | Blood makes a claim. It does not collect revenue. | like 2
+
+@ shahjahan_3 audience
+: The physicians want me quiet. The princes want me silent. Neither has persuaded me.
+> [kind] Rest, Padshah. | I will rest when the empire stops trying to inherit me alive. | like 3
+> [hard] Name the successor. | A name will not stop an army. A settlement might. | like 1
+
+@ jahanara_household politics
+: The zenana hears dispatches before the council admits they exist. You want the throne; tell me what you will do for the people who keep it running.
+> [honest] I will put terms in writing. | Good. Paper survives a change of mood. | like 3
+> [boast] I will reward my friends. | Choose friends who can read accounts. | like 1
+
+@ jahanara_allies politics
+: I can put a word beside your name. I cannot keep the nobles there. Who will pay for your promise?
+> [honest] I will put terms in writing. | Good. Paper survives a change of mood. | like 3
+> [boast] I will reward my friends. | Choose friends who can read accounts. | like 1
+
+@ jahanara_succession politics
+: My father is ill, not absent. Do not ask me to pretend that difference is small.
+> [honest] I will put terms in writing. | Good. Paper survives a change of mood. | like 3
+> [boast] I will reward my friends. | Choose friends who can read accounts. | like 1
+
+@ roshanara_letters politics
+: You bring a sealed letter and expect me to admire the seal. Who wrote it, and who benefits if I believe it?
+> [honest] I will put terms in writing. | Good. Paper survives a change of mood. | like 3
+> [boast] I will reward my friends. | Choose friends who can read accounts. | like 1
+
+@ roshanara_price politics
+: A court runs on gifts, debts and people who remember both. Which debt will you carry into the next reign?
+> [honest] I will put terms in writing. | Good. Paper survives a change of mood. | like 3
+> [boast] I will reward my friends. | Choose friends who can read accounts. | like 1
+
+@ roshanara_loyalty politics
+: Do not offer loyalty as if it were a jewel. Show me what you do when the room empties.
+> [honest] I will put terms in writing. | Good. Paper survives a change of mood. | like 3
+> [boast] I will reward my friends. | Choose friends who can read accounts. | like 1
+
+@ coronation coronation
+: The khutba names the sovereign. Mint masters wait for orders; nobles watch the doors, and your oldest companion checks the horses.
+> [honour] Read the name plainly and strike the coins. | The prayer is heard. Silver bears the new name by morning. Several great houses stay away. | renown 8, deed fame 2
+> [coin] Delay the mint until the provinces answer. | The court calls it caution. The bazaars call it uncertainty. | money -120, like 2
+> [hard] Close the doors and compel attendance. | The hall fills. The empty places are counted anyway. | renown 3, deed cruelty 1
+
+@ petition_01 city
+: Canal repairs leave two fields dry.
+> Repair from the treasury | The chest is lighter; next harvest may be better. | money -120, deed justice 1
+> Leave it to the district officer | His report is neat. The channel stays dry. | samaj jats -3
+
+@ petition_02 city
+: A widow asks that her husband's debt not pass to her sons.
+> Hear the account in public | The lender loses face and part of the claim. | renown 3, deed justice 2
+> Enforce the bond | The household sells its ox and settles the account. | deed cruelty 1
+
+@ petition_03 city
+: A fort captain asks for garrison arrears.
+> Pay the arrears | The men stay at their posts. The treasury notices. | money -180, morale 5
+> Promise payment after harvest | The captain accepts. His soldiers do not all believe him. | morale -4
+
+@ petition_04 city
+: A merchant asks for a toll exemption.
+> Grant it for one season | Caravans return; local toll keepers lose income. | deed trade 1, money -20
+> Keep the toll | The treasury holds steady; traffic takes another road. | money 30
+
+@ petition_05 city
+: Two villages dispute a tank.
+> Send surveyors | The boundary is marked. Both villages dislike the line. | money -40, deed justice 1
+> Divide water by week | Both agree to the schedule and watch the clock. | morale 2
+
+@ petition_06 city
+: A noble's men seize a potter's kiln.
+> Order restitution | The noble pays; his friends call it an insult. | renown 4, deed justice 2
+> Avoid a public quarrel | The kiln stays silent and the noble stays close. | samaj artisans -4
+
+@ petition_07 city
+: A city gate needs timber before monsoon.
+> Buy timber now | The price is high. The gate holds through the rain. | money -90, deed fame 1
+> Wait for cheaper timber | The price falls. The first storm finds the weak hinge. | money 20
+
+@ petition_08 city
+: A grain dealer hides sacks during a shortage.
+> Seize and sell at a fixed price | The queue moves; the dealer pays a fine. | goods grain 2, deed justice 1
+> Negotiate a release | Grain returns slowly, at a price the poor cannot meet. | money 60
+
+@ petition_09 city
+: A temple and a mosque claim the same lane.
+> Hear both witnesses | The lane stays open; both committees dislike the ruling. | renown 2, deed justice 1
+> Let the local judge decide | The judge rules quickly. The losing side remembers. | morale -2
+
+@ petition_10 city
+: An envoy asks safe conduct for a rival's messenger.
+> Grant the pass | Your allies grumble; the letter arrives. | deed peace 2, renown -1
+> Keep the messenger under guard | The letter arrives late and the envoy leaves early. | money -25
+
+@ petition_11 city
+: A cavalry troop wants remounts.
+> Buy new horses | The stable is full and the accounts are not. | money -200, men 4
+> Use the old mounts | Two riders fall behind on the march. | men -2
+
+@ petition_12 city
+: A clerk reports a forged seal in the revenue office.
+> Audit the office | The ledgers open. So do old grudges. | money -35, deed justice 1
+> Transfer the clerk | The seal remains in use under a new hand. | deed lies 1
+
+@ petition_13 city
+: A village asks for seed after locusts.
+> Send seed grain | Fields are planted; the army eats less this week. | food -20, deed honour 1
+> Offer a loan | Seed goes out with interest attached. | money 30
+
+@ petition_14 city
+: The city watch asks for night wages.
+> Pay them | Lamps stay lit and the treasury shrinks. | money -60, morale 3
+> Reduce patrols | The streets are quiet on paper. | deed cruelty 1
+
+@ petition_15 city
+: A court poet asks for advance payment.
+> Pay half now | He writes the verse. The treasurer complains in rhyme. | money -25, renown 2
+> Ask for the poem first | He leaves with the draft and no promise to return. | renown -2
+
+@ petition_16 city
+: A bridge toll doubled without an order.
+> Remove the excess toll | Travelers cheer; the toll keeper's patron is displeased. | deed justice 2, money -15
+> Keep the increase for the crown | Revenue rises; carts avoid the bridge. | money 40
+
+@ petition_17 city
+: A physician asks for port medicine.
+> Send a guarded shipment | The apothecary opens a second room. | money -70, deed honour 1
+> Buy one costly dose | One patient is treated. Others wait. | money -20
+
+@ petition_18 city
+: A frontier chief offers hostages for a truce.
+> Accept with terms | The border quiets; families are divided. | deed peace 2, renown 2
+> Refuse the exchange | Officers applaud. Raids resume before winter. | morale -3
+
+@ petition_19 city
+: Masons ask to set their own rates.
+> Allow a season's trial | Work improves; the court loses its usual bargain. | money -45, deed trade 1
+> Fix rates from court | Costs stay low; skilled masons take other work. | deed cruelty 1
+
+@ petition_20 city
+: A tax farmer missed the payment date.
+> Extend the term | He pays part now and keeps his post. | money 75, like 2
+> Take his estate | The treasury gains land; tenants lose tools. | money 120, deed cruelty 1
+
+@ petition_21 city
+: A caravan reports bandits by the pass.
+> Send scouts | The road is safer after a costly week. | men -1, deed battle 1
+> Offer pardon for surrender | Some disarm. Others ride away with horses. | renown 2
+
+@ petition_22 city
+: A judge asks to move after threats.
+> Give him an escort | The court keeps its judge and loses two guards. | men -2, deed justice 1
+> Move the case elsewhere | Threats stop. The case slows to a crawl. | deed lies 1
+
+@ petition_23 city
+: A captain asks leave to bury his mother.
+> Grant leave | The company waits; he returns with a new sword belt. | wait 3, morale 3
+> Refuse until campaign's end | He stays in rank and stops speaking at supper. | morale -5
+
+@ petition_24 city
+: A port officer wants a share of seized cargo.
+> Dismiss and audit him | Books are cleaner. Port runs slower for a month. | money -30, deed justice 2
+> Take the share for the crown | The cargo pays twice; the officer learns the method. | money 80, deed lies 1
+
+@ petition_25 city
+: A district reports fever among workers.
+> Send physicians and rice | The works lose a week; the sick get beds. | wait 5, food -12, deed honour 1
+> Keep the works moving | The road opens sooner. Fewer hands return to it. | men -3, deed cruelty 1
+
+@ slipping_01 warning
+: Pay for soldiers slips two weeks. The cooks begin accepting promises as wages.
+
+@ slipping_02 warning
+: Your orders arrive with the seal intact and the wrong men obeying them.
+
+@ slipping_03 warning
+: A governor sends a gift with no letter. His riders leave by the north gate.
+
+@ slipping_04 warning
+: The Friday khutba uses your title, but the caller leaves out your name.
+
+@ slipping_05 warning
+: New coins come back from the bazaar shaved at the edge.
+
+@ slipping_06 warning
+: Three nobles attend court together and ask the same question in the same words.
+
+@ slipping_07 warning
+: Your oldest companion asks where the spare horses are kept.
+
+@ slipping_08 warning
+: The river boats stop carrying your dispatches after dusk.
+
+@ slipping_09 warning
+: A provincial tax roll lists your officers under expenses.
+
+@ slipping_10 warning
+: Your son asks which road leads out of the capital.
+
+@ end_01 ending
+: The nobles withdraw their banners. You leave the throne by the river gate with two horses and a list of names.
+
+@ end_02 ending
+: The army refuses to march. You trade the seal for safe conduct and learn how far a promise travels.
+
+@ end_03 ending
+: A rival enters the capital before dawn. The court opens the treasury and closes its doors behind you.
+
+@ end_04 ending
+: You abdicate to stop a siege. The khutba changes at noon; your old title survives in one clerk's ledger.
+
+@ end_05 ending
+: The provinces split their allegiance. You keep the palace and lose the roads that feed it.
+
+@ end_06 ending
+: Your own council removes you. They call it a regency until the new coins arrive.
+
