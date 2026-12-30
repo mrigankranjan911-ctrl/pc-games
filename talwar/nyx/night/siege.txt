@@ -1,0 +1,121 @@
+# moment|line
+parley|The wall captain asks whose seal guarantees safe passage.
+parley|We will open the gate for a signed order and a counted list.
+parley|Your herald can come close enough to be heard, not close enough to be clever.
+parley|The garrison wants terms before the grain runs out.
+parley|Send your clerk. Mine has the keys and a very long memory.
+parley|The guns are quiet. I would like to keep them that way.
+parley|You may speak from the dry ditch. The wet one is ours.
+parley|Name the hostage and the hour. Then we can discuss the gate.
+parley|I have one cannon left and no wish to fire it at a market.
+parley|Your terms must include the water carriers.
+parley|Do not call it surrender until you have counted the families.
+parley|We can talk now, or let the cooks decide tomorrow.
+insult|Your siege tower leans like a tax collector after lunch.
+insult|The wall has heard better threats from a cracked drum.
+insult|Your cannon crew aims as if the target owes them money.
+insult|You brought ladders. We brought a mason who can count.
+insult|The moat is deeper than your map and shallower than your patience.
+insult|The garrison's cook asks if your army eats this badly by choice.
+insult|Your banner is bright. It is also on the wrong side of the ditch.
+insult|My nephew could breach that wall. He is six and uses a spoon.
+insult|The gate will open when your horses learn to knock.
+insult|You have many men. We have shade and a working well.
+insult|The stones are old. They have outlasted more polished speeches.
+insult|Your herald should ask for a stool. He seems tired.
+offer|Lay down arms; families keep their houses and shops.
+offer|The gate opens at dawn; officers keep their swords, soldiers their pay.
+offer|Give us the keys, hostages for the garrison, and no looting after entry.
+offer|The treasury stays sealed. The governor leaves under escort.
+offer|Your men may depart with what they can carry, not the city stores.
+offer|We guarantee worship and market days if the gates open today.
+offer|The defenders keep their lands if they swear the new oath.
+offer|Hand over the cannon and the tax rolls; the town keeps its wells.
+offer|We ask for one day's grain and the surrender of the outer tower.
+offer|The garrison is disarmed; the town watch remains under its own captain.
+offer|Open the north gate and the wounded leave first.
+offer|The terms expire at sunset. After that, we negotiate with the walls.
+hunger|The flour is cut with millet husks. The miller insists it improves the taste.
+hunger|A pot of lentils is now a public matter. The cook has appointed witnesses.
+hunger|We have water, though the well rope is beginning to fray.
+hunger|The horses have eaten the straw mats. They have opinions about the walls.
+hunger|Two families split one loaf and argue over who gets the crust.
+hunger|The garrison captain has stopped asking for fresh bread in his letters.
+hunger|The last onions are guarded by a boy with a stick and no fear.
+hunger|There is salt left. Nobody remembers where the fish went.
+hunger|We boil rice water and call it broth. The children know the difference.
+hunger|The baker's oven is cold; the stones are warm from the afternoon sun.
+hunger|Men trade buttons for dried dates. One button is not worth a date.
+hunger|The granary count is posted. People gather to read it twice.
+ram|The ram strikes the gate. The beam answers with a crack and a shower of dust.
+ram|Your carpenters brace the ram with wet hides and swear at the knots.
+ram|A drum keeps time for the push; the men inside the gate keep a different count.
+ram|The ram's wheels sink in the lane mud. The oxen refuse to help.
+ram|One hinge bends. The defenders pour sand where the fire might catch.
+ram|The crew backs away to reset the beam. A boy carries water through the gap.
+ram|The gate holds. The ram has lost a wheel and most of its dignity.
+ram|A fresh rope snaps at the first pull; the engineer requests better hemp.
+ram|The ram reaches the gate under shields, then stops at a hidden ditch.
+ram|A stone rolls from the arch. The wall captain sends a mason to inspect it.
+ram|The striking beam is patched with a cart axle. The cart owner watches.
+ram|By evening the gate is bruised, not open. The men still have hands.
+breach|The wall opens near the drain. Dust pours into the lane before any soldier does.
+breach|A section falls inward. The first men through meet a barricade and a woman with a bucket.
+breach|The breach is narrow; shields scrape brick and the line bunches.
+breach|The defenders retreat to a second wall built from doors and stubbornness.
+breach|A signal flag rises, but the dust hides which side raised it.
+breach|Your men reach the opening and find a cellar under the rubble.
+breach|A banner appears above the gap. It belongs to the defenders.
+breach|The breach gives a view of kitchens, courtyards, and people moving away.
+breach|A ladder catches in the stones. The next one is carried by hand.
+breach|The wall breaks beside a water channel; the ground turns slick.
+breach|The first charge stops at a cart laid across the street.
+breach|A trumpet calls the advance, then calls it back to keep order.
+street|The lane is blocked by a cart of clay pots. Nobody wants to be the first to move it.
+street|A barber closes his shutters and keeps shaving the men who came early.
+street|Children carry water past both lines and refuse to say which side sent them.
+street|A spice seller has marked every sack with his own name.
+street|The street smells of wet plaster, hot ghee, and horses.
+street|A household opens a side door for the wounded and asks no questions.
+street|The market bell rings once; half the shops close, half pretend not to hear.
+street|A dog sleeps beneath a shield pile and wakes only for lunch.
+street|A clerk tries to keep a tax list dry while the roof leaks onto it.
+street|A handcart blocks the alley. Its owner is looking for the missing wheel.
+street|The street has one clear path, and a goat is standing across it.
+street|The city watch asks both armies to stop breaking its lamps.
+yield|The captain sends out the keys and asks that the wells be left untouched.
+yield|The gate opens slowly. The defenders keep their eyes on the officers.
+yield|A white cloth appears above the wall. The archers lower their bows one at a time.
+yield|The garrison lays down arms in the square; the town watch keeps its staffs.
+yield|The governor asks to leave with his household and two trunks.
+yield|The defenders surrender the tower but ask to bury their dead first.
+yield|The town gives up the cannon and keeps the market bell.
+yield|A clerk carries the seal out wrapped in a clean cloth.
+yield|The soldiers stack their weapons by company, not in a heap.
+yield|The gate is open. Nobody cheers until the terms are read aloud.
+yield|The captain yields the keys and asks who will pay the night guards.
+yield|The last archers come down. They ask where the water is.
+sack|The shops are shut; the courtyard is full of people counting what remains.
+sack|Smoke hangs over the lane. The grain store is intact, by luck and a stubborn lock.
+sack|The market square is quiet except for the sweepers and a loose mule.
+sack|A family returns to find its roof standing and its door gone.
+sack|The city smells of ash, lime, and the stew someone has managed to cook.
+sack|The clerks gather scattered papers before the rain reaches them.
+sack|A bronze bowl sits alone in the road. Nobody claims it.
+sack|The well is crowded; people take turns and argue over the rope.
+sack|The smith opens his forge. His first customer asks for a hinge.
+sack|The gate is guarded. Inside, every household has begun a new count.
+sack|The streets are passable after the carts are moved.
+sack|A child asks whether the market will open tomorrow.
+mercy|The prisoners keep their lives and lose their swords. The quartermaster counts both.
+mercy|You release the wounded first; the able men wait under guard.
+mercy|The defeated captain leaves with his family and one horse.
+mercy|The garrison swears an oath. You keep a copy and give them the original.
+mercy|The town pays a smaller levy and keeps its own watch.
+mercy|Your officers object. The wells are still full, and the people remember.
+mercy|The prisoners are sent home after their names are recorded.
+mercy|A local judge settles claims before the soldiers leave the lane.
+mercy|The surrendered banners are stored, not burned.
+mercy|The old governor receives safe conduct and no public speech.
+mercy|You return the keys to the town council after the garrison departs.
+mercy|The survivors go home carrying their own cooking pots.
