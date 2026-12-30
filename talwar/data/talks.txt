@@ -1,0 +1,45 @@
+# Conversations that remember. Format in nyx/BATCH-2.md. These are Claude's starter talks; Nyx's batch 2 replaces and adds to them.
+@ moti stranger
+: You walk like a man who's never been listened to by a deer.
+> [honest] I haven't. Teach me. | Then take off the boots. | like 4
+> [boast] Deer run from me. | They do. So does dinner. | like -2
+> [coin] A hundred rupees to track for me. | For coin I'll find your enemy. For the boots, your road home. | like 1
+> [leave] Another time. | The path'll be here. I may not. |
+
+@ moti secret needs like 40
+: You asked who burned the village at the ford. I showed them the way there.
+> [kind] You didn't light it. | I knew what they carried. | like 6, learn secret
+> [hard] Then you've something to pay back. | Yes. Give me the chance and I'll pay it. | like 3
+> [turn away] Say nothing. | He nods, and sleeps a little further from the fire. | like -5
+
+@ manucci stranger
+: You have the look of a man who needs a gunner. I'm the best in Delhi. There are two of us, and the other one has a cough.
+> [tease] And before Delhi? | Before Delhi I was a stowaway. I was excellent at that too. | like 4
+> [hard] Have you ever hit anything? | A wall. It was a very large wall, and very far away, and it was the wrong one. | like 2
+> [learned] What do they teach a gunner in Venice? | To stand to one side. | like 3
+> [leave] I'll think about it. | Think quickly. I have debts that walk about. |
+
+@ manucci road1 needs like 25
+: Yesterday I cured a camel. Today the whole camp says that I'm a doctor. I haven't said that I'm not.
+> [honest] Tell them before someone's really ill. | You're right. I'll tell them tomorrow. After supper. | like 2
+> [boast] Then I'll tell them you trained in Padua. | In Padua! I'll need a longer coat. | like 7
+> [hard] If a man dies of it, you'll answer to me. | He stops smiling. "Then I'd better read the book," he says. He has a book. | like -1, love 0
+
+@ manucci secret needs like 45
+: The prince pays his European gunners eighty rupees a month. I told him I was nineteen, and a master of my trade. One of those was true.
+> [kind] You've learnt since. | "I have," he says. "It's a dreadful way to learn." He names two men, and doesn't tell a story about either. | like 6, learn secret
+> [tease] Which one? | "The one with the birthday." | like 4, learn secret
+> [turn away] I'd rather not have known. | "No," he says. "That's why I tell people it's funny." | like -4, learn secret
+
+@ gulchehra stranger
+: They told me that you'd be taller. They always say that about soldiers. Sit down, it'll matter less.
+> [tease] They told me that you'd be kinder. | "Who did? I'd like to thank them for lying." | love 5
+> [flatter] Nobody told me the half of it about you. | "Then somebody did tell you a half. Which half?" You haven't got one ready. | love -1
+> [honest] I'm as tall as I'm going to get. | "Good. I've no patience with men who are still planning to grow." | love 4
+> [leave] I should go. | "You should. You won't have learnt anything, though." |
+
+@ bhagwanti stranger
+: Before you say something about my eyes, my father's counting your horses, and my brother's counting your men.
+> [honest] And what are you counting? | "How long it takes you to look at the map behind me. Everyone does. You were quicker than most." | love 4
+> [boast] They'll need more fingers. | "Everyone has the same number of fingers. It's what you do when you run out." | love 2
+> [flatter] Your eyes were next on my list. | "Then you've a short list," she says, and pours the sherbet herself, so somebody's enjoying this. | love 1

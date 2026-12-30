@@ -18,7 +18,7 @@ farzaneh|Farzaneh|f|22|shaista|ward|farzaneh|turks|M|learning|cruelty|somebody w
 parvaneh|Parvaneh|f|22|neknam|daughter|parvaneh|sayyids|M|fame|cruelty|a sitter who sits still|a likeness that flatters|none|She's drawn you already, twice. You're asleep in one of them, in council.
 salima_d|Salima Deccani|f|23|adilshah|cousin|salima_d|sayyids|M|battle|poverty|her cousin's throne|her cousin's mother|She's written to Aurangzeb, once|Her cousin's got a throne in Bijapur. She's got a list of what he does wrong with it.
 ahilya|Ahilya Ghorpade|f|28|ghorpade|widowed sister-in-law|ahilya|marathas|H|justice|cruelty|a fort nobody can take back|losing another one|none|She held a fort for eleven months. Then she negotiated the surrender of the besiegers.
-jija_j|Umabai Jadhav|f|22|jadhav|daughter|-|marathas|H|justice|lies|her two families at one table|a wedding with swords|none|Half of her cousins fight for the Mughals and half for Shivaji. She does the seating plans.
+jija_j|Umabai Jadhav|f|22|jadhav|daughter|jija_j|marathas|H|justice|lies|her two families at one table|a wedding with swords|none|Half of her cousins fight for the Mughals and half for Shivaji. She does the seating plans.
 lalitha|Lalitha Wodeyar|f|22|kanthirava|niece|lalitha|artisans|H|learning|cruelty|a library with a roof|an empty shelf|none|She lends books, and she examines people on them afterwards.
 kamakshi|Kamakshi Nayak|f|22|tirumala|granddaughter|kamakshi|artisans|H|honour|poverty|the south to be taken seriously|being forgotten|none|She's got a map with the south at the top, and she's quite right.
 tara_k|Tara Nair|f|23|zamorin|niece|tara_k|artisans|H|justice|lies|to keep her own house|a husband with a plan|none|In her family the houses go from mother to daughter. She's been explaining this to northerners for a month.
@@ -35,9 +35,9 @@ ramani|Ramani Gabharu|f|21|jayadhwaj|cousin|ramani|forest|H|honour|cruelty|peace
 bhanu|Bhanumati Koch|f|22|koch|niece|bhanu|forest|H|battle|cruelty|something worth hunting|a tame tiger|none|Her kingdom was a village until her great-grandfather had an idea. She hunts on foot.
 thoibi|Thoibi|f|22|manipur|sister|thoibi|forest|H|fame|lies|to win at everything once|being given away|none|She plays polo better than your officers, and dances better than your dancers.
 shirin|Shirin Safavi|f|23|allahwardi|guest|shirin|turks|M|fame|poverty|a court that deserves her|exile|She writes to the Shah's vizier every month|A Safavid princess far from home. She treats your camp as a play that might improve.
-mankuwar|Kunwar Man Singh Hada|m|24|bundi|grandson|-|rajputs|H|battle|cruelty|to come home from a battle, for once|a statue|none|His grandfather's having saffron robes made for the whole family. He's asked for a slightly longer one.
-ajab|Ajab Singh Kachhwaha|m|26|jaisingh|nephew|-|rajputs|H|learning|lies|a quiet posting|his uncle's good opinion|none|He builds sundials. Nobody at court has noticed that they're all four minutes fast, except him.
-sambhar|Yashwant Shirke|m|25|netaji|cousin|-|marathas|H|battle|lies|a fort of his own|the plains|none|He climbs things. It's a job, where he comes from.
-iftikhar|Iftikhar Khan|m|27|mirjumla|son-in-law's brother|-|turks|M|trade|poverty|to be rich without being clever|being asked how|He sold his sword|He's been given every advantage, and he's looking for the rest.
-raghu|Raghunath Malla|m|23|bishnupur|nephew|-|forest|H|fame|cruelty|one perfect temple|rain on wet clay|none|He's got clay under his nails at dinner, and he's still the best-looking man in the room.
-martanda|Martanda Setupati|m|25|setupati|son|-|artisans|H|honour|cruelty|to cross the sea|land on every side|none|He swims out to the ships to ask them where they've been.
+mankuwar|Kunwar Man Singh Hada|m|24|bundi|grandson|mankuwar|rajputs|H|battle|cruelty|to come home from a battle, for once|a statue|none|His grandfather's having saffron robes made for the whole family. He's asked for a slightly longer one.
+ajab|Ajab Singh Kachhwaha|m|26|jaisingh|nephew|ajab|rajputs|H|learning|lies|a quiet posting|his uncle's good opinion|none|He builds sundials. Nobody at court has noticed that they're all four minutes fast, except him.
+sambhar|Yashwant Shirke|m|25|netaji|cousin|sambhar|marathas|H|battle|lies|a fort of his own|the plains|none|He climbs things. It's a job, where he comes from.
+iftikhar|Iftikhar Khan|m|27|mirjumla|son-in-law's brother|iftikhar|turks|M|trade|poverty|to be rich without being clever|being asked how|He sold his sword|He's been given every advantage, and he's looking for the rest.
+raghu|Raghunath Malla|m|23|bishnupur|nephew|raghu|forest|H|fame|cruelty|one perfect temple|rain on wet clay|none|He's got clay under his nails at dinner, and he's still the best-looking man in the room.
+martanda|Martanda Setupati|m|25|setupati|son|martanda|artisans|H|honour|cruelty|to cross the sea|land on every side|none|He swims out to the ships to ask them where they've been.

@@ -1,6 +1,6 @@
 # id|name|sex|age|community|faith|portrait|city|trade|fight 0-100|skills|want|likes|hates|clashes with|price|text
 moti|Moti Bhil|m|34|forest|H|moti|deogarh|Tracker|58|scout 8,heal 2|peace|peace|cruelty|english|120|He can read a road like a letter, and he doesn't like yours.
-manucci|Niccolao Manucci|m|20|firangis|X|manucci|delhi|Gunner and liar|40|talk 5,heal 3,trade 2|gold|trade|poverty|bernier|140|A Venetian boy who ran off to sea at fourteen. He's a gunner for Dara now. He's going to be a doctor next, as soon as he's met one.
+manucci|Niccolao Manucci|m|19|firangis|X|manucci|delhi|Gunner and liar|40|talk 5,heal 3,trade 2|gold|trade|poverty|bernier|140|A Venetian boy who ran off to sea at fourteen. He's a gunner for Dara now. He's going to be a doctor next, as soon as he's met one.
 bernier|François Bernier|m|37|firangis|X|bernier|surat|Physician|18|heal 8,learn 6|learning|learning|lies|manucci|260|A French doctor with a degree that took three months. He writes down everything that he sees, and corrects it.
 english|Tom Hasker|m|29|firangis|X|english|madras|Stranded sailor|46|scout 2,train 2|home|peace|cruelty|moti|60|His ship left Madras without him, or he left it. He'll fight for passage home. He's been saying that for six years.
 barha|Sayyid Mahmud Barha|m|37|sayyids|M|barha|delhi|First into the charge|84|train 5|battle|battle|peace|farid|420|The Barha Sayyids get the first charge in every battle by custom. They've never asked who began it.

@@ -156,7 +156,7 @@ func _digest() -> void:
 			"captive": captive(n.id)
 			"left":
 				var c: Dictionary = World.data.comps[n.id]
-				var box := _page(c.name, _face(c), "%s has packed, and is standing by the road.\n\n\"I said that I'd ride with you. I didn't say that I'd watch.\"" % c.name)
+				var box := _page(c.name, _face(c), "%s has packed, and is standing by the road.\n\n\"%s\"" % [c.name, w.voice(n.id, "farewell") if w.voice(n.id, "farewell") != "" else "I said that I'd ride with you. I didn't say that I'd watch."])
 				_act(box, "Let them go", close)
 
 
@@ -473,7 +473,8 @@ func companion(cid: String, at: String) -> void:
 	var c: Dictionary = World.data.comps[cid]
 	var st: Dictionary = w.s.comps[cid]
 	st.met = true
-	var box := _page(c.name, _face(c), c.text)
+	var hello := w.voice(cid, "hello")
+	var box := _page(c.name, _face(c), c.text + ("\n\n\"%s\"" % hello if hello != "" else ""))
 	_note(box, "%s, %s, aged %d. Good at: %s." % [World.data.samaj[c.samaj].name, World.FAITHS[c.faith], int(c.age), _skills_text(c)])
 	_note(box, "Admires %s, and can't stand %s. Gets on badly with %s." % [_deed_name(c.likes), _deed_name(c.hates), World.data.comps[c.clash].name])
 	var price := int(c.price)
@@ -504,12 +505,49 @@ func _talk(id: String, back: Callable) -> void:
 		st.visit = w.s.day
 	else:
 		st.talk = w.s.day
+	var t := w.next_talk(id)
+	if not t.is_empty():
+		_converse(id, t, back)
+		return
 	var bit: Dictionary = talk_bits[w.rng.randi() % talk_bits.size()]
 	var box := _page(p.name, _face(p), bit.says)
 	var picks: Array = bit.picks.duplicate()
 	picks.shuffle()
 	for k in picks:
 		_act(box, k[0], _answered.bind(id, k, back))
+
+
+## A written conversation: what you say decides what changes, and it's only had once.
+func _converse(id: String, t: Dictionary, back: Callable) -> void:
+	var p := w.person(id)
+	w.s.talked.append(id + "/" + t.moment)
+	var box := _page(p.name, _face(p), "\"%s\"" % t.says if not t.says.contains("\"") else t.says)
+	for k in t.picks:
+		_act(box, k[1], func():
+			var st: Dictionary = w.s.kin[id] if w.s.kin.has(id) else w.s.comps[id]
+			var more := ""
+			var next := back
+			for c: String in k[3].split(",", false):
+				var a := c.strip_edges().split(" ")
+				match a[0]:
+					"like", "love":
+						var key := "love" if w.s.kin.has(id) else a[0]
+						st[key] = clampf(st[key] + float(a[1]), -50, 100)
+						if key == "like" and w.may_court(id) and float(a[1]) > 0.0:
+							st.love = minf(100, st.love + float(a[1]) * 0.7)
+					"learn":
+						st.secret = true
+						if p.has("secret") and p.secret != "none":
+							more = "\n\nYou know something about %s now that not many do. %s." % [p.name.split(" ")[0], p.secret]
+					"leave":
+						if w.s.comps.has(id) and st.state == "with":
+							w.leave(id)
+					"goto":
+						for o in World.data.talks:
+							if o.who == id and o.moment == a[1]:
+								next = _converse.bind(id, o, back)
+			_digest_quiet()
+			_tell(p.name, _face(p), (k[2] if k[2] != "" else "Nothing more is said.") + more, next))
 
 
 func _answered(id: String, k: Array, back: Callable) -> void:
@@ -1197,6 +1235,8 @@ func _my_companion(id: String) -> void:
 	if w.bond(id) != "" and not app.janta:
 		_act(box, "Spend the evening together", func(): _tell(c.name, _face(c), w.evening(id), _my_companion.bind(id)))
 	_act(box, "It's time we parted", func():
+		if w.voice(id, "farewell") != "":
+			w.tell("%s: \"%s\"" % [c.name.split(" ")[0], w.voice(id, "farewell")])
 		st.state = ""
 		st.city = w.near_city()
 		st.bond = ""
@@ -1305,7 +1345,7 @@ func _armoury(id: String, slot: String) -> void:
 			_gear_row(list, x[0], x[1], "Sell for %d" % p, func():
 				w.s.money += p
 				w.s.bag.remove_at(i)
-				app.sound("coin")
+				app.sound("cash")
 				_armoury(id, "sell"), true)
 	else:
 		for x in w.armoury(id):
@@ -1315,7 +1355,7 @@ func _armoury(id: String, slot: String) -> void:
 					w.s.money -= p
 					w.gear()
 					w.s.bag.append([slot, x[1]])
-					app.sound("coin")
+					app.sound("cash")
 					_wear_from_bag(w.s.bag.size() - 1, slot)
 					_armoury(id, slot), w.s.money >= p)
 	_act(_flow(box), "Back", _city_home.bind(id))

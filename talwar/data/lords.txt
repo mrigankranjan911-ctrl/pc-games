@@ -6,15 +6,15 @@ murad|Murad Bakhsh|murad|ruler|ahmedabad|33|turks|M|murad|120|brave|battle|He fi
 rajsingh|Rana Raj Singh|mewar|ruler|udaipur|28|rajputs|H|ramsingh|90|proud|honour|Young, patient, and rebuilding a wall that he promised not to rebuild. When they ask, he says that it's a garden.
 jaswant|Maharaja Jaswant Singh|marwar|ruler|jodhpur|31|rajputs|H|jaswant|95|proud|honour|He writes philosophy and leads charges. His queen once shut the gates on him for coming home alive.
 jaisingh|Mirza Raja Jai Singh|amber|ruler|amber|46|rajputs|H|jaisingh|95|cold|land|He's served since he was ten. He knows what everyone in the empire will do next, including the people who don't.
-koksingh|Raja Kok Shah|gond|ruler|deogarh|47|forest|H|-|45|merry|peace|He pays his tribute in elephants, and picks which elephants. The last one sat on the governor's tent.
+koksingh|Raja Kok Shah|gond|ruler|deogarh|47|forest|H|koksingh|45|merry|peace|He pays his tribute in elephants, and picks which elephants. The last one sat on the governor's tent.
 shivaji|Shivaji Bhonsle|maratha|ruler|rajgad|28|marathas|H|shivaji|80|clever|land|He took his first fort at sixteen. He's never fought where he was expected, and he sends the prisoners' wives home with an escort.
-adilshah|Sultan Ali Adil Shah|bijapur|ruler|bijapur|20|sayyids|M|ghazi|130|merry|fame|Twenty years old, a poet, and just off a sickbed. The envoys talk to him, and they look at the curtain behind him.
+adilshah|Sultan Ali Adil Shah|bijapur|ruler|bijapur|19|sayyids|M|ghazi|130|merry|fame|Nineteen years old, a poet, and just off a sickbed. The envoys talk to him, and they look at the curtain behind him.
 qutbshah|Sultan Abdullah Qutb Shah|golconda|ruler|golconda|44|sayyids|M|daulat|90|craven|gold|He's bought peace four times. He says it's cheaper than war, and he's done the sums.
 kanthirava|Kanthirava Narasaraja Wodeyar|mysore|ruler|srirangapatna|43|artisans|H|jagannath|85|brave|battle|He once went to Trichy in disguise and killed a champion who'd been boasting. Then he gave the sword to the temple and went home.
-tirumala|Tirumala Nayak|madurai|ruler|madurai|74|artisans|H|-|80|proud|fame|He's seventy-four and has lost most of his wars and none of his buildings. He's asked the masons to work at night.
+tirumala|Tirumala Nayak|madurai|ruler|madurai|74|artisans|H|tirumala|80|proud|fame|He's seventy-four and has lost most of his wars and none of his buildings. He's asked the masons to work at night.
 zamorin|the Zamorin|calicut|ruler|calicut|50|artisans|H|vishwanath|45|cold|peace|The Lord of the Sea. He's forgotten no insult since 1498, and he can give you the date of each.
 govgoa|Governor Francisco de Melo|firangi|ruler|goa|55|firangis|X|portuguese|45|proud|gold|He writes to Lisbon for ships. Lisbon writes back about the weather.
-agent|Agent Greenhill|english|ruler|madras|45|firangis|X|-|25|craven|gold|He sells cloth, and marries people, and is the government. He says that the Company has no interest in land, and he's just asking.
+agent|Agent Greenhill|english|ruler|madras|45|firangis|X|agent|25|craven|gold|He sells cloth, and marries people, and is the government. He says that the Company has no interest in land, and he's just asking.
 jayadhwaj|Swargadeo Jayadhwaj Singha|ahom|ruler|garhgaon|40|forest|H|ahom|90|brave|land|The Lord of Heaven, on the river side. He's heard that the Mughal princes are busy with one another, and he's counting boats.
 mirjumla|Mir Jumla|aurangzeb|great|aurangabad|66|turks|M|mirjumla|80|clever|gold|He came to Golconda as a diamond clerk and left it with an army. He counts his stones by the sack.
 shaista|Shaista Khan|aurangzeb|great|burhanpur|57|turks|M|shaista|65|proud|fame|The princes' uncle. He'll tell you about the Taj, which is his sister's tomb, and then about his own garden, which is better.
@@ -24,18 +24,18 @@ raghunath|Raja Raghunath|dara|great|delhi|49|kayasths|H|raghunath|35|clever|just
 bahadur|Bahadur Khan Rohilla|dara|great|lahore|45|afghans|M|bahadur|60|brave|battle|He rides with a tiger skin over his shoulder. It was a very annoyed tiger, he says, and he quite sees its point.
 mahabat|Lahrasp Mahabat Khan|dara|great|kabul|50|afghans|M|nizam|65|cold|honour|His father once kidnapped an emperor. He's spent thirty years being careful in public.
 allahwardi|Allah Wardi Khan|shuja|great|rajmahal|55|turks|M|amin|55|clever|land|He advises Shuja. He's also drafted a very good letter to Aurangzeb, and hasn't sent it.
-diler|Diler Khan Daudzai|dara|great|agra|40|afghans|M|-|60|brave|gold|He can bend a horseshoe, and he does it when he's bored, which is during councils.
-ramsingh|Kunwar Ram Singh|amber|great|amber|23|rajputs|H|-|40|honest|honour|Jai Singh's son. He says what he thinks, and his father follows him round the court explaining what he meant.
-durgadas|Asakaran Rathore|marwar|great|jodhpur|45|rajputs|H|-|45|honest|honour|He has a farm, a sword and a young son called Durgadas, who's just hit a royal camel-man for trampling the crops.
-jhala|Rawat Jhala Bhan|mewar|great|udaipur|50|rajputs|H|-|40|brave|honour|A Jhala died in a Rana's place at Haldighati. The family's carried the Rana's umbrella since. They'd do it again.
-afzal|Afzal Khan|bijapur|great|bijapur|50|afghans|M|-|75|cruel|battle|Seven feet tall, people say. He's promised the court that he'll bring Shivaji back without getting off his horse.
-shahaji|Shahaji Bhonsle|bijapur|great|bijapur|58|marathas|H|zamindar|60|clever|land|He serves Bijapur, and his son's at war with it. He writes to both of them, and he's very sorry about it.
+diler|Diler Khan Daudzai|dara|great|agra|40|afghans|M|diler|60|brave|gold|He can bend a horseshoe, and he does it when he's bored, which is during councils.
+ramsingh|Kunwar Ram Singh|amber|great|amber|23|rajputs|H|ramsingh|40|honest|honour|Jai Singh's son. He says what he thinks, and his father follows him round the court explaining what he meant.
+durgadas|Asakaran Rathore|marwar|great|jodhpur|45|rajputs|H|durgadas|45|honest|honour|He has a farm, a sword and a young son called Durgadas, who's just hit a royal camel-man for trampling the crops.
+jhala|Rawat Jhala Bhan|mewar|great|udaipur|50|rajputs|H|jhala|40|brave|honour|A Jhala died in a Rana's place at Haldighati. The family's carried the Rana's umbrella since. They'd do it again.
+afzal|Afzal Khan|bijapur|great|bijapur|50|afghans|M|afzal|75|cruel|battle|Seven feet tall, people say. He's promised the court that he'll bring Shivaji back without getting off his horse.
+shahaji|Shahaji Bhonsle|bijapur|great|bijapur|63|marathas|H|zamindar|60|clever|land|He serves Bijapur, and his son's at war with it. He writes to both of them, and he's very sorry about it.
 netaji|Netaji Palkar|maratha|great|rajgad|38|marathas|H|e_kandy|45|brave|battle|He commands Shivaji's horsemen. He's usually somewhere behind you.
 madanna|Madanna Pant|golconda|great|golconda|38|brahmins|H|ratnakar|35|clever|office|A clerk with a perfect hand. He's reading the Sultan's letters to him, and in a few years he'll be writing them.
 neknam|Neknam Khan|golconda|great|golconda|50|sayyids|M|asad|45|honest|honour|A general in a court of accountants. He's asked for powder every month since 1656.
-dalavay|Dalavay Hamparajaiah|mysore|great|srirangapatna|44|artisans|H|-|45|brave|battle|He keeps a tally of noses from the last war with Madurai. He's not proud of it, but he's kept it.
-setupati|Raghunatha Setupati|madurai|great|madurai|40|artisans|H|-|45|proud|honour|He guards the bridge that Rama built. He'll take pilgrims over for nothing, and armies for a great deal.
-borphukan|Baduli Phukan|ahom|great|garhgaon|46|forest|H|-|50|proud|land|He keeps four hundred war boats on the river, and knows each of the oarsmen by his cough.
+dalavay|Dalavay Hamparajaiah|mysore|great|srirangapatna|44|artisans|H|dalavay|45|brave|battle|He keeps a tally of noses from the last war with Madurai. He's not proud of it, but he's kept it.
+setupati|Raghunatha Setupati|madurai|great|madurai|40|artisans|H|setupati|45|proud|honour|He guards the bridge that Rama built. He'll take pilgrims over for nothing, and armies for a great deal.
+borphukan|Baduli Phukan|ahom|great|garhgaon|46|forest|H|borphukan|50|proud|land|He keeps four hundred war boats on the river, and knows each of the oarsmen by his cough.
 rohtaszam|Babu Kunwar Dhir Singh|shuja|zamindar|patna|52|rajputs|H|-|22|proud|land|An Ujjainiya of Bhojpur. He hires out ten thousand spearmen, and never the same ten thousand to the same man twice.
 darbhanga|Mahesh Thakur's grandson, Raja Shubhankar|shuja|zamindar|patna|48|brahmins|H|-|15|clever|learning|He holds an estate that an emperor gave to his family for winning an argument.
 kharagpur|Raja Bahroz of Kharagpur|shuja|zamindar|patna|42|sayyids|M|-|18|brave|honour|His family changed its faith, and kept its hills. He says that the hills were the important part.
@@ -72,7 +72,7 @@ chandrapur|Raja Babaji Ballal Shah|gond|zamindar|deogarh|45|forest|H|-|18|honest
 more|Chandrarao More's cousin, Prataprao|bijapur|zamindar|rajgad|36|marathas|H|-|18|proud|honour|Shivaji took Javli from his family two years ago. He dreams about the staircase.
 ghorpade|Baji Ghorpade of Mudhol|bijapur|zamindar|bijapur|47|marathas|H|-|20|cruel|land|He arrested Shahaji Bhonsle in his bed, ten years back. He sleeps badly himself now.
 jadhav|Lakhuji Jadhav's grandson, Pilaji|aurangzeb|zamindar|aurangabad|44|marathas|H|-|16|brave|battle|Shivaji's mother comes from this house. They fight for the Mughals. The weddings are very quiet.
-siddi|Siddi Fateh Khan of Janjira|bijapur|zamindar|goa|42|firangis|M|-|20|brave|honour|An African admiral, on an island fort that's never been taken. He's got a gun there as long as a river boat.
+siddi|Siddi Fateh Khan of Janjira|bijapur|zamindar|goa|42|firangis|M|siddi|20|brave|honour|An African admiral, on an island fort that's never been taken. He's got a gun there as long as a river boat.
 keladi|Shivappa Nayaka of Keladi|mysore|zamindar|goa|50|artisans|H|-|22|honest|justice|He's had every field measured, and taxed by what it really grows. People keep coming to stare at the system.
 kolathiri|Kolathiri Rama Varma|calicut|zamindar|calicut|46|artisans|H|-|14|proud|gold|He grows the best pepper in the world, and four nations have promised to protect him from the other three.
 gingee|Krishnappa Nayaka's heir, Varadappa|madurai|zamindar|madras|37|artisans|H|-|14|craven|home|Bijapur has his fort, with its three hills and its granary. He's got the granary key.

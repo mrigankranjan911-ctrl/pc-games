@@ -33,6 +33,10 @@ Companions, lovers and lords all remember what you do. Every one of them can say
 const PASTS := [["soldier", "Soldier", "Better sword, four old comrades"], ["trader", "Trader", "350 more rupees, bullocks, better prices"], ["scholar", "Scholar", "Talks well, and is trusted at court"], ["noble", "Poor noble", "A known name and an empty purse"]]
 const FOLK := {H = ["brahmins", "rajputs", "kayasths", "khatris", "jats", "herders", "artisans", "weavers", "outside", "forest", "banjaras", "marathas"],
 	M = ["sayyids", "afghans", "turks", "weavers", "artisans", "banjaras", "jats"], S = ["khatris", "jats", "artisans", "outside"], J = ["khatris"], X = ["firangis"]}
+const MEN := ["player_m1", "player_m2", "player_m3", "player_m4", "player_m5", "player_m6", "player_m7", "player_m8"]
+## The head on the battlefield that goes with each portrait
+const HEADS := {player_m1 = "m3", player_m2 = "m1", player_m3 = "m3", player_m4 = "m8", player_m5 = "m1", player_m6 = "m7", player_m7 = "m3", player_m8 = "m5",
+	noor_l = "f3", taja = "f1", shin_saw = "f3", zoon = "f3", phoolmati = "f2", vaidehi = "f1", nayantara = "f2", laleh = "f3"}
 const FACES := ["noor_l", "taja", "shin_saw", "zoon", "phoolmati", "vaidehi", "nayantara", "laleh"]
 
 var easy_block := false
@@ -300,7 +304,7 @@ func _practice_over(r: Dictionary) -> void:
 # --- A new life --------------------------------------------------------------
 
 func _new_hero() -> void:
-	hero = {name = "", sex = "m", age = 23, faith = "H", samaj = "rajputs", home = "delhi", past = "soldier", face = "-", wild = 1}
+	hero = {name = "", sex = "m", age = 23, faith = "H", samaj = "rajputs", home = "delhi", past = "soldier", face = MEN[1], wild = 1}
 	_creator()
 
 
@@ -314,15 +318,11 @@ func _creator() -> void:
 	var left := Kit.col(8)
 	left.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	row.add_child(left)
-	left.add_child(Kit.portrait("women/%s_t.jpg" % hero.face, 230, true) if hero.face != "-" else Crest.new().make(hero.name if hero.name != "" else "Sword", 230))
-	if hero.sex == "f":
-		_but(left, "Another face", func():
-			hero.face = FACES[(FACES.find(hero.face) + 1) % FACES.size()]
-			_creator())
-	else:
-		var n := Kit.label("Men's portraits are still being painted, so you carry a shield for now.", 12, Kit.DIM, null, true)
-		n.custom_minimum_size.x = 230
-		left.add_child(n)
+	var all: Array = FACES if hero.sex == "f" else MEN
+	left.add_child(Kit.portrait("women/%s_t.jpg" % hero.face if hero.sex == "f" else "men/%s.jpg" % hero.face, 230, hero.sex == "f"))
+	_but(left, "Another face", func():
+		hero.face = all[(all.find(hero.face) + 1) % all.size()]
+		_creator())
 	var f := Kit.col(8)
 	f.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(f)
@@ -339,7 +339,7 @@ func _creator() -> void:
 	nr.add_child(name_box)
 	_pick(f, "You are", ["A man", "A woman"], int(hero.sex == "f"), func(i):
 		hero.sex = "f" if i else "m"
-		hero.face = FACES[0] if i else "-"
+		hero.face = FACES[0] if i else MEN[0]
 		_creator())
 	_slide(f, "Age: %d" % hero.age, hero.age, 21, 30, func(x): hero.age = int(x))
 	var sl: HSlider = f.get_child(-1).get_child(1)
@@ -368,6 +368,7 @@ func begin() -> void:
 		hero.name = name_box.text.strip_edges()
 	if hero.name == "":
 		hero.name = "Veer" if hero.sex == "m" else "Chandni"
+	hero.head = HEADS.get(hero.face, "m1")
 	var w := World.new()
 	w.begin(hero)
 	_open(w)

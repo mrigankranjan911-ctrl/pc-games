@@ -102,6 +102,61 @@ static func load_data() -> void:
 			elif k == 7:
 				grid.set_point_weight_scale(Vector2i(x, y), 1.6)
 	data.events = _read_events()
+	data.voices = {}
+	for row in FileAccess.get_file_as_string("res://data/voices.txt").split("\n", false):
+		var c := row.split("|")
+		if c.size() == 3 and not row.begins_with("#"):
+			data.voices[c[0] + "/" + c[1]] = c[2]
+	data.talks = _read_talks()
+
+
+## Conversations: {who, moment, needs: [what, n], says, picks: [[tone, line, answer, changes]]}
+static func _read_talks() -> Array:
+	var out: Array = []
+	var t := {}
+	for row in FileAccess.get_file_as_string("res://data/talks.txt").split("\n"):
+		row = row.strip_edges()
+		if row.begins_with("@"):
+			var w := row.substr(1).strip_edges().split(" ", false)
+			t = {who = w[0], moment = w[1], needs = [], says = "", picks = []}
+			if w.size() >= 5 and w[2] == "needs":
+				t.needs = [w[3], float(w[4])]
+			out.append(t)
+		elif row.begins_with(":"):
+			t.says += ("\n\n" if t.says != "" else "") + row.substr(1).strip_edges()
+		elif row.begins_with(">"):
+			var c := row.substr(1).split("|")
+			var line := c[0].strip_edges()
+			var tone := line.get_slice("]", 0).trim_prefix("[")
+			t.picks.append([tone, line.substr(line.find("]") + 1).strip_edges(), c[1].strip_edges() if c.size() > 1 else "", c[2].strip_edges() if c.size() > 2 else ""])
+	return out
+
+
+## What somebody says in passing, or nothing.
+func voice(id: String, when: String) -> String:
+	return data.voices.get(id + "/" + when, "")
+
+
+func speak(id: String, when: String, gap := 2.0) -> void:
+	var line := voice(id, when)
+	if line == "" or s.day - s.get("spoke", -9.0) < gap:
+		return
+	s.spoke = s.day
+	news.append({kind = "news", text = "%s: \"%s\"" % [data.comps[id].name.split(" ")[0], line], big = false})
+
+
+## The next conversation somebody has ready for you.
+func next_talk(id: String) -> Dictionary:
+	var had: Array = s.get_or_add("talked", [])
+	for t in data.talks:
+		if t.who != id or (id + "/" + t.moment) in had:
+			continue
+		if not t.needs.is_empty():
+			var st: Dictionary = s.kin[id] if s.kin.has(id) else s.comps[id]
+			if float(st.get(t.needs[0], 0.0)) < t.needs[1]:
+				continue
+		return t
+	return {}
 
 
 static func _read_events() -> Array:
@@ -665,6 +720,8 @@ func _new_day() -> void:
 	_markets()
 	_lords()
 	_clashes()
+	if s.at == "" and not with_me().is_empty() and rng.randf() < 0.22:
+		speak(with_me()[rng.randi() % with_me().size()], ["road1", "road2"][rng.randi() % 2], 3.0)
 	_realms()
 	_household()
 	for id in s.villages:
@@ -1127,10 +1184,13 @@ func deed(kind: String, n := 1.0) -> void:
 		var c: Dictionary = data.comps[id]
 		if c.likes == kind:
 			s.comps[id].like = minf(100, s.comps[id].like + n * 2.5)
+			speak(id, "pleased")
 		if c.hates == kind:
 			s.comps[id].like = maxf(-100, s.comps[id].like - n * 5.0)
 			if s.comps[id].like < 5:
 				leave(id)
+			else:
+				speak(id, "angry", 0.0)
 	for id in s.kin:
 		var k: Dictionary = s.kin[id]
 		if k.met and data.kin[id].likes == kind:
@@ -1486,6 +1546,7 @@ func after_battle(r: Dictionary, foe_men: int, foe_q: float) -> Dictionary:
 		t.hurt = mini(t.hurt, t.n)
 	for id in r.comps:
 		s.comps[id].hurt = rng.randf_range(4, 14)
+		speak(id, "hurt", 0.0)
 	var worth: float = foe_men * foe_q
 	if r.won:
 		var xp := worth * 9.0 / maxf(1.0, men())

@@ -45,7 +45,7 @@ rander|Rander|surat|300|0.3|sayyids|Nakhuda Yusuf|pearls|none|Old sea-captains, 
 bardoli|Bardoli|surat|100|0.6|jats|Patel Kunvar|cotton|tax|They pay what's owed, to the grain, and they've got a way of looking at you while they do it.
 daman_v|Daman Road|surat|195|0.9|firangis|Padre Luis|salt|pirates|Half Portuguese, half Koli and all fishing.
 asirgarh|Asirgarh|burhanpur|10|0.4|afghans|Killadar Sikandar|iron|none|A fort so strong that Akbar opened it with a gold key. The village sells copies of the key.
-zainabad|Zainabad|burhanpur|150|0.2|weavers|Momin Isa|muslin|debt|Aurangzeb fell in love in a mango garden here. He was twenty, and it's the only story about him that anyone tells kindly.
+zainabad|Zainabad|burhanpur|150|0.2|weavers|Momin Isa|muslin|debt|Aurangzeb fell in love in a mango garden here, five years ago. He was thirty-five, and it's the only story about him that anyone tells kindly.
 adilabad|Raver|burhanpur|80|0.9|jats|Patil Sonu|cotton|bandits|Good black soil, and a road with an army on it.
 ellora|Verul|aurangabad|320|0.4|marathas|Patil Bhonsle|cotton|none|Someone cut a whole temple out of a hill here, from the top down. They didn't make one mistake, or leave a name.
 paithan|Paithan|aurangabad|180|0.6|weavers|Eknath Koshti|silk|flood|A saint here ate with the outcastes, and the Brahmins put him out. His songs are sung at both ends of the village.
@@ -61,7 +61,7 @@ pandharpur|Pandharpur|bijapur|330|1.0|outside|Chokha Mang|sugar|feud|Everyone wa
 bagalkot|Bagalkot|bijapur|195|0.8|jats|Gauda Basappa|grain|drought|Black soil, red onions and a dry river.
 kollur|Kollur|golconda|120|1.1|outside|Malla Yelayya|gems|sick|Sixty thousand people dig here, for a stone they can't keep. The Sultan takes all the big ones. The biggest was as big as an egg.
 chowmahalla|Charminar Peth|golconda|100|0.1|khatris|Komati Ranga|pearls|none|Pearls from the Gulf come here to be drilled. There's no sea for two hundred miles.
-nirmal|Nirmal|golconda|340|1.1|artisans|Kammari Naga|iron|bandits|They make the steel that Damascus is famous for.
+nirmal|Nirmal|golconda|340|1.1|artisans|Kammari Naga|iron|bandits|They carve toys out of soft wood and paint them brighter than life. The iron comes down from the hills on somebody else's bullock.
 ganjam|Ganjam|srirangapatna|110|0.2|artisans|Achari Linga|sugar|none|Smiths who make swords from Monday to Friday, and temple bells at the weekend.
 melukote|Melukote|srirangapatna|20|0.4|brahmins|Iyengar Rama|grain|none|The outcastes here may enter the temple for three days each year, because they once brought the god home from Delhi.
 channapatna|Channapatna|srirangapatna|60|0.7|weavers|Chitra Miya|silk|tiger|Wooden toys and a very unhappy goat.

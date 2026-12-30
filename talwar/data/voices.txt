@@ -1,0 +1,400 @@
+moti|hello|The road's watching you. So am I.
+moti|road1|Tracks: three men, one lame horse, and somebody carrying onions.
+moti|road2|A path is a promise the ground may withdraw.
+moti|pleased|You spared the grove. It will remember your name.
+moti|angry|That was cruelty dressed as convenience.
+moti|hurt|Hold still. This leaf works if you believe it.
+moti|quarrel|The sailor keeps asking where home is. Point him somewhere kinder.
+moti|farewell|I'll take the narrow track. You'd only widen it.
+manucci|hello|I have seen worse captains. None with such promising boots.
+manucci|road1|I once met a doctor who owned a book. We disagreed about both.
+manucci|road2|If the road ends, I shall call it an island.
+manucci|pleased|A little coin, a good story, and I am your man.
+manucci|angry|Must every honest plan be so expensive?
+manucci|hurt|I am wounded, not dying. Please note the distinction.
+manucci|quarrel|Bernier writes down even his own mistakes. How exhausting.
+manucci|farewell|I shall leave before anyone asks me to cure them.
+bernier|hello|Good. A new face, and perhaps a new set of errors to correct.
+bernier|road1|I have counted the mileposts. Three disagree with the map.
+bernier|road2|A physician who never changes his mind is merely a clerk.
+bernier|pleased|You chose learning over noise. Sensible.
+bernier|angry|You have mistaken confidence for evidence.
+bernier|hurt|Do not move me. I am observing the pain.
+bernier|quarrel|Manucci's certainty is impressive. His facts are less so.
+bernier|farewell|I am leaving to find a quieter subject.
+english|hello|Can you get me to a ship? I'll earn my passage.
+english|road1|A west wind would take us home. This one's just showing off.
+english|road2|I can mend a sail. I cannot mend a captain.
+english|pleased|You kept your word. That is rarer than a fair wind.
+english|angry|We could have talked before drawing steel.
+english|hurt|I have had worse decks. Not many.
+english|quarrel|Moti says the road dislikes me. Roads have no business judging.
+english|farewell|I hear there's a ship south. This time I'll board it.
+barha|hello|Sayyid Mahmud Barha. Put me where the first charge will break.
+barha|road1|A line that will not advance is only a long queue.
+barha|road2|The horse knows when the rider is afraid.
+barha|pleased|You gave the brave their place. I saw it.
+barha|angry|We waited while men who should have moved were still mounted.
+barha|hurt|Bind it tight. I can still sit a horse.
+barha|quarrel|Farid reads the stars. I read the men who must ride beneath them.
+barha|farewell|My lance belongs where the first blow falls.
+guard|hello|Sultan Kakar. I will not mistake a quiet man for a harmless one.
+guard|road1|An axe is honest. It does not pretend to be a judge.
+guard|road2|The hills remember every army that marched through.
+guard|pleased|You held the line when it mattered.
+guard|angry|You broke faith with men who trusted your command.
+guard|hurt|The arm still lifts. Give it a moment.
+guard|quarrel|Mustafa's powder speaks loudly. It still needs a steady hand.
+guard|farewell|I will find a road where my word is enough.
+haidar|hello|Haidar Beg. Tell me the task before you tell me your title.
+haidar|road1|A recruit learns a name before he learns a drill.
+haidar|road2|Three armies taught me that the fourth will surprise me.
+haidar|pleased|You kept discipline. Good commanders notice.
+haidar|angry|A lie rots a company faster than bad rations.
+haidar|hurt|I have stood after worse. Help me stand now.
+haidar|quarrel|Uday's courage is real. His patience is not.
+haidar|farewell|I have trained enough men who forgot the lesson.
+bhairav|hello|If you want a marksman, ask. If you want a butcher, ask elsewhere.
+bhairav|road1|A dove crossed the road. I let it keep its appointment.
+bhairav|road2|Powder is wasted when a man is too proud to aim.
+bhairav|pleased|You let the small things live. I noticed.
+bhairav|angry|A clean shot is not an excuse for an ugly choice.
+bhairav|hurt|My hands are steady. The rest is complaining.
+bhairav|quarrel|Kishan writes what men wish they had done.
+bhairav|farewell|I am too old to teach a man who won't listen.
+qaravul|hello|Toqta. Speak softly; Begum is deciding whether to like you.
+qaravul|road1|The hawk has seen our supper before we have.
+qaravul|road2|A bird can cross a kingdom without asking its ruler.
+qaravul|pleased|You read the ground before you rode over it.
+qaravul|angry|You called it a trap after you walked into it.
+qaravul|hurt|Begum is safe. That is the important wound.
+qaravul|quarrel|Hakim counts every coin. A hawk counts what moves.
+qaravul|farewell|Begum has chosen the next road. I agree with her.
+e_uzbek|hello|Alim Bahadur. Give me a horse and a reason to stay.
+e_uzbek|road1|A cousin took my valley. His nephew can keep the weather.
+e_uzbek|road2|The wind has no lord. That is why I trust it.
+e_uzbek|pleased|You paid the riders before buying yourself silk.
+e_uzbek|angry|Poverty is not a lesson you should teach by force.
+e_uzbek|hurt|I've fallen from better horses. Find me one after.
+e_uzbek|quarrel|Leyla rides well. She also rides straight into trouble.
+e_uzbek|farewell|There is room beyond the passes. I will look.
+e_ottoman|hello|Mustafa Rumi. Keep your hands clear of the powder.
+e_ottoman|road1|Nine fingers are enough if the other man has fewer.
+e_ottoman|road2|A gun needs dry powder and a patient crew.
+e_ottoman|pleased|You let me prepare the charge. Good.
+e_ottoman|angry|You rushed the shot and blamed the gun.
+e_ottoman|hurt|The hand's still here. Most of it.
+e_ottoman|quarrel|Sultan Kakar trusts his axe. I trust measured powder.
+e_ottoman|farewell|I will find a crew that knows which end is dangerous.
+e_persia|hello|Rustam Isfahani. Shall we settle this with steel or a better story?
+e_persia|road1|I left Isfahan for a reason. I have misplaced it.
+e_persia|road2|A good duel begins before either sword is drawn.
+e_persia|pleased|You made your name without borrowing another's.
+e_persia|angry|You call that victory? It looked like arithmetic.
+e_persia|hurt|Wine later. First, make sure the ribs are mine.
+e_persia|quarrel|Bakhtawar's arrangements are tidy. The motives are not.
+e_persia|farewell|I have found a new road and possibly the old reason.
+e_china|hello|Lin Bo. I can keep accounts, if the world will sit still.
+e_china|road1|A fallen dynasty leaves many forms unfinished.
+e_china|road2|A neat ledger is a small defence against chaos.
+e_china|pleased|You asked what happened before judging the result.
+e_china|angry|Cruelty is not a system of government.
+e_china|hurt|I have recorded the injury. I would prefer not to repeat it.
+e_china|quarrel|Zheng Lan commands a ship as if the sea signed her papers.
+e_china|farewell|I will seek a place where memory is useful.
+e_ava|hello|Nay Myo. I bow because I choose to. Remember that.
+e_ava|road1|A river carries news faster than a courtier.
+e_ava|road2|A blade is easiest to stop before it begins.
+e_ava|pleased|You showed respect without asking for a bow.
+e_ava|angry|Your word should not change with the audience.
+e_ava|hurt|The cut is shallow. The road is not.
+e_ava|quarrel|Rahim thinks every coast belongs to the last ship there.
+e_ava|farewell|I will go where courtesy is not mistaken for surrender.
+e_siam|hello|Phra Chai. Your elephant has kind eyes. Does it listen?
+e_siam|road1|An elephant remembers a careless hand for years.
+e_siam|road2|The best view in battle is the one that survives it.
+e_siam|pleased|You protected the animals as well as the men.
+e_siam|angry|Bravery is not permission to waste lives.
+e_siam|hurt|Tell the elephant I am fine. It worries.
+e_siam|quarrel|Ketaki knows her tusker better than I know most kings.
+e_siam|farewell|I will ride home before the next rains.
+e_aceh|hello|Rahim. I take from Portuguese ships. Usually.
+e_aceh|road1|A cargo list is a confession written before the crime.
+e_aceh|road2|The sea gives no receipt, but merchants always want one.
+e_aceh|pleased|You shared the profit before I had to ask.
+e_aceh|angry|You called it trade after drawing a blade.
+e_aceh|hurt|Tie that tight. I still have a ship to find.
+e_aceh|quarrel|Nay Myo bows to everyone. I suspect he is planning something.
+e_aceh|farewell|The tide is turning. So am I.
+rival|hello|Uday Karan. My uncle kept the fort. I kept the sword.
+rival|road1|A good horse is the first thing a thief takes.
+rival|road2|I know the road home. I am choosing not to use it.
+rival|pleased|You gave me a chance to win it myself.
+rival|angry|A promise is not a leash you can lend out.
+rival|hurt|I can still fight. I just need a better side.
+rival|quarrel|Haidar trains men to obey. I would rather they choose me.
+rival|farewell|I am going back for what is mine.
+farid|hello|Farid. The stars are reliable. Their interpreters are not.
+farid|road1|Clouds hide the sky. They cannot alter it.
+farid|road2|The next eclipse is certain. Its price is negotiable.
+farid|pleased|You asked before deciding. A rare kind of wisdom.
+farid|angry|You have mistaken a warning for permission.
+farid|hurt|I have mapped the pain. It leads nowhere pleasant.
+farid|quarrel|Mahmud trusts the charge. I trust the hour it begins.
+farid|farewell|I am leaving before somebody asks me to predict a victory.
+hakimbeg|hello|Hakim Beg. Shall we discuss the price of your welcome?
+hakimbeg|road1|The road is long. The account of it need not be.
+hakimbeg|road2|A missing coin is only missing until I find it.
+hakimbeg|pleased|You paid on time. I may be getting fond of you.
+hakimbeg|angry|You cannot spend the same rupee twice and call it courage.
+hakimbeg|hurt|Add the bandage to my expenses. I will dispute it later.
+hakimbeg|quarrel|Toqta counts hawks. I count what they eat.
+hakimbeg|farewell|My books are balanced. My patience is not.
+harinath|hello|Harinath. I can sing for a court, or walk away from one.
+harinath|road1|A good song travels farther than the singer.
+harinath|road2|The quiet between verses is also music.
+harinath|pleased|You chose peace when a song could still do its work.
+harinath|angry|You cannot call it order while people are afraid to speak.
+harinath|hurt|Sing something low. It keeps the pain company.
+harinath|quarrel|Tulsi carries the living and dead. I carry the words between them.
+harinath|farewell|I will sing where the listeners have not been ordered to stay.
+ilyas|hello|Ilyas. Give me a letter and do not ask what it says.
+ilyas|road1|A courier learns which doors open before dawn.
+ilyas|road2|The shortest road is the one no one is watching.
+ilyas|pleased|You trusted me with the message. I kept it sealed.
+ilyas|angry|A promise is a letter with no seal. It still counts.
+ilyas|hurt|I have carried worse news than this wound.
+ilyas|quarrel|Sukhlal sells candles near forts. I deliver the letters after.
+ilyas|farewell|I have one more letter to run, and it is mine.
+itibar|hello|Itibar Khan. I have keys, though no one recalls giving them.
+itibar|road1|Every lock has a story. Most owners dislike the ending.
+itibar|road2|A door left open is an invitation, not an accident.
+itibar|pleased|You let me handle the keys. Good judgement.
+itibar|angry|You promised access and then called it theft.
+itibar|hurt|Fetch the physician. I know where the cabinet is.
+itibar|quarrel|Bijli knows every road. I know which doors it reaches.
+itibar|farewell|I am leaving before someone remembers a key.
+kishandas|hello|Kishan Das. If you need it written, I am already listening.
+kishandas|road1|News reaches me twice: once as rumour, then as denial.
+kishandas|road2|A blank page has never once been innocent.
+kishandas|pleased|You gave me the full account, not the useful one.
+kishandas|angry|You hid the facts and blamed the record.
+kishandas|hurt|Write that I was brave. I will correct it later.
+kishandas|quarrel|Bhairav saw the dove. I saw what the court wanted reported.
+kishandas|farewell|There is a better story elsewhere. I am going to find it.
+lalkhan|hello|Lal Khan. The court has gone to war. The song remains.
+lalkhan|road1|A tune can remember what a family has forgotten.
+lalkhan|road2|The drum is not louder than the silence after it.
+lalkhan|pleased|You kept the musicians safe. That is a good beginning.
+lalkhan|angry|You sent the singers away before the song was finished.
+lalkhan|hurt|My voice is fine. My ribs are less cooperative.
+lalkhan|quarrel|Gulnaz rides through the hills. I used to write songs about them.
+lalkhan|farewell|I am looking for a court that still knows how to listen.
+mubarak|hello|Mubarak Ali. Tell me how many mouths you brought.
+mubarak|road1|A hungry soldier counts the miles in meals.
+mubarak|road2|Nothing is a difficult ration to procure.
+mubarak|pleased|You fed the camp before the horses.
+mubarak|angry|Poverty is not a strategy. It is what follows one.
+mubarak|hurt|Save the clean cloth for the wounded. I can wait.
+mubarak|quarrel|Ganga wins a fight. I must feed the winners and the losers.
+mubarak|farewell|I have counted the stores. I cannot count on you.
+bakhtawar|hello|Bakhtawar. Your problem has already been introduced to the right person.
+bakhtawar|road1|Most doors open after a conversation. Some after a second one.
+bakhtawar|road2|A favour is a coin that travels without a purse.
+bakhtawar|pleased|You remembered who made the arrangement.
+bakhtawar|angry|You broke the bargain and expected the price to vanish.
+bakhtawar|hurt|I am well enough to hear the offer. Continue.
+bakhtawar|quarrel|Rustam makes a duel of everything. I prefer a quieter settlement.
+bakhtawar|farewell|The next arrangement will be made without me.
+clerk|hello|Govind. I copy what is there, not what a lord wishes.
+clerk|road1|Every ledger has one page someone hopes you will miss.
+clerk|road2|Ink lasts longer than an apology.
+clerk|pleased|You let the books speak before the powerful did.
+clerk|angry|You punished the bearer instead of the thief.
+clerk|hurt|The numbers still add up. I am less certain.
+clerk|quarrel|Itibar has the keys. I have the copy of what they open.
+clerk|farewell|I will take the ledger where it can be read aloud.
+saint|hello|Haridas Baba. Sit if you like. The road is not going anywhere.
+saint|road1|A quiet man can still be carrying a storm.
+saint|road2|The hungry ask for bread. The well-fed ask who deserves it.
+saint|pleased|You made room for the one nobody invited.
+saint|angry|You knew the harm and did it anyway.
+saint|hurt|Pain is a guest. Do not offer it the whole house.
+saint|quarrel|Tewabech carries a letter. I carry questions it cannot answer.
+saint|farewell|I will walk with the people who have nowhere to sit.
+sukhlal|hello|Sukhlal. Need a candle? Need a way into a fort?
+sukhlal|road1|A candle is honest about how long it will last.
+sukhlal|road2|Fort walls look different when you sell outside them.
+sukhlal|pleased|You paid the maker before the buyer.
+sukhlal|angry|You bought the work and forgot the worker.
+sukhlal|hurt|Hold the flame there. I want to see the cut.
+sukhlal|quarrel|Ilyas brings letters. I sell the candles people read them by.
+sukhlal|farewell|I have another fort to visit. It may stay standing.
+taqarrub|hello|Hakim Daud. Ask about the Emperor, and I will ask who sent you.
+taqarrub|road1|A fever does not respect the rank on a letter.
+taqarrub|road2|Men ask for certainty when they fear the answer.
+taqarrub|pleased|You let me treat the wounded before asking their names.
+taqarrub|angry|A patient is not a clue to be pried open.
+taqarrub|hurt|Keep the knife clean. I have not finished with it.
+taqarrub|quarrel|Meghna asks what the body hides. I ask what the patient permits.
+taqarrub|farewell|I have said enough about the Emperor. I am leaving.
+yasaman|hello|Yasaman. Sit down; your pulse is already telling on you.
+yasaman|road1|A good diagnosis begins with listening, not a fine robe.
+yasaman|road2|The body keeps its own calendar.
+yasaman|pleased|You let me decide who needed help first.
+yasaman|angry|You mistook fear for consent.
+yasaman|hurt|The patient is you now. Hold still.
+yasaman|quarrel|Haridas trusts patience. I trust a clean instrument and a question.
+yasaman|farewell|I am going where a woman's skill needs less introduction.
+meghna|hello|Meghna Sen. I ask questions the respectable prefer to leave closed.
+meghna|road1|A river gives evidence. People give explanations.
+meghna|road2|I would like a room with light and no interruptions.
+meghna|pleased|You asked the people who were there, not the loudest man.
+meghna|angry|You chose a convenient lie over a difficult truth.
+meghna|hurt|Get me the clean cloth. Then tell me what happened.
+meghna|quarrel|Daud knows the court. I want to know what the body says.
+meghna|farewell|I have more to learn than this camp will allow.
+juliana|hello|Juliana Dias. I will mend you even if I dislike your captain.
+juliana|road1|A wound looks much the same under every flag.
+juliana|road2|The sea is a road that charges everyone differently.
+juliana|pleased|You let me treat the enemy too. Good.
+juliana|angry|You made the injury and called the cure wasteful.
+juliana|hurt|Do not apologise. Hold the bandage there.
+juliana|quarrel|Cornelia can find a mistake in any account but this one.
+juliana|farewell|I will take my kit where it is needed.
+ganga|hello|Ganga Sinsinwar. If you want a wrestler, stop staring and ask.
+ganga|road1|The road is broad. That does not make it yours.
+ganga|road2|A strong grip is useful. A strong word is better.
+ganga|pleased|You let me choose my contest. I chose well.
+ganga|angry|You called my strength a trick when it beat you.
+ganga|hurt|Give me a breath. I will get up on my own.
+ganga|quarrel|Mubarak counts the mouths. I count who gets fed last.
+ganga|farewell|I am going where the challenge is worth the walk.
+jamuna|hello|Jamuna Jadhav. I borrowed the horse. The owner is welcome to catch me.
+jamuna|road1|A good mare knows when a rider is lying.
+jamuna|road2|The hills have more exits than a court.
+jamuna|pleased|You asked before taking the horse. Unusual.
+jamuna|angry|You judged the thief and ignored the reason.
+jamuna|hurt|Find my mare first. I can find myself after.
+jamuna|quarrel|Uday wants a fort. I want the road that reaches it.
+jamuna|farewell|There is a horse waiting somewhere. I am going to apologise.
+ayla|hello|Ayla. Ask about the mare, not the miles.
+ayla|road1|A stolen horse leaves a trail if you know what it misses.
+ayla|road2|The desert is kinder than a false host.
+ayla|pleased|You trusted my lead through the pass.
+ayla|angry|You gave away my choice and called it protection.
+ayla|hurt|I will ride again when the horse stops limping.
+ayla|quarrel|Rampyari smells water. I smell a rider who has not slept.
+ayla|farewell|The trail goes north. I still owe the mare an answer.
+leyla|hello|Leyla Hatun. I came here by choice. Say that before you ask.
+leyla|road1|A rider sent to fetch me is usually the one who gets lost.
+leyla|road2|A quiet posting is a punishment with better curtains.
+leyla|pleased|You let me choose the road and the risk.
+leyla|angry|Do not call a cage a kindness.
+leyla|hurt|I have ridden through worse. This one needs stitching.
+leyla|quarrel|Alim complains about the wind. I complain when he slows down.
+leyla|farewell|I am leaving by the road I chose.
+gupse|hello|Gupse. I need riders who can say no to me.
+gupse|road1|Six riders are better than forty who resent you.
+gupse|road2|A horse knows who is pretending to be brave.
+gupse|pleased|You trusted me with the company. They followed.
+gupse|angry|You mistook obedience for loyalty.
+gupse|hurt|Count the riders. Then help me stand.
+gupse|quarrel|Zheng Lan commands a deck. I command the saddle.
+gupse|farewell|I am taking my six. We will make forty eventually.
+gulnaz|hello|Gulnaz Bakhtiari. I won a kettle crossing the Zagros. Still have it.
+gulnaz|road1|A ridge shows you who is following and who is waiting.
+gulnaz|road2|The kettle was worth the trouble. The wager was not.
+gulnaz|pleased|You gave me the difficult route. Good.
+gulnaz|angry|You asked for a hunter, then ignored the track.
+gulnaz|hurt|Leave the kettle. Help me with the shoulder.
+gulnaz|quarrel|Lal Khan sings about hills. I prefer to ride through them.
+gulnaz|farewell|There is another ridge to cross. I have the kettle.
+zheng_lan|hello|Zheng Lan. I have a ship, a crew, and no patience for shore rules.
+zheng_lan|road1|A coast is a promise made by the map.
+zheng_lan|road2|Nine ships can belong to nine people, depending on the tide.
+zheng_lan|pleased|You let me command my crew. They came.
+zheng_lan|angry|You asked for my advice, then treated it as decoration.
+zheng_lan|hurt|The deck is not here. The pain is.
+zheng_lan|quarrel|Lin files the past. I am trying to keep the ship afloat.
+zheng_lan|farewell|There is a coast with fewer questions. I will find it.
+tewabech|hello|Tewabech. The letter is sealed. My opinion is not.
+tewabech|road1|A message crosses borders more easily than its bearer.
+tewabech|road2|A court that fears questions is already answering them.
+tewabech|pleased|You heard the whole message before choosing your answer.
+tewabech|angry|You called a threat diplomacy because it arrived in silk.
+tewabech|hurt|The letter is safe. I would like the same courtesy.
+tewabech|quarrel|Haridas asks gently. That does not make the question small.
+tewabech|farewell|My next letter will be carried by someone who listens.
+cornelia|hello|Cornelia van Dijk. I can balance a book or a captain.
+cornelia|road1|Nine errors in the account. I am looking for the tenth.
+cornelia|road2|A widow learns which promises were only rented.
+cornelia|pleased|You paid the crew before the shareholders.
+cornelia|angry|You called missing wages an accounting detail.
+cornelia|hurt|Put the cost in the ledger. I will argue it later.
+cornelia|quarrel|Juliana heals the crew. I make sure the ship can pay them.
+cornelia|farewell|I am opening my own books somewhere else.
+khurshid|hello|Khurshid Mir. The shawls are mine. The name on the shop should be too.
+khurshid|road1|Fine wool takes time. Buyers pretend not to know.
+khurshid|road2|A good bargain leaves both sides able to return.
+khurshid|pleased|You paid the weavers what you promised.
+khurshid|angry|You priced the cloth and forgot the hands.
+khurshid|hurt|Keep the shawl clean. I need it for the account.
+khurshid|quarrel|Ponni dives for pearls. I sell cloth that keeps a household afloat.
+khurshid|farewell|I am taking my name and my trade with me.
+samudra|hello|Samudra. Cinnamon travels farther than most merchants.
+samudra|road1|The price in Amsterdam is not the price at the dock.
+samudra|road2|A secret route is a route with very expensive friends.
+samudra|pleased|You shared the profit with the people who carried it.
+samudra|angry|You called it honest trade after hiding the terms.
+samudra|hurt|I can smell the spice. I cannot lift the sack.
+samudra|quarrel|Ponni knows the water. I know what the cargo is worth.
+samudra|farewell|I have a new route. It needs no permission.
+ponni|hello|Ponni. I dive for pearls. I do not dive for orders.
+ponni|road1|The sea is quiet until it decides to be otherwise.
+ponni|road2|A merchant blinks before a diver does.
+ponni|pleased|You let the divers set the price.
+ponni|angry|You took the pearl and called the risk theirs.
+ponni|hurt|Give me a little air. I will do the rest.
+ponni|quarrel|Samudra knows the price on land. I know the one below.
+ponni|farewell|I am going back to the water. It asks less of me.
+tulsi|hello|Tulsi Dai. The living need a boat. The dead do too.
+tulsi|road1|I know the river by the weight of its silence.
+tulsi|road2|The fare is the same. The stories are not.
+tulsi|pleased|You paid the boatmen before the officer.
+tulsi|angry|You asked the poor to pay twice for your mistake.
+tulsi|hurt|Let me rest. The river will wait.
+tulsi|quarrel|Harinath carries words. I carry the people who need them.
+tulsi|farewell|There are more crossings than this one.
+bijli|hello|Bijli. Salt, grain, news. Which kind of load do you need?
+bijli|road1|A caravan has a thousand feet and one shared worry.
+bijli|road2|The secret costs extra if it is already common.
+bijli|pleased|You paid the carriers their full share.
+bijli|angry|You took the goods and left the road to us.
+bijli|hurt|The pack can wait. I cannot.
+bijli|quarrel|Itibar knows the doors. I know which road keeps them supplied.
+bijli|farewell|My people have a route without your orders.
+revati|hello|Revati Gond. Ask before you count our elephants.
+revati|road1|The forest is not empty because you cannot name its people.
+revati|road2|A path kept rough can keep a kingdom alive.
+revati|pleased|You asked the village before taking the herd.
+revati|angry|You called it tribute after we said no.
+revati|hurt|The elephants are safe? Then bind my arm.
+revati|quarrel|Mubarak counts the stores. I count who has the right to them.
+revati|farewell|I am going back to speak for my own people.
+ketaki|hello|Ketaki. Moti listens to me. You can try your luck.
+ketaki|road1|Elephants remember a handler who is gentle.
+ketaki|road2|A tusker does not care whose seal is on the order.
+ketaki|pleased|You let the animal choose its pace.
+ketaki|angry|You used a frightened elephant to frighten people.
+ketaki|hurt|Moti is safe. Now let me check the leg.
+ketaki|quarrel|Phra Chai sees the saddle. I see the animal under it.
+ketaki|farewell|I am taking Moti where no one will make him charge.
+rampyari|hello|Rampyari Godara. I can find water and spot a liar.
+rampyari|road1|The camel smells the rain before the cloud does.
+rampyari|road2|A dry well is a warning, not a challenge.
+rampyari|pleased|You listened when I said the water was bad.
+rampyari|angry|You ignored the warning and blamed the desert.
+rampyari|hurt|Save the water for the horse. I can wait.
+rampyari|quarrel|Ayla follows a mare's trail. I follow the water.
+rampyari|farewell|There is water ahead. I am going to it.
