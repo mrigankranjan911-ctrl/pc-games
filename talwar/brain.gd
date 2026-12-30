@@ -37,6 +37,11 @@ func step(b: Battle, dt: float) -> Vector2:
 	if target == null or not target.alive() or think <= 0.0:
 		think = rng.randf_range(0.4, 0.7)
 		target = b.pick_target(me)
+	if b.fort:
+		var going = _siege(b)
+		if going != null:
+			_idle()
+			return _walk_to(going, dt)
 	if target == null:
 		return _travel(b, dt)
 	var gap := me.pos.distance_to(target.pos)
@@ -56,6 +61,41 @@ func step(b: Battle, dt: float) -> Vector2:
 	if me.weapon.has("bow"):
 		return _archer(b, gap, dt)
 	return _rider(b, gap, dt) if me.horse else _fight(b, gap)
+
+
+## Where the siege wants him, or null if he should just fight.
+func _siege(b: Battle):
+	var f := b.fort
+	if target and (not f.in_sight(me, target) if me.weapon.has("bow") else not f.reachable(me, target)):
+		target = null
+	if me.perch > 0.0:
+		return me.pos if target == null else null
+	if b.orders_apply(me) and not me in f.crew:
+		return null
+	if not f.is_open():
+		if target and (me.weapon.has("bow") or me.pos.distance_to(target.pos) < 5.0) and not me in f.crew:
+			return null
+		if me.other.has("bow") and me.arrows > 0:
+			me.swap()
+		return f.post(b, me)
+	if target == null:       # nobody in reach: go in, or wait for them
+		if me.team == 0:
+			return f.way(me.pos, Vector3(clampf(me.pos.x, -4.0, 4.0), 0, f.half.y - 34.0))
+		return f.post(b, me)
+	if me.weapon.has("bow"):
+		return null
+	var next := f.way(me.pos, target.pos)
+	return null if next == target.pos or me.pos.distance_to(target.pos) < 3.0 else next
+
+
+func _walk_to(spot: Vector3, dt: float) -> Vector2:
+	var d := spot - me.pos
+	d.y = 0.0
+	if d.length() < 0.5:
+		me.turn_to(0.0 if me.team == 0 else PI, dt)
+		return Vector2.ZERO
+	me.turn_to(atan2(d.x, d.z), dt)
+	return Vector2(d.normalized().dot(me.right()), d.normalized().dot(me.forward())) * clampf(d.length() / 1.2, 0.35, 1.0)
 
 
 func _idle() -> void:
@@ -227,6 +267,8 @@ func _archer(b: Battle, gap: float, dt: float) -> Vector2:
 		var out := (me.pos - target.pos).normalized()
 		var spot := target.pos + out.rotated(Vector3.UP, 0.55 if id_side() else -0.55) * 19.0
 		return steer(spot, 0.85)
+	if me.perch > 0.0:
+		return move
 	if gap > far - 6.0:
 		move.y = 1.0
 	elif gap < 9.0:
@@ -240,8 +282,8 @@ func id_side() -> bool:
 
 ## Where to point the arrow: ahead of him, and up a little for the drop.
 func shot(from: Vector3) -> Vector3:
-	var up := target.seat() + 1.15
+	var up := target.seat() + 1.15 + target.pos.y
 	var time := from.distance_to(target.pos) / Combat.ARROW_SPEED
-	var to := target.pos + target.vel * time * lerpf(0.5, 1.0, me.skill) + Vector3(0, up + 4.9 * time * time, 0) - me.vel * 0.7 * time
+	var to := Vector3(target.pos.x, 0, target.pos.z) + target.vel * time * lerpf(0.5, 1.0, me.skill) + Vector3(0, up + 4.9 * time * time, 0) - me.vel * 0.7 * time
 	var way := (to - from).normalized()
 	return way.rotated(Vector3.UP, spread.x).rotated(me.right(), spread.y)

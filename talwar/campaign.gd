@@ -315,13 +315,95 @@ func city(id: String) -> void:
 	_check_quests(id)
 	_digest_quiet()
 	if w.hostile(st.realm):
+		if w.s.camp_at.get("city", "") == id:
+			_siege(id)
+			return
 		var box := _page(c.name, _scene(c.pic), c.text)
-		_note(box, "%s holds it with %d men on the walls, and you're an enemy here. %s" % [World.cap(w.realm_name(st.realm)), st.garrison, _odds_text(w.power(), st.garrison * 1.7 * 1.25)], Kit.ROSE)
-		_act(box, "Storm the gate", storm.bind(id), "Fight the garrison under its own walls", w.fit_men() >= 10)
+		_note(box, "%s holds it with %d men on the walls, and you're an enemy here. %s" % [World.cap(w.realm_name(st.realm)), st.garrison, _odds_text(w.power(), w.storm_power(id, "tree"))], Kit.ROSE)
+		_act(box, "Lay siege", func():
+			w.s.camp_at = {city = id, days = 0, ready = [], work = "", left = 0}
+			_siege(id), "Surround it, build a ram, dig a mine, or wait till they're hungry", w.fit_men() >= 10)
+		_act(box, "Storm the gate now, with a felled tree", storm.bind(id, "tree"), "It's quick, and it's the dearest way in", w.fit_men() >= 10)
 		_act(box, "Slip in after dark and trade", _sneak.bind(id))
 		_act(box, "Ride on", _go_out)
 		return
 	_city_home(id)
+
+
+const WORKS := {
+	ram = {name = "Build a covered ram", days = 3, cost = 40, tip = "The gate goes faster. The men under it still have to get there", done = "The ram's ready. The men have painted a face on it."},
+	guns = {name = "Bring up siege guns", days = 6, cost = 600, tip = "They crack the gate and clear most of the wall", done = "The guns are up. The gate's cracked, and the wall's gone quiet."},
+	mine = {name = "Dig a mine under the gate", days = 14, cost = 150, tip = "Slow, and then very quick", done = "The mine's under the gate and packed with powder. The diggers are standing a long way back."},
+	friend = {name = "Buy a friend inside", days = 4, cost = 260, tip = "He might open the gate, or he might keep your money", done = "Somebody inside will lift the bar at midnight. He's given his word, and you've given him the rest."},
+}
+
+## Sitting outside somebody's walls.
+func _siege(id: String) -> void:
+	var c: Dictionary = World.data.cities[id]
+	var st: Dictionary = w.s.cities[id]
+	var k: Dictionary = w.s.camp_at
+	var box := _page("The siege of %s" % c.name, _scene("siege_wall" if _scene("siege_wall") else c.pic), ["Your tents are up. Theirs is the better view.", "They're singing on the wall tonight. It's meant for you, and it's quite good.", "It's gone quiet inside. A dog was barking last week, and now it isn't.", "A woman lowers a basket from the wall every evening. Your men have begun putting bread in it."][mini(k.days / 6, 3)])
+	_note(box, "Day %d. %d men on the walls, %s. You've food for %d days." % [k.days, st.garrison, "fed and cheerful" if k.days < 10 else ("on half rations" if k.days < 20 else "eating the horses"), int(w.food_days())])
+	var how: String = w.best_way()
+	_note(box, "If you stormed it now: %s" % _odds_text(w.power(), w.storm_power(id, how)), Kit.CREAM)
+	if k.work != "":
+		_note(box, "%s: %d days to go." % [WORKS[k.work].name, k.left], Kit.GOLD)
+	for n in WORKS:
+		if n in k.ready:
+			_note(box, WORKS[n].done, Kit.GREEN)
+		elif k.work == "":
+			_act(box, "%s: %d rupees, %d days" % [WORKS[n].name, WORKS[n].cost, w.work_days(n)], func():
+				w.s.money -= WORKS[n].cost
+				k.work = n
+				k.left = w.work_days(n)
+				_siege(id), WORKS[n].tip, w.s.money >= WORKS[n].cost)
+	var h := _flow(box)
+	_act(h, "Wait a day", _siege_days.bind(id, 1))
+	_act(h, "Wait five days", _siege_days.bind(id, 5))
+	_act(h, "Call on them to surrender", _parley.bind(id), "Every four days", k.days - k.get("asked", -9) >= 4)
+	_act(box, "Storm it: %s" % {tree = "with a felled tree", ram = "with the ram", guns = "behind the guns", mine = "blow the mine and go in", friend = "through the open gate"}[how], storm.bind(id, how), "", w.fit_men() >= 10)
+	_act(box, "Lift the siege", func():
+		w.s.camp_at = {}
+		w.s.morale = maxf(0, w.s.morale - 4)
+		_go_out())
+
+
+func _siege_days(id: String, n: int) -> void:
+	for i in n:
+		var news_ := w.siege_day(id)
+		_digest_quiet()
+		if news_ == "":
+			continue
+		if news_ == "relief":
+			var realm: String = w.s.cities[id].realm
+			var m := int(clampf(w.men() * w.rng.randf_range(0.5, 1.1), 12, 70))
+			fight = {why = "relief", men = m, q = 1.5, city = id}
+			var box := _page("Dust on the road", _scene("dacoits", 250), "A column's come to save the city: %d men, with drums. They've seen you, and the people on the wall have seen them." % m)
+			_act(box, "Turn and fight", func(): _battle(w.their_line(w.realm_culture(realm), m, 1.5, "The captain of the relief"), "", "Drive them off!"))
+			_act(box, "Lift the siege and go", func():
+				fight = {}
+				w.s.camp_at = {}
+				_go_out())
+		elif news_ == "yield":
+			_tell("A white cloth on the gate", _scene(World.data.cities[id].pic), "The commander comes out on foot, with the keys and his cook. \"Feed them first,\" he says. \"Then we'll talk about who's won.\"", _taken.bind(id))
+			w.s.camp_at = {}
+			w.s.cities[id].garrison = 20
+			w.deed("peace", 1)
+		elif news_ == "cheat":
+			_tell("Your friend inside", _scene("dacoits", 250), "Your friend inside has sent his thanks, and a very small melon. The bar's still on the gate.", _siege.bind(id))
+		else:
+			_tell("The works", _scene("ravines", 250), WORKS[news_].done, _siege.bind(id))
+		return
+	_siege(id)
+
+
+func _parley(id: String) -> void:
+	w.s.camp_at.asked = w.s.camp_at.days
+	if w.would_yield(id):
+		w.s.camp_at = {}
+		_tell("A white cloth on the gate", _scene(World.data.cities[id].pic), "He asks for a day to think. Then he asks for an hour. Then the gate opens, and he's wearing his best coat.", _taken.bind(id))
+	else:
+		_tell("The commander on the wall", null, ["\"I can't hear you,\" he shouts. \"Come closer.\" You've heard about the ones who came closer.", "He says he'll surrender when the river runs uphill, and that he's sent a man to look.", "\"My mother held this wall in her day,\" he calls down. \"She'd want to know who your people are.\"", "He doesn't answer. Somebody empties a pot."][w.rng.randi() % 4], _siege.bind(id))
 
 
 func _sneak(id: String) -> void:
@@ -403,6 +485,7 @@ func _digest_quiet() -> void:
 
 
 func _go_out() -> void:
+	w.s.camp_at = {}
 	_leave_street()
 	var at: Vector2 = w.s.pos
 	for d in [Vector2(0, 9), Vector2(9, 0), Vector2(-9, 0), Vector2(0, -9)]:
@@ -576,9 +659,9 @@ func _converse(id: String, t: Dictionary, back: Callable) -> void:
 				match a[0]:
 					"like", "love":
 						var key := "love" if w.s.kin.has(id) else a[0]
-						st[key] = clampf(st[key] + float(a[1]), -50, 100)
+						st[key] = clampf(st[key] + w.warmth(float(a[1])), -50, 100)
 						if key == "like" and w.may_court(id) and float(a[1]) > 0.0:
-							st.love = minf(100, st.love + float(a[1]) * 0.7)
+							st.love = minf(100, st.love + w.warmth(float(a[1])) * 0.7)
 					"learn":
 						st.secret = true
 						if p.has("secret") and p.secret != "none":
@@ -612,6 +695,7 @@ func _answered(id: String, k: Array, back: Callable) -> void:
 	elif w.rng.randf() < 0.4:
 		n = 4.0
 		says = "\"Hm,\" says %s. It's a better sort of hm than last time."
+	n = w.warmth(n)
 	st[key] = clampf(st[key] + n, -50, 100)
 	if key == "like" and w.may_court(id) and n > 0:
 		st.love = minf(100, st.love + n * 0.7)
@@ -1053,10 +1137,11 @@ func _ambush(n: int, q: float, cul: String, who: String, text: String) -> void:
 		_battle(w.their_line(cul, n, q), "city", "Cut your way out!"))
 
 
-func storm(id: String) -> void:
+func storm(id: String, how := "tree") -> void:
 	var st: Dictionary = w.s.cities[id]
-	fight = {why = "storm", city = id, men = st.garrison, q = 1.7}
-	_battle(w.their_line(w.realm_culture(st.realm), st.garrison, 1.7, "The commander"), "city", "Take the gate!")
+	var q := w.wall_quality()
+	fight = {why = "storm", city = id, men = st.garrison, q = q, how = how}
+	_battle(w.their_line(w.realm_culture(st.realm), st.garrison, q, "The commander"), "city", {tree = "Get that tree to the gate!", ram = "Push the ram!", guns = "The gate's cracked! Push!", mine = "Through the smoke!", friend = "Quietly. Then not quietly."}[how])
 
 
 # --- Battle ----------------------------------------------------------------
@@ -1070,6 +1155,9 @@ func _battle(foes: Array, place: String, title: String) -> void:
 		colours = [Color("c8262c") if w.my_realm() == "" else w.realm_colour(w.my_realm()), _foe_colour()],
 		hero = {sex = w.s.me.sex, gear = _my_gear(), hp = w.s.hp, sword = w.s.skill.sword, turban = World.data.samaj[w.s.me.samaj].colour, name = w.s.me.name},
 	}
+	if fight.why == "storm":
+		spec.siege = {city = fight.city, prep = fight.how, size = float(World.data.cities[fight.city].people)}
+		spec.land = World.data.cities[fight.city].land
 	fight.foes = foes
 	_leave_street()
 	app.fight(spec, _settle)
@@ -1127,7 +1215,12 @@ func _settle(r: Dictionary) -> void:
 				w.like_realm(w.s.cities[v.city].realm, -30)
 				w.deed("cruelty", 5)
 				lines.append("You take ninety rupees, some grain and a cooking pot. Nobody in your line sings that night.")
+			"relief":
+				next = _siege.bind(f.city)
+				lines.append("The people on the wall have stopped singing.")
+				w.s.cities[f.city].garrison = maxi(15, int(w.s.cities[f.city].garrison * 0.85))
 			"storm":
+				w.s.camp_at = {}
 				next = _taken.bind(f.city)
 				lines.append("The gate's open.")
 			"ambush": lines.append("You're over the wall before the drums start.")
@@ -1138,7 +1231,10 @@ func _settle(r: Dictionary) -> void:
 				var p := w.party(f.party)
 				p.men = maxi(3, r.get("left", int(p.men * 0.6)))
 				p.wait = 6.0
-			"storm": w.s.cities[f.city].garrison = maxi(8, r.get("left", int(f.men * 0.7)))
+			"relief": w.s.camp_at = {}
+			"storm":
+				w.s.camp_at = {}
+				w.s.cities[f.city].garrison = maxi(8, r.get("left", int(f.men * 0.7)))
 		if r.get("fled", false):
 			lines.append("You got away with what could run.")
 			w.s.morale = maxf(0, w.s.morale - 5)
@@ -1350,7 +1446,7 @@ func _you() -> void:
 	row.add_child(a)
 	a.add_child(Kit.title("Skills", 20))
 	_note(a, "Level %d. Points to spend: %d. Next level at %d, you have %d." % [w.s.level, w.s.points, int(60.0 * w.s.level * w.s.level), int(w.s.xp)])
-	for k in [["sword", "Sword", "You hit harder"], ["command", "Command", "8 more men, and one more companion"], ["trade", "Trade", "Better prices"], ["talk", "Talk", "Courts and quarrels go your way"], ["scout", "Scouting", "Ride faster, see further, get away"]]:
+	for k in [["sword", "Sword", "You hit harder"], ["command", "Command", "8 more men, and one more companion"], ["trade", "Trade", "Better prices"], ["talk", "Talk", "Bargains, bribes and quarrels go your way"], ["charm", "Charisma", "People warm to you faster, families say yes, two more men follow you"], ["scout", "Scouting", "Ride faster, see further, get away"]]:
 		var r := Kit.row(8)
 		a.add_child(r)
 		var l := Kit.label("%s %d" % [k[1], w.s.skill[k[0]]], 15)

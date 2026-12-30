@@ -154,6 +154,11 @@ func _draw() -> void:
 	_text(Vector2(mid.x - 150, 38), str(mine), 26, FighterView.COLOURS[0].lightened(0.25), HORIZONTAL_ALIGNMENT_RIGHT, 130)
 	_text(Vector2(mid.x - 20, 36), "v", 18, INK, HORIZONTAL_ALIGNMENT_CENTER, 40)
 	_text(Vector2(mid.x + 20, 38), str(theirs), 26, FighterView.COLOURS[1].lightened(0.4), HORIZONTAL_ALIGNMENT_LEFT, 130)
+	if b.fort and not b.fort.is_open():
+		var gw := 220.0
+		_text(Vector2(mid.x - 150, 66), "The gate", 15, Color(INK, 0.9), HORIZONTAL_ALIGNMENT_CENTER, 300)
+		draw_rect(Rect2(mid.x - gw / 2.0 - 2, 74, gw + 4, 12), Color(0, 0, 0, 0.55))
+		draw_rect(Rect2(mid.x - gw / 2.0, 76, gw * b.fort.door / 100.0, 8), Color("a5794a"))
 	if mine > 1 or b.fighters.size() > 2:
 		var line: String = "F1 Hold    F2 Follow    F3 Charge       Now: " + Battle.ORDER_NAMES[b.order]
 		_text(Vector2(size.x - 420, size.y - 32), line, 15, Color(INK, 0.85), HORIZONTAL_ALIGNMENT_RIGHT, 392)

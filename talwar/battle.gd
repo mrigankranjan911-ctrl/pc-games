@@ -92,6 +92,87 @@ func line_up_from(mine: Array, theirs: Array, hero: Dictionary, apart := 40.0) -
 		reserves[team] = men.slice(now)
 
 
+var fort: Fort
+var garrison := 0
+
+## Attackers under the walls, defenders behind the gate and along the top.
+func line_up_siege(f: Fort, mine: Array, theirs: Array, hero: Dictionary) -> void:
+	fort = f
+	var strip := func(m: Dictionary) -> Dictionary:       # nobody rides at a wall
+		var d := m.duplicate()
+		if d.has("gear"):
+			d.gear = d.gear.duplicate()
+			d.gear.horse = ""
+		return d
+	mine = mine.map(strip)
+	theirs = theirs.map(strip)
+	var h: Dictionary = strip.call(hero)
+	var me := add(0, h.get("kind", 2), 0.6, Vector3(0, 0, -f.half.y - 44.0), 0.0, true)
+	_dress(me, h)
+	me.hp = clampf(h.get("hp", 100.0), 15.0, 100.0)
+	me.might = 1.0 + h.get("sword", 1) * 0.04
+	garrison = theirs.size()
+	var up := 0
+	if f.prep != "friend":
+		up = clampi(theirs.size() / 6, 2, 10)
+		if f.prep == "guns":
+			up = ceili(up * 0.4)
+	for i in mini(mine.size(), cap):
+		_recruit(0, mine[i], Vector3((i % 12 - 5.5) * 1.8, 0, -f.half.y - 47.0 - (i / 12) * 2.2))
+	reserves[0] = mine.slice(cap)
+	# The commander stays till last
+	var line := theirs.slice(1) + theirs.slice(0, 1)
+	for i in up:
+		var d: Dictionary = line.pop_front()
+		d.gear = d.get("gear", {}).duplicate()
+		d.gear.merge({weapon = "bow", side = "talwar", shield = ""}, true)
+		var x := (9.5 + (i / 2) * 3.4) * (1 if i % 2 else -1)
+		var a := _recruit(1, d, Vector3(x, f.wall_h, -f.half.y + 0.2))
+		a.perch = f.wall_h
+		a.arrows = 60
+	var ground := mini(line.size(), cap - up)
+	for i in ground:
+		var g := _recruit(1, line[i], Vector3.ZERO)
+		g.pos = f.post(self, g) + Vector3(0, 0, rng.randf_range(0.0, 2.0))
+	reserves[1] = line.slice(ground)
+
+
+var _still := {}             ## men walking into something: id -> [time stuck, way round]
+
+func _siege_step(dt: float) -> void:
+	var what := fort.push(self, dt)
+	if what != "":
+		events.append({what = "ram", who = player if player else fighters[0], at = Vector3(0, 1.4, -fort.half.y - 1.2), open = what == "open"})
+	if fort.is_open():      # the wall's no use now. Down they come
+		for f in fighters:
+			if f.perch > 0.0 and f.alive():
+				f.perch = maxf(0.0, f.perch - dt * 4.0)
+				f.pos.y = f.perch
+				f.pos.z = move_toward(f.pos.z, -fort.half.y + 2.6, dt * 1.6)
+
+
+## Keeps a man clear of the stones, and sends him round if he's stuck on a corner.
+func _walls(f: Fighter, was: Vector3, wish: Vector2, dt: float) -> void:
+	if f.perch > 0.0:
+		f.pos = Vector3(was.x, f.perch, f.pos.z if fort.is_open() else was.z)
+		f.vel = Vector3.ZERO
+		return
+	f.pos.y = 0.0
+	f.pos = fort.keep(f.pos, 0.34)
+	if f.is_player and not brains.has(f.id):
+		return
+	var st: Array = _still.get_or_add(f.id, [0.0, 0.0])
+	if wish.length() > 0.6 and f.pos.distance_to(was) < dt * 0.9:
+		st[0] += dt
+		if st[0] > 0.5:
+			st[0] = -0.7
+			st[1] = [-1.0, 1.0][rng.randi() % 2]
+	elif st[0] > 0.0:
+		st[0] = 0.0
+	elif st[0] < 0.0:
+		st[0] = minf(0.0, st[0] + dt)
+
+
 func _dress(f: Fighter, d: Dictionary) -> void:
 	f.name = d.get("name", "")
 	f.troop = d.get("troop", -1)
@@ -119,7 +200,10 @@ func _reinforce(dt: float) -> void:
 		if reserves[team].is_empty() or on_field(team) > cap * 0.7:
 			continue
 		for i in mini(7, reserves[team].size()):
-			var f := _recruit(team, reserves[team].pop_front(), Vector3((i - 3) * 1.9, 0, (-1.0 if team == 0 else 1.0) * 50.0))
+			var at := Vector3((i - 3) * 1.9, 0, (-1.0 if team == 0 else 1.0) * 50.0)
+			if fort:
+				at = Vector3((i - 3) * 1.9, 0, -fort.half.y - 50.0) if team == 0 else Vector3((i - 3) * 1.2, 0, fort.half.y - 30.0)
+			var f := _recruit(team, reserves[team].pop_front(), at)
 			events.append({what = "arrive", who = f})
 
 
@@ -142,6 +226,8 @@ func count(team: int) -> int:
 func winner() -> int:
 	if count(0) == 0:
 		return 1
+	if fort and fort.is_open() and count(1) <= garrison / 5:      # they've had enough
+		return 0
 	return 0 if count(1) == 0 else -1
 
 
@@ -176,6 +262,8 @@ func pick_target(me: Fighter) -> Fighter:
 	var score := INF
 	for f in fighters:
 		if f.team == me.team or not f.alive():
+			continue
+		if fort and not (fort.in_sight(me, f) if me.weapon.has("bow") else fort.reachable(me, f)):
 			continue
 		var s := me.pos.distance_to(f.pos) + absf(me.angle_to(f.pos)) * 0.6
 		var brain: Brain = brains.get(me.id)
@@ -233,16 +321,24 @@ func threat_to(me: Fighter) -> Fighter:
 func step(dt: float, wish := Vector2.ZERO, look := 0.0) -> void:
 	time += dt
 	_reinforce(dt)
+	if fort:
+		_siege_step(dt)
 	for f in fighters:
 		if not f.alive():
 			if f.vel != Vector3.ZERO:
 				f.walk(Vector2.ZERO, dt)
 			continue
+		var stood := f.pos
+		var go := wish
 		if f.is_player and not brains.has(f.id):
 			f.turn_to(look, dt)
-			f.walk(wish, dt)
 		else:
-			f.walk(brains[f.id].step(self, dt) if brains.has(f.id) else Vector2.ZERO, dt)
+			go = brains[f.id].step(self, dt) if brains.has(f.id) else Vector2.ZERO
+			if fort and _still.has(f.id) and _still[f.id][0] < 0.0 and go.length() > 0.5:
+				go = Vector2(_still[f.id][1], 0.25)
+		f.walk(go, dt)
+		if fort:
+			_walls(f, stood, go, dt)
 		var before := f.swing_part() if f.state == Fighter.State.SWING else 0.0
 		var was := f.state
 		f.tick(dt)
@@ -299,7 +395,11 @@ func _fly(dt: float) -> void:
 				near = d.length_squared()
 				hit = o
 				where = w
-		if hit:
+		if hit and hit.perch > 0.0 and rng.randf() < 0.45:       # behind the battlements
+			hit = null
+			a.life = 0.0
+			events.append({what = "stuck", who = by, at = to, way = a.vel.normalized()})
+		elif hit:
 			a.life = 0.0
 			var facing := absf(hit.angle_to(hit.pos - a.vel))
 			if hit.has_shield() and facing < hit.shield.arc and where != "horse" and (hit.state == Fighter.State.BLOCK or (facing < 0.7 and rng.randf() < 0.3)):
@@ -307,7 +407,7 @@ func _fly(dt: float) -> void:
 				events.append({what = "block", who = by, on = hit, at = to, perfect = false, arrow = true})
 			else:
 				_wound(by, hit, a.hurt * by.might, by.weapon.get("through", 0.1), where, to, a.vel.normalized() * 0.5, true)
-		elif to.y < 0.02:
+		elif to.y < 0.02 or fort and fort.stops(to):
 			a.life = 0.0
 			events.append({what = "stuck", who = by, at = to, way = a.vel.normalized()})
 		a.pos = to
@@ -468,12 +568,12 @@ func _push_apart() -> void:
 	var n := fighters.size()
 	for i in n:
 		var a := fighters[i]
-		if not a.alive():
+		if not a.alive() or a.perch > 0.0:
 			continue
 		for j in range(i + 1, n):
 			var b := fighters[j]
 			var wide := 0.8 + (0.35 if a.horse else 0.0) + (0.35 if b.horse else 0.0)
-			if absf(a.pos.x - b.pos.x) > wide or absf(a.pos.z - b.pos.z) > wide or not b.alive():
+			if absf(a.pos.x - b.pos.x) > wide or absf(a.pos.z - b.pos.z) > wide or not b.alive() or b.perch > 0.0:
 				continue
 			var d := b.pos - a.pos
 			var gap := d.length()
@@ -484,6 +584,8 @@ func _push_apart() -> void:
 				a.pos -= push * share
 				b.pos += push * (2.0 - share)
 		a.pos.y = 0.0
+		if fort:
+			continue
 		var flat := Vector2(a.pos.x, a.pos.z)
 		if flat.length() > FIELD:
 			flat = flat.normalized() * FIELD

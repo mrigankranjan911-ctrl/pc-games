@@ -51,7 +51,7 @@ For relatives: `stranger`, `court1`, `court2`, `family`, `secret`, `answer`.
 
 ## Romance
 
-- Everyone is 21 or over, says yes in their own words, and can say no and mean it.
+- Everyone is 18 or over, says yes in their own words, and can say no and mean it.
 - `camp` scenes stop at the tent flap: the talk before, then the next morning. Nothing explicit, because the game fades to black.
 - A highborn woman agrees to live with the player unmarried only if she loves them deeply, and her family takes offence. Write her reasons, not only her feelings.
 - Nobody is given, bought or owned as a lover. If the period did that to someone, let them say what they think of it.

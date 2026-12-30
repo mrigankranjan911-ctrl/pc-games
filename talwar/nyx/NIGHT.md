@@ -13,7 +13,7 @@
 - **Everyone must sound different.** In batch 2 too many people answered with a wise line that corrects the player. Let some ramble, brag, sulk, change the subject, get it wrong, or say four words. Cover the names: you should still know who's speaking.
 - **Everyday detail**: food, feet, weather, money, mothers, animals, bad roads.
 - **In love talks, show it by what they do.** Fewer speeches about choice and freedom. No two romances should have the same shape.
-- Everyone's an adult, 21 or over in anything romantic. They say yes in their own words, and can say no and mean it. Night scenes stop at the tent flap. No woman exists only to be courted.
+- Everyone's an adult, 18 or over in anything romantic. They say yes in their own words, and can say no and mean it. Night scenes stop at the tent flap. No woman exists only to be courted.
 - Caste is shown honestly: who has power, who pays for it, who pushes back. Nobody's nature comes from their birth. The joke is never on a faith or a community.
 - Real people keep to what's known of them before March 1658. If you aren't sure of a fact, write `unsure` in `notes.txt`.
 

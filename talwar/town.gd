@@ -27,6 +27,9 @@ var half := Vector2(56, 74)
 var field: Field
 var start := Vector3(0, 0, -60)
 var lamps: Array = []
+var wall_h := 8.0
+var street := 6.0
+var siege := false             ## the gate's shut, with its leaves drawn separately
 
 
 func _ready() -> void:
@@ -54,7 +57,7 @@ func _city() -> void:
 	var big := clampf(size / 350.0, 0.0, 1.0)
 	half = Vector2(lerpf(48, 60, big), lerpf(60, 80, big))
 	var hz := half.y
-	var street := lerpf(5.0, 7.5, big)             # half the width of the main street
+	street = lerpf(5.0, 7.5, big)             # half the width of the main street
 	start = Vector3(0, 0, -hz + 9.0)
 	_walls(big)
 	# Paving
@@ -139,6 +142,7 @@ func _floor(at: Vector3, h: Vector2) -> void:
 
 func _walls(big: float) -> void:
 	var h := lerpf(6.5, 9.0, big)
+	wall_h = h
 	var c: Color = S.wall
 	var X := half.x
 	var Z := half.y
@@ -189,6 +193,8 @@ func _gate(p: Vector3, turn_sign: float, h: float, w: float) -> void:
 		M.lathe(p + Vector3(q * w / 2.0, 0, 0), [Vector2(2.6, 0), Vector2(2.2, h + 1.0), Vector2(2.6, h + 1.3), Vector2(2.6, h + 1.7), Vector2(0, h + 1.7)], 12, c, Masonry.STONE)
 		M.chhatri(p + Vector3(q * w / 2.0, h + 1.8, 0), 1.35, 1.9, S.trim, S.dome)
 		# leaves of the door, standing open
+		if siege and p.z < 0.0:
+			continue
 		M.box(p + Vector3(q * (open / 2.0 - 0.15), 0, turn_sign * 3.4), Vector3(0.25, 4.6, 2.4), S.wood, Masonry.WOOD)
 	for i in 5:
 		M.chhatri(p + Vector3((i - 2) * 2.0, h + 0.1, 0), 0.62, 1.2, S.trim, S.dome)

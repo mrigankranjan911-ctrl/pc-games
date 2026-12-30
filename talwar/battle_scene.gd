@@ -45,13 +45,25 @@ var world := Node3D.new()
 
 
 func _ready() -> void:
-	field = Field.new()
+	if spec.has("siege"):
+		town = Town.new()
+		town.id = spec.siege.city
+		town.land = spec.land
+		town.size = spec.siege.size
+		town.seed_ = absi(hash(town.id)) % 99991
+		town.siege = true
+		add_child(town)
+		field = town.field
+		field.colours = spec.get("colours", FighterView.COLOURS)
+	else:
+		field = Field.new()
 	field.land = spec.get("land", "plains")
 	field.place = spec.get("place", "")
 	field.seed_ = spec.get("seed", 1526)
 	field.colours = spec.get("colours", FighterView.COLOURS)
 	FighterView.COLOURS = field.colours
-	add_child(field)
+	if town == null:
+		add_child(field)
 	add_child(world)
 	add_child(cam)
 	cam.fov = 68
@@ -84,7 +96,11 @@ func _ready() -> void:
 	battle.damage_to_player = spec.get("harm", 0.85)
 	battle.warning = spec.get("warning", 0.30)
 	battle.level_skill = spec.get("skill", 0.0)
-	battle.line_up_from(spec.mine, spec.theirs, spec.hero, 12.0 if spec.mine.size() + spec.theirs.size() < 4 else 40.0)
+	if town:
+		battle.line_up_siege(Fort.new(town.half, town.wall_h, town.street, town.M.solids, spec.siege.prep), spec.mine, spec.theirs, spec.hero)
+		_works()
+	else:
+		battle.line_up_from(spec.mine, spec.theirs, spec.hero, 12.0 if spec.mine.size() + spec.theirs.size() < 4 else 40.0)
 	if bot:
 		battle.brains[battle.player.id] = Brain.new(battle.player, 5)
 	for f in battle.fighters:
@@ -96,6 +112,104 @@ func _ready() -> void:
 	horn.play()
 	drums.play()
 	_camera(1.0)
+
+
+var town: Town
+var ram: Node3D
+var leaves: Array[Node3D] = []
+var fallen_door := 0.0
+var aside := 0.0
+
+## The gate's two leaves, and the ram.
+func _works() -> void:
+	var fort := battle.fort
+	for q: float in [-1.0, 1.0]:
+		var hinge := Node3D.new()
+		hinge.position = Vector3(q * Fort.OPEN_W / 2.0, 0, -fort.half.y)
+		add_child(hinge)
+		var m := Masonry.new()
+		m.box(Vector3(-q * 1.3, 0, 0), Vector3(2.58, 6.7, 0.32), Color(0.40, 0.25, 0.14), Masonry.WOOD)
+		for y: float in [0.7, 2.6, 4.5]:
+			m.box(Vector3(-q * 1.3, y, -0.02), Vector3(2.56, 0.26, 0.42), Color(0.25, 0.23, 0.22))
+			for x in 4:       # spikes against elephants
+				m.lathe(Vector3(-q * (0.4 + x * 0.6), y + 0.8, -0.16), [Vector2(0.10, -0.08), Vector2(0.10, 0.08), Vector2(0.0, 0.08)], 6, Color(0.30, 0.28, 0.27))
+		m.meshes(hinge)
+		leaves.append(hinge)
+		if fort.is_open():
+			hinge.rotation = Vector3(PI / 2.0, 0, 0) if spec.siege.prep == "mine" else Vector3(0, q * 1.7, 0)
+	if fort.is_open():
+		fallen_door = 9.0
+		return
+	ram = Node3D.new()
+	add_child(ram)
+	var m := Masonry.new()
+	var wood := Color(0.44, 0.29, 0.17)
+	if spec.siege.prep == "ram" or spec.siege.prep == "guns":
+		for x: float in [-1.75, 1.75]:
+			for z: float in [-2.4, 2.4]:
+				m.box(Vector3(x, 0.3, z), Vector3(0.18, 2.5, 0.18), wood, Masonry.WOOD)
+				m.solids.clear()
+			m.box(Vector3(x, 0.45, 0), Vector3(0.2, 0.22, 5.6), wood, Masonry.WOOD)
+			m.quad(Vector3(x * 1.25, 2.6, -3.0), Vector3(x * 1.25, 2.6, 3.0), Vector3(0, 3.6, 3.0), Vector3(0, 3.6, -3.0), Vector3(signf(x) * 0.5, 0.86, 0), Color(0.52, 0.38, 0.26), Masonry.CLOTH)
+	m.meshes(ram)
+	for x: float in [-1.75, 1.75]:
+		for z: float in [-1.9, 1.9]:
+			var wheel := MeshInstance3D.new()
+			var c := CylinderMesh.new()
+			c.top_radius = 0.5
+			c.bottom_radius = 0.5
+			c.height = 0.16
+			var mat := StandardMaterial3D.new()
+			mat.albedo_color = Color(0.34, 0.22, 0.13)
+			c.material = mat
+			wheel.mesh = c
+			wheel.rotation.z = PI / 2.0
+			wheel.position = Vector3(x + signf(x) * 0.12, 0.5, z)
+			wheel.name = "wheel%d%d" % [x, z]
+			ram.add_child(wheel)
+	var log_ := Node3D.new()
+	log_.name = "log"
+	ram.add_child(log_)
+	var beam := MeshInstance3D.new()
+	var b := CylinderMesh.new()
+	b.top_radius = 0.24
+	b.bottom_radius = 0.30
+	b.height = 6.4
+	var bark := StandardMaterial3D.new()
+	bark.albedo_color = Color(0.36, 0.24, 0.15)
+	bark.roughness = 1.0
+	b.material = bark
+	beam.mesh = b
+	beam.rotation.x = PI / 2.0
+	log_.add_child(beam)
+	var cap := MeshInstance3D.new()
+	var k := SphereMesh.new()
+	k.radius = 0.36
+	k.height = 0.8
+	var iron := StandardMaterial3D.new()
+	iron.albedo_color = Color(0.24, 0.23, 0.23)
+	iron.metallic = 0.6
+	iron.roughness = 0.5
+	k.material = iron
+	cap.mesh = k
+	cap.position.z = 3.2
+	log_.add_child(cap)
+	log_.position.y = 1.25
+
+
+func _siege_view(dt: float) -> void:
+	var fort := battle.fort
+	if ram:
+		if fort.is_open():
+			aside = minf(1.0, aside + dt * 0.4)
+		var a := smoothstep(0.0, 1.0, aside)
+		ram.position = Vector3(5.6 * smoothstep(0.35, 1.0, a), field.height(0, fort.ram_z), fort.ram_z - 5.0 * a)
+		(ram.get_node("log") as Node3D).position.z = 0.5 + sin(fort.ram_swing * PI) * 1.1 - (0.7 * clampf(fort.ram_clock - 0.8, 0.0, 1.2))
+	if fort.is_open() and fallen_door < 1.0:
+		fallen_door = minf(1.0, fallen_door + dt * 1.6)
+		for i in 2:
+			var q := -1.0 if i == 0 else 1.0
+			leaves[i].rotation = Vector3(fallen_door * fallen_door * PI / 2.0 * 0.97, q * fallen_door * 0.25, 0)
 
 
 func _view(f: Fighter) -> void:
@@ -275,7 +389,7 @@ func _aim_bow(me: Fighter) -> void:
 	for o in battle.fighters:
 		if o.team == me.team or not o.alive():
 			continue
-		var at := o.pos + Vector3(0, 1.2 + o.seat() + field.height(o.pos.x, o.pos.z), 0)
+		var at := o.pos + Vector3(0, 1.2 + o.pos.y + o.seat() + field.height(o.pos.x, o.pos.z), 0)
 		var along := (at - cam.position).dot(ahead)
 		if along > 3.0 and along < near and (cam.position + ahead * along).distance_to(at) < 1.0:
 			near = along
@@ -344,6 +458,15 @@ func _show_events() -> void:
 		var who: Fighter = e.who
 		var mine: bool = who.is_player or (e.has("on") and e.on.is_player)
 		match e.what:
+			"ram":
+				_sound("clang", e.at, 3.0)
+				_sound("fall", e.at, 6.0)
+				_burst(e.at + Vector3(0, 0.4, 0), Color(0.45, 0.30, 0.18), 30 if e.open else 12, 4.0, 0.06, false)
+				if me_near(e.at):
+					shake = maxf(shake, 0.9 if e.open else 0.45)
+				if e.open:
+					hud.say("The gate's down! In!", 3.0)
+					horn.play()
 			"arrive":
 				_view(who)
 			"swing":
@@ -399,6 +522,10 @@ func _show_events() -> void:
 					elif e.on.is_player:
 						hud.say("You're down. Your men fight on. Hold Space to hurry.", 4.0)
 	battle.events.clear()
+
+
+func me_near(at: Vector3) -> bool:
+	return battle.player.pos.distance_squared_to(at) < 900.0
 
 
 func _sound(n: String, at: Vector3, db: float) -> void:
@@ -459,14 +586,41 @@ func _process(dt: float) -> void:
 			v.mount.visible = v.visible or v.dead_for >= 0.0
 		if v.step_due and v.position.distance_squared_to(cam.position) < 200.0:
 			_sound("step", v.position, -14.0 if v.f.is_player else -19.0)
+	if battle.fort:
+		_siege_view(dt)
 	_camera(dt)
 
+
+var eye := Vector3.ZERO
+var follow: Fighter
+var follow_wait := 0.0
+var dead_wait := 0.0
 
 func _camera(dt: float) -> void:
 	var me := battle.player
 	if bot:
 		look = lerp_angle(look, me.yaw, 1.0 - exp(-dt * 5.0))
 	shake = move_toward(shake, 0.0, dt * 3.0)
+	# When you're down, the eye goes on with one of your men
+	var on := me.pos
+	if not me.alive() and dead_wait > 2.5:
+		if follow == null or not follow.alive() and follow_wait > 1.5:
+			follow_wait = 0.0
+			var near := INF
+			for f in battle.fighters:
+				if f.team == me.team and f.alive():
+					var d := f.pos.distance_to(eye) - (6.0 if f.state == Fighter.State.SWING else 0.0) - (f.pos.z * 0.8 if town else 0.0)
+					if d < near:
+						near = d
+						follow = f
+		if follow:
+			follow_wait += dt if not follow.alive() else 0.0
+			on = follow.pos
+			if town and not follow.horse:
+				look = lerp_angle(look, follow.yaw, 1.0 - exp(-dt * 1.2))
+	elif not me.alive():
+		dead_wait += dt
+	eye = on if me.alive() else eye.lerp(on, 1.0 - exp(-dt * 3.0))
 	var ahead := Vector3(sin(look) * cos(tilt), sin(tilt), cos(look) * cos(tilt))
 	var side := Vector3(-cos(look), 0, sin(look))
 	saddle = lerpf(saddle, 1.0 if me.horse else 0.0, 1.0 - exp(-dt * 4.0))
@@ -474,9 +628,12 @@ func _camera(dt: float) -> void:
 	var up_by := (2.12 if me.alive() else 2.6) + 0.72 * saddle
 	var back := (2.6 if me.alive() else 4.2) + 1.35 * saddle - 0.8 * pull
 	cam.fov = 68.0 - 14.0 * pull + (clampf(me.horse.v / 10.0, 0.0, 1.0) * 7.0 if me.horse else 0.0)
-	ground = lerpf(ground, field.height(me.pos.x, me.pos.z), 1.0 - exp(-dt * 9.0))
-	var at := me.pos + Vector3(0, up_by, 0) + side * (0.45 + 0.2 * pull) - ahead * back
+	ground = lerpf(ground, field.height(eye.x, eye.z), 1.0 - exp(-dt * 9.0))
+	var at := eye + Vector3(0, up_by, 0) + side * (0.45 + 0.2 * pull) - ahead * back
 	at.y = maxf(at.y + ground, field.height(at.x, at.z) + 0.3)
+	if town:
+		var head := eye + Vector3(0, 1.7 + ground, 0)
+		at = head.lerp(at, town.clear_way(head, at))
 	at += Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)) * 0.035 * shake * shake
 	cam.position = cam.position.lerp(at, 1.0 - exp(-dt * 26.0))
 	cam.look_at(cam.position + ahead)

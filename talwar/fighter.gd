@@ -46,6 +46,7 @@ var name := ""
 var troop := -1              ## which soldier of the warband this is, for the count afterwards
 var look := {}               ## turban colour, woman and so on, for the picture
 var struck := false          ## this swing has already met something
+var perch := 0.0             ## standing this high up, on a wall
 var stop_time := 0.0         ## brief freeze when steel meets something
 var kills := 0
 var blocks_made := 0

@@ -194,6 +194,65 @@ func _time_for(moment: String, id: String) -> bool:
 	return true
 
 
+# --- Sieges ----------------------------------------------------------------------
+
+const EDGE := {tree = 2.05, ram = 1.8, guns = 1.35, mine = 1.05, friend = 1.0}   ## what the wall's worth to them
+
+func best_way() -> String:
+	for n in ["friend", "mine", "guns", "ram"]:
+		if n in s.camp_at.get("ready", []):
+			return n
+	return "tree"
+
+
+## How good the men on the wall are. Hunger takes the edge off.
+func wall_quality() -> float:
+	return 1.6 - clampf((s.camp_at.get("days", 0) - 8) * 0.025, 0.0, 0.55)
+
+
+func storm_power(id: String, how: String) -> float:
+	return s.cities[id].garrison * 0.8 * wall_quality() * EDGE[how]
+
+
+func work_days(n: String) -> int:
+	var d: int = {ram = 3, guns = 6, mine = 14, friend = 4}[n]
+	if n == "mine":
+		d -= best("learn") / 2
+	elif n == "guns" and with_me().any(func(k): return k in ["manucci", "english"]):
+		d -= 2
+	return d
+
+
+func would_yield(id: String) -> bool:
+	var push: float = power() / maxf(storm_power(id, best_way()), 1.0) * 0.5 + s.camp_at.days * 0.022 + best("talk") * 0.02 + s.skill.charm * 0.025 + s.renown / 900.0
+	return push > 1.15
+
+
+## A day outside the walls. Returns what happened: "", "relief", "yield", "cheat" or the work that's finished.
+func siege_day(id: String) -> String:
+	var k: Dictionary = s.camp_at
+	var st: Dictionary = s.cities[id]
+	step(1.0)
+	k.days += 1
+	st.siege = maxf(st.siege, 2.0)
+	if k.days > 10:
+		st.garrison = maxi(15, st.garrison - ceili(st.garrison * (0.012 if k.days < 20 else 0.028)))
+	if k.work != "":
+		k.left -= 1
+		if k.left <= 0:
+			var n: String = k.work
+			k.work = ""
+			if n == "friend" and rng.randf() > 0.55 + best("talk") * 0.05:
+				return "cheat"
+			k.ready.append(n)
+			return n
+	if k.days > 26 and rng.randf() < 0.10:
+		return "yield"
+	if k.days > 5 and rng.randf() < 0.035:
+		return "relief"
+	return ""
+
+
 # --- Promises to your companions ----------------------------------------------
 
 ## Something you've said you'll do for one of your people.
@@ -244,9 +303,9 @@ func promise_kept(q: Dictionary) -> String:
 		effects("goods %s -%d" % [q.good, q.n])
 	effects(d.does)
 	var st: Dictionary = s.comps[q.who]
-	st.like = clampf(st.like + float(d.like), -100, 100)
+	st.like = clampf(st.like + warmth(float(d.like)), -100, 100)
 	if may_court(q.who) and float(d.like) > 0:
-		st.love = minf(100, st.love + float(d.like))
+		st.love = minf(100, st.love + warmth(float(d.like)))
 	add_xp(20)
 	return d.after
 
@@ -329,9 +388,9 @@ func begin(hero: Dictionary, sd := 0) -> void:
 	rng.seed = sd if sd else randi()
 	s = {
 		day = START, me = hero, money = 400, animals = 1, renown = 5, morale = 60.0, xp = 0, level = 1, points = 0,
-		skill = {sword = 1, command = 1, trade = 1, talk = 1, scout = 1}, hp = 100.0,
+		skill = {sword = 1, command = 1, trade = 1, talk = 1, scout = 1, charm = 1}, hp = 100.0,
 		goods = {grain = 2}, gear = start_gear(hero), bag = [], paid = {}, troops = [], comps = {}, kin = {}, lords = {}, realms = {}, cities = {}, villages = {}, parties = [], wars = {},
-		samaj = {}, deeds = {}, serve = "", rank = 0, fiefs = [], quests = [], log = [], next_party = 1, next_event = 4.0, truce = {}, own = "", emperor = false, wild = hero.get("wild", 1), seen = {},
+		samaj = {}, deeds = {}, serve = "", rank = 0, fiefs = [], quests = [], log = [], next_party = 1, next_event = 4.0, truce = {}, own = "", emperor = false, camp_at = {}, wild = hero.get("wild", 1), seen = {},
 	}
 	for d in DEEDS:
 		s.deeds[d] = 0
@@ -376,7 +435,7 @@ func begin(hero: Dictionary, sd := 0) -> void:
 		s.money += 100
 	elif hero.past == "noble":
 		s.skill.command += 1
-		s.skill.talk += 1
+		s.skill.charm += 2
 		s.renown += 25
 		s.money -= 200
 	for i in 16:
@@ -498,7 +557,7 @@ func tidy() -> void:
 
 
 func max_men() -> int:
-	return 20 + s.skill.command * 8 + int(s.renown / 8.0) + (30 if s.own != "" else 0) + (15 if s.rank >= 2 else 0)
+	return 20 + s.skill.command * 8 + s.skill.charm * 2 + int(s.renown / 8.0) + (30 if s.own != "" else 0) + (15 if s.rank >= 2 else 0)
 
 
 func troop_name(t: Dictionary) -> String:
@@ -507,6 +566,12 @@ func troop_name(t: Dictionary) -> String:
 
 func with_me() -> Array:
 	return s.comps.keys().filter(func(id): return s.comps[id].state == "with")
+
+
+## Charisma: people warm to you faster, and are slower to walk out.
+func warmth(n: float) -> float:
+	var c: float = s.skill.charm - 1
+	return n * (1.0 + c * 0.07) if n > 0.0 else n * (1.0 - c * 0.03)
 
 
 ## The best the company has at something: you or a companion.
@@ -1357,7 +1422,7 @@ func marriage_bar(id: String) -> String:
 
 func may_court(id: String) -> bool:
 	var p := person(id)
-	return p.sex != s.me.sex and int(p.age) >= 21 and absi(int(p.age) - int(s.me.age)) <= 11 and not id in NOT_FOR_YOU and data.people.get(id, {}).get("wed", "") != "no"
+	return p.sex != s.me.sex and int(p.age) >= 18 and int(s.me.age) >= 18 and absi(int(p.age) - int(s.me.age)) <= 11 and not id in NOT_FOR_YOU and data.people.get(id, {}).get("wed", "") != "no"
 
 
 ## They like you well enough, but no. Everyone here has a life that isn't you.
@@ -1372,7 +1437,7 @@ func dowry(id: String) -> int:
 func family_view(id: String) -> Dictionary:
 	var k: Dictionary = data.kin[id]
 	var l: Dictionary = data.lords[k.house]
-	var why: Array = [["Your name", minf(s.renown / {ruler = 7.0, great = 5.0, zamindar = 3.0}[l.rank], 60)], ["What %s thinks of you" % l.name, s.lords[k.house].rel * 0.6], ["Your way with words", best("talk") * 2.0]]
+	var why: Array = [["Your name", minf(s.renown / {ruler = 7.0, great = 5.0, zamindar = 3.0}[l.rank], 60)], ["What %s thinks of you" % l.name, s.lords[k.house].rel * 0.6], ["Your way with words", best("talk") * 1.5], ["Your charm", s.skill.charm * 2.5]]
 	if s.me.samaj == l.samaj:
 		why.append(["You're one of their own people", 18])
 	elif l.samaj in ["brahmins", "rajputs"] and s.me.samaj in ["outside", "weavers", "forest", "herders"]:
@@ -1656,7 +1721,7 @@ func after_battle(r: Dictionary, foe_men: int, foe_q: float) -> Dictionary:
 		s.morale = minf(100, s.morale + 8)
 		deed("battle", 1 + worth / 60.0)
 	else:
-		s.morale = maxf(0, s.morale - 14)
+		s.morale = maxf(0, s.morale + warmth(-14.0))
 	add_xp(worth * (0.9 if r.won else 0.3) + r.get("kills", 0) * 4.0)
 	tidy()
 	return {dead = dead, hurt = hurt}

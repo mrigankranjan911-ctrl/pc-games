@@ -30,7 +30,7 @@ Renown lets you lead more men and join a kingdom. An oath brings villages. A cit
 Men eat every day and are paid every week. Buy where a thing's made (green) and sell where it's wanted (gold).
 
 Companions, lovers and lords all remember what you do. Every one of them can say no."
-const PASTS := [["soldier", "Soldier", "Better sword, four old comrades"], ["trader", "Trader", "350 more rupees, bullocks, better prices"], ["scholar", "Scholar", "Talks well, and is trusted at court"], ["noble", "Poor noble", "A known name and an empty purse"]]
+const PASTS := [["soldier", "Soldier", "Better sword, four old comrades"], ["trader", "Trader", "350 more rupees, bullocks, better prices"], ["scholar", "Scholar", "Talks well, and is trusted at court"], ["noble", "Poor noble", "Charming, with a known name and an empty purse"]]
 const FOLK := {H = ["brahmins", "rajputs", "kayasths", "khatris", "jats", "herders", "artisans", "weavers", "outside", "forest", "banjaras", "marathas"],
 	M = ["sayyids", "afghans", "turks", "weavers", "artisans", "banjaras", "jats"], S = ["khatris", "jats", "artisans", "outside"], J = ["khatris"], X = ["firangis"]}
 const MEN := ["player_m1", "player_m2", "player_m3", "player_m4", "player_m5", "player_m6", "player_m7", "player_m8"]
@@ -341,7 +341,7 @@ func _creator() -> void:
 		hero.sex = "f" if i else "m"
 		hero.face = FACES[0] if i else MEN[0]
 		_creator())
-	_slide(f, "Age: %d" % hero.age, hero.age, 21, 30, func(x): hero.age = int(x))
+	_slide(f, "Age: %d" % hero.age, hero.age, 18, 30, func(x): hero.age = int(x))
 	var sl: HSlider = f.get_child(-1).get_child(1)
 	sl.step = 1
 	sl.value_changed.connect(func(x): f.get_child(2).get_child(0).text = "Age: %d" % int(x))
