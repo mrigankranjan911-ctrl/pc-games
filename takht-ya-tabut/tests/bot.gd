@@ -40,6 +40,10 @@ func card() -> void:
 		if o.chance >= 0: s += (o.chance - 50) * .4
 		if o.die >= 0: s -= o.die
 		if o.t.begins_with("Smile") or o.t.begins_with("Arrest"): s += 40 if g.S.t % 3 else -60
+		if o.t.begins_with("It's time. Take"): s += 60 if g.career.sure().size() * 2 >= g.owned(g.career.patron()).size() or g.age(g.me()) >= 25 else -60
+		if o.t == "Take the throne" or o.t.begins_with("Take the throne from"): s += 60
+		if o.tip.contains("double the credit"): s += 14
+		if o.t.begins_with("Let him decide"): s += 15
 		if s > score:
 			score = s
 			best = i
@@ -48,6 +52,8 @@ func card() -> void:
 
 func decide() -> void:
 	var S := g.S
+	if g.career.on(): return
+	reign()
 	for p in g.mine():
 		if S.P[p].holder == "" and p != S.cap and g.mine().filter(func(x): return S.P[x].holder == "").size() > g.crown_limit():
 			var a: Array = g.court().filter(func(c): return g.can_serve(g.ch(c), true) and g.holder_of(c).size() == 0 and g.ch(c).role in ["noble", "general", "brother"])
@@ -102,3 +108,26 @@ func decide() -> void:
 				for p in g.owned(r):
 					if S.P[p].occ != "me" and (to == "" or g.war._dist(h.at, p) < g.war._dist(h.at, to)): to = p
 			if to != "": g.war.march(to)
+
+
+## The slower business of being an emperor.
+func reign() -> void:
+	var S := g.S
+	if S.gold > 14 and g.roll(25):
+		var need := ["honour", "charter", "custom", "wonder", "edict"]
+		match g.pick(need):
+			"honour": g.emp.set_path(g.pick(Data.paths.keys()), "honour")
+			"charter": g.emp.charter(g.pick(Data.samaj.keys()))
+			"custom": g.emp.adopt(g.pick(Data.customs.keys()))
+			"edict": g.emp.edict(g.pick(Data.edicts.keys()))
+	if S.gold > 30 and S.wonder.is_empty():
+		for w in Data.wonders:
+			var at: Array = g.emp.wonder_places(w)
+			if at.size() and not w in S.wonders and S.gold > g.emp.wonder_cost(w) * .5:
+				if g.emp.raise_wonder(w, at[0]) == "": break
+	if S.gold > 150 and S.host.eleph < 130: g.war.recruit("eleph")
+	if S.iqbal > 50 and S.law_wait == 0 and g.mod("women") < 1: 
+		for cat in Data.laws:
+			for o in Data.laws[cat]:
+				if Data.laws[cat][o].fx.get("women", 0) >= 1: g.set_law(cat, o)
+	if g.emp.horse_ready() == "" and S.gold > 60: g.emp.send_horse()

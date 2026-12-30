@@ -25,6 +25,56 @@ func run() -> void:
 	await snap("01_title")
 	m.new_screen()
 	await snap("02_new")
+	m.ng.way = "L"
+	m.new_screen()
+	await snap("02_new_fort")
+	m.g = Sim.new()
+	m.g.new_career("shepherd", "mughal", "", "Normal", 7)
+	await m.start_play()
+	await snap("20_career")
+	m.g.ev.choose(0)
+	m.g.S.queue.append(m.g.career.duty_card())
+	m.refresh()
+	await snap("21_duty")
+	m.g.S.queue.clear()
+	m.g.S.career.rank = 4
+	m.g.S.gold = 12.0
+	m.g.S.queue.append(m.g.career.work_card())
+	m.refresh()
+	await snap("22_work")
+	m.g.S.queue.clear()
+	for p in ["kabul", "kandahar", "badakhshan"]: m.g.career.add_support(p, 60)
+	m.page = "throne"
+	m.sel = "kandahar"
+	m.refresh()
+	await snap("23_service")
+	m.g.career.king_dies()
+	m.page = ""
+	m.sel = ""
+	m.refresh()
+	await snap("24_king_dies")
+	m.g.S.queue.clear()
+	m.g.career.seize()
+	m.g.S.flags.crowned = 1
+	m.g.S.gold = 60.0
+	m.g.S.iqbal = 70.0
+	for t in [["throne", "jewels"], ["throne", "edicts"], ["throne", "wonders"], ["people", "paths"], ["people", "samaj"], ["people", "customs"]]:
+		m.page = t[0]
+		m.tab[t[0]] = t[1]
+		m.refresh()
+		await snap("25_%s_%s" % t)
+	m.page = ""
+	for p in ["lahore", "delhi", "agra", "awadh", "gwalior", "mewat", "kannauj"]: m.g.war.annex(p)
+	for e in ["council_famine", "well", "d_nose", "coronation_m", "samrat"]:
+		m.g.S.queue.append({"ev": e, "cast": {}, "p": "lahore", "r": ""})
+		m.refresh()
+		await snap("26_" + e)
+		m.g.S.queue.clear()
+	m.g.add_person("esma")
+	m.g.S.queue.append({"ev": "arrival_f", "cast": {"a": "esma"}, "p": "lahore", "r": ""})
+	m.refresh()
+	await snap("27_arrival")
+	m.g.S.queue.clear()
 	m.g = Sim.new()
 	m.g.new_game("T", "", "Normal", 11, {"mar": 3})
 	await m.start_play()

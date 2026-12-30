@@ -20,6 +20,8 @@ var rng := RandomNumberGenerator.new()
 var war: War
 var plot: Plots
 var ev: Events
+var career: Career
+var emp: Empire
 var fxm := {}  # summed effects of laws and technology
 
 
@@ -28,6 +30,8 @@ func _init() -> void:
 	war = War.new(self)
 	plot = Plots.new(self)
 	ev = Events.new(self)
+	career = Career.new(self)
+	emp = Empire.new(self)
 
 
 # ------------------------------------------------------------ helpers
@@ -41,7 +45,7 @@ func roll(pct: float) -> bool: return rng.randf() * 100.0 < pct
 func pick(a: Array): return a[rng.randi() % a.size()] if a.size() else null
 func mod(k: String, base := 0.0) -> float: return fxm.get(k, base)
 func age(c: Dictionary) -> int: return int((S.t - c.born) / 12.0)
-func year() -> int: return 1526 + int((S.t + 5) / 12.0)
+func year() -> int: return S.get("y0", 1526) + int((S.t + 5) / 12.0)
 func month() -> int: return int(S.t + 5) % 12
 func date() -> String: return "%s %d" % [MONTHS[month()], year()]
 func alive(id: String) -> bool: return S.C.has(id) and S.C[id].alive
@@ -62,14 +66,21 @@ func note(t: String, kind := "") -> void:
 func title() -> String:
 	var n := mine().size()
 	var m: bool = me().faith == "M"
+	if career.on(): return career.rank_name()
+	if S.flags.has("samrat"): return "Samrat Chakravartin"
+	if S.flags.has("crowned") and n >= 6: return "Padshah" if m else "Maharajadhiraja"
 	if n >= 25: return "Padshah" if m else "Maharajadhiraja"
 	if n >= 12: return "Sultan" if m else "Maharaja"
 	if n >= 5: return "Amir" if m else "Raja"
-	return STARTS[S.start].title
+	return STARTS[S.start].title if STARTS.has(S.start) else ("Khan" if m else "Thakur")
 
 
 func stage() -> String:
 	var n := mine().size()
+	if career.on(): return "Regent" if S.career.regent else ("Diwan" if S.career.rank == 4 else "In service")
+	if S.flags.has("samrat"): return "Chakravartin"
+	if S.throne.size() and S.wars.has(S.throne.r): return "War for the throne"
+	if S.flags.has("crowned"): return "Emperor"
 	return "Rise" if n < 5 else ("Climb" if n < 12 else "Rule")
 
 
@@ -92,14 +103,15 @@ func holder_of(c: String) -> Array:
 
 # ------------------------------------------------------------ setup
 
-func new_game(start: String, name := "", mode := "Normal", seed := 0, points := {}) -> void:
+func new_game(start: String, name := "", mode := "Normal", seed := 0, points := {}, who := {}) -> void:
 	if seed: rng.seed = seed
 	else: rng.randomize()
-	var st: Dictionary = STARTS[start]
-	S = {"v": 1, "t": 0, "start": start, "mode": mode, "me": "you", "heir": "", "P": {}, "R": {}, "C": {}, "gold": 16.0, "debt": 0.0, "iqbal": 25.0,
+	var st: Dictionary = who if who.size() else STARTS[start]
+	S = {"v": 2, "y0": 1526, "career": {}, "friend": "", "landed": 0, "birth": 8, "jati": "", "t": 0, "start": start, "mode": mode, "me": "you", "heir": "", "P": {}, "R": {}, "C": {}, "gold": 16.0, "debt": 0.0, "iqbal": 25.0,
 		"law": {}, "law_wait": 0, "tech": [], "tprog": {}, "focus": "composite", "mood": {}, "flags": {}, "log": [], "queue": [], "later": [], "plots": [], "schemes": [],
 		"wars": {}, "truce": {}, "battle": {}, "host": {}, "pool": {}, "harvest": 1.0, "sky": "", "taster": false, "guard": false, "seen": {}, "lastcat": "",
 		"over": st.over, "vassals": [], "claims": [], "evidence": {}, "dead": {}, "reigns": [], "kills": 0, "wins": 0, "cards": 0, "mercy": 0, "honour": 0, "aiwars": [], "tyranny": 0.0, "over_op": 55.0, "dread": 0.0, "plotted": 0, "conq": 0, "spouses": 0}
+	emp.start()
 	for r in Data.realms:
 		var d: Dictionary = Data.realms[r].duplicate()
 		d.merge({"str": 0.0, "alive": true, "rel": 50.0, "born": -(d.age * 12)})
@@ -113,13 +125,17 @@ func new_game(start: String, name := "", mode := "Normal", seed := 0, points := 
 		var d: Dictionary = Data.provinces[p]
 		S.P[p] = {"id": p, "owner": "me" if p == st.prov else d.realm, "occ": "", "holder": "", "farm": d.farm, "trade": d.trade, "fort": d.fort, "faith": d.faith,
 			"prosp": 55.0, "control": 60.0, "unrest": 15.0, "works": [], "building": {}, "conq": -99, "siege": 0.0}
-	S.P[st.prov].control = 78.0
-	S.cap = st.prov
+	if st.prov != "":
+		S.P[st.prov].control = 78.0
+		S.cap = st.prov
 	for r in S.R: S.R[r].str = realm_cap(r)
 	S.C.you = {"id": "you", "name": name if name != "" else st.name, "sex": "m", "born": -24 * 12, "group": st.group, "faith": st.faith, "at": "court", "role": "ruler",
-		"mar": 11, "dip": 10, "ste": 9, "int": 9, "lrn": 8, "traits": ["brave"], "want": "command", "fear": "", "secret": "none", "pic": {"T": "dara", "R": "jaswant", "A": "ghazi"}[start], "bio": st.line,
+		"mar": 11, "dip": 10, "ste": 9, "int": 9, "lrn": 8, "traits": ["brave"], "want": "command", "fear": "", "secret": "none", "pic": {"T": "dara", "R": "jaswant", "A": "ghazi"}.get(start, "guard"), "bio": st.line,
 		"alive": true, "health": 100.0, "mods": [], "love": 0.0, "glory": 0.0, "seclevel": 0}
 	for k in points: S.C.you[k] += points[k]
+	if start == "C":
+		_career_world(st)
+		return
 	for c in Data.people:
 		var d: Dictionary = Data.people[c]
 		if d.start == "-": S.pool[c] = true
@@ -139,6 +155,55 @@ func new_game(start: String, name := "", mode := "Normal", seed := 0, points := 
 	S.queue.append({"ev": "opening_" + start, "cast": {}, "p": S.cap, "r": st.over})
 
 
+## Start with nothing: a servant at one of five courts, in June 1522, aged eighteen.
+func new_career(origin: String, court_id: String, name := "", mode := "Normal", seed := 0, points := {}, pic := "") -> void:
+	var o: Dictionary = Career.ORIGIN[origin]
+	new_game("C", name, mode, seed, points, {"prov": "", "over": "", "group": o.group, "faith": o.faith, "name": o.name, "house": "", "title": "", "minor": "", "line": o.line,
+		"origin": origin, "court": court_id, "pic": pic if pic != "" else o.pics[0]})
+
+
+func _career_world(st: Dictionary) -> void:
+	var o: Dictionary = Career.ORIGIN[st.origin]
+	var c: Dictionary = Career.COURT[st.court]
+	S.y0 = 1522
+	S.birth = o.birth
+	S.jati = o.jati
+	var y: Dictionary = S.C.you
+	y.born = -18 * 12
+	y.pic = st.pic
+	y.traits = o.traits.duplicate()
+	y.bio = o.line
+	for k in SKILLS: y[k] = y[k] - 1 + o.sk.get(k, 0)
+	# 1522: the Lodis still have Delhi, and Babur's still in Kabul
+	for p in ["delhi", "agra", "sambhal", "gwalior", "kannauj", "awadh", "jaunpur", "kara", "bayana", "kalpi", "mewat", "lahore", "sirhind", "ghazipur"]: S.P[p].owner = "lodi"
+	S.P.narwar.owner = "mewar"
+	for r in S.R:
+		S.R[r].born += 48
+		S.R[r].str = realm_cap(r)
+	for id in Data.people:
+		var d: Dictionary = Data.people[id]
+		if d.start == "-": S.pool[id] = true
+		elif d.start == "*" and not (id == "nizamud" and S.R[st.court].faith == "H") or c.cast != "" and d.start == c.cast and not d.role in ["general", "brother"]: add_person(id)
+	for id in S.C:
+		if id != "you": S.C[id].role = "noble" if S.C[id].role in ["diwan", "spymaster"] else S.C[id].role
+	var cult: String = {"bengal": "bengali", "vijaya": "telugu"}.get(st.court, Data.group_of(S.R[st.court].group))
+	for i in (6 if c.cast == "" else 3): make_person(Data.group_of(cult), "f" if i == 2 else "m", rng.randi_range(22, 44), cult)
+	var f := make_person("hindustani", "m", 20)
+	S.friend = f
+	S.C[f].merge({"traits": ["loyal", "brave", "merry"], "want": "command", "fear": "being left behind", "secret": "none", "pic": "guard" if st.pic != "guard" else "moti", "mar": 13, "dip": 11, "bio": "You met in the rain on the first day, outside the same shut gate. He had half a melon."}, true)
+	var b := make_person(st.group, "m", 20)
+	S.C[b].merge({"kin": "brother", "role": "brother", "faith": st.faith, "want": "command", "fear": "being forgotten", "traits": ["brave", "ambitious", "merry"], "bio": "Your cousin. He came along because you were going. He's keeping count of who's paid for dinner."}, true)
+	S.heir = b
+	for g in Data.GROUPS: S.mood[g] = 50.0
+	S.mood[st.group] = 58.0
+	for cat in Data.laws: S.law[cat] = Data.laws[cat].keys()[1] if cat == "land" else Data.laws[cat].keys()[0]
+	S.office = {"general": "", "diwan": "", "spymaster": "", "envoy": "", "scholar": ""}
+	S.host = {"up": false, "at": c.cap, "path": [], "horse": 0, "foot": 0, "guns": 0, "eleph": 0, "levy": 0.0, "morale": 75.0, "leader": "you", "siege": ""}
+	career.begin(st.origin, st.court)
+	recalc()
+	note("You've come to %s with nothing." % c.n)
+
+
 func add_person(c: String) -> void:
 	var d: Dictionary = Data.people[c].duplicate(true)
 	d.merge({"born": S.t - d.age * 12 - rng.randi() % 12, "at": "court", "alive": true, "health": 95.0, "mods": [], "love": 0.0, "glory": 0.0, "seclevel": 0, "since": S.t})
@@ -147,7 +212,7 @@ func add_person(c: String) -> void:
 
 
 ## A new courtier for when the written cast has run out.
-func make_person(group: String, sex := "m", a := 28) -> String:
+func make_person(group: String, sex := "m", a := 28, culture := "") -> String:
 	var id := "x%d" % (S.C.size() + 1)
 	var pics := {"turani": ["qaravul", "rival", "murad", "barha"], "irani": ["asad", "dara", "jafar", "salih"], "afghan": ["haidar", "barha", "ghazi", "daulat"],
 		"rajput": ["ramsingh", "jaswant", "bahadur", "chandarbhan"], "hindustani": ["clerk", "ilyas", "guard", "raghunath"]}
@@ -158,20 +223,29 @@ func make_person(group: String, sex := "m", a := 28) -> String:
 		var x: String = pick(pool)
 		if not x in t and not (x == "craven" and "brave" in t) and not (x == "brave" and "craven" in t) and not (x == "honest" and "deceitful" in t) and not (x == "deceitful" and "honest" in t): t.append(x)
 	var surname: String = {"turani": " Beg", "irani": " Mirza", "afghan": " Khan", "rajput": " Singh", "hindustani": ""}[group] if sex == "m" else {"rajput": " Kanwar", "hindustani": ""}.get(group, " Begum")
-	S.C[id] = {"id": id, "name": pick(Data.names[group][sex]) + surname, "sex": sex, "born": S.t - a * 12, "group": group, "faith": "H" if group in ["rajput"] else "M", "at": "court", "role": "noble",
+	var south: bool = culture in ["telugu", "kannada", "tamil", "malayali"]
+	var east: bool = culture in ["bengali", "odia", "assamese"]
+	var from: String = "south" if south else ("bengali" if east else ("deccani" if culture == "deccani" else group))
+	if from != group:
+		surname = ""
+		pics[group] = {"south": ["vishwanath", "jagannath", "ratnakar", "kavindra"], "bengali": ["shuja", "jagannath", "harinath", "nizam"], "deccani": ["shivaji", "asad", "bahadur", "haidar"]}[from]
+		ladies[group] = {"south": ["kamakshi", "ponni", "lalitha"], "bengali": ["madhabi", "meghna", "aparna"], "deccani": ["ahilya", "sumati"]}[from]
+	S.C[id] = {"id": id, "name": pick(Data.names[from][sex]) + surname, "sex": sex, "born": S.t - a * 12, "group": group, "faith": "H" if group in ["rajput"] else "M", "at": "court", "role": "noble",
 		"mar": rng.randi_range(5, 16), "dip": rng.randi_range(5, 16), "ste": rng.randi_range(5, 16), "int": rng.randi_range(5, 16), "lrn": rng.randi_range(4, 15),
 		"traits": t, "want": pick(["land", "command", "gold", "office", "fame", "peace"]), "fear": "being passed over", "secret": pick(["none", "none", "debt", "thief", "lover", "spy"]),
 		"pic": pick(pics[group] if sex == "m" else ladies[group]), "bio": "One of the many who come to a rising court to see how high it goes.", "alive": true, "health": 95.0, "mods": [], "love": 0.0, "glory": 0.0, "seclevel": 0, "since": S.t}
 	if group == "hindustani" and sex == "m" and roll(50): S.C[id].faith = "H"
+	if from in ["south", "deccani"]: S.C[id].faith = "H"
 	return id
 
 
 func recalc() -> void:
 	fxm = {}
-	var mult := {"land": 1, "trade": 1, "levy": 1, "upkeep": 1, "footup": 1, "siege": 1}
+	var mult := {"land": 1, "trade": 1, "levy": 1, "upkeep": 1, "footup": 1, "siege": 1, "build": 1}
 	var all := []
 	for cat in S.law: all.append(Data.laws[cat][S.law[cat]].fx)
 	for t in S.tech: all.append(Data.techs[t].fx)
+	all.append_array(emp.effects())
 	for f in all:
 		for k in f:
 			if mult.has(k): fxm[k] = fxm.get(k, 1.0) * f[k]
@@ -199,6 +273,7 @@ func reasons(id: String) -> Array:
 	if c.get("kin", "") != "": out.append(["Your own blood", 6])
 	if c.love != 0.0: out.append(["Love" if c.love > 0 else "Bitterness", roundi(c.love * .35)])
 	if c.get("wife", false) and wives().size() > 1: out.append(["Shares you with %s" % ("another wife" if wives().size() == 2 else "others"), -5 * (wives().size() - 1) - (6 if "jealous" in c.traits else 0)])
+	if mine().size() >= 5: out.append(["Your right to rule", roundi((emp.right() - 50) * .22)])
 	if S.tyranny > 1: out.append(["Your tyranny", -roundi(S.tyranny)])
 	if S.mercy and "kind" in c.traits: out.append(["Your mercy", S.mercy * 3])
 	if S.honour: out.append(["Your word", clampi(S.honour * 2, -12, 10)])
@@ -332,6 +407,14 @@ func succeed() -> bool:
 	for g in S.mood: S.mood[g] = lerpf(S.mood[g], 48, .5)
 	recalc()
 	note("%s takes the seat of %s." % [c.name, old.name], "good")
+	S.birth = maxi(S.birth, 10) if S.flags.has("crowned") else S.birth
+	S.right_t = -1
+	if career.on():
+		S.career.rank = maxi(0, S.career.rank - 1)
+		S.career.merit = float(Career.NEED[S.career.rank])
+		if S.career.regent: S.career.regent = 0
+		S.career.end = maxi(S.career.end, S.t + 14)
+		return true
 	S.queue.append({"ev": "accession", "cast": {}, "p": S.cap, "r": S.over})
 	return true
 
@@ -346,13 +429,22 @@ func income(p: String) -> Dictionary:
 	var x: Dictionary = S.P[p]
 	var k: float = clampf(x.prosp / 60.0, .2, 1.7) * clampf(x.control / 80.0, .1, 1.1)
 	if x.occ != "": k = 0
-	var share: float = 1.0 - (mod("holder", .45) if x.holder != "" else 0.0)
+	var share: float = (1.0 - (mod("holder", .45) if x.holder != "" else 0.0)) * (1.0 - graft())
 	var farm: float = x.farm
 	var trade: float = x.trade
 	for b in x.works:
 		farm += Data.buildings[b].fx.get("farm", 0)
 		trade += Data.buildings[b].fx.get("trade", 0)
-	return {"land": farm * 1.5 * k * mod("land", 1.0) * share * (1.0 + _of("diwan", "ste") * .008), "trade": trade * 1.0 * k * mod("trade", 1.0) * share}
+	return {"land": farm * 1.5 * k * soft(mod("land", 1.0)) * share * (1.0 + _of("diwan", "ste") * .008), "trade": trade * 1.0 * k * soft(mod("trade", 1.0)) * share}
+
+
+## What sticks to clerks' fingers on the way to the capital. It grows with the empire.
+func graft() -> float:
+	return clampf((mine().size() - 6) * .013, 0, .42) * (.7 if "chancery" in S.tech else 1.0) * (.85 if S.law.grant == "crown" else 1.0)
+
+
+## Good laws, customs and charters add up, but less and less.
+static func soft(x: float) -> float: return x if x < 1.25 else 1.25 + (x - 1.25) * .4
 
 
 func _of(office: String, sk: String) -> float:
@@ -375,8 +467,11 @@ func budget() -> Dictionary:
 	var trib: float = .15 * land if S.over != "" else 0.0
 	var vas := 0.0
 	for r in S.vassals: vas += realm_cap(r) * .00022
-	return {"land": land, "trade": trade / 12.0, "army": army, "house": house, "tribute": trib, "vassals": vas, "interest": S.debt * .012,
-		"month": trade / 12.0 + vas - army - house - S.debt * .012, "year": land - trib + (trade / 12.0 + vas - army - house - S.debt * .012) * 12.0}
+	# a full treasury is everybody's business
+	var guard: float = maxf(0, n - 5) * .16 + n * n * .004
+	var leak: float = maxf(0, S.gold - 60) * .013
+	var m: float = trade / 12.0 + vas - army - guard - house - leak - S.debt * .012
+	return {"land": land, "trade": trade / 12.0, "army": army, "house": house, "guard": guard, "leak": leak, "tribute": trib, "vassals": vas, "interest": S.debt * .012, "month": m, "year": land - trib + m * 12.0}
 
 
 func school_rate() -> float:
@@ -401,6 +496,14 @@ func busy() -> bool: return S.queue.size() > 0 or S.battle.size() > 0 or S.dead.
 func tick() -> void:
 	if busy(): return
 	S.t += 1
+	if career.on():
+		_people()
+		_schemes()
+		war._realms()
+		if S.career.rank >= 3: plot.month()
+		if not S.dead.size(): career.month()
+		if career.on() and not S.dead.size() and S.queue.is_empty(): ev.month()
+		return
 	_sky()
 	_provinces()
 	_money()
@@ -410,6 +513,7 @@ func tick() -> void:
 	_schemes()
 	war.month()
 	plot.month()
+	if not S.dead.size(): emp.month()
 	if not S.dead.size(): ev.month()
 
 
@@ -440,7 +544,7 @@ func _worst() -> String:
 
 ## Control lost to distance, and to being too big for the clerks you have.
 func far(p: String) -> float:
-	return war._dist(p, S.cap) / 48.0 * (.55 if "dak" in S.tech else 1.0) * (.75 if "sarai" in S.tech else 1.0)
+	return war._dist(p, S.cap) / 48.0 * (.55 if "dak" in S.tech else 1.0) * (1.0 - minf(.5, mod("speed") * .22))
 
 
 func overreach() -> float:
@@ -461,7 +565,7 @@ func _provinces() -> void:
 		ct -= far(p) + reach
 		x.control = move_toward(x.control, clampf(ct, 5, 100), 3)
 		var alien: float = 0.0 if Data.provinces[p].faith == me().faith else 6.0
-		var ut: float = 14 + mod("unrest") + pop.call("unrest") + alien + maxf(0, 50 - x.prosp) * .5 + maxf(0, S.tyranny) * .3 - (S.mood.peasants - 50) * .3 - S.mercy * 1.5
+		var ut: float = 14 + mod("unrest") + pop.call("unrest") + alien + emp.unrest_in(p) + maxf(0, 50 - x.prosp) * .5 + maxf(0, S.tyranny) * .3 - (S.mood.peasants - 50) * .3 - S.mercy * 1.5
 		if S.t - x.conq < 24: ut += 24
 		if h.size() and "cruel" in h.traits: ut += 8
 		if h.size() and "greedy" in h.traits: ut += 5
@@ -505,7 +609,7 @@ func _money() -> void:
 			S.iqbal = maxf(0, S.iqbal - 3)
 			note("There's no money. Men are walking home.", "bad")
 	# men drift back to a host at home
-	if not S.host.up: S.host.morale = move_toward(S.host.morale, 80, 4)
+	if not S.host.up: S.host.morale = move_toward(S.host.morale, minf(100, 80 + mod("morale")), 4)
 
 
 func credit() -> float:
@@ -561,6 +665,7 @@ func _people() -> void:
 	if S.heir == "" or not alive(S.heir): S.heir = best_heir()
 	# courts draw people as they rise
 	var want := mini(26, 9 + mine().size())
+	if career.on(): want = 14
 	if court().size() < want and roll(20):
 		var a: Array = S.pool.keys()
 		var id: String
@@ -569,6 +674,9 @@ func _people() -> void:
 			id = a[0]
 			add_person(id)
 		else: id = make_person(pick(Data.NOBLES), "f" if roll(30) else "m", rng.randi_range(22, 40))
+		if career.on():
+			note("%s has come to court." % ch(id).name)
+			return
 		S.queue.append({"ev": "arrival_f" if ch(id).sex == "f" else "arrival", "cast": {"a": id}, "p": S.cap, "r": ""})
 
 
@@ -660,10 +768,14 @@ func build(p: String, b: String) -> String:
 	if S.P[p].building.size(): return "They're already building here."
 	if b in S.P[p].works: return "It's already here."
 	if S.P[p].works.size() >= 4: return "There's no more room."
-	if S.gold < d.cost: return "You need %d lakh." % d.cost
-	S.gold -= d.cost
+	var cost := build_cost(b)
+	if S.gold < cost: return "You need %d lakh." % cost
+	S.gold -= cost
 	S.P[p].building = {"id": b, "left": d.months}
 	return ""
+
+
+func build_cost(b: String) -> int: return roundi(Data.buildings[b].cost * mod("build", 1.0))
 
 
 func gift(id: String) -> String:
@@ -798,6 +910,8 @@ func act(a: Array) -> String:
 			S.evidence[a[1]] = "secret"
 			return arrest(a[1])
 		"judge": return judge(a[1], a[2])
+	if a[0] in ["duty", "work", "coup"]: return career.callv(a[0], a.slice(1))
+	if emp.has_method(a[0]): return emp.callv(a[0], a.slice(1))
 	if war.has_method(a[0]): return war.callv(a[0], a.slice(1))
 	if plot.has_method(a[0]): return plot.callv(a[0], a.slice(1))
 	push_error("no such action: " + str(a))

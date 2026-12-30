@@ -1,0 +1,14 @@
+# id|name|cultures it comes from|effects|what it is
+yasa|The camp of the steppe|turani|quality=.06 speed=.5 m.turani=8|The court moves, the tents go ahead, and the king eats what the men eat.
+adab|Persian manners|irani|control=5 research=.05 m.irani=10 m.turani=-4|A poem for every occasion, and forty words for "no".
+jirga|The council of elders|afghan|unrest=-5 m.afghan=12 iqbal=-.05|Everyone sits in a circle. You sit in it too.
+saka|The saffron robe|rajput|quality=.08 m.rajput=10|When the gates can't be held, they open them. Enemies know this, and think about it.
+ganga|Ganga-Jamuni courtesy|hindustani|unrest=-4 m.hindustani=10 m.peasants=4|Two rivers, one manners. "After you." "No, after you."
+rivers|War on the rivers|bengali,assamese|siege=.88 trade=1.05|Boats like streets. The monsoon's on your side for once.
+temple|Temple and tank|tamil,telugu,kannada|prosp=6 m.pandits=8|Dig a lake, build a god a house beside it, and the town arrives by itself.
+hills|Hill forts and light horse|deccani|quality=.03 upkeep=.93 siege=.93|No tents, no elephants, no dinner. Gone by morning.
+spice|The pepper coast|malayali,firangi|trade=1.1 m.merchants=8|Every flag's welcome, and every flag pays.
+gajapati|Lords of the elephants|odia,gond|eleph=.4 iqbal=.05|The Gajapati's stables. They choose their own names.
+passes|The snow roads|kashmiri,nepali,tibetan|trade=1.05 research=.05|Shawls, musk and salt, on the back of something that hates you.
+sword|The oath of the desert|baluch|levy=1.08 m.afghan=4|A guest's safe for three days. So's his horse. After that, it's interesting.
+lotus|The golden umbrellas|burmese,sinhala|iqbal=.15|Nine umbrellas, one over the other. It isn't about rain.

@@ -11,6 +11,6 @@
 | Music and sounds (`assets/audio`) | From Takht, synthesised in code | Ours (CC0) |
 | Gloock (font) | Google Fonts | SIL Open Font License, `assets/fonts/` |
 | Inter (font) | Google Fonts | SIL Open Font License, `assets/fonts/` |
-| Writing | Written for this game. Rulers of 1526 are real people, and what happens to them here is invented | Ours |
+| Writing | Written for this game. Rulers of 1522 and 1526, and Guru Nanak, who appears once, are real people, and what happens to them here is invented | Ours |
 
 Made with Godot Engine (MIT licence, https://godotengine.org/license).

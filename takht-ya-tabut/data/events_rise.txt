@@ -1,0 +1,336 @@
+// The climb: from the back of the hall to the seal in your sleeve, and then to the chair.
+
+@rise_open | img=chowk when=rise
+# Eighteen, and nothing
+June 1522. You've walked for forty days. You've got a sword, or a pen, or a stick, and three lakhs of somebody else's that you'll explain some other time.
+The gate of the palace of {king} is shut. It's raining. There's one other fool standing in it, with half a melon. "{a}," he says, and cuts it in two.
+"What are you here for?" says {a.first}. You look at the gate. It's a very big gate.
+* "To eat every day"
+= He laughs till he coughs. "Start small," he says. "Good." At dawn they open the gate for the vegetable carts, and you both go in behind the onions. | gold+2; op.a+6
+* "To be somebody"
+= "Everybody's somebody," says {a.first}. "You mean, to be somebody else." At dawn they open the gate, and you go in as if you'd been expected. | iqbal+5; op.a+4
+* "I'm going to own it"
+= He looks at you for quite a long time. Then he hands you the bigger half. | iqbal+3; op.a+12; merit+3
+
+@rank_1 | img=darbar when=rise | cast=a:friend
+# Ten men
+"You," says {king}. He's pointing at you. You look behind you, and there's nobody there. "Ten men. Try not to lose them."
+{a.first} is one of the ten. So is a man who's been in the army for thirty years, and who's looking at you the way that you'd look at a puppy.
+* Ask the old one what to do
+= He tells you. It takes all night. It's worth more than the horse. | fn=rank; me.mar+1
+* Pay them first, out of your own purse
+= They've never been paid first. They don't say anything. They all sit up straighter. | fn=rank; gold-1; merit+4
+
+@rank_2 | img=c_march when=rise | cast=a:friend
+# A hundred, and a drum
+There's a drum that goes in front of you now. {a.first} says that it sounds like somebody falling downstairs, and that he's proud of you.
+Your name's in the king's register. A clerk asks what your father did. He's got his pen ready.
+* Tell him the truth
+= He writes it down. By evening the whole palace knows. Some of them stop talking to you. The kitchens send up a second dinner. | fn=rank; s.mine+10; flag=truth
+* Tell him something better
+= He writes that down as well. He's heard better ones. "Persian side of the family?" he says kindly. | fn=rank; iqbal+4; flag=lied
+* "Write that he had a son"
+= He puts the pen down. Then he writes exactly that. | fn=rank; iqbal+2; merit+4
+
+@rank_3 | img=kitchen when=rise | cast=a:friend;b:noble,other
+# The keys of the house
+Four hundred cooks, nine hundred servants, the elephants, the ice. The king's whole house is yours to run. You know what he eats, who he sees and when he can't sleep.
+{b} sends you a very expensive carpet. Yesterday {b.he} couldn't remember your name.
+* Keep the carpet
+= It's a wonderful carpet. You'll always know what it's for. | fn=rank; op.b+10; gold+3
+* Send it back, rolled the other way
+= Everybody understands. {b} goes white, and bows. | fn=rank; op.b-12; iqbal+6
+* Give it to the king, from {b}
+= The king's delighted. {b} is thanked for it in public, and can't say a word. | fn=rank; op.b+2; trust+8
+
+@rank_4 | img=throne when=rise | cast=a:friend;b:noble,other
+# The seal
+The old diwan has been found out. Nobody's surprised but him. The king holds out the seal, and he doesn't look at any of the men who've been waiting for it for thirty years. He looks at you.
+You're the {rank} no longer. From today, everything that happens in {r} happens because you put it on a piece of paper.
+{b} is the first to congratulate you. {b.He} has very cold hands.
+* Take it, and kiss his hand
+= "Don't make me sorry," he says. He means it kindly. You think about it for years. | fn=rank; trust+14; op.b-8
+* Take it, and ask for the old man's life
+= The old diwan's let go with his donkey and his books. He writes to you every month, with advice. It's good advice. | fn=rank; mercy+1; me.ste+1; op.b-6
+* Take it, and look at {b}
+= {b.He} looks away first. Everybody saw. | fn=rank; iqbal+8; op.b-18
+
+@king_knows | img=darbar when=rise
+# The king would like to see you alone
+There's no one in the room but {king} and a dog. There's a list on his knee. You know that list. You wrote most of it.
+"These governors," he says. "They're all friends of yours." The dog looks at you too.
+* "They're friends of the kingdom" [dip 13]
++ He wants to believe you. It's terrible how much. He tears the list up and gives you the dog. | sus-45; trust+10
+- "I had a brother who talked like that," he says. In the morning you're counting onions again. | fn=flee_king; iqbal-6
+* Tell him everything that {god} and his own nobles have done behind his back [int 13]
++ By the end he's got a new list, and you're not on it. | sus-50; op.all-4
+- He's heard it. From them. About you. | fn=flee_king; op.all-6
+* Kneel, and hand him the seal
+= He holds it for a long time. Then he gives it back. "Slowly," he says. "I'm not dead yet." | sus-40; trust-10; honour+1; merit-10
+
+@king_dies | img=chhath when=rise
+# {n} is dead
+It was {how}. They're washing the body in the next room. Nobody's told the city yet. There are eleven people who know, and they're all looking at the door, and then at you.
+The heir is {boy}. He's young, he's frightened and he's got his father's laugh. The treasury's got your seal on it. {a.first} has put forty men on the stairs, and he hasn't asked you why.
+You're {title} of {r}. In an hour the drums have to say something.
+* Take the throne
+= You go up three steps. It takes the rest of your life. Behind you {a.first} says your name, very loudly, with a word in front of it that nobody's ever put there before. | fn=seize
+* Put the boy on it, and stand behind him
+= He holds your sleeve the whole time. The jewels are too big for him. Everybody bows to the boy and looks at the sleeve. | fn=regent; honour+1; iqbal+5
+* Ask for a province, and go
+= "That's all?" says {boy}. He's so relieved that he throws in the elephants. {a.first} doesn't speak to you for three days. | fn=jagir; eleph+4
+
+@boy_grows | img=jharokha when=rise
+# He's stopped holding your sleeve
+{boy} has asked to see the accounts. By himself. He's started sending for people without telling you, and last night he laughed at something that a friend of his said about regents.
+It isn't his fault. He's a king. Somebody ought to have told him that it would come to this. It ought to have been you.
+* Take the throne from him
+= He looks at you as if you'd hit him. You'd rather that you had. Every governor who owes you a post opens his gate. | fn=seize_boy
+* Give it back, and take a province home
+= He cries. You both do, a bit. He gives you whatever you point at on the map. Nobody can remember a regent ever doing this before. | fn=jagir; honour+3; iqbal+10
+
+@panipat_far | img=battle when=rise r=patron
+# News from Panipat
+A rider comes in on a dying horse. Ibrahim Lodi took a hundred thousand men and a thousand elephants to the field at Panipat. A prince from Kabul met him there with twelve thousand, some carts, and some guns.
+It was over by noon. There isn't a Sultan of Delhi any more. {king} reads it twice, and asks how many guns.
+* "Fewer than we could buy"
+= He looks at you with interest. | merit+8; trust+4
+* "Ask how many of our friends are writing to Kabul"
+= The room goes quiet. It's a good question. | merit+5; op.all-3; me.int+1
+
+@panipat_mughal | img=battle when=rise r=patron | cast=a:friend
+# Panipat
+Twelve thousand of you, against all of Hindustan. Babur's had the carts chained together with ropes of rawhide. "They'll come straight at us," he says. "They've never had to do anything else."
+They come straight at you. There are so many that the ones behind push the ones in front on to the guns. By noon you've been shouting for six hours, and there's nobody left to shout at.
+{a.first} is sitting on a dead elephant, laughing. "Delhi," he says. "We've got Delhi. What do we do with it?"
+* Ride with the wing that goes round behind them [mar 11]
++ The Tulughma. You come out of the dust at their backs. They'll put it in a painting, and you'll be the small one on the grey horse. | merit+18; iqbal+10; glory.a+4; trust+8
+- You come out of the dust in the wrong place, and have to cut your way to the right one. | merit+8; health-22; iqbal+5
+* Stay with the guns, and keep them fed
+= Nobody paints the man who brought up the powder. Babur knows, though. | merit+13; trust+12
+* Find the Lodi treasury before anybody else does
+= There's a list of what you found and a list of what you handed in. They're nearly the same. | gold+12; merit+5; sus+6
+
+@panipat_lodi | img=battle when=rise r=patron | cast=a:friend
+# Panipat
+You told him to go round. {king} said that kings don't go round. A hundred thousand men went into a gap that was wide enough for ten, and there were guns at the end of it.
+You find him at sunset, under a heap of the men who wouldn't leave him. He was proud, and he was wrong, and he didn't run. Delhi's gone. The nobles are already riding in all directions.
+* Close his eyes, and save what can be saved
+= You bring out the household, the seal and a third of the treasury. {a.first} counts the men, and then counts again. | gold+12; honour+1; merit+20; iqbal+5
+* Cut your way out
+= There's a ford that only a man who'd counted the kingdom's boats would know about. | men+300; merit+12
+
+// ---------------------------------------------------------------- ordinary days on the way up
+
+@melon | w=5 cd=30 img=caravanserai when=rise | if=rank<=1 | cast=a:friend
+# One blanket
+It's January. You and {a.first} have one blanket, one pot and one idea between you. The idea is his. He's heard that a drunk captain sleeps with his purse under his pillow.
+* "No"
+= "No," he agrees sadly. You share the blanket. In the morning there's ice on the pot. | op.a+4; honour+1
+* "How drunk?"
+= Not quite drunk enough. You're both very fast, though. | gold+3; op.a+8; sus+3
+* Go and sit up with the captain instead [dip 9]
++ He's not a bad man. He's got nobody to talk to. By dawn he's put your name forward. | merit+7; op.a+2
+- He's sick on your only shirt. | iqbal-1
+
+@no_thumbs | w=4 cd=50 img=akhara when=rise | if=rank<=2
+# The man with no thumbs
+He used to be the best sword in the army. Then a king decided that he was too good. He sweeps the yard now. He's been watching you practise, and he can't stand it any more.
+* Let him teach you
+= He does it all with his voice, and a broom. It's horrible. You've never been so tired. | me.mar+2; health-6
+* Ask him which king
+= He tells you. It's this one's father. "They don't mean to," he says. "It's the chair." | me.int+1; me.dip+1
+* Give him your dinner
+= He eats it all. "You'd make a bad king," he says. He pats your arm. "Good." | mercy+1; iqbal+2; me.mar+1
+
+@wrong_door | w=4 cd=50 img=zenana when=rise | if=rank>=1
+# You've opened the wrong door
+There's a lamp, a chessboard and a queen in her nightclothes who's losing to herself. She doesn't scream. She looks at you, and then at the board. "Well?" she says.
+* "Move the elephant"
+= She moves the elephant. "Shut the door on your way out," she says. "And come on Thursday." It's chess. It really is only chess. She knows everything. | trust+7; me.int+1; merit+4
+* Apologise to the wall, backwards, until you're outside
+= Someone in the corridor saw you come out. It takes a month to die down. | sus+5; iqbal-2
+
+@rival_push | w=5 cd=36 img=darbar when=rise | if=rank>=1 | cast=a:noble,man,other
+# {a} has said something about you
+{a.He} said it at dinner, with everybody there. It was about your {jati}, your boots and your mother. The boots part was fair.
+* Laugh first, and loudest
+= It takes the air out of it. {a} looks around for {a.his} joke and can't find it. | op.a-4; op.all+4; merit+2
+* Meet {a.him} at dawn, with swords [mar 12]
++ You take {a.his} hat off. Just the hat. {a.He} thinks about how near that is to the head. | iqbal+8; op.a-10; merit+6
+- You wake up with a surgeon looking at you sadly. | health-25; op.a+3; iqbal+1
+* Remember it
+= You write it down. You've got quite a long list, and some of the names have lines through them. | op.a-6; me.int+1
+
+@letter_home | w=3 cd=60 img=road when=rise
+# A letter from home
+It's been written by the man who writes everybody's letters, so it says that everyone's well and the rains were good. At the bottom, in a different hand, very badly, somebody's written: *are you eating*.
+* Send money
+= They'll buy a buffalo. They'll name it after you. | gold-2; s.mine+6; iqbal+2
+* Send a letter. A long one. All true
+= It takes three nights. Somebody'll read it out under the tree, to everybody, twice. | s.mine+8; me.lrn+1
+* Say that you're somebody now
+= The reply comes in a month. *We know. Are you eating.* | iqbal+3
+
+@market_fire | w=4 cd=50 img=bazaar when=rise | if=rank>=1
+# The grain market's on fire
+Everybody's running. Half of them are running towards it, with sacks. You've got your men, one well and about as long as it takes to say this.
+* Pull down the cloth-sellers' row to stop it [ste 11]
++ The fire gets to the gap, looks at it and dies. The cloth-sellers want your blood. The city wants your name. | merit+12; iqbal+4; s.khatris-4
+- You pull down the wrong row. | merit-3; iqbal-3; s.khatris-6
+* Get the people out, and let the grain burn
+= Two hundred people. An old woman hits you with her shoe because you've forgotten her goat. You go back for the goat. | health-10; mood.peasants+5; iqbal+5; merit+5
+* Guard the king's store
+= It's safe. So's your position. You can smell the rest of it for a month. | merit+8; mood.peasants-6
+
+@bribe_first | w=4 cd=60 img=accounts when=rise | if=rank>=2
+# Your first bribe
+He's put it on the table, under a melon. It's more than you'll earn in a year. All he wants is for a paper to get lost. It's a very boring paper.
+* Lose it
+= You're surprised at how easy it is. You keep the melon too. | gold+8; honour-1; sus+5
+* Give back the money. Keep the melon
+= He looks frightened. You realise that he's never met one before. | merit+5; honour+1
+* Read the paper [int 11]
++ It's a boundary. It's not boring at all. The king gets a valley out of it, and you get noticed. | merit+13; me.int+1
+- You read it four times. It's a boring paper. He's gone, and so's the money. | merit+1
+
+@dancer | w=3 cd=80 img=mehfil when=rise | if=rank>=2
+# The best seat in the house
+There's a woman singing at {king}'s feast, and everybody's stopped eating. Afterwards she comes straight past the lords and stops in front of you. "You were the only one listening to the words," she says. "What do you think that they mean?"
+* Tell her
+= You talk till the lamps go out. She tells you which of the lords in that room can't pay their debts. All of them, nearly. | me.dip+1; me.int+1; merit+3
+* "That you're cleverer than everyone who's paying you"
+= She laughs so much that a lord turns round. He's a lord who doesn't like being left out of things. | iqbal+4; me.dip+1; sus+2
+* Say that you weren't listening
+= "No," she says. "I'll try harder." You think about it for a week. | iqbal-1
+
+@famine_road | w=3 cd=70 img=famine when=rise
+# What's on the road
+You're carrying the king's letter, and it's urgent. There's a family sitting by the road. They aren't begging. They've stopped. The smallest one is watching your saddlebag.
+* Give them everything, and ride hungry
+= The letter's a day late. It was an invitation to a wedding. | merit-3; mercy+1; mood.peasants+4; iqbal+3
+* Give them what you can, and ride
+= You look back once. It's a mistake. | gold-1; mercy+1
+* Ride. There's a letter
+= It arrives on time. The king reads it, and says "Oh." | merit+6; mercy-1
+
+@tiger_king | w=3 cd=80 img=tiger when=rise | if=rank>=1
+# The king's horse has stopped
+So have all the birds. {king} is ten yards in front of you, with his back to it. He's telling a story. He hasn't seen it. You have.
+* Get between them [mar 12]
++ You've no idea what you did. Somebody'll have to tell you. You're holding half a spear, and the king's holding your shoulder. | merit+22; trust+18; iqbal+10; health-15
+- You get between them. That's all that you get. They pull it off you in time, mostly. | merit+15; trust+15; health-45
+* Shout
+= He turns round. It turns round. It looks at everyone with contempt, and goes. | merit+6; trust+4
+* Very quietly, wait and see
+= His horse saves him. He never asks where you were. You know, though. | me.int+1; honour-1; sus+3
+
+@scholar_debt | w=3 cd=70 img=schoolroom when=rise
+# A man who'll teach you to read people
+He's old, he's a drunk and he taught two kings. He'll take a pupil if the pupil pays his tavern bill. It's quite a bill.
+* Pay it
+= He teaches you to read hands, silences and Persian. Then he runs up another. | gold-4; me.lrn+1; me.dip+1; me.int+1
+* Offer to drink with him instead
+= You learn one thing, very well, and you can't remember what it was. | health-8; me.dip+1
+* Study on your own, at night, by the watchman's lamp
+= The watchman learns it too. He's quicker than you are. | me.lrn+1
+
+@boat_race | w=2 cd=80 img=boatrace when=rise p=court
+# The lords are betting on the river
+You've got a friend who rows. He says that he'll win. He's also said that he could fly.
+* Bet everything
+= He wins by the length of one nose. | gold+5; iqbal+2
+* Bet on the other boat, and don't tell him
+= He loses. You buy him dinner with it. You've still not told him. | gold+3
+* Row
+= You come fourth. People you've never met call you by your name for months. | iqbal+4; health-4; op.all+3
+
+@noble_offer | w=4 cd=50 img=act_gossip when=rise | if=rank>=2 | cast=a:noble,other
+# {a} would like to be your friend
+"You're going up," says {a}. "I've been up. It's lonely, and there's a draught." {a.He} wants one small thing: a word before the king hears it.
+* Agree
+= It works both ways. You find out about three things that you weren't meant to. | op.a+14; sus+4; merit+4
+* Agree, and tell the king about it
+= He laughs. "Tell {a.him} that I'm thinking of taxing carpets," he says. | trust+9; op.a+4
+* "I've got a friend"
+= He once gave you half a melon in the rain. {a} has never been out in the rain. | op.a-9; honour+1
+
+@friend_caught | w=4 cd=200 img=prison when=rise | if=rank>=2 | cast=a:friend
+# They've got {a.first}
+It's the purse of a captain. It's from years ago. He was cold, and so were you. The law says a hand. {a.He}'s not said a word about who was with him.
+* Say that you were there
+= There's a long silence. Then the king begins to laugh. "Both of you," he says. "In January." You keep everything but your pay. | gold-4; op.a+30; trust+4; honour+1
+* Buy the captain [dip 11]
++ He remembers that he'd lost it at dice. | gold-3; op.a+18
+- He remembers the amount. It's gone up. | gold-7; op.a+14
+* Let the law do it
+= He holds it up when he sees you, after. The other one. "Still got the good one," he says. | op.a-30; merit+5; mercy-1
+
+@king_talks | w=4 cd=40 img=morning when=rise | if=rank>=3
+# He can't sleep
+{king} has sent for you at three in the morning. He's sitting on the floor. "Do you know what's funny?" he says. "I can't think of anybody who'd tell me, if I was doing it badly."
+* Tell him
+= You tell him. It takes until it's light. He writes some of it down. | trust+14; honour+1; merit+5
+* "You aren't"
+= "No," he says. He looks at you a little longer than you like. | trust+3
+* Ask what he'd do, if he weren't king
+= Pigeons. He'd keep pigeons. He knows a very great deal about pigeons. | trust+10; me.dip+1
+
+@auction | w=4 cd=40 img=mint when=rise | if=rank>=4 | cast=a:noble,other
+# Three men want one province
+They've all come to see you, and not the king. It's how you know. The first has a sword, the second has a treasury and the third is {a}.
+* The sword
+= He'll hold it. He'll hold it for whoever gave it to him. | support+45; sus+5
+* The treasury
+= Nine lakhs. You put four of them in the king's chest, in front of everybody. | gold+5; trust+4; support+15
+* {a}
+= {a.He}'s so surprised that {a.he} says something honest. | op.a+22; support+30; sus+6
+
+@boy_hawk | w=4 cd=60 img=hawking when=rise | if=rank>=4
+# {boy} wants to go hawking
+He's the heir. He's got a new hawk and no friends. He's asked whether you'd come. You've got a kingdom to run and about nine hundred letters.
+* Go
+= He's funny. You hadn't expected that. You catch nothing at all. | trust+9; sus-6; honour+1
+* Go, and teach him one true thing about kings
+= "Who told you that?" he says. You tell him that you worked it out. He's quiet all the way home. | trust+6; me.dip+1
+* Send {title}'s apologies
+= He goes alone. You see him from the window, being very small on a big horse. | sus-2; merit+4
+
+@dowager | w=4 cd=70 img=zenana when=rise | if=rank>=4
+# The king's mother has asked you to tea
+She's buried a husband and three sons. She pours it herself. "I've read all of your letters," she says. "The ones that you didn't send as well. You're not a bad man. How long are you going to wait?"
+* "As long as he lives"
+= "Good," she says. She believes you. You find, on the stairs, that so do you. | trust+10; honour+1; sus-15
+* "How long would you?"
+= She looks at the tea. "I was a girl," she says, "and there wasn't anybody to ask me that." Four governors are nephews of hers. | support+40; support+25; sus+6
+* Don't drink the tea
+= "Oh, very good," she says, and drinks yours. | me.int+1; iqbal+4
+
+@army_unpaid | w=4 cd=60 img=c_march when=rise | if=rank>=4
+# The army hasn't been paid
+It's eight months. They've sent a very polite old man to say so, and there are nine thousand men standing behind him to help him to remember the words.
+* Pay them from the king's chest
+= The king asks where it went. You show him, from the balcony. They cheer. They're looking at him, more or less. | trust-4; merit+6; op.all+4
+* Pay them from yours
+= They cheer. They aren't looking at the balcony. | gold-8; support+40; men+200; sus+12
+* Pay half, and hang the paymaster
+= He'd been stealing. It was about a third. The rest was you. | mercy-1; gold+2; sus+4
+
+@plague_boy | w=2 cd=120 img=hakim when=rise | cast=a:friend
+# You've got a fever
+It's the bad one. The man in the next bed has stopped complaining. {a.first} has been sitting there for four days, telling you the plot of a very long poem and getting it wrong.
+* Correct him
+= You sit up to do it. That's how he knew. | health-20; op.a+10
+* Tell him what you're going to do, when you're king
+= You talk for an hour. He remembers it all. Years later he'll say it back to you, on a bad day. | health-25; iqbal+6; op.a+12
+
+@guru_road | w=3 cd=200 img=village when=rise | if=year<=1526
+# A man in the fields at Kartarpur
+He's ploughing. He used to be a storekeeper, and then he walked to Mecca, Ceylon and Tibet, asking one question. People have come to live near him. There's a kitchen, and it's open. The Brahmin and the leatherworker are sitting next to each other on the ground, and they're both having seconds.
+"Sit," says Nanak. "You can be important afterwards."
+* Sit
+= It's lentils. You've eaten with kings since, and you can't remember what any of it tasted like. | s.jats+8; s.outside+8; me.dip+1; flag=langar
+* Ask him the question
+= "I went to find out who God listens to," he says. "And?" you say. He passes you the bread. | me.lrn+2; flag=langar
+* Ride on. There's a gate to be let in at
+= You can smell the bread for a mile. | merit+4

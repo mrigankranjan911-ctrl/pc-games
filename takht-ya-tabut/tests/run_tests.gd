@@ -8,17 +8,19 @@ var first := 0
 
 func _init() -> void:
 	Data.load_all()
-	var n := 12
+	var n := 8
 	var a := OS.get_cmdline_user_args()
 	if a.size() > 1 and a[0] == "reigns":
 		n = int(a[1])
 		if a.size() > 2: first = int(a[2])
-	if first == 0:
+	if first == 0 and not (a.size() > 0 and a[0] == "lives"):
 		check_data()
 		check_every_choice()
 		check_fair_death()
 		check_save()
-	check_reigns(n)
+	if a.size() > 0 and a[0] == "lives": check_lives(int(a[1]), int(a[2]))
+	else: check_reigns(n)
+	if a.is_empty(): check_lives(4, 0)
 	print("TESTS FAILED: %d" % failures if failures else "ALL TESTS PASSED")
 	quit(1 if failures else 0)
 
@@ -57,14 +59,14 @@ func check_every_choice() -> void:
 			for branch in ["ok", "no"]:
 				if e.opts[n][branch][0] == "": continue
 				i += 1
-				var g := rich(i)
+				var g := rich(i) if e.when != "rise" else rising(i)
 				var cast := {}
 				for c in e.cast: 
 					for x in g.court():
 						if not x in cast.values() and (cast.size() == 0 or c[1].all(func(f): return g.ev.fits(x, f))): cast[c[0]] = x
-				if cast.is_empty(): cast.a = "zafar"
+				if not cast.has("a"): cast.a = "zafar" if g.S.C.has("zafar") else g.S.friend
 				if not cast.has("b"): cast.b = "todar"
-				var q := {"ev": id, "cast": cast, "p": "lahore", "r": "gwalior", "g": "afghan", "n": "Somebody"}
+				var q := {"ev": id, "cast": cast, "p": "lahore", "r": g.career.patron() if g.career.on() else "gwalior", "g": "afghan", "n": "Somebody"}
 				if e.r == "over": q.r = "mughal"
 				g.S.queue = [q]
 				var card := g.ev.current()
@@ -170,3 +172,50 @@ func check_reigns(n: int) -> void:
 	print("reigns: %d   average %.1f years   median peak %d provinces   cards a year %.1f   ends: %s   events seen: %d of %d   in debt: %d" % [n, months / 12.0 / n, prov[n / 2], cards / (months / 12.0), died, uniq.size(), Data.events.size(), broke])
 	var never := Data.events.keys().filter(func(e): return not uniq.has(e))
 	print("never seen: ", never)
+
+
+## Landless at eighteen. How old at each step, and how far does a plain player get?
+func rising(s: int) -> Sim:
+	var g := Sim.new()
+	g.new_career(Career.ORIGIN.keys()[s % 8], ["mughal", "mewar", "bengal"][s % 3], "", "Normal", s)
+	g.S.queue.clear()
+	g.S.career.rank = 4
+	g.S.gold = 30.0
+	return g
+
+
+func check_lives(n: int, from: int) -> void:
+	var os := Career.ORIGIN.keys()
+	var cs := Career.COURT.keys()
+	var dw := []
+	var em := []
+	var jw := []
+	var uniq := {}
+	for i in n:
+		var s := i + from
+		var g := Sim.new()
+		g.new_career(os[s % 8], cs[s % 5], "", "Normal", s + 1)
+		var bot := Bot.new(g)
+		var t := {}
+		var best := 0
+		var cards := 0
+		for m in 12 * 45:
+			bot.month()
+			if g.career.on() and g.S.career.rank == 4 and not t.has("diwan"): t.diwan = g.age(g.me())
+			if g.S.landed > 0 and not t.has("landed"):
+				t.landed = g.age(g.me())
+				cards = g.S.cards
+			if g.S.flags.has("crowned") and not t.has("crowned"): t.crowned = g.age(g.me())
+			if g.S.flags.has("samrat") and not t.has("samrat"): t.samrat = g.date()
+			best = maxi(best, g.mine().size())
+			if g.mine().is_empty() and not g.career.on(): break
+			if g.S.dead.size() and not g.succeed(): break
+		for e in g.S.seen: uniq[e] = 1
+		if t.has("diwan"): dw.append(t.diwan)
+		if t.has("crowned"): em.append(t.crowned)
+		jw.append(g.S.get("jewels", {}).size())
+		print("  life %2d %-9s %-7s diwan %s landed %s (%d cards) crowned %s samrat %s | peak %2d now %2d jewels %d right %d wonders %d customs %d %s | gold %d debt %d iq %d | %s | %s" % [s + 1, os[s % 8], cs[s % 5], t.get("diwan", "-"), t.get("landed", "-"), cards, t.get("crowned", "-"), t.get("samrat", "-"), best, g.mine().size(), jw[-1], g.emp.right() if not g.career.on() else 0, g.S.wonders.size(), g.S.customs.size(), g.S.jewels.keys() if g.S.has("jewels") else "", g.S.gold, g.S.debt, g.S.iqbal, g.date(), " / ".join(g.S.reigns.map(func(r): return "%d: %s" % [r.year, r.cause])) + (" END " + str(g.S.dead.get("cause", "")) if g.S.dead.size() else "")])
+	dw.sort()
+	em.sort()
+	print("lives: %d  diwan %s  crowned %s  jewels %s" % [n, dw, em, jw])
+	print("never seen: ", Data.events.keys().filter(func(e): return not uniq.has(e)))

@@ -4,3 +4,5 @@ afghan|Khizr,Taj,Haibat,Jalal,Ibrahim,Fath,Kala,Usman|Zarghuna,Bibi Fatima,Malal
 rajput|Kunwar Uday,Raisal,Jaimal,Patta,Karan,Vikram,Shakti,Bagh|Karmavati,Jawahar,Mira,Dhirbai,Sajna,Jaivanta
 hindustani|Abdul,Mohan,Karim,Bihari,Salim,Gopal,Fazl,Birju|Lado,Mumtaz,Kamala,Rukayya,Sundar,Zeenat
 deccani|Shahaji,Maloji,Ambar,Lakhuji,Kanhoji,Vithoji|Umabai,Jija,Dipabai,Yesubai,Tarabai,Sakhu
+south|Timmarasu,Rama Raya,Nagama,Vishwanatha,Narasimha,Pemmasani,Sadashiva,Gopana,Venkatadri|Tirumala,Chinnadevi,Mohanangi,Gangadevi,Vengala,Kantimati
+bengali|Rup,Sanatan,Keshab,Ramchandra,Jagai,Mukunda,Ishwar,Gokul|Bishnupriya,Sachi,Malati,Khona,Radharani,Sita

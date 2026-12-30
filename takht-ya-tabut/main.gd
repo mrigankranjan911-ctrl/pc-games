@@ -3,7 +3,9 @@ extends Control
 
 const SPEEDS := [0.0, 2.6, 1.3, .55]
 var SAVE := "user://throne.save"
-const PAGES := [["you", "You"], ["realm", "Realm"], ["court", "Court"], ["laws", "Laws"], ["learn", "Learning"], ["war", "War"], ["secrets", "Secrets"], ["log", "Chronicle"]]
+const PAGES := [["you", "You"], ["throne", "Throne"], ["realm", "Realm"], ["people", "People"], ["court", "Court"], ["laws", "Laws"], ["learn", "Learning"], ["war", "War"], ["secrets", "Secrets"], ["log", "Chronicle"]]
+const CAREER_PAGES := [["you", "You"], ["throne", "Service"], ["court", "Court"], ["log", "Chronicle"]]
+const CAT := {"darbar": "The open court: a petition", "letters": "Word from outside", "crown": "The weight of it", "samaj": "Among your people", "threat": "A warning", "love": "Nobody else is in the room", "court": "At court", "realm": "The realm"}
 
 var g: Sim
 var map: MapView
@@ -155,7 +157,7 @@ func title_screen() -> void:
 	v.add_child(big("How to play", func(): help_screen(title_screen)))
 	v.add_child(big("Settings", func(): settings_screen(title_screen)))
 	v.add_child(big("Leave", func(): get_tree().quit()))
-	var n := Kit.label("Prototype %s. Rough on purpose: the question is whether it's fun." % ProjectSettings.get_setting("application/config/version"), 13, Kit.DIM)
+	var n := Kit.label("Version %s" % ProjectSettings.get_setting("application/config/version"), 13, Kit.DIM)
 	n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(n)
 
@@ -192,68 +194,128 @@ func sheet(w: float, title: String) -> VBoxContainer:
 	return v
 
 
-var ng := {"start": "T", "mode": "Normal", "gift": "mar", "name": ""}
+var ng := {"way": "C", "start": "T", "origin": "shepherd", "court": "mughal", "pic": "", "mode": "Normal", "gift": "mar", "name": ""}
+
+## One picture-and-words button.
+func pick_card(w: float, h: float, img: String, face: float, head: String, sub: String, text: String, on: bool, f: Callable) -> Button:
+	var b := Button.new()
+	b.focus_mode = FOCUS_NONE
+	b.custom_minimum_size = Vector2(w, h)
+	b.mouse_default_cursor_shape = CURSOR_POINTING_HAND
+	for st in ["normal", "hover", "pressed"]: b.add_theme_stylebox_override(st, Kit.box("tab" if on else "chip", 9))
+	b.pressed.connect(f)
+	var r := Kit.row(10)
+	r.set_anchors_and_offsets_preset(PRESET_FULL_RECT, PRESET_MODE_MINSIZE, 9)
+	r.mouse_filter = MOUSE_FILTER_IGNORE
+	b.add_child(r)
+	var p := Kit.portrait(img, face)
+	p.mouse_filter = MOUSE_FILTER_IGNORE
+	p.size_flags_vertical = SIZE_SHRINK_CENTER
+	r.add_child(p)
+	var c := Kit.col(2)
+	c.mouse_filter = MOUSE_FILTER_IGNORE
+	c.alignment = BoxContainer.ALIGNMENT_CENTER
+	r.add_child(c)
+	c.add_child(Kit.label(head, 16, Kit.GOLD, Kit.head, true))
+	if sub != "": c.add_child(Kit.label(sub, 13, Kit.CREAM if on else Kit.DIM, null, true))
+	if text != "": c.add_child(Kit.label(text, 14, Kit.CREAM, null, true))
+	return b
+
 
 func new_screen() -> void:
-	var v := sheet(980, "Who are you?")
-	var h := Kit.row(14)
-	v.add_child(h)
-	for k in Sim.STARTS:
-		var s: Dictionary = Sim.STARTS[k]
-		var on: bool = ng.start == k
-		var b := Button.new()
-		b.focus_mode = FOCUS_NONE
-		b.custom_minimum_size = Vector2(317, 236)
-		b.mouse_default_cursor_shape = CURSOR_POINTING_HAND
-		for st in ["normal", "hover", "pressed"]: b.add_theme_stylebox_override(st, Kit.box("tab" if on else "chip", 9))
-		b.pressed.connect(func():
-			ng.start = k
+	var v := sheet(1110, "Who are you?")
+	v.add_theme_constant_override("separation", 8)
+	v.add_child(choices([["C", "Start with nothing, at eighteen"], ["L", "Start with one fort, at twenty-four"]], ng.way, func(x):
+		ng.way = x
+		ng.name = ""
+		new_screen()))
+	var set_to := func(k: String, x: String):
+		ng[k] = x
+		if k in ["origin", "start"]:
 			ng.name = ""
-			sound("tap")
-			new_screen())
-		h.add_child(b)
-		var r := Kit.row(12)
-		r.set_anchors_and_offsets_preset(PRESET_FULL_RECT, PRESET_MODE_MINSIZE, 12)
-		r.mouse_filter = MOUSE_FILTER_IGNORE
-		b.add_child(r)
-		var f := Kit.portrait("men/%s.jpg" % {"T": "dara", "R": "jaswant", "A": "ghazi"}[k], 112)
-		f.mouse_filter = MOUSE_FILTER_IGNORE
-		r.add_child(f)
-		var c := Kit.col(5)
-		c.mouse_filter = MOUSE_FILTER_IGNORE
-		r.add_child(c)
-		c.add_child(Kit.title(Data.provinces[s.prov].name, 23))
-		c.add_child(Kit.label("%s, 24" % s.name, 14, Kit.CREAM, Kit.semi))
-		c.add_child(Kit.label(s.line, 14, Kit.CREAM, null, true))
-	var r2 := Kit.row(22)
+			ng.pic = ""
+		sound("tap")
+		new_screen()
+	var nm: String
+	if ng.way == "C":
+		var gr := GridContainer.new()
+		gr.columns = 4
+		gr.add_theme_constant_override("h_separation", 8)
+		gr.add_theme_constant_override("v_separation", 8)
+		v.add_child(gr)
+		for k in Career.ORIGIN:
+			var o: Dictionary = Career.ORIGIN[k]
+			gr.add_child(pick_card(271, 92, "men/%s.jpg" % o.pics[0], 62, o.n, "%s  ·  birth %+d" % [o.who, o.birth], "", ng.origin == k, set_to.bind("origin", k)))
+		var o: Dictionary = Career.ORIGIN[ng.origin]
+		nm = o.name
+		var good := []
+		for k in o.sk: good.append("%s +%d" % [Sim.SKILL_NAME[k], o.sk[k]])
+		v.add_child(Kit.label("%s  %s." % [o.line, ", ".join(good)], 15, Kit.CREAM, null, true))
+		v.add_child(Kit.label("Whose gate do you knock on, in June 1522?", 14, Kit.DIM))
+		var cs := Kit.row(8)
+		v.add_child(cs)
+		for k in Career.COURT:
+			var c: Dictionary = Career.COURT[k]
+			cs.add_child(pick_card(215, 72, "men/%s.jpg" % Data.realms[k].pic, 46, c.n, c.king, "", ng.court == k, set_to.bind("court", k)))
+		v.add_child(Kit.label(Career.COURT[ng.court].line, 15, Kit.CREAM, null, true))
+	else:
+		var h := Kit.row(12)
+		v.add_child(h)
+		for k in Sim.STARTS:
+			var s: Dictionary = Sim.STARTS[k]
+			h.add_child(pick_card(362, 226, "men/%s.jpg" % {"T": "dara", "R": "jaswant", "A": "ghazi"}[k], 112, Data.provinces[s.prov].name, s.name + ", 24", s.line, ng.start == k, set_to.bind("start", k)))
+		nm = Sim.STARTS[ng.start].name
+	var r2 := Kit.row(24)
 	v.add_child(r2)
-	var a := Kit.col(6)
+	var a := Kit.col(5)
 	r2.add_child(a)
 	a.add_child(Kit.label("Your name", 14, Kit.DIM))
 	var le := LineEdit.new()
-	le.text = ng.name if ng.name != "" else Sim.STARTS[ng.start].name
+	le.custom_minimum_size.x = 200
+	le.text = ng.name if ng.name != "" else nm
 	le.max_length = 22
 	le.text_changed.connect(func(t): ng.name = t)
 	a.add_child(le)
-	var b2 := Kit.col(6)
+	if ng.way == "C":
+		var fc := Kit.col(5)
+		r2.add_child(fc)
+		fc.add_child(Kit.label("Your face", 14, Kit.DIM))
+		var fr := Kit.row(6)
+		fc.add_child(fr)
+		for x in Career.ORIGIN[ng.origin].pics:
+			var on: bool = x == (ng.pic if ng.pic != "" else Career.ORIGIN[ng.origin].pics[0])
+			var b := Button.new()
+			b.focus_mode = FOCUS_NONE
+			b.custom_minimum_size = Vector2(58, 68)
+			for st in ["normal", "hover", "pressed"]: b.add_theme_stylebox_override(st, Kit.box("tab" if on else "chip", 9))
+			b.pressed.connect(set_to.bind("pic", x))
+			var p := Kit.portrait("men/%s.jpg" % x, 44)
+			p.position = Vector2(7, 6)
+			p.mouse_filter = MOUSE_FILTER_IGNORE
+			b.add_child(p)
+			fr.add_child(b)
+	var b2 := Kit.col(5)
 	r2.add_child(b2)
 	b2.add_child(Kit.label("You were always good at", 14, Kit.DIM))
 	b2.add_child(choices([["mar", "War"], ["dip", "Charm"], ["ste", "Rule"], ["int", "Cunning"], ["lrn", "Learning"]], ng.gift, func(x):
 		ng.gift = x
 		new_screen()))
-	var r3 := Kit.col(6)
-	v.add_child(r3)
-	r3.add_child(Kit.label("How rough is fate? Bad monsoons, plots and leagues against you come less or more often", 14, Kit.DIM))
-	r3.add_child(choices([["Calm", "Calm"], ["Normal", "Normal"], ["Wild", "Wild"]], ng.mode, func(x):
+	var r3 := Kit.col(5)
+	r2.add_child(r3)
+	r3.add_child(Kit.label("How rough is fate?", 14, Kit.DIM))
+	var ch := choices([["Calm", "Calm"], ["Normal", "Normal"], ["Wild", "Wild"]], ng.mode, func(x):
 		ng.mode = x
-		new_screen()))
+		new_screen())
+	ch.tooltip_text = "Bad monsoons, plots, leagues and invasions come less or more often, and hit softer or harder"
+	r3.add_child(ch)
 	var e := Kit.row(10)
 	v.add_child(e)
 	e.add_child(big("Back", title_screen))
 	e.add_child(Kit.gap())
-	e.add_child(big("Begin: June 1526", func():
+	e.add_child(big("Begin: June %d" % (1522 if ng.way == "C" else 1526), func():
 		g = Sim.new()
-		g.new_game(ng.start, le.text.strip_edges(), ng.mode, 0, {ng.gift: 3})
+		if ng.way == "C": g.new_career(ng.origin, ng.court, le.text.strip_edges(), ng.mode, 0, {ng.gift: 3}, ng.pic)
+		else: g.new_game(ng.start, le.text.strip_edges(), ng.mode, 0, {ng.gift: 3})
 		steps_off = not cfg.steps
 		start_play()))
 
@@ -302,6 +364,7 @@ func load_game() -> void:
 	var f := FileAccess.open(SAVE, FileAccess.READ)
 	var d: Variant = f.get_var() if f else null
 	if not d is Dictionary or not d.has("S"): return say("That save can't be read.", true)
+	if d.S.get("v", 1) < 2: return say("That save's from the first prototype. This version can't open it.", true)
 	g = Sim.new()
 	g.load_data(d)
 	steps_off = not cfg.steps
@@ -309,14 +372,17 @@ func load_game() -> void:
 
 
 func help_screen(back: Callable) -> void:
-	var v := sheet(800, "How to play")
-	for t in [["The idea", "Take land. Give most of it away, because you can't hold it alone. Keep the people you gave it to happy, or watch them. When you die, you go on as your heir."],
-		["Time", "Space stops and starts it. Keys 1, 2 and 3 set the speed. Everything important stops the clock for you."],
-		["The map", "Drag it, or use WASD. The wheel zooms. Click a province to see it, and right-click one to send your host there."],
-		["War", "Click a neighbour's province and declare war. Your host gathers at your seat. March it to a fort to besiege it, or on to their army to fight. When you've taken every fort, the realm's yours. Otherwise make peace on the War page."],
-		["Battles", "Three rounds. Your scouts tell you what the enemy's doing, and they're usually right. Pick the answer to it, and pick where you stand. In front helps the army, and arrows find you."],
-		["Staying alive", "Plots leave clues before they strike, always at least two. The Secrets page keeps them. When the night comes, the clue tells you which cup, which door or which saddle."],
-		["Iqbal", "Your majesty and luck. Winning adds to it, and laws spend it. When it's low, people start doing sums."]]:
+	var v := sheet(900, "How to play")
+	v.add_theme_constant_override("separation", 7)
+	for t in [["The idea", "Serve a king. Become his diwan. Take the throne when he dies, and win the war for it. Then spend the rest of your life trying to be a Chakravartin, a king whose wheels roll everywhere. When you die, you go on as your heir."],
+		["In service", "Every season the king wants something. Doing it brings credit, and credit brings rank. As diwan you put friends in charge of provinces: they're the ones that'll open their gates to you. Watch the whispering."],
+		["The throne", "The Throne page shows your right to rule and the seven jewels. It's also where you make edicts, raise wonders and send out the royal horse."],
+		["Your people", "Honour a faith, give a community a charter, take up a custom. Each one pleases somebody and offends somebody else."],
+		["Time, map", "Space stops and starts it, and 1, 2 and 3 set the speed. Drag the map and zoom with the wheel. Click a province to see it. Right-click one to send your host there."],
+		["War", "Click a neighbour's province and declare war. March to a fort to besiege it, or on to their army to fight. Make peace on the War page. In battle, your scouts say what they're doing: pick the answer to it, and how near the arrows you'll stand."],
+		["Holding land", "You can't hold it alone, so give most of it away, and keep the people you gave it to happy. Big empires leak money, and every few years something comes for them. There's always a letter first."],
+		["Staying alive", "Plots leave at least two clues before they strike. The Secrets page keeps them. On the night, the clue tells you which cup, which door or which saddle."],
+		["Iqbal", "Your majesty and luck. Winning adds to it. Laws, charters and edicts spend it."]]:
 		var r := Kit.row(14)
 		var a := Kit.label(t[0], 16, Kit.GOLD, Kit.head)
 		a.custom_minimum_size.x = 120
@@ -477,13 +543,28 @@ func _top() -> void:
 	var h := Kit.row(20)
 	top.add_child(h)
 	h.add_child(Kit.title("%s %s" % [g.title(), g.me().name], 20))
+	if g.career.on():
+		var c: Dictionary = S.career
+		h.add_child(stat("gold", "%.1f lakh" % S.gold, "Your own purse"))
+		h.add_child(stat("iqbal", "%d Iqbal" % S.iqbal, "Majesty, and luck. You've not got much of either yet"))
+		h.add_child(stat("health", "%d" % g.me().health, "Your health", Kit.feel(g.me().health)))
+		h.add_child(Kit.label("Age %d  ·  trust %d  ·  whispers %d" % [g.age(g.me()), c.trust, c.sus], 15, Kit.ROSE if c.sus > 50 else Kit.DIM))
+	else: _top_stats(h, b)
+	h.add_child(Kit.gap())
+	h.add_child(Kit.label(g.date(), 19, Kit.GOLD, Kit.head))
+	_top_clock(h)
+
+
+func _top_stats(h: HBoxContainer, b: Dictionary) -> void:
+	var S := g.S
 	h.add_child(stat("gold", "%d lakh  %+.1f" % [S.gold, b.month], "Money, and what each month adds or takes.\nLand revenue comes in April and October.\nAbout %+d lakh over a whole year.%s" % [b.year, "\nYou owe %d lakh." % S.debt if S.debt > 0 else ""], Kit.ROSE if S.gold < 3 else Kit.CREAM))
 	h.add_child(stat("men", "%s men" % g.war.men(), "Your own horse and foot%s.\nThe army's spirit: %d of 100." % [", with the nobles' men" if S.host.up else ". The nobles' men join when you call the host", S.host.morale]))
 	h.add_child(stat("iqbal", "%d Iqbal" % S.iqbal, "Majesty, and luck. Victories add to it. Laws spend it.\nPeople think better of you when it's high.", Kit.feel(S.iqbal + 10)))
 	h.add_child(stat("health", "%d" % g.me().health, "Your health. Your physician puts the odds of your dying in bed this year at %d%%." % roundi(g.yearly_death()), Kit.feel(g.me().health)))
-	h.add_child(Kit.label("%s  ·  %d %s" % [g.stage(), g.mine().size(), "province" if g.mine().size() == 1 else "provinces"], 15, Kit.DIM))
-	h.add_child(Kit.gap())
-	h.add_child(Kit.label(g.date(), 19, Kit.GOLD, Kit.head))
+	h.add_child(Kit.label("%s  ·  %s%d %s" % [g.stage(), "%d of 7 jewels  ·  " % S.jewels.size() if S.has("jewels") and not S.flags.has("samrat") else "", g.mine().size(), "province" if g.mine().size() == 1 else "provinces"], 15, Kit.DIM))
+
+
+func _top_clock(h: HBoxContainer) -> void:
 	var sp := Kit.row(3)
 	h.add_child(sp)
 	for i in 4:
@@ -505,6 +586,7 @@ func _top() -> void:
 
 
 func alert(p: String) -> int:
+	if g.career.on(): return 0
 	match p:
 		"secrets": return g.S.plots.filter(func(x): return x.clues > 0).size()
 		"realm": return maxi(0, g.mine().filter(func(x): return g.S.P[x].holder == "").size() - g.crown_limit())
@@ -515,14 +597,14 @@ func alert(p: String) -> int:
 
 func _side() -> void:
 	clear(side)
-	for p in PAGES:
+	for p in CAREER_PAGES if g.career.on() else PAGES:
 		var b := Kit.button("", func():
 			sound("tap")
 			page = "" if page == p[0] and who == "" else p[0]
 			who = ""
 			picking = {}
 			refresh(), p[1])
-		b.custom_minimum_size = Vector2(62, 56)
+		b.custom_minimum_size = Vector2(62, 54)
 		if page == p[0]:
 			for st in ["normal", "hover"]: b.add_theme_stylebox_override(st, Kit.box("tab", 9))
 		var v := VBoxContainer.new()
@@ -561,7 +643,7 @@ func _foot() -> void:
 
 
 func _guide() -> void:
-	guide.visible = not steps_off and page == "" and who == "" and g.S.reigns.is_empty() and g.S.t < 60
+	guide.visible = not steps_off and page == "" and who == "" and g.S.reigns.is_empty() and g.S.t < 100
 	if not guide.visible: return
 	clear(guide)
 	var S := g.S
@@ -576,6 +658,13 @@ func _guide() -> void:
 		steps_off = true
 		refresh()))
 	var own := g.mine().size()
+	if g.career.on():
+		var c: Dictionary = S.career
+		for s in [["Press Space, and let a season go by", S.t > 3], ["Do what the king wants, and earn credit", c.merit > 0], ["Open Court on the left, and meet people", c.get("seen_court", false)], ["Become %s" % g.career.rank_name(2), c.rank >= 2], ["Become %s: then the kingdom's in your hands" % g.career.rank_name(4), c.rank == 4], ["Win over provinces before the king dies", g.career.sure().size() > 1]]:
+			var on: bool = s[1]
+			v.add_child(Kit.label(("✓  " if on else "○  ") + s[0], 14, Kit.DIM if on else Kit.CREAM, null, true))
+		guide.position = Vector2(82, 60)
+		return _fit(3)
 	for s in [["Click a neighbour with one province, and look at the odds", own > 1 or S.wars.size() or sel != "" and S.P[sel].owner != "me"], ["Declare war. Your host will gather", S.wars.size() > 0 or own > 1], ["Right-click their fort to march there", S.host.at != S.cap or own > 1],
 		["Press Space, and let the months go by", S.t > 1], ["Win, and decide what to do with their lord", own > 1], ["From three provinces, give land to your nobles", g.mine().any(func(p): return S.P[p].holder != "")]]:
 		var on: bool = s[1]
@@ -591,6 +680,7 @@ func _pick(p: String) -> void:
 
 
 func _order(p: String) -> void:
+	if g.career.on(): return say("You haven't got an army. You've got a horse.", true)
 	if not g.S.host.up:
 		if g.S.P[p].owner == "me" or g.S.wars.has(g.S.P[p].owner): g.war.raise()
 		else: return say("The host isn't raised. Declare war, or call it on the War page.", true)
@@ -618,6 +708,13 @@ func _info() -> void:
 	v.add_child(Kit.label("%s  ·  %s  ·  fort %d" % [d.terrain.capitalize(), {"M": "Muslim", "H": "Hindu", "B": "Buddhist", "X": "Christian"}[x.faith], x.fort], 14, Kit.DIM))
 	v.add_child(meter("Farmland", x.farm * 10, Kit.GREEN, str(int(x.farm))))
 	v.add_child(meter("Trade", x.trade * 10, Kit.GOLD, str(int(x.trade))))
+	if x.owner == "me" or not g.career.on():
+		var pa: Dictionary = Data.paths[g.emp.path_of(sel)]
+		var how: String = g.S.paths.get(pa.id, "leave")
+		var fl := Kit.label("%s%s" % [pa.name, {"leave": "", "honour": "  ·  honoured", "press": "  ·  pressed"}[how]], 14, {"leave": Kit.DIM, "honour": Kit.GREEN, "press": Kit.ROSE}[how], null, true)
+		fl.tooltip_text = pa.who
+		fl.mouse_filter = MOUSE_FILTER_STOP
+		v.add_child(fl)
 	if x.owner == "me": _info_mine(v, x)
 	else: _info_theirs(v, x)
 	_fit(3)
@@ -673,7 +770,7 @@ func _info_mine(v: Container, x: Dictionary) -> void:
 		for b in Data.buildings:
 			if b in x.works: continue
 			var bd: Dictionary = Data.buildings[b]
-			var bt := Kit.button("%s  %d" % [bd.name, bd.cost], func(): tryit(g.build(sel, b), "deal"), "%s\n%d lakh, %d months" % [bd.text, bd.cost, bd.months], g.S.gold >= bd.cost)
+			var bt := Kit.button("%s  %d" % [bd.name, g.build_cost(b)], func(): tryit(g.build(sel, b), "deal"), "%s\n%d lakh, %d months" % [bd.text, g.build_cost(b), bd.months], g.S.gold >= g.build_cost(b))
 			bt.add_theme_font_size_override("font_size", 13)
 			f.add_child(bt)
 
@@ -690,6 +787,12 @@ func _info_theirs(v: Container, x: Dictionary) -> void:
 	c.add_child(Kit.label(R.ruler, 16, Kit.CREAM, Kit.semi, true))
 	c.add_child(Kit.label("%s, %d %s" % [R.name.capitalize() if R.name[0] != "t" else R.name, g.owned(r).size(), "province" if g.owned(r).size() == 1 else "provinces"], 14, Kit.DIM, null, true))
 	c.add_child(Kit.label("War %d  Cunning %d" % [R.mar, R.int], 13, Kit.DIM))
+	if g.career.on():
+		if r == g.career.patron():
+			v.add_child(Kit.label("You serve him.", 14, Kit.GOLD))
+			v.add_child(meter("Yours", g.career.support(sel), Kit.feel(g.career.support(sel) + 15)))
+			v.add_child(Kit.label("At 50 its governor would open the gate to you, whatever the king says." if g.S.career.rank == 4 else "When you're diwan, you'll choose who governs here.", 14, Kit.DIM, null, true))
+		return
 	var mine: float = g.war.host_power() + (0.0 if g.S.host.up else g.war.levy_total())
 	var theirs: float = g.war.foe_power(r)
 	var k := mine / maxf(1, theirs)
@@ -804,7 +907,7 @@ func page_you(v: Container) -> void:
 	var t := Kit.col(4)
 	h.add_child(t)
 	t.add_child(Kit.title(c.name, 24))
-	t.add_child(Kit.label("%s of %s, %d years old" % [g.title(), Data.provinces[g.S.cap].name, g.age(c)], 14, Kit.DIM, null, true))
+	t.add_child(Kit.label("%s %s %s, %d years old" % [g.title(), "to" if g.career.on() else "of", g.career.king() if g.career.on() else Data.provinces[g.S.cap].name, g.age(c)], 14, Kit.DIM, null, true))
 	for k in Sim.SKILLS: t.add_child(meter(Sim.SKILL_NAME[k], c[k] * 5, Kit.GOLD, str(c[k])))
 	if c.get("wounded", 0) > g.S.t: v.add_child(Kit.label("You're wounded. Arrows are likelier to finish you.", 14, Kit.ROSE))
 	v.add_child(Kit.label("Mercy %+d   Your word %+d   Battles won %d" % [g.S.mercy, g.S.honour, g.S.wins], 14))
@@ -831,10 +934,11 @@ func page_realm(v: Container) -> void:
 	gr.add_theme_constant_override("h_separation", 26)
 	gr.add_theme_constant_override("v_separation", 3)
 	v.add_child(gr)
-	for l in [["Land revenue (April and October)", b.land, "a year"], ["Tolls and trade", b.trade, "a month"], ["Vassals", b.vassals, "a month"], ["The army", -b.army, "a month"], ["Court, guards and clerks", -b.house, "a month"], ["Your overlord's share", -b.tribute, "a year"], ["Interest", -b.interest, "a month"]]:
+	for l in [["Land revenue (April and October)", b.land, "a year"], ["Tolls and trade", b.trade, "a month"], ["Vassals", b.vassals, "a month"], ["The army", -b.army, "a month"], ["Court and clerks", -b.house, "a month"], ["Garrisons", -b.guard, "a month"], ["What a full treasury loses", -b.leak, "a month"], ["Your overlord's share", -b.tribute, "a year"], ["Interest", -b.interest, "a month"]]:
 		if absf(l[1]) < .01: continue
 		gr.add_child(Kit.label(l[0], 14))
 		gr.add_child(Kit.label("%+.1f %s" % [l[1], l[2]], 14, Kit.GREEN if l[1] > 0 else Kit.ROSE, Kit.semi))
+	if g.graft() > .02: v.add_child(Kit.label("%d%% of your revenue sticks to somebody's fingers on the way. It grows with the realm. Crown clerks and a Persian Chancery make it less." % roundi(g.graft() * 100), 14, Kit.DIM, null, true))
 	var r := Kit.row()
 	v.add_child(r)
 	r.add_child(Kit.button("Borrow 10", func(): tryit(g.borrow(), "cash"), "The bankers would lend up to %d lakh. 1.2%% a month" % g.credit()))
@@ -888,8 +992,9 @@ func page_court(v: Container) -> void:
 				tryit(e, "deal")))
 		if g.mod("women") < 2: v.add_child(Kit.label("The law keeps women out. The Laws page can change that.", 13, Kit.DIM, null, true))
 		return
-	v.add_child(Kit.title("Offices"))
-	for o in g.S.office:
+	if g.career.on(): g.S.career.seen_court = true
+	else: v.add_child(Kit.title("Offices"))
+	for o in {} if g.career.on() else g.S.office:
 		var id: String = g.S.office[o]
 		var r := Kit.row()
 		v.add_child(r)
@@ -902,8 +1007,8 @@ func page_court(v: Container) -> void:
 		r.add_child(Kit.button("Change", func():
 			picking = {"office": o}
 			refresh()))
-	v.add_child(Kit.rule())
-	v.add_child(Kit.title("The court"))
+	if not g.career.on(): v.add_child(Kit.rule())
+	v.add_child(Kit.title("The court" if not g.career.on() else "The people round %s" % g.career.king()))
 	v.add_child(Kit.label("The number is what they think of you, out of 100. Lowest first.", 13, Kit.DIM))
 	var a := g.court()
 	a.sort_custom(func(x, y): return g.opinion(x) < g.opinion(y))
@@ -963,6 +1068,7 @@ func page_person(v: Container) -> void:
 			a.add_child(Kit.button("Court her (1, %d%%)" % g.scheme_chance("court", who), func(): tryit(g.scheme("court", who), "love"), "Two months. She may not be interested"))
 			a.add_child(Kit.button("Ask her to marry you", func(): ask("marry"), "6 lakh. She'd want to love you a bit first (she's at %d, and 35 would do)" % c.love))
 			if not c.get("lover", false): a.add_child(Kit.button("Become lovers", func(): ask("love"), "No treaty, no uncles (she's at %d, and 45 would do)" % c.love))
+	if g.career.on(): return
 	if g.can_serve(c) and g.S.host.leader != who: a.add_child(Kit.button("Give the host to %s" % ("her" if f else "him"), func():
 		g.S.host.leader = who
 		tryit("", "deal"), "Your arrows, and your glory, go too"))
@@ -1009,14 +1115,14 @@ func page_laws(v: Container) -> void:
 func effects(fx: Dictionary) -> Array:
 	var good := []
 	var bad := []
-	var pct := {"land": "land revenue", "trade": "trade income", "levy": "nobles' men", "upkeep": "army costs", "footup": "cost of foot soldiers", "siege": "siege time"}
+	var pct := {"land": "land revenue", "trade": "trade income", "levy": "nobles' men", "upkeep": "army costs", "footup": "cost of foot soldiers", "siege": "siege time", "build": "building costs"}
 	var add := {"control": "control", "unrest": "unrest", "prosp": "prosperity"}
-	var frac := {"quality": "army strength", "gun": "gun power", "research": "learning speed", "plot": "plots", "clue": "spies' sharpness", "holder": "of holders' rents stay with them"}
+	var frac := {"quality": "army strength", "gun": "gun power", "eleph": "elephants' power", "research": "learning speed", "plot": "plots", "clue": "spies' sharpness", "holder": "of holders' rents stay with them"}
 	for k in fx:
 		var x: float = fx[k]
 		if pct.has(k):
 			if x == 1.0: continue
-			(good if (x > 1) != (k in ["upkeep", "footup", "siege"]) else bad).append("%+d%% %s" % [roundi((x - 1) * 100), pct[k]])
+			(good if (x > 1) != (k in ["upkeep", "footup", "siege", "build"]) else bad).append("%+d%% %s" % [roundi((x - 1) * 100), pct[k]])
 		elif add.has(k):
 			if x != 0: (good if (x > 0) != (k == "unrest") else bad).append("%+d %s" % [x, add[k]])
 		elif k == "holder": (good if x <= .45 else bad).append("%d%% %s" % [roundi(x * 100), frac[k]])
@@ -1029,6 +1135,8 @@ func effects(fx: Dictionary) -> Array:
 		elif k == "monsoon": good.append("early warning of bad rains")
 		elif k == "speed": good.append("less lost to distance")
 		elif k == "health": good.append("you heal faster")
+		elif k == "morale": (good if x > 0 else bad).append("%+d army spirit" % x)
+		elif k.begins_with("s."): (good if x > 0 else bad).append("%s %+d" % [Data.samaj[k.substr(2)].name, x])
 		elif k.begins_with("m."): (good if x > 0 else bad).append("%s %+d" % [Data.GROUP_NAME[k.substr(2)], x])
 	return [",  ".join(good), ",  ".join(bad)]
 
@@ -1151,6 +1259,187 @@ func page_log(v: Container) -> void:
 		r.add_child(Kit.label(l.s, 14, {"good": Kit.GREEN, "bad": Kit.ROSE}.get(l.k, Kit.CREAM), null, true))
 
 
+# ------------------------------------------------------------ in service
+
+func page_rise(v: Container) -> void:
+	var c: Dictionary = g.S.career
+	var cr := g.career
+	v.add_child(Kit.title("In the service of %s" % cr.king(), 23))
+	for i in Career.NEED.size():
+		var on: bool = i == c.rank
+		var p := Kit.panel(Kit.box("tab" if on else "chip", 9, Vector4(12, 6, 12, 7)))
+		p.modulate.a = 1.0 if i <= c.rank + 1 else .6
+		v.add_child(p)
+		var r := Kit.row(10)
+		p.add_child(r)
+		r.add_child(Kit.label(cr.rank_name(i), 17, Color.WHITE if on else (Kit.GREEN if i < c.rank else Kit.CREAM), Kit.head))
+		r.add_child(Kit.label(Career.RANK_TIP[i], 14, Kit.CREAM if on else Kit.DIM, null, true))
+	if c.rank < 4: v.add_child(meter("Credit", (c.merit - Career.NEED[c.rank]) * 100.0 / (Career.NEED[c.rank + 1] - Career.NEED[c.rank]), Kit.GOLD, "%d of %d" % [c.merit, Career.NEED[c.rank + 1]]))
+	v.add_child(meter("Trust", c.trust, Kit.feel(c.trust)))
+	v.add_child(Kit.label("What %s thinks of you. The more he trusts you, the more credit you get for the same work." % cr.king(), 13, Kit.DIM, null, true))
+	v.add_child(meter("Whispers", c.sus, Kit.feel(90 - c.sus)))
+	v.add_child(Kit.label("What people say about you behind doors. At 70 the king hears it. It fades by itself, slowly.", 13, Kit.DIM, null, true))
+	v.add_child(Kit.rule())
+	var own := g.owned(cr.patron())
+	v.add_child(Kit.title("If he died tonight", 19))
+	v.add_child(Kit.label("%d of his %d provinces would open their gates to you." % [cr.sure().size(), own.size()], 16, Kit.CREAM, Kit.semi, true))
+	v.add_child(Kit.label("You need the seal of a %s before you can choose who governs what." % cr.rank_name(4).to_lower() if c.rank < 4 else "Put friends in charge, or pay a garrison yourself. When three provinces, and a third of them all, are yours, you needn't wait for him to die.", 14, Kit.DIM, null, true))
+	own.sort_custom(func(a, b): return cr.support(a) > cr.support(b))
+	for p in own:
+		var m := meter(Data.provinces[p].name, cr.support(p), Kit.GREEN if cr.support(p) >= 50 else Kit.GOLD)
+		(m.get_child(0) as Label).custom_minimum_size.x = 130
+		v.add_child(m)
+
+
+# ------------------------------------------------------------ the throne
+
+func fx_lines(c: Container, fx: Dictionary) -> void:
+	var e := effects(fx)
+	if e[0] != "": c.add_child(Kit.label(e[0], 13, Kit.GREEN, null, true))
+	if e[1] != "": c.add_child(Kit.label(e[1], 13, Kit.ROSE, null, true))
+
+
+## A chip with a heading, a text and whatever is added after.
+func block(v: Container, head: String, text: String, on := false, right: Control = null) -> VBoxContainer:
+	var p := Kit.panel(Kit.box("tab" if on else "chip", 9, Vector4(12, 8, 12, 9)))
+	v.add_child(p)
+	var c := Kit.col(3)
+	p.add_child(c)
+	var r := Kit.row()
+	c.add_child(r)
+	r.add_child(Kit.label(head, 15, Color.WHITE if on else Kit.CREAM, Kit.semi, true))
+	if right: r.add_child(right)
+	if text != "": c.add_child(Kit.label(text, 14, Kit.CREAM, null, true))
+	return c
+
+
+var tab := {"throne": "jewels", "people": "paths"}
+
+func page_throne(v: Container) -> void:
+	if g.career.on(): return page_rise(v)
+	var S := g.S
+	var E := g.emp
+	v.add_child(Kit.title("The throne"))
+	var rt := E.right()
+	var m := meter("Right to rule", rt, Kit.feel(rt))
+	(m.get_child(0) as Label).custom_minimum_size.x = 104
+	v.add_child(m)
+	v.add_child(Kit.label("Whether people think that you ought to be there. It moves unrest everywhere, and what the nobles dare.", 13, Kit.DIM, null, true))
+	v.add_child(choices([["jewels", "Seven jewels"], ["right", "Why"], ["edicts", "Edicts"], ["wonders", "Wonders"]], tab.throne, func(x):
+		tab.throne = x
+		refresh()))
+	v.add_child(Kit.rule())
+	match tab.throne:
+		"right":
+			var gr := GridContainer.new()
+			gr.columns = 2
+			gr.add_theme_constant_override("h_separation", 18)
+			v.add_child(gr)
+			for x in E.right_reasons():
+				gr.add_child(Kit.label("%+d" % x[1], 15, Kit.GREEN if x[1] > 0 else Kit.ROSE, Kit.semi))
+				gr.add_child(Kit.label(x[0], 15))
+		"jewels":
+			if not S.flags.has("crowned"):
+				v.add_child(Kit.label("First you've got to be crowned. Win the war for the throne, or hold twelve provinces and bow to nobody.", 15, Kit.CREAM, null, true))
+			else:
+				v.add_child(Kit.label("They call you Samrat Chakravartin." if S.flags.has("samrat") else "Win all seven, and you're a Chakravartin. Once a jewel's won, it's yours, and your heirs keep it.", 15, Kit.GOLD, null, true))
+				if S.horse.size(): v.add_child(Kit.label("The royal horse is out walking. %d have let it pass." % S.horse.bowed, 14, Kit.GREEN, null, true))
+			for j in E.jewels():
+				var c := block(v, j.name, j.text, j.done, Kit.label("Won", 14, Kit.GOLD, Kit.semi) if j.done else null)
+				if j.done: continue
+				for p in j.parts:
+					var r := Kit.row(8)
+					c.add_child(r)
+					var l := Kit.label(p[0], 13, Kit.GREEN if p[1] >= p[2] else Kit.DIM)
+					l.custom_minimum_size.x = 210
+					r.add_child(l)
+					r.add_child(Kit.bar(clampf(p[1] * 100.0 / p[2], 0, 100), 90, Kit.GREEN if p[1] >= p[2] else Kit.GOLD))
+					r.add_child(Kit.label("%d of %d" % [p[1], p[2]], 13, Kit.CREAM))
+				if j.id == "horse":
+					var no := E.horse_ready()
+					c.add_child(Kit.button("Send out the royal horse (%d lakh)" % E.horse_cost(), func():
+						tryit(E.send_horse(), "fanfare"), "It walks for a year or so. Each king it reaches must let it pass and pay you tribute, or tie it up and fight. Three must bow" if no == "" else no, no == ""))
+		"edicts":
+			v.add_child(Kit.label("Read out by drummers in every town. Two at a time, and each needs a rest before you can use it again.", 14, Kit.DIM, null, true))
+			for e in Data.edicts:
+				var d: Dictionary = Data.edicts[e]
+				var on: bool = S.edicts.has(e)
+				var wait: int = maxi(0, S.rested.get(e, -1) - S.t)
+				var cost := ", ".join([["%d lakh" % d.gold, d.gold], ["%d Iqbal" % d.iqbal, d.iqbal]].filter(func(x): return x[1]).map(func(x): return x[0]))
+				var c := block(v, d.name, "", on, Kit.label("%d months left" % (S.edicts[e] - S.t), 13, Kit.GOLD) if on else (Kit.label("in %d months" % wait, 13, Kit.DIM) if wait else Kit.button(cost if cost != "" else "Free", func(): tryit(E.edict(e), "fanfare"), "Lasts %d months" % d.months, S.gold >= d.gold and S.iqbal >= d.iqbal)))
+				fx_lines(c, d.fx)
+				c.add_child(Kit.label("At once: " + g.ev.hint(d.now, {"cast": {}, "p": S.cap, "r": ""}), 13, Kit.DIM, null, true))
+		"wonders":
+			if S.wonder.size(): v.add_child(Kit.label("%s is rising at %s: %d months." % [Data.wonders[S.wonder.id].name, Data.provinces[S.wonder.p].name, S.wonder.left], 15, Kit.GOLD, null, true))
+			for w in Data.wonders:
+				var d: Dictionary = Data.wonders[w]
+				var on: bool = w in S.wonders
+				var at: Array = E.wonder_places(w)
+				var spot: String = sel if sel in at else (S.cap if S.cap in at else (at[0] if at.size() else ""))
+				var c := block(v, d.name, d.text, on, Kit.label("Standing", 13, Kit.GOLD) if on else (null if at.is_empty() or S.wonder.size() else Kit.button("%d lakh" % E.wonder_cost(w), func(): tryit(E.raise_wonder(w, spot), "deal"), "%d months, at %s. Click another province on the map to choose it" % [d.months, Data.provinces[spot].name], S.gold >= E.wonder_cost(w))))
+				if at.is_empty() and not on: c.add_child(Kit.label("It needs %s that you control well." % " or ".join(d.where.map(func(x): return {"any": "a province", "plains": "plains", "hills": "hills", "desert": "desert", "coast": "a coast", "delta": "a delta", "mountain": "mountains"}.get(x, x))), 13, Kit.DIM, null, true))
+				fx_lines(c, d.fx)
+
+
+# ------------------------------------------------------------ faiths, communities, customs
+
+func page_people(v: Container) -> void:
+	var S := g.S
+	var E := g.emp
+	v.add_child(Kit.title("Your people"))
+	v.add_child(Kit.label("You have %d lakh and %d Iqbal." % [S.gold, S.iqbal], 14, Kit.DIM))
+	v.add_child(choices([["paths", "Faiths"], ["samaj", "Communities"], ["customs", "Customs"]], tab.people, func(x):
+		tab.people = x
+		refresh()))
+	v.add_child(Kit.rule())
+	match tab.people:
+		"paths":
+			v.add_child(Kit.label("You can honour %d at a time. It calms their provinces. Pressing one pleases its rivals, and its own provinces will hate you." % E.honours_room(), 14, Kit.DIM, null, true))
+			var held := {}
+			for p in g.mine(): held[E.path_of(p)] = held.get(E.path_of(p), 0) + 1
+			var ks := Data.paths.keys()
+			ks.sort_custom(func(a, b): return held.get(a, 0) > held.get(b, 0))
+			for k in ks:
+				var d: Dictionary = Data.paths[k]
+				var how: String = S.paths.get(k, "leave")
+				var c := block(v, d.name, d.who, how == "honour", Kit.label("%d %s" % [held[k], "province" if held[k] == 1 else "provinces"], 13, Kit.GOLD) if held.has(k) else null)
+				c.add_child(Kit.label("To honour them: %s" % d.how, 13, Kit.DIM, null, true))
+				if how != "press": fx_lines(c, d.honour)
+				else: fx_lines(c, d.press)
+				var r := Kit.row(6)
+				c.add_child(r)
+				for x in [["honour", "Honour (10)"], ["leave", "Leave be (4)"], ["press", "Press (12)"]]:
+					var ef := effects(d.press) if x[0] == "press" else ["", ""]
+					var b := Kit.button(x[1], func(): tryit(E.set_path(k, x[0]), "deal"), "%s Iqbal%s" % [x[1].get_slice("(", 1).trim_suffix(")"), ".\n%s\n%s\n+20 unrest in their provinces" % ef if x[0] == "press" else ""], how != x[0])
+					b.add_theme_font_size_override("font_size", 13)
+					r.add_child(b)
+		"samaj":
+			v.add_child(Kit.label("Above 65 they stand by you, and it shows. Below 30 they make sure that it hurts. A charter's for ever, and one other community minds each of them.", 14, Kit.DIM, null, true))
+			for k in Data.samaj:
+				var d: Dictionary = Data.samaj[k]
+				var has: bool = S.sanad.has(k)
+				var st: float = S.samaj[k]
+				var c := block(v, d.name + ("  ·  your own people" if S.jati == k else ""), d.who, false, Kit.label(str(int(st)), 19, Kit.feel(st), Kit.head))
+				var good := effects(d.good)
+				var bad := effects(d.bad)
+				if st >= 65: c.add_child(Kit.label("Now: " + ",  ".join([good[0], good[1]].filter(func(x): return x != "")), 13, Kit.GREEN, null, true))
+				elif st <= 30: c.add_child(Kit.label("Now: " + ",  ".join([bad[0], bad[1]].filter(func(x): return x != "")), 13, Kit.ROSE, null, true))
+				c.add_child(Kit.label("%s: %s" % [d.charter, d.says], 14, Kit.GOLD if has else Kit.CREAM, null, true))
+				fx_lines(c, d.charter_fx)
+				if has: c.add_child(Kit.label("They have your charter.", 13, Kit.GOLD))
+				else: c.add_child(Kit.button("Grant the charter: %d lakh, %d Iqbal" % [d.gold, d.iqbal], func(): tryit(E.charter(k), "deal"), "%s won't like it" % Data.samaj[d.rival].name, S.gold >= d.gold and S.iqbal >= d.iqbal))
+		"customs":
+			v.add_child(Kit.label("What your court wears, eats and swears by. There's room for %d, and it grows with the realm. Provinces that share a custom with you are calmer." % E.slots(), 14, Kit.DIM, null, true))
+			for k in Data.customs:
+				var d: Dictionary = Data.customs[k]
+				var on: bool = k in S.customs
+				var open := E.custom_open(k)
+				var c := block(v, d.name, d.text, on, Kit.button("Give it up" if on else "10 Iqbal", func(): tryit(E.adopt(k), "deal"), "Costs 5 Iqbal" if on else "", on or (S.iqbal >= 10 and S.customs.size() < E.slots())) if open or on else null)
+				c.modulate.a = 1.0 if open or on else .6
+				if not open and not on: c.add_child(Kit.label("Hold two provinces where they live: %s." % ", ".join(d.cultures.map(func(x): return x.capitalize())), 13, Kit.DIM, null, true))
+				fx_lines(c, d.fx)
+
+
 # ------------------------------------------------------------ cards
 
 func _modal() -> void:
@@ -1158,7 +1447,7 @@ func _modal() -> void:
 	if g.S.battle.size(): return _battle()
 	if g.S.queue.size(): return _card()
 	if g.S.dead.size(): return _death()
-	if g.mine().is_empty(): return _lost()
+	if g.mine().is_empty() and not g.career.on(): return _lost()
 	if modal.get_child_count():
 		clear(modal)
 		modal.mouse_filter = MOUSE_FILTER_IGNORE
@@ -1182,7 +1471,7 @@ func parchment(img: String, w := 880.0, h := 500.0) -> VBoxContainer:
 	var r := Kit.row(0)
 	r.custom_minimum_size = Vector2(w, h)
 	p.add_child(r)
-	var pic := Kit.picture("scenes/%s.jpg" % img, Vector2(312, h))
+	var pic := Kit.picture(img if "/" in img else "scenes/%s.jpg" % img, Vector2(312, h), "/" in img)
 	pic.size_flags_vertical = SIZE_FILL
 	r.add_child(pic)
 	var line := ColorRect.new()
@@ -1209,7 +1498,7 @@ func ptext(v: Container, t: String, s := 17) -> void:
 		v.add_child(l)
 
 
-func option(t: String, sub: String, num: String, col: Color, on: bool, f: Callable) -> Button:
+func option(t: String, sub: String, num: String, col: Color, on: bool, f: Callable, by := "") -> Button:
 	var b := Button.new()
 	b.focus_mode = FOCUS_NONE
 	b.disabled = not on
@@ -1222,6 +1511,12 @@ func option(t: String, sub: String, num: String, col: Color, on: bool, f: Callab
 	r.offset_right = -14
 	r.mouse_filter = MOUSE_FILTER_IGNORE
 	b.add_child(r)
+	if by != "":
+		var p := Kit.portrait(Kit.face_path(g.ch(by)), 34, g.ch(by).sex == "f")
+		p.size_flags_vertical = SIZE_SHRINK_CENTER
+		p.mouse_filter = MOUSE_FILTER_IGNORE
+		r.add_child(p)
+		sub = "%s says so" % g.ch(by).name + (".  " + sub if sub != "" else "")
 	var c := Kit.col(0)
 	c.alignment = BoxContainer.ALIGNMENT_CENTER
 	c.mouse_filter = MOUSE_FILTER_IGNORE
@@ -1241,14 +1536,20 @@ func odds_col(p: float) -> Color: return Kit.RED if p < 40 else (Color("9a6a14")
 
 func _card() -> void:
 	var c := g.ev.current()
+	if c.get("who", "") != "": c.img = "women/%s_c.jpg" % c.who
 	var v := parchment(c.img)
 	if modal.get_meta("ev", "") != c.title:
 		sound("msg")
 		modal.set_meta("ev", c.title)
 	var h := Kit.row(12)
 	v.add_child(h)
-	h.add_child(Kit.label(c.title, 29, Kit.RED, Kit.head, true))
+	var tv := Kit.col(0)
+	tv.size_flags_horizontal = SIZE_EXPAND_FILL
+	h.add_child(tv)
+	if CAT.has(c.get("cat", "")): tv.add_child(Kit.label(CAT[c.cat], 14, Kit.BROWN, Kit.semi))
+	tv.add_child(Kit.label(c.title, 29, Kit.RED, Kit.head, true))
 	for id in c.faces.slice(0, 2):
+		if c.get("who", "") != "" and g.ch(id).pic == c.who: continue
 		var f := Kit.portrait(Kit.face_path(g.ch(id)), 62 if c.opts.size() > 4 else 84, g.ch(id).sex == "f")
 		f.tooltip_text = "%s\n%s%s" % [g.ch(id).name, role(id), "\nThinks %d of you" % g.opinion(id) if g.ch(id).at == "court" else ""]
 		h.add_child(f)
@@ -1281,7 +1582,7 @@ func _card() -> void:
 			num = "%d%% risk" % roundi(o.die)
 			col = odds_col(100 - o.die * 1.4)
 		if not o.ok: sub = "You can't afford it"
-		v.add_child(option(o.t, sub, num, col, o.ok, func(): _choose(i, c)))
+		v.add_child(option(o.t, sub, num, col, o.ok, func(): _choose(i, c), o.get("by", "")))
 
 
 func _choose(i: int, c: Dictionary) -> void:

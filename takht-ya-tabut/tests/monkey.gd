@@ -19,6 +19,18 @@ func run() -> void:
 	m.set("testing", true)
 	root.add_child(m)
 	await process_frame
+	if a.size() > 2 and a[2] == "crown":
+		m.g = Sim.new()
+		m.g.new_career(Career.ORIGIN.keys()[int(a[0]) % 8], Career.COURT.keys()[int(a[0]) % 5], "", "Wild", int(a[0]))
+		m.g.S.queue.clear()
+		for p in m.g.owned(m.g.career.patron()): m.g.career.add_support(p, 60)
+		m.g.career.seize()
+		m.g.S.gold = 400.0
+		m.g.S.iqbal = 90.0
+		for i in 20: m.g.war.annex(m.g.pick(m.g.war.neighbours().map(func(r): return m.g.owned(r)[0])))
+		m.g.S.queue.clear()
+		m.start_play()
+		for i in 3: await process_frame
 	var months := 0
 	var games := 0
 	var pages := {}

@@ -4,11 +4,11 @@ The working title is the old saying of Mughal princes: *takht ya tabut*, the thr
 This is the one design doc. It is updated after every agreed change.
 
 ## The game in one paragraph
-Hindustan, June 1526. Babur has just broken the Lodis at Panipat and every fort with a gate is its own kingdom.
-You are a 24-year-old nobody with one province, two thousand men and a younger brother who thinks he'd do it better.
-You conquer, make laws, love, marry, build and scheme your way up. Every province you win has to be given to
-somebody, and every man you make powerful enough to hold it is powerful enough to kill you.
-When you die, you play on as your heir, among the people who watched you die.
+June 1522. You're eighteen, and you own nothing. You knock on the gate of one of five courts, do what the king wants every season,
+and climb from the back of the hall to the seal of a diwan. You put your friends in charge of his provinces. When he dies, or before,
+you take his throne and fight his heir for the rest of it. Then you spend the rest of your life, and perhaps your children's, trying
+to become a Samrat Chakravartin. Every province you win has to be given to somebody, and every man you make powerful enough
+to hold it is powerful enough to kill you. When you die, you play on as your heir.
 
 **Like:** Crusader Kings 2, and Takht (our phone game). **Sitting:** about an hour, save at any time.
 **Feel:** an all-conquering badass who might die tonight.
@@ -18,6 +18,10 @@ When you die, you play on as your heir, among the people who watched you die.
 - "The engine and the events, is where we win or lose": economy, politics, technology, laws with benefits and costs.
 - "Events which make life lessons dreary" is read as *events that make life less dreary*: surprise, comedy, scandal and
   danger, not lectures. **Correct this if it is wrong.**
+- 30 December 2026, after the first prototype ("Brilliant, so far"): build it much deeper. Start landless; a diwan's role by 22; fight
+  the war and be emperor by 25 or 26; grind painfully towards Samrat Chakravartin. Give religion, caste and culture a flavour. More
+  types of event. Make emperorship feel real. Take cues from Civ, CK2, Tropico and other strategy games.
+- Windows only for now.
 - Free hand on everything else ("I trust you"). What was chosen is marked **(chosen)** below.
 
 ## The core loop: conquest makes the danger
@@ -27,8 +31,38 @@ When you die, you play on as your heir, among the people who watched you die.
 4. **Talk becomes plots.** Poison, a knife, a hunting accident, a revolt. You catch it, buy it off, or don't.
 5. **Laws shift the ground.** Each law pleases some of the nine factions and angers others.
 
-Stages change what you do: **Rise** (one to four provinces: a vassal with his own sword), **Climb** (five to eleven: a king
+Stages change what you do: **Service** (a servant, then a diwan, with no land), **War for the throne**, then **Rise** (one to four provinces: a vassal with his own sword), **Climb** (five to eleven: a king
 whose problem is other kings), **Rule** (twelve or more: an emperor whose problem is his own court).
+
+## The climb (version 0.2)
+- **Eight origins**, from a Timurid prince to a shepherd, each with its own skills, birth, community and four faces to pick from. **Five
+  courts:** Kabul, Agra, Chittor, Gaur, Hampi. Delhi's Sultan falls at Panipat in April 1526 whatever you do.
+- **Each season** the king wants one thing. Doing it earns double credit. Credit brings rank: hopeful, captain of ten, captain of a hundred,
+  master of the household, diwan. Trust makes credit come faster.
+- **As diwan** you win provinces over one at a time. It makes people whisper. At 70 the king hears it.
+- **When the king dies** take the throne, rule through his heir, or leave with one province. With three provinces and a third of them all behind you,
+  you can strike first. What backs you is yours; the rest fights you. Win, and you're crowned.
+- Measured in simulated lives: diwan at 20 to 24, crowned mostly at 23 to 30. A few never make it.
+
+## Being emperor (version 0.2)
+- **Right to rule** (0 to 100): birth, coronation, years, marriages, wonders, your word. It moves unrest everywhere. All reasons are shown.
+- **Seven jewels**, from the Buddhist and Jain idea of the wheel-turning king: Wheel (48 provinces under you, all four quarters), Elephant, Horse, Gem,
+  Queen, Treasurer, Adviser. Winning all seven makes you Samrat Chakravartin. Heirs keep the jewels. A plain computer player managed it in
+  about 1 life in 20, at about fifty.
+- **The royal horse** (the old digvijaya): it walks for a year, and each king it reaches lets it pass and pays tribute, or ties it up and fights.
+- **Storms:** every few years something comes for a big empire, sized to match it: a league, an invasion through the passes, a governors'
+  war, the old king's house, or vassals throwing you off. A letter always comes five months ahead, and you can pay, prepare or strike first.
+- **Weight:** graft takes a growing share of revenue, garrisons cost more with size, a full treasury leaks, and good laws add up less and less.
+- **Twelve edicts**, as in Tropico: short, strong and with a rest between. **Twelve wonders**, as in Civilization, each needing the right land.
+- **The open court**, twice a year: three petitioners, three small judgements. **The council:** dilemmas where each option has an adviser's face on it.
+
+## Faith, caste and culture (version 0.2)
+- **Thirteen paths** (mosques and qazis, Sufi houses, Shia, Bhakti singers, Vishnu, Shiva, the goddess, Naths, Nanak's followers, Jains, the Sangha,
+  the Cross, the forest shrines), each with its own provinces. Honour a few, leave the rest be, or press them and pay for it.
+- **Twelve communities**, each with a standing, a charter to ask for and a rival who minds. Your own community expects things of you.
+- **Thirteen court customs**, from the camp of the steppe to war on the rivers. Room for more as the realm grows.
+- **The rule for writing it:** people first. No faith is the joke, no faith is the villain, and nobody's pain is. Caste cruelty is shown as cruelty, and
+  doing something about it has a price, because it did.
 
 ## Fair death: the promise
 - Every risk of death is shown as a percentage before you choose it. The arrow is always a number.
@@ -64,7 +98,7 @@ seat, or more of it than you can govern, slowly slips out of control.
 **Romance.** Adult women (21 and over at the start, within twelve years of you) with ambitions of their own. Each wants
 something that isn't you, can refuse you, can hold office, command troops or run your spies, and can turn on you. Fade to black.
 
-**Events.** 118 so far. Written as plain text (`data/events_*.txt`) so that adding one is cheap. Cast from living characters, so the same
+**Events.** 221 so far, in ten or so kinds: service, court, realm, love, letters, petitions, council dilemmas, faith and caste, threats, story. Written as plain text (`data/events_*.txt`) so that adding one is cheap. Cast from living characters, so the same
 event reads differently with a different traitor in it. Calm / Normal / Wild sets how often fate interferes.
 
 ## The world (chosen)
@@ -72,7 +106,7 @@ event reads differently with a different traitor in it. Calm / Normal / Wild set
 that is invented by play. Distances and terrain are real. Prices, revenues and army sizes are scaled for play but keep their
 proportions: a horseman costs about three times a foot soldier.
 
-Three starts: **Sambhal** (a Turani beg under Babur), **Narwar** (a Rajput thakur under Rana Sanga), **Ghazipur** (an Afghan
+The quick starts skip the climb and begin in June 1526 with one province: **Sambhal** (a Turani beg under Babur), **Narwar** (a Rajput thakur under Rana Sanga), **Ghazipur** (an Afghan
 amir under the Lohani sultans).
 
 ## Honest limits
@@ -80,19 +114,18 @@ amir under the Lohani sultans).
   few events of their own until a later slice. Depth goes to Hindustan first.
 - Takht's art is dressed for the 1650s. On screen it reads as Mughal; a historian would notice.
 - Portraits don't age. Battles are choices and odds, not 3D.
-- The prototype has no character creator yet, only a start, a name and one strength. That comes in slice 2.
-- In simulated reigns a careful player's treasury piles up late on. The late game needs grander things to spend on.
+- Your own face stays the same from eighteen to eighty until the ageing portraits are made (on the ChatGPT list).
+- Some scenes stand in for others: there's no picture of the melon at the gate, the royal horse, Panipat or most wonders yet.
+- The balance was tuned against a computer player that's competent and dull. A clever human may break it, and that's useful to know.
 - What only a human can judge: whether conquest feels great, whether betrayal hurts, and whether hour two is still fun.
 
-## Prototype: what it must prove
-**The question:** do the systems and events together make conquest feel great and death feel fair?
-**Fix limit:** three rounds of changes after the owner plays it.
-**Fallback if it still isn't fun:** drop the marching armies and the far lands. Keep the court, laws, plots and events, with
-northern India only, and settle wars by council decisions. That is a smaller game built on the part most likely to work.
+## Fix limit and fallback
+The first prototype was approved to build on. For the climb and the empire: three rounds of changes after the owner plays 0.2.
+**Fallback:** if the climb is a chore, cut it to about ten cards; if the late game drags, cut the jewels from seven to five.
 
-## Slices after approval
-1. Prototype (this). 2. Depth: twice the events, Takht's best scenes and items, faction demands, family. 3. The wider world:
-Deccan, Bengal, Persia and the firangis with their own events. 4. Art pass, music, tutorial. 5. Release build.
+## Slices
+1. Prototype: done. 2. The climb, the empire, faith and culture (this, 0.2). 3. The new art, ageing faces, more events for the Deccan, Bengal, Persia
+and the coast. 4. Tutorial, music for each stage, controller support if wanted. 5. Release build.
 
 ## Technical
 Godot 4.8, free. Minimum assumed: any 64-bit laptop from about 2015 with 4 GB of memory and OpenGL 3.3 graphics, at 1280x720 or more.

@@ -32,7 +32,7 @@ func neighbours(who := "me") -> Array:
 func host_power() -> float:
 	var h: Dictionary = g.S.host
 	var lead: Dictionary = g.ch(h.leader)
-	return (h.horse + h.foot * (.42 + (.25 if "matchlock" in g.S.tech else 0.0)) + h.guns * 24 * (1 + g.mod("gun")) + h.eleph * 22 + h.levy) * (1 + g.mod("quality")) * (.6 + h.morale / 190.0) * (1 + (lead.get("mar", 8) - 10) * .015)
+	return (h.horse + h.foot * (.42 + (.25 if "matchlock" in g.S.tech else 0.0)) + h.guns * 24 * (1 + g.mod("gun")) + h.eleph * 22 * (1 + g.mod("eleph")) + h.levy) * (1 + g.mod("quality")) * (.6 + h.morale / 190.0) * (1 + (lead.get("mar", 8) - 10) * .015)
 
 
 func levy_total() -> float:
@@ -128,7 +128,7 @@ const RECRUIT := {"horse": [200, 1.0], "foot": [500, .7], "guns": [5, 3.0], "ele
 
 
 func room() -> int:
-	var cap := 1500.0
+	var cap := 2200.0 + g.emp.right() * 14.0
 	for p in g.mine(): cap += (g.S.P[p].farm * 95 + 200) * clampf(g.S.P[p].control / 80.0, .2, 1.1)
 	return maxi(0, int(cap - g.S.host.horse - g.S.host.foot))
 
@@ -638,12 +638,15 @@ func _realms() -> void:
 				S.over = ""
 				g.note("%s is finished. You don't answer to anyone now." % x.name.capitalize(), "good")
 			continue
-		x.str = minf(g.realm_cap(r), x.str + g.realm_cap(r) * .012)
+		if x.has("surge"):
+			x.surge *= .97
+			if x.surge < g.realm_cap(r): x.erase("surge")
+		x.str = minf(maxf(g.realm_cap(r), x.get("surge", 0.0)), x.str + g.realm_cap(r) * .012)
 		var a := int((S.t - x.born) / 12.0)
-		if a > 45 and g.rng.randf() * 1200 < (a - 44) * 1.1: _new_ruler(r)
+		if a > 45 and not (g.career.on() and r == g.career.patron()) and g.rng.randf() * 1200 < (a - 44) * 1.1: _new_ruler(r)
 		if r in S.vassals or S.wars.has(r): continue
 		if x.aggr > 0 and g.rng.randf() < .016 * x.aggr and not S.aiwars.any(func(w): return r in [w.a, w.d]): _ai_war(r)
-		elif own.size() > 15 and g.rng.randf() < .012: _breakaway(r, own)
+		elif own.size() > 15 and not (g.career.on() and r == g.career.patron()) and g.rng.randf() < .012: _breakaway(r, own)
 		if x.aggr > 0 and r != S.over and not S.wars.has(r) and S.truce.get(r, -1) < S.t and not S.flags.has("threat") and S.t > 14 and r in neighbours():
 			var edge: float = foe_power(r) / maxf(1, _my_full())
 			var ch: float = .012 * x.aggr * clampf(edge - .8, 0, 1.5) * (.35 if S.over != "" else 1.0) * {"Calm": .6, "Normal": 1.0, "Wild": 1.4}[S.mode]
@@ -695,7 +698,7 @@ func _ai_take(a: String, d: String) -> void:
 	c.sort_custom(func(x, y): return g.S.P[x].fort < g.S.P[y].fort)
 	g.S.P[c[0]].owner = a
 	g.S.P[c[0]].occ = ""
-	var near: bool = neighbours().has(a) or neighbours().has(d)
+	var near: bool = neighbours().has(a) or neighbours().has(d) or g.career.on() and g.career.patron() in [a, d]
 	if near: g.note("%s has taken %s from %s." % [R(a).name.capitalize() if R(a).name[0] != "t" else R(a).name[0].to_upper() + R(a).name.substr(1), Data.provinces[c[0]].name, R(d).name])
 
 

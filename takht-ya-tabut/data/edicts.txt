@@ -1,0 +1,13 @@
+# id|name|gold|iqbal|months it lasts|months before again|effects while it lasts|effects at once (events language)|picture|what happens
+remit|Forgive a year's tax|0|0|12|60|land=.6 unrest=-14 m.peasants=18|iqbal+4|village|The drummers read it out in every village, twice, because nobody believed it the first time.
+weigh|Be weighed against gold|12|0|6|24|m.peasants=8 iqbal=.1|iqbal+5;mood.pandits+3;mood.ulama+3|weighing|You sit in one pan. They heap coins in the other, and give it all away. You've put on weight, and the poor are delighted.
+feast|Feed the whole city|8|0|6|18|m.peasants=10 m.hindustani=5 unrest=-4|iqbal+2|kitchen|Four hundred cauldrons. A man could swim in the lentils. One does.
+hunt|The ring hunt|7|0|6|18|quality=.05 m.turani=8 m.rajput=6 m.afghan=6|morale+12;iqbal+2|qamargha|Thirty thousand men make a circle forty miles wide, and walk inwards for a month. It's a hunt. It's also a rehearsal.
+census|Count everybody|10|8|18|120|land=1.12 control=6 m.peasants=-10 m.afghan=-6|me.ste+1|accounts|Every house, plough and cow. The cows took it best.
+amnesty|Open the prisons|0|10|10|60|unrest=-10 plot=-.2|mercy+1|prison|They come out blinking. One asks who the king is.
+debate|A debate of all the faiths|6|6|12|36|research=.25 unrest=-4 m.ulama=-6 m.pandits=4|iqbal+3;me.lrn+1|act_debate|A jurist, a pandit, a Jain, a yogi, a friar and a rabbi from Cochin. It lasts till dawn. Nobody's converted, and everybody comes back.
+levy|Call every man|0|12|10|72|levy=1.5 unrest=16 prosp=-8 m.peasants=-14|morale+6|c_march|Every village sends one in five. The villages count it differently.
+loan|A loan from the whole bazaar|0|8|8|60|m.merchants=-14 trade=.9|gold+30|mint|They give willingly. You can tell, because the soldiers didn't have to say anything.
+pilgrim|Pay for the pilgrims|14|0|12|48|unrest=-6 m.ulama=9 m.pandits=9|iqbal+6|kumbh|Ships to Jeddah, and carts to Prayag. You paid for both, and each has heard about the other.
+drink|Ban wine|0|6|14|48|m.ulama=14 m.turani=-14 m.rajput=-10 trade=.96|honour+1|act_gossip|The taverns close at the front. There's a great deal of custom at the back.
+spectacle|Elephants, fireworks and poets|15|0|5|24|iqbal=.25 m.merchants=6 m.peasants=6|iqbal+6;op.all+3|fireworks|They can see it in the next kingdom, which was the idea.

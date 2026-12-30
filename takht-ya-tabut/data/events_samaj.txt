@@ -1,0 +1,258 @@
+// Faith, caste and custom. The rule for writing these: people first, nobody's god is the joke, and nobody's pain is.
+
+@well | cat=samaj w=5 cd=80 img=village p=any | if=prov>=3
+# The well in {p}
+A girl of nine drank from it. She was thirsty. She's a leatherworker's daughter, and it's not her well. Now the village says that the water's spoiled, and somebody's burned her father's roof.
+Both sides have walked eleven days to see you. They've had to walk on different sides of the road.
+* Drink from the same well, in front of everybody
+= You ride there yourself. You take the pot from her hands. Nobody makes a sound. Then an old woman comes up, and holds out her cup. | s.outside+16; s.brahmins-9; s.rajputs-5; mood.pandits-6; iqbal+4
+* Dig them a well of their own
+= It's kind. It's quick. It's twice as deep as the other, and it's forty yards further out. | gold-3; s.outside+4; prov.unrest-6
+* Punish the men who burned the roof, and leave the well alone
+= The law is the law. The roof's mended. She doesn't drink there again. | s.outside+7; s.jats-4; iqbal+1
+* "It's a village matter"
+= They thank you. It's the ones who don't look up who'll remember. | s.outside-12; mood.pandits+3
+
+@low_captain | cat=samaj w=4 cd=100 img=c_return | if=prov>=5
+# The best captain you've got
+He took the gate at the last siege. He carried two men out of it. He's called Ramji, and his father skinned cattle. The other captains won't eat with him. Now they won't take his orders either.
+* Eat with him
+= You put your tray down next to his. After a while there's a third tray. By spring there's a table. | s.outside+13; s.rajputs-7; op.all-1; morale+6; honour+1
+* Give him a regiment of his own people
+= Two thousand men who've never been allowed to carry a sword. They don't break. They never once break. | s.outside+12; foot+1500; gold-4; s.rajputs-6
+* Move him, quietly, to the baggage
+= He salutes. He's got a very good salute. In the autumn he's fighting for somebody else. | s.outside-14; s.rajputs+4; morale-4
+
+@saint_cobbler | cat=samaj w=4 cd=120 img=chowk p=any
+# The cobbler who sings
+He mends shoes at the gate in {p}, and he sings while he does it. Queens have come to touch his feet. This week a deputation of priests has come to have him stopped. He offered to mend their sandals.
+* Go and hear him
+= It's about a city with no sorrow in it, where nobody pays tax and nobody's stopped at the gate. You laugh at the tax part. Then you don't. | s.outside+9; s.weavers+6; mood.peasants+6; mood.pandits-7; iqbal+2
+* Have the priests debate him [lrn 11]
++ They ask him where it's written. He opens his shirt, and says that it's written here. Three of the priests go home very thoughtful. | me.lrn+1; s.outside+7; s.brahmins+2; iqbal+4
+- The debate becomes a shouting match about sandals. | mood.pandits-4; s.outside-3
+* Ask him to sing somewhere else
+= He packs up his awl. "It's all the same road," he says. Four hundred people go with him. | mood.pandits+7; mood.peasants-7; s.outside-6
+
+@genealogist | cat=samaj w=6 cd=400 img=accounts | if=prov>=5,!flag.pedigree,!flag.selfmade
+# A man with a very long scroll
+He's a genealogist. He's come from Udaipur with his own ink. He's looked into it, he says, and it's as he thought. There was a confusion eleven generations ago, and a prince of the Sun was brought up by simple people. He unrolls it. It goes right across the room, and at the end of it there's you.
+"Fifteen lakhs," he says. "It's the paper."
+* Pay. Every throne's got one
+= It's read out in open court. Everybody's very interested. Your cousin asks which of you was the simple people. | gold-15; flag=pedigree; mood.pandits+6; s.brahmins+5; s.outside-3
+* Ask him to put your real grandfather in it
+= He's never done one like that. It's quite short. You hang it behind the throne. | flag=selfmade; mood.peasants+9; s.mine+10; s.brahmins-6; iqbal+4
+* "What would twenty buy?"
+= The Moon as well, on your mother's side. | gold-20; flag=pedigree; iqbal+5; mood.pandits+4
+
+@weavers_leave | cat=samaj w=4 cd=100 img=muslin p=any | if=prov>=3
+# The looms have stopped in {p}
+They weave a cloth that you can pull through a ring. The agents take it at a price that the agents choose. Last month a weaver cut off his own thumb, so that nobody could make him do it any more.
+* The agents go to prison
+= The looms start again. The price of muslin doubles. Nobody who's wearing it had known that it was cheap. | s.weavers+16; s.khatris-10; mood.merchants-6; prov.prosp+5
+* Buy all of it yourself, at a fair price
+= You're now the owner of eleven thousand turbans. | gold-7; s.weavers+11; mood.peasants+4
+* It's business
+= It is. By winter it's somebody else's business, in Bengal. | s.weavers-14; s.khatris+5; prov.trade-1
+
+@jat_council | cat=samaj w=4 cd=100 img=dacoits p=plains | if=prov>=4
+# A republic, in a field
+There are eighty-four villages under one tree in {p}. They've talked it over, and they've decided that they'll pay you what they paid your grandfather's time, and not a grain more. They've sent a man to tell you. He hasn't bowed. He doesn't seem to know that he's supposed to.
+* Sit down under the tree
+= It takes two days. They argue about everything. You get your tax, and forty of them who want to join the horse. | s.jats+15; men+250; prov.unrest-12; s.rajputs-4
+* Send the horse
+= It's over by noon. They've all gone into the sugar cane. It's never over. | s.jats-18; prov.unrest+18; tyranny+4; gold+4
+* Make that man your collector
+= "I'd have to ask the others," he says. | s.jats+11; me.ste+1; prov.control-4; prov.unrest-6
+
+@banjara_train | cat=samaj w=4 cd=90 img=bateshwar
+# Forty thousand bullocks
+The Banjaras have stopped outside the city with a whole season's grain. Somebody robbed their women on your road. There'll be no grain till it's put right. They're singing. They could wait for ever. The city's got nine days.
+* Find the men [int 11]
++ They were your own road guards. You hand them over. The Banjaras look at them for a while, make them carry one sack each for a mile, and let them go. | s.banjaras+18; iqbal+3; mood.merchants+4
+- You hand over the wrong men. They know, and you know. | s.banjaras-8; honour-1
+* Give them the road: no tolls, no guards but their own
+= "We always had it," says the old woman who runs all this. "But write it down." | s.banjaras+13; mood.merchants-5; gold-2
+* Take the grain
+= You've got nine days' grain and no friends on any road in Hindustan. | s.banjaras-22; gold+5; mood.peasants+3; tyranny+3
+
+@forest_road | cat=samaj w=4 cd=100 img=ravines p=hills | if=prov>=3
+# Your road goes through somebody
+It's to be dead straight, through the forest in {p}, from the fort to the ford. There's a grove in the way. The Bhils say that it's where their dead are. They've put arrows in the road, point down. It means *please*.
+* Bend the road
+= It's nine miles longer. In thirty years nobody's ever robbed on it, and nobody can tell you why. | s.forest+17; gold-3; clue
+* Go and ask what the grove's called
+= They tell you. It takes all night, and there's a drum. In the morning you bend the road. | s.forest+20; me.dip+1; health-4; gold-3
+* Straight means straight
+= It's a beautiful road. Things happen on it after dark. | s.forest-20; prov.trade+1; prov.unrest+10
+
+@two_processions | cat=samaj w=5 cd=70 img=chowk p=any | if=prov>=3
+# One street, two processions
+Muharram and Dussehra have fallen on the same day in {p}. There's one main street. There are two drums. There's a man on each side who's been waiting all year for this.
+* Walk in both
+= You weep with the first one and laugh with the second. Your feet are bleeding by night. It's a small thing. People tell their grandchildren. | iqbal+7; health-5; prov.unrest-14; mood.ulama+3; mood.pandits+3
+* One at dawn, and one at dusk [dip 11]
++ Both sides complain that the other got the better light. That's how you know that it worked. | prov.unrest-8; me.dip+1
+- Dawn is late, and dusk is early. | prov.unrest+14; mood.ulama-4; mood.pandits-4
+* Neither
+= It's very quiet. Everybody agrees on something at last. | prov.unrest+7; mood.ulama-5; mood.pandits-5; iqbal-2
+
+@convert | cat=samaj w=3 cd=120 img=darbar | cast=a:noble
+# {a} would like to change {a.his} god
+There's a woman in it, or a dream. It's hard to tell. {a.His} family's outside, and they've brought swords. The other side have brought sweets.
+* "It's between {a.him} and God"
+= Both sides are angry with you, about equally. {a} isn't. | op.a+18; iqbal+2; mood.ulama-3; mood.pandits-3
+* Ask {a.him} to wait a year
+= By spring {a.he}'s changed {a.his} mind about the woman, or the dream. | op.a+2; me.dip+1
+* Send {a.him} back to {a.his} family
+= The sweets are wasted. | op.a-20; mood.a+4
+
+@widow | cat=samaj w=4 cd=140 img=river p=any | if=prov>=4
+# The fire at {p}
+They're taking a widow to her husband's pyre. She's sixteen. They say that she's chosen it. There's music, so that you can't hear whether she has. You're forty yards away, with two hundred horsemen.
+* Ride through it
+= You take her up on the saddle. She doesn't weigh anything. She says one word to you, and it's her own name. The clans don't forgive it for years. | s.rajputs-10; s.brahmins-8; mood.pandits-7; mood.peasants+3; mercy+2; iqbal+5; flag=widow
+* Stop it, and ask her, alone, with nobody listening
+= She looks at the music. "I'd like to see the sea," she says. | s.rajputs-6; s.brahmins-5; mercy+2; me.dip+1; flag=widow
+* It's their custom
+= The music's very loud. You find out later that it's always loud. | s.rajputs+5; mood.pandits+4; mercy-2; health-6
+
+@widow_later | cat=samaj w=8 cd=900 img=schoolroom | if=flag.widow,prov>=6
+# She's seen the sea
+A woman's asked for you at the gate. She runs a school in Surat, for girls that nobody wanted back. She's got sixty of them. She's named the building after a horse.
+"It was a good horse," she says. "I never got its name."
+* Tell her its name
+= She writes it over the door. | iqbal+6; mercy+1; me.lrn+1
+* Build her ten more
+= The first one opens in {cap}. The jurists and the pandits write to you on the same day. It's nearly the same letter. | gold-9; iqbal+7; mood.ulama-4; mood.pandits-4; mood.peasants+6; s.outside+5
+
+@sufi_blanket | cat=samaj w=4 cd=100 img=mushaira p=path.sufi
+# The man who won't stand up
+He's a dervish in {p}, and he's sitting in your way. "Kings come to my door," he says. "I don't go to theirs. It's cheaper on the knees." Forty thousand people come to him every Thursday.
+* Sit down next to him
+= He gives you half his blanket. It's got a great many fleas in it. "Now you're warm," he says, "and you're scratching. That's being a king." | iqbal+5; mood.peasants+5; mood.ulama-4; me.dip+1
+* Offer him ten villages
+= He gives them back before you've finished the sentence. | iqbal-2; mood.peasants+3; me.lrn+1
+* Have him moved
+= They move him. On Thursday there are eighty thousand. | prov.unrest+14; mood.ulama+5; mood.peasants-7
+
+@brahmin_poor | cat=samaj w=3 cd=120 img=kitchen
+# The cook in your kitchen
+He's a Brahmin. He's got a degree in logic from Mithila, five daughters and one shirt. He cooks because he's hungry, and he doesn't tell anybody whose son he is, because of who'd laugh.
+* Give him a school
+= He weeps on the lentils. He's a terrible cook, it turns out, and a very great teacher. | gold-3; s.brahmins+9; tech+20; mood.pandits+4
+* Ask him to teach the kitchen boys
+= They can all do long division by Diwali. One of them's going to be a diwan someday. | s.brahmins+4; s.outside+6; s.kayasths+3; tech+10
+* It's a good job, cooking
+= It is. | s.brahmins-3
+
+@kayasth_pen | cat=samaj w=4 cd=100 img=accounts | if=prov>=4
+# The clerks have put down their pens
+All of them. All at once. It's not a strike, they say. They've got headaches. It's been eleven days, and nobody in the kingdom owns anything.
+* Give them what they want: rank, like soldiers
+= The headaches lift. A clerk of forty years puts on a sword for the first time, and trips over it, and cries. | s.kayasths+16; s.rajputs-6; mood.hindustani+5; gold-3
+* Write it all yourself [ste 13]
++ You and nine boys do a week of it. The clerks come to watch. By the third day they're correcting you, and by the fourth they've sat down. | me.ste+2; s.kayasths+3; iqbal+4
+- You've given Gujarat to a horse. | s.kayasths+4; iqbal-5; gold-4
+* Bring in Persians
+= They're very good. Now you've got two sets of headaches. | s.kayasths-16; mood.irani+9; gold-3
+
+@temple_door | cat=samaj w=4 cd=140 img=rathyatra p=path.vishnu
+# The god's asked to go outside
+In {p} there's a rule about who can come in. A man's stood outside the temple wall every morning for thirty years, and sung to a god that he's never seen. Last night, they say, a piece of the wall fell down. In the gap you can see the god's face. The priests want your money to mend it.
+* "Leave the window"
+= People call it that now: the window. You can go and look. | s.outside+13; mood.pandits-5; s.brahmins-4; mood.peasants+6; iqbal+4
+* Mend it with a door
+= It's a small door. It's a very small door. There's a war about it for a year, with pamphlets. | gold-4; s.outside+18; mood.pandits-12; s.brahmins-10; iqbal+5
+* Mend the wall
+= It's a good wall. He's back in the morning. He sings to the wall. | gold-3; mood.pandits+9; s.brahmins+6; s.outside-13
+
+@smiths_mark | cat=samaj w=3 cd=100 img=c_mines
+# Look under the arch
+There's a mark cut under the new bridge, where nobody'd see it. It's a fish. There's one under the gate too, and one behind your throne. The architect's furious. He thought that he'd built them.
+* Find the fish
+= He's sixty, he's called Lohar, and he can't read. He's built half your kingdom. You ask him what he'd build if it was up to him. He's never been asked. He talks till midnight. | s.artisans+14; me.lrn+1; prov.prosp+4
+* Put your own mark next to it
+= A small one. He notices. The masons talk about it for a generation. | s.artisans+10; iqbal+3
+* Chisel it off
+= There's one under the chisel-maker's workshop as well. | s.artisans-13
+
+@cow_road | cat=samaj w=3 cd=100 img=sonepur p=any
+# Eleven thousand buffaloes
+The herders have come down from the hills in {p}, as they have every winter since before there were fields. This year there are fields. There's a man in the road with a stick, and there's a boy with a bigger one.
+* The road was here first
+= The farmers grumble. In the spring their fields are the greenest in the province, and nobody says why. | s.herders+14; s.jats-7; prov.prosp+4
+* The fields feed the city
+= The herds go round by the desert. Not all of them get there. | s.herders-15; s.jats+7; prov.unrest+5
+* Pay for the trampled part, every year, for ever
+= It's written down on a stone. It's the only tax anyone's ever thanked you for. | gold-3; s.herders+9; s.jats+6
+
+@merchant_fast | cat=samaj w=3 cd=120 img=surat | if=prov>=5
+# The Jains would like to buy some silence
+It's Paryushan. For twelve days they won't harm anything that breathes. They'd like nobody else to, either. They'll pay for every butcher's lost days, every fisherman's and the royal kitchen's. They've brought the sum. It's exact.
+* Yes. And I'll fast too
+= On the ninth day you'd eat the table. On the twelfth you feel oddly light. | gold+8; mood.merchants+11; mood.turani-4; iqbal+3; health+4
+* Yes, for the money
+= It's a very quiet twelve days. There are more birds. | gold+12; mood.merchants+6; mood.turani-5; mood.afghan-3
+* My army eats meat
+= They bow. The interest rate goes up by a quarter of one per cent. It's a coincidence. | mood.merchants-9; mood.turani+4; mood.afghan+3
+
+@culture_food | cat=samaj w=3 cd=120 img=kitchen p=far | if=prov>=6 | cast=a:holder
+# Dinner in {p}
+{a}'s cooks have been two days at it. There are nineteen things on a leaf, and you don't know the name of one. Something's looking at you. The whole hall's stopped to see what you'll do.
+* Eat everything, with your hand, as they do
+= You weep, sweat and ask for more. They'll forgive you a tax for that. | prov.unrest-13; op.a+7; health-3; iqbal+2
+* Ask what it's called, and how it's made
+= The cook's brought out. She's never been brought out before. She talks for an hour, and she hits a duke's hand with a spoon. | prov.unrest-8; me.dip+1; op.a+4
+* Have your own cook heat something up
+= They watch you eat a boiled chicken. | prov.unrest+7; op.a-6
+
+@tongue | cat=samaj w=3 cd=160 img=mushaira | if=prov>=7
+# What language does a king talk?
+The clerks write in Persian. The army swears in Turki. The bazaar talks something with bits of everything in it, and your own mother never learned any but the one. A poet's written you a poem in the bazaar's language. The court's shocked. It's the best poem that you've ever been given.
+* Answer him in the same
+= By the end of the year there are forty poets doing it. People who can't read are quoting you. | mood.hindustani+10; mood.peasants+5; mood.irani-8; iqbal+4
+* Persian. It's what an empire's written in
+= He writes the next one in Persian. It isn't as good. | mood.irani+9; s.kayasths+4; mood.hindustani-4
+* Every order in two languages
+= It takes twice as long and annoys everybody. It works. | gold-3; mood.hindustani+5; s.kayasths+7; me.ste+1
+
+@monk_debt | cat=samaj w=3 cd=160 img=pirpanjal p=mountain
+# A monastery on a cliff
+In {p} there's a monastery that you can only get to by basket. They've sent the basket down with a request in it. An avalanche has taken their barley. They don't say *please*. They say that it's been a very beautiful winter.
+* Send barley
+= The basket comes back in spring with a book in it. It's nine hundred years old. They'd thought that you might like something to read. | gold-3; tech+35; prov.unrest-9
+* Go up in the basket
+= You're not going to talk about the basket. At the top it's so quiet that you hear your own blood. You stay for three days. | health+10; me.lrn+1; iqbal+4; prov.unrest-6
+* It's a long way to carry barley
+= It is. | prov.unrest+6
+
+@holy_ground | cat=samaj w=4 cd=200 img=rajmahal p=any | if=prov>=8
+# Whose stone is it?
+There's a mound in {p}. One lot say that it was a mosque, and one lot say that it was a temple. An old Buddhist who's walked from Ceylon says, very quietly, that it was something else before that. There are nine thousand people on the hill with sticks.
+* Dig, and see
+= There's a hearth at the bottom. Some people had a fire, and sat round it. Nobody's got a stick for that. | iqbal+6; me.lrn+1; prov.unrest-6; mood.ulama-3; mood.pandits-3
+* Plant a garden on it
+= Mango, neem and a wall with four gates. In ten years people court there. | gold-5; prov.unrest-14; iqbal+4
+* Give it to the bigger crowd
+= They're very grateful. The smaller crowd goes home, and teaches its children the date. | prov.unrest+16; mood.pandits+7; mood.ulama-9; tyranny+3
+
+@own_people | cat=samaj w=6 cd=300 img=village | if=prov>=6,jati!=,flag.crowned
+# Your uncle's come
+He isn't your uncle. He's from the next village. He's brought sixty others, and they've all got the same nose as you. "We always knew," he says. "Now. About the customs post."
+* Give them the customs post
+= They're honest for almost a year. | s.mine+14; op.all-4; gold-4; prov.trade-1
+* Give them a feast, a cart each and the road home
+= "He's got proud," says the uncle, with his mouth full. | gold-4; s.mine+3; iqbal+1
+* Give them a school, and tell them to come back when they can beat the others at it
+= Forty go home. Twenty don't. In nine years you can't run the place without them. | gold-6; s.mine+9; s.kayasths-3; me.ste+1; iqbal+3
+
+@din | cat=samaj w=4 cd=900 img=act_debate | if=prov>=20,law.faith=sulh
+# A faith of your own
+You've been up all night with a jurist, a pandit, a friar and a man who worships the sun. It's nearly light. It occurs to you that they've all been saying one thing. It occurs to you that you could say it. You're a king. People would have to listen.
+* Say it
+= A few dozen people join. They're all people who want something from you. The jurists use a word that you can't take back. You're happier than you've been for years. | iqbal+12; mood.ulama-18; mood.pandits-6; me.lrn+1; flag=din
+* Write it down, and lock it up
+= Your grandchildren will find it. One of them will understand it. | me.lrn+2; iqbal+3
+* Go to bed
+= It's still true in the morning. It's just less urgent. | health+6

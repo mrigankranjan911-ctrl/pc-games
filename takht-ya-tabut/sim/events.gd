@@ -17,7 +17,7 @@ static func parse(text: String, file: String, into: Dictionary) -> void:
 		if l == "" or l.begins_with("//"): continue
 		if l.begins_with("@"):
 			var part := l.substr(1).split("|")
-			e = {"id": part[0].strip_edges(), "file": file, "w": 0.0, "cd": 60, "cat": "", "img": "darbar", "if": [], "cast": [], "text": "", "opts": [], "title": "", "pool": "", "p": "capital", "r": ""}
+			e = {"id": part[0].strip_edges(), "file": file, "w": 0.0, "cd": 60, "cat": "", "img": "darbar", "if": [], "cast": [], "text": "", "opts": [], "title": "", "pool": "", "when": "", "p": "capital", "r": ""}
 			if into.has(e.id): push_error("two events called " + e.id)
 			into[e.id] = e
 			for seg in part.slice(1):
@@ -31,13 +31,17 @@ static func parse(text: String, file: String, into: Dictionary) -> void:
 						_: e[kv[0]] = kv[1]
 		elif l.begins_with("# "): e.title = l.substr(2)
 		elif l.begins_with("* "):
-			o = {"t": l.substr(2), "sk": "", "d": 0, "if": [], "ok": ["", ""], "no": ["", ""]}
+			o = {"t": l.substr(2), "sk": "", "d": 0, "if": [], "ok": ["", ""], "no": ["", ""], "by": ""}
 			var a: int = o.t.find("[")
 			if a >= 0:
 				var s: PackedStringArray = o.t.substr(a + 1, o.t.find("]") - a - 1).split(" ")
 				o.sk = s[0]
 				o.d = int(s[1])
 				o.t = o.t.left(a).strip_edges()
+			a = o.t.find("{by ")
+			if a >= 0:
+				o.by = o.t.substr(a + 4, o.t.find("}", a) - a - 4)
+				o.t = (o.t.left(a) + o.t.substr(o.t.find("}", a) + 1)).strip_edges()
 			a = o.t.find("{if ")
 			if a >= 0:
 				o["if"] = Array(o.t.substr(a + 4, o.t.find("}", a) - a - 4).split(","))
@@ -68,7 +72,17 @@ func value(k: String) -> Variant:
 		"schemes": return S.schemes.size()
 		"reign": return S.reigns.size()
 		"guns", "eleph", "morale": return S.host[k]
+		"rank", "merit", "trust", "sus": return S.career.get(k, 0)
+		"right": return g.emp.right()
+		"wonders": return S.wonders.size()
+		"jewels": return S.get("jewels", {}).size()
+		"vass": return S.vassals.size()
+		"jati": return S.jati
+		"patron": return S.career.get("patron", S.get("patron_was", ""))
+		"origin": return S.career.get("origin", "")
 		"kids": return S.C.values().filter(func(c): return c.alive and c.get("kin", "") == "child").size()
+	if k.begins_with("s."): return S.samaj[k.substr(2)]
+	if k.begins_with("path."): return S.paths.get(k.substr(5), "leave")
 	if k.begins_with("law."): return S.law[k.substr(4)]
 	if k.begins_with("mood."): return S.mood[k.substr(5)]
 	if k.begins_with("me."): return g.me()[k.substr(3)]
@@ -88,8 +102,13 @@ func test(c: String) -> bool:
 		"taster", "guard": return S[c]
 		"vassals": return S.vassals.size() > 0
 		"dread": return S.dread > 0
+		"crowned": return S.flags.has("crowned")
+		"rise": return g.career.on()
 		"spy": return S.office.spymaster != ""
 	if c.begins_with("flag."): return S.flags.has(c.substr(5))
+	if c.begins_with("wonder."): return c.substr(7) in S.wonders
+	if c.begins_with("custom."): return c.substr(7) in S.customs
+	if c.begins_with("sanad."): return S.sanad.has(c.substr(6))
 	if c.begins_with("tech."): return c.substr(5) in S.tech
 	if c.begins_with("realm."): return S.R[c.substr(6)].alive
 	if c.begins_with("trait."): return c.substr(6) in g.me().traits
@@ -128,6 +147,8 @@ func fits(id: String, f: String) -> bool:
 		"holder": return g.holder_of(id).size() > 0
 		"nokin": return c.get("kin", "") == ""
 		"landless": return g.holder_of(id).is_empty()
+		"friend": return id == g.S.friend
+		"other": return id != g.S.friend
 		"leader": return g.S.host.leader == id
 	if f in g.S.office: return g.S.office[f] == id
 	if f in ["ulama"]: return c.group == f
@@ -165,12 +186,17 @@ func place(kind: String) -> Variant:
 		"held": m = m.filter(func(p): return g.S.P[p].holder != "")
 		"new": m = m.filter(func(p): return g.S.t - g.S.P[p].conq < 30)
 		"host": return g.S.host.at
-		_: m = m.filter(func(p): return Data.provinces[p].terrain == kind)
+		"court": return g.S.cap
+		_:
+			if kind.begins_with("path."): m = m.filter(func(p): return g.emp.path_of(p) == kind.substr(5))
+			elif kind.begins_with("culture."): m = m.filter(func(p): return Data.provinces[p].culture in kind.substr(8).split("/"))
+			else: m = m.filter(func(p): return Data.provinces[p].terrain == kind)
 	return g.pick(m)
 
 
 func realm(kind: String) -> Variant:
 	if kind == "": return ""
+	if kind == "patron": return g.career.patron() if g.career.on() else null
 	if kind == "over": return g.S.over if g.S.over != "" else null
 	if kind == "foe": return g.pick(g.S.wars.keys())
 	if kind == "vassal": return g.pick(g.S.vassals)
@@ -180,6 +206,7 @@ func realm(kind: String) -> Variant:
 
 func ready(e: Dictionary) -> bool:
 	if g.S.seen.has(e.id) and g.S.t - g.S.seen[e.id] < e.cd: return false
+	if g.career.on() != (e.when == "rise") and e.when != "any": return false
 	return e["if"].all(func(c): return test(c))
 
 
@@ -212,7 +239,7 @@ func month() -> void:
 		var e: Dictionary = Data.events[id]
 		if e.cat == "story" and ready(e) and not S.seen.has(id):
 			if fire(id): return
-		if e.w <= 0 or e.cat == S.lastcat or not ready(e): continue
+		if e.w <= 0 or (e.cat != "" and e.cat == S.lastcat) or not ready(e): continue
 		var w: float = e.w * (.35 if S.seen.has(id) else 1.0)
 		if e.cat == "threat": w *= {"Calm": .4, "Normal": 1.0, "Wild": 1.8}[S.mode]
 		bag.append([id, w])
@@ -260,6 +287,7 @@ func fill(t: String, q: Dictionary) -> String:
 	if q.get("g", "") != "": t = t.replace("{group}", Data.GROUP_NAME[q.g])
 	if q.has("n"): t = t.replace("{n}", q.n)
 	var m := g.me()
+	t = t.replace("{boy}", g.career.boy() if g.career.on() else Career.COURT.get(S.get("patron_was", ""), {}).get("boy", "the old king's son")).replace("{how}", S.career.get("how", "a fever")).replace("{rank}", g.career.rank_name() if g.career.on() else g.title()).replace("{jati}", Data.samaj[S.jati].name if S.jati != "" else "your people")
 	return t.replace("{me}", m.name).replace("{title}", g.title()).replace("{cap}", Data.provinces[S.cap].name).replace("{god}", "God" if m.faith == "M" else "the gods").replace("{heir}", g.ch(S.heir).get("name", "nobody"))
 
 
@@ -267,13 +295,16 @@ func chance(o: Dictionary) -> int:
 	return clampi(50 + (g.me()[o.sk] - o.d) * 5, 5, 95)
 
 
-const TIPS := {"gold": "lakh", "iqbal": "Iqbal", "men": "horse", "foot": "foot", "guns": "guns", "eleph": "elephants", "health": "health", "tech": "learning", "mercy": "mercy", "honour": "honour", "tyranny": "tyranny"}
+const TIPS := {"gold": "lakh", "iqbal": "Iqbal", "men": "horse", "foot": "foot", "guns": "guns", "eleph": "elephants", "health": "health", "tech": "learning", "mercy": "mercy", "honour": "honour", "tyranny": "tyranny", "merit": "credit", "trust": "the king's trust", "sus": "whispers"}
 
 ## The costs and gains that are certain, in a few words.
+const FN_TIPS := {"seize": "Whoever backs you is yours. You fight for the rest, now", "seize_boy": "Whoever backs you is yours. You fight for the rest, now", "regent": "About ten months to win over more provinces", "jagir": "One province of your own, as his vassal. The slow road", "rank": "You're promoted", "flee_king": "You lose a rank"}
+
 func hint(x: String, q: Dictionary) -> String:
 	var o := []
 	for t in x.split(";", false):
 		t = t.strip_edges()
+		if t.begins_with("fn=") and FN_TIPS.has(t.substr(3)): o.append(FN_TIPS[t.substr(3)])
 		var i := maxi(t.rfind("+"), t.rfind("-"))
 		if i <= 0: continue
 		var k := t.left(i)
@@ -282,6 +313,7 @@ func hint(x: String, q: Dictionary) -> String:
 		elif k.begins_with("mood."):
 			var gr: String = q.get("g", "") if k == "mood.g" else (g.ch(q.cast[k.substr(5)]).group if q.cast.has(k.substr(5)) else k.substr(5))
 			if gr != "": o.append("%s %s" % [v, Data.GROUP_NAME[gr]])
+		elif k.begins_with("s."): o.append("%s %s" % [v, "you" if k == "s.mine" else Data.samaj[k.substr(2)].name.replace("The people", "people")])
 		elif k.begins_with("op.") and q.cast.has(k.substr(3)): o.append("%s %s" % [v, Sim.short(g.ch(q.cast[k.substr(3)]).name)])
 		elif k.begins_with("love.") and q.cast.has(k.substr(5)): o.append("%s love" % v)
 		elif k.begins_with("prov."): o.append("%s %s" % [v, k.substr(5).replace("prosp", "prosperity")])
@@ -310,11 +342,13 @@ func current() -> Dictionary:
 			out.opts.append({"t": fill(o.t, q), "tip": fill(o.get("tip", ""), q), "chance": o.get("chance", -1), "die": o.get("chance_die", -1.0), "ok": g.S.gold >= o.get("need", 0)})
 		return out
 	var e: Dictionary = Data.events[q.ev]
-	out.merge({"title": fill(e.title, q), "text": fill(e.text, q), "img": e.img})
+	out.merge({"title": fill(e.title, q), "text": fill(e.text, q), "img": e.img, "cat": e.cat, "who": ""})
+	# a woman's own painting is the picture, when the scene is about her
+	if q.cast.has("a") and g.ch(q.cast.a).get("sex", "m") == "f" and (e.id == "arrival_f" or e.pool.begins_with("court_") or e.cat == "love"): out.who = g.ch(q.cast.a).pic
 	for i in e.opts.size():
 		var o: Dictionary = e.opts[i]
 		if not o["if"].all(func(c): return test(c)): continue
-		out.opts.append({"i": i, "t": fill(o.t, q), "tip": hint(o.ok[1], q) if o.sk == "" else "%s against %d" % [Sim.SKILL_NAME[o.sk], o.d], "chance": chance(o) if o.sk != "" else -1, "die": -1.0, "ok": g.S.gold >= need_gold(o.ok[1])})
+		out.opts.append({"i": i, "t": fill(o.t, q), "by": g.S.office.get(o.by, "") if o.by != "" else "", "tip": hint(o.ok[1], q) if o.sk == "" else "%s against %d" % [Sim.SKILL_NAME[o.sk], o.d], "chance": chance(o) if o.sk != "" else -1, "die": -1.0, "ok": g.S.gold >= need_gold(o.ok[1])})
 	return out
 
 
@@ -330,12 +364,18 @@ func choose(n: int) -> Dictionary:
 	g.S.seen[q.ev] = g.S.t
 	var o: Dictionary = Data.events[q.ev].opts[card.opts[n].i]
 	var won: bool = o.sk == "" or g.roll(chance(o))
+	for x in card.opts:
+		var a: String = x.get("by", "")
+		if a != "": g.add_mod(a, "You took their advice" if x.i == o_index(card, n) else "You didn't listen", 6 if x.i == o_index(card, n) else -3, 24)
 	if o.sk != "" and won and g.roll(14) and g.me()[o.sk] < 20:
 		g.me()[o.sk] += 1
 	var res: Array = o.ok if won else o.no
 	var text := fill(res[0], q)
 	apply(res[1], q, Data.events[q.ev].title)
 	return {"text": text, "changes": diff(before), "won": won, "checked": o.sk != ""}
+
+
+func o_index(card: Dictionary, n: int) -> int: return card.opts[n].i
 
 
 func snap() -> Dictionary:
@@ -400,6 +440,13 @@ func apply(s: String, q: Dictionary, label := "") -> void:
 			if who == "g": gr = q.get("g", "")
 			elif q.cast.has(who): gr = g.ch(q.cast[who]).group
 			if S.mood.has(gr): S.mood[gr] = clampf(S.mood[gr] + v, 0, 100)
+		elif k.begins_with("s."):
+			if who == "mine": who = S.jati
+			if S.samaj.has(who): S.samaj[who] = clampf(S.samaj[who] + v, 0, 100)
+		elif k == "support":
+			if g.career.on():
+				var o_: Array = g.owned(g.career.patron())
+				if o_.size(): g.career.add_support(g.pick(o_), v)
 		elif k.begins_with("prov."):
 			var x: Dictionary = S.P[q.p]
 			x[who] = clampf(x[who] + v, 0, 12 if who in ["farm", "trade"] else 100)
@@ -419,7 +466,9 @@ func apply(s: String, q: Dictionary, label := "") -> void:
 				"morale": S.host.morale = clampf(S.host.morale + v, 5, 100)
 				"health":
 					g.me().health += v
-					if g.me().health <= 0: g.die(label.to_lower(), ["It began with: %s." % label])
+					if g.me().health <= 0: g.die("a body that had been asked for too much", ["It began with this: %s." % label])
+				"merit", "trust", "sus":
+					if g.career.on(): S.career[k] = clampf(S.career[k] + v, 0, 400 if k == "merit" else 100)
 				"overop": S.over_op = clampf(S.over_op + v, 0, 100)
 				"mercy", "honour": S[k] = clampi(S[k] + int(v), -6, 6)
 				"tyranny", "dread": S[k] = clampf(S[k] + v, 0, 100)
@@ -468,6 +517,25 @@ func _do(t: String, q: Dictionary) -> void:
 		_: push_error("unknown effect: " + t)
 
 
+func fn_rank(_q):
+	g.S.career.rank = mini(4, g.S.career.rank + 1)
+	g.S.career.merit = maxf(g.S.career.merit, Career.NEED[g.S.career.rank])
+	g.shine(5)
+func fn_seize(_q): g.career.seize()
+func fn_seize_boy(_q):
+	g.S.honour -= 2
+	g.S.tyranny += 10
+	for p in g.owned(g.career.patron()): g.S.net[p] = clampf(g.career.support(p) + 22, 0, 100)
+	g.career.seize()
+func fn_regent(_q): g.career.fn_regent()
+func fn_jagir(_q): g.career.jagir()
+func fn_flee_king(_q):
+	g.S.career.trust = 25.0
+	g.S.career.sus = 20.0
+	g.S.career.rank = 3
+	g.S.career.merit = 80.0
+	g.S.net = {}
+func fn_darbar_end(_q): g.S.flags.erase("darbar")
 func fn_peace_land(q): g.war.make_peace(q.r, "lose_land")
 func fn_peace_gold(q): g.war.make_peace(q.r, "lose_gold")
 func fn_peace_kneel(q): g.war.make_peace(q.r, "kneel")

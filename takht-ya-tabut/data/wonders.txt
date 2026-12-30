@@ -1,0 +1,13 @@
+# id|name|where|cost|months|effects|picture|text
+friday|The Great Friday Mosque|plains,hills,desert|70|30|m.ulama=14 iqbal=.12|eid|Red stone and white, and room for twenty-five thousand men to be quiet at once.
+sunt|The Chariot of the Sun|coast,delta|75|32|m.pandits=14 iqbal=.12 prosp=2|rathyatra|A temple that's a chariot. Twenty-four stone wheels, and every one of them tells the time.
+garden|The Garden of Eight Heavens|plains,mountain|45|20|iqbal=.1 health=.5 unrest=-3|shalimar|Water, straight lines and shade. Your grandfather would have wept, and then watered his horse in it.
+fort|The Red Fort|plains|80|34|control=8 plot=-.1 iqbal=.1|agra|Two miles of wall. On the top there's a room made of mirrors, so that you can see who's behind you.
+tower|The Tower of Victory|hills,desert|50|22|quality=.06 iqbal=.1 m.rajput=6|hillfort|Nine storeys of gods and battles. Not all of the battles happened like that.
+library|The House of Wisdom|any|60|26|research=.35|schoolroom|A hundred thousand books, a paper mill, and a cat for each floor.
+steps|The Hundred Steps|plains,delta|55|24|unrest=-6 m.pandits=10 m.peasants=6|river|Stone steps down to the river, a mile of them. The whole world comes to bathe, burn, sing and sell things.
+road|The Great Road|plains,hills|90|36|trade=1.15 speed=1 control=5|road|Fifteen hundred miles, a well at every second mile, and trees all the way. Someday nobody will remember who built it, and they'll still be walking on it.
+port|The Harbour of the World|coast|70|28|trade=1.18 research=.05|surat|A sea wall, a mint and a tavern for each nation, well apart.
+tomb|A Tomb for Somebody You Loved|plains|110|44|iqbal=.25|monument|White, by a river. People will come from places that nobody's discovered yet. They'll all go quiet at the same spot.
+lake|The Sea That You Dug|hills,desert|60|26|prosp=6 m.peasants=10|monsoon|There was a valley. Now there are fishermen.
+gun|The Lord of the Battlefield|any|65|24|gun=.4 siege=.85|siege|A cannon so big that a man can sleep in it. One does. He's been spoken to.

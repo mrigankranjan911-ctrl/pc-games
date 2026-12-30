@@ -14,6 +14,11 @@ static var geo := {}
 static var order := []
 static var map_size := Vector2.ZERO
 static var events := {}
+static var paths := {}
+static var samaj := {}
+static var customs := {}
+static var edicts := {}
+static var wonders := {}
 
 const NOBLES := ["turani", "irani", "afghan", "rajput", "hindustani"]
 const ESTATES := ["ulama", "pandits", "merchants", "peasants"]
@@ -69,9 +74,19 @@ static func load_all() -> void:
 		buildings[r[0]] = {"id": r[0], "name": r[1], "cost": float(r[2]), "months": int(r[3]), "fx": fx(r[4]), "text": r[5]}
 	for r in rows("names"):
 		names[r[0]] = {"m": r[1].split(","), "f": r[2].split(",")}
+	for r in rows("paths"):
+		paths[r[0]] = {"id": r[0], "name": r[1], "faith": r[2], "provinces": Array(r[3].split(",")), "honour": fx(r[4]), "press": fx(r[5]), "who": r[6], "how": r[7]}
+	for r in rows("samaj"):
+		samaj[r[0]] = {"id": r[0], "name": r[1], "start": int(r[2]), "good": fx(r[3]), "bad": fx(r[4]), "charter": r[5], "gold": int(r[6].get_slice(",", 0)), "iqbal": int(r[6].get_slice(",", 1)), "charter_fx": fx(r[7]), "rival": r[8], "who": r[9], "says": r[10]}
+	for r in rows("customs"):
+		customs[r[0]] = {"id": r[0], "name": r[1], "cultures": Array(r[2].split(",")), "fx": fx(r[3]), "text": r[4]}
+	for r in rows("edicts"):
+		edicts[r[0]] = {"id": r[0], "name": r[1], "gold": int(r[2]), "iqbal": int(r[3]), "months": int(r[4]), "again": int(r[5]), "fx": fx(r[6]), "now": r[7], "img": r[8], "text": r[9]}
+	for r in rows("wonders"):
+		wonders[r[0]] = {"id": r[0], "name": r[1], "where": Array(r[2].split(",")), "cost": int(r[3]), "months": int(r[4]), "fx": fx(r[5]), "img": r[6], "text": r[7]}
 	var m: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/map.json"))
 	geo = m.geo
 	order = m.order
 	map_size = Vector2(m.w, m.h)
-	for f in ["events_court", "events_realm", "events_life", "events_story"]:
+	for f in ["events_court", "events_realm", "events_life", "events_story", "events_rise", "events_samaj", "events_throne"]:
 		Events.parse(FileAccess.get_file_as_string("res://data/%s.txt" % f), f, events)

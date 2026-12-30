@@ -33,6 +33,7 @@ pegu|Pegu|d99f4a|King Takayutpi|21|B|burmese|e_ava|7|9|10|8|9|.8|.1
 uzbek|the Uzbeks|6a7f9a|Ubaidullah Khan|40|M|turani|e_uzbek|17|10|10|13|13|1.2|1.0
 safavid|Persia|5a9a6f|Div Sultan Rumlu|46|M|irani|e_persia|15|11|12|14|11|1.2|.6
 lohani|the Lohanis|7f8f2f|Bahar Khan Lohani|38|M|afghan|haidar|11|11|10|10|9|.8|.6
+lodi|the Lodi Sultanate|6f8f3a|Ibrahim Lodi|42|M|afghan|jafar|9|8|10|9|9|.85|.5
 gwalior|Gwalior|b0a090|Tatar Khan Sarangkhani|50|M|afghan|barha|11|10|10|9|8|.9|0
 kannauj|Kannauj|9fb070|Nasir Khan Lohani|45|M|afghan|barakat|12|9|8|9|8|.9|0
 kara|Kara|c0a0c8|Jalal Khan Sur|36|M|afghan|daulat|10|10|9|11|8|.8|0
