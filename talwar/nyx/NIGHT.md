@@ -1,6 +1,6 @@
 # The big one for Nyx: everything else the world needs, in one go
 
-**Do all of this in one run. Don't stop between parts, and don't wait for Claude or Mrigank to check anything.** Push after each part so nothing's lost, then carry straight on. If something's unclear, choose, note it in `notes.txt`, and keep going. When all fourteen parts are done, go round again from the "If there's time left" list.
+**Do all of this in one run (seventeen parts now: 15 to 17 were added at 03:00 on 31 December). Don't stop between parts, and don't wait for Claude or Mrigank to check anything.** Push after each part so nothing's lost, then carry straight on. If something's unclear, choose, note it in `notes.txt`, and keep going. When all seventeen parts are done, go round again from the "If there's time left" list.
 
 - Work on branch `nyx/night`, started from `claude/project-thread-10qd5t`. Put everything in `talwar/nyx/night/`. Don't change other files.
 - Read first: `talwar/data/companions.txt`, `kin.txt`, `lords.txt`, `cities.txt`, `villages.txt`, `realms.txt`, `samaj.txt`, `goods.txt`, `events.txt`, `talks.txt`, `people.txt`, `promises.txt`, `talk.txt`. The first line of each says what its columns are.
@@ -102,6 +102,42 @@ Then the player as a woman, aged 21 to 30, travelling clothes and a sword: `play
 Then wide paintings, 1536 x 864, nobody facing us: `siege_ram`, `siege_wall`, `siege_street`, `coronation`, `wedding_hindu`, `wedding_muslim`, `wedding_church`, `camp_night`, `camp_snow`, `street_delhi`, `street_lahore`, `street_kabul`, `street_srinagar`, `village_plains`, `village_desert`, `village_hills`, `harem_garden`, `prison`, `funeral`, `throne_empty`.
 
 If you can't make pictures in the same run, do them last and don't let them hold up the rest.
+
+## Part 15. `origins.txt`: the player's life before the game
+
+The player builds a past by picking one answer at each of eight steps. Every pick gives something and costs something, and people remember it.
+
+`step|id|title|what happened, in two or three sentences to "you"|who can pick it|effects|tag`
+
+Steps, in order, with how many to write:
+1. `birth` (16): the house you were born in. Rich, poor, disgraced, runaway, foundling, temple, caravan, ship.
+2. `child` (14): what you were like at ten, and who noticed.
+3. `teacher` (14): who taught you, and what they wanted for it.
+4. `youth` (16): what you did at seventeen that people still talk about.
+5. `loss` (12): what was taken from you, and by whom.
+6. `road` (12): why you left home, and what you took.
+7. `flaw` (14): what's wrong with you. Temper, debt, drink, vanity, a bad leg, can't lie, can't stop lying.
+8. `vow` (12): what you've sworn to do. The game will check on it.
+
+- `who can pick it`: `any`, or a comma list of `faith H`, `faith M`, `faith S`, `faith J`, `faith X`, `samaj ID`, `sex m`, `sex f`, `home CITY`, or `after TAG` (only if an earlier pick gave that tag). Make at least a quarter depend on something. At least six at every step must be `any`.
+- Effects: the ones listed at the top, and also `skill NAME N` (sword, command, trade, talk, charm, scout; 1 or 2, or -1), `lord ID N`, `realm ID N` (everybody in it), `comp ID N`, `kin ID N`, `give ITEM` (stick, talwar, shamshir, khanda, axe, mace, spear, bow, small, hide, dyed, padded, mail, tattu, marwari), `health N`, `wage N` (percent), `heal N` (percent).
+- Fair weight: count a skill point as 3, 100 rupees as 1, 10 standing with a community as 1, a good horse as 4. The good side should come to 5 to 8 and the bad side to 2 to 4. A flaw is the other way round, 2 good and 5 bad.
+- `tag` is one short word, such as `deserter`, `widowed`, `foundling`, `debtor`. Use each tag once. Nobody's tag says that their birth made them good or bad.
+- `birth` is where caste shows honestly. The same talent should have an easier road from one door than from another, and the game should say so.
+
+## Part 16. `origin_talks.txt`: how people take it
+
+`tag|who|moment|line|what the player can answer / the reply / like / effects|a second answer, same shape`
+
+- `who`: a companion, lord or relative id, `samaj ID`, `realm ID`, or `any`.
+- `moment`: `meet` (first time), `later` (they've known you a while), `love` (somebody who loves you), `foe`.
+- At least eight for every tag, from people who'd really care. At least two approve and two don't, and never for the reason you'd expect. Somebody should have known your father. Somebody should have the wrong story and like it better.
+- For each `vow`, add three `moment` lines: `vow_far`, `vow_near`, `vow_kept`, and one `vow_broken`.
+
+## Part 17. More faces for the player
+
+Same style as part 14, 960 x 1120, plain clothes, no crown, aged 20 to 30, looking straight at us, head the same size and place in every one. Six men and six women who don't look alike for each of: Rajput and Jat; Turani and Irani; Afghan; Maratha and Deccani; Bengali; Tamil and Telugu; Punjabi and Sikh; Bhil and Gond; Habshi; Firangi. File names `face_m_PEOPLE_1.png` and so on, with PEOPLE one of `north turk afghan deccan bengal south punjab forest habshi firangi`. Give a third of them something to remember: a scar, a broken nose, grey at the temple, a gap in the teeth, a birthmark.
+For each, add a line to `faces.txt`: `file|sex|people|age|what's memorable`.
 
 ---
 
