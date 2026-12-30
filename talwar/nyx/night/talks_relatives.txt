@@ -1,0 +1,1769 @@
+@ amrita stranger
+: Amrit Kaur has moved the lamp to the window. The room is too warm.
+> [honest] I would like to know you first. | Good. I want enough for everyone. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ amrita court1
+: The sweets are excellent. Amrit Kaur has not touched the silver tray.
+> [learned] What would you change first? | I would start with enough for everyone. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ amrita court2 needs love 20
+: A servant brings guava. Amrit Kaur remembers what you said about enough for everyone.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ amrita family
+: Bhai Bidhi Chand's nephew, Lal Singh wants to discuss the match. Amrit Kaur stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ amrita secret needs love 40
+: Amrit Kaur closes the door. I have kept a private plan for enough for everyone.
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ amrita answer needs love 55
+: The family waits outside. Amrit Kaur asks you to sit down.
+> [honest] I will accept your answer. | No. I will not marry you. I hope we can leave it there. | love 1
+> [kind] You can say no without explaining. | Then no. I am glad you asked me directly. | love 2
+> [leave] I will not press you. | Good. Please do not ask again. | 
+
+@ amrita married needs love 60
+: Amrit Kaur reminds you that the proposal was refused.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ nawabbai stranger
+: Anisa Rajauri counts the chairs, then asks who forgot one.
+> [honest] I would like to know you first. | Good. I want to go home before she's old. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ nawabbai court1
+: The sweets are excellent. Anisa Rajauri has not touched the silver tray.
+> [learned] What would you change first? | I would start with to go home before she's old. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ nawabbai court2 needs love 20
+: A servant brings guava. Anisa Rajauri remembers what you said about to go home before she's old.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ nawabbai family
+: Raja Inayatullah of Rajauri wants to discuss the match. Anisa Rajauri stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ nawabbai secret needs love 40
+: Anisa Rajauri closes the door. I have kept a private plan for to go home before she's old.
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ nawabbai answer needs love 55
+: The family waits outside. Anisa Rajauri asks you to sit down.
+> [honest] I want to marry you. | Yes. I want this too. Let us settle the terms together. | love 7
+> [kind] Take the time you need. | Not yet. I need to speak with my family and myself. | love 3
+> [leave] I will accept a no. | No. I do not want to marry you. Thank you for making it safe to say. | love -2
+
+@ nawabbai married needs love 60
+: After the wedding, Anisa Rajauri takes off the heavy necklace and asks for water.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ bhagwanti stranger
+: A page brings tea and a letter. Bhagwanti Dalal reads the letter first.
+> [honest] I would like to know you first. | Good. I want the tax farmer gone. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ bhagwanti court1
+: The sweets are excellent. Bhagwanti Dalal has not touched the silver tray.
+> [learned] What would you change first? | I would start with the tax farmer gone. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ bhagwanti court2 needs love 20
+: A servant brings guava. Bhagwanti Dalal remembers what you said about the tax farmer gone.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ bhagwanti family
+: Chaudhuri Bhagwant Dalal wants to discuss the match. Bhagwanti Dalal stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ bhagwanti secret needs love 40
+: Bhagwanti Dalal closes the door. She knows where the last collector's trousers are
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ bhagwanti answer needs love 55
+: The family waits outside. Bhagwanti Dalal asks you to sit down.
+> [honest] I want to marry you. | Yes. I want this too. Let us settle the terms together. | love 7
+> [kind] Take the time you need. | Not yet. I need to speak with my family and myself. | love 3
+> [leave] I will accept a no. | No. I do not want to marry you. Thank you for making it safe to say. | love -2
+
+@ bhagwanti married needs love 60
+: After the wedding, Bhagwanti Dalal takes off the heavy necklace and asks for water.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ gulchehra stranger
+: Gulchehra Begum sews a loose cuff while the elders discuss the match.
+> [honest] I would like to know you first. | Good. I want to shoot at something that matters. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ gulchehra court1
+: The sweets are excellent. Gulchehra Begum has not touched the silver tray.
+> [learned] What would you change first? | I would start with to shoot at something that matters. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ gulchehra court2 needs love 20
+: A servant brings guava. Gulchehra Begum remembers what you said about to shoot at something that matters.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ gulchehra family
+: Lahrasp Mahabat Khan wants to discuss the match. Gulchehra Begum stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ gulchehra secret needs love 40
+: Gulchehra Begum closes the door. I have kept a private plan for to shoot at something that matters.
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ gulchehra answer needs love 55
+: The family waits outside. Gulchehra Begum asks you to sit down.
+> [honest] I want to marry you. | Yes. I want this too. Let us settle the terms together. | love 7
+> [kind] Take the time you need. | Not yet. I need to speak with my family and myself. | love 3
+> [leave] I will accept a no. | No. I do not want to marry you. Thank you for making it safe to say. | love -2
+
+@ gulchehra married needs love 60
+: After the wedding, Gulchehra Begum takes off the heavy necklace and asks for water.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ indumati stranger
+: The family papers lie beside the betel tray. Indumati Chandela watches you, not them.
+> [honest] I would like to know you first. | Good. I want her family's land back. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ indumati court1
+: The sweets are excellent. Indumati Chandela has not touched the silver tray.
+> [learned] What would you change first? | I would start with her family's land back. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ indumati court2 needs love 20
+: A servant brings guava. Indumati Chandela remembers what you said about her family's land back.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ indumati family
+: Raja Badan Singh Bhadauria wants to discuss the match. Indumati Chandela stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ indumati secret needs love 40
+: Indumati Chandela closes the door. I have kept a private plan for her family's land back.
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ indumati answer needs love 55
+: The family waits outside. Indumati Chandela asks you to sit down.
+> [honest] I want to marry you. | Yes. I want this too. Let us settle the terms together. | love 7
+> [kind] Take the time you need. | Not yet. I need to speak with my family and myself. | love 3
+> [leave] I will accept a no. | No. I do not want to marry you. Thank you for making it safe to say. | love -2
+
+@ indumati married needs love 60
+: After the wedding, Indumati Chandela takes off the heavy necklace and asks for water.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ kesar stranger
+: Kesar Bundela sends the servants away before speaking.
+> [honest] I would like to know you first. | Good. I want to be out of doors. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ kesar court1
+: The sweets are excellent. Kesar Bundela has not touched the silver tray.
+> [learned] What would you change first? | I would start with to be out of doors. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ kesar court2 needs love 20
+: A servant brings guava. Kesar Bundela remembers what you said about to be out of doors.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ kesar family
+: Raja Champat Rai Bundela wants to discuss the match. Kesar Bundela stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ kesar secret needs love 40
+: Kesar Bundela closes the door. I have kept a private plan for to be out of doors.
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ kesar answer needs love 55
+: The family waits outside. Kesar Bundela asks you to sit down.
+> [honest] I will accept your answer. | No. I will not marry you. I hope we can leave it there. | love 1
+> [kind] You can say no without explaining. | Then no. I am glad you asked me directly. | love 2
+> [leave] I will not press you. | Good. Please do not ask again. | 
+
+@ kesar married needs love 60
+: Kesar Bundela reminds you that the proposal was refused.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ mehro stranger
+: Mehro Sial has moved the lamp to the window. The room is too warm.
+> [honest] I would like to know you first. | Good. I want a better ending. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ mehro court1
+: The sweets are excellent. Mehro Sial has not touched the silver tray.
+> [learned] What would you change first? | I would start with a better ending. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ mehro court2 needs love 20
+: A servant brings guava. Mehro Sial remembers what you said about a better ending.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ mehro family
+: Mehr Ghazi Sial wants to discuss the match. Mehro Sial stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ mehro secret needs love 40
+: Mehro Sial closes the door. She's been writing to somebody across the river
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ mehro answer needs love 55
+: The family waits outside. Mehro Sial asks you to sit down.
+> [honest] I want to marry you. | Yes. I want this too. Let us settle the terms together. | love 7
+> [kind] Take the time you need. | Not yet. I need to speak with my family and myself. | love 3
+> [leave] I will accept a no. | No. I do not want to marry you. Thank you for making it safe to say. | love -2
+
+@ mehro married needs love 60
+: After the wedding, Mehro Sial takes off the heavy necklace and asks for water.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ nasrin stranger
+: Nasrin Khanum counts the chairs, then asks who forgot one.
+> [honest] I would like to know you first. | Good. I want a province. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ nasrin court1
+: The sweets are excellent. Nasrin Khanum has not touched the silver tray.
+> [learned] What would you change first? | I would start with a province. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ nasrin court2 needs love 20
+: A servant brings guava. Nasrin Khanum remembers what you said about a province.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ nasrin family
+: Jafar Khan wants to discuss the match. Nasrin Khanum stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ nasrin secret needs love 40
+: Nasrin Khanum closes the door. It wasn't an illness
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ nasrin answer needs love 55
+: The family waits outside. Nasrin Khanum asks you to sit down.
+> [honest] I want to marry you. | Yes. I want this too. Let us settle the terms together. | love 7
+> [kind] Take the time you need. | Not yet. I need to speak with my family and myself. | love 3
+> [leave] I will accept a no. | No. I do not want to marry you. Thank you for making it safe to say. | love -2
+
+@ nasrin married needs love 60
+: After the wedding, Nasrin Khanum takes off the heavy necklace and asks for water.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ sharika stranger
+: A page brings tea and a letter. Sharika Kaul reads the letter first.
+> [honest] I would like to know you first. | Good. I want to finish her history. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ sharika court1
+: The sweets are excellent. Sharika Kaul has not touched the silver tray.
+> [learned] What would you change first? | I would start with to finish her history. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ sharika court2 needs love 20
+: A servant brings guava. Sharika Kaul remembers what you said about to finish her history.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ sharika family
+: Pandit Mahadev Kaul wants to discuss the match. Sharika Kaul stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ sharika secret needs love 40
+: Sharika Kaul closes the door. I have kept a private plan for to finish her history.
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ sharika answer needs love 55
+: The family waits outside. Sharika Kaul asks you to sit down.
+> [honest] I want to marry you. | Yes. I want this too. Let us settle the terms together. | love 7
+> [kind] Take the time you need. | Not yet. I need to speak with my family and myself. | love 3
+> [leave] I will accept a no. | No. I do not want to marry you. Thank you for making it safe to say. | love -2
+
+@ sharika married needs love 60
+: After the wedding, Sharika Kaul takes off the heavy necklace and asks for water.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ vasanti stranger
+: Vasanti Joshi sews a loose cuff while the elders discuss the match.
+> [honest] I would like to know you first. | Good. I want time to think. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ vasanti court1
+: The sweets are excellent. Vasanti Joshi has not touched the silver tray.
+> [learned] What would you change first? | I would start with time to think. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ vasanti court2 needs love 20
+: A servant brings guava. Vasanti Joshi remembers what you said about time to think.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ vasanti family
+: Raja Dip Chand of Kahlur wants to discuss the match. Vasanti Joshi stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ vasanti secret needs love 40
+: Vasanti Joshi closes the door. I have kept a private plan for time to think.
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ vasanti answer needs love 55
+: The family waits outside. Vasanti Joshi asks you to sit down.
+> [honest] I want to marry you. | Yes. I want this too. Let us settle the terms together. | love 7
+> [kind] Take the time you need. | Not yet. I need to speak with my family and myself. | love 3
+> [leave] I will accept a no. | No. I do not want to marry you. Thank you for making it safe to say. | love -2
+
+@ vasanti married needs love 60
+: After the wedding, Vasanti Joshi takes off the heavy necklace and asks for water.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ ahilya stranger
+: The family papers lie beside the betel tray. Ahilya Ghorpade watches you, not them.
+> [honest] I would like to know you first. | Good. I want a fort nobody can take back. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ ahilya court1
+: The sweets are excellent. Ahilya Ghorpade has not touched the silver tray.
+> [learned] What would you change first? | I would start with a fort nobody can take back. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ ahilya court2 needs love 20
+: A servant brings guava. Ahilya Ghorpade remembers what you said about a fort nobody can take back.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ ahilya family
+: Baji Ghorpade of Mudhol wants to discuss the match. Ahilya Ghorpade stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ ahilya secret needs love 40
+: Ahilya Ghorpade closes the door. I have kept a private plan for a fort nobody can take back.
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ ahilya answer needs love 55
+: The family waits outside. Ahilya Ghorpade asks you to sit down.
+> [honest] I will accept your answer. | No. I will not marry you. I hope we can leave it there. | love 1
+> [kind] You can say no without explaining. | Then no. I am glad you asked me directly. | love 2
+> [leave] I will not press you. | Good. Please do not ask again. | 
+
+@ ahilya married needs love 60
+: Ahilya Ghorpade reminds you that the proposal was refused.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ ajab stranger
+: Ajab Singh Kachhwaha sends the servants away before speaking.
+> [honest] I would like to know you first. | Good. I want a quiet posting. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ ajab court1
+: The sweets are excellent. Ajab Singh Kachhwaha has not touched the silver tray.
+> [learned] What would you change first? | I would start with a quiet posting. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ ajab court2 needs love 20
+: A servant brings guava. Ajab Singh Kachhwaha remembers what you said about a quiet posting.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ ajab family
+: Mirza Raja Jai Singh wants to discuss the match. Ajab Singh Kachhwaha stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ ajab secret needs love 40
+: Ajab Singh Kachhwaha closes the door. I have kept a private plan for a quiet posting.
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ ajab answer needs love 55
+: The family waits outside. Ajab Singh Kachhwaha asks you to sit down.
+> [honest] I want to marry you. | Yes. I want this too. Let us settle the terms together. | love 7
+> [kind] Take the time you need. | Not yet. I need to speak with my family and myself. | love 3
+> [leave] I will accept a no. | No. I do not want to marry you. Thank you for making it safe to say. | love -2
+
+@ ajab married needs love 60
+: After the wedding, Ajab Singh Kachhwaha takes off the heavy necklace and asks for water.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ bhanu stranger
+: Bhanumati Koch has moved the lamp to the window. The room is too warm.
+> [honest] I would like to know you first. | Good. I want something worth hunting. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ bhanu court1
+: The sweets are excellent. Bhanumati Koch has not touched the silver tray.
+> [learned] What would you change first? | I would start with something worth hunting. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ bhanu court2 needs love 20
+: A servant brings guava. Bhanumati Koch remembers what you said about something worth hunting.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ bhanu family
+: Pran Narayan of Koch Bihar wants to discuss the match. Bhanumati Koch stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ bhanu secret needs love 40
+: Bhanumati Koch closes the door. I have kept a private plan for something worth hunting.
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ bhanu answer needs love 55
+: The family waits outside. Bhanumati Koch asks you to sit down.
+> [honest] I want to marry you. | Yes. I want this too. Let us settle the terms together. | love 7
+> [kind] Take the time you need. | Not yet. I need to speak with my family and myself. | love 3
+> [leave] I will accept a no. | No. I do not want to marry you. Thank you for making it safe to say. | love -2
+
+@ bhanu married needs love 60
+: After the wedding, Bhanumati Koch takes off the heavy necklace and asks for water.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ champa stranger
+: Champa Barua counts the chairs, then asks who forgot one.
+> [honest] I would like to know you first. | Good. I want a hill to look at. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ champa court1
+: The sweets are excellent. Champa Barua has not touched the silver tray.
+> [learned] What would you change first? | I would start with a hill to look at. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ champa court2 needs love 20
+: A servant brings guava. Champa Barua remembers what you said about a hill to look at.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ champa family
+: Champa's father, Raja Barua wants to discuss the match. Champa Barua stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ champa secret needs love 40
+: Champa Barua closes the door. I have kept a private plan for a hill to look at.
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ champa answer needs love 55
+: The family waits outside. Champa Barua asks you to sit down.
+> [honest] I will accept your answer. | No. I will not marry you. I hope we can leave it there. | love 1
+> [kind] You can say no without explaining. | Then no. I am glad you asked me directly. | love 2
+> [leave] I will not press you. | Good. Please do not ask again. | 
+
+@ champa married needs love 60
+: Champa Barua reminds you that the proposal was refused.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ chandravati stranger
+: A page brings tea and a letter. Chandravati Rathore reads the letter first.
+> [honest] I would like to know you first. | Good. I want a command of her own. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ chandravati court1
+: The sweets are excellent. Chandravati Rathore has not touched the silver tray.
+> [learned] What would you change first? | I would start with a command of her own. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ chandravati court2 needs love 20
+: A servant brings guava. Chandravati Rathore remembers what you said about a command of her own.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ chandravati family
+: Maharaja Jaswant Singh wants to discuss the match. Chandravati Rathore stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ chandravati secret needs love 40
+: Chandravati Rathore closes the door. I have kept a private plan for a command of her own.
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ chandravati answer needs love 55
+: The family waits outside. Chandravati Rathore asks you to sit down.
+> [honest] I want to marry you. | Yes. I want this too. Let us settle the terms together. | love 7
+> [kind] Take the time you need. | Not yet. I need to speak with my family and myself. | love 3
+> [leave] I will accept a no. | No. I do not want to marry you. Thank you for making it safe to say. | love -2
+
+@ chandravati married needs love 60
+: After the wedding, Chandravati Rathore takes off the heavy necklace and asks for water.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ charumati stranger
+: Charulata Rathore sews a loose cuff while the elders discuss the match.
+> [honest] I would like to know you first. | Good. I want to do the choosing. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ charumati court1
+: The sweets are excellent. Charulata Rathore has not touched the silver tray.
+> [learned] What would you change first? | I would start with to do the choosing. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ charumati court2 needs love 20
+: A servant brings guava. Charulata Rathore remembers what you said about to do the choosing.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ charumati family
+: Raja Roop Singh of Kishangarh wants to discuss the match. Charulata Rathore stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ charumati secret needs love 40
+: Charulata Rathore closes the door. I have kept a private plan for to do the choosing.
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ charumati answer needs love 55
+: The family waits outside. Charulata Rathore asks you to sit down.
+> [honest] I will accept your answer. | No. I will not marry you. I hope we can leave it there. | love 1
+> [kind] You can say no without explaining. | Then no. I am glad you asked me directly. | love 2
+> [leave] I will not press you. | Good. Please do not ask again. | 
+
+@ charumati married needs love 60
+: Charulata Rathore reminds you that the proposal was refused.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ delbar stranger
+: The family papers lie beside the betel tray. Delbar watches you, not them.
+> [honest] I would like to know you first. | Good. I want Balkh. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ delbar court1
+: The sweets are excellent. Delbar has not touched the silver tray.
+> [learned] What would you change first? | I would start with Balkh. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ delbar court2 needs love 20
+: A servant brings guava. Delbar remembers what you said about Balkh.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ delbar family
+: Qilich Khan Bahadur wants to discuss the match. Delbar stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ delbar secret needs love 40
+: Delbar closes the door. I have kept a private plan for Balkh.
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ delbar answer needs love 55
+: The family waits outside. Delbar asks you to sit down.
+> [honest] I want to marry you. | Yes. I want this too. Let us settle the terms together. | love 7
+> [kind] Take the time you need. | Not yet. I need to speak with my family and myself. | love 3
+> [leave] I will accept a no. | No. I do not want to marry you. Thank you for making it safe to say. | love -2
+
+@ delbar married needs love 60
+: After the wedding, Delbar takes off the heavy necklace and asks for water.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ farzaneh stranger
+: Farzaneh sends the servants away before speaking.
+> [honest] I would like to know you first. | Good. I want somebody who can win. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ farzaneh court1
+: The sweets are excellent. Farzaneh has not touched the silver tray.
+> [learned] What would you change first? | I would start with somebody who can win. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ farzaneh court2 needs love 20
+: A servant brings guava. Farzaneh remembers what you said about somebody who can win.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ farzaneh family
+: Shaista Khan wants to discuss the match. Farzaneh stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ farzaneh secret needs love 40
+: Farzaneh closes the door. She doesn't believe in God, and she's read everything he's supposed to have written
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ farzaneh answer needs love 55
+: The family waits outside. Farzaneh asks you to sit down.
+> [honest] I will accept your answer. | No. I will not marry you. I hope we can leave it there. | love 1
+> [kind] You can say no without explaining. | Then no. I am glad you asked me directly. | love 2
+> [leave] I will not press you. | Good. Please do not ask again. | 
+
+@ farzaneh married needs love 60
+: Farzaneh reminds you that the proposal was refused.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ gayatri_o stranger
+: Gayatri Gajapati has moved the lamp to the window. The room is too warm.
+> [honest] I would like to know you first. | Good. I want the chariot to roll every year. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ gayatri_o court1
+: The sweets are excellent. Gayatri Gajapati has not touched the silver tray.
+> [learned] What would you change first? | I would start with the chariot to roll every year. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ gayatri_o court2 needs love 20
+: A servant brings guava. Gayatri Gajapati remembers what you said about the chariot to roll every year.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ gayatri_o family
+: Gajapati Mukunda Deva wants to discuss the match. Gayatri Gajapati stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ gayatri_o secret needs love 40
+: Gayatri Gajapati closes the door. I have kept a private plan for the chariot to roll every year.
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ gayatri_o answer needs love 55
+: The family waits outside. Gayatri Gajapati asks you to sit down.
+> [honest] I want to marry you. | Yes. I want this too. Let us settle the terms together. | love 7
+> [kind] Take the time you need. | Not yet. I need to speak with my family and myself. | love 3
+> [leave] I will accept a no. | No. I do not want to marry you. Thank you for making it safe to say. | love -2
+
+@ gayatri_o married needs love 60
+: After the wedding, Gayatri Gajapati takes off the heavy necklace and asks for water.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ hansa stranger
+: Hansa Sisodia counts the chairs, then asks who forgot one.
+> [honest] I would like to know you first. | Good. I want to be sung about for something she did. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ hansa court1
+: The sweets are excellent. Hansa Sisodia has not touched the silver tray.
+> [learned] What would you change first? | I would start with to be sung about for something she did. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ hansa court2 needs love 20
+: A servant brings guava. Hansa Sisodia remembers what you said about to be sung about for something she did.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ hansa family
+: Rana Raj Singh wants to discuss the match. Hansa Sisodia stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ hansa secret needs love 40
+: Hansa Sisodia closes the door. I have kept a private plan for to be sung about for something she did.
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ hansa answer needs love 55
+: The family waits outside. Hansa Sisodia asks you to sit down.
+> [honest] I want to marry you. | Yes. I want this too. Let us settle the terms together. | love 7
+> [kind] Take the time you need. | Not yet. I need to speak with my family and myself. | love 3
+> [leave] I will accept a no. | No. I do not want to marry you. Thank you for making it safe to say. | love -2
+
+@ hansa married needs love 60
+: After the wedding, Hansa Sisodia takes off the heavy necklace and asks for water.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ hemlata stranger
+: A page brings tea and a letter. Hemlata Shah reads the letter first.
+> [honest] I would like to know you first. | Good. I want her name over the door. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ hemlata court1
+: The sweets are excellent. Hemlata Shah has not touched the silver tray.
+> [learned] What would you change first? | I would start with her name over the door. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ hemlata court2 needs love 20
+: A servant brings guava. Hemlata Shah remembers what you said about her name over the door.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ hemlata family
+: Nagarsheth Shantidas Jhaveri wants to discuss the match. Hemlata Shah stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ hemlata secret needs love 40
+: Hemlata Shah closes the door. I have kept a private plan for her name over the door.
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ hemlata answer needs love 55
+: The family waits outside. Hemlata Shah asks you to sit down.
+> [honest] I will accept your answer. | No. I will not marry you. I hope we can leave it there. | love 1
+> [kind] You can say no without explaining. | Then no. I am glad you asked me directly. | love 2
+> [leave] I will not press you. | Good. Please do not ask again. | 
+
+@ hemlata married needs love 60
+: Hemlata Shah reminds you that the proposal was refused.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ iftikhar stranger
+: Iftikhar Khan sews a loose cuff while the elders discuss the match.
+> [honest] I would like to know you first. | Good. I want to be rich without being clever. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ iftikhar court1
+: The sweets are excellent. Iftikhar Khan has not touched the silver tray.
+> [learned] What would you change first? | I would start with to be rich without being clever. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ iftikhar court2 needs love 20
+: A servant brings guava. Iftikhar Khan remembers what you said about to be rich without being clever.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ iftikhar family
+: Mir Jumla wants to discuss the match. Iftikhar Khan stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ iftikhar secret needs love 40
+: Iftikhar Khan closes the door. He sold his sword
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ iftikhar answer needs love 55
+: The family waits outside. Iftikhar Khan asks you to sit down.
+> [honest] I want to marry you. | Yes. I want this too. Let us settle the terms together. | love 7
+> [kind] Take the time you need. | Not yet. I need to speak with my family and myself. | love 3
+> [leave] I will accept a no. | No. I do not want to marry you. Thank you for making it safe to say. | love -2
+
+@ iftikhar married needs love 60
+: After the wedding, Iftikhar Khan takes off the heavy necklace and asks for water.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ iftikhar lover
+: Iftikhar Khan has a letter from Mir Jumla. The family wants a public answer.
+> [honest] You can leave if this costs too much. | I am staying for now. Stand beside me when they ask. | love 4
+> [kind] I will speak to them with you. | Come with me. Do not answer for me. | love 5
+> [hard] They have no say in our life. | They have a say in mine. I decide how much. | love -3
+
+@ kamakshi stranger
+: The family papers lie beside the betel tray. Kamakshi Nayak watches you, not them.
+> [honest] I would like to know you first. | Good. I want the south to be taken seriously. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ kamakshi court1
+: The sweets are excellent. Kamakshi Nayak has not touched the silver tray.
+> [learned] What would you change first? | I would start with the south to be taken seriously. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ kamakshi court2 needs love 20
+: A servant brings guava. Kamakshi Nayak remembers what you said about the south to be taken seriously.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ kamakshi family
+: Tirumala Nayak wants to discuss the match. Kamakshi Nayak stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ kamakshi secret needs love 40
+: Kamakshi Nayak closes the door. I have kept a private plan for the south to be taken seriously.
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ kamakshi answer needs love 55
+: The family waits outside. Kamakshi Nayak asks you to sit down.
+> [honest] I want to marry you. | Yes. I want this too. Let us settle the terms together. | love 7
+> [kind] Take the time you need. | Not yet. I need to speak with my family and myself. | love 3
+> [leave] I will accept a no. | No. I do not want to marry you. Thank you for making it safe to say. | love -2
+
+@ kamakshi married needs love 60
+: After the wedding, Kamakshi Nayak takes off the heavy necklace and asks for water.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ mankuwar stranger
+: Kunwar Man Singh Hada sends the servants away before speaking.
+> [honest] I would like to know you first. | Good. I want to come home from a battle, for once. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ mankuwar court1
+: The sweets are excellent. Kunwar Man Singh Hada has not touched the silver tray.
+> [learned] What would you change first? | I would start with to come home from a battle, for once. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ mankuwar court2 needs love 20
+: A servant brings guava. Kunwar Man Singh Hada remembers what you said about to come home from a battle, for once.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ mankuwar family
+: Rao Chhatrasal Hada wants to discuss the match. Kunwar Man Singh Hada stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ mankuwar secret needs love 40
+: Kunwar Man Singh Hada closes the door. I have kept a private plan for to come home from a battle, for once.
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ mankuwar answer needs love 55
+: The family waits outside. Kunwar Man Singh Hada asks you to sit down.
+> [honest] I will accept your answer. | No. I will not marry you. I hope we can leave it there. | love 1
+> [kind] You can say no without explaining. | Then no. I am glad you asked me directly. | love 2
+> [leave] I will not press you. | Good. Please do not ask again. | 
+
+@ mankuwar married needs love 60
+: Kunwar Man Singh Hada reminds you that the proposal was refused.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ lalitha stranger
+: Lalitha Wodeyar has moved the lamp to the window. The room is too warm.
+> [honest] I would like to know you first. | Good. I want a library with a roof. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ lalitha court1
+: The sweets are excellent. Lalitha Wodeyar has not touched the silver tray.
+> [learned] What would you change first? | I would start with a library with a roof. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ lalitha court2 needs love 20
+: A servant brings guava. Lalitha Wodeyar remembers what you said about a library with a roof.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ lalitha family
+: Kanthirava Narasaraja Wodeyar wants to discuss the match. Lalitha Wodeyar stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ lalitha secret needs love 40
+: Lalitha Wodeyar closes the door. I have kept a private plan for a library with a roof.
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ lalitha answer needs love 55
+: The family waits outside. Lalitha Wodeyar asks you to sit down.
+> [honest] I want to marry you. | Yes. I want this too. Let us settle the terms together. | love 7
+> [kind] Take the time you need. | Not yet. I need to speak with my family and myself. | love 3
+> [leave] I will accept a no. | No. I do not want to marry you. Thank you for making it safe to say. | love -2
+
+@ lalitha married needs love 60
+: After the wedding, Lalitha Wodeyar takes off the heavy necklace and asks for water.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ mahin stranger
+: Mahin Banu counts the chairs, then asks who forgot one.
+> [honest] I would like to know you first. | Good. I want the seal of an office. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ mahin court1
+: The sweets are excellent. Mahin Banu has not touched the silver tray.
+> [learned] What would you change first? | I would start with the seal of an office. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ mahin court2 needs love 20
+: A servant brings guava. Mahin Banu remembers what you said about the seal of an office.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ mahin family
+: Mir Jumla wants to discuss the match. Mahin Banu stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ mahin secret needs love 40
+: Mahin Banu closes the door. She writes half of Mir Jumla's letters, and changes some
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ mahin answer needs love 55
+: The family waits outside. Mahin Banu asks you to sit down.
+> [honest] I want to marry you. | Yes. I want this too. Let us settle the terms together. | love 7
+> [kind] Take the time you need. | Not yet. I need to speak with my family and myself. | love 3
+> [leave] I will accept a no. | No. I do not want to marry you. Thank you for making it safe to say. | love -2
+
+@ mahin married needs love 60
+: After the wedding, Mahin Banu takes off the heavy necklace and asks for water.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ martanda stranger
+: A page brings tea and a letter. Martanda Setupati reads the letter first.
+> [honest] I would like to know you first. | Good. I want to cross the sea. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ martanda court1
+: The sweets are excellent. Martanda Setupati has not touched the silver tray.
+> [learned] What would you change first? | I would start with to cross the sea. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ martanda court2 needs love 20
+: A servant brings guava. Martanda Setupati remembers what you said about to cross the sea.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ martanda family
+: Raghunatha Setupati wants to discuss the match. Martanda Setupati stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ martanda secret needs love 40
+: Martanda Setupati closes the door. I have kept a private plan for to cross the sea.
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ martanda answer needs love 55
+: The family waits outside. Martanda Setupati asks you to sit down.
+> [honest] I will accept your answer. | No. I will not marry you. I hope we can leave it there. | love 1
+> [kind] You can say no without explaining. | Then no. I am glad you asked me directly. | love 2
+> [leave] I will not press you. | Good. Please do not ask again. | 
+
+@ martanda married needs love 60
+: Martanda Setupati reminds you that the proposal was refused.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ padmini stranger
+: Padmini Kachhwaha sews a loose cuff while the elders discuss the match.
+> [honest] I would like to know you first. | Good. I want a seat at the council. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ padmini court1
+: The sweets are excellent. Padmini Kachhwaha has not touched the silver tray.
+> [learned] What would you change first? | I would start with a seat at the council. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ padmini court2 needs love 20
+: A servant brings guava. Padmini Kachhwaha remembers what you said about a seat at the council.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ padmini family
+: Mirza Raja Jai Singh wants to discuss the match. Padmini Kachhwaha stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ padmini secret needs love 40
+: Padmini Kachhwaha closes the door. She sells her father's news to Mewar, so that they'll both be careful
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ padmini answer needs love 55
+: The family waits outside. Padmini Kachhwaha asks you to sit down.
+> [honest] I want to marry you. | Yes. I want this too. Let us settle the terms together. | love 7
+> [kind] Take the time you need. | Not yet. I need to speak with my family and myself. | love 3
+> [leave] I will accept a no. | No. I do not want to marry you. Thank you for making it safe to say. | love -2
+
+@ padmini married needs love 60
+: After the wedding, Padmini Kachhwaha takes off the heavy necklace and asks for water.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ parvaneh stranger
+: The family papers lie beside the betel tray. Parvaneh watches you, not them.
+> [honest] I would like to know you first. | Good. I want a sitter who sits still. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ parvaneh court1
+: The sweets are excellent. Parvaneh has not touched the silver tray.
+> [learned] What would you change first? | I would start with a sitter who sits still. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ parvaneh court2 needs love 20
+: A servant brings guava. Parvaneh remembers what you said about a sitter who sits still.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ parvaneh family
+: Neknam Khan wants to discuss the match. Parvaneh stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ parvaneh secret needs love 40
+: Parvaneh closes the door. I have kept a private plan for a sitter who sits still.
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ parvaneh answer needs love 55
+: The family waits outside. Parvaneh asks you to sit down.
+> [honest] I want to marry you. | Yes. I want this too. Let us settle the terms together. | love 7
+> [kind] Take the time you need. | Not yet. I need to speak with my family and myself. | love 3
+> [leave] I will accept a no. | No. I do not want to marry you. Thank you for making it safe to say. | love -2
+
+@ parvaneh married needs love 60
+: After the wedding, Parvaneh takes off the heavy necklace and asks for water.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ piari stranger
+: Piari Banu sends the servants away before speaking.
+> [honest] I would like to know you first. | Good. I want more river. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ piari court1
+: The sweets are excellent. Piari Banu has not touched the silver tray.
+> [learned] What would you change first? | I would start with more river. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ piari court2 needs love 20
+: A servant brings guava. Piari Banu remembers what you said about more river.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ piari family
+: Raja Satrajit's heir, Mukunda Ray wants to discuss the match. Piari Banu stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ piari secret needs love 40
+: Piari Banu closes the door. She's two years behind with her taxes, and nobody can find the house to ask
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ piari answer needs love 55
+: The family waits outside. Piari Banu asks you to sit down.
+> [honest] I will accept your answer. | No. I will not marry you. I hope we can leave it there. | love 1
+> [kind] You can say no without explaining. | Then no. I am glad you asked me directly. | love 2
+> [leave] I will not press you. | Good. Please do not ask again. | 
+
+@ piari married needs love 60
+: Piari Banu reminds you that the proposal was refused.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ raghu stranger
+: Raghunath Malla has moved the lamp to the window. The room is too warm.
+> [honest] I would like to know you first. | Good. I want one perfect temple. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ raghu court1
+: The sweets are excellent. Raghunath Malla has not touched the silver tray.
+> [learned] What would you change first? | I would start with one perfect temple. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ raghu court2 needs love 20
+: A servant brings guava. Raghunath Malla remembers what you said about one perfect temple.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ raghu family
+: Raja Raghunath Malla wants to discuss the match. Raghunath Malla stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ raghu secret needs love 40
+: Raghunath Malla closes the door. I have kept a private plan for one perfect temple.
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ raghu answer needs love 55
+: The family waits outside. Raghunath Malla asks you to sit down.
+> [honest] I want to marry you. | Yes. I want this too. Let us settle the terms together. | love 7
+> [kind] Take the time you need. | Not yet. I need to speak with my family and myself. | love 3
+> [leave] I will accept a no. | No. I do not want to marry you. Thank you for making it safe to say. | love -2
+
+@ raghu married needs love 60
+: After the wedding, Raghunath Malla takes off the heavy necklace and asks for water.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ ramani stranger
+: Ramani Gabharu counts the chairs, then asks who forgot one.
+> [honest] I would like to know you first. | Good. I want peace on the river. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ ramani court1
+: The sweets are excellent. Ramani Gabharu has not touched the silver tray.
+> [learned] What would you change first? | I would start with peace on the river. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ ramani court2 needs love 20
+: A servant brings guava. Ramani Gabharu remembers what you said about peace on the river.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ ramani family
+: Swargadeo Jayadhwaj Singha wants to discuss the match. Ramani Gabharu stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ ramani secret needs love 40
+: Ramani Gabharu closes the door. I have kept a private plan for peace on the river.
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ ramani answer needs love 55
+: The family waits outside. Ramani Gabharu asks you to sit down.
+> [honest] I want to marry you. | Yes. I want this too. Let us settle the terms together. | love 7
+> [kind] Take the time you need. | Not yet. I need to speak with my family and myself. | love 3
+> [leave] I will accept a no. | No. I do not want to marry you. Thank you for making it safe to say. | love -2
+
+@ ramani married needs love 60
+: After the wedding, Ramani Gabharu takes off the heavy necklace and asks for water.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ rukmini stranger
+: A page brings tea and a letter. Rukmini Solanki reads the letter first.
+> [honest] I would like to know you first. | Good. I want a full house. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ rukmini court1
+: The sweets are excellent. Rukmini Solanki has not touched the silver tray.
+> [learned] What would you change first? | I would start with a full house. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ rukmini court2 needs love 20
+: A servant brings guava. Rukmini Solanki remembers what you said about a full house.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ rukmini family
+: Rawal Karan Solanki wants to discuss the match. Rukmini Solanki stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ rukmini secret needs love 40
+: Rukmini Solanki closes the door. I have kept a private plan for a full house.
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ rukmini answer needs love 55
+: The family waits outside. Rukmini Solanki asks you to sit down.
+> [honest] I will accept your answer. | No. I will not marry you. I hope we can leave it there. | love 1
+> [kind] You can say no without explaining. | Then no. I am glad you asked me directly. | love 2
+> [leave] I will not press you. | Good. Please do not ask again. | 
+
+@ rukmini married needs love 60
+: Rukmini Solanki reminds you that the proposal was refused.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ rupmati stranger
+: Rupmati Hada sews a loose cuff while the elders discuss the match.
+> [honest] I would like to know you first. | Good. I want an audience that listens. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ rupmati court1
+: The sweets are excellent. Rupmati Hada has not touched the silver tray.
+> [learned] What would you change first? | I would start with an audience that listens. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ rupmati court2 needs love 20
+: A servant brings guava. Rupmati Hada remembers what you said about an audience that listens.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ rupmati family
+: Rao Chhatrasal Hada wants to discuss the match. Rupmati Hada stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ rupmati secret needs love 40
+: Rupmati Hada closes the door. She's in love with a singer who can't sing
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ rupmati answer needs love 55
+: The family waits outside. Rupmati Hada asks you to sit down.
+> [honest] I will accept your answer. | No. I will not marry you. I hope we can leave it there. | love 1
+> [kind] You can say no without explaining. | Then no. I am glad you asked me directly. | love 2
+> [leave] I will not press you. | Good. Please do not ask again. | 
+
+@ rupmati married needs love 60
+: Rupmati Hada reminds you that the proposal was refused.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ salima_d stranger
+: The family papers lie beside the betel tray. Salima Deccani watches you, not them.
+> [honest] I would like to know you first. | Good. I want her cousin's throne. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ salima_d court1
+: The sweets are excellent. Salima Deccani has not touched the silver tray.
+> [learned] What would you change first? | I would start with her cousin's throne. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ salima_d court2 needs love 20
+: A servant brings guava. Salima Deccani remembers what you said about her cousin's throne.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ salima_d family
+: Sultan Ali Adil Shah wants to discuss the match. Salima Deccani stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ salima_d secret needs love 40
+: Salima Deccani closes the door. She's written to Aurangzeb, once
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ salima_d answer needs love 55
+: The family waits outside. Salima Deccani asks you to sit down.
+> [honest] I want to marry you. | Yes. I want this too. Let us settle the terms together. | love 7
+> [kind] Take the time you need. | Not yet. I need to speak with my family and myself. | love 3
+> [leave] I will accept a no. | No. I do not want to marry you. Thank you for making it safe to say. | love -2
+
+@ salima_d married needs love 60
+: After the wedding, Salima Deccani takes off the heavy necklace and asks for water.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ shirin stranger
+: Shirin Safavi sends the servants away before speaking.
+> [honest] I would like to know you first. | Good. I want a court that deserves her. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ shirin court1
+: The sweets are excellent. Shirin Safavi has not touched the silver tray.
+> [learned] What would you change first? | I would start with a court that deserves her. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ shirin court2 needs love 20
+: A servant brings guava. Shirin Safavi remembers what you said about a court that deserves her.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ shirin family
+: Allah Wardi Khan wants to discuss the match. Shirin Safavi stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ shirin secret needs love 40
+: Shirin Safavi closes the door. She writes to the Shah's vizier every month
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ shirin answer needs love 55
+: The family waits outside. Shirin Safavi asks you to sit down.
+> [honest] I want to marry you. | Yes. I want this too. Let us settle the terms together. | love 7
+> [kind] Take the time you need. | Not yet. I need to speak with my family and myself. | love 3
+> [leave] I will accept a no. | No. I do not want to marry you. Thank you for making it safe to say. | love -2
+
+@ shirin married needs love 60
+: After the wedding, Shirin Safavi takes off the heavy necklace and asks for water.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ sumati stranger
+: Sumati Oswal has moved the lamp to the window. The room is too warm.
+> [honest] I would like to know you first. | Good. I want one stone nobody can price. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ sumati court1
+: The sweets are excellent. Sumati Oswal has not touched the silver tray.
+> [learned] What would you change first? | I would start with one stone nobody can price. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ sumati court2 needs love 20
+: A servant brings guava. Sumati Oswal remembers what you said about one stone nobody can price.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ sumati family
+: Virji Vora wants to discuss the match. Sumati Oswal stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ sumati secret needs love 40
+: Sumati Oswal closes the door. I have kept a private plan for one stone nobody can price.
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ sumati answer needs love 55
+: The family waits outside. Sumati Oswal asks you to sit down.
+> [honest] I will accept your answer. | No. I will not marry you. I hope we can leave it there. | love 1
+> [kind] You can say no without explaining. | Then no. I am glad you asked me directly. | love 2
+> [leave] I will not press you. | Good. Please do not ask again. | 
+
+@ sumati married needs love 60
+: Sumati Oswal reminds you that the proposal was refused.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ sundari stranger
+: Sundari Devi counts the chairs, then asks who forgot one.
+> [honest] I would like to know you first. | Good. I want honest accounts. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ sundari court1
+: The sweets are excellent. Sundari Devi has not touched the silver tray.
+> [learned] What would you change first? | I would start with honest accounts. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ sundari court2 needs love 20
+: A servant brings guava. Sundari Devi remembers what you said about honest accounts.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ sundari family
+: Chaudhuri Ram Narayan wants to discuss the match. Sundari Devi stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ sundari secret needs love 40
+: Sundari Devi closes the door. She keeps the real book, and her uncle knows it
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ sundari answer needs love 55
+: The family waits outside. Sundari Devi asks you to sit down.
+> [honest] I want to marry you. | Yes. I want this too. Let us settle the terms together. | love 7
+> [kind] Take the time you need. | Not yet. I need to speak with my family and myself. | love 3
+> [leave] I will accept a no. | No. I do not want to marry you. Thank you for making it safe to say. | love -2
+
+@ sundari married needs love 60
+: After the wedding, Sundari Devi takes off the heavy necklace and asks for water.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ tara_k stranger
+: A page brings tea and a letter. Tara Nair reads the letter first.
+> [honest] I would like to know you first. | Good. I want to keep her own house. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ tara_k court1
+: The sweets are excellent. Tara Nair has not touched the silver tray.
+> [learned] What would you change first? | I would start with to keep her own house. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ tara_k court2 needs love 20
+: A servant brings guava. Tara Nair remembers what you said about to keep her own house.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ tara_k family
+: the Zamorin wants to discuss the match. Tara Nair stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ tara_k secret needs love 40
+: Tara Nair closes the door. I have kept a private plan for to keep her own house.
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ tara_k answer needs love 55
+: The family waits outside. Tara Nair asks you to sit down.
+> [honest] I want to marry you. | Yes. I want this too. Let us settle the terms together. | love 7
+> [kind] Take the time you need. | Not yet. I need to speak with my family and myself. | love 3
+> [leave] I will accept a no. | No. I do not want to marry you. Thank you for making it safe to say. | love -2
+
+@ tara_k married needs love 60
+: After the wedding, Tara Nair takes off the heavy necklace and asks for water.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ thoibi stranger
+: Thoibi sews a loose cuff while the elders discuss the match.
+> [honest] I would like to know you first. | Good. I want to win at everything once. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ thoibi court1
+: The sweets are excellent. Thoibi has not touched the silver tray.
+> [learned] What would you change first? | I would start with to win at everything once. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ thoibi court2 needs love 20
+: A servant brings guava. Thoibi remembers what you said about to win at everything once.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ thoibi family
+: Prince Khunjaoba's brother, Paikhomba wants to discuss the match. Thoibi stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ thoibi secret needs love 40
+: Thoibi closes the door. I have kept a private plan for to win at everything once.
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ thoibi answer needs love 55
+: The family waits outside. Thoibi asks you to sit down.
+> [honest] I will accept your answer. | No. I will not marry you. I hope we can leave it there. | love 1
+> [kind] You can say no without explaining. | Then no. I am glad you asked me directly. | love 2
+> [leave] I will not press you. | Good. Please do not ask again. | 
+
+@ thoibi married needs love 60
+: Thoibi reminds you that the proposal was refused.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ jija_j stranger
+: The family papers lie beside the betel tray. Umabai Jadhav watches you, not them.
+> [honest] I would like to know you first. | Good. I want her two families at one table. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ jija_j court1
+: The sweets are excellent. Umabai Jadhav has not touched the silver tray.
+> [learned] What would you change first? | I would start with her two families at one table. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ jija_j court2 needs love 20
+: A servant brings guava. Umabai Jadhav remembers what you said about her two families at one table.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ jija_j family
+: Lakhuji Jadhav's grandson, Pilaji wants to discuss the match. Umabai Jadhav stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ jija_j secret needs love 40
+: Umabai Jadhav closes the door. I have kept a private plan for her two families at one table.
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ jija_j answer needs love 55
+: The family waits outside. Umabai Jadhav asks you to sit down.
+> [honest] I want to marry you. | Yes. I want this too. Let us settle the terms together. | love 7
+> [kind] Take the time you need. | Not yet. I need to speak with my family and myself. | love 3
+> [leave] I will accept a no. | No. I do not want to marry you. Thank you for making it safe to say. | love -2
+
+@ jija_j married needs love 60
+: After the wedding, Umabai Jadhav takes off the heavy necklace and asks for water.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
+
+@ sambhar stranger
+: Yashwant Shirke sends the servants away before speaking.
+> [honest] I would like to know you first. | Good. I want a fort of his own. The rest can wait. | like 4
+> [flatter] Your house speaks well of you. | My house speaks loudly. That is different. | like 2
+> [leave] We can stop here. | Yes. I have other things to do before the next invitation. | 
+
+@ sambhar court1
+: The sweets are excellent. Yashwant Shirke has not touched the silver tray.
+> [learned] What would you change first? | I would start with a fort of his own. Then I would eat. | love 5
+> [tease] The room seems nervous. | It was nervous before you came in. | love 3
+> [coin] I can offer your family a rich match. | Offer terms. I will make my own answer. | love -2
+
+@ sambhar court2 needs love 20
+: A servant brings guava. Yashwant Shirke remembers what you said about a fort of his own.
+> [kind] I remembered what mattered to you. | You listened. That is rarer than the jewels they keep showing me. | love 6
+> [honest] I do not know if our lives fit. | Neither do I. We can find out without pretending. | love 4
+> [boast] They will learn to respect me. | I hope so. I will not spend my life teaching them for you. | love -3
+
+@ sambhar family
+: Netaji Palkar wants to discuss the match. Yashwant Shirke stays in the room.
+> [honest] I will speak with them while you are here. | Good. I will answer for myself and hear their terms. | love 5
+> [hard] They can take the offer or leave it. | They may. I will not be used to punish them for bargaining. | love -4
+> [coin] What gifts do they expect? | Ask them. Gifts are not the only terms, and I will not be priced. | love 2
+
+@ sambhar secret needs love 40
+: Yashwant Shirke closes the door. I have kept a private plan for a fort of his own.
+> [kind] I will not repeat this without your leave. | Thank you. I chose to tell you. | love 5, learn secret
+> [honest] What do you need from me? | Listen first. I will ask if I need anything. | love 4, learn secret
+> [hard] Your family should hear it. | They will, when I choose the time. Not before. | love -5, learn secret
+
+@ sambhar answer needs love 55
+: The family waits outside. Yashwant Shirke asks you to sit down.
+> [honest] I want to marry you. | Yes. I want this too. Let us settle the terms together. | love 7
+> [kind] Take the time you need. | Not yet. I need to speak with my family and myself. | love 3
+> [leave] I will accept a no. | No. I do not want to marry you. Thank you for making it safe to say. | love -2
+
+@ sambhar married needs love 60
+: After the wedding, Yashwant Shirke takes off the heavy necklace and asks for water.
+> [kind] I will get the water. | Good. Tell them I am resting, not receiving guests. | love 4
+> [honest] Are you happy? | Yes. Also tired. Let both things be true. | love 5
+> [tease] Is this when we smile for the painters? | No. This is when we eat the sweets before the cousins arrive. | love 3
