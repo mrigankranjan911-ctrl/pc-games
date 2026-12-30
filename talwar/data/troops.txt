@@ -1,0 +1,10 @@
+# culture|community|tier 1|tier 2|tier 3|tier 4
+turk|turks|Camp follower|Turani trooper's man|Mughal swordsman|Yakka of the guard
+afghan|afghans|Hill boy|Rohilla footman|Pathan swordsman|Khan's brother
+rajput|rajputs|Clan boy|Thakur's man|Rajput swordsman|Saffron-robed veteran
+hindustani|jats|Village levy|Paik|Purbiya swordsman|Barha hero
+deccani|marathas|Hill lad|Mavla|Deccani swordsman|Habshi guardsman
+southern|artisans|Rice-field levy|Nayaka's footman|Kalari swordsman|Oath-sworn Nair
+eastern|weavers|River levy|Bengal paik|Eastern swordsman|Lion Gate guard
+forest|forest|Forest boy|Bhil tracker|Gond axeman|Raja's shadow
+firangi|firangis|Ship's boy|Sailor|Topass swordsman|Goa veteran

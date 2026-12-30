@@ -27,10 +27,18 @@ var t := 0.0                 ## time spent in this state
 var dir := Combat.Dir.RIGHT  ## attack direction
 var guard := Combat.Dir.LEFT ## block direction, seen by this fighter
 var let_go := false
+var tell := 0.0              ## the give-away moment between deciding to strike and striking
+var tell_full := 0.0
+var guard_rest := 0.0
+var parried := false         ## thrown back by a perfect parry, so it takes longer to recover
+var name := ""
+var troop := -1              ## which soldier of the warband this is, for the count afterwards
+var look := {}               ## turban colour, woman and so on, for the picture
 var struck := false          ## this swing has already met something
 var stop_time := 0.0         ## brief freeze when steel meets something
 var kills := 0
 var blocks_made := 0
+var parries := 0
 var hits_landed := 0
 
 
@@ -61,16 +69,28 @@ func attack(d: int) -> bool:
 	return true
 
 
-func release() -> void:
-	let_go = true
+func release(warning := 0.0) -> void:
+	if not let_go:
+		let_go = true
+		tell = warning
+		tell_full = warning
+
+
+## Seconds until this man's blow lands, or a large number if none is on its way.
+func lands_in() -> float:
+	if state == State.DRAW and let_go:
+		return maxf(maxf(tell, Combat.WINDUP - t), 0.0) + Combat.RELEASE * Combat.CONTACT
+	if state == State.SWING and not struck:
+		return Combat.RELEASE * Combat.CONTACT - t
+	return 99.0
 
 
 func block(d: int) -> bool:
 	if state == State.BLOCK:
-		if guard != d:
-			guard = d
-			t = 0.0
+		guard = d
 		return true
+	if guard_rest > 0.0:
+		return false
 	# Raising a block also cancels a drawn blow, which is how you feint.
 	if state == State.READY or state == State.DRAW or (state == State.RECOVER and t > Combat.RECOVER * 0.4):
 		guard = d
@@ -81,6 +101,7 @@ func block(d: int) -> bool:
 
 func lower() -> void:
 	if state == State.BLOCK:
+		guard_rest = Combat.GUARD_REST
 		enter(State.READY)
 
 
@@ -118,9 +139,11 @@ func tick(dt: float) -> void:
 		stop_time -= dt
 		return
 	t += dt
+	guard_rest -= dt
+	tell -= dt
 	match state:
 		State.DRAW:
-			if let_go and t >= Combat.WINDUP:
+			if let_go and tell <= 0.0 and t >= Combat.WINDUP:
 				enter(State.SWING)
 		State.SWING:
 			if t >= Combat.RELEASE:
@@ -129,7 +152,7 @@ func tick(dt: float) -> void:
 			if t >= Combat.RECOVER:
 				enter(State.READY)
 		State.REBOUND:
-			if t >= Combat.REBOUND:
+			if t >= (Combat.REBOUND_PARRY if parried else Combat.REBOUND):
 				enter(State.READY)
 		State.STAGGER:
 			if t >= Combat.STAGGER:

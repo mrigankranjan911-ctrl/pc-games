@@ -13,7 +13,14 @@ const LIVE_TO := 0.88
 const RECOVER := 0.26
 const REBOUND := 0.52       ## attacker thrown back by a good block
 const STAGGER := 0.42
-const BLOCK_RAISE := 0.07   ## a block works only once the blade is up
+const BLOCK_RAISE := 0.03   ## a block works only once the blade is up
+const PARRY_TIME := 0.18    ## blocked this soon after raising: a perfect parry
+const GUARD_TIME := 0.42    ## blocked this soon: stopped. Later than this the guard is stale and only softens the blow
+const GUARD_REST := 0.28    ## pause before the next raise counts, so mashing the button fails
+const STALE_CUT := 0.55     ## share of the damage that gets through a stale guard
+const REBOUND_PARRY := 0.85
+const CONTACT := 0.42       ## part of the swing in which the blow usually lands
+enum Guard { OPEN, STALE, BLOCKED, PARRIED }
 const BLOCK_ARC := 1.25     ## radians either side of straight ahead
 const BODY_RADIUS := 0.27
 const HEAD_RADIUS := 0.17
@@ -103,8 +110,13 @@ static func damage(dir: int, t: float, closing_speed: float, head: bool, armour:
 	return BASE_DAMAGE[dir] * arc * speed * (1.7 if head else 1.0) * (1.0 - armour)
 
 
-static func blocks(attack: int, block: int, raised_for: float, angle_to_attacker: float) -> bool:
-	return raised_for >= BLOCK_RAISE and block == block_for(attack) and absf(angle_to_attacker) <= BLOCK_ARC
+## Blocking is all timing: any side will do, if the guard has only just gone up.
+static func guard_result(raised_for: float, angle_to_attacker: float) -> int:
+	if raised_for < BLOCK_RAISE or absf(angle_to_attacker) > BLOCK_ARC:
+		return Guard.OPEN
+	if raised_for <= PARRY_TIME:
+		return Guard.PARRIED
+	return Guard.BLOCKED if raised_for <= GUARD_TIME else Guard.STALE
 
 
 ## Shortest distance between segments p1-q1 and p2-q2.

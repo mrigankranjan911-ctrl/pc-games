@@ -15,6 +15,7 @@ var hold_yaw := 0.0
 var events: Array[Dictionary] = []
 var time := 0.0
 var damage_to_player := 1.0
+var warning := 0.30          ## how long an enemy gives himself away before he strikes at the player
 var rng := RandomNumberGenerator.new()
 var _near: Array[Fighter] = []
 
@@ -134,6 +135,10 @@ func may_attack(me: Fighter, target: Fighter) -> bool:
 	return n < 2
 
 
+func tell_for(_me: Fighter, target: Fighter) -> float:
+	return warning if target.is_player else 0.10
+
+
 ## The most urgent enemy blow coming at this man.
 func threat_to(me: Fighter) -> Fighter:
 	var best: Fighter = null
@@ -214,15 +219,24 @@ func _meet(f: Fighter, o: Fighter, part: float, head: bool, blade: Array) -> voi
 	f.struck = true
 	var chest := o.pos + Vector3(0, 1.66 if head else 1.2, 0)
 	var at: Vector3 = Geometry3D.get_closest_point_to_segment(chest, blade[0], blade[1])
-	if o.state == Fighter.State.BLOCK and Combat.blocks(f.dir, o.guard, o.t, o.angle_to(f.pos)):
+	var kept := Combat.guard_result(o.t, o.angle_to(f.pos)) if o.state == Fighter.State.BLOCK else Combat.Guard.OPEN
+	if kept >= Combat.Guard.BLOCKED:
+		o.guard = Combat.block_for(f.dir)
+		f.parried = kept == Combat.Guard.PARRIED
 		f.enter(Fighter.State.REBOUND)
 		f.stop_time = 0.04
 		o.blocks_made += 1
-		f.vel -= f.forward() * 1.4
-		events.append({what = "block", who = f, on = o, at = at})
+		o.guard_rest = 0.0
+		if f.parried:
+			o.parries += 1
+			o.enter(Fighter.State.READY)
+		f.vel -= f.forward() * (2.4 if f.parried else 1.4)
+		events.append({what = "block", who = f, on = o, at = at, perfect = f.parried})
 		return
 	var towards := (o.pos - f.pos).normalized()
 	var amount := Combat.damage(f.dir, part, (f.vel - o.vel).dot(towards), head, o.armour)
+	if kept == Combat.Guard.STALE:
+		amount *= Combat.STALE_CUT
 	if o.is_player:
 		amount *= damage_to_player
 	o.hp -= amount

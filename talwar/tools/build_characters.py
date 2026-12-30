@@ -49,8 +49,14 @@ def head(c, kind, M):
         a(ball((x + s * .078, y + .008, z - .012), (.012, .022, .03), M['skin'], 8, 6))
         a(ball((x + s * .03, y - .088, z + .004), (.013, .009, .008), M['eye'], 8, 6))
         a(ball((x + s * .031, y - .096, z + .024), (.02, .007, .005), M['hair'], 8, 6, (0, s * -.15, 0)))
-        a(ball((x + s * .022, y - .103, z - .046), (.024, .011, .009), M['hair'], 8, 6, (0, s * .35, 0)))  # moustache
-    if kind != 'moustache':
+        if kind != 'woman': a(ball((x + s * .022, y - .103, z - .046), (.024, .011, .009), M['hair'], 8, 6, (0, s * .35, 0)))  # moustache
+    if kind == 'woman':
+        a(ball((x, y - .098, z - .054), (.021, .009, .008), M['lips'], 10, 6))
+        for s in (-1, 1):
+            a(ball((x + s * .064, y - .03, z - .01), (.022, .05, .085), M['hair'], 10, 8))   # hair framing the face
+            a(ball((x + s * .082, y + .002, z - .052), (.007, .007, .012), M['brass'], 6, 5))  # earrings
+        for i in range(7): a(ball((x + .012 * (-1) ** i, y + .105 + .008 * i, z - .06 - .05 * i), (.026 - .0018 * i, .024 - .0015 * i, .033), M['hair'], 8, 6))  # plait
+    elif kind != 'moustache':
         a(ball((x, y - .044, z - .09), (.052, .056, .04), M['hair'], 14, 8))   # beard
     if kind == 'helmet':
         a(cut_below(ball((x, y + .004, z + .03), (.098, .117, .125), M['steel'], 20, 14), z + .03))
@@ -84,7 +90,7 @@ def build(src, name, kind, skip, target_tris):
         while o.modifiers[0] != d: bpy.ops.object.modifier_move_up(modifier='d')
         bpy.ops.object.modifier_apply(modifier='d')
     M = dict(skin=mat('Skin', (.24, .12, .065)), hair=mat('Hair', (.018, .012, .01)), eye=mat('Eye', (.03, .02, .015), .2), steel=mat('Steel', (.5, .5, .52), .35, .9),
-             brass=mat('Brass', (.7, .45, .14), .4, .9), mail=mat('Mail', (.2, .2, .22), .55, .7), team=mat('Team', (.8, .8, .8)))
+             lips=mat('Lips', (.22, .045, .035), .5), brass=mat('Brass', (.7, .45, .14), .4, .9), mail=mat('Mail', (.2, .2, .22), .55, .7), team=mat('Team', (.8, .8, .8)))
     hb = arm.data.bones['Head']; hp = arm.matrix_world @ hb.head_local
     parts = head((hp.x, hp.y - .02, hp.z + .1), kind, M)
     # sash and robe skirt in team colour
@@ -120,7 +126,7 @@ def build(src, name, kind, skip, target_tris):
 def fewer_materials(o, M):
     """Fewer materials means fewer draw calls: small parts share one palette picture, copies are merged."""
     import numpy as np
-    small = ['skin', 'hair', 'eye', 'brass', 'mail']; me = o.data
+    small = ['skin', 'hair', 'eye', 'brass', 'mail', 'lips']; me = o.data
     im = bpy.data.images.new('Palette', 32 * len(small), 32); px = np.ones((32, 32 * len(small), 4), np.float32)
     for i, k in enumerate(small):
         c = np.array(M[k].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value[:3]); px[:, i * 32:i * 32 + 32, :3] = np.where(c < .0031308, c * 12.92, 1.055 * c ** (1 / 2.4) - .055)
@@ -167,4 +173,5 @@ os.makedirs(OUT, exist_ok=True)
 build('Male_Peasant', 'footman', 'turban', ['Head'], 5200)
 build('Male_Ranger', 'soldier', 'helmet', ['Hood', 'Belt_1.001'], 6500)
 build('Male_Ranger', 'swordsman', 'moustache', ['Hood', 'Pauldron', 'Belt_1.001'], 6500)
+build('Female_Ranger', 'woman', 'woman', ['Hood', 'Belt_1.001'], 6500)
 talwar()

@@ -9,7 +9,7 @@ var rng := RandomNumberGenerator.new()
 var next_attack := 0.0
 var hold_for := 0.0
 var notice := 0.0
-var seen_threat := -1        ## packed attacker, direction and blow being reacted to
+var seen_threat := -1        ## the attacker and blow being reacted to
 var answer := -1
 var block_left := 0.0
 var circle := 1.0
@@ -80,18 +80,26 @@ func _defend(b: Battle, dt: float) -> void:
 			if block_left <= 0.0:
 				me.lower()
 		return
-	var key := threat.id * 8 + threat.dir
+	var key := threat.id * 8 + int(threat.let_go)
 	if key != seen_threat:
 		seen_threat = key
-		notice = rng.randf_range(0.7, 1.3) * lerpf(0.36, 0.17, me.skill)
 		stays = rng.randf() > 0.15 + me.skill * 0.7
-		answer = Combat.block_for(threat.dir) if rng.randf() < lerpf(0.30, 0.86, me.skill) else (rng.randi() % 4 if rng.randf() < 0.6 else -1)
+		if threat.let_go:
+			# He's coming. Aim to have the guard fresh as the blow lands; the raw recruit misjudges it.
+			var good := rng.randf() < lerpf(0.34, 0.80, me.skill)
+			var early := lerpf(0.26, 0.12, me.skill) + rng.randfn(0.0, lerpf(0.11, 0.04, me.skill))
+			answer = 0 if good else -1
+			notice = maxf(threat.lands_in() - early, rng.randf_range(0.0, 0.05))
+		else:
+			# Only a raised sword so far. The nervous put their guard up too soon, and can be baited.
+			answer = 0 if rng.randf() < lerpf(0.16, 0.03, me.skill) else -1
+			notice = rng.randf_range(0.15, 0.4)
 	notice -= dt
 	if notice > 0.0 or answer < 0:
 		return
 	if me.state == Fighter.State.DRAW and stays:
 		return
-	if me.block(answer):
+	if me.block(Combat.block_for(threat.dir)):
 		block_left = rng.randf_range(0.08, 0.3)
 
 
@@ -109,13 +117,13 @@ func _fight(b: Battle, gap: float) -> Vector2:
 	match me.state:
 		Fighter.State.DRAW:
 			move.y = 1.0 if gap > 1.35 else 0.1
-			if feint and me.t > 0.22:
+			if feint and not me.let_go and me.t > 0.22:
 				feint = false
 				me.block(rng.randi() % 4)
 				block_left = 0.05
 				next_attack = rng.randf_range(0.05, 0.25)
-			elif me.t >= Combat.WINDUP + hold_for and gap < reach + target.vel.dot((me.pos - target.pos).normalized()) * 0.15:
-				me.release()
+			elif not me.let_go and me.t >= Combat.WINDUP + hold_for and gap < reach + target.vel.dot((me.pos - target.pos).normalized()) * 0.15:
+				me.release(b.tell_for(me, target))
 				next_attack = rng.randf_range(0.5, 1.3) * lerpf(1.7, 0.75, me.skill)
 			elif me.t > 2.5:
 				me.block(me.guard)
@@ -134,9 +142,5 @@ func _fight(b: Battle, gap: float) -> Vector2:
 	return move
 
 
-## Usually goes for a side the other man isn't covering.
 func _choose() -> int:
-	var d := rng.randi() % 4
-	if target.state == Fighter.State.BLOCK and Combat.block_for(d) == target.guard and rng.randf() < 0.3 + me.skill * 0.6:
-		d = (d + 1 + rng.randi() % 3) % 4
-	return d
+	return rng.randi() % 4

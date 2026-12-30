@@ -1,0 +1,51 @@
+# id|name|sex|age|community|faith|portrait|city|trade|fight 0-100|skills|want|likes|hates|clashes with|price|text
+moti|Moti Bhil|m|34|forest|H|moti|deogarh|Tracker|58|scout 8,heal 2|peace|peace|cruelty|english|120|He can read a road like a letter, and he doesn't like yours.
+manucci|Niccolao Manucci|m|20|firangis|X|manucci|delhi|Gunner and liar|40|talk 5,heal 3,trade 2|gold|trade|poverty|bernier|140|A Venetian boy who ran off to sea at fourteen. He's a gunner for Dara now. He's going to be a doctor next, as soon as he's met one.
+bernier|François Bernier|m|37|firangis|X|bernier|surat|Physician|18|heal 8,learn 6|learning|learning|lies|manucci|260|A French doctor with a degree that took three months. He writes down everything that he sees, and corrects it.
+english|Tom Hasker|m|29|firangis|X|english|madras|Stranded sailor|46|scout 2,train 2|home|peace|cruelty|moti|60|His ship left Madras without him, or he left it. He'll fight for passage home. He's been saying that for six years.
+barha|Sayyid Mahmud Barha|m|37|sayyids|M|barha|delhi|First into the charge|84|train 5|battle|battle|peace|farid|420|The Barha Sayyids get the first charge in every battle by custom. They've never asked who began it.
+guard|Sultan Kakar|m|33|afghans|M|guard|kabul|Axeman|80|train 4|battle|honour|cruelty|e_ottoman|380|He's a very gentle man, and he'd like you to know that before you meet the axe.
+haidar|Haidar Beg|m|51|turks|M|haidar|burhanpur|Old captain|72|train 8|honour|honour|lies|rival|440|He's trained three armies, and buried two. He's stopped learning the names in the first month.
+bhairav|Bhairav Singh|m|60|rajputs|H|bhairav|amber|Musketeer|62|train 6,scout 3|honour|honour|cruelty|kishandas|300|He's sixty and he can hit a dove at a hundred paces. He'd rather not. He's fond of doves.
+qaravul|Toqta the Falconer|m|46|turks|M|qaravul|lahore|Scout|60|scout 7|peace|peace|lies|hakimbeg|220|His hawk eats before he does. She's called Begum, and she'll decide whether you're hired.
+e_uzbek|Alim Bahadur|m|48|turks|M|e_uzbek|kabul|Horse-lord|78|scout 5,train 4|gold|battle|poverty|leyla|400|An Uzbek who lost his valley to his cousin, who lost it to a nephew. He says that the nephew's welcome to it. The wind's terrible.
+e_ottoman|Mustafa Rumi|m|58|firangis|M|e_ottoman|surat|Master gunner|44|train 6,learn 4|learning|learning|lies|guard|420|An Ottoman gunner with nine fingers. He'll tell you that nine's a good number, in his trade.
+e_persia|Mirza Rustam Isfahani|m|32|turks|M|e_persia|golconda|Duellist|82|talk 4|fame|fame|poverty|bakhtawar|460|He left Isfahan over a matter of wine, or a matter of a wife. It depends on who's pouring.
+e_china|Lin Bo|m|44|firangis|B|e_china|calicut|Exiled official|22|trade 7,learn 5|home|learning|cruelty|zheng_lan|320|His dynasty fell when he was thirty. He still does the filing for it.
+e_ava|Nay Myo|m|27|firangis|B|e_ava|dhaka|Swordsman|74|train 3,heal 2|honour|honour|lies|e_aceh|300|A lord from Ava whose king's been put in a river. He bows to everybody, and nobody's ever got a blade past him.
+e_siam|Phra Chai|m|30|firangis|B|e_siam|madurai|Elephant fighter|70|talk 4|fame|battle|cruelty|ketaki|280|He fought from an elephant's neck at Ayutthaya. He's looked at yours, and said that it's got kind eyes.
+e_aceh|Tuan Rahim|m|39|firangis|M|e_aceh|calicut|Sea raider|72|trade 4,scout 3|gold|battle|poverty|e_ava|260|He'd like to stress that it was the Portuguese he robbed. Mostly.
+rival|Uday Karan|m|25|rajputs|H|rival|jodhpur|Disinherited son|76|train 2,talk 2|honour|battle|lies|haidar|340|His uncle has his fort, his horse and his good boots. He's got the sword, and he's walking back with it.
+farid|Mulla Farid|m|55|sayyids|M|farid|delhi|Astronomer|10|learn 9,scout 4|learning|learning|cruelty|barha|180|He finds the way by the stars and falls into ditches. He's worked out the date of the next eclipse, and he's selling it.
+hakimbeg|Hakim Beg|m|30|khatris|M|hakimbeg|ahmedabad|Accountant|16|trade 8|gold|trade|poverty|qaravul|240|He smiles all the time. It isn't happiness. He's just seen your accounts.
+harinath|Harinath|m|52|brahmins|H|harinath|agra|Singer and envoy|8|talk 8|peace|peace|cruelty|tulsi|160|He sang one couplet to the old Emperor and got an elephant for it. He gave the elephant away. It eats.
+ilyas|Ilyas|m|27|kayasths|M|ilyas|patna|Courier|44|scout 6,talk 2|home|honour|lies|sukhlal|130|He's run letters across Hindustan for nine years. He's never opened one. He's carried his own death warrant twice.
+itibar|Itibar Khan|m|50|sayyids|M|itibar|agra|Keeper of keys|20|talk 6,trade 3|gold|trade|lies|bijli|280|He kept the keys of a prince's house. Nobody remembers hiring him, and three people remember firing him.
+kishandas|Kishan Das|m|36|kayasths|H|kishandas|aurangabad|Newswriter|14|talk 5,learn 4,scout 2|fame|fame|lies|bhairav|150|If you've read it, he wrote it. If you haven't, that's what you're paying him for.
+lalkhan|Lal Khan|m|58|artisans|M|lalkhan|agra|Court musician|6|talk 7|fame|fame|cruelty|gulnaz|170|He taught half the court to sing. He's sitting in the bazaar now, because the other half's gone to war.
+mubarak|Mubarak Ali|m|47|khatris|M|mubarak|rajmahal|Quartermaster|24|trade 6,heal 1|home|peace|poverty|ganga|190|He can feed two hundred men on nothing, and has. He'd rather not say what the nothing was.
+bakhtawar|Bakhtawar|m|38|sayyids|M|bakhtawar|bijapur|Fixer|26|talk 8|gold|fame|poverty|e_persia|300|Arrangements are made. You've never been sure what, but things are always very well arranged.
+clerk|Govind|m|23|kayasths|H|clerk|burhanpur|Runaway clerk|12|trade 4,learn 5|justice|justice|cruelty|itibar|80|He made a copy of a ledger that he shouldn't have seen. He's been walking quickly ever since.
+saint|Haridas Baba|m|66|outside|H|saint|srirangapatna|Wandering saint|2|heal 5,talk 6|peace|peace|cruelty|tewabech|40|He eats more than you'd think. He says dreadful things in a gentle voice, and the men sleep better for it.
+sukhlal|Sukhlal|m|45|artisans|H|sukhlal|udaipur|Candle-maker, maybe|38|trade 3,scout 5|gold|trade|lies|ilyas|110|He sells candles outside forts. He's sold them outside eleven forts, and ten have fallen.
+taqarrub|Hakim Daud|m|56|turks|M|taqarrub|lahore|Royal physician|6|heal 9,learn 4|learning|honour|lies|meghna|360|He treated the old Emperor. He won't say what's wrong with him. Four princes have asked, and one of them asked with a knife.
+yasaman|Yasaman|f|22|turks|M|yasaman|golconda|Physician|10|heal 9,learn 5|learning|learning|cruelty|saint|280|From Tabriz. She reads your pulse and then, less politely, your face.
+meghna|Meghna Sen|f|23|kayasths|H|meghna|dhaka|Surgeon|14|heal 8,learn 3|learning|justice|lies|taqarrub|220|She cut up a drowned man to see how he worked. She'd do it again.
+juliana|Juliana Dias|f|22|firangis|X|juliana|goa|Surgeon|20|heal 7,talk 2|peace|peace|cruelty|cornelia|180|A Portuguese surgeon's daughter. She'll sew up anybody, and doesn't ask who started it.
+ganga|Ganga Sinsinwar|f|22|jats|H|ganga|agra|Wrestler|80|train 5|fame|battle|lies|mubarak|320|A Jat wrestler's daughter. She's thrown everyone in four districts, and she's come to the city for a change.
+jamuna|Jamuna Jadhav|f|21|marathas|H|jamuna|rajgad|Horse thief|70|scout 6|battle|battle|cruelty|rival|280|Seven men will swear that their horses were stolen by a boy.
+ayla|Ayla|f|22|turks|M|ayla|multan|Rider|78|scout 5|honour|honour|lies|rampyari|340|A Turkmen from the Karakum. Somebody stole her mare. She's ridden two thousand miles, on worse horses, asking who.
+leyla|Leyla Hatun|f|22|turks|M|leyla|kabul|Khan's niece|80|scout 4,train 2|battle|battle|poverty|e_uzbek|360|From the Crimea. She's outridden everyone who's been sent to bring her back.
+gupse|Gupse|f|22|firangis|M|gupse|lahore|Horse-lord's daughter|72|train 5|battle|honour|cruelty|zheng_lan|320|From the Caucasus. She wants forty riders who'll follow her and nobody else. She's got six.
+gulnaz|Gulnaz Bakhtiari|f|21|turks|M|gulnaz|bijapur|Hunter|74|scout 6|fame|battle|lies|lalkhan|300|She rode across the Zagros alone, for a bet. She won a kettle.
+zheng_lan|Zheng Lan|f|24|firangis|B|zheng_lan|madras|Sea captain|82|train 4,trade 3|battle|battle|lies|e_china|420|She had nine junks off Xiamen, until there was an argument about whose they were. She's looking for a coast and an open mind.
+tewabech|Tewabech|f|23|firangis|X|tewabech|surat|Envoy|40|talk 7,trade 3|honour|honour|lies|saint|260|A noblewoman of the Ethiopian highlands. The King of Kings sent her with a letter and two zebras. She's still got the letter.
+cornelia|Cornelia van Dijk|f|27|firangis|X|cornelia|cuttack|Bookkeeper|16|trade 9|gold|trade|poverty|juliana|300|A Dutch merchant's widow. She found nine mistakes in the captain's books, and told the crew.
+khurshid|Khurshid Mir|f|21|khatris|M|khurshid|srinagar|Shawl merchant|18|trade 7,talk 3|gold|trade|poverty|ponni|220|She's built the business up threefold, and it's called Mir and Sons.
+samudra|Samudra|f|23|artisans|B|samudra|madurai|Cinnamon smuggler|52|trade 5,scout 4|gold|trade|poverty|ponni|160|She worked out what cinnamon sells for in Amsterdam, and she hasn't been the same since.
+ponni|Ponni|f|21|outside|H|ponni|madurai|Pearl-diver|48|scout 4,trade 2|gold|trade|cruelty|samudra|120|She can hold her breath for as long as it takes a merchant to lose his nerve.
+tulsi|Tulsi Dai|f|23|outside|H|tulsi|patna|Boatwoman|50|scout 6,heal 1|justice|justice|cruelty|harinath|100|She's rowed the living one way and the dead the other, and she charges the same.
+bijli|Bijli|f|23|banjaras|H|bijli|jodhpur|Banjara guide|42|trade 5,scout 6,talk 3|peace|trade|lies|itibar|200|Her people carry salt, grain and other people's secrets, and charge by weight.
+revati|Revati Gond|f|23|forest|H|revati|deogarh|Raja's granddaughter|72|scout 7|justice|justice|cruelty|mubarak|240|She'd like a word about the elephants. They're not yours.
+ketaki|Ketaki|f|23|outside|H|ketaki|garhgaon|Elephant-keeper|44|heal 4,train 3|peace|peace|cruelty|e_siam|160|She's got a tusker called Moti who'll do anything for her, and nothing for you.
+rampyari|Rampyari Godara|f|21|jats|H|rampyari|udaipur|Camel-breeder|54|scout 5,trade 3|home|peace|lies|ayla|140|A desert girl. She can smell water, and liars.

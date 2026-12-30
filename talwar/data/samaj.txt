@@ -1,0 +1,17 @@
+# id|name|standing at the start|turban colour|good with them (60 or more)|bitter (30 or less)|who they are
+brahmins|Brahmins|50|e9dfc4|Hindu courts listen to you more|Hindu courts turn a deaf ear|They keep the calendar, the law and the long memory. There are poor ones too, and proud ones, and they're often the same ones.
+rajputs|Rajput clans|50|d96a1c|Rajput soldiers cost a quarter less|Rajput soldiers cost a quarter more|Thirty-six clans, and each can tell you where the other thirty-five went wrong.
+kayasths|Kayasths|50|c9c2ae|Your villages pay a sixth more|Your villages pay a sixth less|Clerks. Persian at the office, Hindi at home, and the whole country in their handwriting.
+khatris|Khatris and Banias|50|b23a3a|Every market gives you better prices|Every market gives you worse prices|Bankers and traders. Their letter of credit is good from Kabul to Bengal. It's only paper, and it's better than your coin.
+jats|Jats|50|3f8f4a|Villages give you more men|Villages give you fewer men|Farmers who don't bend. The word for one of them on his own is a republic.
+herders|Ahirs, Gujars and Gadariyas|50|7a5a34|Your men eat a quarter less of what you carry|Food goes a quarter faster|Cattle, sheep and horses. They were here before the fences, and they mention it.
+artisans|Masons, smiths and carpenters|50|4b6fa0|Training soldiers costs a quarter less|Training soldiers costs a quarter more|They built everything that you're proud of. Look for the marks on the underside of the stone.
+weavers|Weavers and dyers|45|7b3f8a|Cloth is an eighth cheaper|Cloth is an eighth dearer|Half the world's wearing their cloth and couldn't tell you their name. Kabir was one.
+outside|The people outside the wall|40|5a5148|Your wounded heal twice as fast|Your wounded heal slower|Leatherworkers, sweepers, drummers and gravediggers. Nobody can do without them, and nobody will eat with them. That's a choice, and people make it every day.
+forest|Bhils, Gonds and Santals|40|2f5a35|You move faster through hills and forest|You move slower through hills and forest|The forest peoples. They had kings when Delhi was a ford.
+banjaras|Banjaras|50|c2347a|You can carry half as much again|You can carry a quarter less|A hundred thousand bullocks carrying grain. No army in Hindustan has ever eaten without them.
+sayyids|Sayyids and Shaikhs|50|2f7d5a|Muslim courts listen to you more|Muslim courts turn a deaf ear|The Prophet's family, and people who've married it, and people who say so.
+afghans|Afghans|50|8a8f52|Afghan soldiers cost a quarter less|Afghan soldiers cost a quarter more|Every man of them is as good as every other, and he'll fight you to prove it. Then you'll have to stay for dinner.
+turks|Turanis and Iranis|45|2e6f8a|Your soldiers learn faster|Your soldiers learn slower|Men from over the passes. The Turanis ride, the Iranis write, and each thinks he's holding up the other.
+marathas|Marathas|50|e08a2c|Your whole band moves a little faster|Your whole band moves a little slower|Farmers in the rains and soldiers after them. They know every goat path in the Ghats, and they'd rather you didn't.
+firangis|Firangis|45|d8d2c0|Ports pay you more|Ports pay you less|Portuguese, Dutch, English, Armenians, Rumis and whoever fell off the last ship. They smell of pepper and wet wool.

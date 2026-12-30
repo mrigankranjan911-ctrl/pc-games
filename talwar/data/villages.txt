@@ -1,0 +1,82 @@
+# id|name|city|bearing in degrees (0 north, 90 east)|days from the city|community|headman|makes|trouble|text
+istalif|Istalif|kabul|340|0.6|turks|Ustad Ghulam|fruit|none|Blue pots and black grapes. Every emperor's had a picnic here, and broken something.
+gandamak|Gandamak|kabul|115|0.9|afghans|Malik Zarin|horses|bandits|The road goes through a gorge for eleven miles. The village lives on what falls off it.
+charikar|Charikar|kabul|15|1.0|herders|Arbab Daulat|grain|feud|Two brothers own the mill. One has the wheel, and one has the stone.
+sheikhupura|Sheikhupura|lahore|295|0.6|jats|Chaudhuri Bagga|grain|none|An emperor built a tower here for a pet deer. The deer had a better pension than the village.
+kasur|Kasur|lahore|170|0.8|afghans|Khan Husain|cotton|debt|Good leather, hot fenugreek, and a moneylender with a very long book.
+eminabad|Eminabad|lahore|350|0.9|khatris|Lala Diwan Mal|cotton|tax|Guru Nanak was locked up here once. People still show you the millstones.
+kehror|Kehror|multan|110|0.8|jats|Mehr Allah Yar|cotton|drought|The canal comes as far as the governor's melons, and stops.
+uch|Uch|multan|200|1.0|sayyids|Makhdum Hamid|cotton|none|Five hundred years of saints, all under blue tiles, all related, and all still arguing.
+jalalpur|Jalalpur|multan|185|0.6|herders|Bakhsh Ali|sugar|bandits|Camels, dates and a watchman who's paid by both sides.
+pampore|Pampore|srinagar|130|0.3|artisans|Zoon Dar|saffron|none|For two weeks in autumn the fields are purple. For the other fifty they're patient.
+bijbehara|Bijbehara|srinagar|150|0.6|brahmins|Pandit Lasa|fruit|sick|Old chinar trees, an older temple, and a fever that came up the river.
+sopur|Sopur|srinagar|310|0.6|weavers|Rahim Lone|shawls|debt|It takes a man eighteen months to weave a good shawl. The buyer takes a morning.
+najafgarh|Najafgarh|delhi|250|0.4|jats|Chaudhuri Surat|grain|tax|Three tax collectors have come this year. They were from three different princes.
+faridabad|Faridabad|delhi|165|0.4|herders|Gujar Bhola|grain|bandits|A new village on the Agra road, with new wells and old highwaymen.
+panipat|Panipat|delhi|350|0.8|artisans|Mistri Karim|iron|none|Two empires have been won in the fields here. The farmers would like it to stop at two.
+sikandra|Sikandra|agra|320|0.3|kayasths|Lala Bishan|paper|none|Akbar's asleep at the end of the road. The village sells flowers, tea and opinions about him.
+bayana|Bayana|agra|240|0.8|weavers|Shaikh Nabi|indigo|sick|The best indigo in the world. Everyone's blue to the elbows, and the wells are bad.
+bateshwar|Bateshwar|agra|125|0.7|brahmins|Mahant Gopal|horses|bandits|A hundred and one temples along the Yamuna, and a horse fair. You can be blessed and robbed on one ticket.
+maner|Maner|patna|265|0.3|sayyids|Makhdum Yahya|sugar|none|A saint's tomb and the best laddus in Bihar. People say that they come for the saint.
+arrah_v|Bihiya|patna|250|0.7|rajputs|Babu Jagat|grain|feud|Every family here has a soldier in somebody's army. They're mostly in opposite ones.
+rajgir|Rajgir|patna|150|0.9|outside|Bhikhari Manjhi|iron|tiger|Hot springs, old walls and a hill where the Buddha talked. There's a tiger on it now.
+gaur_v|Gaur|rajmahal|120|0.6|outside|Kalu Dom|rice|tiger|It was a city of two hundred thousand people. It's a hundred and forty now, and trees.
+malda|Malda|rajmahal|90|0.7|weavers|Karim Jola|silk|debt|Silk and mangoes. The English and the Dutch each have a man here, watching the other one.
+murshidabad|Makhsudabad|rajmahal|160|0.9|khatris|Seth Hira|silk|none|A small town on the river with big ideas. A banker's bought four houses on one street.
+panam|Panam|dhaka|140|0.3|weavers|Fazil Karigar|muslin|debt|They spin before sunrise, when the air's damp enough. The thread's too fine to see, so they do it by touch.
+bikrampur|Bikrampur|dhaka|200|0.5|brahmins|Pandit Haridev|rice|flood|Scholars and rice, and a river that's eaten nine temples and is looking at the tenth.
+sripur|Sripur|dhaka|165|0.9|outside|Majhi Panchu|rice|pirates|The Arakan boats come up on the spring tide. They take people. Nobody here sleeps through a spring tide.
+puri_v|Raghurajpur|cuttack|180|0.7|artisans|Maharana Jagu|cotton|none|Every house here is a painter's. The gods sit on the verandas, drying.
+dhauli|Dhauli|cuttack|195|0.4|forest|Sardar Bira|rice|flood|A king killed a hundred thousand people here, and was sorry, and had it carved on the rock.
+balasore|Balasore|cuttack|50|1.0|firangis|Agent Pieter|salt|pirates|Dutch, Danes and English, each with a warehouse and a cemetery.
+eklingji|Eklingji|udaipur|0|0.3|brahmins|Gosain Ram|grain|none|The god here is the king of Mewar. The Rana's only his minister, and he reports on Mondays.
+gogunda|Gogunda|udaipur|310|0.5|forest|Gameti Punja|iron|tax|Bhils held this pass for Rana Pratap. There's a Bhil on the royal seal. There isn't one in the revenue office.
+rajnagar|Rajnagar|udaipur|10|0.9|artisans|Sutradhar Gajdhar|gems|drought|The Rana wants to build a lake here, to feed people in a dry year. It's a dry year.
+osian|Osian|jodhpur|350|0.7|khatris|Shah Kesar|salt|drought|Sixteen temples and one well. They've kept the temples up better.
+mandore|Mandore|jodhpur|355|0.3|jats|Godara Pema|grain|none|The old capital. The kings are all in the garden, under umbrellas made of stone.
+pali|Pali|jodhpur|160|0.8|banjaras|Naik Lakha|salt|bandits|All the camels in the desert meet here, and complain about it.
+sanganer|Sanganer|amber|190|0.3|weavers|Chhipa Ramu|paper|none|They print flowers on cloth, and they've never once printed a real one. Ask them why.
+sambhar_v|Sambhar|amber|255|0.8|artisans|Kharwal Deva|salt|debt|A white lake you can walk on. Everybody's feet are cut, and the salt gets in.
+bairat|Bairat|amber|30|0.7|herders|Gujar Hema|grain|tiger|The Pandavas hid here for a year. So, at the moment, is a tiger.
+sarkhej|Sarkhej|ahmedabad|225|0.3|sayyids|Shaikh Ganj|indigo|tax|Indigo vats and a saint's tomb by a tank. Murad's men took the vats' worth and left a receipt.
+cambay|Cambay|ahmedabad|180|0.7|khatris|Bohra Musa|gems|flood|It was the great port, before the sea went out and forgot to come back. They cut agates now.
+patan_v|Patan|ahmedabad|345|0.9|weavers|Salvi Chhota|silk|none|Four families know how to make a patola. It takes six months, and the fourth family isn't speaking to the third.
+rander|Rander|surat|300|0.3|sayyids|Nakhuda Yusuf|pearls|none|Old sea-captains, across the river from Surat, saying how much better it used to be.
+bardoli|Bardoli|surat|100|0.6|jats|Patel Kunvar|cotton|tax|They pay what's owed, to the grain, and they've got a way of looking at you while they do it.
+daman_v|Daman Road|surat|195|0.9|firangis|Padre Luis|salt|pirates|Half Portuguese, half Koli and all fishing.
+asirgarh|Asirgarh|burhanpur|10|0.4|afghans|Killadar Sikandar|iron|none|A fort so strong that Akbar opened it with a gold key. The village sells copies of the key.
+zainabad|Zainabad|burhanpur|150|0.2|weavers|Momin Isa|muslin|debt|Aurangzeb fell in love in a mango garden here. He was twenty, and it's the only story about him that anyone tells kindly.
+adilabad|Raver|burhanpur|80|0.9|jats|Patil Sonu|cotton|bandits|Good black soil, and a road with an army on it.
+ellora|Verul|aurangabad|320|0.4|marathas|Patil Bhonsle|cotton|none|Someone cut a whole temple out of a hill here, from the top down. They didn't make one mistake, or leave a name.
+paithan|Paithan|aurangabad|180|0.6|weavers|Eknath Koshti|silk|flood|A saint here ate with the outcastes, and the Brahmins put him out. His songs are sung at both ends of the village.
+jalna|Jalna|aurangabad|90|0.8|khatris|Marwari Raja|grain|tax|Everything that the army eats comes through here. Nobody's been paid since October.
+ramtek|Ramtek|deogarh|60|0.9|brahmins|Joshi Vaman|rice|tiger|A poet was exiled here, and sent a cloud home with a message. It's still that sort of place.
+pachmarhi|Pachmarhi|deogarh|310|0.8|forest|Thakur Bhura|spice|none|Caves with hunters painted in them, dancing. The Gonds say that they're cousins.
+katol|Katol|deogarh|250|0.6|herders|Gowari Doma|grain|drought|Cattle country. They've been singing to the clouds for nine days.
+pali_m|Pal Budruk|rajgad|60|0.2|marathas|Patil Yesaji|rice|none|The market under the fort. Half of the men are asleep at noon, and nobody'll tell you what they do at night.
+wai|Wai|rajgad|165|0.6|brahmins|Bhat Moro|rice|feud|Seven ghats, and seven priests who each say that theirs is the holy one.
+chaul|Chaul|rajgad|285|0.9|firangis|Mestre Paulo|silk|pirates|Portuguese guns on one side of the creek and Siddi guns on the other. The fish are very cheap.
+torvi|Torvi|bijapur|275|0.2|artisans|Gavandi Malik|cotton|none|A Sultan began a second capital here, all for music. He was told by an astrologer to stop.
+pandharpur|Pandharpur|bijapur|330|1.0|outside|Chokha Mang|sugar|feud|Everyone walks here to see the god. Some of them have to stop at the steps. The songs that they made on the steps are the ones that people know.
+bagalkot|Bagalkot|bijapur|195|0.8|jats|Gauda Basappa|grain|drought|Black soil, red onions and a dry river.
+kollur|Kollur|golconda|120|1.1|outside|Malla Yelayya|gems|sick|Sixty thousand people dig here, for a stone they can't keep. The Sultan takes all the big ones. The biggest was as big as an egg.
+chowmahalla|Charminar Peth|golconda|100|0.1|khatris|Komati Ranga|pearls|none|Pearls from the Gulf come here to be drilled. There's no sea for two hundred miles.
+nirmal|Nirmal|golconda|340|1.1|artisans|Kammari Naga|iron|bandits|They make the steel that Damascus is famous for.
+ganjam|Ganjam|srirangapatna|110|0.2|artisans|Achari Linga|sugar|none|Smiths who make swords from Monday to Friday, and temple bells at the weekend.
+melukote|Melukote|srirangapatna|20|0.4|brahmins|Iyengar Rama|grain|none|The outcastes here may enter the temple for three days each year, because they once brought the god home from Delhi.
+channapatna|Channapatna|srirangapatna|60|0.7|weavers|Chitra Miya|silk|tiger|Wooden toys and a very unhappy goat.
+alagar|Alagar Koil|madurai|10|0.3|forest|Kallar Virappa|cotton|bandits|The Kallars here will guard you from thieves for a fee. If you don't pay the fee, you'll find out why it's good value.
+korkai|Kilakarai|madurai|140|0.9|firangis|Maraikkayar Umar|pearls|pirates|Divers, boats and a mosque with a temple's pillars, or the other way about.
+karaikudi|Karaikudi|madurai|80|0.8|khatris|Chettiar Muthu|rice|debt|Bankers' country. The houses are plain in front, and go back for a hundred yards.
+beypore|Beypore|calicut|170|0.2|artisans|Odayi Koya|spice|none|They build ocean ships by eye, with no nails and no drawings.
+wayanad|Wayanad|calicut|50|0.7|forest|Mooppan Chantu|pepper|tax|The pepper climbs the trees and the tax climbs the hill.
+ponnani|Ponnani|calicut|160|0.6|sayyids|Makhdum Zain|rice|pirates|A school with a lamp that's never gone out, and a fleet that's burned four times.
+ribandar|Ribandar|goa|80|0.1|firangis|Dona Ana|spice|sick|Half of the houses are empty. The fever took the people, and the jungle's taking the doors.
+ponda|Ponda|goa|130|0.3|brahmins|Bhat Mangesh|rice|none|The gods crossed the river here at night, in boats, when the Portuguese came with hammers.
+karwar|Karwar|goa|170|0.8|marathas|Naik Timma|pepper|pirates|A good harbour with a bad neighbour.
+mylapore|Mylapore|madras|170|0.1|weavers|Mudali Kannan|cotton|debt|Saint Thomas is buried on the beach, and Shiva lives up the road. The weavers owe money to both.
+pulicat|Pulicat|madras|5|0.4|firangis|Opperhoofd Speelman|indigo|none|The Dutch have a better fort than the English, and they've put up a sign.
+kanchi|Kanchipuram|madras|240|0.7|weavers|Saliyar Muthu|silk|feud|A thousand temples, and left-hand castes and right-hand castes who can't agree which street a wedding may go down.
+charaideo|Charaideo|garhgaon|80|0.3|forest|Deodhai Phu|silk|none|The kings sleep here, under grass hills, with their elephants and their cooks. Nobody asked the cooks.
+majuli|Majuli|garhgaon|300|0.6|brahmins|Satradhikar Madhav|rice|flood|An island of monks who sing all day. It's smaller each year.
+sualkuchi|Sualkuchi|garhgaon|250|1.1|weavers|Tanti Rupai|silk|tax|The silk here's gold without being dyed. The clerk's put that down as a kind of tax evasion.

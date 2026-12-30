@@ -1,0 +1,19 @@
+# id|name|price of one bullock load|food (days for one man)
+grain|Grain|12|30
+rice|Rice|16|30
+fruit|Dried fruit|45|24
+salt|Salt|22|0
+sugar|Sugar|40|0
+cotton|Cotton cloth|60|0
+iron|Iron|75|0
+paper|Paper|90|0
+indigo|Indigo|110|0
+pepper|Pepper|150|0
+spice|Cardamom and cloves|190|0
+silk|Silk|320|0
+horses|Horses|380|0
+muslin|Muslin|420|0
+shawls|Shawls|460|0
+saffron|Saffron|620|0
+pearls|Pearls|800|0
+gems|Gems|1200|0

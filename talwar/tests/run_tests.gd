@@ -24,11 +24,11 @@ func rules() -> void:
 	check(Combat.direction_from_mouse(Vector2(30, 5), 2) == Combat.Dir.RIGHT, "mouse right is a right cut")
 	check(Combat.direction_from_mouse(Vector2(3, -40), 0) == Combat.Dir.UP, "mouse up is an overhead")
 	check(Combat.direction_from_mouse(Vector2(0, 1), 1) == Combat.Dir.RIGHT, "a still mouse keeps the last direction")
-	for a in 4:
-		for g in 4:
-			check(Combat.blocks(a, g, 0.2, 0.0) == (g == Combat.block_for(a)), "only the matching block works")
-	check(not Combat.blocks(0, 1, 0.01, 0.0), "a block needs time to come up")
-	check(not Combat.blocks(0, 1, 0.5, 2.5), "no blocking behind you")
+	check(Combat.guard_result(0.01, 0.0) == Combat.Guard.OPEN, "a block needs a moment to come up")
+	check(Combat.guard_result(0.12, 0.0) == Combat.Guard.PARRIED, "just in time is a perfect parry")
+	check(Combat.guard_result(0.35, 0.0) == Combat.Guard.BLOCKED, "a little early still blocks")
+	check(Combat.guard_result(1.00, 0.0) == Combat.Guard.STALE, "holding the guard up goes stale")
+	check(Combat.guard_result(0.12, 2.5) == Combat.Guard.OPEN, "no blocking behind you")
 	check(Combat.damage(1, 0.5, 4.0, false, 0.0) > Combat.damage(1, 0.5, 0.0, false, 0.0), "moving in hits harder")
 
 
@@ -37,16 +37,19 @@ func single_blows() -> void:
 	for d in 4:
 		var line := ""
 		for gap: float in [0.8, 1.1, 1.4, 1.6, 1.8, 2.3]:
-			for guard in [-1, Combat.block_for(d), (Combat.block_for(d) + 1) % 4]:
+			for guard in [-1, 0, 1]:   # none, in time, far too early
 				var b := Battle.new(1)
 				var a := b.add(0, 2, 0.5, Vector3.ZERO, 0.0, true)
 				var o := b.add(1, 0, 0.5, Vector3(0, 0, gap), PI, true)
 				b.player = a
-				if guard >= 0:
-					o.block(guard)
+				if guard == 1:
+					o.block(0)
+					o.t = 1.0
 				a.attack(d)
 				a.release()
 				for i in 70:
+					if guard == 0 and a.lands_in() < 0.16:
+						o.block(0)
 					b.step(1.0 / 60.0, Vector2.ZERO, a.yaw)
 					o.yaw = PI
 				var hurt := o.hp < 100.0
@@ -54,7 +57,7 @@ func single_blows() -> void:
 					line += "%s=%d " % [gap, int(100 - o.hp)]
 					check(hurt == (gap < 1.7) or gap in [1.6, 1.8], "%s reaches sensibly at %.1f m" % [Combat.DIR_NAMES[d], gap])
 				elif gap < 1.5:
-					check(hurt != (guard == Combat.block_for(d)), "%s against block %d at %.1f" % [Combat.DIR_NAMES[d], guard, gap])
+					check(hurt == (guard == 1), "%s against %s block at %.1f" % [Combat.DIR_NAMES[d], ["a timed", "a stale"][guard], gap])
 		print("  damage by distance, ", Combat.DIR_NAMES[d], ": ", line)
 
 

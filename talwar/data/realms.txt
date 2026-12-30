@@ -1,0 +1,18 @@
+# id|name|colour|power (strong, moderate, weak)|aggression 0-1|soldiers|capital|at war with, at the start|cause
+dara|Dara Shukoh|2f7d4f|strong|.6|hindustani|delhi|aurangzeb,murad,shuja|The Emperor's favourite, holding the court, the treasury and his father's sickroom door.
+aurangzeb|Aurangzeb|3f8f9a|strong|.95|turk|aurangabad|dara|The third son, with the army of the Deccan. He says he only wants to see his father.
+shuja|Shah Shuja|4c9ec9|moderate|.6|eastern|rajmahal|dara,ahom|The second son. Governor of Bengal for eighteen years, and already striking coins in his own name.
+murad|Murad Bakhsh|c4442c|moderate|.7|hindustani|ahmedabad|dara|The youngest son, crowned at Ahmedabad on the money he took out of Surat.
+mewar|Mewar|d4a12c|moderate|.5|rajput|udaipur||The Ranas of Udaipur. They bowed last and lowest, and they've been straightening up ever since.
+marwar|Marwar|d98236|moderate|.5|rajput|jodhpur|aurangzeb|The Rathores. Sworn to the old Emperor, and so to Dara, and not happy about either.
+amber|Amber|e0607a|moderate|.4|rajput|amber|shuja|The Kachhwahas. No house has served the Mughals longer, or been better paid for it.
+gond|Deogarh|5f7a35|weak|.3|forest|deogarh||Gond kings of the forest, who owe the Mughals eleven years of tribute and plan to go on owing it.
+maratha|the Marathas|f08a1c|moderate|.9|deccani|rajgad|bijapur|Shivaji Bhonsle has forty forts and an idea. The idea's called Swarajya, and it's catching.
+bijapur|Bijapur|3c5a9a|strong|.6|deccani|bijapur|maratha|A great kingdom with a boy on the throne and his mother behind it.
+golconda|Golconda|c99a3f|moderate|.3|deccani|golconda||Diamonds, debts and a Sultan who'd rather hear a song than an envoy.
+mysore|Mysore|8a5a9e|moderate|.5|southern|srirangapatna|madurai|The Wodeyars. Forty years ago it was a district. They've stopped mentioning that.
+madurai|Madurai|b56a2f|moderate|.4|southern|madurai|mysore|The Nayaks. The old king builds the way that other kings fight.
+calicut|Calicut|6fb39c|weak|.3|southern|calicut|firangi|The Zamorin's port. It's been fighting the Portuguese for a hundred and sixty years.
+firangi|the Portuguese|d8d2c0|weak|.4|firangi|goa|calicut|Golden Goa. The gold's coming off, and the Dutch are just outside.
+english|the English Company|b8b0d8|weak|.1|firangi|madras||Three dozen clerks, one fort and a chaplain. Nobody's worried about them.
+ahom|the Ahoms|7f6fc0|moderate|.6|eastern|garhgaon|shuja|Kings of the Brahmaputra. The Mughals have come upriver many times. The river sent them back.

@@ -1,0 +1,81 @@
+# id|name|realm|rank (ruler, great, zamindar)|city|age|community|faith|portrait or -|men|temper|wants|text
+dara|Dara Shukoh|dara|ruler|delhi|42|turks|M|dara|180|proud|learning|He's had fifty Upanishads put into Persian, and believes that all the religions meet in the middle. The jurists would like him to meet something else.
+aurangzeb|Aurangzeb|aurangzeb|ruler|aurangabad|39|turks|M|aurangzeb|170|cold|throne|He stitches caps to pay for his own funeral. He's never raised his voice, and nobody's ever asked him to repeat himself.
+shuja|Shah Shuja|shuja|ruler|rajmahal|41|turks|M|shuja|130|merry|throne|The best company of the four, and the best dancer. He's a good general, too, until about noon.
+murad|Murad Bakhsh|murad|ruler|ahmedabad|33|turks|M|murad|120|brave|battle|He fights in the front rank and thinks that's what a plan is. Aurangzeb writes to him every day, and calls him Emperor.
+rajsingh|Rana Raj Singh|mewar|ruler|udaipur|28|rajputs|H|ramsingh|90|proud|honour|Young, patient, and rebuilding a wall that he promised not to rebuild. When they ask, he says that it's a garden.
+jaswant|Maharaja Jaswant Singh|marwar|ruler|jodhpur|31|rajputs|H|jaswant|95|proud|honour|He writes philosophy and leads charges. His queen once shut the gates on him for coming home alive.
+jaisingh|Mirza Raja Jai Singh|amber|ruler|amber|46|rajputs|H|jaisingh|95|cold|land|He's served since he was ten. He knows what everyone in the empire will do next, including the people who don't.
+koksingh|Raja Kok Shah|gond|ruler|deogarh|47|forest|H|-|45|merry|peace|He pays his tribute in elephants, and picks which elephants. The last one sat on the governor's tent.
+shivaji|Shivaji Bhonsle|maratha|ruler|rajgad|28|marathas|H|shivaji|80|clever|land|He took his first fort at sixteen. He's never fought where he was expected, and he sends the prisoners' wives home with an escort.
+adilshah|Sultan Ali Adil Shah|bijapur|ruler|bijapur|20|sayyids|M|ghazi|130|merry|fame|Twenty years old, a poet, and just off a sickbed. The envoys talk to him, and they look at the curtain behind him.
+qutbshah|Sultan Abdullah Qutb Shah|golconda|ruler|golconda|44|sayyids|M|daulat|90|craven|gold|He's bought peace four times. He says it's cheaper than war, and he's done the sums.
+kanthirava|Kanthirava Narasaraja Wodeyar|mysore|ruler|srirangapatna|43|artisans|H|jagannath|85|brave|battle|He once went to Trichy in disguise and killed a champion who'd been boasting. Then he gave the sword to the temple and went home.
+tirumala|Tirumala Nayak|madurai|ruler|madurai|74|artisans|H|-|80|proud|fame|He's seventy-four and has lost most of his wars and none of his buildings. He's asked the masons to work at night.
+zamorin|the Zamorin|calicut|ruler|calicut|50|artisans|H|vishwanath|45|cold|peace|The Lord of the Sea. He's forgotten no insult since 1498, and he can give you the date of each.
+govgoa|Governor Francisco de Melo|firangi|ruler|goa|55|firangis|X|portuguese|45|proud|gold|He writes to Lisbon for ships. Lisbon writes back about the weather.
+agent|Agent Greenhill|english|ruler|madras|45|firangis|X|-|25|craven|gold|He sells cloth, and marries people, and is the government. He says that the Company has no interest in land, and he's just asking.
+jayadhwaj|Swargadeo Jayadhwaj Singha|ahom|ruler|garhgaon|40|forest|H|ahom|90|brave|land|The Lord of Heaven, on the river side. He's heard that the Mughal princes are busy with one another, and he's counting boats.
+mirjumla|Mir Jumla|aurangzeb|great|aurangabad|66|turks|M|mirjumla|80|clever|gold|He came to Golconda as a diamond clerk and left it with an army. He counts his stones by the sack.
+shaista|Shaista Khan|aurangzeb|great|burhanpur|57|turks|M|shaista|65|proud|fame|The princes' uncle. He'll tell you about the Taj, which is his sister's tomb, and then about his own garden, which is better.
+jafar|Jafar Khan|dara|great|delhi|52|turks|M|jafar|55|merry|gold|He's married to the Empress's sister, and he's kept out of every quarrel since. It's taken all of his talent.
+qilich|Qilich Khan Bahadur|aurangzeb|great|burhanpur|48|turks|M|qilich|60|brave|battle|A Turani from Samarkand who went to Mecca and came back to a war. He thinks that it's a sign.
+raghunath|Raja Raghunath|dara|great|delhi|49|kayasths|H|raghunath|35|clever|justice|He runs the empire's revenue. Four princes want the throne, and all of them will want to know where he keeps the books.
+bahadur|Bahadur Khan Rohilla|dara|great|lahore|45|afghans|M|bahadur|60|brave|battle|He rides with a tiger skin over his shoulder. It was a very annoyed tiger, he says, and he quite sees its point.
+mahabat|Lahrasp Mahabat Khan|dara|great|kabul|50|afghans|M|nizam|65|cold|honour|His father once kidnapped an emperor. He's spent thirty years being careful in public.
+allahwardi|Allah Wardi Khan|shuja|great|rajmahal|55|turks|M|amin|55|clever|land|He advises Shuja. He's also drafted a very good letter to Aurangzeb, and hasn't sent it.
+diler|Diler Khan Daudzai|dara|great|agra|40|afghans|M|-|60|brave|gold|He can bend a horseshoe, and he does it when he's bored, which is during councils.
+ramsingh|Kunwar Ram Singh|amber|great|amber|23|rajputs|H|-|40|honest|honour|Jai Singh's son. He says what he thinks, and his father follows him round the court explaining what he meant.
+durgadas|Asakaran Rathore|marwar|great|jodhpur|45|rajputs|H|-|45|honest|honour|He has a farm, a sword and a young son called Durgadas, who's just hit a royal camel-man for trampling the crops.
+jhala|Rawat Jhala Bhan|mewar|great|udaipur|50|rajputs|H|-|40|brave|honour|A Jhala died in a Rana's place at Haldighati. The family's carried the Rana's umbrella since. They'd do it again.
+afzal|Afzal Khan|bijapur|great|bijapur|50|afghans|M|-|75|cruel|battle|Seven feet tall, people say. He's promised the court that he'll bring Shivaji back without getting off his horse.
+shahaji|Shahaji Bhonsle|bijapur|great|bijapur|58|marathas|H|zamindar|60|clever|land|He serves Bijapur, and his son's at war with it. He writes to both of them, and he's very sorry about it.
+netaji|Netaji Palkar|maratha|great|rajgad|38|marathas|H|e_kandy|45|brave|battle|He commands Shivaji's horsemen. He's usually somewhere behind you.
+madanna|Madanna Pant|golconda|great|golconda|38|brahmins|H|ratnakar|35|clever|office|A clerk with a perfect hand. He's reading the Sultan's letters to him, and in a few years he'll be writing them.
+neknam|Neknam Khan|golconda|great|golconda|50|sayyids|M|asad|45|honest|honour|A general in a court of accountants. He's asked for powder every month since 1656.
+dalavay|Dalavay Hamparajaiah|mysore|great|srirangapatna|44|artisans|H|-|45|brave|battle|He keeps a tally of noses from the last war with Madurai. He's not proud of it, but he's kept it.
+setupati|Raghunatha Setupati|madurai|great|madurai|40|artisans|H|-|45|proud|honour|He guards the bridge that Rama built. He'll take pilgrims over for nothing, and armies for a great deal.
+borphukan|Baduli Phukan|ahom|great|garhgaon|46|forest|H|-|50|proud|land|He keeps four hundred war boats on the river, and knows each of the oarsmen by his cough.
+rohtaszam|Babu Kunwar Dhir Singh|shuja|zamindar|patna|52|rajputs|H|-|22|proud|land|An Ujjainiya of Bhojpur. He hires out ten thousand spearmen, and never the same ten thousand to the same man twice.
+darbhanga|Mahesh Thakur's grandson, Raja Shubhankar|shuja|zamindar|patna|48|brahmins|H|-|15|clever|learning|He holds an estate that an emperor gave to his family for winning an argument.
+kharagpur|Raja Bahroz of Kharagpur|shuja|zamindar|patna|42|sayyids|M|-|18|brave|honour|His family changed its faith, and kept its hills. He says that the hills were the important part.
+bhushana|Raja Satrajit's heir, Mukunda Ray|shuja|zamindar|dhaka|39|kayasths|H|-|18|clever|land|The land here moves every monsoon. He's in court with a river.
+sylhet|Champa's father, Raja Barua|shuja|zamindar|dhaka|51|forest|H|-|14|merry|peace|He owns eleven hills and the view from each of them.
+bardhaman|Babu Abu Ray|shuja|zamindar|rajmahal|45|khatris|H|chandarbhan|15|clever|gold|A Punjabi banker's grandson. He fed a Mughal army in a hungry year, and they gave him a district to say thank you.
+bishnupur|Raja Raghunath Malla|shuja|zamindar|rajmahal|44|forest|H|-|20|honest|fame|He builds temples out of baked clay, because there's no stone. Every brick has a story on it, and he checks them.
+khurda|Gajapati Mukunda Deva|shuja|zamindar|cuttack|40|brahmins|H|kavindra|22|proud|honour|He owns very little, and he's the first servant of Jagannath. Kings with ten times his land get off their horses.
+mayurbhanj|Raja Krishna Bhanj|shuja|zamindar|cuttack|38|forest|H|-|20|brave|land|He's been buying gunpowder since he heard that the old Emperor was ill. He says that it's for a wedding.
+sinsini|Chaudhuri Bhagwant Dalal|dara|zamindar|agra|50|jats|H|-|18|honest|justice|A Jat headman near Mathura. The last collector left his village on foot, without the tax and without his trousers.
+bhadawar|Raja Badan Singh Bhadauria|dara|zamindar|agra|46|rajputs|H|-|20|brave|honour|His ravines run down to the Chambal. A whole army got lost in them once, and he charged it for the guide.
+mewat|Rao Firoz Mewati|dara|zamindar|delhi|43|jats|M|-|16|merry|gold|The Meos keep both sets of festivals. He says that it's the only sensible arrangement.
+katehr|Raja Kirat Singh Katehriya|dara|zamindar|delhi|41|rajputs|H|-|17|proud|land|He's lost three villages to Afghan settlers and four to their lawyers.
+arrah|Chaudhuri Ram Narayan|shuja|zamindar|patna|55|kayasths|H|steward|12|clever|gold|He's never been wrong about a harvest, and nobody's ever caught him being right about one either.
+kahlur|Raja Dip Chand of Kahlur|dara|zamindar|lahore|28|rajputs|H|-|16|honest|peace|A hill raja, with seven temples and one road. He's thinking about the road.
+kartarpur|Bhai Bidhi Chand's nephew, Lal Singh|dara|zamindar|lahore|39|jats|S|-|14|honest|justice|A Sikh horse-trader. He bargains hard all day, and gives it away in the evening.
+sial|Mehr Ghazi Sial|dara|zamindar|multan|49|jats|M|-|16|proud|honour|He holds the bend of the Chenab where Heer drowned herself, or was poisoned. He'd rather not discuss it.
+langah|Mir Dost Ali Baluch|dara|zamindar|multan|44|herders|M|-|18|brave|battle|He takes a toll from each caravan, and he guards it, and it's never clear which of these you've paid for.
+rajauri|Raja Inayatullah of Rajauri|dara|zamindar|srinagar|50|rajputs|M|-|14|clever|peace|The Emperor's own daughter-in-law comes from this house. He keeps the pass, and he keeps the letter.
+kaul|Pandit Mahadev Kaul|dara|zamindar|srinagar|53|brahmins|H|-|8|honest|learning|He's got eleven villages and nine thousand books, and he's worried about the damp in only one of them.
+khattak|Khushal Khan Khattak|dara|zamindar|kabul|45|afghans|M|salih|24|brave|fame|A chief with fifty sons and two thousand poems. He'll recite either list.
+hazara|Mir Yazdan Bakhsh|dara|zamindar|kabul|47|turks|M|-|15|cold|peace|He holds the high valleys, with a hawk and two hundred archers. The snow does the rest.
+kishangarh|Raja Roop Singh of Kishangarh|dara|zamindar|amber|40|rajputs|H|-|18|brave|honour|A small kingdom with a lake and a very good painter. He's sworn to die in front of Dara's elephant, and he'll do it.
+bundi|Rao Chhatrasal Hada|dara|zamindar|udaipur|55|rajputs|H|-|24|brave|battle|He's fought in fifty-two battles. He's having a saffron robe made for the next.
+bundela|Raja Champat Rai Bundela|aurangzeb|zamindar|agra|52|rajputs|H|-|22|clever|land|Bandit, general, bandit. He knows a ford on the Chambal that isn't on any map, and he's looking for a prince who'd like to see it.
+nagaur|Rao Rai Singh Rathore|aurangzeb|zamindar|jodhpur|34|rajputs|H|-|18|proud|land|His father was killed in the Emperor's own hall over an insult. He's been offered Jodhpur, if a certain person wins.
+sirohi|Rao Akhairaj Deora|marwar|zamindar|jodhpur|42|rajputs|H|-|14|proud|honour|His blades are the best in India. A Sirohi sword bends round a man's waist, and he'll show you on yours.
+idar|Rao Punja of Idar|murad|zamindar|ahmedabad|40|rajputs|H|-|14|honest|peace|He's lost his fort six times. He knows where all the tunnels are now, and the Mughals still don't.
+patan|Rawal Karan Solanki|murad|zamindar|ahmedabad|47|rajputs|H|-|14|merry|home|There are thirty people in his house, and one quiet room. There's a queue for it.
+shantidas|Nagarsheth Shantidas Jhaveri|murad|zamindar|ahmedabad|69|khatris|J|banker|10|clever|gold|The banker of Ahmedabad. Prince Murad's borrowed five lakhs from him, without asking him first.
+virji|Virji Vora|murad|zamindar|surat|68|khatris|J|-|10|cold|gold|The English call him the richest merchant in the world. He's never told them they're wrong, or lent to them at under twelve per cent.
+baglan|Raja Bairam of Baglan|aurangzeb|zamindar|surat|41|rajputs|H|-|14|craven|peace|Aurangzeb took his father's nine forts. He's kept a list of what was in them.
+chandrapur|Raja Babaji Ballal Shah|gond|zamindar|deogarh|45|forest|H|-|18|honest|peace|There's coal, iron and tiger under his trees. He's told people about the tiger.
+more|Chandrarao More's cousin, Prataprao|bijapur|zamindar|rajgad|36|marathas|H|-|18|proud|honour|Shivaji took Javli from his family two years ago. He dreams about the staircase.
+ghorpade|Baji Ghorpade of Mudhol|bijapur|zamindar|bijapur|47|marathas|H|-|20|cruel|land|He arrested Shahaji Bhonsle in his bed, ten years back. He sleeps badly himself now.
+jadhav|Lakhuji Jadhav's grandson, Pilaji|aurangzeb|zamindar|aurangabad|44|marathas|H|-|16|brave|battle|Shivaji's mother comes from this house. They fight for the Mughals. The weddings are very quiet.
+siddi|Siddi Fateh Khan of Janjira|bijapur|zamindar|goa|42|firangis|M|-|20|brave|honour|An African admiral, on an island fort that's never been taken. He's got a gun there as long as a river boat.
+keladi|Shivappa Nayaka of Keladi|mysore|zamindar|goa|50|artisans|H|-|22|honest|justice|He's had every field measured, and taxed by what it really grows. People keep coming to stare at the system.
+kolathiri|Kolathiri Rama Varma|calicut|zamindar|calicut|46|artisans|H|-|14|proud|gold|He grows the best pepper in the world, and four nations have promised to protect him from the other three.
+gingee|Krishnappa Nayaka's heir, Varadappa|madurai|zamindar|madras|37|artisans|H|-|14|craven|home|Bijapur has his fort, with its three hills and its granary. He's got the granary key.
+tanjore|Vijayaraghava Nayak|madurai|zamindar|madurai|48|brahmins|H|pandit|20|merry|learning|He writes plays, and acts in them. His ministers have learnt to bring him the war news between scenes.
+koch|Pran Narayan of Koch Bihar|ahom|zamindar|garhgaon|42|forest|H|-|22|clever|land|He pays tribute to the Mughals when they're looking.
+manipur|Prince Khunjaoba's brother, Paikhomba|ahom|zamindar|garhgaon|32|forest|H|-|16|brave|battle|They invented a game here with ponies and a bamboo ball. He plays it as if there were a kingdom on it.
