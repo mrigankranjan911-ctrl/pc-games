@@ -2397,3 +2397,254 @@
 > [kind] I will get the water. | Then I will make it. The pot is yours to carry. | love 4
 > [tease] You stole the blankets. | They were cold. You were asleep. I made a practical choice. | love 3
 > [honest] I am glad we stayed together. | So am I. Now drink before it gets worse. | love 5
+
+@ moti trouble2 needs like 50
+: The road ahead is blocked by a cart with one wheel and three owners.
+> Pay the carter to mend it. | The wheel turns; each owner claims he paid first. | like 2
+> [hard] Move it off the road. | It rolls into a ditch. The owners agree on whose fault that is. | like -1
+
+@ manucci trouble2 needs like 50
+: A child says a tax rider took the family mule and left a receipt.
+> Find the rider and return the mule. | The receipt is real. The order is not. | like 4, deed justice 1
+> [coin] Pay the family for the loss. | They take the money and keep the receipt. | like 1
+
+@ bernier trouble2 needs like 50
+: A bridge guard has not been paid and has started charging both directions.
+> Pay the guard and review the toll. | The bridge opens. The ledger does not balance. | like 3
+> [hard] Remove him now. | The next guard asks about wages before the keys. | like -1
+
+@ english trouble2 needs like 50
+: The grain sacks are wet. The quartermaster says the rain is to blame.
+> Dry them and cut today's ration. | The men grumble, then eat something edible tomorrow. | like 2
+> [coin] Buy fresh grain in town. | It costs more than the sacks and tastes better. | like 1
+
+@ barha trouble2 needs like 50
+: A messenger has lost his horse and refuses to hand over the letter.
+> Give him a mount and water. | He rides on. The letter stays sealed. | like 3
+> [hard] Take the letter. | He yields it, then asks for his horse by name. | like -2
+
+@ guard trouble2 needs like 50
+: Two soldiers claim the same pair of boots.
+> Give the boots to the man whose name is inside. | The other man admits he wrote the name there. | like 2
+> [coin] Pay for another pair. | Both men walk away in new boots and old suspicion. | like 1
+
+@ haidar trouble2 needs like 50
+: A village asks for help guarding its harvest from your own passing troops.
+> Post a watch and forbid foraging. | The crop stands. Your cook complains about lentils. | like 4, deed justice 1
+> [leave] Keep the column moving. | Nobody blocks the road. Nobody waves goodbye. | like -2
+
+@ bhairav trouble2 needs like 50
+: The camp physician wants clean water. The cooks want it for the stew.
+> Boil water for the sick first. | Supper is late; fewer men are feverish. | like 3
+> [coin] Buy water from the well keeper. | He sells it twice and smiles once. | like 1
+
+@ qaravul trouble2 needs like 50
+: A horse has gone lame beside a steep pass.
+> Unload it and walk the packs up. | The column slows. The horse keeps its leg. | like 3
+> [hard] Leave it with the guide. | He takes the reins and says nothing about the feed. | like -2
+
+@ e_uzbek trouble2 needs like 50
+: A clerk says the garrison roll includes men who died last winter.
+> Check the names before paying. | The dead stop drawing wages. Their families ask for the arrears. | like 4, deed justice 1
+> [coin] Pay the whole roll. | The captain thanks you. The clerk keeps a copy. | like -1
+
+@ e_ottoman trouble2 needs like 50
+: The road ahead is blocked by a cart with one wheel and three owners.
+> Pay the carter to mend it. | The wheel turns; each owner claims he paid first. | like 2
+> [hard] Move it off the road. | It rolls into a ditch. The owners agree on whose fault that is. | like -1
+
+@ e_persia trouble2 needs like 50
+: A child says a tax rider took the family mule and left a receipt.
+> Find the rider and return the mule. | The receipt is real. The order is not. | like 4, deed justice 1
+> [coin] Pay the family for the loss. | They take the money and keep the receipt. | like 1
+
+@ e_china trouble2 needs like 50
+: A bridge guard has not been paid and has started charging both directions.
+> Pay the guard and review the toll. | The bridge opens. The ledger does not balance. | like 3
+> [hard] Remove him now. | The next guard asks about wages before the keys. | like -1
+
+@ e_ava trouble2 needs like 50
+: The grain sacks are wet. The quartermaster says the rain is to blame.
+> Dry them and cut today's ration. | The men grumble, then eat something edible tomorrow. | like 2
+> [coin] Buy fresh grain in town. | It costs more than the sacks and tastes better. | like 1
+
+@ e_siam trouble2 needs like 50
+: A messenger has lost his horse and refuses to hand over the letter.
+> Give him a mount and water. | He rides on. The letter stays sealed. | like 3
+> [hard] Take the letter. | He yields it, then asks for his horse by name. | like -2
+
+@ e_aceh trouble2 needs like 50
+: Two soldiers claim the same pair of boots.
+> Give the boots to the man whose name is inside. | The other man admits he wrote the name there. | like 2
+> [coin] Pay for another pair. | Both men walk away in new boots and old suspicion. | like 1
+
+@ rival trouble2 needs like 50
+: A village asks for help guarding its harvest from your own passing troops.
+> Post a watch and forbid foraging. | The crop stands. Your cook complains about lentils. | like 4, deed justice 1
+> [leave] Keep the column moving. | Nobody blocks the road. Nobody waves goodbye. | like -2
+
+@ farid trouble2 needs like 50
+: The camp physician wants clean water. The cooks want it for the stew.
+> Boil water for the sick first. | Supper is late; fewer men are feverish. | like 3
+> [coin] Buy water from the well keeper. | He sells it twice and smiles once. | like 1
+
+@ hakimbeg trouble2 needs like 50
+: A horse has gone lame beside a steep pass.
+> Unload it and walk the packs up. | The column slows. The horse keeps its leg. | like 3
+> [hard] Leave it with the guide. | He takes the reins and says nothing about the feed. | like -2
+
+@ harinath trouble2 needs like 50
+: A clerk says the garrison roll includes men who died last winter.
+> Check the names before paying. | The dead stop drawing wages. Their families ask for the arrears. | like 4, deed justice 1
+> [coin] Pay the whole roll. | The captain thanks you. The clerk keeps a copy. | like -1
+
+@ ilyas trouble2 needs like 50
+: The road ahead is blocked by a cart with one wheel and three owners.
+> Pay the carter to mend it. | The wheel turns; each owner claims he paid first. | like 2
+> [hard] Move it off the road. | It rolls into a ditch. The owners agree on whose fault that is. | like -1
+
+@ itibar trouble2 needs like 50
+: A child says a tax rider took the family mule and left a receipt.
+> Find the rider and return the mule. | The receipt is real. The order is not. | like 4, deed justice 1
+> [coin] Pay the family for the loss. | They take the money and keep the receipt. | like 1
+
+@ kishandas trouble2 needs like 50
+: A bridge guard has not been paid and has started charging both directions.
+> Pay the guard and review the toll. | The bridge opens. The ledger does not balance. | like 3
+> [hard] Remove him now. | The next guard asks about wages before the keys. | like -1
+
+@ lalkhan trouble2 needs like 50
+: The grain sacks are wet. The quartermaster says the rain is to blame.
+> Dry them and cut today's ration. | The men grumble, then eat something edible tomorrow. | like 2
+> [coin] Buy fresh grain in town. | It costs more than the sacks and tastes better. | like 1
+
+@ mubarak trouble2 needs like 50
+: A messenger has lost his horse and refuses to hand over the letter.
+> Give him a mount and water. | He rides on. The letter stays sealed. | like 3
+> [hard] Take the letter. | He yields it, then asks for his horse by name. | like -2
+
+@ bakhtawar trouble2 needs like 50
+: Two soldiers claim the same pair of boots.
+> Give the boots to the man whose name is inside. | The other man admits he wrote the name there. | like 2
+> [coin] Pay for another pair. | Both men walk away in new boots and old suspicion. | like 1
+
+@ clerk trouble2 needs like 50
+: A village asks for help guarding its harvest from your own passing troops.
+> Post a watch and forbid foraging. | The crop stands. Your cook complains about lentils. | like 4, deed justice 1
+> [leave] Keep the column moving. | Nobody blocks the road. Nobody waves goodbye. | like -2
+
+@ saint trouble2 needs like 50
+: The camp physician wants clean water. The cooks want it for the stew.
+> Boil water for the sick first. | Supper is late; fewer men are feverish. | like 3
+> [coin] Buy water from the well keeper. | He sells it twice and smiles once. | like 1
+
+@ sukhlal trouble2 needs like 50
+: A horse has gone lame beside a steep pass.
+> Unload it and walk the packs up. | The column slows. The horse keeps its leg. | like 3
+> [hard] Leave it with the guide. | He takes the reins and says nothing about the feed. | like -2
+
+@ taqarrub trouble2 needs like 50
+: A clerk says the garrison roll includes men who died last winter.
+> Check the names before paying. | The dead stop drawing wages. Their families ask for the arrears. | like 4, deed justice 1
+> [coin] Pay the whole roll. | The captain thanks you. The clerk keeps a copy. | like -1
+
+@ yasaman trouble2 needs like 50
+: The road ahead is blocked by a cart with one wheel and three owners.
+> Pay the carter to mend it. | The wheel turns; each owner claims he paid first. | like 2
+> [hard] Move it off the road. | It rolls into a ditch. The owners agree on whose fault that is. | like -1
+
+@ meghna trouble2 needs like 50
+: A child says a tax rider took the family mule and left a receipt.
+> Find the rider and return the mule. | The receipt is real. The order is not. | like 4, deed justice 1
+> [coin] Pay the family for the loss. | They take the money and keep the receipt. | like 1
+
+@ juliana trouble2 needs like 50
+: A bridge guard has not been paid and has started charging both directions.
+> Pay the guard and review the toll. | The bridge opens. The ledger does not balance. | like 3
+> [hard] Remove him now. | The next guard asks about wages before the keys. | like -1
+
+@ ganga trouble2 needs like 50
+: The grain sacks are wet. The quartermaster says the rain is to blame.
+> Dry them and cut today's ration. | The men grumble, then eat something edible tomorrow. | like 2
+> [coin] Buy fresh grain in town. | It costs more than the sacks and tastes better. | like 1
+
+@ jamuna trouble2 needs like 50
+: A messenger has lost his horse and refuses to hand over the letter.
+> Give him a mount and water. | He rides on. The letter stays sealed. | like 3
+> [hard] Take the letter. | He yields it, then asks for his horse by name. | like -2
+
+@ ayla trouble2 needs like 50
+: Two soldiers claim the same pair of boots.
+> Give the boots to the man whose name is inside. | The other man admits he wrote the name there. | like 2
+> [coin] Pay for another pair. | Both men walk away in new boots and old suspicion. | like 1
+
+@ leyla trouble2 needs like 50
+: A village asks for help guarding its harvest from your own passing troops.
+> Post a watch and forbid foraging. | The crop stands. Your cook complains about lentils. | like 4, deed justice 1
+> [leave] Keep the column moving. | Nobody blocks the road. Nobody waves goodbye. | like -2
+
+@ gupse trouble2 needs like 50
+: The camp physician wants clean water. The cooks want it for the stew.
+> Boil water for the sick first. | Supper is late; fewer men are feverish. | like 3
+> [coin] Buy water from the well keeper. | He sells it twice and smiles once. | like 1
+
+@ gulnaz trouble2 needs like 50
+: A horse has gone lame beside a steep pass.
+> Unload it and walk the packs up. | The column slows. The horse keeps its leg. | like 3
+> [hard] Leave it with the guide. | He takes the reins and says nothing about the feed. | like -2
+
+@ zheng_lan trouble2 needs like 50
+: A clerk says the garrison roll includes men who died last winter.
+> Check the names before paying. | The dead stop drawing wages. Their families ask for the arrears. | like 4, deed justice 1
+> [coin] Pay the whole roll. | The captain thanks you. The clerk keeps a copy. | like -1
+
+@ tewabech trouble2 needs like 50
+: The road ahead is blocked by a cart with one wheel and three owners.
+> Pay the carter to mend it. | The wheel turns; each owner claims he paid first. | like 2
+> [hard] Move it off the road. | It rolls into a ditch. The owners agree on whose fault that is. | like -1
+
+@ cornelia trouble2 needs like 50
+: A child says a tax rider took the family mule and left a receipt.
+> Find the rider and return the mule. | The receipt is real. The order is not. | like 4, deed justice 1
+> [coin] Pay the family for the loss. | They take the money and keep the receipt. | like 1
+
+@ khurshid trouble2 needs like 50
+: A bridge guard has not been paid and has started charging both directions.
+> Pay the guard and review the toll. | The bridge opens. The ledger does not balance. | like 3
+> [hard] Remove him now. | The next guard asks about wages before the keys. | like -1
+
+@ samudra trouble2 needs like 50
+: The grain sacks are wet. The quartermaster says the rain is to blame.
+> Dry them and cut today's ration. | The men grumble, then eat something edible tomorrow. | like 2
+> [coin] Buy fresh grain in town. | It costs more than the sacks and tastes better. | like 1
+
+@ ponni trouble2 needs like 50
+: A messenger has lost his horse and refuses to hand over the letter.
+> Give him a mount and water. | He rides on. The letter stays sealed. | like 3
+> [hard] Take the letter. | He yields it, then asks for his horse by name. | like -2
+
+@ tulsi trouble2 needs like 50
+: Two soldiers claim the same pair of boots.
+> Give the boots to the man whose name is inside. | The other man admits he wrote the name there. | like 2
+> [coin] Pay for another pair. | Both men walk away in new boots and old suspicion. | like 1
+
+@ bijli trouble2 needs like 50
+: A village asks for help guarding its harvest from your own passing troops.
+> Post a watch and forbid foraging. | The crop stands. Your cook complains about lentils. | like 4, deed justice 1
+> [leave] Keep the column moving. | Nobody blocks the road. Nobody waves goodbye. | like -2
+
+@ revati trouble2 needs like 50
+: The camp physician wants clean water. The cooks want it for the stew.
+> Boil water for the sick first. | Supper is late; fewer men are feverish. | like 3
+> [coin] Buy water from the well keeper. | He sells it twice and smiles once. | like 1
+
+@ ketaki trouble2 needs like 50
+: A horse has gone lame beside a steep pass.
+> Unload it and walk the packs up. | The column slows. The horse keeps its leg. | like 3
+> [hard] Leave it with the guide. | He takes the reins and says nothing about the feed. | like -2
+
+@ rampyari trouble2 needs like 50
+: A clerk says the garrison roll includes men who died last winter.
+> Check the names before paying. | The dead stop drawing wages. Their families ask for the arrears. | like 4, deed justice 1
+> [coin] Pay the whole roll. | The captain thanks you. The clerk keeps a copy. | like -1
+
