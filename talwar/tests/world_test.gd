@@ -29,7 +29,7 @@ func _init() -> void:
 			for p in World.route(from, World.data.cities[b].at):
 				check((p as Vector2).is_finite(), "routes are finite")
 	var only := OS.get_cmdline_user_args()
-	for part: String in ["years", "trade", "marriage", "saving", "talking"]:
+	for part: String in ["years", "trade", "marriage", "saving", "talking", "sieges", "ruling"]:
 		if only.is_empty() or part in only:
 			call(part)
 	print("WORLD TESTS FAILED: %d" % failures if failures else "ALL WORLD TESTS PASSED")
@@ -179,3 +179,80 @@ func talking() -> void:
 			check(w.promise_met(q, "delhi" if q.kind == "city" else "najafgarh"), n + " can be kept")
 			check(w.promise_kept(q) != "", n + " ends in words")
 	check(w.s.quests.is_empty(), "no promises left over")
+
+
+## Sitting outside a city: the works get done, hunger tells, and it ends.
+func sieges() -> void:
+	var ends := {}
+	for sd in 12:
+		var w := World.new()
+		w.begin(hero(), sd + 20)
+		w.s.money = 5000
+		w.add_men("rajput", 2, 60)
+		w.s.goods.grain = 60
+		var id: String = ["agra", "delhi", "multan"][sd % 3]
+		w.s.at = id
+		w.s.pos = World.data.cities[id].at
+		w.s.camp_at = {city = id, days = 0, ready = [], work = "ram", left = w.work_days("ram")}
+		var full: int = w.s.cities[id].garrison
+		var before := w.storm_power(id, w.best_way())
+		var said := {}
+		for d in 45:
+			var n := w.siege_day(id)
+			said[n] = said.get(n, 0) + 1
+			if n == "ram":
+				w.s.camp_at.work = "mine"
+				w.s.camp_at.left = w.work_days("mine")
+			if n == "yield":
+				break
+		check(said.has("ram") and said.has("mine"), "the works get finished")
+		check(w.s.cities[id].garrison < full, "hunger thins the wall")
+		check(w.storm_power(id, w.best_way()) < before * 0.7, "waiting and digging helps")
+		ends["yield" if said.has("yield") else "stands"] = ends.get("yield" if said.has("yield") else "stands", 0) + 1
+	print("  after 45 days: ", ends)
+
+
+## A good king keeps his crown and a bad one doesn't.
+func ruling() -> void:
+	check(World.data.petitions.size() >= 12, "there are petitions")
+	for kind_ in ["kind", "middling", "hard"]:
+		var good_: bool = kind_ == "kind"
+		var kept := 0
+		var plots := 0
+		var ends: Array = []
+		for sd in 4:
+			var w := World.new()
+			w.begin(hero(), sd + 40)
+			w.s.renown = 300.0
+			w.add_men("rajput", 2, 50)
+			w.found("Test", "delhi")
+			for c in ["agra", "multan", "lahore", "srinagar", "kabul"]:
+				w.take_city(c, "mine")
+			for id in w.s.lords:
+				if w.s.lords[id].realm == "dara":
+					w.s.lords[id].realm = "mine"
+			if good_:
+				w.s.reign.laws = {tax = 0, faith = 0, posts = 0, tolls = 0, army = 0}
+			elif kind_ == "hard":
+				w.s.reign.laws = {tax = 2, faith = 2, posts = 1, tolls = 1, army = 1}
+			for d in 700:
+				w.step(1.0)
+				w.s.money = maxi(w.s.money, 300)
+				if w.s.own == "":
+					break
+				for n in w.news.duplicate():
+					if n.kind == "reign" and n.what == "plot" and not w.s.reign.plot.is_empty():
+						plots += 1
+						Reign.plot_ends(w)
+				w.news.clear()
+				if good_ and d % 10 == 0 and w.s.reign.waiting > 0:
+					w.s.reign.waiting -= 1
+					Reign.add(w, 2.0)
+			var held := Reign.mine(w).size() if w.s.own != "" else 0
+			kept += held
+			ends.append("%d cities, standing %d" % [held, int(w.s.reign.standing) if w.s.own != "" else 0])
+		print("  %s laws, two years: %s, %d plots" % [kind_, ends, plots])
+		if good_:
+			check(kept >= 14, "a decent king can hold most of it (%d of 24)" % kept)
+		elif kind_ == "hard":
+			check(kept <= 14, "a hated one can't (%d of 24)" % kept)

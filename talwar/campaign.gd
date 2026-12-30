@@ -143,7 +143,7 @@ func _digest() -> void:
 		var n: Dictionary = w.news.pop_front()
 		match n.kind:
 			"news": say(n.text, n.get("big", false))
-			"arrive", "event", "captive", "left": queue.append(n)
+			"arrive", "event", "captive", "left", "reign": queue.append(n)
 	if not open and not queue.is_empty():
 		var n: Dictionary = queue.pop_front()
 		match n.kind:
@@ -155,6 +155,7 @@ func _digest() -> void:
 					village(n.at)
 			"event": event(n.event)
 			"captive": captive(n.id)
+			"reign": ReignPages.told(self, n.what)
 			"left":
 				var c: Dictionary = World.data.comps[n.id]
 				var box := _page(c.name, _face(c), "%s has packed, and is standing by the road.\n\n\"%s\"" % [c.name, w.voice(n.id, "farewell") if w.voice(n.id, "farewell") != "" else "I said that I'd ride with you. I didn't say that I'd watch."])
@@ -470,6 +471,10 @@ func _city_menu(id: String) -> void:
 		_digest_quiet()
 		w.s.hp = 100.0
 		_city_home(id))
+	if home:
+		var k := _flow(box)
+		_act(k, "Hold court: %d waiting" % w.s.reign.waiting, ReignPages.court.bind(self))
+		_act(k, "Rule", ReignPages.rule.bind(self), "Laws, governors and other kings")
 	if id == "delhi" and home or w.s.emperor and home:
 		_act(box, "The Peacock Throne", _throne)
 	if street:
@@ -751,6 +756,12 @@ func lord(id: String, back: Callable) -> void:
 	for q in w.s.quests.duplicate():
 		if q.get("lord", "") == id and q.get("done", false):
 			_act(box, "It's done: %s" % q.text, _paid.bind(q, back))
+	if w.s.own != "" and l.rank != "ruler" and st.realm != "mine" and st.held == "":
+		_act(box, "Leave him, and come over to me: %d in 100" % Reign.turn_odds(w, id), func():
+			st.visit = w.s.day
+			var ok := Reign.turn(w, id)
+			_digest_quiet()
+			_tell(l.name, _face(l), "He looks at the door, and then he shuts it. \"I've been waiting for somebody to ask,\" he says." if ok else "\"I didn't hear that,\" he says, loudly, for the benefit of the curtain.", back), "Better if he likes you and people think you'll last", free and Reign.turn_odds(w, id) > 0)
 	if l.rank == "ruler":
 		var realm: String = st.realm
 		if w.s.own == "" and w.s.serve != realm:
@@ -1608,6 +1619,8 @@ func _kingdoms() -> void:
 		if id != "mine":
 			_note(t, World.data.realms[id].text)
 		_note(t, "Holds %s.%s%s" % [", ".join(held), " At war with %s." % ", ".join(foes) if not foes.is_empty() else "", " Thinks %s of you." % _rel_text(w.s.realms[id].rel) if id != "mine" else ""], Kit.CREAM)
+	if w.s.own != "":
+		_act(box, "Rule your kingdom", ReignPages.rule.bind(self))
 	_act(box, "Close", _back_home)
 
 
@@ -1662,10 +1675,8 @@ func _throne() -> void:
 		ready = ready and n[1]
 		_note(box, ("Done: " if n[1] else "Still to do: ") + n[0], Kit.GREEN if n[1] else Kit.DIM)
 	_act(box, "Sit down", func():
-		w.s.emperor = true
-		w.add_renown(500)
+		Reign.crown(w)
 		app.sound("fanfare")
-		w.tell("Your name's been read from every pulpit in Hindustan. You're the Emperor.", true)
 		_digest_quiet()
 		_tell("Emperor", _scene("crowning"), "They read your name out, and they put it on the coins, and the drums go on until it's dark. An old man near the back says that he remembers you, from when you had six men and somebody else's horse.\n\nNow you've only got to keep it.", _city_home.bind("delhi")), "", ready)
 	_act(box, "Not yet", _city_home.bind(w.s.at))

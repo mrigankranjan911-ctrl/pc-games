@@ -1,0 +1,61 @@
+# People who come to a ruler's court. Same shape as events.txt. Effects can also be "standing N".
+@ canal court
+: Two villages share one canal. The upper one takes the water by day, and the lower one takes it by night with sticks.
+> Pay to dig a second channel | They'll have water by the next monsoon. Both villages say that it was their idea. | money -180, standing 4, samaj jats 4
+> Give it to the upper village. It's older | The older village cheers. The lower one goes home without speaking, which takes some time. | standing -2, samaj rajputs 3, samaj jats -4
+> Send a clerk to sit by the sluice | He sits. He's given eggs by both sides. He's never been so happy. | money -20, standing 1
+@ widow court
+: A widow says that her husband's brothers have taken her land. The brothers say that widows don't hold land. She's brought the deed.
+> Give her back the land | She folds the deed the same way it was folded before. Her brothers-in-law find that they've urgent business elsewhere. | standing 3, deed justice 3, samaj rajputs -3
+> Split it | Everybody's half robbed. | standing 0, deed justice -1
+> Let the family settle it | They settle it. You hear how, later. | standing -2, deed cruelty 1, samaj brahmins 2
+@ sweeper court
+: A sweeper's son has passed the clerks' test with the best hand of the year. The other clerks have asked for a separate ink pot.
+> Give him the post, and one ink pot for everybody | Four clerks resign by noon. Two of them are back by supper. | samaj outside 9, samaj brahmins -6, samaj kayasths -3, standing 1
+> Give him a post in another city | He bows. He'd known it would be another city. | samaj outside 2, standing 0
+> Tear up the paper | He asks if he may keep the pieces. | samaj outside -9, deed cruelty 2, standing -1
+@ general court
+: Your oldest general has lost a cannon. It isn't clear how. It's nine feet long.
+> Take it out of his pay | He'll have paid for it by the time he's a hundred and six. | money 60, standing 0, morale -3
+> Laugh, and give him another | It's the best story in the barracks for a year. | money -150, morale 8, standing 2
+> Retire him with honour | He plants roses. He asks the new general about the cannon every week. | standing 1, deed honour 2
+@ poet court
+: A poet's written forty verses about you. Two of them are good. One of the others is about your ears.
+> Pay him for the two | He says it's the fairest review he's ever had. | money -40, standing 2, deed learning 2
+> Pay him for all forty | Next week there are eleven poets. | money -200, standing 1, renown 6
+> Ask him to read out the one about the ears | You laugh first, so everyone's allowed to. | standing 4, deed fame 1
+@ grain court
+: The rains are late. The grain merchants have full stores, and they're waiting for the price to finish climbing.
+> Open the stores, and pay last month's price | The merchants use the word "robbery". The queue uses other words. | money -120, standing 6, samaj khatris -8, deed justice 2
+> Buy at today's price and give it out | It costs what it costs. Nobody starves this month. | money -420, standing 7, samaj khatris 4, deed peace 2
+> Leave the market alone | It sorts itself out, the way a river does. | standing -7, samaj khatris 5, deed cruelty 2
+@ temple court
+: Somebody's thrown a dead pig in a mosque and a cow's head in a temple, on the same night. The same man was seen buying both.
+> Hang him in the square | The square's full. It empties quickly, and quietly. | standing 1, deed cruelty 2, deed justice 1
+> Make him clean both, in daylight | An old mulla brings him water. An old priest brings him a better brush. | standing 5, deed peace 3
+> Find out who paid him first | It was a lord who owns the land between them. He's gone travelling. | standing 3, deed justice 3, money -40
+@ company court
+: A red-faced man from the English Company would like a small piece of the coast. Only a small one. He's brought a clock.
+> Keep the clock, and refuse | It strikes thirteen. Nobody can make it stop. | standing 2, samaj firangis -5
+> Rent him a warehouse, by the year | He pays on time. He asks if the warehouse may have a wall, and then if the wall may have a gun. | money 350, standing -1, samaj firangis 5, samaj khatris 3
+> Give him what he wants | He's so pleased that he leaves his hat. | money 900, standing -5, samaj firangis 9
+@ marriage court
+: A brahmin's daughter and a weaver's son have walked in holding hands. Their fathers are right behind them, holding other things.
+> Marry them here, now | You lend them the garland off a pillar. Both fathers cry, for different reasons. | standing 1, samaj weavers 6, samaj brahmins -7, deed peace 1
+> Send them to another city with a letter | It's a good letter. They keep it on the wall. | money -30, standing 0, samaj weavers 2, samaj brahmins -2
+> Send them home with their fathers | You see her look at the door. You've seen men look at a cell that way. | standing -1, samaj brahmins 5, deed cruelty 2
+@ elephant court
+: The royal elephant's sat down in the spice market, and it won't get up. It's been two days. The cinnamon men want a word.
+> Pay the cinnamon men | It gets up as soon as they're paid. You begin to wonder. | money -90, standing 2, samaj khatris 2
+> Move the market | The market moves. The elephant follows it. | standing 1, morale 4
+> Declare it a holiday | On the third day it leaves by itself. People ask for the holiday every year now. | standing 4, money -40, morale 5
+@ soldier court
+: A company of foot has come to say they haven't been paid since spring. They're standing very straight. Their captain's coat is new.
+> Pay them, and take the coat | It fits the drummer. | money -160, standing 3, morale 8, deed justice 2
+> Pay them, and say nothing | They've noticed that you said nothing. | money -160, standing 0, morale 3
+> Tell them to be patient | They're patient for nine days. | standing -4, morale -10, deed lies 1
+@ holywar court
+: Two scholars want you to say, today, which one of them's going to hell.
+> Seat them together at dinner, every night, for a month | By the third week they've written a book together. It's dreadful. | standing 3, deed learning 3
+> Give them each a school at opposite ends of the city | The students meet in the middle, at the sweet shop. | money -140, standing 2, deed learning 2
+> Choose one | He's delighted. He's got a list of who else is going. | standing -4, deed peace -2

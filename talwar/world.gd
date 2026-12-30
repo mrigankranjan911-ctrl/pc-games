@@ -108,6 +108,7 @@ static func load_data() -> void:
 		if c.size() == 3 and not row.begins_with("#"):
 			data.voices[c[0] + "/" + c[1]] = c[2]
 	data.talks = _read_talks()
+	data.petitions = _read_events("petitions")
 	data.promises = table("promises", ["id", "kind", "args", "days", "text", "after", "like", "does"])
 	data.people = table("people", ["id", "traits", "past", "want", "fear", "secret", "family", "ends", "wed"])
 	for id in data.people:
@@ -310,9 +311,9 @@ func promise_kept(q: Dictionary) -> String:
 	return d.after
 
 
-static func _read_events() -> Array:
+static func _read_events(from := "events") -> Array:
 	var out: Array = []
-	var f := FileAccess.open("res://data/events.txt", FileAccess.READ)
+	var f := FileAccess.open("res://data/%s.txt" % from, FileAccess.READ)
 	var e := {}
 	while f and not f.eof_reached():
 		var line := f.get_line().strip_edges()
@@ -390,7 +391,7 @@ func begin(hero: Dictionary, sd := 0) -> void:
 		day = START, me = hero, money = 400, animals = 1, renown = 5, morale = 60.0, xp = 0, level = 1, points = 0,
 		skill = {sword = 1, command = 1, trade = 1, talk = 1, scout = 1, charm = 1}, hp = 100.0,
 		goods = {grain = 2}, gear = start_gear(hero), bag = [], paid = {}, troops = [], comps = {}, kin = {}, lords = {}, realms = {}, cities = {}, villages = {}, parties = [], wars = {},
-		samaj = {}, deeds = {}, serve = "", rank = 0, fiefs = [], quests = [], log = [], next_party = 1, next_event = 4.0, truce = {}, own = "", emperor = false, camp_at = {}, wild = hero.get("wild", 1), seen = {},
+		samaj = {}, deeds = {}, serve = "", rank = 0, fiefs = [], quests = [], log = [], next_party = 1, next_event = 4.0, truce = {}, own = "", emperor = false, camp_at = {}, reign = {}, wild = hero.get("wild", 1), seen = {},
 	}
 	for d in DEEDS:
 		s.deeds[d] = 0
@@ -971,9 +972,9 @@ func _pay_day() -> void:
 		pay = roundi(pay * (1.17 if good("kayasths") else (0.83 if bitter("kayasths") else 1.0)))
 		earned += pay
 	if s.own != "":
-		for c in s.cities:
-			if s.cities[c].realm == "mine":
-				earned += 60 + int(sqrt(float(data.cities[c].people)) * 9)
+		Reign.week(self)
+		if s.own != "":
+			earned += Reign.income(self)
 	elif s.serve != "":
 		earned += 40 + men() * 2 if s.rank == 1 else 60
 	s.money += earned - due
@@ -1265,8 +1266,12 @@ func _council(r: String, st: Dictionary) -> void:
 		for o in data.realms:
 			if o == r or not s.realms[o].alive or at_war(r, o) or s.truce.get(pair(r, o), -1.0) > s.day:
 				continue
+			if not s.reign.is_empty() and o in s.reign.vassals and r in s.reign.vassals:
+				continue
 			if gap_between(r, o) < 330.0:
 				near.append(o)
+		if s.own != "" and not at_war(r, "mine") and s.truce.get(pair(r, "mine"), -1.0) < s.day and s.realms[r].rel < 10 and gap_between(r, "mine") < 330.0:
+			near.append("mine")
 		if not near.is_empty():
 			declare(r, near[rng.randi() % near.size()])
 
@@ -1562,6 +1567,7 @@ func found(name_: String, city: String) -> void:
 	s.serve = ""
 	s.rank = 0
 	take_city(city, "mine")
+	Reign.begin(self)
 	if s.realms.has(was) and s.realms[was].alive:
 		s.wars[pair("mine", was)] = s.day
 	add_renown(60)
@@ -1817,6 +1823,7 @@ func effects(text: String) -> void:
 					add_men(realm_culture(s.cities[near_city()].realm), 0, int(w[1]))
 			"samaj": stand(w[1], float(w[2]))
 			"deed": deed(w[1], float(w[2]))
+			"standing": Reign.add(self, float(w[1]))
 			"wait": s.wait_until = s.day + float(w[1])
 			"goods":
 				s.goods[w[1]] = maxi(0, s.goods.get(w[1], 0) + int(w[2]))
