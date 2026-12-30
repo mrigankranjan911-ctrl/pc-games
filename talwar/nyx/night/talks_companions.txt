@@ -1,0 +1,2399 @@
+@ e_uzbek stranger
+: An Uzbek who lost his valley to his cousin, who lost it to a nephew. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want gold. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ e_uzbek road1
+: At Kabul, fruit is cheaper before the carts arrive. I know because I have been cheated both ways.
+> [honest] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ e_uzbek road2
+: A mother in Kabul taught me to bargain. She said never trust a man who brings his own scale.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ e_uzbek trouble
+: A horse-lord from Kabul says the fruit carts cannot pass until the fee is paid.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twelve rupees. Write down who owes it. | like 2, quest q_e_uzbek_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ e_uzbek secret needs like 40
+: Alim Bahadur turns a cup between both hands. They have not told their companions what they will do when gold is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ e_uzbek quarrel
+: Leyla Hatun says poverty is the price of doing business.
+> [honest] Leyla Hatun may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ e_uzbek parting
+: Alim Bahadur checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ ayla stranger
+: A Turkmen from the Karakum. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want honour. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ ayla road1
+: The road to Multan has a pothole shaped exactly like my last employer.
+> [boast] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ ayla road2
+: The sun has set on better plans than ours. Still, the horse seems hopeful.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ ayla trouble
+: The camp has lost its water skins. The nearest well is watched by men who look bored.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twenty rupees. Write down who owes it. | like 2, quest q_ayla_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ ayla secret needs like 40
+: Ayla turns a cup between both hands. They have not told their companions what they will do when honour is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ ayla quarrel
+: Rampyari Godara says lies is the price of doing business.
+> [honest] Rampyari Godara may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ ayla parting
+: Ayla checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ ayla love1 needs love 10
+: The fire is nearly out. Ayla puts her cup beside yours, not across from it.
+> [honest] I like the quiet when you're here. | I like it too. It is easier than saying anything else. | love 4
+> [tease] Are you stealing my cup? | Only the warm side. You may keep the handle. | love 3
+> [flatter] You make the whole camp brighter. | That is the fire. But I will take the compliment. | love 2
+
+@ ayla love2 needs love 24
+: Before dawn, Ayla has mended your strap and left the needle where you can find it.
+> [kind] You did not have to do that. | I know. That is why it counts. | love 5
+> [coin] Let me pay you for it. | Pay the cobbler. I did it because I wanted to. | love 3
+> [honest] I want more days like this. | Then make breakfast tomorrow. We can start there. | love 4
+
+@ ayla love3 needs love 42
+: Ayla asks whether you mean to stay, then waits without filling the silence.
+> [honest] Yes. I want to be with you. | Then yes. I want that too, and I am saying it myself. | love 6
+> [kind] We can take another day. | Good. I want another day with you. | love 4
+> [leave] I will not ask you to answer. | Then I can answer: not yet. Keep walking beside me. | love 2
+
+@ ayla camp needs love 50
+: The lamp is put out at the tent flap. In the morning, Ayla is already making tea.
+> [kind] I will get the water. | Then I will make it. The pot is yours to carry. | love 4
+> [tease] You stole the blankets. | They were cold. You were asleep. I made a practical choice. | love 3
+> [honest] I am glad we stayed together. | So am I. Now drink before it gets worse. | love 5
+
+@ gupse stranger
+: From the Caucasus. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want battle. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ gupse road1
+: I was told this road was safe. The man who told me sold the map.
+> [learned] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ gupse road2
+: At Lahore the tea is strong enough to repair a quarrel.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ gupse trouble
+: A rider brought a sealed order and refuses to say who gave it to him.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twelve rupees. Write down who owes it. | like 2, quest q_gupse_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ gupse secret needs like 40
+: Gupse turns a cup between both hands. They have not told their companions what they will do when battle is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ gupse quarrel
+: Zheng Lan says cruelty is the price of doing business.
+> [honest] Zheng Lan may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ gupse parting
+: Gupse checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ gupse love1 needs love 10
+: The fire is nearly out. Gupse puts her cup beside yours, not across from it.
+> [honest] I like the quiet when you're here. | I like it too. It is easier than saying anything else. | love 4
+> [tease] Are you stealing my cup? | Only the warm side. You may keep the handle. | love 3
+> [flatter] You make the whole camp brighter. | That is the fire. But I will take the compliment. | love 2
+
+@ gupse love2 needs love 24
+: Before dawn, Gupse has mended your strap and left the needle where you can find it.
+> [kind] You did not have to do that. | I know. That is why it counts. | love 5
+> [coin] Let me pay you for it. | Pay the cobbler. I did it because I wanted to. | love 3
+> [honest] I want more days like this. | Then make breakfast tomorrow. We can start there. | love 4
+
+@ gupse love3 needs love 42
+: Gupse asks whether you mean to stay, then waits without filling the silence.
+> [honest] Yes. I want to be with you. | Then yes. I want that too, and I am saying it myself. | love 6
+> [kind] We can take another day. | Good. I want another day with you. | love 4
+> [leave] I will not ask you to answer. | Then I can answer: not yet. Keep walking beside me. | love 2
+
+@ gupse camp needs love 50
+: The lamp is put out at the tent flap. In the morning, Gupse is already making tea.
+> [kind] I will get the water. | Then I will make it. The pot is yours to carry. | love 4
+> [tease] You stole the blankets. | They were cold. You were asleep. I made a practical choice. | love 3
+> [honest] I am glad we stayed together. | So am I. Now drink before it gets worse. | love 5
+
+@ taqarrub stranger
+: He treated the old Emperor. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want learning. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ taqarrub road1
+: The horse dislikes this hill. We have that in common.
+> [kind] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ taqarrub road2
+: My boots have outlived two captains and one very bad marriage.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ taqarrub trouble
+: A family has arrived with two bundles and a bill they cannot read.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twenty rupees. Write down who owes it. | like 2, quest q_taqarrub_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ taqarrub secret needs like 40
+: Hakim Daud turns a cup between both hands. They have not told their companions what they will do when learning is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ taqarrub quarrel
+: Meghna Sen says lies is the price of doing business.
+> [honest] Meghna Sen may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ taqarrub parting
+: Hakim Daud checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ taqarrub love1 needs love 10
+: The fire is nearly out. Hakim Daud puts his cup beside yours, not across from it.
+> [honest] I like the quiet when you're here. | I like it too. It is easier than saying anything else. | love 4
+> [tease] Are you stealing my cup? | Only the warm side. You may keep the handle. | love 3
+> [flatter] You make the whole camp brighter. | That is the fire. But I will take the compliment. | love 2
+
+@ taqarrub love2 needs love 24
+: Before dawn, Hakim Daud has mended your strap and left the needle where you can find it.
+> [kind] You did not have to do that. | I know. That is why it counts. | love 5
+> [coin] Let me pay you for it. | Pay the cobbler. I did it because I wanted to. | love 3
+> [honest] I want more days like this. | Then make breakfast tomorrow. We can start there. | love 4
+
+@ taqarrub love3 needs love 42
+: Hakim Daud asks whether you mean to stay, then waits without filling the silence.
+> [honest] Yes. I want to be with you. | Then yes. I want that too, and I am saying it myself. | love 6
+> [kind] We can take another day. | Good. I want another day with you. | love 4
+> [leave] I will not ask you to answer. | Then I can answer: not yet. Keep walking beside me. | love 2
+
+@ taqarrub camp needs love 50
+: The lamp is put out at the tent flap. In the morning, Hakim Daud is already making tea.
+> [kind] I will get the water. | Then I will make it. The pot is yours to carry. | love 4
+> [tease] You stole the blankets. | They were cold. You were asleep. I made a practical choice. | love 3
+> [honest] I am glad we stayed together. | So am I. Now drink before it gets worse. | love 5
+
+@ itibar stranger
+: He kept the keys of a prince's house. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want gold. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ itibar road1
+: If we reach Agra before dark, I can get sugar and a hot meal.
+> [hard] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ itibar road2
+: I have a coin with a hole in it. The hole is the most useful part.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ itibar trouble
+: The road is blocked by a broken cart and a very angry ox.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twelve rupees. Write down who owes it. | like 2, quest q_itibar_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ itibar secret needs like 40
+: Itibar Khan turns a cup between both hands. They have not told their companions what they will do when gold is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ itibar quarrel
+: Bijli says lies is the price of doing business.
+> [honest] Bijli may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ itibar parting
+: Itibar Khan checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ khurshid stranger
+: She's built the business up threefold, and it's called Mir and Sons. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want gold. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ khurshid road1
+: I counted twelve milestones. One was a goat. I did not argue with it.
+> [faith] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ khurshid road2
+: I had a clever thought. It left when the road got rough.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ khurshid trouble
+: The last store of food is short by one bullock load.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twenty rupees. Write down who owes it. | like 2, quest q_khurshid_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ khurshid secret needs like 40
+: Khurshid Mir turns a cup between both hands. They have not told their companions what they will do when gold is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ khurshid quarrel
+: Ponni says poverty is the price of doing business.
+> [honest] Ponni may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ khurshid parting
+: Khurshid Mir checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ khurshid love1 needs love 10
+: The fire is nearly out. Khurshid Mir puts her cup beside yours, not across from it.
+> [honest] I like the quiet when you're here. | I like it too. It is easier than saying anything else. | love 4
+> [tease] Are you stealing my cup? | Only the warm side. You may keep the handle. | love 3
+> [flatter] You make the whole camp brighter. | That is the fire. But I will take the compliment. | love 2
+
+@ khurshid love2 needs love 24
+: Before dawn, Khurshid Mir has mended your strap and left the needle where you can find it.
+> [kind] You did not have to do that. | I know. That is why it counts. | love 5
+> [coin] Let me pay you for it. | Pay the cobbler. I did it because I wanted to. | love 3
+> [honest] I want more days like this. | Then make breakfast tomorrow. We can start there. | love 4
+
+@ khurshid love3 needs love 42
+: Khurshid Mir asks whether you mean to stay, then waits without filling the silence.
+> [honest] Yes. I want to be with you. | Then yes. I want that too, and I am saying it myself. | love 6
+> [kind] We can take another day. | Good. I want another day with you. | love 4
+> [leave] I will not ask you to answer. | Then I can answer: not yet. Keep walking beside me. | love 2
+
+@ khurshid camp needs love 50
+: The lamp is put out at the tent flap. In the morning, Khurshid Mir is already making tea.
+> [kind] I will get the water. | Then I will make it. The pot is yours to carry. | love 4
+> [tease] You stole the blankets. | They were cold. You were asleep. I made a practical choice. | love 3
+> [honest] I am glad we stayed together. | So am I. Now drink before it gets worse. | love 5
+
+@ lalkhan stranger
+: He taught half the court to sing. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want fame. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ lalkhan road1
+: The dust is in my teeth, my sleeves and a letter I have not opened.
+> [brave] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ lalkhan road2
+: Someone is carrying onions. I can smell the entire kingdom.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ lalkhan trouble
+: Two men claim the same horse. Neither brought the receipt.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twelve rupees. Write down who owes it. | like 2, quest q_lalkhan_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ lalkhan secret needs like 40
+: Lal Khan turns a cup between both hands. They have not told their companions what they will do when fame is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ lalkhan quarrel
+: Gulnaz Bakhtiari says cruelty is the price of doing business.
+> [honest] Gulnaz Bakhtiari may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ lalkhan parting
+: Lal Khan checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ lalkhan love1 needs love 10
+: The fire is nearly out. Lal Khan puts his cup beside yours, not across from it.
+> [honest] I like the quiet when you're here. | I like it too. It is easier than saying anything else. | love 4
+> [tease] Are you stealing my cup? | Only the warm side. You may keep the handle. | love 3
+> [flatter] You make the whole camp brighter. | That is the fire. But I will take the compliment. | love 2
+
+@ lalkhan love2 needs love 24
+: Before dawn, Lal Khan has mended your strap and left the needle where you can find it.
+> [kind] You did not have to do that. | I know. That is why it counts. | love 5
+> [coin] Let me pay you for it. | Pay the cobbler. I did it because I wanted to. | love 3
+> [honest] I want more days like this. | Then make breakfast tomorrow. We can start there. | love 4
+
+@ lalkhan love3 needs love 42
+: Lal Khan asks whether you mean to stay, then waits without filling the silence.
+> [honest] Yes. I want to be with you. | Then yes. I want that too, and I am saying it myself. | love 6
+> [kind] We can take another day. | Good. I want another day with you. | love 4
+> [leave] I will not ask you to answer. | Then I can answer: not yet. Keep walking beside me. | love 2
+
+@ lalkhan camp needs love 50
+: The lamp is put out at the tent flap. In the morning, Lal Khan is already making tea.
+> [kind] I will get the water. | Then I will make it. The pot is yours to carry. | love 4
+> [tease] You stole the blankets. | They were cold. You were asleep. I made a practical choice. | love 3
+> [honest] I am glad we stayed together. | So am I. Now drink before it gets worse. | love 5
+
+@ leyla stranger
+: From the Crimea. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want battle. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ leyla road1
+: I am saving my best complaint for a better audience.
+> [sly] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ leyla road2
+: My trade is mostly waiting for someone richer to make a mistake.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ leyla trouble
+: A gate clerk has doubled the fee and lowered his voice.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twenty rupees. Write down who owes it. | like 2, quest q_leyla_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ leyla secret needs like 40
+: Leyla Hatun turns a cup between both hands. They have not told their companions what they will do when battle is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ leyla quarrel
+: Alim Bahadur says poverty is the price of doing business.
+> [honest] Alim Bahadur may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ leyla parting
+: Leyla Hatun checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ leyla love1 needs love 10
+: The fire is nearly out. Leyla Hatun puts her cup beside yours, not across from it.
+> [honest] I like the quiet when you're here. | I like it too. It is easier than saying anything else. | love 4
+> [tease] Are you stealing my cup? | Only the warm side. You may keep the handle. | love 3
+> [flatter] You make the whole camp brighter. | That is the fire. But I will take the compliment. | love 2
+
+@ leyla love2 needs love 24
+: Before dawn, Leyla Hatun has mended your strap and left the needle where you can find it.
+> [kind] You did not have to do that. | I know. That is why it counts. | love 5
+> [coin] Let me pay you for it. | Pay the cobbler. I did it because I wanted to. | love 3
+> [honest] I want more days like this. | Then make breakfast tomorrow. We can start there. | love 4
+
+@ leyla love3 needs love 42
+: Leyla Hatun asks whether you mean to stay, then waits without filling the silence.
+> [honest] Yes. I want to be with you. | Then yes. I want that too, and I am saying it myself. | love 6
+> [kind] We can take another day. | Good. I want another day with you. | love 4
+> [leave] I will not ask you to answer. | Then I can answer: not yet. Keep walking beside me. | love 2
+
+@ leyla camp needs love 50
+: The lamp is put out at the tent flap. In the morning, Leyla Hatun is already making tea.
+> [kind] I will get the water. | Then I will make it. The pot is yours to carry. | love 4
+> [tease] You stole the blankets. | They were cold. You were asleep. I made a practical choice. | love 3
+> [honest] I am glad we stayed together. | So am I. Now drink before it gets worse. | love 5
+
+@ farid stranger
+: He finds the way by the stars and falls into ditches. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want learning. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ farid road1
+: At Delhi, grain is cheaper before the carts arrive. I know because I have been cheated both ways.
+> [honest] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ farid road2
+: A mother in Delhi taught me to bargain. She said never trust a man who brings his own scale.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ farid trouble
+: A astronomer from Delhi says the grain carts cannot pass until the fee is paid.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twelve rupees. Write down who owes it. | like 2, quest q_farid_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ farid secret needs like 40
+: Mulla Farid turns a cup between both hands. They have not told their companions what they will do when learning is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ farid quarrel
+: Sayyid Mahmud Barha says cruelty is the price of doing business.
+> [honest] Sayyid Mahmud Barha may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ farid parting
+: Mulla Farid checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ barha stranger
+: The Barha Sayyids get the first charge in every battle by custom. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want battle. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ barha road1
+: The road to Delhi has a pothole shaped exactly like my last employer.
+> [boast] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ barha road2
+: The sun has set on better plans than ours. Still, the horse seems hopeful.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ barha trouble
+: The camp has lost its water skins. The nearest well is watched by men who look bored.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twenty rupees. Write down who owes it. | like 2, quest q_barha_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ barha secret needs like 40
+: Sayyid Mahmud Barha turns a cup between both hands. They have not told their companions what they will do when battle is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ barha quarrel
+: Mulla Farid says peace is the price of doing business.
+> [honest] Mulla Farid may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ barha parting
+: Sayyid Mahmud Barha checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ barha love1 needs love 10
+: The fire is nearly out. Sayyid Mahmud Barha puts his cup beside yours, not across from it.
+> [honest] I like the quiet when you're here. | I like it too. It is easier than saying anything else. | love 4
+> [tease] Are you stealing my cup? | Only the warm side. You may keep the handle. | love 3
+> [flatter] You make the whole camp brighter. | That is the fire. But I will take the compliment. | love 2
+
+@ barha love2 needs love 24
+: Before dawn, Sayyid Mahmud Barha has mended your strap and left the needle where you can find it.
+> [kind] You did not have to do that. | I know. That is why it counts. | love 5
+> [coin] Let me pay you for it. | Pay the cobbler. I did it because I wanted to. | love 3
+> [honest] I want more days like this. | Then make breakfast tomorrow. We can start there. | love 4
+
+@ barha love3 needs love 42
+: Sayyid Mahmud Barha asks whether you mean to stay, then waits without filling the silence.
+> [honest] Yes. I want to be with you. | Then yes. I want that too, and I am saying it myself. | love 6
+> [kind] We can take another day. | Good. I want another day with you. | love 4
+> [leave] I will not ask you to answer. | Then I can answer: not yet. Keep walking beside me. | love 2
+
+@ barha camp needs love 50
+: The lamp is put out at the tent flap. In the morning, Sayyid Mahmud Barha is already making tea.
+> [kind] I will get the water. | Then I will make it. The pot is yours to carry. | love 4
+> [tease] You stole the blankets. | They were cold. You were asleep. I made a practical choice. | love 3
+> [honest] I am glad we stayed together. | So am I. Now drink before it gets worse. | love 5
+
+@ guard stranger
+: He's a very gentle man, and he'd like you to know that before you meet the axe. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want battle. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ guard road1
+: I was told this road was safe. The man who told me sold the map.
+> [learned] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ guard road2
+: At Kabul the tea is strong enough to repair a quarrel.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ guard trouble
+: A rider brought a sealed order and refuses to say who gave it to him.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twelve rupees. Write down who owes it. | like 2, quest q_guard_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ guard secret needs like 40
+: Sultan Kakar turns a cup between both hands. They have not told their companions what they will do when battle is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ guard quarrel
+: Mustafa Rumi says cruelty is the price of doing business.
+> [honest] Mustafa Rumi may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ guard parting
+: Sultan Kakar checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ guard love1 needs love 10
+: The fire is nearly out. Sultan Kakar puts his cup beside yours, not across from it.
+> [honest] I like the quiet when you're here. | I like it too. It is easier than saying anything else. | love 4
+> [tease] Are you stealing my cup? | Only the warm side. You may keep the handle. | love 3
+> [flatter] You make the whole camp brighter. | That is the fire. But I will take the compliment. | love 2
+
+@ guard love2 needs love 24
+: Before dawn, Sultan Kakar has mended your strap and left the needle where you can find it.
+> [kind] You did not have to do that. | I know. That is why it counts. | love 5
+> [coin] Let me pay you for it. | Pay the cobbler. I did it because I wanted to. | love 3
+> [honest] I want more days like this. | Then make breakfast tomorrow. We can start there. | love 4
+
+@ guard love3 needs love 42
+: Sultan Kakar asks whether you mean to stay, then waits without filling the silence.
+> [honest] Yes. I want to be with you. | Then yes. I want that too, and I am saying it myself. | love 6
+> [kind] We can take another day. | Good. I want another day with you. | love 4
+> [leave] I will not ask you to answer. | Then I can answer: not yet. Keep walking beside me. | love 2
+
+@ guard camp needs love 50
+: The lamp is put out at the tent flap. In the morning, Sultan Kakar is already making tea.
+> [kind] I will get the water. | Then I will make it. The pot is yours to carry. | love 4
+> [tease] You stole the blankets. | They were cold. You were asleep. I made a practical choice. | love 3
+> [honest] I am glad we stayed together. | So am I. Now drink before it gets worse. | love 5
+
+@ qaravul stranger
+: His hawk eats before he does. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want peace. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ qaravul road1
+: The horse dislikes this hill. We have that in common.
+> [kind] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ qaravul road2
+: My boots have outlived two captains and one very bad marriage.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ qaravul trouble
+: A family has arrived with two bundles and a bill they cannot read.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twenty rupees. Write down who owes it. | like 2, quest q_qaravul_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ qaravul secret needs like 40
+: Toqta the Falconer turns a cup between both hands. They have not told their companions what they will do when peace is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ qaravul quarrel
+: Hakim Beg says lies is the price of doing business.
+> [honest] Hakim Beg may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ qaravul parting
+: Toqta the Falconer checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ qaravul love1 needs love 10
+: The fire is nearly out. Toqta the Falconer puts his cup beside yours, not across from it.
+> [honest] I like the quiet when you're here. | I like it too. It is easier than saying anything else. | love 4
+> [tease] Are you stealing my cup? | Only the warm side. You may keep the handle. | love 3
+> [flatter] You make the whole camp brighter. | That is the fire. But I will take the compliment. | love 2
+
+@ qaravul love2 needs love 24
+: Before dawn, Toqta the Falconer has mended your strap and left the needle where you can find it.
+> [kind] You did not have to do that. | I know. That is why it counts. | love 5
+> [coin] Let me pay you for it. | Pay the cobbler. I did it because I wanted to. | love 3
+> [honest] I want more days like this. | Then make breakfast tomorrow. We can start there. | love 4
+
+@ qaravul love3 needs love 42
+: Toqta the Falconer asks whether you mean to stay, then waits without filling the silence.
+> [honest] Yes. I want to be with you. | Then yes. I want that too, and I am saying it myself. | love 6
+> [kind] We can take another day. | Good. I want another day with you. | love 4
+> [leave] I will not ask you to answer. | Then I can answer: not yet. Keep walking beside me. | love 2
+
+@ qaravul camp needs love 50
+: The lamp is put out at the tent flap. In the morning, Toqta the Falconer is already making tea.
+> [kind] I will get the water. | Then I will make it. The pot is yours to carry. | love 4
+> [tease] You stole the blankets. | They were cold. You were asleep. I made a practical choice. | love 3
+> [honest] I am glad we stayed together. | So am I. Now drink before it gets worse. | love 5
+
+@ bakhtawar stranger
+: Arrangements are made. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want gold. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ bakhtawar road1
+: If we reach Bijapur before dark, I can get iron and a hot meal.
+> [hard] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ bakhtawar road2
+: I have a coin with a hole in it. The hole is the most useful part.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ bakhtawar trouble
+: The road is blocked by a broken cart and a very angry ox.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twelve rupees. Write down who owes it. | like 2, quest q_bakhtawar_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ bakhtawar secret needs like 40
+: Bakhtawar turns a cup between both hands. They have not told their companions what they will do when gold is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ bakhtawar quarrel
+: Mirza Rustam Isfahani says poverty is the price of doing business.
+> [honest] Mirza Rustam Isfahani may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ bakhtawar parting
+: Bakhtawar checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ bhairav stranger
+: He's sixty and he can hit a dove at a hundred paces. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want honour. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ bhairav road1
+: I counted twelve milestones. One was a goat. I did not argue with it.
+> [faith] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ bhairav road2
+: I had a clever thought. It left when the road got rough.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ bhairav trouble
+: The last store of food is short by one bullock load.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twenty rupees. Write down who owes it. | like 2, quest q_bhairav_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ bhairav secret needs like 40
+: Bhairav Singh turns a cup between both hands. They have not told their companions what they will do when honour is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ bhairav quarrel
+: Kishan Das says cruelty is the price of doing business.
+> [honest] Kishan Das may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ bhairav parting
+: Bhairav Singh checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ bhairav love1 needs love 10
+: The fire is nearly out. Bhairav Singh puts his cup beside yours, not across from it.
+> [honest] I like the quiet when you're here. | I like it too. It is easier than saying anything else. | love 4
+> [tease] Are you stealing my cup? | Only the warm side. You may keep the handle. | love 3
+> [flatter] You make the whole camp brighter. | That is the fire. But I will take the compliment. | love 2
+
+@ bhairav love2 needs love 24
+: Before dawn, Bhairav Singh has mended your strap and left the needle where you can find it.
+> [kind] You did not have to do that. | I know. That is why it counts. | love 5
+> [coin] Let me pay you for it. | Pay the cobbler. I did it because I wanted to. | love 3
+> [honest] I want more days like this. | Then make breakfast tomorrow. We can start there. | love 4
+
+@ bhairav love3 needs love 42
+: Bhairav Singh asks whether you mean to stay, then waits without filling the silence.
+> [honest] Yes. I want to be with you. | Then yes. I want that too, and I am saying it myself. | love 6
+> [kind] We can take another day. | Good. I want another day with you. | love 4
+> [leave] I will not ask you to answer. | Then I can answer: not yet. Keep walking beside me. | love 2
+
+@ bhairav camp needs love 50
+: The lamp is put out at the tent flap. In the morning, Bhairav Singh is already making tea.
+> [kind] I will get the water. | Then I will make it. The pot is yours to carry. | love 4
+> [tease] You stole the blankets. | They were cold. You were asleep. I made a practical choice. | love 3
+> [honest] I am glad we stayed together. | So am I. Now drink before it gets worse. | love 5
+
+@ cornelia stranger
+: A Dutch merchant's widow. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want gold. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ cornelia road1
+: The dust is in my teeth, my sleeves and a letter I have not opened.
+> [brave] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ cornelia road2
+: Someone is carrying onions. I can smell the entire kingdom.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ cornelia trouble
+: Two men claim the same horse. Neither brought the receipt.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twelve rupees. Write down who owes it. | like 2, quest q_cornelia_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ cornelia secret needs like 40
+: Cornelia van Dijk turns a cup between both hands. They have not told their companions what they will do when gold is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ cornelia quarrel
+: Juliana Dias says poverty is the price of doing business.
+> [honest] Juliana Dias may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ cornelia parting
+: Cornelia van Dijk checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ cornelia love1 needs love 10
+: The fire is nearly out. Cornelia van Dijk puts her cup beside yours, not across from it.
+> [honest] I like the quiet when you're here. | I like it too. It is easier than saying anything else. | love 4
+> [tease] Are you stealing my cup? | Only the warm side. You may keep the handle. | love 3
+> [flatter] You make the whole camp brighter. | That is the fire. But I will take the compliment. | love 2
+
+@ cornelia love2 needs love 24
+: Before dawn, Cornelia van Dijk has mended your strap and left the needle where you can find it.
+> [kind] You did not have to do that. | I know. That is why it counts. | love 5
+> [coin] Let me pay you for it. | Pay the cobbler. I did it because I wanted to. | love 3
+> [honest] I want more days like this. | Then make breakfast tomorrow. We can start there. | love 4
+
+@ cornelia love3 needs love 42
+: Cornelia van Dijk asks whether you mean to stay, then waits without filling the silence.
+> [honest] Yes. I want to be with you. | Then yes. I want that too, and I am saying it myself. | love 6
+> [kind] We can take another day. | Good. I want another day with you. | love 4
+> [leave] I will not ask you to answer. | Then I can answer: not yet. Keep walking beside me. | love 2
+
+@ cornelia camp needs love 50
+: The lamp is put out at the tent flap. In the morning, Cornelia van Dijk is already making tea.
+> [kind] I will get the water. | Then I will make it. The pot is yours to carry. | love 4
+> [tease] You stole the blankets. | They were cold. You were asleep. I made a practical choice. | love 3
+> [honest] I am glad we stayed together. | So am I. Now drink before it gets worse. | love 5
+
+@ bernier stranger
+: A French doctor with a degree that took three months. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want learning. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ bernier road1
+: I am saving my best complaint for a better audience.
+> [sly] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ bernier road2
+: My trade is mostly waiting for someone richer to make a mistake.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ bernier trouble
+: A gate clerk has doubled the fee and lowered his voice.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twenty rupees. Write down who owes it. | like 2, quest q_bernier_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ bernier secret needs like 40
+: François Bernier turns a cup between both hands. They have not told their companions what they will do when learning is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ bernier quarrel
+: Niccolao Manucci says lies is the price of doing business.
+> [honest] Niccolao Manucci may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ bernier parting
+: François Bernier checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ bernier love1 needs love 10
+: The fire is nearly out. François Bernier puts his cup beside yours, not across from it.
+> [honest] I like the quiet when you're here. | I like it too. It is easier than saying anything else. | love 4
+> [tease] Are you stealing my cup? | Only the warm side. You may keep the handle. | love 3
+> [flatter] You make the whole camp brighter. | That is the fire. But I will take the compliment. | love 2
+
+@ bernier love2 needs love 24
+: Before dawn, François Bernier has mended your strap and left the needle where you can find it.
+> [kind] You did not have to do that. | I know. That is why it counts. | love 5
+> [coin] Let me pay you for it. | Pay the cobbler. I did it because I wanted to. | love 3
+> [honest] I want more days like this. | Then make breakfast tomorrow. We can start there. | love 4
+
+@ bernier love3 needs love 42
+: François Bernier asks whether you mean to stay, then waits without filling the silence.
+> [honest] Yes. I want to be with you. | Then yes. I want that too, and I am saying it myself. | love 6
+> [kind] We can take another day. | Good. I want another day with you. | love 4
+> [leave] I will not ask you to answer. | Then I can answer: not yet. Keep walking beside me. | love 2
+
+@ bernier camp needs love 50
+: The lamp is put out at the tent flap. In the morning, François Bernier is already making tea.
+> [kind] I will get the water. | Then I will make it. The pot is yours to carry. | love 4
+> [tease] You stole the blankets. | They were cold. You were asleep. I made a practical choice. | love 3
+> [honest] I am glad we stayed together. | So am I. Now drink before it gets worse. | love 5
+
+@ clerk stranger
+: He made a copy of a ledger that he shouldn't have seen. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want justice. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ clerk road1
+: At Burhanpur, cotton is cheaper before the carts arrive. I know because I have been cheated both ways.
+> [honest] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ clerk road2
+: A mother in Burhanpur taught me to bargain. She said never trust a man who brings his own scale.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ clerk trouble
+: A runaway clerk from Burhanpur says the cotton carts cannot pass until the fee is paid.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twelve rupees. Write down who owes it. | like 2, quest q_clerk_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ clerk secret needs like 40
+: Govind turns a cup between both hands. They have not told their companions what they will do when justice is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ clerk quarrel
+: Itibar Khan says cruelty is the price of doing business.
+> [honest] Itibar Khan may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ clerk parting
+: Govind checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ gulnaz stranger
+: She rode across the Zagros alone, for a bet. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want fame. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ gulnaz road1
+: The road to Bijapur has a pothole shaped exactly like my last employer.
+> [boast] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ gulnaz road2
+: The sun has set on better plans than ours. Still, the horse seems hopeful.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ gulnaz trouble
+: The camp has lost its water skins. The nearest well is watched by men who look bored.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twenty rupees. Write down who owes it. | like 2, quest q_gulnaz_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ gulnaz secret needs like 40
+: Gulnaz Bakhtiari turns a cup between both hands. They have not told their companions what they will do when fame is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ gulnaz quarrel
+: Lal Khan says lies is the price of doing business.
+> [honest] Lal Khan may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ gulnaz parting
+: Gulnaz Bakhtiari checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ gulnaz love1 needs love 10
+: The fire is nearly out. Gulnaz Bakhtiari puts her cup beside yours, not across from it.
+> [honest] I like the quiet when you're here. | I like it too. It is easier than saying anything else. | love 4
+> [tease] Are you stealing my cup? | Only the warm side. You may keep the handle. | love 3
+> [flatter] You make the whole camp brighter. | That is the fire. But I will take the compliment. | love 2
+
+@ gulnaz love2 needs love 24
+: Before dawn, Gulnaz Bakhtiari has mended your strap and left the needle where you can find it.
+> [kind] You did not have to do that. | I know. That is why it counts. | love 5
+> [coin] Let me pay you for it. | Pay the cobbler. I did it because I wanted to. | love 3
+> [honest] I want more days like this. | Then make breakfast tomorrow. We can start there. | love 4
+
+@ gulnaz love3 needs love 42
+: Gulnaz Bakhtiari asks whether you mean to stay, then waits without filling the silence.
+> [honest] Yes. I want to be with you. | Then yes. I want that too, and I am saying it myself. | love 6
+> [kind] We can take another day. | Good. I want another day with you. | love 4
+> [leave] I will not ask you to answer. | Then I can answer: not yet. Keep walking beside me. | love 2
+
+@ gulnaz camp needs love 50
+: The lamp is put out at the tent flap. In the morning, Gulnaz Bakhtiari is already making tea.
+> [kind] I will get the water. | Then I will make it. The pot is yours to carry. | love 4
+> [tease] You stole the blankets. | They were cold. You were asleep. I made a practical choice. | love 3
+> [honest] I am glad we stayed together. | So am I. Now drink before it gets worse. | love 5
+
+@ hakimbeg stranger
+: He smiles all the time. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want gold. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ hakimbeg road1
+: I was told this road was safe. The man who told me sold the map.
+> [learned] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ hakimbeg road2
+: At Ahmedabad the tea is strong enough to repair a quarrel.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ hakimbeg trouble
+: A rider brought a sealed order and refuses to say who gave it to him.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twelve rupees. Write down who owes it. | like 2, quest q_hakimbeg_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ hakimbeg secret needs like 40
+: Hakim Beg turns a cup between both hands. They have not told their companions what they will do when gold is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ hakimbeg quarrel
+: Toqta the Falconer says poverty is the price of doing business.
+> [honest] Toqta the Falconer may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ hakimbeg parting
+: Hakim Beg checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ hakimbeg love1 needs love 10
+: The fire is nearly out. Hakim Beg puts his cup beside yours, not across from it.
+> [honest] I like the quiet when you're here. | I like it too. It is easier than saying anything else. | love 4
+> [tease] Are you stealing my cup? | Only the warm side. You may keep the handle. | love 3
+> [flatter] You make the whole camp brighter. | That is the fire. But I will take the compliment. | love 2
+
+@ hakimbeg love2 needs love 24
+: Before dawn, Hakim Beg has mended your strap and left the needle where you can find it.
+> [kind] You did not have to do that. | I know. That is why it counts. | love 5
+> [coin] Let me pay you for it. | Pay the cobbler. I did it because I wanted to. | love 3
+> [honest] I want more days like this. | Then make breakfast tomorrow. We can start there. | love 4
+
+@ hakimbeg love3 needs love 42
+: Hakim Beg asks whether you mean to stay, then waits without filling the silence.
+> [honest] Yes. I want to be with you. | Then yes. I want that too, and I am saying it myself. | love 6
+> [kind] We can take another day. | Good. I want another day with you. | love 4
+> [leave] I will not ask you to answer. | Then I can answer: not yet. Keep walking beside me. | love 2
+
+@ hakimbeg camp needs love 50
+: The lamp is put out at the tent flap. In the morning, Hakim Beg is already making tea.
+> [kind] I will get the water. | Then I will make it. The pot is yours to carry. | love 4
+> [tease] You stole the blankets. | They were cold. You were asleep. I made a practical choice. | love 3
+> [honest] I am glad we stayed together. | So am I. Now drink before it gets worse. | love 5
+
+@ saint stranger
+: He eats more than you'd think. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want peace. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ saint road1
+: The horse dislikes this hill. We have that in common.
+> [kind] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ saint road2
+: My boots have outlived two captains and one very bad marriage.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ saint trouble
+: A family has arrived with two bundles and a bill they cannot read.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twenty rupees. Write down who owes it. | like 2, quest q_saint_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ saint secret needs like 40
+: Haridas Baba turns a cup between both hands. They have not told their companions what they will do when peace is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ saint quarrel
+: Tewabech says cruelty is the price of doing business.
+> [honest] Tewabech may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ saint parting
+: Haridas Baba checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ saint love1 needs love 10
+: The fire is nearly out. Haridas Baba puts his cup beside yours, not across from it.
+> [honest] I like the quiet when you're here. | I like it too. It is easier than saying anything else. | love 4
+> [tease] Are you stealing my cup? | Only the warm side. You may keep the handle. | love 3
+> [flatter] You make the whole camp brighter. | That is the fire. But I will take the compliment. | love 2
+
+@ saint love2 needs love 24
+: Before dawn, Haridas Baba has mended your strap and left the needle where you can find it.
+> [kind] You did not have to do that. | I know. That is why it counts. | love 5
+> [coin] Let me pay you for it. | Pay the cobbler. I did it because I wanted to. | love 3
+> [honest] I want more days like this. | Then make breakfast tomorrow. We can start there. | love 4
+
+@ saint love3 needs love 42
+: Haridas Baba asks whether you mean to stay, then waits without filling the silence.
+> [honest] Yes. I want to be with you. | Then yes. I want that too, and I am saying it myself. | love 6
+> [kind] We can take another day. | Good. I want another day with you. | love 4
+> [leave] I will not ask you to answer. | Then I can answer: not yet. Keep walking beside me. | love 2
+
+@ saint camp needs love 50
+: The lamp is put out at the tent flap. In the morning, Haridas Baba is already making tea.
+> [kind] I will get the water. | Then I will make it. The pot is yours to carry. | love 4
+> [tease] You stole the blankets. | They were cold. You were asleep. I made a practical choice. | love 3
+> [honest] I am glad we stayed together. | So am I. Now drink before it gets worse. | love 5
+
+@ ilyas stranger
+: He's run letters across Hindustan for nine years. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want home. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ ilyas road1
+: If we reach Patna before dark, I can get rice and a hot meal.
+> [hard] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ ilyas road2
+: I have a coin with a hole in it. The hole is the most useful part.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ ilyas trouble
+: The road is blocked by a broken cart and a very angry ox.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twelve rupees. Write down who owes it. | like 2, quest q_ilyas_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ ilyas secret needs like 40
+: Ilyas turns a cup between both hands. They have not told their companions what they will do when home is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ ilyas quarrel
+: Sukhlal says lies is the price of doing business.
+> [honest] Sukhlal may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ ilyas parting
+: Ilyas checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ jamuna stranger
+: Seven men will swear that their horses were stolen by a boy. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want battle. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ jamuna road1
+: I counted twelve milestones. One was a goat. I did not argue with it.
+> [faith] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ jamuna road2
+: I had a clever thought. It left when the road got rough.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ jamuna trouble
+: The last store of food is short by one bullock load.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twenty rupees. Write down who owes it. | like 2, quest q_jamuna_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ jamuna secret needs like 40
+: Jamuna Jadhav turns a cup between both hands. They have not told their companions what they will do when battle is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ jamuna quarrel
+: Uday Karan says cruelty is the price of doing business.
+> [honest] Uday Karan may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ jamuna parting
+: Jamuna Jadhav checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ jamuna love1 needs love 10
+: The fire is nearly out. Jamuna Jadhav puts her cup beside yours, not across from it.
+> [honest] I like the quiet when you're here. | I like it too. It is easier than saying anything else. | love 4
+> [tease] Are you stealing my cup? | Only the warm side. You may keep the handle. | love 3
+> [flatter] You make the whole camp brighter. | That is the fire. But I will take the compliment. | love 2
+
+@ jamuna love2 needs love 24
+: Before dawn, Jamuna Jadhav has mended your strap and left the needle where you can find it.
+> [kind] You did not have to do that. | I know. That is why it counts. | love 5
+> [coin] Let me pay you for it. | Pay the cobbler. I did it because I wanted to. | love 3
+> [honest] I want more days like this. | Then make breakfast tomorrow. We can start there. | love 4
+
+@ jamuna love3 needs love 42
+: Jamuna Jadhav asks whether you mean to stay, then waits without filling the silence.
+> [honest] Yes. I want to be with you. | Then yes. I want that too, and I am saying it myself. | love 6
+> [kind] We can take another day. | Good. I want another day with you. | love 4
+> [leave] I will not ask you to answer. | Then I can answer: not yet. Keep walking beside me. | love 2
+
+@ jamuna camp needs love 50
+: The lamp is put out at the tent flap. In the morning, Jamuna Jadhav is already making tea.
+> [kind] I will get the water. | Then I will make it. The pot is yours to carry. | love 4
+> [tease] You stole the blankets. | They were cold. You were asleep. I made a practical choice. | love 3
+> [honest] I am glad we stayed together. | So am I. Now drink before it gets worse. | love 5
+
+@ juliana stranger
+: A Portuguese surgeon's daughter. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want peace. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ juliana road1
+: The dust is in my teeth, my sleeves and a letter I have not opened.
+> [brave] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ juliana road2
+: Someone is carrying onions. I can smell the entire kingdom.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ juliana trouble
+: Two men claim the same horse. Neither brought the receipt.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twelve rupees. Write down who owes it. | like 2, quest q_juliana_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ juliana secret needs like 40
+: Juliana Dias turns a cup between both hands. They have not told their companions what they will do when peace is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ juliana quarrel
+: Cornelia van Dijk says cruelty is the price of doing business.
+> [honest] Cornelia van Dijk may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ juliana parting
+: Juliana Dias checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ juliana love1 needs love 10
+: The fire is nearly out. Juliana Dias puts her cup beside yours, not across from it.
+> [honest] I like the quiet when you're here. | I like it too. It is easier than saying anything else. | love 4
+> [tease] Are you stealing my cup? | Only the warm side. You may keep the handle. | love 3
+> [flatter] You make the whole camp brighter. | That is the fire. But I will take the compliment. | love 2
+
+@ juliana love2 needs love 24
+: Before dawn, Juliana Dias has mended your strap and left the needle where you can find it.
+> [kind] You did not have to do that. | I know. That is why it counts. | love 5
+> [coin] Let me pay you for it. | Pay the cobbler. I did it because I wanted to. | love 3
+> [honest] I want more days like this. | Then make breakfast tomorrow. We can start there. | love 4
+
+@ juliana love3 needs love 42
+: Juliana Dias asks whether you mean to stay, then waits without filling the silence.
+> [honest] Yes. I want to be with you. | Then yes. I want that too, and I am saying it myself. | love 6
+> [kind] We can take another day. | Good. I want another day with you. | love 4
+> [leave] I will not ask you to answer. | Then I can answer: not yet. Keep walking beside me. | love 2
+
+@ juliana camp needs love 50
+: The lamp is put out at the tent flap. In the morning, Juliana Dias is already making tea.
+> [kind] I will get the water. | Then I will make it. The pot is yours to carry. | love 4
+> [tease] You stole the blankets. | They were cold. You were asleep. I made a practical choice. | love 3
+> [honest] I am glad we stayed together. | So am I. Now drink before it gets worse. | love 5
+
+@ ketaki stranger
+: She's got a tusker called Moti who'll do anything for her, and nothing for you. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want peace. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ ketaki road1
+: I am saving my best complaint for a better audience.
+> [sly] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ ketaki road2
+: My trade is mostly waiting for someone richer to make a mistake.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ ketaki trouble
+: A gate clerk has doubled the fee and lowered his voice.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twenty rupees. Write down who owes it. | like 2, quest q_ketaki_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ ketaki secret needs like 40
+: Ketaki turns a cup between both hands. They have not told their companions what they will do when peace is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ ketaki quarrel
+: Phra Chai says cruelty is the price of doing business.
+> [honest] Phra Chai may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ ketaki parting
+: Ketaki checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ ketaki love1 needs love 10
+: The fire is nearly out. Ketaki puts her cup beside yours, not across from it.
+> [honest] I like the quiet when you're here. | I like it too. It is easier than saying anything else. | love 4
+> [tease] Are you stealing my cup? | Only the warm side. You may keep the handle. | love 3
+> [flatter] You make the whole camp brighter. | That is the fire. But I will take the compliment. | love 2
+
+@ ketaki love2 needs love 24
+: Before dawn, Ketaki has mended your strap and left the needle where you can find it.
+> [kind] You did not have to do that. | I know. That is why it counts. | love 5
+> [coin] Let me pay you for it. | Pay the cobbler. I did it because I wanted to. | love 3
+> [honest] I want more days like this. | Then make breakfast tomorrow. We can start there. | love 4
+
+@ ketaki love3 needs love 42
+: Ketaki asks whether you mean to stay, then waits without filling the silence.
+> [honest] Yes. I want to be with you. | Then yes. I want that too, and I am saying it myself. | love 6
+> [kind] We can take another day. | Good. I want another day with you. | love 4
+> [leave] I will not ask you to answer. | Then I can answer: not yet. Keep walking beside me. | love 2
+
+@ ketaki camp needs love 50
+: The lamp is put out at the tent flap. In the morning, Ketaki is already making tea.
+> [kind] I will get the water. | Then I will make it. The pot is yours to carry. | love 4
+> [tease] You stole the blankets. | They were cold. You were asleep. I made a practical choice. | love 3
+> [honest] I am glad we stayed together. | So am I. Now drink before it gets worse. | love 5
+
+@ kishandas stranger
+: If you've read it, he wrote it. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want fame. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ kishandas road1
+: At Aurangabad, cotton is cheaper before the carts arrive. I know because I have been cheated both ways.
+> [honest] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ kishandas road2
+: A mother in Aurangabad taught me to bargain. She said never trust a man who brings his own scale.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ kishandas trouble
+: A newswriter from Aurangabad says the cotton carts cannot pass until the fee is paid.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twelve rupees. Write down who owes it. | like 2, quest q_kishandas_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ kishandas secret needs like 40
+: Kishan Das turns a cup between both hands. They have not told their companions what they will do when fame is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ kishandas quarrel
+: Bhairav Singh says lies is the price of doing business.
+> [honest] Bhairav Singh may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ kishandas parting
+: Kishan Das checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ e_china stranger
+: His dynasty fell when he was thirty. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want home. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ e_china road1
+: The road to Calicut has a pothole shaped exactly like my last employer.
+> [boast] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ e_china road2
+: The sun has set on better plans than ours. Still, the horse seems hopeful.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ e_china trouble
+: The camp has lost its water skins. The nearest well is watched by men who look bored.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twenty rupees. Write down who owes it. | like 2, quest q_e_china_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ e_china secret needs like 40
+: Lin Bo turns a cup between both hands. They have not told their companions what they will do when home is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ e_china quarrel
+: Zheng Lan says cruelty is the price of doing business.
+> [honest] Zheng Lan may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ e_china parting
+: Lin Bo checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ e_china love1 needs love 10
+: The fire is nearly out. Lin Bo puts his cup beside yours, not across from it.
+> [honest] I like the quiet when you're here. | I like it too. It is easier than saying anything else. | love 4
+> [tease] Are you stealing my cup? | Only the warm side. You may keep the handle. | love 3
+> [flatter] You make the whole camp brighter. | That is the fire. But I will take the compliment. | love 2
+
+@ e_china love2 needs love 24
+: Before dawn, Lin Bo has mended your strap and left the needle where you can find it.
+> [kind] You did not have to do that. | I know. That is why it counts. | love 5
+> [coin] Let me pay you for it. | Pay the cobbler. I did it because I wanted to. | love 3
+> [honest] I want more days like this. | Then make breakfast tomorrow. We can start there. | love 4
+
+@ e_china love3 needs love 42
+: Lin Bo asks whether you mean to stay, then waits without filling the silence.
+> [honest] Yes. I want to be with you. | Then yes. I want that too, and I am saying it myself. | love 6
+> [kind] We can take another day. | Good. I want another day with you. | love 4
+> [leave] I will not ask you to answer. | Then I can answer: not yet. Keep walking beside me. | love 2
+
+@ e_china camp needs love 50
+: The lamp is put out at the tent flap. In the morning, Lin Bo is already making tea.
+> [kind] I will get the water. | Then I will make it. The pot is yours to carry. | love 4
+> [tease] You stole the blankets. | They were cold. You were asleep. I made a practical choice. | love 3
+> [honest] I am glad we stayed together. | So am I. Now drink before it gets worse. | love 5
+
+@ meghna stranger
+: She cut up a drowned man to see how he worked. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want learning. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ meghna road1
+: I was told this road was safe. The man who told me sold the map.
+> [learned] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ meghna road2
+: At Dhaka the tea is strong enough to repair a quarrel.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ meghna trouble
+: A rider brought a sealed order and refuses to say who gave it to him.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twelve rupees. Write down who owes it. | like 2, quest q_meghna_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ meghna secret needs like 40
+: Meghna Sen turns a cup between both hands. They have not told their companions what they will do when learning is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ meghna quarrel
+: Hakim Daud says lies is the price of doing business.
+> [honest] Hakim Daud may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ meghna parting
+: Meghna Sen checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ meghna love1 needs love 10
+: The fire is nearly out. Meghna Sen puts her cup beside yours, not across from it.
+> [honest] I like the quiet when you're here. | I like it too. It is easier than saying anything else. | love 4
+> [tease] Are you stealing my cup? | Only the warm side. You may keep the handle. | love 3
+> [flatter] You make the whole camp brighter. | That is the fire. But I will take the compliment. | love 2
+
+@ meghna love2 needs love 24
+: Before dawn, Meghna Sen has mended your strap and left the needle where you can find it.
+> [kind] You did not have to do that. | I know. That is why it counts. | love 5
+> [coin] Let me pay you for it. | Pay the cobbler. I did it because I wanted to. | love 3
+> [honest] I want more days like this. | Then make breakfast tomorrow. We can start there. | love 4
+
+@ meghna love3 needs love 42
+: Meghna Sen asks whether you mean to stay, then waits without filling the silence.
+> [honest] Yes. I want to be with you. | Then yes. I want that too, and I am saying it myself. | love 6
+> [kind] We can take another day. | Good. I want another day with you. | love 4
+> [leave] I will not ask you to answer. | Then I can answer: not yet. Keep walking beside me. | love 2
+
+@ meghna camp needs love 50
+: The lamp is put out at the tent flap. In the morning, Meghna Sen is already making tea.
+> [kind] I will get the water. | Then I will make it. The pot is yours to carry. | love 4
+> [tease] You stole the blankets. | They were cold. You were asleep. I made a practical choice. | love 3
+> [honest] I am glad we stayed together. | So am I. Now drink before it gets worse. | love 5
+
+@ e_persia stranger
+: He left Isfahan over a matter of wine, or a matter of a wife. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want fame. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ e_persia road1
+: The horse dislikes this hill. We have that in common.
+> [kind] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ e_persia road2
+: My boots have outlived two captains and one very bad marriage.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ e_persia trouble
+: A family has arrived with two bundles and a bill they cannot read.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twenty rupees. Write down who owes it. | like 2, quest q_e_persia_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ e_persia secret needs like 40
+: Mirza Rustam Isfahani turns a cup between both hands. They have not told their companions what they will do when fame is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ e_persia quarrel
+: Bakhtawar says poverty is the price of doing business.
+> [honest] Bakhtawar may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ e_persia parting
+: Mirza Rustam Isfahani checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ e_persia love1 needs love 10
+: The fire is nearly out. Mirza Rustam Isfahani puts his cup beside yours, not across from it.
+> [honest] I like the quiet when you're here. | I like it too. It is easier than saying anything else. | love 4
+> [tease] Are you stealing my cup? | Only the warm side. You may keep the handle. | love 3
+> [flatter] You make the whole camp brighter. | That is the fire. But I will take the compliment. | love 2
+
+@ e_persia love2 needs love 24
+: Before dawn, Mirza Rustam Isfahani has mended your strap and left the needle where you can find it.
+> [kind] You did not have to do that. | I know. That is why it counts. | love 5
+> [coin] Let me pay you for it. | Pay the cobbler. I did it because I wanted to. | love 3
+> [honest] I want more days like this. | Then make breakfast tomorrow. We can start there. | love 4
+
+@ e_persia love3 needs love 42
+: Mirza Rustam Isfahani asks whether you mean to stay, then waits without filling the silence.
+> [honest] Yes. I want to be with you. | Then yes. I want that too, and I am saying it myself. | love 6
+> [kind] We can take another day. | Good. I want another day with you. | love 4
+> [leave] I will not ask you to answer. | Then I can answer: not yet. Keep walking beside me. | love 2
+
+@ e_persia camp needs love 50
+: The lamp is put out at the tent flap. In the morning, Mirza Rustam Isfahani is already making tea.
+> [kind] I will get the water. | Then I will make it. The pot is yours to carry. | love 4
+> [tease] You stole the blankets. | They were cold. You were asleep. I made a practical choice. | love 3
+> [honest] I am glad we stayed together. | So am I. Now drink before it gets worse. | love 5
+
+@ mubarak stranger
+: He can feed two hundred men on nothing, and has. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want home. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ mubarak road1
+: If we reach Rajmahal before dark, I can get rice and a hot meal.
+> [hard] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ mubarak road2
+: I have a coin with a hole in it. The hole is the most useful part.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ mubarak trouble
+: The road is blocked by a broken cart and a very angry ox.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twelve rupees. Write down who owes it. | like 2, quest q_mubarak_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ mubarak secret needs like 40
+: Mubarak Ali turns a cup between both hands. They have not told their companions what they will do when home is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ mubarak quarrel
+: Ganga Sinsinwar says poverty is the price of doing business.
+> [honest] Ganga Sinsinwar may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ mubarak parting
+: Mubarak Ali checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ e_ottoman stranger
+: An Ottoman gunner with nine fingers. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want learning. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ e_ottoman road1
+: I counted twelve milestones. One was a goat. I did not argue with it.
+> [faith] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ e_ottoman road2
+: I had a clever thought. It left when the road got rough.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ e_ottoman trouble
+: The last store of food is short by one bullock load.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twenty rupees. Write down who owes it. | like 2, quest q_e_ottoman_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ e_ottoman secret needs like 40
+: Mustafa Rumi turns a cup between both hands. They have not told their companions what they will do when learning is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ e_ottoman quarrel
+: Sultan Kakar says lies is the price of doing business.
+> [honest] Sultan Kakar may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ e_ottoman parting
+: Mustafa Rumi checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ e_ottoman love1 needs love 10
+: The fire is nearly out. Mustafa Rumi puts his cup beside yours, not across from it.
+> [honest] I like the quiet when you're here. | I like it too. It is easier than saying anything else. | love 4
+> [tease] Are you stealing my cup? | Only the warm side. You may keep the handle. | love 3
+> [flatter] You make the whole camp brighter. | That is the fire. But I will take the compliment. | love 2
+
+@ e_ottoman love2 needs love 24
+: Before dawn, Mustafa Rumi has mended your strap and left the needle where you can find it.
+> [kind] You did not have to do that. | I know. That is why it counts. | love 5
+> [coin] Let me pay you for it. | Pay the cobbler. I did it because I wanted to. | love 3
+> [honest] I want more days like this. | Then make breakfast tomorrow. We can start there. | love 4
+
+@ e_ottoman love3 needs love 42
+: Mustafa Rumi asks whether you mean to stay, then waits without filling the silence.
+> [honest] Yes. I want to be with you. | Then yes. I want that too, and I am saying it myself. | love 6
+> [kind] We can take another day. | Good. I want another day with you. | love 4
+> [leave] I will not ask you to answer. | Then I can answer: not yet. Keep walking beside me. | love 2
+
+@ e_ottoman camp needs love 50
+: The lamp is put out at the tent flap. In the morning, Mustafa Rumi is already making tea.
+> [kind] I will get the water. | Then I will make it. The pot is yours to carry. | love 4
+> [tease] You stole the blankets. | They were cold. You were asleep. I made a practical choice. | love 3
+> [honest] I am glad we stayed together. | So am I. Now drink before it gets worse. | love 5
+
+@ e_ava stranger
+: A lord from Ava whose king's been put in a river. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want honour. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ e_ava road1
+: The dust is in my teeth, my sleeves and a letter I have not opened.
+> [brave] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ e_ava road2
+: Someone is carrying onions. I can smell the entire kingdom.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ e_ava trouble
+: Two men claim the same horse. Neither brought the receipt.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twelve rupees. Write down who owes it. | like 2, quest q_e_ava_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ e_ava secret needs like 40
+: Nay Myo turns a cup between both hands. They have not told their companions what they will do when honour is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ e_ava quarrel
+: Tuan Rahim says lies is the price of doing business.
+> [honest] Tuan Rahim may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ e_ava parting
+: Nay Myo checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ e_ava love1 needs love 10
+: The fire is nearly out. Nay Myo puts his cup beside yours, not across from it.
+> [honest] I like the quiet when you're here. | I like it too. It is easier than saying anything else. | love 4
+> [tease] Are you stealing my cup? | Only the warm side. You may keep the handle. | love 3
+> [flatter] You make the whole camp brighter. | That is the fire. But I will take the compliment. | love 2
+
+@ e_ava love2 needs love 24
+: Before dawn, Nay Myo has mended your strap and left the needle where you can find it.
+> [kind] You did not have to do that. | I know. That is why it counts. | love 5
+> [coin] Let me pay you for it. | Pay the cobbler. I did it because I wanted to. | love 3
+> [honest] I want more days like this. | Then make breakfast tomorrow. We can start there. | love 4
+
+@ e_ava love3 needs love 42
+: Nay Myo asks whether you mean to stay, then waits without filling the silence.
+> [honest] Yes. I want to be with you. | Then yes. I want that too, and I am saying it myself. | love 6
+> [kind] We can take another day. | Good. I want another day with you. | love 4
+> [leave] I will not ask you to answer. | Then I can answer: not yet. Keep walking beside me. | love 2
+
+@ e_ava camp needs love 50
+: The lamp is put out at the tent flap. In the morning, Nay Myo is already making tea.
+> [kind] I will get the water. | Then I will make it. The pot is yours to carry. | love 4
+> [tease] You stole the blankets. | They were cold. You were asleep. I made a practical choice. | love 3
+> [honest] I am glad we stayed together. | So am I. Now drink before it gets worse. | love 5
+
+@ e_siam stranger
+: He fought from an elephant's neck at Ayutthaya. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want fame. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ e_siam road1
+: I am saving my best complaint for a better audience.
+> [sly] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ e_siam road2
+: My trade is mostly waiting for someone richer to make a mistake.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ e_siam trouble
+: A gate clerk has doubled the fee and lowered his voice.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twenty rupees. Write down who owes it. | like 2, quest q_e_siam_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ e_siam secret needs like 40
+: Phra Chai turns a cup between both hands. They have not told their companions what they will do when fame is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ e_siam quarrel
+: Ketaki says cruelty is the price of doing business.
+> [honest] Ketaki may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ e_siam parting
+: Phra Chai checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ e_siam love1 needs love 10
+: The fire is nearly out. Phra Chai puts his cup beside yours, not across from it.
+> [honest] I like the quiet when you're here. | I like it too. It is easier than saying anything else. | love 4
+> [tease] Are you stealing my cup? | Only the warm side. You may keep the handle. | love 3
+> [flatter] You make the whole camp brighter. | That is the fire. But I will take the compliment. | love 2
+
+@ e_siam love2 needs love 24
+: Before dawn, Phra Chai has mended your strap and left the needle where you can find it.
+> [kind] You did not have to do that. | I know. That is why it counts. | love 5
+> [coin] Let me pay you for it. | Pay the cobbler. I did it because I wanted to. | love 3
+> [honest] I want more days like this. | Then make breakfast tomorrow. We can start there. | love 4
+
+@ e_siam love3 needs love 42
+: Phra Chai asks whether you mean to stay, then waits without filling the silence.
+> [honest] Yes. I want to be with you. | Then yes. I want that too, and I am saying it myself. | love 6
+> [kind] We can take another day. | Good. I want another day with you. | love 4
+> [leave] I will not ask you to answer. | Then I can answer: not yet. Keep walking beside me. | love 2
+
+@ e_siam camp needs love 50
+: The lamp is put out at the tent flap. In the morning, Phra Chai is already making tea.
+> [kind] I will get the water. | Then I will make it. The pot is yours to carry. | love 4
+> [tease] You stole the blankets. | They were cold. You were asleep. I made a practical choice. | love 3
+> [honest] I am glad we stayed together. | So am I. Now drink before it gets worse. | love 5
+
+@ ponni stranger
+: She can hold her breath for as long as it takes a merchant to lose his nerve. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want gold. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ ponni road1
+: At Madurai, cotton is cheaper before the carts arrive. I know because I have been cheated both ways.
+> [honest] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ ponni road2
+: A mother in Madurai taught me to bargain. She said never trust a man who brings his own scale.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ ponni trouble
+: A pearl-diver from Madurai says the cotton carts cannot pass until the fee is paid.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twelve rupees. Write down who owes it. | like 2, quest q_ponni_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ ponni secret needs like 40
+: Ponni turns a cup between both hands. They have not told their companions what they will do when gold is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ ponni quarrel
+: Samudra says cruelty is the price of doing business.
+> [honest] Samudra may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ ponni parting
+: Ponni checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ rampyari stranger
+: A desert girl. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want home. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ rampyari road1
+: The road to Udaipur has a pothole shaped exactly like my last employer.
+> [boast] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ rampyari road2
+: The sun has set on better plans than ours. Still, the horse seems hopeful.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ rampyari trouble
+: The camp has lost its water skins. The nearest well is watched by men who look bored.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twenty rupees. Write down who owes it. | like 2, quest q_rampyari_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ rampyari secret needs like 40
+: Rampyari Godara turns a cup between both hands. They have not told their companions what they will do when home is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ rampyari quarrel
+: Ayla says lies is the price of doing business.
+> [honest] Ayla may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ rampyari parting
+: Rampyari Godara checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ rampyari love1 needs love 10
+: The fire is nearly out. Rampyari Godara puts her cup beside yours, not across from it.
+> [honest] I like the quiet when you're here. | I like it too. It is easier than saying anything else. | love 4
+> [tease] Are you stealing my cup? | Only the warm side. You may keep the handle. | love 3
+> [flatter] You make the whole camp brighter. | That is the fire. But I will take the compliment. | love 2
+
+@ rampyari love2 needs love 24
+: Before dawn, Rampyari Godara has mended your strap and left the needle where you can find it.
+> [kind] You did not have to do that. | I know. That is why it counts. | love 5
+> [coin] Let me pay you for it. | Pay the cobbler. I did it because I wanted to. | love 3
+> [honest] I want more days like this. | Then make breakfast tomorrow. We can start there. | love 4
+
+@ rampyari love3 needs love 42
+: Rampyari Godara asks whether you mean to stay, then waits without filling the silence.
+> [honest] Yes. I want to be with you. | Then yes. I want that too, and I am saying it myself. | love 6
+> [kind] We can take another day. | Good. I want another day with you. | love 4
+> [leave] I will not ask you to answer. | Then I can answer: not yet. Keep walking beside me. | love 2
+
+@ rampyari camp needs love 50
+: The lamp is put out at the tent flap. In the morning, Rampyari Godara is already making tea.
+> [kind] I will get the water. | Then I will make it. The pot is yours to carry. | love 4
+> [tease] You stole the blankets. | They were cold. You were asleep. I made a practical choice. | love 3
+> [honest] I am glad we stayed together. | So am I. Now drink before it gets worse. | love 5
+
+@ revati stranger
+: She'd like a word about the elephants. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want justice. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ revati road1
+: I was told this road was safe. The man who told me sold the map.
+> [learned] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ revati road2
+: At Deogarh the tea is strong enough to repair a quarrel.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ revati trouble
+: A rider brought a sealed order and refuses to say who gave it to him.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twelve rupees. Write down who owes it. | like 2, quest q_revati_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ revati secret needs like 40
+: Revati Gond turns a cup between both hands. They have not told their companions what they will do when justice is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ revati quarrel
+: Mubarak Ali says cruelty is the price of doing business.
+> [honest] Mubarak Ali may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ revati parting
+: Revati Gond checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ revati love1 needs love 10
+: The fire is nearly out. Revati Gond puts her cup beside yours, not across from it.
+> [honest] I like the quiet when you're here. | I like it too. It is easier than saying anything else. | love 4
+> [tease] Are you stealing my cup? | Only the warm side. You may keep the handle. | love 3
+> [flatter] You make the whole camp brighter. | That is the fire. But I will take the compliment. | love 2
+
+@ revati love2 needs love 24
+: Before dawn, Revati Gond has mended your strap and left the needle where you can find it.
+> [kind] You did not have to do that. | I know. That is why it counts. | love 5
+> [coin] Let me pay you for it. | Pay the cobbler. I did it because I wanted to. | love 3
+> [honest] I want more days like this. | Then make breakfast tomorrow. We can start there. | love 4
+
+@ revati love3 needs love 42
+: Revati Gond asks whether you mean to stay, then waits without filling the silence.
+> [honest] Yes. I want to be with you. | Then yes. I want that too, and I am saying it myself. | love 6
+> [kind] We can take another day. | Good. I want another day with you. | love 4
+> [leave] I will not ask you to answer. | Then I can answer: not yet. Keep walking beside me. | love 2
+
+@ revati camp needs love 50
+: The lamp is put out at the tent flap. In the morning, Revati Gond is already making tea.
+> [kind] I will get the water. | Then I will make it. The pot is yours to carry. | love 4
+> [tease] You stole the blankets. | They were cold. You were asleep. I made a practical choice. | love 3
+> [honest] I am glad we stayed together. | So am I. Now drink before it gets worse. | love 5
+
+@ samudra stranger
+: She worked out what cinnamon sells for in Amsterdam, and she hasn't been the same since. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want gold. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ samudra road1
+: The horse dislikes this hill. We have that in common.
+> [kind] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ samudra road2
+: My boots have outlived two captains and one very bad marriage.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ samudra trouble
+: A family has arrived with two bundles and a bill they cannot read.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twenty rupees. Write down who owes it. | like 2, quest q_samudra_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ samudra secret needs like 40
+: Samudra turns a cup between both hands. They have not told their companions what they will do when gold is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ samudra quarrel
+: Ponni says poverty is the price of doing business.
+> [honest] Ponni may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ samudra parting
+: Samudra checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ samudra love1 needs love 10
+: The fire is nearly out. Samudra puts her cup beside yours, not across from it.
+> [honest] I like the quiet when you're here. | I like it too. It is easier than saying anything else. | love 4
+> [tease] Are you stealing my cup? | Only the warm side. You may keep the handle. | love 3
+> [flatter] You make the whole camp brighter. | That is the fire. But I will take the compliment. | love 2
+
+@ samudra love2 needs love 24
+: Before dawn, Samudra has mended your strap and left the needle where you can find it.
+> [kind] You did not have to do that. | I know. That is why it counts. | love 5
+> [coin] Let me pay you for it. | Pay the cobbler. I did it because I wanted to. | love 3
+> [honest] I want more days like this. | Then make breakfast tomorrow. We can start there. | love 4
+
+@ samudra love3 needs love 42
+: Samudra asks whether you mean to stay, then waits without filling the silence.
+> [honest] Yes. I want to be with you. | Then yes. I want that too, and I am saying it myself. | love 6
+> [kind] We can take another day. | Good. I want another day with you. | love 4
+> [leave] I will not ask you to answer. | Then I can answer: not yet. Keep walking beside me. | love 2
+
+@ samudra camp needs love 50
+: The lamp is put out at the tent flap. In the morning, Samudra is already making tea.
+> [kind] I will get the water. | Then I will make it. The pot is yours to carry. | love 4
+> [tease] You stole the blankets. | They were cold. You were asleep. I made a practical choice. | love 3
+> [honest] I am glad we stayed together. | So am I. Now drink before it gets worse. | love 5
+
+@ sukhlal stranger
+: He sells candles outside forts. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want gold. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ sukhlal road1
+: If we reach Udaipur before dark, I can get cotton and a hot meal.
+> [hard] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ sukhlal road2
+: I have a coin with a hole in it. The hole is the most useful part.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ sukhlal trouble
+: The road is blocked by a broken cart and a very angry ox.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twelve rupees. Write down who owes it. | like 2, quest q_sukhlal_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ sukhlal secret needs like 40
+: Sukhlal turns a cup between both hands. They have not told their companions what they will do when gold is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ sukhlal quarrel
+: Ilyas says lies is the price of doing business.
+> [honest] Ilyas may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ sukhlal parting
+: Sukhlal checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ english stranger
+: His ship left Madras without him, or he left it. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want home. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ english road1
+: I counted twelve milestones. One was a goat. I did not argue with it.
+> [faith] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ english road2
+: I had a clever thought. It left when the road got rough.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ english trouble
+: The last store of food is short by one bullock load.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twenty rupees. Write down who owes it. | like 2, quest q_english_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ english secret needs like 40
+: Tom Hasker turns a cup between both hands. They have not told their companions what they will do when home is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ english quarrel
+: Moti Bhil says cruelty is the price of doing business.
+> [honest] Moti Bhil may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ english parting
+: Tom Hasker checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ english love1 needs love 10
+: The fire is nearly out. Tom Hasker puts his cup beside yours, not across from it.
+> [honest] I like the quiet when you're here. | I like it too. It is easier than saying anything else. | love 4
+> [tease] Are you stealing my cup? | Only the warm side. You may keep the handle. | love 3
+> [flatter] You make the whole camp brighter. | That is the fire. But I will take the compliment. | love 2
+
+@ english love2 needs love 24
+: Before dawn, Tom Hasker has mended your strap and left the needle where you can find it.
+> [kind] You did not have to do that. | I know. That is why it counts. | love 5
+> [coin] Let me pay you for it. | Pay the cobbler. I did it because I wanted to. | love 3
+> [honest] I want more days like this. | Then make breakfast tomorrow. We can start there. | love 4
+
+@ english love3 needs love 42
+: Tom Hasker asks whether you mean to stay, then waits without filling the silence.
+> [honest] Yes. I want to be with you. | Then yes. I want that too, and I am saying it myself. | love 6
+> [kind] We can take another day. | Good. I want another day with you. | love 4
+> [leave] I will not ask you to answer. | Then I can answer: not yet. Keep walking beside me. | love 2
+
+@ english camp needs love 50
+: The lamp is put out at the tent flap. In the morning, Tom Hasker is already making tea.
+> [kind] I will get the water. | Then I will make it. The pot is yours to carry. | love 4
+> [tease] You stole the blankets. | They were cold. You were asleep. I made a practical choice. | love 3
+> [honest] I am glad we stayed together. | So am I. Now drink before it gets worse. | love 5
+
+@ e_aceh stranger
+: He'd like to stress that it was the Portuguese he robbed. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want gold. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ e_aceh road1
+: The dust is in my teeth, my sleeves and a letter I have not opened.
+> [brave] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ e_aceh road2
+: Someone is carrying onions. I can smell the entire kingdom.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ e_aceh trouble
+: Two men claim the same horse. Neither brought the receipt.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twelve rupees. Write down who owes it. | like 2, quest q_e_aceh_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ e_aceh secret needs like 40
+: Tuan Rahim turns a cup between both hands. They have not told their companions what they will do when gold is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ e_aceh quarrel
+: Nay Myo says poverty is the price of doing business.
+> [honest] Nay Myo may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ e_aceh parting
+: Tuan Rahim checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ e_aceh love1 needs love 10
+: The fire is nearly out. Tuan Rahim puts his cup beside yours, not across from it.
+> [honest] I like the quiet when you're here. | I like it too. It is easier than saying anything else. | love 4
+> [tease] Are you stealing my cup? | Only the warm side. You may keep the handle. | love 3
+> [flatter] You make the whole camp brighter. | That is the fire. But I will take the compliment. | love 2
+
+@ e_aceh love2 needs love 24
+: Before dawn, Tuan Rahim has mended your strap and left the needle where you can find it.
+> [kind] You did not have to do that. | I know. That is why it counts. | love 5
+> [coin] Let me pay you for it. | Pay the cobbler. I did it because I wanted to. | love 3
+> [honest] I want more days like this. | Then make breakfast tomorrow. We can start there. | love 4
+
+@ e_aceh love3 needs love 42
+: Tuan Rahim asks whether you mean to stay, then waits without filling the silence.
+> [honest] Yes. I want to be with you. | Then yes. I want that too, and I am saying it myself. | love 6
+> [kind] We can take another day. | Good. I want another day with you. | love 4
+> [leave] I will not ask you to answer. | Then I can answer: not yet. Keep walking beside me. | love 2
+
+@ e_aceh camp needs love 50
+: The lamp is put out at the tent flap. In the morning, Tuan Rahim is already making tea.
+> [kind] I will get the water. | Then I will make it. The pot is yours to carry. | love 4
+> [tease] You stole the blankets. | They were cold. You were asleep. I made a practical choice. | love 3
+> [honest] I am glad we stayed together. | So am I. Now drink before it gets worse. | love 5
+
+@ tulsi stranger
+: She's rowed the living one way and the dead the other, and she charges the same. Is that enough of an introduction?
+> [honest] I would rather hear what you want. | A clear question. I want justice. The rest costs extra. | like 4
+> [coin] I can pay for your help. | Then say the number before you say the title. | like 2
+> [leave] Perhaps another time. | Perhaps. I have not packed yet. | 
+
+@ tulsi road1
+: I am saving my best complaint for a better audience.
+> [sly] Tell me what you need. | A dry bed, a fair wage, and no speeches before food. | like 3
+> [boast] We will make good time. | Then keep the horse out of the ditch. | like 1
+> [turn away] I'll let you ride quietly. | Much appreciated. For five minutes. | 
+
+@ tulsi road2
+: My trade is mostly waiting for someone richer to make a mistake.
+> [tease] That is the best advice you've got? | No. It is the cheapest. | like 2
+> [learned] What would you do instead? | Eat, sleep, and decide after the wheels are dry. | like 3
+> [hard] Keep walking. | I am. I am also talking. People can do both. | like -2
+
+@ tulsi trouble
+: A gate clerk has doubled the fee and lowered his voice.
+> [kind] Give them time to explain. | I can do that. Then we decide who pays for the delay. | like 4
+> [coin] Pay it and keep moving. | I can pay twenty rupees. Write down who owes it. | like 2, quest q_tulsi_work
+> [hard] Take what we need. | That would be quick. It would also make us the next trouble. | like -3
+
+@ tulsi secret needs like 40
+: Tulsi Dai turns a cup between both hands. They have not told their companions what they will do when justice is within reach.
+> [kind] You can tell me without being punished. | Then keep this between us until I decide what it means. | like 5, learn secret
+> [honest] I will listen, not make a promise. | That is more useful than a promise. | like 4, learn secret
+> [turn away] You needn't say it. | Thank you. I will remember the space you left. | like 2, learn secret
+
+@ tulsi quarrel
+: Harinath says cruelty is the price of doing business.
+> [honest] Harinath may be right about the cost. | Cost is not permission. That is what I am arguing. | like 3
+> [hard] I'll settle this with them. | No. Let me finish the sentence first. | like -2
+> [tease] You two should share a horse. | We would rather share a ditch. | like 1
+
+@ tulsi parting
+: Tulsi Dai checks the road and does not look back. "Five months is enough to learn how this ends."
+> [honest] I can see you are tired of me. | That is one way to put it. The quieter way is that I am leaving. | like 2, leave
+> [coin] I can offer better terms. | You could have offered them before I packed. | like -2, leave
+> [leave] Ride safe. | I will. Keep the horse; it has heard enough. | leave
+
+@ tulsi love1 needs love 10
+: The fire is nearly out. Tulsi Dai puts her cup beside yours, not across from it.
+> [honest] I like the quiet when you're here. | I like it too. It is easier than saying anything else. | love 4
+> [tease] Are you stealing my cup? | Only the warm side. You may keep the handle. | love 3
+> [flatter] You make the whole camp brighter. | That is the fire. But I will take the compliment. | love 2
+
+@ tulsi love2 needs love 24
+: Before dawn, Tulsi Dai has mended your strap and left the needle where you can find it.
+> [kind] You did not have to do that. | I know. That is why it counts. | love 5
+> [coin] Let me pay you for it. | Pay the cobbler. I did it because I wanted to. | love 3
+> [honest] I want more days like this. | Then make breakfast tomorrow. We can start there. | love 4
+
+@ tulsi love3 needs love 42
+: Tulsi Dai asks whether you mean to stay, then waits without filling the silence.
+> [honest] Yes. I want to be with you. | Then yes. I want that too, and I am saying it myself. | love 6
+> [kind] We can take another day. | Good. I want another day with you. | love 4
+> [leave] I will not ask you to answer. | Then I can answer: not yet. Keep walking beside me. | love 2
+
+@ tulsi camp needs love 50
+: The lamp is put out at the tent flap. In the morning, Tulsi Dai is already making tea.
+> [kind] I will get the water. | Then I will make it. The pot is yours to carry. | love 4
+> [tease] You stole the blankets. | They were cold. You were asleep. I made a practical choice. | love 3
+> [honest] I am glad we stayed together. | So am I. Now drink before it gets worse. | love 5
