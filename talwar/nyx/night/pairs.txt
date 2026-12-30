@@ -1,0 +1,41 @@
+# id1|id2|line|line|line|line
+moti|manucci|The cook says the lentils are finished.|Ask him if he means the pot or the supply.|The pot. He is scraping it with a spoon.|Then we still have a pot.
+bernier|english|Your horse keeps looking at my saddle.|It knows quality.|It knows oats. You owe me a measure.|I'll pay in oats. No speeches.
+barha|guard|Did the courier bring the map?|He brought a wet paper and a confident story.|That is most maps.|This one has a fish on it.
+haidar|bhairav|I heard you snore in three languages.|Only two. The third was the tent rope.|The rope has better manners.|It doesn't interrupt.
+qaravul|e_uzbek|Why is the camp dog wearing my scarf?|It chose the warmest person.|I am standing right here.|It made its choice.
+e_ottoman|e_persia|The bridge toll doubled overnight.|The keeper says the river rose.|The river has no ledger.|The keeper does.
+e_china|e_ava|I sold the broken buckle.|Who bought it?|A man with a broken belt.|A fair match, then.
+e_siam|e_aceh|You said the pass was easy.|I said the pass was open.|There is snow on the road.|That is how roads close.
+rival|farid|My mother sent pickles.|How many jars?|One. The courier ate half.|Your mother will know.
+hakimbeg|harinath|The captain wants a report by dawn.|Give him the honest one.|That will take all night.|Then the report is already late.
+ilyas|itibar|I found a coin in the hay.|Keep it.|It has the governor's face.|Then keep it quietly.
+kishandas|lalkhan|The new recruit is afraid of elephants.|Is the elephant afraid of recruits?|It looked at him.|That is not an answer.
+mubarak|bakhtawar|You have been staring at the rain.|I am waiting for it to stop.|It has not heard you.|I will stare harder.
+clerk|saint|The baker says we owe him two rupees.|We do.|You remember?|I remember bread.
+sukhlal|taqarrub|Your letter has no seal.|It has a thumbprint.|Whose?|The postman's. He was hungry.
+yasaman|meghna|The sentry fell asleep.|Was anyone hurt?|Only his pride.|Wake him before it gets ideas.
+juliana|ganga|This saddle squeaks.|So does the stable door.|The door has an excuse.|It has hinges.
+jamuna|ayla|I think the guide is lost.|He says we are early.|Early for what?|For being lost.
+leyla|gupse|I was promised a new coat.|I promised a coat after payday.|Payday was last week.|The promise is holding up well.
+gulnaz|zheng_lan|The map says there is a well.|The map is older than the well.|Do we drink?|Ask the well.
+tewabech|cornelia|The cook says the lentils are finished.|Ask him if he means the pot or the supply.|The pot. He is scraping it with a spoon.|Then we still have a pot.
+khurshid|samudra|Your horse keeps looking at my saddle.|It knows quality.|It knows oats. You owe me a measure.|I'll pay in oats. No speeches.
+ponni|tulsi|Did the courier bring the map?|He brought a wet paper and a confident story.|That is most maps.|This one has a fish on it.
+bijli|revati|I heard you snore in three languages.|Only two. The third was the tent rope.|The rope has better manners.|It doesn't interrupt.
+ketaki|rampyari|Why is the camp dog wearing my scarf?|It chose the warmest person.|I am standing right here.|It made its choice.
+moti|manucci|The bridge toll doubled overnight.|The keeper says the river rose.|The river has no ledger.|The keeper does.
+bernier|english|I sold the broken buckle.|Who bought it?|A man with a broken belt.|A fair match, then.
+barha|guard|You said the pass was easy.|I said the pass was open.|There is snow on the road.|That is how roads close.
+haidar|bhairav|My mother sent pickles.|How many jars?|One. The courier ate half.|Your mother will know.
+qaravul|e_uzbek|The captain wants a report by dawn.|Give him the honest one.|That will take all night.|Then the report is already late.
+e_ottoman|e_persia|I found a coin in the hay.|Keep it.|It has the governor's face.|Then keep it quietly.
+e_china|e_ava|The new recruit is afraid of elephants.|Is the elephant afraid of recruits?|It looked at him.|That is not an answer.
+e_siam|e_aceh|You have been staring at the rain.|I am waiting for it to stop.|It has not heard you.|I will stare harder.
+rival|farid|The baker says we owe him two rupees.|We do.|You remember?|I remember bread.
+hakimbeg|harinath|Your letter has no seal.|It has a thumbprint.|Whose?|The postman's. He was hungry.
+ilyas|itibar|The sentry fell asleep.|Was anyone hurt?|Only his pride.|Wake him before it gets ideas.
+kishandas|lalkhan|This saddle squeaks.|So does the stable door.|The door has an excuse.|It has hinges.
+mubarak|bakhtawar|I think the guide is lost.|He says we are early.|Early for what?|For being lost.
+clerk|saint|I was promised a new coat.|I promised a coat after payday.|Payday was last week.|The promise is holding up well.
+sukhlal|taqarrub|The map says there is a well.|The map is older than the well.|Do we drink?|Ask the well.
