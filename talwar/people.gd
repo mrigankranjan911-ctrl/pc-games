@@ -58,7 +58,8 @@ static func make(look: Dictionary) -> Dictionary:
 	var node := scene(look.body)
 	var sk: Skeleton3D = node.find_children("*", "Skeleton3D", true, false)[0]
 	var head_id: String = look.get("head", "m1")
-	var m := cloth(SKIN[head_id], Color(look.get("dye", "d8cdb4")), Color(look.get("dye2", "a3301f")), look.get("print", 0.0))
+	var own: Dictionary = look.get("own", {})
+	var m := cloth(SKIN[head_id] if own.is_empty() else Own.hands(own), Color(look.get("dye", "d8cdb4")), Color(look.get("dye2", "a3301f")), look.get("print", 0.0))
 	paint(node, m)
 	var at := BoneAttachment3D.new()
 	at.bone_name = "Head"
@@ -68,9 +69,14 @@ static func make(look: Dictionary) -> Dictionary:
 	var hold := Node3D.new()
 	hold.transform = rest.affine_inverse() * place
 	at.add_child(hold)
-	var h := scene("head_" + head_id)
-	paint(h, face(head_id))
-	hold.add_child(h)
+	if own.is_empty():
+		var h := scene("head_" + head_id)
+		paint(h, face(head_id))
+		hold.add_child(h)
+	else:
+		var h := Own.head(own)
+		h.name = "own_head"
+		hold.add_child(h)
 	if look.get("hat", "") != "":
 		var hat := scene("hat_" + look.hat)
 		paint(hat, m)
