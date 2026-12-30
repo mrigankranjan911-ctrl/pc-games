@@ -1,0 +1,130 @@
+name: Build games
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_name != github.event.repository.default_branch }}
+
+jobs:
+  find:
+    # A pull request from this repository was already built by its push.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    outputs:
+      games: ${{ steps.find.outputs.games }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: find
+        run: echo "games=$(ls -d */project.godot | xargs -n1 dirname | jq -Rnc '[inputs]')" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: find
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        game: ${{ fromJSON(needs.find.outputs.games) }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: cache
+        uses: actions/cache@v6
+        with:
+          path: ~/godot
+          key: godot-${{ hashFiles('GODOT_VERSION') }}-v1
+      - name: Download Godot
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          v=$(cat GODOT_VERSION)
+          base=https://github.com/godotengine/godot/releases/download/$v-stable
+          editor=Godot_v$v-stable_linux.x86_64
+          templates=Godot_v$v-stable_export_templates.tpz
+          mkdir -p "$RUNNER_TEMP/dl" ~/godot/templates && cd "$RUNNER_TEMP/dl"
+          curl -fsSL --retry 3 --parallel --remote-name-all "$base/$editor.zip" "$base/$templates" "$base/SHA512-SUMS.txt"
+          grep -E "  ($editor\.zip|$templates)$" SHA512-SUMS.txt > wanted.txt
+          [ "$(wc -l < wanted.txt)" = 2 ]
+          sha512sum -c wanted.txt
+          unzip -q "$editor.zip" && mv "$editor" ~/godot/godot
+          unzip -qj "$templates" templates/version.txt templates/windows_release_x86_64.exe templates/macos.zip -d ~/godot/templates
+      - name: Test and build
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates
+          ln -s ~/godot/templates ~/.local/share/godot/export_templates/"$(cat ~/godot/templates/version.txt)"
+          GODOT=~/godot/godot tools/build.sh "${{ matrix.game }}"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.game }}
+          path: build/*.zip
+          if-no-files-found: error
+          retention-days: 7
+
+  start:
+    name: Start on ${{ matrix.os }} (${{ matrix.game }})
+    needs: [find, build]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+        game: ${{ fromJSON(needs.find.outputs.games) }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ matrix.game }}
+      # No screen here: this proves the build opens and runs, not how it looks.
+      - name: Run the build for 120 frames
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then
+            7z x -y ./*-windows.zip > /dev/null
+            program=$(ls ./*-windows/*.exe)
+          else
+            ditto -x -k ./*-mac.zip app
+            codesign --verify --deep --strict app/*.app
+            program=$(ls app/*.app/Contents/MacOS/*)
+          fi
+          "$program" --headless --quit-after 120 --log-file "$PWD/run.log"
+          cat run.log
+          grep -q "Godot Engine" run.log
+          ! grep -E "^(SCRIPT )?ERROR:" run.log
+
+  release:
+    needs: [find, start]
+    if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    strategy:
+      matrix:
+        game: ${{ fromJSON(needs.find.outputs.games) }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ matrix.game }}
+      - name: Release this version if it is new
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          zip=$(ls ./*-windows.zip)
+          tag=$(basename "$zip" -windows.zip)
+          if gh release view "$tag" > /dev/null 2>&1; then
+            echo "$tag is already released. Raise config/version to release again."
+            exit 0
+          fi
+          gh release create "$tag" ./*.zip --target "$GITHUB_SHA" --title "$tag" --notes "Unzip, then open the game.
+
+          **Windows:** if a warning appears, choose \"More info\", then \"Run anyway\".
+          **Mac:** try to open it once, then go to System Settings > Privacy & Security and choose \"Open Anyway\".
+
+          The warnings appear because the builds are not signed."
