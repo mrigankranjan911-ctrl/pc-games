@@ -25,5 +25,5 @@ launch shows a warning: choose "More info", then "Run anyway".
 ## Builds
 
 GitHub tests and builds every game on each push, then starts the build on a real Windows
-machine. On the default branch, a game whose `config/version` has no release yet
+machine. On `main`, a game whose `config/version` has no release yet
 gets one, named `<folder>-v<version>`. To release a new version, raise that number.
