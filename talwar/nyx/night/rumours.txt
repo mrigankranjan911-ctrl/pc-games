@@ -1,0 +1,201 @@
+# city id or any|line
+agra|The first sugar cart gets the best price. The second gets the clerk's attention.
+delhi|The new tax is temporary. The collector says it every year.
+kabul|The prayer bell was late. The clerk says the hour is a matter of record.
+lahore|The governor's clerk has misplaced a ledger. Every creditor is helping him look.
+multan|Someone saw a prince's messenger buy a second pair of sandals. That is either a clue or a sore foot.
+srinagar|The ferry is quick, unless you are in a hurry. Then it has an opinion.
+ahmedabad|A man near the gate sells keys to a lock that was taken away last year.
+amber|The price of tea fell. The price of the cup went up to compensate.
+aurangabad|A singer claims the new governor has a beautiful voice. The governor paid for the verse.
+bijapur|The cook at the west inn feeds the horse before the guest. The horse is the better judge.
+burhanpur|A widow has bought the shop beside the gate. The old owner says she cannot afford it. She says he cannot count.
+calicut|The watchman sleeps with one eye open. The other one is collecting rent.
+cuttack|If the road is clear by noon, it is because someone paid before breakfast.
+deogarh|The north road is safe if you travel with people who know the south road.
+dhaka|A cart of salt went missing. Every household is suddenly eating less.
+garhgaon|A merchant says the river has moved. His warehouse is on the wrong bank again.
+goa|The fort is full of soldiers. The market is full of their unpaid accounts.
+golconda|The best map of this city is the list of people who owe the innkeeper.
+jodhpur|The old well is deeper than it looks. So is the bill for repairing it.
+madras|A horse can smell rain. A moneylender can smell a soldier's purse.
+madurai|The first cotton cart gets the best price. The second gets the clerk's attention.
+patna|The new tax is temporary. The collector says it every year.
+rajgad|The prayer bell was late. The clerk says the hour is a matter of record.
+rajmahal|The governor's clerk has misplaced a ledger. Every creditor is helping him look.
+srirangapatna|Someone saw a prince's messenger buy a second pair of sandals. That is either a clue or a sore foot.
+surat|The ferry is quick, unless you are in a hurry. Then it has an opinion.
+udaipur|A man near the gate sells keys to a lock that was taken away last year.
+agra|A widow has bought the shop beside the gate. The old owner says she cannot afford it. She says he cannot count.
+delhi|The watchman sleeps with one eye open. The other one is collecting rent.
+kabul|If the road is clear by noon, it is because someone paid before breakfast.
+lahore|The north road is safe if you travel with people who know the south road.
+multan|A cart of salt went missing. Every household is suddenly eating less.
+srinagar|A merchant says the river has moved. His warehouse is on the wrong bank again.
+ahmedabad|The fort is full of soldiers. The market is full of their unpaid accounts.
+amber|The best map of this city is the list of people who owe the innkeeper.
+aurangabad|The old well is deeper than it looks. So is the bill for repairing it.
+bijapur|A horse can smell rain. A moneylender can smell a soldier's purse.
+burhanpur|The first cotton cart gets the best price. The second gets the clerk's attention.
+calicut|The new tax is temporary. The collector says it every year.
+cuttack|The prayer bell was late. The clerk says the hour is a matter of record.
+deogarh|The governor's clerk has misplaced a ledger. Every creditor is helping him look.
+dhaka|Someone saw a prince's messenger buy a second pair of sandals. That is either a clue or a sore foot.
+garhgaon|The ferry is quick, unless you are in a hurry. Then it has an opinion.
+goa|A man near the gate sells keys to a lock that was taken away last year.
+golconda|The price of tea fell. The price of the cup went up to compensate.
+jodhpur|A singer claims the new governor has a beautiful voice. The governor paid for the verse.
+madras|The cook at the west inn feeds the horse before the guest. The horse is the better judge.
+madurai|A widow has bought the shop beside the gate. The old owner says she cannot afford it. She says he cannot count.
+patna|The watchman sleeps with one eye open. The other one is collecting rent.
+rajgad|If the road is clear by noon, it is because someone paid before breakfast.
+rajmahal|The north road is safe if you travel with people who know the south road.
+srirangapatna|A cart of salt went missing. Every household is suddenly eating less.
+surat|A merchant says the river has moved. His warehouse is on the wrong bank again.
+udaipur|The fort is full of soldiers. The market is full of their unpaid accounts.
+agra|The first sugar cart gets the best price. The second gets the clerk's attention.
+delhi|The new tax is temporary. The collector says it every year.
+kabul|The prayer bell was late. The clerk says the hour is a matter of record.
+lahore|The governor's clerk has misplaced a ledger. Every creditor is helping him look.
+multan|Someone saw a prince's messenger buy a second pair of sandals. That is either a clue or a sore foot.
+srinagar|The ferry is quick, unless you are in a hurry. Then it has an opinion.
+ahmedabad|A man near the gate sells keys to a lock that was taken away last year.
+amber|The price of tea fell. The price of the cup went up to compensate.
+aurangabad|A singer claims the new governor has a beautiful voice. The governor paid for the verse.
+bijapur|The cook at the west inn feeds the horse before the guest. The horse is the better judge.
+burhanpur|A widow has bought the shop beside the gate. The old owner says she cannot afford it. She says he cannot count.
+calicut|The watchman sleeps with one eye open. The other one is collecting rent.
+cuttack|If the road is clear by noon, it is because someone paid before breakfast.
+deogarh|The north road is safe if you travel with people who know the south road.
+dhaka|A cart of salt went missing. Every household is suddenly eating less.
+garhgaon|A merchant says the river has moved. His warehouse is on the wrong bank again.
+goa|The fort is full of soldiers. The market is full of their unpaid accounts.
+golconda|The best map of this city is the list of people who owe the innkeeper.
+jodhpur|The old well is deeper than it looks. So is the bill for repairing it.
+madras|A horse can smell rain. A moneylender can smell a soldier's purse.
+madurai|The first cotton cart gets the best price. The second gets the clerk's attention.
+patna|The new tax is temporary. The collector says it every year.
+rajgad|The prayer bell was late. The clerk says the hour is a matter of record.
+rajmahal|The governor's clerk has misplaced a ledger. Every creditor is helping him look.
+srirangapatna|Someone saw a prince's messenger buy a second pair of sandals. That is either a clue or a sore foot.
+surat|The ferry is quick, unless you are in a hurry. Then it has an opinion.
+udaipur|A man near the gate sells keys to a lock that was taken away last year.
+agra|A widow has bought the shop beside the gate. The old owner says she cannot afford it. She says he cannot count.
+delhi|The watchman sleeps with one eye open. The other one is collecting rent.
+kabul|If the road is clear by noon, it is because someone paid before breakfast.
+lahore|The north road is safe if you travel with people who know the south road.
+multan|A cart of salt went missing. Every household is suddenly eating less.
+srinagar|A merchant says the river has moved. His warehouse is on the wrong bank again.
+ahmedabad|The fort is full of soldiers. The market is full of their unpaid accounts.
+amber|The best map of this city is the list of people who owe the innkeeper.
+aurangabad|The old well is deeper than it looks. So is the bill for repairing it.
+bijapur|A horse can smell rain. A moneylender can smell a soldier's purse.
+burhanpur|The first cotton cart gets the best price. The second gets the clerk's attention.
+calicut|The new tax is temporary. The collector says it every year.
+cuttack|The prayer bell was late. The clerk says the hour is a matter of record.
+deogarh|The governor's clerk has misplaced a ledger. Every creditor is helping him look.
+dhaka|Someone saw a prince's messenger buy a second pair of sandals. That is either a clue or a sore foot.
+garhgaon|The ferry is quick, unless you are in a hurry. Then it has an opinion.
+goa|A man near the gate sells keys to a lock that was taken away last year.
+golconda|The price of tea fell. The price of the cup went up to compensate.
+jodhpur|A singer claims the new governor has a beautiful voice. The governor paid for the verse.
+madras|The cook at the west inn feeds the horse before the guest. The horse is the better judge.
+madurai|A widow has bought the shop beside the gate. The old owner says she cannot afford it. She says he cannot count.
+patna|The watchman sleeps with one eye open. The other one is collecting rent.
+rajgad|If the road is clear by noon, it is because someone paid before breakfast.
+rajmahal|The north road is safe if you travel with people who know the south road.
+srirangapatna|A cart of salt went missing. Every household is suddenly eating less.
+surat|A merchant says the river has moved. His warehouse is on the wrong bank again.
+udaipur|The fort is full of soldiers. The market is full of their unpaid accounts.
+agra|The first sugar cart gets the best price. The second gets the clerk's attention.
+delhi|The new tax is temporary. The collector says it every year.
+kabul|The prayer bell was late. The clerk says the hour is a matter of record.
+lahore|The governor's clerk has misplaced a ledger. Every creditor is helping him look.
+multan|Someone saw a prince's messenger buy a second pair of sandals. That is either a clue or a sore foot.
+srinagar|The ferry is quick, unless you are in a hurry. Then it has an opinion.
+ahmedabad|A man near the gate sells keys to a lock that was taken away last year.
+amber|The price of tea fell. The price of the cup went up to compensate.
+aurangabad|A singer claims the new governor has a beautiful voice. The governor paid for the verse.
+bijapur|The cook at the west inn feeds the horse before the guest. The horse is the better judge.
+burhanpur|A widow has bought the shop beside the gate. The old owner says she cannot afford it. She says he cannot count.
+calicut|The watchman sleeps with one eye open. The other one is collecting rent.
+cuttack|If the road is clear by noon, it is because someone paid before breakfast.
+deogarh|The north road is safe if you travel with people who know the south road.
+dhaka|A cart of salt went missing. Every household is suddenly eating less.
+garhgaon|A merchant says the river has moved. His warehouse is on the wrong bank again.
+goa|The fort is full of soldiers. The market is full of their unpaid accounts.
+golconda|The best map of this city is the list of people who owe the innkeeper.
+jodhpur|The old well is deeper than it looks. So is the bill for repairing it.
+madras|A horse can smell rain. A moneylender can smell a soldier's purse.
+madurai|The first cotton cart gets the best price. The second gets the clerk's attention.
+patna|The new tax is temporary. The collector says it every year.
+rajgad|The prayer bell was late. The clerk says the hour is a matter of record.
+rajmahal|The governor's clerk has misplaced a ledger. Every creditor is helping him look.
+srirangapatna|Someone saw a prince's messenger buy a second pair of sandals. That is either a clue or a sore foot.
+surat|The ferry is quick, unless you are in a hurry. Then it has an opinion.
+udaipur|A man near the gate sells keys to a lock that was taken away last year.
+agra|A widow has bought the shop beside the gate. The old owner says she cannot afford it. She says he cannot count.
+delhi|The watchman sleeps with one eye open. The other one is collecting rent.
+kabul|If the road is clear by noon, it is because someone paid before breakfast.
+lahore|The north road is safe if you travel with people who know the south road.
+multan|A cart of salt went missing. Every household is suddenly eating less.
+srinagar|A merchant says the river has moved. His warehouse is on the wrong bank again.
+ahmedabad|The fort is full of soldiers. The market is full of their unpaid accounts.
+amber|The best map of this city is the list of people who owe the innkeeper.
+aurangabad|The old well is deeper than it looks. So is the bill for repairing it.
+bijapur|A horse can smell rain. A moneylender can smell a soldier's purse.
+burhanpur|The first cotton cart gets the best price. The second gets the clerk's attention.
+calicut|The new tax is temporary. The collector says it every year.
+cuttack|The prayer bell was late. The clerk says the hour is a matter of record.
+deogarh|The governor's clerk has misplaced a ledger. Every creditor is helping him look.
+dhaka|Someone saw a prince's messenger buy a second pair of sandals. That is either a clue or a sore foot.
+garhgaon|The ferry is quick, unless you are in a hurry. Then it has an opinion.
+goa|A man near the gate sells keys to a lock that was taken away last year.
+golconda|The price of tea fell. The price of the cup went up to compensate.
+jodhpur|A singer claims the new governor has a beautiful voice. The governor paid for the verse.
+madras|The cook at the west inn feeds the horse before the guest. The horse is the better judge.
+madurai|A widow has bought the shop beside the gate. The old owner says she cannot afford it. She says he cannot count.
+patna|The watchman sleeps with one eye open. The other one is collecting rent.
+rajgad|If the road is clear by noon, it is because someone paid before breakfast.
+rajmahal|The north road is safe if you travel with people who know the south road.
+srirangapatna|A cart of salt went missing. Every household is suddenly eating less.
+surat|A merchant says the river has moved. His warehouse is on the wrong bank again.
+udaipur|The fort is full of soldiers. The market is full of their unpaid accounts.
+agra|The first sugar cart gets the best price. The second gets the clerk's attention.
+delhi|The new tax is temporary. The collector says it every year.
+kabul|The prayer bell was late. The clerk says the hour is a matter of record.
+lahore|The governor's clerk has misplaced a ledger. Every creditor is helping him look.
+multan|Someone saw a prince's messenger buy a second pair of sandals. That is either a clue or a sore foot.
+srinagar|The ferry is quick, unless you are in a hurry. Then it has an opinion.
+ahmedabad|A man near the gate sells keys to a lock that was taken away last year.
+amber|The price of tea fell. The price of the cup went up to compensate.
+aurangabad|A singer claims the new governor has a beautiful voice. The governor paid for the verse.
+bijapur|The cook at the west inn feeds the horse before the guest. The horse is the better judge.
+burhanpur|A widow has bought the shop beside the gate. The old owner says she cannot afford it. She says he cannot count.
+calicut|The watchman sleeps with one eye open. The other one is collecting rent.
+cuttack|If the road is clear by noon, it is because someone paid before breakfast.
+deogarh|The north road is safe if you travel with people who know the south road.
+dhaka|A cart of salt went missing. Every household is suddenly eating less.
+garhgaon|A merchant says the river has moved. His warehouse is on the wrong bank again.
+goa|The fort is full of soldiers. The market is full of their unpaid accounts.
+golconda|The best map of this city is the list of people who owe the innkeeper.
+jodhpur|The old well is deeper than it looks. So is the bill for repairing it.
+madras|A horse can smell rain. A moneylender can smell a soldier's purse.
+madurai|The first cotton cart gets the best price. The second gets the clerk's attention.
+patna|The new tax is temporary. The collector says it every year.
+rajgad|The prayer bell was late. The clerk says the hour is a matter of record.
+rajmahal|The governor's clerk has misplaced a ledger. Every creditor is helping him look.
+srirangapatna|Someone saw a prince's messenger buy a second pair of sandals. That is either a clue or a sore foot.
+surat|The ferry is quick, unless you are in a hurry. Then it has an opinion.
+udaipur|A man near the gate sells keys to a lock that was taken away last year.
+agra|A widow has bought the shop beside the gate. The old owner says she cannot afford it. She says he cannot count.
+delhi|The watchman sleeps with one eye open. The other one is collecting rent.
+kabul|If the road is clear by noon, it is because someone paid before breakfast.
+lahore|The north road is safe if you travel with people who know the south road.
+multan|A cart of salt went missing. Every household is suddenly eating less.
+srinagar|A merchant says the river has moved. His warehouse is on the wrong bank again.
+ahmedabad|The fort is full of soldiers. The market is full of their unpaid accounts.
+amber|The best map of this city is the list of people who owe the innkeeper.
+aurangabad|The old well is deeper than it looks. So is the bill for repairing it.
+bijapur|A horse can smell rain. A moneylender can smell a soldier's purse.
+burhanpur|The first cotton cart gets the best price. The second gets the clerk's attention.
