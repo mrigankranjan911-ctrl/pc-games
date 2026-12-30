@@ -1,0 +1,351 @@
+# kind|line
+seller|The first price is for a friend. The second is for the friend who brought a clerk.
+seller|This scale is accurate. It has been checked by the man who sold it to me.
+seller|Fresh onions. They are fresh enough to remember the field.
+seller|I sell by the measure. The argument is complimentary.
+seller|The cloth is good. The light is poor. We can fix one of those.
+seller|No credit today. My cousin already has the key to the box.
+seller|That spice is dear because the road is long and the mule is stubborn.
+seller|Buy the smaller basket. You will thank me before the gate.
+seller|A coin with a hole is still a coin. I have seen worse customers.
+seller|The good jars are gone. These ones only leak when full.
+seller|My prices change with the weather. The weather is very changeable.
+seller|If you want a bargain, come back after the tax collector.
+seller|The rice is clean. The sack is not. Choose your battles.
+seller|I can wrap it in paper. I cannot wrap it in a promise.
+seller|The horse is not for sale. The saddle is, if you can lift it.
+seller|Try the tea. If you dislike it, you may tell me tomorrow.
+seller|Someone bought all the salt. Someone else will regret it.
+seller|This silk has one flaw. It is the price.
+seller|I have exact change. I have been saving it for someone difficult.
+seller|That is not a gem. It is a very confident bit of glass.
+seller|The fish arrived before the boats. Ask the cook how.
+seller|The basket is light. The price is carrying the weight.
+seller|My brother says I charge too much. He buys from me anyway.
+seller|Take the damaged one. It has already survived the market.
+seller|I close at sunset, unless someone brings a better story.
+porter|Two sacks, one shoulder, and a customer who says it is not far.
+porter|Pay me for the return trip too. The load gets lighter, not the road.
+porter|I carried a mirror across town. It showed me my back the whole way.
+porter|This crate says fragile. The man carrying it says otherwise.
+porter|My feet are fine. My sandals have filed a complaint.
+porter|If the gate is closed, the delivery is late by royal order.
+porter|The grain is heavier when the owner watches.
+porter|I can take it upstairs. I cannot take responsibility for the stairs.
+porter|The rope is new. The knot is older than the building.
+porter|One more basket and I will ask the horse to carry me.
+porter|My wage is fair. It is the waiting that costs extra.
+porter|The clerk counted the crates. He did not count my steps.
+porter|I will carry your trunk. You carry the conversation.
+porter|The street is blocked by a wedding. The groom is blocking it most.
+porter|That bag is full of paper. It feels like someone's whole office.
+porter|I get paid at the far end. I have begun to like the far end.
+porter|This pot is hot. The cook says that is how food works.
+porter|No, I did not drop it. It has always been shaped like that.
+porter|The cart has a wheel missing. I am not the wheel.
+porter|The customer said hurry. The load said no.
+porter|We use this alley when the main road is full of important people.
+porter|I carry salt in the morning and gossip in the afternoon.
+porter|The bullock has a better cushion than I do.
+porter|I can wait here. I cannot wait for free.
+porter|The market is two turns away. The load is three hours.
+guard|The gate opens at dawn. The queue begins before the gate does.
+guard|I know the face. I do not know the name. That is usually enough.
+guard|The new lock works. The old key is offended.
+guard|No one enters with a spear. The man with the spear says he is carrying it for a friend.
+guard|I have been told to watch the road. The road has been watching me.
+guard|The fee is written on the board. The board is written on the wrong side.
+guard|The prince's courier went through. His horse is still arguing with the arch.
+guard|I get one meal and a view of everyone else's.
+guard|The gate is narrow because the architect had many enemies.
+guard|The night watch is quiet. That is why I am suspicious.
+guard|I check the seal, the cart and the driver. The ox is usually honest.
+guard|No, the wall is not a shortcut. It is a wall.
+guard|The market closes at sunset. The arguments stay open.
+guard|I have seen three tax men today. They all said they were the last one.
+guard|If you want a quiet entry, arrive when the musicians are loud.
+guard|The key fits. The door does not. It happens more than you think.
+guard|I am not asleep. I am listening with my eyes shut.
+guard|A man brought a goat through the gate. The goat had the better papers.
+guard|The governor's horse gets waved through. It knows the procedure.
+guard|The rain has made the post slippery. We have moved the queue.
+guard|I am paid to watch the gate, not explain it.
+guard|Two men came in together. One says he arrived alone.
+guard|The wall is old. The repair bill is new.
+guard|You can pass after the clerk stops counting. Bring a stool.
+guard|The gate is safe. The street beyond it is another office.
+beggar|One bite of bread, please. I will not ask you to like me too.
+beggar|I need a meal. I have already heard three sermons today.
+beggar|My bowl is cracked. It still holds more than my purse.
+beggar|The rain came through my blanket. It did not ask for a fee.
+beggar|I have a place by the wall. It is not mine, but nobody else wants it.
+beggar|Do not give me copper if you need it for your own supper.
+beggar|I can carry a message for a piece of fruit.
+beggar|The doctor says rest. The street says keep moving.
+beggar|My son is working by the river. I am waiting for his wage.
+beggar|I know the city by the sound of its carts.
+beggar|A coin buys food. A name buys nothing today.
+beggar|I asked the guard for shelter. He asked me for a permit.
+beggar|There is room beside the fire if the cook agrees.
+beggar|My feet are tired of being first to arrive.
+beggar|I do not need a miracle. A dry corner will do.
+beggar|The market threw away bruised fruit. I am not too proud to eat it.
+beggar|My blanket has more holes than the wall. It keeps less news out.
+beggar|If you have no coin, tell me what the road is like.
+beggar|The water is clean at the well. The line is not.
+beggar|I lost my place in the queue. It was not a good place.
+beggar|I can still work. My hands are slow, not useless.
+beggar|The child brought me a crust. He said it was a royal gift.
+beggar|I am not asking for a story. I am asking for lunch.
+beggar|The temple is full today. I can wait outside.
+beggar|I will remember the person who gave bread, not the size of it.
+child|That horse eats better than my uncle.
+child|I can find the north gate. I cannot find my sandal.
+child|The pigeons have taken the roof. The landlord says they have no papers.
+child|I know where the sweet seller hides the good ones.
+child|My mother says do not follow soldiers. I am following the drummer.
+child|The goat stole my lunch. I am deciding whether to forgive it.
+child|I have a message. I forgot who it is for.
+child|If I hold this rope, can I be in charge of the elephant?
+child|The well is deeper than my brother said. He is not pleased.
+child|I found a coin. It has a hole, so I am keeping it.
+child|The guard is not asleep. He is making his eyes quiet.
+child|I can carry that note. I can also read it, if you ask.
+child|My aunt says the road is muddy. My shoes say worse.
+child|I am not lost. I am taking a longer way home.
+child|The cook gave me a crust. I told him it was excellent.
+child|The market dog knows me. It does not know my name.
+child|I can count to twenty. The tax man stopped at nineteen.
+child|I saw a man hide a key in his turban. He looked uncomfortable.
+child|The river has moved again. I did not tell it to.
+child|I have two marbles and one important question.
+child|My little sister says she is the captain. I am the horse.
+child|That basket is full of onions. You can smell the argument.
+child|I know a shortcut. It goes past my house.
+child|The old woman said I run like a frightened duck. I run like a fast one.
+child|If you give me a sweet, I will not tell the horse.
+widow|My husband kept the shop. I kept the accounts. Guess which one survived.
+widow|The house has a roof. The court has the title. We are discussing both.
+widow|I sell the cloth myself now. The price has improved.
+widow|My sons want the land divided. The well does not care who owns it.
+widow|The letter says I am to wait. I have waited through two harvests.
+widow|I am not looking for a protector. I am looking for the deed.
+widow|The tax clerk came twice. I asked him to bring the same figure both times.
+widow|My daughter knows the books better than her brothers.
+widow|I have guests, accounts and a leaking roof. Pick one problem.
+widow|The grain is stored. The key is with me.
+widow|My husband left debts. He also left a very good cart.
+widow|I will decide what happens to the house after I finish the tea.
+widow|The neighbors brought food. I sent the bowls back full.
+widow|I wear what I choose. The aunties have filed an objection.
+widow|The court wants a witness. I brought three women who were there.
+widow|I have a son in the army and a daughter at the loom.
+widow|No, the land is not empty. I am standing on it.
+widow|I can manage the shop. I cannot manage another condolence visit.
+widow|My brother-in-law came to help. He took the best blanket.
+widow|I kept the household keys. It is the only argument I won quickly.
+widow|The roof leaks over the ledger. The ledger is still dry.
+widow|I need a fair hearing, not a kind face.
+widow|The rent is due after the crop. The landlord is due before it.
+widow|My daughter wants to travel. I want her to take the good shoes.
+widow|I am not lonely today. The tailor has been here since dawn.
+soldier|My pay is late. The drum is early. We are both annoyed.
+soldier|The boots were made for a smaller man's courage.
+soldier|I can march another day. I would rather not prove it.
+soldier|The horse is fed. I am negotiating for the same treatment.
+soldier|My captain says the road is clear. He has not walked it.
+soldier|I have two arrows left and four opinions about the plan.
+soldier|The cook says the stew is ready. The stew has not agreed.
+soldier|I carried a banner all morning. It caught more wind than I did.
+soldier|A good shield is worth two speeches and one dry blanket.
+soldier|We have crossed the river. My socks have not forgiven us.
+soldier|The pay clerk knows my name. He writes it very slowly.
+soldier|I am not afraid of battle. I am afraid of the quartermaster.
+soldier|The spear is straight. The man holding it is leaning.
+soldier|I can stand watch. I cannot stand another song about standing watch.
+soldier|The horse heard the order before I did.
+soldier|I traded my last onion for a needle. Best bargain this month.
+soldier|The march is short, they said. They have a different map.
+soldier|My mother thinks I am a clerk. I let her think it.
+soldier|I have cleaned my matchlock. I have not cleaned my shirt.
+soldier|The banner is clean. The road is not.
+soldier|We need grain more than glory. Glory is difficult to boil.
+soldier|I can sleep anywhere except where the drummer is.
+soldier|The new captain has good boots. This may be important.
+soldier|They say there is a battle tomorrow. I hope there is breakfast first.
+soldier|If we stop for a day, I will remember who asked.
+priest|The roof needs repair before the next rain. The donors want their names higher.
+priest|I have settled a quarrel over a mango tree. The tree is not impressed.
+priest|The kitchen needs rice, not another royal letter.
+priest|A family brought flowers and a question about the boundary wall.
+priest|The bell rope broke. The bell is still ringing in people's heads.
+priest|We keep the old calendar. The new clerk keeps asking for a copy.
+priest|The courtyard is open. The goats have also noticed.
+priest|The lamp oil is low. Someone has brought a story instead.
+priest|A child asks if the shrine has a back door. I ask why.
+priest|The ledger records donations, not who is kind.
+priest|I have swept the steps. The pigeons have appealed the decision.
+priest|There is room for another mat. There is no room for another argument.
+priest|The cook has made lentils. The cook is proud of the lentils.
+priest|The rain came into the storehouse. We put the books upstairs.
+priest|Someone left a broken sandal by the door. It is now our problem.
+priest|I have heard the same prayer from both sides of a land dispute.
+priest|The well is shared. The argument is not.
+priest|The bell is late because the rope has stretched.
+priest|A traveler asked for directions. I gave him food first.
+priest|I keep the keys. The carpenter keeps asking for them.
+priest|The courtyard is quiet until the children arrive.
+priest|We can lend a mat. We cannot lend tomorrow's weather.
+priest|The lamp is lit. The oil merchant is still owed two rupees.
+priest|I am not the judge. I am the person both sides came to first.
+priest|There is a wedding tomorrow. The floor needs washing tonight.
+mulla|The courtyard is open. The rain has taken the front row.
+mulla|A merchant asks about a contract. I ask him to bring the paper.
+mulla|The well needs cleaning before the next hot spell.
+mulla|A student has borrowed my ink and returned the bottle.
+mulla|The call travels over the roofs. The pigeons travel under it.
+mulla|Two neighbors want the same strip of shade.
+mulla|The kitchen has lent its biggest pot to a wedding.
+mulla|The lamp is low. The lesson is not finished.
+mulla|A traveler asks which road is safe. I ask where he is going.
+mulla|The book is old. The argument beside it is new.
+mulla|A boy has brought dates for the teacher and eaten one on the way.
+mulla|The door stays open. The shoes are in a very confusing order.
+mulla|A family wants a blessing for a journey. They forgot the water skins.
+mulla|The tailor has promised the robe by Friday. The robe has no opinion.
+mulla|I have settled a debt by asking both men to sit down.
+mulla|The prayer mat is dry. The market road is not.
+mulla|The clerk wrote the date twice. He says this is a form of certainty.
+mulla|The tea is too sweet. Someone has tried to be kind.
+mulla|A neighbor has lent us a ladder. We will return it before sunset.
+mulla|The children are learning their letters. The cats are learning the margins.
+mulla|A widow brought a petition. I told her to keep the copy.
+mulla|The roof leaks over the shelf of books. We moved the shelf.
+mulla|I have heard three versions of the same story. All have a cousin.
+mulla|The lamp oil is paid for. The wick is still arguing.
+mulla|The gate is open. Please leave room for the people coming in.
+singer|The patron asked for a song about victory. I sang about the cook.
+singer|My voice is better before tea. The audience is better after.
+singer|The drum is cracked. It has been more reliable than the patron.
+singer|I learned a new verse. The old one is still paying rent.
+singer|The wedding wants a fast song. The bride wants a quiet room.
+singer|I can sing in three courts. They all ask for the same tune.
+singer|The lute is in tune. The listener is negotiating.
+singer|My shoe has a hole. It keeps time with the floor.
+singer|A soldier paid me with a button. I made it part of the chorus.
+singer|The song is short. The applause is under discussion.
+singer|The rain interrupted the verse. It had better timing.
+singer|The court asked for praise. I asked for the supper first.
+singer|The drummer says I am late. I say the beat was early.
+singer|I have a song for the river. The river has gone elsewhere.
+singer|A child knows the refrain. The patron knows the bill.
+singer|The new verse is about a horse. The horse is not flattered.
+singer|I am paid by the evening. The listeners are paid by the month.
+singer|The singer before me took the good stool.
+singer|The tune came from my mother. The words came from a tax clerk.
+singer|I can sing softer. I cannot make the room listen.
+singer|The song is old. The argument about it is fresh.
+singer|A lamp went out at the best line. I am taking that as praise.
+singer|The patron wants a love song. I want a second cup of tea.
+singer|The chorus has forgotten the words. The audience has not.
+singer|I will sing one more. Then I am going to eat.
+farmer|The field is ready. The tax man is early.
+farmer|The ox is lame, and the seed is good. I would prefer the reverse.
+farmer|The well holds water. The bucket holds a crack.
+farmer|The rain came three days late and the rent came on time.
+farmer|I have counted the grain. The collector has counted it differently.
+farmer|The bullocks need fodder before the road needs repair.
+farmer|My daughter can read the account. The clerk dislikes that.
+farmer|The landlord wants a share before the crop is cut.
+farmer|The field ends at the river. The survey line does not.
+farmer|I will sell one load. I will not sell the seed grain.
+farmer|The plough is older than the boundary dispute.
+farmer|The goats have eaten the hedge. The hedge has filed no complaint.
+farmer|The price is good today. Tomorrow may bring a soldier.
+farmer|The seed is in the ground. The rain is still deciding.
+farmer|I can pay the tax after harvest. The collector wants to discuss it now.
+farmer|The wheat is dry. The roof is not.
+farmer|My neighbor has borrowed the ox. He has returned the harness.
+farmer|The road has taken a cart wheel. The cart says it was the road.
+farmer|I have saved grain for the winter. The army has also noticed it.
+farmer|The children are in the field. The clerk is in the shade.
+farmer|The field is small. The bill is not.
+farmer|The landlord came to inspect the crop. He stood in the ditch.
+farmer|The harvest looks good. I am not telling the tax man yet.
+farmer|The well is shared by four houses and six opinions.
+farmer|I need rain, a new ploughshare and fewer visitors.
+clerk|I can find the paper. I cannot make it say what you meant.
+clerk|The account balances. The drawer does not.
+clerk|This ink is expensive. I am using the cheap kind for bad news.
+clerk|I have copied the letter twice. The second copy has fewer lies.
+clerk|The seal is genuine. The date is not.
+clerk|The ledger is dry. The clerk is not, after walking here.
+clerk|I write quickly when people are watching.
+clerk|The tax is listed under grain. The grain is listed under a different village.
+clerk|A missing page is not proof of a missing payment. It is a clue.
+clerk|I have three columns and four explanations.
+clerk|The messenger says the letter is urgent. It has no address.
+clerk|The ruler's name changed. The old stamp still works.
+clerk|I can add the figures. I cannot add a good reason.
+clerk|The paper seller knows exactly when we are short.
+clerk|The ink froze in the mountain pass. The deadline did not.
+clerk|I have recorded the payment. The payer wants to see it recorded.
+clerk|The receipt is clear. The handwriting is not.
+clerk|This book is older than the office. It has fewer corrections.
+clerk|I am not hiding the file. I am keeping it alphabetically.
+clerk|The clerk before me used a different alphabet. He was very confident.
+clerk|There are five witnesses. Three have the same uncle.
+clerk|The account has a balance. The household has a complaint.
+clerk|I have sharpened the reed pen. The argument is still blunt.
+clerk|A letter came without a seal. It still made everyone nervous.
+clerk|I have written the date. Someone will dispute the month.
+foreigner|I know the price of tea here and the price of missing it at home.
+foreigner|The map is upside down. The river is not.
+foreigner|I have learned the greeting. I am still learning when to use it.
+foreigner|My boots are made for another kind of mud.
+foreigner|I asked for a room and received a lecture about the roof.
+foreigner|The food is hot. The welcome is warmer. I am learning both slowly.
+foreigner|I have three coins from home and none of them spend here.
+foreigner|The ship is late. The sea has not signed the contract.
+foreigner|I can say the city name. I cannot yet say it quickly.
+foreigner|My letters travel farther than I do.
+foreigner|The local tea is excellent. I have told my physician nothing.
+foreigner|The market smells like pepper, horse and rain. I like two of those.
+foreigner|I am learning the local weights. My purse is learning faster.
+foreigner|I brought a coat for winter. The sun has filed a complaint.
+foreigner|At home we argue about the weather. Here it argues back.
+foreigner|I have learned to bargain. The seller has learned my face.
+foreigner|My servant says the road is safe. He has not seen it.
+foreigner|I will miss this city when the ship finally arrives.
+foreigner|I came for trade. I have stayed for the food and the debt.
+foreigner|The letter from home says hurry. The ship says wait.
+foreigner|I know which gate is north. I do not know which north.
+foreigner|My horse understands more languages than I do.
+foreigner|The spices have packed themselves into my clothes.
+foreigner|I am not lost. I am measuring the street.
+foreigner|I have found the harbour. I have misplaced the captain.
+drunk|I am not drunk. The street is leaning.
+drunk|I paid for one cup. The cup brought friends.
+drunk|My horse knows the way home. I am negotiating with it.
+drunk|I can sing the whole song. I have forgotten the middle.
+drunk|The guard says go home. I told him I am looking for it.
+drunk|I am walking straight. The lane is curved.
+drunk|I told the tax man the truth. He asked me to repeat it tomorrow.
+drunk|The tea was strong. I was stronger for nearly a minute.
+drunk|I have lost one shoe. It was the quieter one.
+drunk|My friend is not missing. He is walking behind a different wall.
+drunk|I can still count. I have chosen not to.
+drunk|The lamp has two flames. I have one explanation.
+drunk|I am going home. The market keeps moving it.
+drunk|I promised my wife I would be early. I am early for tomorrow.
+drunk|I bought a melon. It has been more sensible than me.
+drunk|The horse is sober. It refuses to discuss the matter.
+drunk|I am not singing. The street is singing through me.
+drunk|I have two coins and one excellent plan. The coins disagree.
+drunk|That bench is moving. I am staying still to help it.
+drunk|I came for water. The cup took a wrong turn.
+drunk|I have forgotten the name of the inn. I remember the cook.
+drunk|The moon is bright. My road is not.
+drunk|I am walking carefully so my thoughts can catch up.
+drunk|I told the drummer to slow down. He took it personally.
+drunk|I am going home before I make another promise.
