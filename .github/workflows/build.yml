@@ -38,7 +38,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/godot
-          key: godot-${{ hashFiles('GODOT_VERSION') }}-v1
+          key: godot-${{ hashFiles('GODOT_VERSION') }}-windows
       - name: Download Godot
         if: steps.cache.outputs.cache-hit != 'true'
         run: |
@@ -52,7 +52,7 @@ jobs:
           [ "$(wc -l < wanted.txt)" = 2 ]
           sha512sum -c wanted.txt
           unzip -q "$editor.zip" && mv "$editor" ~/godot/godot
-          unzip -qj "$templates" templates/version.txt templates/windows_release_x86_64.exe templates/macos.zip -d ~/godot/templates
+          unzip -qj "$templates" templates/version.txt templates/windows_release_x86_64.exe -d ~/godot/templates
       - name: Test and build
         run: |
           mkdir -p ~/.local/share/godot/export_templates
@@ -66,14 +66,13 @@ jobs:
           retention-days: 7
 
   start:
-    name: Start on ${{ matrix.os }} (${{ matrix.game }})
+    name: Start on Windows (${{ matrix.game }})
     needs: [find, build]
-    runs-on: ${{ matrix.os }}
+    runs-on: windows-latest
     timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest]
         game: ${{ fromJSON(needs.find.outputs.games) }}
     defaults:
       run:
@@ -85,14 +84,8 @@ jobs:
       # No screen here: this proves the build opens and runs, not how it looks.
       - name: Run the build for 120 frames
         run: |
-          if [ "$RUNNER_OS" = Windows ]; then
-            7z x -y ./*-windows.zip > /dev/null
-            program=$(ls ./*-windows/*.exe)
-          else
-            ditto -x -k ./*-mac.zip app
-            codesign --verify --deep --strict app/*.app
-            program=$(ls app/*.app/Contents/MacOS/*)
-          fi
+          7z x -y ./*-windows.zip > /dev/null
+          program=$(ls ./*-windows/*.exe)
           "$program" --headless --quit-after 120 --log-file "$PWD/run.log"
           cat run.log
           grep -q "Godot Engine" run.log
@@ -124,7 +117,4 @@ jobs:
           fi
           gh release create "$tag" ./*.zip --target "$GITHUB_SHA" --title "$tag" --notes "Unzip, then open the game.
 
-          **Windows:** if a warning appears, choose \"More info\", then \"Run anyway\".
-          **Mac:** try to open it once, then go to System Settings > Privacy & Security and choose \"Open Anyway\".
-
-          The warnings appear because the builds are not signed."
+          If Windows shows a warning, choose \"More info\", then \"Run anyway\". It appears because the build is not signed."
