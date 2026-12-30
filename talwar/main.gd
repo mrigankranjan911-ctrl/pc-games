@@ -22,12 +22,17 @@ Block: click the right button just before the blow lands. Any side will do, beca
 Ring: when somebody swings at you a ring closes. Block as it shuts.
 Feint: press block while your sword is drawn back.
 Orders: F1 hold here, F2 follow me, F3 charge.
+On a horse: W spurs him on, S reins him in, and Shift holds him to a trot. Q changes weapon. With a bow, hold the left button to draw, aim with the middle of the screen, and let go.
+In a street: E talks, Tab opens the town's menu, Shift runs, and L leaves.
+In a siege: stay with the ram or the gate crew until the gate's down, then get inside.
 On the map: click to ride. Drag or use W A S D to look round, and the wheel to zoom. Shift goes faster, Space waits, Esc is the menu."
 const HOW := "You start with a handful of men. Fight bandits, help villages, trade and take pay from lords until people know your name.
 
 Renown lets you lead more men and join a kingdom. An oath brings villages. A city in your own name brings a kingdom, and enemies.
 
 Men eat every day and are paid every week. Buy where a thing's made (green) and sell where it's wanted (gold).
+
+A king passes laws, picks governors and hears petitions. Rule badly and lords plot, and cities go. With Delhi, Agra, ten more cities and enough friends, you can be crowned Emperor.
 
 Companions, lovers and lords all remember what you do. Every one of them can say no."
 const PASTS := [["soldier", "Soldier", "Better sword, four old comrades"], ["trader", "Trader", "350 more rupees, bullocks, better prices"], ["scholar", "Scholar", "Talks well, and is trusted at court"], ["noble", "Poor noble", "Charming, with a known name and an empty purse"]]
