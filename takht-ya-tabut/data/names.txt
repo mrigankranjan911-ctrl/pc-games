@@ -1,0 +1,6 @@
+turani|Husain,Timur,Kamran,Askari,Yadgar,Mirak,Sultan,Khwaja,Uways,Junaid|Gulbadan,Mahim,Dildar,Khanzada,Aisha,Zaynab
+irani|Rustam,Behzad,Kamal,Farhad,Isfandiyar,Mahmud,Ardashir,Hatim|Farrukh,Mahnaz,Golrokh,Parviz,Simin,Laleh
+afghan|Khizr,Taj,Haibat,Jalal,Ibrahim,Fath,Kala,Usman|Zarghuna,Bibi Fatima,Malalai,Spozhmai,Gulrukh,Bibi Matto
+rajput|Kunwar Uday,Raisal,Jaimal,Patta,Karan,Vikram,Shakti,Bagh|Karmavati,Jawahar,Mira,Dhirbai,Sajna,Jaivanta
+hindustani|Abdul,Mohan,Karim,Bihari,Salim,Gopal,Fazl,Birju|Lado,Mumtaz,Kamala,Rukayya,Sundar,Zeenat
+deccani|Shahaji,Maloji,Ambar,Lakhuji,Kanhoji,Vithoji|Umabai,Jija,Dipabai,Yesubai,Tarabai,Sakhu

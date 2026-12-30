@@ -1,0 +1,360 @@
+// The court: nobles, wives, spies and quarrels. Also courtship.
+
+@two_men | cat=court w=3 cd=70 img=polo | cast=a:noble,man;b:noble,man
+# {a} against {b}
+It started over a horse, or a chair, or something that somebody's uncle did at the siege of somewhere. Now {a} and {b} have each asked your leave to kill the other, very politely, on the same morning.
+* Let them fight, to first blood
+= {b} wins. {a} says that the sun was in his eyes. It was raining. | op.b+9; op.a-9; glory.b+4; iqbal+2
+* Make them share a tent for a month [dip 11]
++ In the second week they're heard laughing. In the third they come to you, together, with a complaint about the food. | op.a+12; op.b+12; iqbal+3
+- One of the tent poles is found in one of the beds. They're both furious, but at you. | op.a-10; op.b-10
+* Find for {a}
+= He bows. {b} bows too, a little later, and not as far. | op.a+12; op.b-15
+
+@land_ask | cat=court w=5 cd=30 img=darbar p=far | if=prov>=2 | cast=a:noble,landless,op>20
+# {a} would like {p}
+"I don't ask for myself," says {a}. "It's my men. They keep asking when you'll remember them." {a.He} looks at the map on your wall, and carefully not at {p}.
+* "It's yours"
+= {a.He} kneels so fast that {a.his} knees crack. By evening everyone else is looking at the map too. | give.a; iqbal+2
+* "After the next war"
+= "Of course," says {a}. You've just promised somebody a war. | op.a+4; next=land_again@16
+* "I'm keeping it"
+= "Of course," says {a}. It's the same two words. They sound quite different. | op.a-13
+
+@land_again | img=darbar
+# {a} has remembered your promise
+There's been time. There's perhaps been a war. {a} doesn't mention it. {a.He} mentions somebody else, a long time ago, who forgot a promise, and what became of him. It's only a story.
+* Give {a.him} something to hold on to: gold
+= It's not land. It's quite a lot of not land. | gold-6; op.a+8
+* Praise {a.his} patience, and {a.his} story
+= {a.His} patience, you notice, is wearing a sword. | op.a-15; honour-1
+
+@fat_governor | cat=court w=4 cd=40 img=accounts p=held | if=prov>=3 | cast=a:holder
+# {a} is building a palace
+It's in {a.land}. It has forty rooms, a fountain that plays rosewater and a balcony exactly one hand higher than yours. {a.His} accounts say that it was a poor harvest.
+* Send an auditor with a short beard and no friends [ste 11]
++ It takes him a month. You get nine lakhs, a plan of the palace, and {a}'s deep apologies. | gold+9; op.a-12
+- The auditor comes back in a new coat, and says that it was a poor harvest. | op.a-5
+* Go and stay there
+= You bring eight hundred people, and stay for a month. {a} never builds anything again. | op.a-7; iqbal+5; gold+3
+* Admire it, and say nothing
+= It's a really beautiful fountain. | op.a+7; iqbal-3
+
+@spy_sells | cat=court w=3 cd=80 img=act_gossip | if=spy | cast=a:spymaster
+# {a} knows something
+{a} never comes to see you in daylight. {a.He}'s come in daylight. "There's a matter," {a.he} says, "that I could tell you about, or could not tell you about. The first costs more."
+* Pay
+= "Somebody's asking what you're like when you're asleep," says {a}. "I thought that you'd like to know who's curious." | gold-4; clue; op.a+5
+* "You work for me"
+= "Yes," says {a}. "I do keep forgetting." | op.a-10
+* Tell {a.him} something about {a.himself} [int 13]
++ {a.He} sits down. {a.He}'s never sat down before. From then on {a.he} tells you things in the order that they happen. | op.a+14; me.int+1; clue
+- You've got it slightly wrong. {a.He} corrects your dates. | op.a-4
+
+@drunk_truth | cat=court w=3 cd=70 img=mehfil | cast=a:noble,trait=merry
+# What {a} said at the party
+{a}'s stood on a table and done an impression of you. It was very good. It had your walk. Then everybody saw you in the doorway.
+* Applaud, and do {a.him}
+= You do the walk, the cough and the thing with the moustache. {a} has to be held up. | op.a+16; op.all+4; iqbal-2
+* Say nothing. Leave. Let them wonder
+= It's the longest silence that the palace has ever had. | iqbal+5; op.a-10; op.all-2
+* "Again," you say. "All of it"
+= {a.He} does it again. It isn't funny this time. That was rather the idea. | op.a-16; iqbal+7; tyranny+2
+
+@mother_in_law | cat=court w=3 cd=90 img=zenana | if=wives>=1 | cast=a:wife
+# Her family has come to stay
+{a} has a great many cousins. They've come for a week. That was in March. One of them's sitting in your chair, and would like to know if there's any more of the mutton.
+* Give the clever one a job
+= He's actually very good. {a}'s delighted. Everyone who isn't her cousin is counting them. | love.a+12; mood.a+6; op.all-3; me.ste+1
+* Move the court to a hunting camp in the rain
+= They last four days. {a} knows exactly what you did, and is trying not to laugh. | gold-2; love.a+4
+* Ask her to send them home
+= They go. She goes with them, for a month. The mutton lasts longer. | love.a-14; gold+2
+
+@wives_war | cat=court w=4 cd=60 img=zenana | if=wives>=2 | cast=a:wife;b:wife
+# The matter of the balcony
+There's one balcony that looks on to the river. {a} has always had it. This morning {b}'s curtains were hanging there, and {a}'s were in the river.
+* Build another balcony
+= It's exactly the same. You had them measured. They still both want the first one. | gold-5; love.a+4; love.b+4
+* Side with {a}
+= {b} smiles at you all through supper. It's not that sort of smile. | love.a+10; love.b-16
+* Side with {b}
+= {a} has your portrait turned to face the wall. | love.b+10; love.a-16
+* Ask the two of them to run the household accounts, together [int 12]
++ They discover that you've been cheated for years. It gives them somebody else to be angry with. The steward resigns by a window. | love.a+9; love.b+9; gold+5
+- They discover how much you spent on the other one. | love.a-10; love.b-10
+
+@wife_council | cat=court w=4 cd=50 img=zenana | if=wives>=1 | cast=a:wife;b:noble,op<48
+# What {a} thinks
+She waits until the lamps are out. "{b}," she says, in the dark. "He looks at the door before he looks at you. Every time. I wouldn't turn my back."
+* "What would you do?"
+= She tells you. It's thorough. You lie awake for some time, a little afraid of your wife, and very glad of her. | love.a+13; me.int+1; clue
+* Watch {b} at breakfast
+= The door. Then you. She's right. | love.a+5; op.b-2
+* "Leave the court to me"
+= She turns over. "Of course," she says. You're beginning to hate those words. | love.a-12
+
+@poet_insult | cat=court w=3 cd=80 img=mushaira | cast=a:noble,trait=proud
+# A verse is going round
+It's about {a}. It's four lines long, it rhymes, and the last word's "goat". The whole bazaar's singing it. {a} wants the poet's tongue.
+* Give the poet a purse, and tell him to write another
+= The second one's about how generous you are. It isn't as good. Nobody sings it. | gold-1; op.a-9; mood.peasants+5
+* Give {a} the poet
+= The bazaar goes quiet. You hadn't realised how much you liked the noise. | op.a+12; mercy-1; mood.peasants-6; mood.hindustani-3
+* Have the poet read it here, to {a.his} face [dip 11]
++ {a} listens to all of it. "It ought to be 'ram'," {a.he} says at last. "'Goat' doesn't scan." After that they're inseparable. | op.a+11; iqbal+4
+- {a} listens to all of it, and leaves, and doesn't come back until the autumn. | op.a-16
+
+@old_soldier | cat=court w=2 cd=120 img=drums | cast=a:general
+# {a} can't mount any more
+You saw it by accident. It took {a} three tries and a box. Nobody said anything. {a.He} looked round to see who'd noticed, and it was you.
+* Ask {a.him} to teach the young men, sitting down
+= "Sitting down," says {a}. "Hm." By the end of the week you can hear the shouting from the river. | op.a+14; me.mar+1; morale+6
+* Pretend that you didn't see
+= {a.He} knows that you did. {a.He} salutes you, rather carefully. | op.a+9
+* Retire {a.him}, with honours
+= There's a dinner. There's a speech. {a.He} gives back the sword, and doesn't know what to do with {a.his} hands. | op.a-16; mercy+1; gold-2
+
+@hostage_boy | cat=court w=2 cd=100 img=schoolroom r=neighbour
+# The boy from {r}
+{king} has sent you his nephew as a pledge of friendship. He's nineteen, he hates the food, and yesterday he beat your best captain at chess in eleven moves.
+* Play him yourself
+= You lose too. He grins for the first time since he came. He writes home that you're not at all what they'd said. | me.lrn+1; mood.hindustani+2; iqbal+2
+* Let him see the armoury
+= He writes home about that as well. You'd counted on it. | iqbal+5; foe-8
+* Send him back, with presents
+= His uncle can't work out what the trick is. It keeps him busy for a year. | gold-2; honour+1; foe-5
+
+@eunuch_keys | cat=court w=2 cd=120 img=act_gossip | cast=a:spymaster
+# There's a door in your palace that you've never seen
+You counted the windows from outside. There's one more than there ought to be. {a} has the key, and says that it's a cupboard.
+* "Open it"
+= It's a small room with a bed, a lamp and a very old woman in it, who's {a}'s mother. {a.He}'s been hiding her from your household for nine years, because {a.he} wasn't allowed to have one. | op.a+22; mercy+1
+* Say nothing, and watch the window
+= There's a light in it every night at ten. It's put out gently. You find that you don't want to know. | op.a+4; me.int+1
+* Have it broken down
+= It's a small room with a bed, a lamp and a very old woman in it. {a} doesn't say anything. {a.He} never says anything again that {a.he} doesn't have to. | op.a-32; mercy-1
+
+@merchant_daughter | cat=court w=2 cd=90 img=bazaar | if=debt<1 | cast=a:any,role=banker
+# {a} has a proposal
+"You've no debts," says {a}, as if it were an illness. "A king with no debts, nobody worries whether he lives. A king who owes money: half the bazaar prays for him."
+* Borrow a little, for your health
+= That Friday they pray for you by name, and quite loudly. | gold+10; debt+11; mood.merchants+9
+* "I'd rather be prayed for by my friends"
+= "How many is that?" asks {a}, taking out the little book. | op.a-3; iqbal+3
+* Ask what {a.he}'d do with your treasury [ste 11]
++ {a.He} talks for an hour. You stop {a.him} twice, to write things down. | gold+5; op.a+9; me.ste+1
+- {a.He} tells you. It involves tolls on weddings. You try it, in one town, once. | mood.peasants-6; op.a+4
+
+@general_feast | cat=court w=3 cd=60 img=mehfil | if=prov>=4 | cast=a:noble,op<45;b:noble
+# You weren't invited
+{a} gave a dinner last night. Eleven lords came. It went on till dawn, and everybody was very merry, and this morning every single one of them has told you about it, separately, before you could ask.
+* Give a bigger one, tonight
+= You sit {a} on your right hand. {a.He} has to be charming for seven hours. It nearly kills {a.him}. | gold-5; op.a+8; op.all+4
+* Ask {b} who sat next to whom [int 11]
++ {b} draws you a plan. It's the most interesting drawing you've seen all year. | op.b+6; clue; me.int+1
+- {b} can't quite remember. {b.He} remembers the soup. | op.b-5
+* Have your own cook sent to {a}, as a present
+= {a.He}'ll never eat another meal without wondering. It's petty, and you enjoy it very much. | op.a-9; iqbal+4
+
+@religion_row | cat=faith w=3 cd=60 img=act_debate
+# Cow, and pig, and Friday
+There's a dead cow at the temple gate and a dead pig at the mosque door, and it isn't noon yet. Two crowds are standing on two sides of one street, and they've begun to pick things up.
+* Ride down the middle of the street, slowly, alone [dip 12]
++ It's very hard to throw a brick past a king. Somebody puts his down, and it makes a small noise, and then there are a lot of small noises. | iqbal+11; mood.ulama+5; mood.pandits+5; all.unrest-6
+- Somebody throws it anyway. | health-10; iqbal+4; prov.unrest+8
+* Find out who bought the pig [int 11]
++ It's the same man who bought the cow. He owns the houses on that street, and wanted them cheap. You introduce him to both crowds. | mood.ulama+7; mood.pandits+7; me.int+1
+- Everybody knows. Everybody knows something different. | prov.unrest+10
+* Send in the guards
+= By sunset it's quiet. Each side's quite sure that you were on the other. | mood.ulama-6; mood.pandits-6; prov.unrest-5; mercy-1
+
+@jurist_wine | cat=faith w=2 cd=80 img=eid | if=faith=M
+# A sermon about someone
+The Friday preacher didn't use your name. He only wondered aloud what God would say to a ruler who kept such a very good cellar.
+* Break the wine jars in the courtyard
+= The gutters run red until evening. The ulama weep. So does your butler. | mood.ulama+15; iqbal+3; mood.irani-5; mood.turani-4
+* Invite him to dinner, and serve him the best of it as "sherbet"
+= He has three glasses. He says that it's a remarkable sherbet. He never preaches on the subject again. | mood.ulama-3; me.int+1; iqbal+2
+* Send him to preach to the Baluch
+= It's an honour, the letter says. It's four hundred miles, the map says. | mood.ulama-9; iqbal+3
+
+@temple_gold | cat=faith w=2 cd=80 img=rathyatra | if=faith=H
+# The priests have had a dream
+The goddess has appeared to the head priest. She was very clear. She'd like a new gold roof. She'd even mentioned the thickness.
+* Give her the roof
+= It can be seen for eleven miles. So, for the first time in your life, can you. | gold-8; mood.pandits+16; iqbal+8
+* Say that you've had a dream too [lrn 11]
++ In yours she wanted a school. The priest opens his mouth, and shuts it. You're building the school. | gold-4; mood.pandits+3; tech+25; iqbal+5
+- He asks what she was wearing. You hadn't thought about that. | mood.pandits-7; iqbal-2
+* "She can have it when I take Delhi"
+= They put it in writing. They put it on a wall. | mood.pandits-2; iqbal+3
+
+// ------------------------------------------------- courtship: it went well
+
+@cy_wall | pool=court_yes img=shalimar | cast=a:court_her,free
+# A walk with {a}
+You'd planned something clever to say. You've forgotten it. She's telling you about the first thing she ever stole, and she's laughing so much that she has to stop walking.
+* Tell her the first thing that you stole
+= It was a pigeon. She wants to know its name. You remember its name. | love.a+18
+* Listen
+= Nobody's listened to her for a year, it turns out. She doesn't say so. She just goes on, and on, until the lamps come round. | love.a+21
+* Kiss her
+= She looks at you for a second with her head on one side. "Not badly," she says, and kisses you back. | love.a+15; iqbal+1
+
+@cy_ride | pool=court_yes img=hawking | cast=a:court_her
+# {a} says that your horse is slow
+It isn't. It's the best horse in the province. She's already forty lengths ahead when you find out that there's a race.
+* Win
+= By a nose. She accuses you of cheating, and looks at you quite differently. | love.a+14; iqbal+2
+* Lose, honestly
+= Your lungs are on fire. "You could have cut the corner," she says. "I know," you say. She thinks about that all the way home. | love.a+20
+* Fall off [mar 9]
++ You do it so well that she jumps down to see if you're dead. You open one eye. She hits you. It goes very well after that. | love.a+24
+- It wasn't on purpose. She's very kind about it, and that's worse. | love.a+7; health-6
+
+@cy_night | pool=court_yes img=kites | cast=a:court_her
+# On the roof
+It's too hot to sleep, and the whole city's on its roofs. {a}'s on yours. She's brought mangoes, and an opinion about your tax policy.
+* Ask about the tax policy
+= It's a good opinion. You change two numbers in the morning. She pretends not to notice, for a week. | love.a+17; me.ste+1
+* Ask about the mangoes
+= You eat eleven. There's juice up to your elbows. At some point she stops talking about tax. The lamp goes out, and nobody lights it. | love.a+21
+* Tell her about the battle that you still dream about
+= She doesn't say that it's all right. She takes your hand, sticky as it is, and holds it until the birds start. | love.a+24
+
+@cy_want | pool=court_yes img=mehfil cd=100 | cast=a:court_her
+# What {a} wants
+"You never ask," says {a}. "Everyone who's ever wanted me has told me what they'd give me. You're the first who's looked worried." She pours you a cup. "Go on, then. Ask me what I want."
+* Ask, and then give it to her
+= It isn't a jewel. It's a thing that only a ruler can do, and it takes the whole treasury two months to work out how. When it's done she reads the order twice. She doesn't thank you. She sits down next to you, very close, and that's that. | gold-7; love.a+32; op.a+12
+* Ask, and tell her honestly that you can't
+= "No," she agrees. "But you didn't lie." She finishes your cup for you. | love.a+15; honour+1
+* "I'd want something back"
+= "There he is," she says, and laughs, and it's a different laugh. "I'd wondered where they kept him." | love.a+5; me.int+1
+
+@cy_letter | pool=court_yes img=accounts | cast=a:court_her
+# A letter under the door
+It isn't signed. It says that your last speech was too long, that the blue coat suits you better than the red one, and that there's a gate by the river that isn't locked on Thursdays.
+* It's Thursday. Wear the blue coat
+= "You're late," says {a}, in the dark. It's a warm night. Nobody sees you come home, except everybody. | love.a+22; iqbal-1
+* Write back, correcting her spelling
+= You get four pages by return. There's nothing wrong with the spelling. There's a great deal wrong with you, apparently, and it's set out under headings. You keep it for ever. | love.a+19; me.lrn+1
+* Make a shorter speech
+= You look straight at her at the end of it. She's hiding her mouth with her hand. | love.a+15; iqbal+3
+
+// ------------------------------------------------- courtship: it didn't
+
+@cn_bored | pool=court_no img=mehfil | cast=a:court_her
+# {a} is looking over your shoulder
+You're telling her about the siege. You realise that you've been telling her about the siege for some time.
+* Stop, and ask about her
+= "Oh," she says. "There you are." It isn't too late. It's only late. | love.a+5
+* Finish the story
+= The fort falls. So does her chin, on to her hand. | love.a-6
+* "I'm boring you"
+= "Dreadfully," says {a}, and smiles, and goes to talk to somebody else. | love.a+1
+
+@cn_gift | pool=court_no img=bazaar | cast=a:court_her
+# The necklace
+It's the best one in the bazaar. {a} holds it up to the light. "It's lovely," she says. "Who's it for?"
+* "You"
+= "No," says {a}. "It's for the sort of woman you give necklaces to." She hands it back. She isn't angry. That's the worst of it. | love.a-4; gold-1
+* "I don't know yet"
+= She laughs in spite of herself. "Then find out," she says. | love.a+5
+* Give it to the girl who sweeps the hall
+= She buys a house with it. {a} hears about it. {a} hears about everything. | gold-2; love.a+9; mood.peasants+2
+
+@cn_rival | pool=court_no img=polo | cast=a:court_her;b:noble,man,nokin
+# {b} got there first
+He's reading her something. It rhymes. She's laughing, and it isn't the polite one.
+* Challenge him to polo [mar 11]
++ You unhorse him in the first chukka. She applauds, and then goes to see if he's hurt. You hadn't thought of that. | love.a+6; op.b-9; iqbal+3
+- He unhorses you. She comes to see if you're hurt. It nearly makes up for it. | love.a+7; op.b+4; health-5
+* Send him to inspect a fort
+= It's a very distant fort. She knows why, and doesn't write to him, and doesn't write to you. | love.a-7; op.b-14
+* Sit down and listen. It's quite good
+= It is, too. The three of you talk till late. He's looking at you with some surprise. | op.b+11; love.a+4
+
+@wedding | img=wedding
+# The wedding
+There are nine days of it. {a} hasn't sat down since Tuesday, and neither have you. There's a moment, when they're tying the knot, when she looks up through the gold and pulls a face that only you can see.
+* Pull one back
+= It's the only true thing that anybody does all week. Then somebody shuts the door on the music, and the lamps, and the world. | love.a+16; iqbal+4
+* Promise her something, quietly
+= She holds you to it for the rest of your life. | love.a+20; honour+1
+* Make sure that all her uncles are watching
+= They're watching. You've married an army, as well. | mood.a+8; iqbal+6; love.a-4
+
+@lovers | img=zenana
+# No drums, no uncles
+There's a stair behind the library that isn't on any plan. {a} has the other key. She doesn't want a crown, she says, or a balcony, or a chaplain. She wants Thursdays.
+The door closes. What happens in Hindustan after that is somebody else's problem until morning.
+* Keep it secret
+= Everybody knows by Saturday. But they know quietly. | love.a+14
+* Don't bother to hide it
+= The court's scandalised, and rather impressed. | love.a+8; iqbal+3; mood.ulama-5; mood.pandits-5
+
+// ------------------------------------------------- love goes on
+
+@lover_letter | cat=love w=4 cd=50 img=minabazaar | cast=a:close,love>10
+# {a} would like to know something
+"If it were me or the province," she says. You're half asleep. "Which would it be?"
+* "You"
+= "Liar," says {a}, very pleased, and steals the blanket. | love.a+13; honour-1
+* "Which province?"
+= There's a silence. Then the bed starts to shake. She laughs until she cries. | love.a+16
+* Be asleep
+= You're not a good actor. She lets you have it, this once. | love.a-6
+
+@lover_wants | cat=love w=4 cd=60 img=shalimar | cast=a:close
+# {a} has a request
+It's not for herself. It's never for herself. There's a school for girls that she'd like to see built, and there's a jurist who says that it'll bring down the sky.
+* Build it
+= The sky stays up. She goes there every Tuesday, and comes home with chalk on her sleeves. | gold-6; love.a+18; tech+20; mood.ulama-6; mood.peasants+4
+* Build it, and make the jurist cut the ribbon [dip 12]
++ He makes a very fine speech. By the end he thinks that it was his idea. | gold-6; love.a+22; tech+20; mood.ulama+3
+- He makes a very long speech. It isn't fine. | gold-6; love.a+12; mood.ulama-9
+* "Not this year"
+= "It's what they said to my grandmother," she says. | love.a-13
+
+@lover_cold | cat=love w=4 cd=50 img=prison | cast=a:close,love<8
+# {a} isn't speaking to you
+She isn't not speaking to you either. She says good morning. She says that the soup's good. It's like living with an ambassador.
+* Ask what you've done, and don't defend yourself
+= It takes an hour, and there are dates. You'd forgotten some of them. You don't say so. At the end she cries, and then she's hungry. | love.a+22
+* Send jewels
+= She sends back a receipt. | gold-3; love.a+2
+* Leave her to it
+= It gets quieter. You hadn't thought that it could. | love.a-14; op.a-10
+
+@lover_spy | cat=love w=3 cd=200 img=act_gossip | cast=a:close,secret=spy
+# What was in the saddle
+You weren't looking. The stitching had come loose. It's her handwriting, and it's four pages about you, and it's going north. The strange thing's how well she's caught you. The last line's crossed out. You hold it up to the lamp. It says, "I find that I can't go on with this."
+* Sew it up again, and say nothing
+= The next one's shorter. The one after that's about the weather. There isn't another. | love.a+16; me.int+1
+* Show her the letter
+= She doesn't cry. She tells you all of it, beginning with who. It takes until dawn, and at the end of it you've lost a spy, and found somebody who'll never lie to you again. Probably. | love.a+28; clue; honour+1
+* Tell her what to write [int 12]
++ For two years a certain king knows exactly what you'd like him to know. She thinks it's the funniest thing that's ever happened to her. | love.a+14; iqbal+7; me.int+1
+- Her masters aren't fools. They stop paying her, and they start watching you. | love.a-8; iqbal-4
+
+@ambitious_wife | cat=love w=3 cd=100 img=throne | cast=a:close,trait=ambitious
+# {a} has been sitting in your chair
+She doesn't get up. "It's too big for you," she says. "I'm not being rude. It's too big for anyone. It wants two."
+* Have a second chair made
+= It's exactly the same height. The court stares at it for a week. Then it starts bringing her the difficult questions, because she answers them. | love.a+26; op.a+14; iqbal+4; mood.ulama-8; mood.pandits-4
+* "It's taken"
+= "So I see," says {a}. She smooths the cushion as she goes by. | love.a-15; op.a-12
+* Sit on the arm of it, and ask what she'd do first
+= She'd start with the salt tax. You talk till the candles go. She's better at it than you are. You decide to be proud of it. | love.a+16; me.ste+1
+
+@jealous_wife | cat=love w=3 cd=80 img=kitchen | if=wives>=1 | cast=a:wife,love<30;b:close
+# Glass in the sugar
+{b}'s sherbet had ground glass in it. She noticed because it glittered. Nobody's saying anything, and {a}'s gone to bed early with a headache.
+* Ask {a}, to her face
+= "If I'd done it," says {a}, "she wouldn't have noticed." It's not a no. It's not even a very good not-a-no. | love.a-8; op.a-8; love.b+8
+* Taste everything of {b}'s yourself, for a month
+= You do it at the high table, in front of everybody. There's no more glass. | love.b+22; love.a-12; health-2
+* Move {b} to another palace
+= She's safe, and she's lonely. She writes to you about the birds. | gold-4; love.b-6; love.a+6

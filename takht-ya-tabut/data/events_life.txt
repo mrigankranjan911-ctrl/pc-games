@@ -1,0 +1,198 @@
+// Your own life: the body, the family, friends, luck and small disasters.
+
+@brother_dare | cat=life w=3 cd=60 img=hunt | cast=a:brother
+# {a} has a terrible idea
+It's a waterfall. He's done it twice, he says. He's wet, he's bleeding slightly from one ear, and he's as happy as you've ever seen him. "You used to be fun," he says.
+* Jump
+= You're in the air for a very long time. You're ten years old, and nobody's ever died. Then you hit the water. | op.a+18; health-4; iqbal+3
+* "Somebody's got to run the country"
+= "Yes," says {a}. "Somebody does." He jumps again, on his own. | op.a-10
+* Push him
+= It's what brothers are for. | op.a+12
+
+@fever | cat=life w=3 cd=70 img=hakim
+# You can't get warm
+It's May. Dogs are dying of the heat. You've got four blankets on, and you can see the courtiers through the door, standing in little groups, not talking.
+* Do exactly as the physician says
+= It's all bitter, and there's a leech. In nine days you're up. They all say how well you look, and they all look at each other. | health-6; iqbal-2
+* Hold court from the bed [dip 11]
++ You hear eleven petitions, and make two jokes. The groups at the door break up. | health-12; iqbal+9; op.all+3
+- You fall asleep in the middle of the third one. It was the ambassador's. | health-14; iqbal-6
+* Tell them that you're dying, and listen [int 11]
++ It's an education. You get better on Thursday, and three people have to change their plans. | health-6; clue; me.int+1; iqbal+4
+- You're rather too convincing. Someone's already measured the chair. | health-8; op.all-5; iqbal-4
+
+@old_friend | cat=life w=3 cd=100 img=village
+# Someone from before
+He's a potter. You learned to swim together. He's walked for eleven days, he's got clay in his ears, and the guards have been keeping him in the yard since morning because he used your first name.
+* Clear your day
+= You sit on the kitchen step until it's dark. He tells you that you've got fat. Nobody's told you anything true for a year. | iqbal+4; me.dip+1; mood.peasants+5; health+5
+* Give him gold
+= He takes it, and looks at it. "I'd only wanted to see you," he says. | gold-2; iqbal-1
+* You've a council at noon. Tomorrow?
+= Tomorrow he's gone. He's left you a cup. It's a very good cup. You never use it. | me.ste+1; iqbal-2
+
+@portrait | cat=life w=3 cd=100 img=accounts
+# The painter would like you to sit still
+He's drawn you as a lion, with a halo, standing on a globe, forgiving somebody. You ask who's being forgiven. "Whoever you like," says the painter.
+* Hang it in the hall
+= After a week you catch yourself standing like it. | iqbal+7; gold-2
+* "Paint what you see"
+= It takes him a month. There's a tired young person with ink on one thumb and rather frightened eyes. You keep it in the bedroom, turned to the wall. | me.lrn+1; me.dip+1
+* Draw a moustache on the lion
+= The court laughs for a full minute before it remembers to look at your face. You're laughing too. | op.all+5; iqbal-2
+
+@saint_visit | cat=life w=3 cd=90 img=road
+# An old man is sitting in the road
+Your procession's stopped. Four hundred people, nine elephants and a band have stopped, because he won't move out of the shade. "You move," he says. "You've got the legs."
+* Go round
+= It takes an hour. "Now you've been somewhere that you didn't mean to go," he calls after you. "Do it more often!" | iqbal+4; mood.peasants+7; mood.ulama+3; mood.pandits+3
+* Sit down next to him
+= You talk about onions. You feel better than you have since the coronation. | health+9; me.lrn+1; iqbal+2
+* Have him lifted, carefully, to one side
+= He weighs nothing at all. It rains on you for the rest of the week, and on nobody else. | iqbal-4; health-3
+
+@nightmare | cat=life w=3 cd=90 img=zenana | if=wins>=2
+# The same dream
+You're on the field again. It's quiet. They all get up, both sides, and they brush themselves off, and they look at you as if you were late.
+* Have prayers said for all of them, both sides
+= The list of names takes four days to read. Mothers have come from the other side of the border to listen. | gold-3; mercy+1; iqbal+5; mood.peasants+8; health+5
+* Work until you can't dream
+= You get a great deal done. You start seeing things out of the corner of your eye. | me.ste+1; health-10
+* Wine
+= It works. It works the next night, too. | health-8; mood.ulama-4; op.all+2
+
+@chess_stranger | cat=life w=2 cd=100 img=caravanserai
+# A stranger in the caravanserai
+You like to go out in an ordinary coat. Tonight a merchant's explaining to you what's wrong with the king. He's got a list. He's moving the salt about to show you.
+* Argue with him
+= You lose. He's right about the bridges. | me.ste+1; gold-1
+* Buy him dinner, and send for him in the morning
+= He's brought in, sees you, and goes grey. You ask him to go on from item six. He's now your inspector of bridges, and he still has the list. | all.prosp+3; mood.merchants+6; iqbal+4
+* Ask who told him all this [int 10]
++ It's a clerk in your own treasury. He's been selling your letters by the page. | gold+5; clue; me.int+1
+- "Everybody knows it," he says. That's worse. | iqbal-2
+
+@arrow_wild | cat=threat w=3 cd=70 img=hawking
+# An arrow in the saddle
+You were bending to tighten a strap. When you sat up it was there, still humming, in the place where you'd been. It's got no mark. There are two hundred men within bowshot, and every one of them looks horrified.
+* Ride on, as if you hadn't noticed
+= It's what they talk about for a month. You notice that your hands are shaking, later, when you try to eat. | iqbal+11; op.all+2; clue
+* Line them all up, and smell their strings [int 11]
++ One of them's been waxed this morning. He'd been aiming at a pigeon. He really had. You believe him, and he'd now die for you. | men+60; mercy+1; me.int+1
+- They've all been waxed this morning. It was inspection day. | op.all-4; tyranny+3
+* Double the guard, today and always
+= You feel safer. You can't hear the birds for the boots. | flag=guarded; fn=guard; iqbal-3
+
+@taster_cat | cat=threat w=3 cd=90 img=kitchen
+# The cat's asleep on the fish
+She isn't asleep. The cook's crying and swears that he only bought it this morning. It might have been bad fish. It's the second bad fish this year.
+* Hire a taster
+= He's a cheerful man. He tells you that he's been dead twice. | fn=taster; clue
+* Forgive the cook, in front of the kitchen
+= He kisses your feet. From now on no fly settles on your plate without his knowing its family. | mercy+1; op.all+3; clue
+* Eat something else
+= You have an egg. You peel it yourself. | me.int+1
+
+@bad_omen | cat=life w=2 cd=90 img=comet
+# The star with a tail
+It's been there for four nights. The astrologers have all gone to visit relatives. The bazaar has decided that it means the death of a king, and is being extremely nice to you.
+* Announce that it's yours, and that you sent for it
+= It's so outrageous that people start to believe it. When it goes, you say that you've finished with it. | iqbal+12; mood.ulama-5; mood.pandits-4
+* Ask which king
+= There's a rush of replies. Every one of them's got a neighbour in mind. | iqbal+4; op.all+2
+* Look at it through your scholars' brass tube
+= It's very beautiful, and it isn't the least bit interested in you. You find that restful. | tech+20; me.lrn+1
+
+@horse_dies | cat=life w=2 cd=120 img=river | if=wins>=1
+# Your horse is old
+He carried you out of the first battle, when you'd rather have stayed. He can't get up this morning. The grooms are standing about with their turbans off.
+* Sit with his head in your lap until it's over
+= It takes most of the day. The whole empire waits, and nobody says a word about it. Hard old captains who've never liked you bring water. | op.all+9; iqbal+3; health-2
+* Give him a tomb
+= It's marble. The jurists object. It's got a better garden than theirs. | gold-3; iqbal+5; mood.ulama-3; morale+5
+* Leave it to the grooms
+= You've a council. You don't hear a word of it. | me.ste+1; morale-4
+
+@holi | cat=life w=3 cd=40 img=holi | if=month=3
+# Holi
+There's a bucket of red water on the balcony, and a small boy behind it, and your chief minister's walking across the courtyard in white.
+* Take the bucket from the boy
+= You don't miss. There's an appalling silence, and then the chief minister picks up a handful of green, very slowly, and rolls up his sleeves. | op.all+9; mood.pandits+5; mood.peasants+6; mood.ulama-4
+* Give the boy a coin not to
+= He takes the coin. He does it anyway. | op.all+2; iqbal+1
+* Watch from the window
+= They're all the same colour down there. You can't tell who's who. | iqbal+2; me.lrn+1
+
+@eid | cat=life w=3 cd=40 img=eid | if=month=8
+# Eid
+There's one long line of men on the grass, with their shoes behind them. A sweeper's kneeling next to a general. It's the only morning of the year when it happens, and you've come out without your guard.
+* Kneel at the end, next to the sweeper
+= He moves over to make room. He doesn't look to see who it is. | mood.ulama+9; mood.peasants+8; iqbal+5
+* Feed the city
+= Eleven thousand plates. Somebody counts, and it's you, and you feel splendid. | gold-4; mood.peasants+9; mood.ulama+4; op.all+3
+* Send sweets to the temples as well
+= The pandits send back twice as many. It turns into a sort of war. Everybody's sick. | gold-2; mood.pandits+8; mood.ulama+2; all.unrest-4
+
+@diwali | cat=life w=3 cd=40 img=diwali | if=month=11
+# Every lamp in the city
+There's one on every step, and every sill, and every boat. From the roof it looks as if somebody's spilled the sky.
+* Open the treasury for one night: every debtor's fine is paid
+= You can hear the cheering going from street to street, like something falling downstairs. | gold-5; mood.peasants+13; mood.merchants+6; mood.pandits+6; iqbal+4
+* Gamble with your captains. It's lucky [int 10]
++ You take nine lakhs and an elephant off them, and give back the elephant. | gold+7; op.all+3
+- You lose nine lakhs and an elephant. They give back the elephant. | gold-7; op.all+5
+* One lamp, for the ones who aren't here
+= You put it on the water yourself, and watch it as far as the bend. | health+5; op.all+3
+
+@kin_debts | cat=life w=2 cd=100 img=bazaar | cast=a:brother
+# {a} owes some people some money
+They're the sort of people who don't write it down. There are three of them in the anteroom, they've brought {a}'s ring, and they've been very polite to the cushions.
+* Pay it
+= {a} can't look at you. Then he does, and it's a boy looking. | gold-6; op.a+16
+* Pay it, and make him work it off in the treasury
+= He's hopeless at it. But he's never late, and by winter he can add. | gold-6; op.a+3; me.ste+1
+* "I don't know that ring"
+= They bow. {a} comes home on Friday, walking oddly. He never mentions it. | op.a-26; plot.a=any
+
+@gambler | cat=life w=2 cd=90 img=mehfil | cast=a:noble
+# {a} wants to play for something real
+It's late. There's been wine. {a}'s put {a.his} sword on the table, the good one, with the ruby. "Against your ring," {a.he} says. The room goes very quiet and very happy.
+* Play [int 11]
++ You turn over the last card. You give {a.him} back the sword, and keep the story. | op.a+13; iqbal+9
+- {a.He} looks at your ring on {a.his} finger. {a.He}'d rather have lost, you can see it. | iqbal-7; op.a+4
+* Play, and let {a.him} win a smaller thing
+= {a.He} wins your hat. {a.He} wears it for years. | op.a+11; op.all+2
+* Go to bed
+= They're all very understanding. | iqbal-3
+
+@teacher | cat=life w=2 cd=140 img=schoolroom
+# Your old teacher is in the third row
+You're giving a speech. He's got one hand behind his ear. You see him wince. He's ninety, he used to hit you with a ruler, and you've just made the same mistake as you did when you were nine.
+* Stop, and correct yourself
+= Nobody else noticed. He nods, once. It's the best review that you'll ever get. | me.lrn+1; me.dip+1; iqbal+2
+* Send him a pension
+= He sends it back with the spelling corrected. | gold-1; me.lrn+1
+* Make him teach the children of the palace
+= By the end of the month they're all terrified, and they can all read. | tech+20; op.all+2
+
+@jealous_god | cat=life w=2 cd=120 img=ravines | if=iqbal>=60
+# Everything's going very well
+You haven't lost a battle, a horse or an argument for a year. An old nurse has started tying black thread round your bedpost. "Don't laugh so loudly," she says. "It wakes them up."
+* Give something away, before it's taken
+= You leave a ruby in a beggar's bowl, and don't look back. It hurts. That's how you know that it's worked. | gold-8; mood.peasants+8; health+6; clue
+* Laugh loudly
+= It echoes rather more than you'd expected. | iqbal+7; health-9
+* Let her tie the thread
+= There's a good deal of it by the end of the year. | iqbal-2; op.all+2; clue
+
+@swim | cat=life w=2 cd=120 img=river | if=age<40
+# Across the Ganga, and back
+Babur's swum every river that he's ever come to. Everybody's told you so. It's a mile wide here, it's brown, and there's something out in the middle with its eyes above the water.
+* Swim it [mar 11]
++ Thirty-three strokes, and a rest, and thirty-three strokes. On the far bank there's a fisherman, who asks if you've lost your boat. | iqbal+12; health+5; morale+8
+- You get most of the way. | health-20; iqbal+2
+* Swim it in the night, with nobody watching
+= You never tell anyone. It's yours. | health+4; me.mar+1
+* Build a bridge
+= It's got nineteen arches. Nobody will ever sing about it, and forty thousand people will use it every day. | gold-8; prov.trade+1; mood.merchants+7

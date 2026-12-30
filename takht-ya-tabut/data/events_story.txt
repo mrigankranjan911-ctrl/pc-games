@@ -1,0 +1,395 @@
+// Events that the engine calls by name, and the opening story.
+// @id | w=weight cd=months img=picture p=place r=realm | if=tests | cast=letter:tests
+// * choice [skill difficulty] {if tests}   + if it works | effects   - if it doesn't | effects   = no roll | effects
+
+@opening_T | img=c_march
+# After Panipat
+It took one morning. Ibrahim Lodi had a hundred thousand men and a thousand elephants, and by noon he had none of them, and you were standing beside him, and he was dead.
+Babur Padshah has given you Sambhal for it. "It's a good province," he said. "You'll need to go and see whether it knows that it's yours."
+It does now. Round about you, every fort with a gate has decided that it's a kingdom: Mewat, Kannauj, Kalpi, Bayana. They won't all be forts for long. The only question is whose.
+* Ride in at the head of your men, in armour
+= The town turns out to look. They've seen conquerors before. They've not seen one this young, or this dusty. | iqbal+6
+* Send the grain carts in first
+= By the time you arrive, they've eaten. It makes a great deal of difference to the cheering. | gold-3; prov.unrest-10; mood.peasants+6
+* Go in at night, and ask in the kitchens who runs things
+= It's the grain-dealer's mother. You have a useful conversation. | me.int+1; prov.control+8
+
+@opening_R | img=hillfort
+# After Panipat
+The news came up the rock with a man who'd ridden two horses to death. Delhi's fallen. The Lodis are finished. A Turk from Kabul is sleeping in Agra and complaining about the heat.
+"He'll go home," said Rana Sanga. "They always go home." He has one eye, one arm and eighty scars, and he's usually right.
+You hold Narwar for him. Round about you, every fort with a gate has decided that it's a kingdom: Gwalior, Bayana, Kalpi. They won't all be forts for long. The only question is whose.
+* Swear on your sword, in front of everyone, to hold the rock
+= They bang their shields. Old Bhim Singh has something in his eye. It's dust, he says. | iqbal+6
+* Open the granary for the first night
+= By dark they've eaten. It makes a great deal of difference to the singing. | gold-3; prov.unrest-10; mood.peasants+6
+* Ask who, exactly, has been selling the fort's lamp oil
+= It's a cousin. It's always a cousin. He becomes extremely useful. | me.int+1; prov.control+8
+
+@opening_A | img=patna
+# After Panipat
+The Sultan's dead. He's the first king of Delhi ever to die in a battle, and people keep telling you so as if it were a consolation.
+Your cousins are all writing to you. Every one of them is the rightful leader of the Afghans. The Lohani sultan at Bihar has the best handwriting, so for the moment you're his man at Ghazipur.
+Round about you, every fort with a gate has decided that it's a kingdom: Kannauj, Kara, Rohtas. They won't all be forts for long. The only question is whose.
+* Read the Sultan's name in the Friday prayer, one last time
+= Hard men weep, and then look round to see who saw. They'll remember who was standing in front. | iqbal+6
+* Feed the men who walked home from Panipat
+= They've not got boots. They've got long memories. | gold-3; prov.unrest-10; mood.peasants+6
+* Sit up all night with the revenue rolls
+= One village has paid nothing for nineteen years. It's your village now, and it's very surprised. | me.ste+1; prov.control+8
+
+@accession | img=darbar
+# The seat's still warm
+You stood by the bier this morning. This afternoon they've put you in the chair. It's lower than it looked.
+They're all here: the ones who loved the dead, the ones who didn't, and the ones who are looking at you and doing sums.
+* Speak well of the dead, and promise nothing [dip 10]
++ It's short, and it's true, and two old men come forward and put their swords at your feet. The rest have to, then. | op.all+12; iqbal+8
+- You lose your place, and somebody coughs. | op.all-3
+* Open the treasury
+= Nothing says "long live the king" like a full hand. | gold-8; op.all+13
+* Ask each of them, by name, what they were promised
+= It takes until midnight. Some of it was even true. | op.all+7; me.int+1; iqbal+3
+
+@monsoon_warning | img=comet
+# The astrologers are not happy
+"The clouds are coming from the wrong side," says the astrologer. He's been putting off telling you for three days. "It may rain. It may not rain enough."
+The harvest's in September. You've a few months, and they'll go quickly.
+* Buy grain now, while it's cheap
+= The carts go out by night, so as not to frighten the price. | gold-7; flag=grain
+* Let the villages off this year's share
+= They don't believe it until the collector's gone past the gate. | gold-4; all.unrest-10; mood.peasants+12
+* The clouds will do as they like
+= You're quite right. That's what's worrying people. | mood.peasants-4
+
+@monsoon_wrong | img=monsoon
+# The first rains are late
+It's July, and the sky's the colour of a brass plate. Nobody warned you. You learn afterwards that somebody meant to.
+* Buy grain, at any price
+= At any price is exactly what they charge you. | gold-11; flag=grain
+* Lead the prayers for rain yourself [lrn 11]
++ Forty thousand people on a dry river bed. It rains on the third day. Not much, but it rains, and it was you who asked. | iqbal+10; mood.ulama+5; mood.pandits+5; flag=grain
+- Forty thousand people, and a clear blue sky. | iqbal-6
+
+@famine | img=famine
+# There's nothing in the bazaar
+In {p} they've eaten the seed corn. Next they'll eat the bullocks, and after that there's no next year. A woman's sold her door.
+* Open every kitchen you have
+= You see one of the lines yourself. It goes round the wall and out of sight. It's moving, though. | gold-10; prov.unrest-25; mood.peasants+16; mercy+1; iqbal+4
+* Hang a hoarder in the grain market [int 10]
++ It's the right one. By evening the price has halved, and all sorts of grain has been remembered. | prov.unrest-15; mood.merchants-8; iqbal+3
+- It's the wrong one. He was the one who'd been giving it away. | tyranny+8; mood.merchants-14; prov.unrest+10
+* Keep the grain for the army
+= The army's fed. The army has cousins in {p}. | prov.unrest+22; prov.prosp-15; mood.peasants-16; mercy-1
+
+@rising | img=dacoits
+# The villages have stopped paying
+{p} has had enough. They've put the tax collector on a donkey, facing backwards, and sent him home to you with a drum.
+There are four thousand of them. They've got clubs, two old swords and a holy man.
+* Ride out and talk to them [dip 11]
++ You get off your horse. That's what does it. The old man who's leading them turns out to want eleven quite reasonable things. | prov.unrest-35; mood.peasants+10; iqbal+5
+- Somebody throws a brick. It's a good throw. | health-8; prov.unrest+5; iqbal-3
+* Send the horsemen
+= It's over in an hour. It'll be over for a generation, in that village, and they'll tell it to their children. | prov.unrest-45; prov.prosp-14; mood.peasants-14; mercy-1; men-30
+* Forgive the year's tax
+= The donkey comes back, with flowers on. | gold-6; prov.unrest-30; mood.peasants+8
+
+@comes_of_age | img=crowning
+# Eighteen
+{a} is eighteen today, and has your chin, and is looking at your chair the way that people look at a house they might buy.
+* Give {a.him} a sword, and a seat in council
+= {a.He} says nothing foolish all morning. You're absurdly proud. | op.a+16; glory.a+4
+* Send {a.him} to learn war the hard way
+= {a.He} comes back with a scar and an opinion of quartermasters. | op.a+4; glory.a+8
+* Keep {a.him} close. It's safer
+= Safer for whom, {a.he} doesn't ask. | op.a-8
+
+@birth | img=zenana
+# A cry in the night
+They wouldn't let you in, and then they did. {a} is exhausted, and triumphant, and holding {b}, who's furious.
+* Give away your weight in silver
+= The whole town's drunk by noon, including the scales. | gold-5; iqbal+6; love.a+10; op.all+3
+* Sit with {a.him} till morning
+= Nobody says anything. It's the best night of the year. | love.a+20
+* Ask the astrologer
+= "A great future," he says. He's never once said anything else. | iqbal+2; love.a+3
+
+@arrival | img=embassy
+# {a} is at the gate
+{a.bio}
+He'd like a place at your court. He's brought a horse for you, and it's a rather better horse than his own.
+* Welcome him properly
+= He eats like a man who's been sleeping in ditches. By the end of the evening he's told everyone's favourite story, and it's about you. | gold-2; op.a+10
+* Give him a mat and a bowl, and see
+= He takes both without a word. You'll have to work out what that means. | op.a+1
+* We're full
+= He nods, and rides on. You wonder, later, whose court he'll be at next. | leave.a
+
+@arrival_f | img=nauroz
+# {a} is at the gate
+{a.bio}
+She isn't asking for shelter. She's asking what your court's like, and she'd like a true answer.
+* "Dangerous. Come in"
+= "Good," says {a}. "I was afraid that it'd be dull." | op.a+10; love.a+6
+* Give her rooms, an income and no advice
+= She notices the third one most. | gold-2; op.a+13
+* Ask what she wants
+= "I'll tell you when I trust you," she says. "I wouldn't wait up." | op.a+5; love.a+3
+
+@law_anger | img=chowk
+# They've come about the law
+The {group} have sent three grey-bearded men to say that they're loyal, that they've always been loyal, and that they'd be a good deal more loyal if you hadn't.
+* Explain it to them, all evening [dip 12]
++ They don't like it. But they were asked, and they were given dinner, and they'll say so. | mood.g+13; iqbal+2
+- You explain it so well that they finally understand it. | mood.g-9
+* Give their chiefs something shiny
+= Principles are heavy things to carry home. Gold's lighter. | gold-6; mood.g+10
+* "It's the law"
+= They bow very low. It's a sort of answer. | mood.g-7; iqbal+4
+
+@murder_known | img=chowk
+# Everybody's talking about {n}
+Nobody says that it was you. They stop talking when you come in, and that says it.
+* Weep at the funeral [int 11]
++ You're very good at it. You're a little frightened by how good. | tyranny+3; me.int+1
+- The widow watches you the whole time. | tyranny+12; honour-1
+* Let them talk
+= Some of them are frightened now. It isn't the same as loyal. | tyranny+10; iqbal+3
+
+@murder_failed | img=dacoits
+# The wrong knife
+{a} is alive. Your man isn't. {a.He} came to dinner tonight with {a.his} arm in a sling, sat down opposite you, and asked for the salt.
+* Pass the salt
+= {a.He} thanks you. Everything about it's perfectly polite. | op.a-40; tyranny+5
+* Say it to {a.his} face, and offer peace [dip 13]
++ "Well," says {a}, after a very long time. "At least you came yourself." | op.a-8; honour+1; gold-3
+- {a.He} leaves the table. {a.He} leaves the town. | leave.a; tyranny+8
+
+@peace_harsh | img=c_submit
+# {king} will accept your surrender
+His envoy's very sorry about everything. He has a list. He reads it slowly, so that you can enjoy it.
+* Give him the land he's standing on
+= You sign. The pen's a nice one. He lets you keep it. | fn=peace_land
+* Pay him to go away
+= Eleven camels leave by the north gate. You count them. | fn=peace_gold
+* Kneel, and call him your lord
+= The carpet's very well made. You get to look at it for some time. | fn=peace_kneel
+* "Tell him to come and get it"
+= Nobody in the room breathes. Then somebody at the back starts banging a shield. | morale+14; iqbal+4
+
+@peace_sweet | img=embassy
+# {king} has had enough
+His envoy's brought dates, a hawk and a great deal of regret. "There's been," he says, "a misunderstanding."
+* Take his gold, and let him go home
+= He counts it out himself. His hands aren't quite steady. | fn=peace_tribute; iqbal+5
+* Send back the hawk
+= You keep the dates. The war goes on, and now he's frightened. | morale+6; score.r+8; mercy-1
+
+@peace_tired | img=c_winter
+# Nobody can remember who started it
+It's been years. The two armies know each other's songs. {king} has written you a letter with, for once, no titles in it. "Shall we stop?"
+* Yes. God, yes
+= They take down the tents in the rain. Both sides wave. | fn=peace_white
+* Not yet
+= You fold the letter up small. Your men are watching you do it. | morale-10
+
+@captured | img=c_submit
+# The lord of {r}
+They bring in {a} without his turban. Yesterday he ruled {r}. He looks round at the hall, and you see him recognise his own carpet.
+"Well," he says. "What does one do now?"
+* Raise him up. Give him {p} back, as your man
+= You put his own sword back in his hand. The whole hall watches the point of it. He turns it round, and kneels. They'll sing about that. They'll sing about it whichever way it ends. | join.a; op.a+26; give.a; mercy+1; iqbal+7; mood.a+8
+* Keep him at court, where you can see him
+= He asks for a room with a window. It's not so much to ask. | join.a; op.a-6; mood.a+3; iqbal+3
+* Kill him
+= He asks for his turban first. You let him have it. {r} will be quieter now, and so will your friends. | kill.a; mercy-1; iqbal+5; mood.a-9; prov.unrest+8
+* A horse, a purse, and the road to anywhere else
+= He goes without looking back. Men who don't look back are the ones who come back. | leave.a; gold-2; mercy+1
+
+@threat_gathers | img=c_march
+# Banners in {r}
+{king} is buying horses. Not a few: every horse in every fair from here to the hills. He's told your envoy that it's for a wedding.
+It'll be six months, your captains say. Perhaps less.
+* Send him something handsome, and flatter him [dip 12]
++ He's not a complicated man. He's delighted. The horses go north instead. | gold-4; me.dip+1
+- He keeps the present, and sends back a question about your walls. | gold-4; next=threat_comes@4
+* Pay his cousin to have ambitions [int 12]
++ By midsummer he's far too busy with his own family to bother with yours. | gold-5; foe-30
+- The cousin takes the gold and tells him everything. | gold-5; next=threat_comes@3
+* Let him come
+= You start walking the walls in the evenings. After a week, half the garrison's walking them with you. | next=threat_comes@6; morale+8; iqbal+3
+
+@threat_comes | img=b_deccan
+# He's coming
+It wasn't a wedding. {king} has crossed the border with everything he has, and a letter that uses the word "regrettably" twice.
+* Call the host
+= The drums go up onto the gate. You hadn't noticed how quiet the town was until they started. | warnow; morale+5
+* Offer him ten lakhs to turn round {if gold>=10}
+= He thinks about it for two days. Then he turns round. Your captains don't look at you at dinner. | gold-10; iqbal-10
+
+@league | img=embassy
+# They've stopped hating each other
+You took too much, too quickly, and you made it look easy. Now {king} has sat down to dinner with people whom he'd sworn never to forgive. There was only one subject. It was you.
+They've sworn an oath on three different holy books. They'll come together, and they'll come soon.
+* Give back a little of what you took, with a sad face [dip 12]
++ You give it back so gracefully that two of them quarrel over it before the ink's dry. There's no league by the end of the month. | gold-6; iqbal-6; dread-30
+- They take what you offer. Then they come for the rest. | gold-6; fn=league
+* Pay one of them to be late [int 12]
++ He's very late. He's so late that the others go to look for him, with torches. | gold-7; dread-20; fn=league_one
+- He takes your gold, and he's early. | gold-7; fn=league
+* "All of them? Good. It saves walking"
+= It's repeated in every tent in the army within an hour. You go out to the privy and are sick. Nobody sees. | fn=league; morale+16; iqbal+6
+
+@general_won | img=c_return
+# {a} has won your battle
+The army's come home singing. It takes you a moment to notice that the name in the song isn't yours.
+* Meet {a.him} at the gate, and get off your horse
+= {a.He} is so surprised that {a.he} forgets to be modest. The army roars, and it's for both of you. | op.a+16; iqbal+3; glory.a+4
+* A robe, a purse, and a quiet word about whose army it is
+= {a.He} understands. {a.He} was always quick. | gold-3; op.a+3; glory.a-4
+* Say that it was a well-planned battle, and look modest [int 11]
++ By evening half of them remember you being there. | iqbal+8; op.a-7
+- Somebody laughs. It's not {a}. You'd have preferred {a}. | iqbal-4; op.a-12
+
+@victory_field | pool=victory img=battle
+# The field, afterwards
+The crows are here already. {king}'s drums are lying on their sides. Your men keep touching your stirrup as you go by, as if it were good luck.
+They want to know what happens to the prisoners.
+* Let them go home, with bread
+= They don't run until they're over the hill. After that every fort in the country knows what surrendering to you is like. | mercy+1; iqbal+6; mood.peasants+4
+* Take them into your own ranks
+= They change sides as if they were changing shirts. Some of them had been on your side before. | men+180; foot+350; morale-4
+* Build a tower of heads
+= It's an old custom. It can be seen from a long way off, and that's what it's for. | mercy-2; iqbal+10; mood.peasants-6; mood.ulama-3
+
+@victory_tent | pool=victory img=c_return
+# The king's own tent
+{king} left in a hurry. The soup's still warm. There's a chest, a very good carpet, and a writing-box full of letters from people who've sworn that they're loyal to you.
+* Read the letters
+= You read them by his lamp. It's a long night. In the morning you know exactly who to smile at. | clue; me.int+1; op.all-2
+* Burn them unread, with everybody watching
+= The smoke goes straight up. Eleven men, in different parts of the crowd, start breathing again. | honour+1; op.all+9; iqbal+4
+* Never mind the letters. What's in the chest?
+= Eight lakhs, and a false beard. | gold+8
+
+@victory_boy | pool=victory img=b_persia
+# The man who held the flag
+Your standard went down in the second hour. A water-carrier picked it up. He held it until dark with a broken wrist, and he's been trying to give it back to somebody ever since.
+* Make him a captain, here and now
+= The nobles don't like it. Two thousand foot soldiers do. | morale+14; foot+200; mood.afghan-3; mood.rajput-3; mood.turani-3; mood.peasants+8
+* Give him a village
+= He asks if it's got a well. It has. He can't seem to stop nodding. | gold-1; morale+7; mood.peasants+5
+* Take the flag, and shake his good hand
+= He won't wash it for a month. | morale+5
+
+@caught | img=prison
+# {a}, and the thing that didn't happen
+It was {a}. You know, and {a.he} knows, and there are eleven people in the room who are finding the ceiling interesting.
+"I'd have been good at it," says {a}. "Better than you."
+* Take {a.him} away
+= {a.He} goes quietly. {a.He}'d packed a coat. | jail.a
+* "Perhaps. Why didn't you ask?" [dip 13]
++ You talk until the lamps go out. In the morning {a.he}'s still alive, and nobody understands it, least of all {a}. {a.He} never tries again. | stopplot.a; op.a+45; mercy+1; iqbal+8
+- "Because you'd have been kind about it," {a.he} says. {a.He} spits. | jail.a
+* Let {a.him} go home, and never mention it
+= {a.He} lives for years like somebody waiting to hear a noise. | op.a+12; stopplot.a; iqbal-4
+
+@revolt | img=b_maratha
+# {a} has shut the gates
+{a} holds {p}. This morning your flag came down off it, and was folded, and was sent back to you, clean and ironed.
+The letter's short. "I made you," it says. "I've decided to stop."
+* Read it aloud to the army
+= By the end they're growling. {a} used to be their friend, too. | morale+12; iqbal+3
+* Offer pardon, publicly, to anyone who leaves {a.him} [dip 12]
++ They come down off the walls on ropes, in twos and threes, all week. | foe-35; mercy+1
+- Nobody comes. They're loyal to {a}, it turns out. You wonder what that's like. | iqbal-3
+* Iron the flag again, badly, and take it back yourself
+= Somebody laughs, and then everybody does. You'd forgotten that an army can do that. | morale+9
+
+// ------------------------------------------------- story beats
+
+@khanwa_call | cat=story img=darbar r=over | if=t>=8,realm.mughal,realm.mewar,!flag.khanwa,peace
+# Every road goes to Khanwa
+It's come at last. Babur has sworn that he'll never drink again. Rana Sanga has put a mattress on his elephant, because his wounds won't let him sit. Every man in Hindustan who can hold a sword is walking towards one flat field near Agra.
+{king} has sent for you, and for every man you've got.
+* Go, and stand in the front line
+= You ride for nine days. When you come over the last hill there are fires as far as you can see, in both directions. | flag=khanwa; fn=khanwa_for; overop+18
+* Send the men, and stay at home with a fever {if vassal}
+= It's a very convincing fever. Your men go, and you listen to the road for a month. | flag=khanwa; men-150; overop-6; fn=khanwa_out
+* Go, and at noon change sides [int 13] {if vassal}
++ At noon exactly your drums stop, and then start again to a different tune. | flag=khanwa; honour-3; free; fn=khanwa_against
+- They'd guessed. They put you where the guns were, and you fight your way home across four provinces. | flag=khanwa; honour-3; men-400; foot-400; health-15; free; fn=khanwa_out
+
+@overlord_eye | cat=story img=darbar r=over | if=vassal,prov>=3,!war
+# {king} has noticed you
+"Three provinces," says the letter. "How quickly you've grown! You must come and tell us how. Bring your brother. We should so like to have him to stay."
+Everyone in the room knows what "to stay" means.
+* Send gold, and a better excuse [dip 11]
++ The excuse takes four of you a week to write. It has a flood in it, and an aunt. He laughs, and lets it go. | gold-5; overop+8
+- He's heard about the aunt before. | gold-5; overop-12
+* Go yourself, with six men
+= It's so unexpected that he can't think what to do about it. He gives you dinner, and a robe. You check the robe. | overop+20; iqbal+7; health-3
+* "He has his own work to do"
+= It's the first time you've said no to him. It's surprisingly easy to spell. | overop-18; iqbal+6; next=overlord_wrath@7
+
+@overlord_wrath | img=c_march r=over
+# The word is "disappointed"
+{king} isn't angry. He's written to say so. He's disappointed, and he's sending eight thousand men to tell you how much.
+* Double the tribute, and bow [dip 10]
++ He's mollified. It costs you. | gold-8; overop+16; iqbal-5
+- He takes the gold as an apology, and the men as a precaution. | gold-8; free; warnow
+* Send back his robe of honour
+= You've cut the sleeves off. It's worth it, for about a day. | free; warnow; iqbal+8; morale+10
+
+@brother_glory | cat=story img=polo | if=t>=16 | cast=a:brother
+# {a} would like a word
+{a}'s been laughing all evening. Then {a.he} stops. "When we were boys," {a.he} says, "you always had first pick. The horse. The bow. I never minded." {a.He} turns {a.his} cup round. "What's mine now? Really mine?"
+* "An army. Take the vanguard"
+= {a.He} looks at you to see if it's a joke. Then {a.he} has to go and look at the horses for a while. | op.a+24; glory.a+8; flag=brother_army
+* "My chair, one day. If you'll wait"
+= "I'm good at waiting," says {a}. {a.He} isn't. You've met {a.him}. | op.a+10; next=brother_waits@14
+* "You're drunk. Go to bed"
+= {a.He} goes to bed. {a.He} takes the bottle. | op.a-20; next=brother_waits@8
+
+@brother_waits | img=ravines
+# What {a} has been doing
+Your brother's been seen in the camp at night, going from fire to fire. He remembers everybody's name. He always did. He pays for the wine, and nobody knows with what.
+* Go down to the fires yourself, and sit next to him
+= He's telling a story about you, and it's a kind one. He sees you, and carries on, and the end of it's even kinder. You'll never know if he changed it. | op.a+18; morale+8
+* Find out who's paying [int 11]
++ It's a banker, and behind the banker there's a neighbour of yours. You pay the bill yourself, and leave it on {a}'s pillow. He's very quiet for a month. Then he hugs you so hard that it hurts. | gold-4; op.a+26
+- He finds out that you've been asking. | op.a-16; plot.a=any
+* Send him to the farthest fort you have
+= He goes without a joke. It's the first time you've ever seen him do anything without a joke. | op.a-14; glory.a+3
+
+@prophecy | cat=story img=ravines | if=t>=26
+# The woman at the ford
+She's selling cucumbers. She looks at your hand while she's counting out the change.
+"That's a long line," she says, "and somebody's going to cut it. It won't be somebody you hate. You're careful with those."
+* "Who?"
+= "Somebody who eats at your table. Two cucumbers or three?" | flag=prophecy; clue
+* Give her gold
+= "It's not for sale," she says. She keeps the gold. | gold-1; iqbal+4; flag=prophecy
+* Laugh
+= She laughs too. You both go on for slightly too long. | flag=prophecy; iqbal+1
+
+@first_five | cat=story img=crowning | if=prov>=5
+# What shall we call you?
+Five provinces. The scribes have a difficulty. They've been writing your old title on orders to men who have grander ones.
+"There'd have to be a ceremony," says the chamberlain. He's already ordered the cloth.
+* A proper one, with elephants
+= One of the elephants sits down in the middle of it. It's agreed to be a sign of something. | gold-9; iqbal+15; op.all+6
+* Ten minutes, and back to work
+= The old soldiers like it better than any elephant. | iqbal+5; morale+10; op.all+3
+* Have your enemies' names read out first
+= It's a longer list than you'd remembered. The new ones in the crowd listen very carefully. | iqbal+9; mercy-1
+
+@first_twelve | cat=story img=throne | if=prov>=12
+# The top of the stairs
+You've twelve provinces. There's nobody left above you to be angry with. You notice, at dinner, that nobody's told you a joke for a month.
+It's going to be different now. The enemies are inside, and they bring you your slippers.
+* Double the guard on your own door
+= They're good men. You spend a bad night wondering who chose them. | gold-4; iqbal+4; clue
+* Give a feast for everyone who's ever fought beside you
+= For one night it's a muddy camp again, and you're all going to live for ever. | gold-8; op.all+13
+* Sit in the empty hall for a while
+= It's a very comfortable chair. That's the trouble with it. | iqbal+10; me.lrn+1

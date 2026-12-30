@@ -1,0 +1,1228 @@
+{
+"w": 2400,
+"h": 2305,
+"order": [
+"kabul",
+"kandahar",
+"badakhshan",
+"peshawar",
+"lahore",
+"sirhind",
+"delhi",
+"agra",
+"sambhal",
+"narwar",
+"ghazipur",
+"gwalior",
+"kannauj",
+"awadh",
+"jaunpur",
+"kara",
+"bihar",
+"rohtas",
+"chittor",
+"ajmer",
+"ranthambore",
+"chanderi",
+"amber",
+"jodhpur",
+"nagaur",
+"bikaner",
+"jaisalmer",
+"mandu",
+"ujjain",
+"bhilsa",
+"ahmedabad",
+"surat",
+"junagadh",
+"kutch",
+"burhanpur",
+"garha",
+"chanda",
+"bastar",
+"ratanpur",
+"gaur",
+"satgaon",
+"sonargaon",
+"sylhet",
+"chittagong",
+"cuttack",
+"midnapore",
+"rajahmundry",
+"ahmadnagar",
+"daulatabad",
+"chaul",
+"ellichpur",
+"bidar",
+"bijapur",
+"sholapur",
+"golconda",
+"warangal",
+"hampi",
+"raichur",
+"udayagiri",
+"mysore",
+"gingee",
+"tanjore",
+"madurai",
+"mangalore",
+"goa",
+"calicut",
+"quilon",
+"jaffna",
+"kotte",
+"kandy",
+"multan",
+"bhakkar",
+"thatta",
+"kalat",
+"makran",
+"srinagar",
+"jammu",
+"kangra",
+"kumaon",
+"kathmandu",
+"leh",
+"guge",
+"shigatse",
+"lhasa",
+"kochbihar",
+"garhgaon",
+"kamrup",
+"manipur",
+"mrauk",
+"ava",
+"pegu",
+"balkh",
+"samarkand",
+"bukhara",
+"ferghana",
+"herat",
+"mashhad",
+"sistan",
+"kerman",
+"mewat",
+"bayana",
+"kalpi"
+],
+"geo": {
+"kabul": {
+"x": 689,
+"y": 510,
+"adj": [
+"badakhshan",
+"balkh",
+"kandahar",
+"multan",
+"peshawar"
+]
+},
+"kandahar": {
+"x": 491,
+"y": 705,
+"adj": [
+"balkh",
+"herat",
+"kabul",
+"kalat",
+"multan",
+"sistan"
+]
+},
+"badakhshan": {
+"x": 768,
+"y": 336,
+"adj": [
+"balkh",
+"ferghana",
+"kabul",
+"peshawar",
+"samarkand",
+"srinagar"
+]
+},
+"peshawar": {
+"x": 824,
+"y": 571,
+"adj": [
+"badakhshan",
+"kabul",
+"lahore",
+"multan",
+"srinagar"
+]
+},
+"lahore": {
+"x": 960,
+"y": 705,
+"adj": [
+"bikaner",
+"jammu",
+"kangra",
+"multan",
+"peshawar",
+"sirhind",
+"srinagar"
+]
+},
+"sirhind": {
+"x": 1090,
+"y": 784,
+"adj": [
+"bikaner",
+"delhi",
+"kangra",
+"kumaon",
+"lahore"
+]
+},
+"delhi": {
+"x": 1135,
+"y": 895,
+"adj": [
+"agra",
+"bikaner",
+"kumaon",
+"mewat",
+"sambhal",
+"sirhind"
+]
+},
+"agra": {
+"x": 1192,
+"y": 991,
+"adj": [
+"bayana",
+"delhi",
+"gwalior",
+"kannauj",
+"mewat",
+"sambhal"
+]
+},
+"sambhal": {
+"x": 1237,
+"y": 895,
+"adj": [
+"agra",
+"delhi",
+"kannauj",
+"kumaon"
+]
+},
+"narwar": {
+"x": 1172,
+"y": 1101,
+"adj": [
+"bayana",
+"chanderi",
+"gwalior",
+"ranthambore",
+"ujjain"
+]
+},
+"ghazipur": {
+"x": 1491,
+"y": 1091,
+"adj": [
+"bihar",
+"jaunpur",
+"kara",
+"kathmandu",
+"rohtas"
+]
+},
+"gwalior": {
+"x": 1225,
+"y": 1048,
+"adj": [
+"agra",
+"bayana",
+"kalpi",
+"kannauj",
+"narwar"
+]
+},
+"kannauj": {
+"x": 1288,
+"y": 991,
+"adj": [
+"agra",
+"awadh",
+"gwalior",
+"kalpi",
+"sambhal"
+]
+},
+"awadh": {
+"x": 1378,
+"y": 1003,
+"adj": [
+"jaunpur",
+"kalpi",
+"kannauj",
+"kara",
+"kathmandu",
+"kumaon"
+]
+},
+"jaunpur": {
+"x": 1434,
+"y": 1066,
+"adj": [
+"awadh",
+"ghazipur",
+"kara",
+"kathmandu"
+]
+},
+"kara": {
+"x": 1355,
+"y": 1098,
+"adj": [
+"awadh",
+"garha",
+"ghazipur",
+"jaunpur",
+"kalpi",
+"ratanpur",
+"rohtas"
+]
+},
+"bihar": {
+"x": 1598,
+"y": 1104,
+"adj": [
+"gaur",
+"ghazipur",
+"kathmandu",
+"midnapore",
+"rohtas",
+"satgaon"
+]
+},
+"rohtas": {
+"x": 1525,
+"y": 1160,
+"adj": [
+"bihar",
+"cuttack",
+"ghazipur",
+"kara",
+"midnapore",
+"ratanpur"
+]
+},
+"chittor": {
+"x": 983,
+"y": 1154,
+"adj": [
+"ahmedabad",
+"ajmer",
+"jodhpur",
+"mandu",
+"ranthambore",
+"ujjain"
+]
+},
+"ajmer": {
+"x": 1000,
+"y": 1054,
+"adj": [
+"amber",
+"chittor",
+"jodhpur",
+"nagaur",
+"ranthambore"
+]
+},
+"ranthambore": {
+"x": 1096,
+"y": 1073,
+"adj": [
+"ajmer",
+"amber",
+"bayana",
+"chittor",
+"narwar",
+"ujjain"
+]
+},
+"chanderi": {
+"x": 1203,
+"y": 1166,
+"adj": [
+"bhilsa",
+"garha",
+"kalpi",
+"narwar",
+"ujjain"
+]
+},
+"amber": {
+"x": 1056,
+"y": 997,
+"adj": [
+"ajmer",
+"bayana",
+"bikaner",
+"mewat",
+"nagaur",
+"ranthambore"
+]
+},
+"jodhpur": {
+"x": 892,
+"y": 1041,
+"adj": [
+"ahmedabad",
+"ajmer",
+"bikaner",
+"chittor",
+"jaisalmer",
+"kutch",
+"nagaur"
+]
+},
+"nagaur": {
+"x": 949,
+"y": 991,
+"adj": [
+"ajmer",
+"amber",
+"bikaner",
+"jodhpur"
+]
+},
+"bikaner": {
+"x": 915,
+"y": 914,
+"adj": [
+"amber",
+"delhi",
+"jaisalmer",
+"jodhpur",
+"lahore",
+"multan",
+"nagaur",
+"sirhind"
+]
+},
+"jaisalmer": {
+"x": 779,
+"y": 1010,
+"adj": [
+"bhakkar",
+"bikaner",
+"jodhpur",
+"kutch",
+"multan",
+"thatta"
+]
+},
+"mandu": {
+"x": 1039,
+"y": 1283,
+"adj": [
+"ahmedabad",
+"burhanpur",
+"chittor",
+"surat",
+"ujjain"
+]
+},
+"ujjain": {
+"x": 1096,
+"y": 1222,
+"adj": [
+"bhilsa",
+"burhanpur",
+"chanderi",
+"chittor",
+"ellichpur",
+"mandu",
+"narwar",
+"ranthambore"
+]
+},
+"bhilsa": {
+"x": 1186,
+"y": 1222,
+"adj": [
+"chanderi",
+"ellichpur",
+"garha",
+"ujjain"
+]
+},
+"ahmedabad": {
+"x": 881,
+"y": 1240,
+"adj": [
+"chittor",
+"jodhpur",
+"junagadh",
+"kutch",
+"mandu",
+"surat"
+]
+},
+"surat": {
+"x": 909,
+"y": 1350,
+"adj": [
+"ahmadnagar",
+"ahmedabad",
+"burhanpur",
+"chaul",
+"mandu"
+]
+},
+"junagadh": {
+"x": 779,
+"y": 1332,
+"adj": [
+"ahmedabad",
+"kutch"
+]
+},
+"kutch": {
+"x": 723,
+"y": 1228,
+"adj": [
+"ahmedabad",
+"jaisalmer",
+"jodhpur",
+"junagadh",
+"thatta"
+]
+},
+"burhanpur": {
+"x": 1073,
+"y": 1362,
+"adj": [
+"daulatabad",
+"ellichpur",
+"mandu",
+"surat",
+"ujjain"
+]
+},
+"garha": {
+"x": 1299,
+"y": 1246,
+"adj": [
+"bhilsa",
+"chanda",
+"chanderi",
+"ellichpur",
+"kara",
+"ratanpur"
+]
+},
+"chanda": {
+"x": 1276,
+"y": 1417,
+"adj": [
+"bastar",
+"bidar",
+"ellichpur",
+"garha",
+"ratanpur",
+"warangal"
+]
+},
+"bastar": {
+"x": 1412,
+"y": 1459,
+"adj": [
+"chanda",
+"cuttack",
+"rajahmundry",
+"ratanpur",
+"warangal"
+]
+},
+"ratanpur": {
+"x": 1423,
+"y": 1314,
+"adj": [
+"bastar",
+"chanda",
+"cuttack",
+"garha",
+"kara",
+"rohtas"
+]
+},
+"gaur": {
+"x": 1756,
+"y": 1129,
+"adj": [
+"bihar",
+"kathmandu",
+"kochbihar",
+"satgaon",
+"sonargaon"
+]
+},
+"satgaon": {
+"x": 1762,
+"y": 1259,
+"adj": [
+"bihar",
+"gaur",
+"midnapore",
+"sonargaon"
+]
+},
+"sonargaon": {
+"x": 1897,
+"y": 1210,
+"adj": [
+"chittagong",
+"gaur",
+"kochbihar",
+"satgaon",
+"sylhet"
+]
+},
+"sylhet": {
+"x": 1965,
+"y": 1135,
+"adj": [
+"chittagong",
+"kamrup",
+"kochbihar",
+"manipur",
+"sonargaon"
+]
+},
+"chittagong": {
+"x": 1971,
+"y": 1277,
+"adj": [
+"ava",
+"manipur",
+"mrauk",
+"sonargaon",
+"sylhet"
+]
+},
+"cuttack": {
+"x": 1621,
+"y": 1411,
+"adj": [
+"bastar",
+"midnapore",
+"rajahmundry",
+"ratanpur",
+"rohtas"
+]
+},
+"midnapore": {
+"x": 1694,
+"y": 1314,
+"adj": [
+"bihar",
+"cuttack",
+"rohtas",
+"satgaon"
+]
+},
+"rajahmundry": {
+"x": 1412,
+"y": 1590,
+"adj": [
+"bastar",
+"cuttack",
+"udayagiri",
+"warangal"
+]
+},
+"ahmadnagar": {
+"x": 1005,
+"y": 1483,
+"adj": [
+"chaul",
+"daulatabad",
+"sholapur",
+"surat"
+]
+},
+"daulatabad": {
+"x": 1067,
+"y": 1441,
+"adj": [
+"ahmadnagar",
+"bidar",
+"burhanpur",
+"ellichpur",
+"sholapur"
+]
+},
+"chaul": {
+"x": 915,
+"y": 1518,
+"adj": [
+"ahmadnagar",
+"bijapur",
+"goa",
+"sholapur",
+"surat"
+]
+},
+"ellichpur": {
+"x": 1163,
+"y": 1380,
+"adj": [
+"bhilsa",
+"bidar",
+"burhanpur",
+"chanda",
+"daulatabad",
+"garha",
+"ujjain"
+]
+},
+"bidar": {
+"x": 1146,
+"y": 1542,
+"adj": [
+"bijapur",
+"chanda",
+"daulatabad",
+"ellichpur",
+"golconda",
+"raichur",
+"sholapur",
+"warangal"
+]
+},
+"bijapur": {
+"x": 1062,
+"y": 1619,
+"adj": [
+"bidar",
+"chaul",
+"goa",
+"hampi",
+"raichur",
+"sholapur"
+]
+},
+"sholapur": {
+"x": 1073,
+"y": 1560,
+"adj": [
+"ahmadnagar",
+"bidar",
+"bijapur",
+"chaul",
+"daulatabad"
+]
+},
+"golconda": {
+"x": 1208,
+"y": 1596,
+"adj": [
+"bidar",
+"raichur",
+"udayagiri",
+"warangal"
+]
+},
+"warangal": {
+"x": 1288,
+"y": 1536,
+"adj": [
+"bastar",
+"bidar",
+"chanda",
+"golconda",
+"rajahmundry",
+"udayagiri"
+]
+},
+"hampi": {
+"x": 1096,
+"y": 1719,
+"adj": [
+"bijapur",
+"goa",
+"mangalore",
+"mysore",
+"raichur",
+"udayagiri"
+]
+},
+"raichur": {
+"x": 1152,
+"y": 1666,
+"adj": [
+"bidar",
+"bijapur",
+"golconda",
+"hampi",
+"udayagiri"
+]
+},
+"udayagiri": {
+"x": 1265,
+"y": 1737,
+"adj": [
+"gingee",
+"golconda",
+"hampi",
+"mysore",
+"raichur",
+"rajahmundry",
+"warangal"
+]
+},
+"mysore": {
+"x": 1107,
+"y": 1865,
+"adj": [
+"calicut",
+"gingee",
+"hampi",
+"mangalore",
+"tanjore",
+"udayagiri"
+]
+},
+"gingee": {
+"x": 1265,
+"y": 1888,
+"adj": [
+"mysore",
+"tanjore",
+"udayagiri"
+]
+},
+"tanjore": {
+"x": 1254,
+"y": 1974,
+"adj": [
+"calicut",
+"gingee",
+"madurai",
+"mysore"
+]
+},
+"madurai": {
+"x": 1186,
+"y": 2049,
+"adj": [
+"calicut",
+"jaffna",
+"quilon",
+"tanjore"
+]
+},
+"mangalore": {
+"x": 1016,
+"y": 1830,
+"adj": [
+"calicut",
+"goa",
+"hampi",
+"mysore"
+]
+},
+"goa": {
+"x": 960,
+"y": 1707,
+"adj": [
+"bijapur",
+"chaul",
+"hampi",
+"mangalore"
+]
+},
+"calicut": {
+"x": 1073,
+"y": 1951,
+"adj": [
+"madurai",
+"mangalore",
+"mysore",
+"quilon",
+"tanjore"
+]
+},
+"quilon": {
+"x": 1124,
+"y": 2083,
+"adj": [
+"calicut",
+"madurai"
+]
+},
+"jaffna": {
+"x": 1316,
+"y": 2066,
+"adj": [
+"kandy",
+"kotte",
+"madurai"
+]
+},
+"kotte": {
+"x": 1304,
+"y": 2192,
+"adj": [
+"jaffna",
+"kandy"
+]
+},
+"kandy": {
+"x": 1355,
+"y": 2169,
+"adj": [
+"jaffna",
+"kotte"
+]
+},
+"multan": {
+"x": 819,
+"y": 804,
+"adj": [
+"bhakkar",
+"bikaner",
+"jaisalmer",
+"kabul",
+"kalat",
+"kandahar",
+"lahore",
+"peshawar"
+]
+},
+"bhakkar": {
+"x": 672,
+"y": 946,
+"adj": [
+"jaisalmer",
+"kalat",
+"multan",
+"thatta"
+]
+},
+"thatta": {
+"x": 632,
+"y": 1135,
+"adj": [
+"bhakkar",
+"jaisalmer",
+"kalat",
+"kutch",
+"makran"
+]
+},
+"kalat": {
+"x": 536,
+"y": 901,
+"adj": [
+"bhakkar",
+"kandahar",
+"makran",
+"multan",
+"sistan",
+"thatta"
+]
+},
+"makran": {
+"x": 367,
+"y": 1048,
+"adj": [
+"kalat",
+"kerman",
+"sistan",
+"thatta"
+]
+},
+"srinagar": {
+"x": 1011,
+"y": 537,
+"adj": [
+"badakhshan",
+"jammu",
+"lahore",
+"leh",
+"peshawar"
+]
+},
+"jammu": {
+"x": 1033,
+"y": 632,
+"adj": [
+"kangra",
+"lahore",
+"leh",
+"srinagar"
+]
+},
+"kangra": {
+"x": 1112,
+"y": 685,
+"adj": [
+"guge",
+"jammu",
+"kumaon",
+"lahore",
+"leh",
+"sirhind"
+]
+},
+"kumaon": {
+"x": 1276,
+"y": 810,
+"adj": [
+"awadh",
+"delhi",
+"guge",
+"kangra",
+"kathmandu",
+"sambhal",
+"sirhind"
+]
+},
+"kathmandu": {
+"x": 1581,
+"y": 946,
+"adj": [
+"awadh",
+"bihar",
+"gaur",
+"ghazipur",
+"guge",
+"jaunpur",
+"kochbihar",
+"kumaon",
+"shigatse"
+]
+},
+"leh": {
+"x": 1163,
+"y": 517,
+"adj": [
+"guge",
+"jammu",
+"kangra",
+"srinagar"
+]
+},
+"guge": {
+"x": 1327,
+"y": 692,
+"adj": [
+"kangra",
+"kathmandu",
+"kumaon",
+"leh"
+]
+},
+"shigatse": {
+"x": 1722,
+"y": 849,
+"adj": [
+"kathmandu",
+"kochbihar",
+"lhasa"
+]
+},
+"lhasa": {
+"x": 1937,
+"y": 824,
+"adj": [
+"garhgaon",
+"kamrup",
+"kochbihar",
+"shigatse"
+]
+},
+"kochbihar": {
+"x": 1830,
+"y": 1041,
+"adj": [
+"gaur",
+"kamrup",
+"kathmandu",
+"lhasa",
+"shigatse",
+"sonargaon",
+"sylhet"
+]
+},
+"garhgaon": {
+"x": 2112,
+"y": 1003,
+"adj": [
+"kamrup",
+"lhasa",
+"manipur"
+]
+},
+"kamrup": {
+"x": 1971,
+"y": 1054,
+"adj": [
+"garhgaon",
+"kochbihar",
+"lhasa",
+"manipur",
+"sylhet"
+]
+},
+"manipur": {
+"x": 2084,
+"y": 1148,
+"adj": [
+"ava",
+"chittagong",
+"garhgaon",
+"kamrup",
+"sylhet"
+]
+},
+"mrauk": {
+"x": 2050,
+"y": 1393,
+"adj": [
+"ava",
+"chittagong",
+"pegu"
+]
+},
+"ava": {
+"x": 2185,
+"y": 1314,
+"adj": [
+"chittagong",
+"manipur",
+"mrauk",
+"pegu"
+]
+},
+"pegu": {
+"x": 2214,
+"y": 1560,
+"adj": [
+"ava",
+"mrauk"
+]
+},
+"balkh": {
+"x": 559,
+"y": 371,
+"adj": [
+"badakhshan",
+"bukhara",
+"herat",
+"kabul",
+"kandahar",
+"samarkand"
+]
+},
+"samarkand": {
+"x": 559,
+"y": 149,
+"adj": [
+"badakhshan",
+"balkh",
+"bukhara",
+"ferghana"
+]
+},
+"bukhara": {
+"x": 390,
+"y": 127,
+"adj": [
+"balkh",
+"herat",
+"mashhad",
+"samarkand"
+]
+},
+"ferghana": {
+"x": 819,
+"y": 82,
+"adj": [
+"badakhshan",
+"samarkand"
+]
+},
+"herat": {
+"x": 305,
+"y": 510,
+"adj": [
+"balkh",
+"bukhara",
+"kandahar",
+"mashhad",
+"sistan"
+]
+},
+"mashhad": {
+"x": 147,
+"y": 385,
+"adj": [
+"bukhara",
+"herat"
+]
+},
+"sistan": {
+"x": 265,
+"y": 738,
+"adj": [
+"herat",
+"kalat",
+"kandahar",
+"kerman",
+"makran"
+]
+},
+"kerman": {
+"x": 90,
+"y": 810,
+"adj": [
+"makran",
+"sistan"
+]
+},
+"mewat": {
+"x": 1112,
+"y": 956,
+"adj": [
+"agra",
+"amber",
+"bayana",
+"delhi"
+]
+},
+"bayana": {
+"x": 1141,
+"y": 1016,
+"adj": [
+"agra",
+"amber",
+"gwalior",
+"mewat",
+"narwar",
+"ranthambore"
+]
+},
+"kalpi": {
+"x": 1276,
+"y": 1066,
+"adj": [
+"awadh",
+"chanderi",
+"gwalior",
+"kannauj",
+"kara"
+]
+}
+}
+}

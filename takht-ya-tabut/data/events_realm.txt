@@ -1,0 +1,306 @@
+// The realm: money, land, trade, technology, neighbours, war.
+
+@bell_rope | cat=realm w=6 cd=60 img=jharokha | if=law.justice=open
+# Someone's pulling the bell
+It's a bullock. He's old, he's thin, and he's eating the rope. His owner turned him out when he couldn't work any more. The whole square's watching to see what you'll do, because the law did say "anyone".
+* Hear the case
+= The owner pays for the bullock's keep. The bullock says nothing, and it's felt to be dignified. They're still telling the story when you're old. | iqbal+9; mood.peasants+11; mercy+1
+* Laugh, and send him some hay
+= It's a good laugh. It's not quite what they were hoping for. | mood.peasants+3; iqbal+1
+* Shorten the rope
+= The bullock can't reach it any more. Nor can most of the widows. | mood.peasants-12; mood.turani+3; iqbal-3
+
+@monopoly_smuggler | cat=trade w=6 cd=50 img=ravines p=any | if=law.trade=mono
+# Everyone in {p} is a smuggler now
+You made salt a royal monopoly. It's now being carried in coffins, in drums, in a hollow saint, and in one case in the trousers of the salt inspector.
+* Double the patrols
+= You catch the saint. | gold-2; prov.unrest+8; prov.control+6
+* Hire the best smuggler to run the salt office
+= The takings treble in a month. You try not to think about why. | gold+9; me.int+1; mood.merchants-3
+* Halve the price
+= The coffins go back to being for the dead. | gold-3; mood.peasants+9; mood.merchants+4
+
+@jizya_line | cat=faith w=6 cd=40 img=chowk p=any | if=law.faith=jizya
+# The queue in {p}
+It's the day for paying the tax on not being a Muslim. The queue goes round the square twice. A potter gets to the front, pays, and asks for a receipt for his children, so that they'll know what they're worth.
+* Let the poor off
+= The jurists say that it's in the book. You look, and it is. | gold-3; mood.pandits+7; mood.peasants+6; mood.ulama-4; prov.unrest-8
+* Next, please
+= He keeps the receipt. He frames it. | gold+5; prov.unrest+12; mood.pandits-6
+* End it, here, in the square
+= There's a silence, and then a noise that you can hear in the next town. Your chief jurist packs his books. | law=faith:custom; mood.ulama-22; mood.pandits+16; mood.rajput+9; iqbal+7
+
+@sulh_dinner | cat=faith w=5 cd=70 img=act_debate | if=law.faith=sulh
+# The house where everyone argues
+You've put a jurist, a pandit, a Jain, a fire-priest and a Portuguese friar in one room with one lamp and no door. It's been four hours. The Jain's winning.
+* Ask the question that they've all been avoiding [lrn 12]
++ There's a very long silence, and then all five of them start laughing. Nobody outside ever finds out what the question was. | iqbal+8; me.lrn+1; tech+30
+- The friar throws a shoe. | mood.ulama-5; mood.pandits-3; iqbal-1
+* Just listen
+= You go to bed with a headache, and a feeling that the world's larger than your part of it. | me.lrn+1; iqbal+3; mood.ulama-3
+* Send in the food
+= It turns out that not one of them can eat what any of the others can. They draw up a table. It's the most useful thing that they ever do. | mood.merchants+4; mood.pandits+4
+
+@mansab_horses | cat=realm w=5 cd=60 img=horsefair | if=law.army=paid
+# The day of the horse count
+Every officer's paid for so many horses, and today they've all got to show them. You're in the shade, counting. You notice a grey with a torn ear. You notice it again. It's the fourth time that it's come past.
+* Say nothing, and dab paint on it
+= On the fifth time round it's blue, and there's a certain amount of quiet in the ranks. You get eleven hundred real horses out of it. | men+260; mood.turani-5; mood.afghan-5; iqbal+5
+* Fine every one of them
+= They pay. They'd saved a great deal on horses. | gold+7; op.all-5
+* Buy the grey
+= He's a wonderful horse. He's extremely fit. | gold-1; morale+5; iqbal+2
+
+@women_office | cat=realm w=5 cd=60 img=weighing | if=!law.women=veil | cast=a:noble,woman
+# {a} has made a decision
+You were out. There was a flood, a riot and an ambassador, all before lunch. When you get back all three have been dealt with, and {a}'s eating an apple on your desk.
+* Make it official
+= She gets a seal with her name on it. One of the ulama has to lie down. | op.a+20; iqbal+4; mood.ulama-6; me.ste+1
+* Thank her, in private
+= "In private," says {a}. She finishes the apple. | op.a-6
+* Ask how she did it, step by step
+= It turns out that the ambassador started the riot. She'd used the flood. | op.a+11; me.int+1; me.dip+1
+
+@bankers_call | cat=trade w=7 cd=30 img=accounts | if=debt>=12
+# The bankers have brought a cake
+There are three of them. They ask after your health. They ask after your heir's health. They'd just like to say how very little they worry about the money.
+* Pay them something
+= They leave the cake. | gold-6; debt-7; mood.merchants+6
+* Give them the tolls of one town for ten years
+= It's a small town. You find out later that it's got a very large bridge. | debt-14; mood.merchants+8; mood.peasants-5
+* Tell them that you've lost the paper
+= They've got a copy. They've got a great many copies. Nobody anywhere will sell you anything on Tuesday. | debt-6; mood.merchants-26; honour-1
+
+@caravan | cat=trade w=4 cd=50 img=caravanserai
+# Nine hundred camels
+There's a caravan at the gate, from Samarkand: silk, paper, melons in snow, and a man who says that he can make gold. Its master wants to know whether your roads are safe. He wants to know it in writing.
+* Give him an escort all the way to the sea
+= He tells everyone, in four languages. The next one's twelve hundred camels. | gold+4; mood.merchants+11; prov.trade+1
+* Buy the melons
+= They're the best thing that you've ever eaten. Babur cried over one once, and now you know why. | gold-1; health+6; op.all+3
+* Take the man who makes gold [lrn 10]
++ He can't. But he can make a very good steel, and he's embarrassed about it. | tech+30; gold-1
+- He can't. He makes a very good hole in your laboratory. | gold-3
+
+@horse_fair | cat=trade w=3 cd=60 img=horsefair
+# The horse fair
+There are four thousand horses and one honest dealer. Nobody can agree on which he is. A black mare's looking at you as if she knows you.
+* Buy horses for the army
+= Two hundred and twenty, and only six turn out to be painted. | gold-5; men+220
+* Buy the mare
+= She bites everyone but you. She'll save your life one day, or that's what you tell the treasurer. | gold-2; iqbal+3; morale+3; health+4
+* Race one, with money on it [mar 11]
++ You win by the length of a rumour. | gold+6; iqbal+4
+- You win. Then you find out that you'd been riding somebody else's horse. | gold-4; iqbal-1
+
+@canal_quarrel | cat=realm w=3 cd=60 img=village p=any
+# Two villages and one ditch
+Upstream's been stealing the water in {p}. Downstream's been stealing the bullocks. They've both brought witnesses, and it's the same man.
+* Give the water by the hour, with a pot and a hole in it [lrn 10]
++ The pot drips. Everyone watches the pot. In a year there isn't a village in {p} without one. | prov.prosp+12; prov.unrest-8; mood.peasants+6
+- Somebody puts his thumb over the hole. | prov.unrest+4
+* Dig them a second ditch
+= It costs less than the lawsuit would have. | gold-4; prov.farm+1; prov.unrest-6
+* Fine them both, and go to lunch
+= It's a very good lunch. | gold+3; prov.unrest+9
+
+@tiger_tax | cat=realm w=3 cd=70 img=tiger p=any
+# The tiger of {p}
+It's eaten the tax collector. {p} would like you to know that they're very upset. They'd like you to know it so much that they've had a little party.
+* Go and shoot it yourself [mar 11]
++ It comes out of the grass like a door slamming. Afterwards you find that you've been holding your breath since Tuesday. | iqbal+11; mood.peasants+8; op.all+3
+- You miss. It doesn't, quite. | health-22; iqbal+3
+* Send a new collector, with a drum
+= The tiger hates the drum. So does everyone in {p}. | gold+2; prov.unrest+5
+* Let them off the tax till it's dealt with
+= Nobody ever sees that tiger again, dead or alive. But they're sure that it's still there. They're quite sure. | gold-3; mood.peasants+9; prov.prosp+5
+
+@coin_clip | cat=trade w=3 cd=90 img=mint
+# The coins are getting smaller
+You put two of your own coins side by side. One of them's had a haircut. Somebody at the mint is clipping the edges, and there's been a great deal of building at the mint-master's house.
+* Weigh every man on his way in and on his way out
+= The mint-master's put on nine pounds since breakfast. | gold+7; mood.merchants+9; iqbal+3
+* Make it official: smaller coins, same name
+= It works beautifully for about four months. | gold+13; mood.merchants-15; mood.peasants-7
+* Ask {god} to judge him, in public [int 10]
++ You tell him that the holy water burns thieves. He won't put his hand in. It's tap water. | gold+8; iqbal+6; me.int+1
+- He puts his hand straight in. He's a thief and an unbeliever. | iqbal-4
+
+@engineer | cat=realm w=3 cd=120 img=c_mines | if=!tech.fieldguns,t>=6
+# A man with nine fingers
+He's from Istanbul, or he was at one time. He'd like to show you something. You'd all better stand behind the wall.
+There's a noise. When you look over the wall there isn't another wall.
+* Hire him, whatever it costs
+= He asks for a foundry, a great deal of bronze, and nobody ever to call it "that thing". You can buy guns now. | gold-9; flag=gunner; guns+5; arrive=mustafa; mood.rajput-4; mood.turani-3
+* Have him teach your own smiths
+= It's slower. But when he leaves, it stays. | gold-4; tech+45
+* "That's not war. That's an accident"
+= Your old captains cheer. He bows, and asks the way to your neighbour's. | mood.rajput+7; mood.turani+5; morale+6
+
+@observatory_row | cat=realm w=3 cd=90 img=schoolroom | if=me.lrn>=8
+# Your scholars have hit each other
+It's over whether the earth goes round. Two of them are holding a third one down. There are quite a lot of good ideas on the floor.
+* Pay them to write it all down
+= It's nine volumes. The seventh's nothing but insults, and it turns out to be the most useful. | gold-4; tech+40
+* Ask each of them to argue the other side [lrn 11]
++ They're so good at it that by evening they've changed places, and they hit each other again. | tech+45; me.lrn+1
+- They won't. One of them leaves for Kashmir. | tech-10
+* Which answer's better for the harvest?
+= They all stop. It hadn't occurred to any of them. | all.prosp+4; me.ste+1
+
+@plague | cat=threat w=2.5 cd=110 img=hakim p=any
+# The rats are dying in {p}
+First they come out in daylight. Then they lie down in the street. The old people of {p} have started packing, and they won't say why, and they won't stop.
+* Shut the gates of {p}. Nobody in or out
+= It stays in {p}. You can hear {p} from the hill. | prov.prosp-26; prov.unrest+22; mercy-1; mood.peasants-6
+* Send every physician you have
+= Half of them come back. So do most of the people. | gold-8; prov.prosp-10; mood.peasants+13; mercy+1; iqbal+4
+* Go there yourself [lrn 12]
++ You don't do anything clever. You carry water for nine days. It's the best thing that you'll ever do, and nobody can explain why it worked. | iqbal+16; mood.peasants+20; prov.prosp-8; health-6
+- You carry water for four days. | health-34; iqbal+11; mood.peasants+14; prov.prosp-12
+
+@flood | cat=threat w=3 cd=80 img=flood p=any | if=month>=7,month<=9
+# The river has moved
+{p}'s river has gone to live somewhere else. It's taken two villages and a bridge with it. There are people on the roofs, and cattle on the roofs, and on one of the roofs a wedding.
+* Every boat that floats
+= You bring in eleven hundred people, sixty bullocks and a groom. | gold-5; mood.peasants+12; prov.prosp-6; iqbal+4
+* Build the bank up, higher [ste 11]
++ It holds next year, and the year after, and long after anyone remembers that it was you. | gold-7; prov.farm+1; prov.prosp-3
+- It holds until Thursday. | gold-7; prov.prosp-14
+* It'll go down by itself
+= It does. So does {p}. | prov.prosp-20; prov.unrest+16; mood.peasants-8
+
+@neighbour_bride | cat=realm w=3 cd=70 img=embassy r=neighbour | if=wives<3
+# {king} has a niece
+The envoy from {r} has brought a portrait, a horoscope and a map. He unrolls the map first.
+"She's very accomplished," he says. "She asked me to say that she'd like to be asked."
+* Write to her, not to him [dip 11]
++ She writes back. She's funny. By the fourth letter it's all arranged, and the uncles have only to sign. | iqbal+8; foe-15; mood.rajput+4; claim; next=bride_comes@4
+- She writes back. She's very funny, about you. | iqbal-2
+* Thank him, and praise the map
+= It's a nice map. You notice where he's drawn the border. So does he. | iqbal+1
+* Ask for the province instead
+= He rolls up the portrait. He leaves you the horoscope. It isn't a good one. | foe+6; iqbal+3
+
+@bride_comes | img=teej
+# She came with a sword and forty books
+It's not the wedding yet. It's only a visit, she says, to see if the letters were really yours. She's unpacking, all the same.
+* Show her the city by night
+= You're recognised by a sweet-seller, who won't let either of you pay. She watches you with him. That's when she decides, she tells you later. | iqbal+5; fn=bride
+* Show her the armoury
+= She has several suggestions. | morale+5; fn=bride
+
+@spice | cat=trade w=3 cd=90 img=surat p=coast
+# A ship with no flag
+It's lying off {p}. It's got pepper in it, and eleven bronze guns, and a crew who've stopped being anybody's in particular. The captain would like to be friends.
+* Buy the guns
+= He throws in a parrot that swears in Portuguese. | gold-7; guns+8; flag=gunner
+* Let them trade
+= In a year there's a street of them. In two there's a street of children with blue eyes. | prov.trade+1; mood.merchants+6; mood.ulama-3
+* Take the lot
+= It's yours. So's the parrot. Every ship on the coast hears about it. | guns+5; gold+4; mood.merchants-12; honour-1
+
+@far_garrison | cat=war w=4 cd=50 img=hillfort p=new | if=prov>=2
+# {p} doesn't like you yet
+You took it. You hold it. Every night somebody paints something on the gate, and every morning somebody has to go and read it before you do.
+* Keep the old lord's judges, and the old taxes
+= They'd been braced for something. It takes the wind out of them. | prov.unrest-18; prov.control+8; gold-2
+* Marry fifty of your men into the town
+= There are fifty mothers-in-law on your side now. Nothing can stand against that. | prov.unrest-14; prov.prosp+5; men-50
+* Paint something back
+= It rhymes, and it's rude, and it's better than theirs. There's a pause of about a week. Then someone paints a correction to your grammar, and that's the end of the trouble in {p}. | prov.unrest-12; iqbal+4
+
+@war_dysentery | cat=war w=6 cd=30 img=c_winter p=host | if=war,up
+# It isn't the enemy
+It's the water. A quarter of the army's behind the bushes, and the rest are in the queue for the bushes. The enemy's four days away. If they knew, they'd be two.
+* Boil everything. Shoot anyone who doesn't
+= It's hard to explain to men why you're cooking water. In three days they've stopped asking. | morale-4; me.lrn+1
+* March anyway, and look terrible
+= Whoever sees you coming tells the enemy that there's an army of ghosts on the road. | morale-14; score.r+4; iqbal+5; foot-120
+* Wait here till it's over
+= It's over. So's the hot weather, and most of the money. | gold-4; morale+3
+
+@war_letter | cat=war w=6 cd=30 img=embassy r=foe p=host | if=war,up
+# A letter from the other side
+It's from one of {king}'s own captains. He'd be happy to be somewhere else on the day, he says, for a consideration. It might be true. It's beautifully written, and that isn't a good sign.
+* Pay him
+= On the day, there's a gap in their line, exactly where he said. It's exactly his size. | gold-6; foe-22
+* Send his letter to {king}, with your compliments [int 11]
++ {king} hangs four captains. None of them wrote it. | foe-26; me.int+1; honour-1
+- {king} sends it back. "He writes to everybody," says the note. | iqbal-2
+* Burn it
+= The messenger looks at the ashes, and then at you, and goes home with something to think about. | honour+1; iqbal+4
+
+@war_song | cat=war w=5 cd=40 img=c_march p=host | if=war,up
+# They've made up a song about you
+It's got nineteen verses. The army sings it on the march. It's extremely brave, and it's a little bit filthy, and it isn't very accurate about the river.
+* Ride along the column, singing it
+= You don't know verse eleven. Four thousand men teach it to you. | morale+16; iqbal+5
+* Ban verse eleven
+= Verse eleven's now the only one that anyone sings. | morale+7; iqbal-1
+* Add a verse, about the men who didn't come back
+= It goes quiet after that one, for about a mile. Then somebody starts again from the beginning. | morale+11; op.all+3; mercy+1
+
+@night_raid | cat=war w=4 cd=40 img=dacoits r=foe p=host | if=war,up
+# Tonight, or never
+A boy from the village says that {king}'s camp has no sentries on the river side. You could be in and out by moonset, with sixty horsemen. You'd have to lead it. It's not the kind of thing that you send people to do.
+* Go [mar 12]
++ You're in his tent before he's awake. You could have killed him. You take his turban instead. By breakfast, his whole army's heard. | iqbal+15; foe-18; morale+14; score.r+10
+- There were sentries on the river side. | health-26; men-60; morale-6
+* Send the sixty without you
+= They come back with nine horses and a cook. | foe-5; morale+3
+* Ask the boy who gave him those shoes
+= He runs. They were very good shoes. | me.int+1; iqbal+2
+
+@vassal_gift | cat=realm w=4 cd=60 img=elephantfight r=vassal | if=vassals
+# {king} has sent you an elephant
+It's a present from {r}. It's white, it's holy, and it eats as much as a small town. You can't ride it, sell it, work it or refuse it. {king} knows all that.
+* Accept it, and send him a tiger
+= You hear that he's having a great deal of trouble with the tiger. The tribute's on time for years. | iqbal+7; gold-2
+* Give it to the temple
+= The temple's overjoyed for a week. | mood.pandits+9; gold-1
+* Ride it
+= Everybody gasps. Nothing happens. It seems to have been bored. | iqbal+9; mood.pandits-9; eleph+1
+
+@tribute_short | cat=realm w=5 cd=50 img=weighing r=over | if=vassal
+# {king}'s collector counts it twice
+"It's short," he says. It isn't. You both know that it isn't. He'd like you to notice how nicely he says it.
+* Pay the difference
+= There wasn't a difference. There is now. | gold-3; overop+7; iqbal-3
+* Weigh it again on his own scales, in the bazaar [ste 10]
++ It's his scales that are short. Four hundred people see it. He laughs a great deal, and leaves early. | iqbal+6; overop+2; mood.merchants+5
+- They're very good scales. You're the one who's short. | gold-4; iqbal-3
+* Keep all of it
+= He rides home with empty bags, and with your regards. | gold+4; overop-20; iqbal+5
+
+@reservists | cat=realm w=3 cd=60 img=akhara | if=peace,t>=10
+# There's been no war for a while
+The army's getting fat. Yesterday two companies had a battle over a chicken, with flanking. The chicken got away.
+* A great wrestling meeting, with prizes
+= A grocer wins it. You hire him. | gold-2; morale+10; foot+150; mood.peasants+5
+* Set them to digging
+= They grumble for three months. There's a road. | all.prosp+3; morale-6
+* Start something [int 9]
++ You let it be known, in the right ear, that a neighbour's been laughing at them. By evening they want to march. | morale+15; iqbal+3
+- They've heard that one before. | morale-3
+
+@deserted_city | cat=trade w=2 cd=150 img=bhangarh p=any
+# There's a city in the forest
+A goatherd found it. There's a whole street of shops, with the shutters down. Nobody knows who lived there. Nobody knows why the doors are all barred from the outside.
+* Settle it
+= The first families go in singing. They're out by the second week. The third lot are weavers, and don't believe in anything. It's a rich town now. You've never asked about the well. | gold-6; prov.trade+1; prov.prosp+8
+* Dig for whatever they left behind
+= Eleven lakhs in old gold. The diggers would rather not stay for lunch. | gold+11; health-4; iqbal-2
+* Leave the doors as they are
+= The goatherd's very relieved. | mood.pandits+4; mood.peasants+3
+
+@famous_thief | cat=realm w=3 cd=90 img=dacoits p=any
+# The Ghost of {p}
+He's robbed nine houses, all of them rich. He leaves a flower and a receipt. Last night he robbed yours. The receipt's got your spelling mistakes corrected.
+* Hire him
+= A small dark woman turns up at the back door with her own cup. She's sixty. "It took you long enough," she says. | clue; me.int+1; gold-3; mood.peasants+4
+* Set a trap, with your own crown in it [int 12]
++ You catch her with one hand on it. The whole city wants her pardoned. You make her head of the watch, and there isn't a burglary for a year. | iqbal+9; gold+6; mood.peasants+6
+- The trap's still shut. The crown isn't in it. There's a flower. | gold-6; iqbal-5; mood.peasants+3
+* Raise the watch, and search every house
+= You find a great deal. None of it's what you were looking for. | gold+3; prov.unrest+12; tyranny+3

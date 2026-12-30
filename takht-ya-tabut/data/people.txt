@@ -1,0 +1,58 @@
+# id|name|sex|age|group|faith|start|role|mar dip ste int lrn|traits|want|fear|secret|portrait|who they are
+# start: T R A opens only in that game, * opens in every game, - arrives later
+zafar|Zafar Mirza|m|21|turani|M|T|brother|13 12 7 9 7|brave,ambitious,merry|command|being forgotten|debt|rival|Your younger brother. He laughs loudest at your jokes and remembers every one that was about him.
+veeram|Veeram Singh|m|21|rajput|H|R|brother|13 12 7 9 7|brave,ambitious,merry|command|being forgotten|debt|rival|Your younger brother. He laughs loudest at your jokes and remembers every one that was about him.
+daud|Daud Khan|m|21|afghan|M|A|brother|13 12 7 9 7|brave,ambitious,merry|command|being forgotten|debt|rival|Your younger brother. He laughs loudest at your jokes and remembers every one that was about him.
+qasim|Qasim Beg|m|52|turani|M|T|general|16 9 8 9 7|loyal,brave,proud|command|dying in bed|none|qilich|Your father's captain. He taught you to ride by taking away the saddle.
+bhim|Bhim Singh Hada|m|52|rajput|H|R|general|16 9 8 9 7|loyal,brave,proud|command|dying in bed|none|bhairav|Your father's captain. He taught you to ride by taking away the saddle.
+sikandar|Sikandar Khan Niazi|m|52|afghan|M|A|general|16 9 8 9 7|loyal,brave,proud|command|dying in bed|none|haidar|Your father's captain. He taught you to ride by taking away the saddle.
+todar|Lala Hukum Chand|m|46|hindustani|H|*|diwan|4 10 17 12 13|clever,greedy,humble|gold|an honest audit|thief|steward|Your diwan. The accounts always balance. It's the only thing about them that worries you.
+nizamud|Mulla Nizamuddin|m|50|hindustani|M|*|courtier|3 11 8 9 17|pious,proud,honest|faith|a king with no fear of God|none|wahhab|A jurist with a beard like a closed door. He's never once told you what you wanted to hear.
+pandit|Pandit Gangadhar|m|55|hindustani|H|*|courtier|2 13 10 11 17|clever,worldly,humble|learning|fire in the library|heretic|kavindra|A Kashi scholar. He knows nine languages and complains in all of them.
+itibar|Itibar Khan|m|48|hindustani|M|*|spymaster|3 11 9 17 11|deceitful,clever,humble|office|his own past|killer|itibar|He keeps the keys of the house. Nobody remembers hiring him.
+mirhasan|Mir Hasan Tabrizi|m|38|irani|M|T|noble|10 14 13 12 14|proud,clever,ambitious|land|Turani manners|spy|asad|A Persian of excellent family, as he'll tell you before you've sat down.
+rustam|Rustam Beg Qipchaq|m|34|turani|M|T|noble|15 7 7 8 5|brave,vengeful,greedy|land|poverty|none|murad|He counts his raids the way other men count their sons. He has more raids.
+ajit|Ajit Singh Tanwar|m|36|rajput|H|R|noble|15 9 8 7 7|brave,proud,vengeful|land|a small death|none|bahadur|His grandfathers were kings of Delhi. He mentions it in the rain, at dinner and in battle.
+medini|Kunwar Medini Rai|m|40|rajput|H|R|noble|12 14 12 13 9|ambitious,clever,deceitful|land|his cousins|spy|jaisingh|He's served three kings and outlived all of them, and he's very sorry about it.
+sher|Farid Khan|m|40|afghan|M|A|noble|15 13 18 16 14|clever,ambitious,honest|land|dying unremarkable|none|aurangzeb|A jagirdar's unloved son who reads revenue rolls for pleasure. People who laugh at that don't do it twice.
+baban|Baban Khan Jilwani|m|39|afghan|M|A|noble|14 8 6 10 4|brave,greedy,deceitful|land|being owed to|debt|jafar|He's changed sides eleven times. He says that it's the sides that keep moving.
+hemu|Seth Hiranand|m|44|hindustani|J|*|banker|2 14 18 13 12|clever,greedy,kind|gold|a king who won't pay|none|banker|The banker. He'll lend to anyone once. He's never raised his voice, or a rate, without warning.
+mustafa|Ustad Mustafa Rumi|m|42|irani|M|-|courtier|13 7 11 8 15|proud,worldly,clever|learning|damp powder|none|e_ottoman|An Ottoman gunner with nine fingers. He'll tell you that nine's a good number, in his trade.
+haridas|Haridas Baba|m|66|hindustani|H|-|courtier|1 15 4 12 17|kind,humble,merry|peace|nothing at all|none|saint|A wandering saint who eats more than you'd think. He says dreadful things in a gentle voice.
+shaikh|Shaikh Phul|m|60|hindustani|M|-|courtier|2 16 5 13 16|kind,clever,worldly|fame|being ignored|heretic|barakat|A Sufi with four thousand followers and one good coat. He gave it away; they gave him another.
+bairam|Bairam Beg|m|22|turani|M|-|noble|16 13 13 11 13|loyal,brave,honest|command|failing his master|none|rival|A quiet young Turkman. The horses like him, which your father said was all you need to know.
+tardi|Tardi Beg|m|45|turani|M|-|noble|13 9 9 10 6|craven,greedy,proud|land|a battle he can't leave|thief|shaista|He was at Panipat. He was at the back of Panipat, but he was there.
+yusuf|Yusuf Rumlu|m|33|irani|M|-|noble|14 12 11 13 12|worldly,ambitious,merry|land|the shah's long arm|spy|shuja|He left Persia over a matter of wine, or a matter of a wife. It depends on who's pouring.
+hakim|Hakim Yusufi|m|57|irani|M|-|physician|2 11 10 11 18|honest,humble,kind|learning|being blamed|none|taqarrub|A physician from Herat. He tastes everything first, including, once, a rug.
+maldeo|Rawat Kandhal|m|31|rajput|H|-|noble|16 8 7 6 6|brave,honest,proud|command|an unanswered insult|none|ramsingh|Eighty years of feud, and he can recite it. He's on your side of it, for now.
+puranmal|Puran Mal Chauhan|m|42|rajput|H|-|noble|12 13 11 14 9|jealous,clever,vengeful|land|his brother's sons|lover|chandarbhan|He sends you mangoes on your birthday and a spy on every other day.
+isa|Isa Khan Kakar|m|35|afghan|M|-|noble|15 9 8 9 6|brave,vengeful,loyal|command|dishonour|none|barha|His scar goes across his face like a road. He'll tell you where it leads if you give him a drink.
+azam|Azam Humayun Sarwani|m|54|afghan|M|-|noble|12 12 13 13 8|proud,ambitious,deceitful|land|a rising son|killer|amin|He was a great man under the Lodis. He'd like you to know that it can happen again.
+barha|Sayyid Mahmud Barha|m|37|hindustani|M|-|noble|17 8 7 6 6|brave,merry,loyal|command|sitting still|none|guard|A Barha Sayyid. They get the first charge in every battle by custom, and they've never asked who began it.
+ramdas|Raja Ram Das|m|49|hindustani|H|-|noble|6 13 17 12 13|humble,clever,kind|office|a hungry year|none|raghunath|He was born in a village smaller than your kitchen. He can tell you what it owes to the last grain.
+kishan|Kishan Das|m|36|hindustani|H|-|courtier|3 13 11 16 13|clever,worldly,deceitful|gold|a locked door|spy|kishandas|A newswriter. If you've read it, he wrote it. If you haven't, that's what you're paying him for.
+bakht|Nazir Bakhtawar|m|41|hindustani|M|-|courtier|2 17 11 15 10|merry,deceitful,generous|office|growing old|lover|bakhtawar|He arranges things. You've never been sure what, but things are always very well arranged.
+duarte|Duarte Lobo|m|33|firangi|X|-|courtier|12 9 11 13 12|greedy,brave,worldly|gold|the Inquisition|spy|portuguese|A Portuguese who left Goa quickly. He says that it was the climate.
+moti|Moti Bhil|m|34|hindustani|H|-|courtier|14 8 4 15 5|honest,brave,humble|peace|cities|none|moti|A tracker from the Vindhya forest. He can read a road like a letter, and he doesn't like yours.
+jahangir|Jahangir Quli|m|29|irani|M|-|noble|12 15 10 12 13|merry,worldly,jealous|fame|being dull|debt|jafar|He's the best company in Hindustan. He owes money to most of the rest of it.
+noor_l|Noor Lodi|f|22|afghan|M|-|noble|15 11 10 12 8|brave,proud,vengeful|command|pity|none|noor_l|Afghan chief's daughter. Her cousin was the last Sultan of Delhi. She doesn't discuss it, and everyone else does.
+chandravati|Chandravati Rathore|f|23|rajput|H|-|noble|16 11 9 9 8|brave,proud,honest|command|a cage with cushions|none|chandravati|A Rathore princess who arrived with her own horse, her own sword and a letter of apology from her father.
+padmini|Padmini Kachhwaha|f|22|rajput|H|-|noble|5 15 13 16 14|clever,deceitful,worldly|office|being underestimated by someone clever|spy|padmini|A princess of Amber. She's always three moves ahead and lets you find that out on the fourth.
+hansa|Hansa Sisodia|f|22|rajput|H|-|noble|10 13 11 10 12|proud,honest,pious|fame|being given away|none|hansa|Of the house of Mewar. She came to look at you. She's still looking.
+rupmati|Rupmati Hada|f|23|rajput|H|-|noble|7 16 8 11 10|merry,kind,worldly|fame|silence|lover|rupmati|From Bundi, with forty songs and no intention of singing the one you ask for.
+kesar|Kesar Bundela|f|21|rajput|H|-|noble|15 9 6 8 6|brave,merry,honest|command|walls|none|kesar|A Bundela chief's daughter who breaks horses, and has broken two noses, and is sorry about one.
+gulchehra|Gulchehra Begum|f|21|turani|M|-|noble|14 11 8 10 9|brave,ambitious,jealous|command|a quiet life|none|gulchehra|A Turani commander's daughter from Samarkand. She shoots better than you do, and says so kindly.
+nasrin|Nasrin Khanum|f|25|irani|M|-|noble|6 14 17 14 12|proud,clever,vengeful|land|dependence|killer|nasrin|Widow of the governor of Kandahar. It was a sudden illness. She ran the province for a month before mentioning it.
+shirin|Shirin Safavi|f|23|irani|M|-|noble|4 17 11 13 15|proud,ambitious,worldly|office|exile|spy|shirin|A Safavid princess far from home. She treats your court as a play that might improve.
+yasaman|Yasaman|f|22|irani|M|-|physician|2 12 10 13 18|clever,kind,honest|learning|a fever she can't name|none|yasaman|A physician from Tabriz. She reads your pulse and then, less politely, your face.
+zohra|Zohra|f|22|hindustani|M|-|courtier|2 17 9 16 15|clever,merry,deceitful|gold|being owned|spy|zohra|Delhi's cleverest poet and its best-informed woman. The two are related.
+hemlata|Hemlata Shah|f|23|hindustani|J|-|banker|1 13 18 12 14|clever,ambitious,honest|gold|her uncles|none|hemlata|A banker's daughter from Gujarat. She knows what you owe, to whom, and what you'd have saved by asking her.
+aparna|Aparna Ray|f|23|hindustani|H|-|courtier|3 14 16 13 11|ambitious,clever,proud|gold|her husband's brothers|debt|aparna|A merchant's widow from Bengal in mourning white, outbidding everybody.
+bijli|Bijli|f|23|hindustani|H|-|courtier|9 13 7 16 5|merry,brave,deceitful|peace|the same place twice|thief|bijli|A Banjara. Her people carry salt, grain and other people's secrets, and charge by weight.
+janaki|Janaki Mishra|f|23|hindustani|H|-|courtier|1 11 13 11 18|clever,honest,proud|learning|an unread book|heretic|janaki|A Kashi pandit's daughter who read everything he told her not to, and has notes.
+ahilya|Ahilya Ghorpade|f|28|deccani|H|-|noble|15 10 14 10 9|proud,brave,honest|land|losing another fort|none|ahilya|A Maratha widow who held a fort for eleven months. Then she negotiated the surrender of the besiegers.
+revati|Revati Gond|f|23|gond|H|-|noble|14 10 8 9 7|brave,proud,honest|peace|the axe in her forest|none|revati|Granddaughter of the raja of Garha. She'd like a word about the elephants. They're not yours.
+soraya|Soraya|f|23|irani|M|-|courtier|3 16 6 15 10|merry,worldly,deceitful|fame|the last dance|spy|soraya|A dancer from Qazvin who speaks five languages and lets people think that it's two.
+ziba|Ziba|f|21|irani|M|-|courtier|1 11 9 13 16|clever,humble,honest|fame|her own hands failing|none|ziba|A miniature painter from Herat. She puts what she thinks of you into the corners.
+amrita|Amrit Kaur|f|22|hindustani|S|-|noble|14 12 11 8 8|brave,kind,honest|peace|unpaid debts|none|amrita|A Punjab horse-trader's daughter, and a follower of Guru Nanak. She bargains hard and gives it away after.
+ramani|Ramani Gabharu|f|21|assamese|H|-|noble|13 12 9 10 9|brave,loyal,proud|fame|never seeing the river|none|ramani|An Ahom princess, sent west to learn what kind of trouble you are.

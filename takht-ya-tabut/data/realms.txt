@@ -1,0 +1,42 @@
+# id|name|colour|ruler|age|faith|group|portrait|mar|dip|ste|int|lrn|quality|aggression
+mughal|the Mughals|2f7d4f|Babur Padshah|43|M|turani|qilich|19|15|12|13|17|1.35|1.3
+mewar|Mewar|c4442c|Rana Sanga|44|H|rajput|jaswant|18|15|12|11|9|1.25|1.1
+marwar|Marwar|d98236|Rao Ganga|42|H|rajput|jaisingh|12|10|11|10|8|1.0|.7
+jaisalmer|Jaisalmer|e0b860|Rawal Jait Singh|45|H|rajput|bhairav|10|11|12|9|9|.9|.3
+amber|Amber|e0607a|Raja Prithviraj Kachhwaha|50|H|rajput|ramsingh|11|13|12|9|10|1.0|.4
+malwa|Malwa|8a5a9e|Sultan Mahmud Khalji|46|M|hindustani|murad|11|7|8|9|9|.8|.5
+gujarat|Gujarat|1f8f8a|Sultan Bahadur Shah|21|M|hindustani|ghazi|16|11|13|13|10|1.1|1.2
+khandesh|Khandesh|a9a23a|Miran Muhammad Faruqi|36|M|deccani|asad|11|13|11|11|11|.9|.4
+gond|Garha|5f7a35|Raja Sangram Shah|56|H|gond|moti|15|11|13|10|9|.9|.5
+bengal|Bengal|4c9ec9|Sultan Nusrat Shah|40|M|bengali|shuja|9|15|14|10|15|.8|.4
+odisha|Odisha|b56a2f|Gajapati Prataparudra|50|H|odia|jagannath|11|12|10|9|15|.9|.5
+nizam|Ahmadnagar|577fbf|Burhan Nizam Shah|24|M|deccani|asad|11|12|12|12|12|1.0|.8
+berar|Berar|8fae7f|Alauddin Imad Shah|40|M|deccani|haidar|9|11|11|10|10|.8|.3
+bijapur|Bijapur|3c5a9a|Ismail Adil Shah|28|M|irani|dara|13|11|12|10|13|1.0|.8
+golconda|Golconda|c99a3f|Sultan Quli Qutb Shah|56|M|irani|mirjumla|14|13|15|14|12|1.0|.7
+vijaya|Vijayanagara|d4b12c|Krishnadevaraya|55|H|telugu|vishwanath|18|17|18|13|18|1.15|.9
+firangi|the Portuguese|e8e4d8|Governor Lopo Vaz|45|X|firangi|portuguese|13|9|13|13|11|1.3|.3
+calicut|Calicut|6fb39c|the Zamorin|48|H|malayali|kavindra|10|14|14|11|13|.8|.3
+kotte|Kotte|c77fae|King Vijayabahu|50|B|sinhala|e_kandy|9|11|11|9|13|.8|.2
+langah|Multan|9c6b4a|Sultan Mahmud Langah|40|M|hindustani|nizam|8|9|9|8|10|.8|.3
+arghun|Sindh|7a8f5a|Shah Husain Arghun|36|M|turani|barha|14|10|11|12|11|1.0|.9
+baluch|the Baluch|a8825f|Mir Chakar Rind|58|M|baluch|qaravul|14|11|8|9|7|.9|.4
+kashmir|Kashmir|7f6fc0|Sultan Muhammad Shah|44|M|kashmiri|harinath|7|11|10|12|14|.8|.2
+hills|the Hill Rajas|87705a|Raja Hari Chand|38|H|rajput|bahadur|11|10|9|10|10|.9|.2
+nepal|Nepal|b84f5a|Surya Malla|42|H|nepali|chandarbhan|9|12|12|10|13|.8|.2
+tibet|Tibet|a03a3a|Ngawang Namgyal|50|B|tibetan|e_china|8|12|11|10|17|.8|.1
+koch|Koch Bihar|5fa06a|Biswa Singha|40|H|assamese|ahom|14|12|12|11|10|.9|.6
+ahom|the Ahoms|d0c24a|Suhungmung|60|H|assamese|ahom|16|13|14|13|12|1.05|.6
+arakan|Arakan|3f7f9f|King Thazata|35|B|burmese|e_siam|10|10|10|12|10|.9|.5
+ava|Ava|c0703f|King Shwenankyawshin|50|B|burmese|e_ava|9|10|10|9|12|.8|.2
+pegu|Pegu|d99f4a|King Takayutpi|21|B|burmese|e_ava|7|9|10|8|9|.8|.1
+uzbek|the Uzbeks|6a7f9a|Ubaidullah Khan|40|M|turani|e_uzbek|17|10|10|13|13|1.2|1.0
+safavid|Persia|5a9a6f|Div Sultan Rumlu|46|M|irani|e_persia|15|11|12|14|11|1.2|.6
+lohani|the Lohanis|7f8f2f|Bahar Khan Lohani|38|M|afghan|haidar|11|11|10|10|9|.8|.6
+gwalior|Gwalior|b0a090|Tatar Khan Sarangkhani|50|M|afghan|barha|11|10|10|9|8|.9|0
+kannauj|Kannauj|9fb070|Nasir Khan Lohani|45|M|afghan|barakat|12|9|8|9|8|.9|0
+kara|Kara|c0a0c8|Jalal Khan Sur|36|M|afghan|daulat|10|10|9|11|8|.8|0
+rohtas|Rohtas|7f6a9f|Raja Chintaman|48|H|hindustani|raghunath|8|13|12|8|13|.8|0
+mewat|Mewat|4fa08f|Hasan Khan Mewati|50|M|hindustani|bahadur|13|11|10|10|8|1.0|0
+bayana|Bayana|a07fa0|Nizam Khan|44|M|afghan|asad|11|9|11|10|9|.9|0
+kalpi|Kalpi|c8a87f|Alam Khan|42|M|afghan|jafar|9|10|9|9|9|.8|0

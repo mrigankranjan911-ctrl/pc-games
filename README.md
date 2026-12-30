@@ -5,6 +5,7 @@ The Godot version for every game is in `GODOT_VERSION`.
 
 | Folder | What it is |
 | --- | --- |
+| `takht-ya-tabut` | A dynasty game set in Mughal India, from 1526. Prototype. |
 | `test-game` | A tiny game that proves the build and download path. Not a real game. |
 
 ## Playing

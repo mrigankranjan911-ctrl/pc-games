@@ -1,0 +1,9 @@
+# id|name|cost|months|effects|what it does
+canal|Canal|18|12|farm=2 prosp=6|More land under water, on purpose.
+bazaar|Covered bazaar|14|8|trade=2|Shade, scales and a man to settle arguments.
+karkhana|Royal workshops|20|10|trade=1 iqbal=.04 prosp=3|Brocade, blades and paper.
+walls|Stronger walls|16|10|fort=1|One more level of fort.
+granary|Granary|10|6|granary=1 unrest=-3|Halves the harm of a bad harvest here.
+school|School and library|16|10|research=.12|A madrasa or pathshala. Scholars, ink and disputation.
+shrine|Great shrine|15|10|unrest=-10 iqbal=.03|Of the province's own faith. The other side will mention it.
+stables|Stud farm|14|8|levy=1.6|Good horses, and the men who love them.

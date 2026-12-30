@@ -1,0 +1,17 @@
+# id|road|name|needs|cost|effects|the gift|the price
+composite|War|Composite Bows|-|60|quality=.08|Horse archers who can shoot backwards.|Slow to make. Everybody wants one.
+fieldguns|War|Field Guns|composite|110|quality=.05 gun=.25 m.turani=-5 m.rajput=-6|Cannon that move, tied together with chains, as at Panipat. You can buy guns.|The horsemen call it cheating.
+matchlock|War|Matchlocks|fieldguns|160|quality=.12 footup=.25 m.rajput=-7 m.turani=-6|A potter's son can kill a prince at eighty paces.|The princes have thought about that.
+mines|War|Mines and Saps|fieldguns|140|siege=.6|Forts fall in half the time.|Your miners don't live long. Yours aren't the only ones who learn.
+wheel|Land|The Persian Wheel|-|60|prosp=6 land=1.05|Water climbs out of the ground by itself.|Whoever owns the wheel owns the village.
+survey|Land|The Measured Survey|wheel|120|land=1.18 control=4 m.peasants=-6 m.afghan=-5 m.rajput=-5|Every field measured with a jointed rod.|Everyone who'd been hiding a field hates the rod.
+sarai|Land|Roads and Sarais|wheel|110|trade=1.15 control=5 speed=1 m.merchants=8|A rest-house every eight miles, with a bed and a well.|Armies use roads too, and not just yours.
+newcrops|Land|Crops from Over the Sea|survey|170|prosp=9 land=1.06 m.pandits=-4|Maize, chillies, tobacco. The firangis brought them.|The doctors are against all three.
+chancery|Court|Persian Chancery|-|70|control=5 research=.05 m.irani=9 m.hindustani=-4|One language for every order, and clerks who can write it. Allows ranked posts.|The clerks are Persian, and so are their cousins.
+dak|Court|The Relay Post|chancery|110|clue=.15 control=6|A letter from Kabul in nine days.|Someone reads them on the way.
+rupee|Court|The Silver Rupee|chancery|150|trade=1.2 land=1.05 iqbal=.08 m.merchants=12|One coin, one weight, your name on it.|The money-changers of forty towns are ruined.
+audience|Court|The Hall of Audience|rupee|180|iqbal=.2 plot=-.15 m.turani=-5|They stand, and you sit. It's astonishing how much that does.|Old comrades used to sit beside you.
+hospital|Learning|Hospitals|-|70|health=1 unrest=-3 m.peasants=5|Fewer die, including you.|The physicians want money every single month.
+paper|Learning|Libraries and Paper|hospital|110|research=.2 m.pandits=5 m.irani=4|Books copied by the hundred.|Some of them disagree with you.
+translate|Learning|The House of Translation|paper|150|research=.15 unrest=-4 m.pandits=10 m.ulama=-10|The Mahabharata in Persian, Euclid in Sanskrit.|The strict on both sides say that it can't be done, and mustn't be.
+stars|Learning|The Observatory|paper|160|monsoon=1 iqbal=.1 m.ulama=-4|You see bad monsoons coming a season early.|The astrologers want to know whom you'll believe.
