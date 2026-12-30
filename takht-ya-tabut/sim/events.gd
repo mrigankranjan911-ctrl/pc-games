@@ -139,6 +139,8 @@ func fits(id: String, f: String) -> bool:
 		"court_her": return g.can_court(id)
 		"wife": return c.get("wife", false)
 		"close": return c.get("wife", false) or c.get("lover", false)
+		"lover": return c.get("lover", false)
+		"free_wife": return not c.get("wife", false)
 		"free": return not c.get("wife", false) and not c.get("lover", false)
 		"kin": return c.get("kin", "") != ""
 		"brother": return c.get("kin", "") == "brother"
@@ -206,6 +208,7 @@ func realm(kind: String) -> Variant:
 
 func ready(e: Dictionary) -> bool:
 	if g.S.seen.has(e.id) and g.S.t - g.S.seen[e.id] < e.cd: return false
+	if e.cat == "love" and g.me().sex != "m": return false
 	if g.career.on() != (e.when == "rise") and e.when != "any": return false
 	return e["if"].all(func(c): return test(c))
 
@@ -235,6 +238,7 @@ func month() -> void:
 	# story first, then a draw from everything that fits
 	var bag := []
 	var total := 0.0
+	var love := 0.0
 	for id in Data.events:
 		var e: Dictionary = Data.events[id]
 		if e.cat == "story" and ready(e) and not S.seen.has(id):
@@ -242,8 +246,17 @@ func month() -> void:
 		if e.w <= 0 or (e.cat != "" and e.cat == S.lastcat) or not ready(e): continue
 		var w: float = e.w * (.35 if S.seen.has(id) else 1.0)
 		if e.cat == "threat": w *= {"Calm": .4, "Normal": 1.0, "Wild": 1.8}[S.mode]
+		# love needs somebody to be in love with; all of it together is at most a fifth of what can happen
+		if e.cat == "love":
+			if do_cast(e) == null: continue
+			love += w
 		bag.append([id, w])
 		total += w
+	if love > 0:
+		var f: float = minf(1.0, (total - love) * .25 / love)
+		for b in bag:
+			if Data.events[b[0]].cat == "love": b[1] *= f
+		total += love * (f - 1.0)
 	S.quiet = S.get("quiet", 0) + 1
 	if not g.roll(24 + S.quiet * 17): return
 	for tries in 8:
@@ -279,7 +292,7 @@ func fill(t: String, q: Dictionary) -> String:
 		var f: bool = c.sex == "f"
 		for w in [["he", "he", "she"], ["him", "him", "her"], ["his", "his", "her"], ["He", "He", "She"], ["His", "His", "Her"], ["man", "man", "woman"], ["son", "son", "daughter"], ["himself", "himself", "herself"]]:
 			t = t.replace("{%s.%s}" % [k, w[0]], w[2] if f else w[1])
-		t = t.replace("{%s}" % k, c.name).replace("{%s.first}" % k, Sim.short(c.name)).replace("{%s.people}" % k, Data.GROUP_NAME[c.group]).replace("{%s.bio}" % k, c.bio)
+		t = t.replace("{%s}" % k, c.name).replace("{%s.first}" % k, Sim.short(c.name)).replace("{%s.people}" % k, Data.GROUP_NAME[c.group]).replace("{%s.bio}" % k, c.bio).replace("{%s.fear}" % k, c.fear)
 		t = t.replace("{%s.land}" % k, ", ".join(g.holder_of(id).map(func(p): return Data.provinces[p].name)))
 		if g.holder_of(id).is_empty(): t = t.replace("{%s.land}" % k, "his village")
 	if q.get("p", "") != "": t = t.replace("{p}", Data.provinces[q.p].name)

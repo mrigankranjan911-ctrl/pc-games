@@ -15,10 +15,10 @@ dest_files=["res://.godot/imported/soraya_t.jpg-3d0cda9f469bef5b671c9921efa62765
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/high_quality_mode=0
-compress/lossy_quality=0.7
+compress/lossy_quality=0.9
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

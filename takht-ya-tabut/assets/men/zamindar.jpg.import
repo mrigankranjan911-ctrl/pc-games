@@ -15,10 +15,10 @@ dest_files=["res://.godot/imported/zamindar.jpg-18ebee4c8a3a39bbca34ad7ab46818ab
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/high_quality_mode=0
-compress/lossy_quality=0.7
+compress/lossy_quality=0.9
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

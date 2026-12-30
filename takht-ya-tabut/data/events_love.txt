@@ -1,0 +1,369 @@
+// Love, and what it costs. Each woman wants something of her own, and she goes after it whether you help or not.
+// First a scene about what she wants, while you're courting or after. Then, months later, what came of it.
+
+// ------------------------------------------------- she wants an army
+
+@lv_command | cat=love w=5 cd=70 img=c_march when=any | cast=a:court_her,want=command
+# {a} is on the parade ground
+She's got sixty of your worst horsemen in a line. She's asked them to turn left. It's going the way that you'd expect. "Give me these," says {a}. "Nobody'll miss them."
+* Give her the sixty
+= She doesn't thank you. She's already shouting at somebody. She comes to supper hoarse and covered in dust, and she's never looked so well. | gold-3; love.a+18; op.a+8; next=lv_command2@9
+* Fight her for them, with blunt swords [mar 12]
++ You win, just. "Again," she says, from the ground. You're both late for council, and there's straw in your hair. | love.a+20; next=lv_command2@9
+- She sits on your chest and asks if you'd like to discuss it. The sixty cheer. They're hers now. | love.a+22; iqbal-2; next=lv_command2@9
+* "It isn't done"
+= "No," she says. "It isn't, is it? That's why they can't turn left." | love.a-12
+
+@lv_command2 | cat=love img=battle | cast=a:court_her
+# The sixty come back
+There were three hundred bandits at the ford. There aren't now. {a} rides in at the head of her sixty with a cut over one eye, in step, turning left. The whole city's come out to look.
+* Ride out and meet her in front of everybody
+= You get down from your horse first. The old soldiers see it, and they'll be talking about it when they're older. She says, very quietly, "You'd better kiss me now, or I'll cry." | love.a+24; op.a+12; iqbal+5; men+60
+* See to the eye yourself
+= She holds still for nine stitches and swears through every one. In the lamplight she tells you what she's really afraid of. It's {a.fear}. | love.a+26; men+60; health+2
+* Give the credit to an officer
+= He's embarrassed. She salutes you. She's never saluted you before. | love.a-26; op.a-14; men+60; mood.ulama+3
+
+// ------------------------------------------------- land
+
+@lv_land | cat=love w=5 cd=70 img=village when=any | cast=a:court_her,want=land
+# A map on the bed
+{a} has spread it over the quilt, and weighed down the corners with your shoes. There's a small piece coloured in. "It was ours," she says. "Then it wasn't. I'm not asking. I'm showing you."
+* Buy it back for her, quietly
+= You give her the deed at breakfast, under the bread. She reads it, puts it down, and goes and stands at the window for a while. | gold-6; love.a+26; op.a+10; next=lv_land2@10
+* Lie down on the map, and ask about it
+= She tells you every field. There's a well that sings when it's going to rain. By the end your head's in her lap, and the candle's gone. | love.a+18
+* Find the man who's got it, and make him sorry [int 12]
++ He's been cheating three neighbours too. He sells up in a hurry. {a} would like to know what you said to him. You tell her in the dark, in his voice. | love.a+24; me.int+1; next=lv_land2@10
+- He's somebody's cousin. Everyone's somebody's cousin. You end up apologising to him. She's very nice about it. | love.a+4; iqbal-3
+
+@lv_land2 | cat=love img=village | cast=a:court_her
+# What she did with it
+{a}'s taken you to see it. You were expecting a garden. There's a school, a dam, and four hundred people who know her name and aren't sure about yours. "It pays," she says. "I've brought the accounts."
+* Ask her to do it again, for the whole province
+= She looks at you for some time. "You're serious," she says. "Oh, no. You are." She starts that afternoon. | love.a+22; prov.farm+1; prov.prosp+6; op.a+10
+* Spend the night there, on the roof
+= There aren't any guards, or any petitions. It rains, and the well sings. You've had a whole day of being a man with a girl and a field. It'll have to last you. | love.a+26; health+6
+* Tax it like anywhere else
+= She'd already set the money aside. It's labelled. It's exact, and she doesn't look up. | gold+4; love.a-14
+
+// ------------------------------------------------- gold
+
+@lv_gold | cat=love w=5 cd=70 img=bazaar when=any | cast=a:court_her,want=gold
+# {a} has a proposition
+It isn't that kind. It's written down, with columns. "You put in five," she says. "I put in five, and the brains. We split it down the middle." She's got ink on her nose. You decide not to mention it.
+* Put in the five
+= You shake hands on it. She doesn't let go. "It's bad business," says {a}, "to get fond of a partner." She still doesn't let go. | gold-5; love.a+18; next=lv_gold2@8
+* Ask for sixty in the hundred [ste 12]
++ She laughs so loudly that the parrot leaves. "Fifty-two," she says, "and you carry the ledgers." | gold-5; love.a+22; me.ste+1; next=lv_gold2@8
+- She takes the paper back, folds it, and offers it to somebody else at dinner. You have to watch. | love.a-6
+* Tell her about the ink
+= She crosses her eyes to look. Then she puts some on yours. You go into council like that. | love.a+15; iqbal-1
+
+@lv_gold2 | cat=love img=surat | cast=a:court_her
+# The ships are in
+Eleven went out, and nine came home, which {a} says is a good year. She tips the bag out on your bed. It takes a long time to stop rolling. "That's your half," she says. "I'd like to put mine back in. I'd like you to, too."
+* Leave it in, and leave her in charge
+= You'll never be poor while she's fond of you. She points that out herself. | gold+5; love.a+22; op.a+12; mood.merchants+6
+* Spend it all on her, by Thursday
+= Musicians, a barge, and a dinner with fourteen kinds of mango. "This is a terrible use of capital," she says, with her feet in the river. She writes down what it cost. She keeps the page. | gold+2; love.a+28; iqbal+3
+* Take the money. You've an army to feed
+= "Of course," she says. She'd worked out that you would. She'd hoped that her sum was wrong. | gold+14; love.a-10
+
+// ------------------------------------------------- a post of her own
+
+@lv_office | cat=love w=5 cd=70 img=accounts when=any | cast=a:court_her,want=office
+# Somebody's been answering your letters
+They're good answers. They're in your voice, only cleverer. The governor's apologised, and the ambassador's sent a camel. {a}'s sitting on the end of your desk, swinging her foot. "I was bored," she says.
+* Give her the rest of the pile
+= You go to bed early for the first time in a year. She wakes you at three to read you the best bit. | love.a+20; op.a+10; iqbal+2; next=lv_office2@9
+* Find a mistake in one [lrn 13]
++ There's one. It's on page four. She takes the pen from behind your ear, and mends it, and leaves her hand there. "Do that again," she says. | love.a+24; me.lrn+1; next=lv_office2@9
+- "It isn't a mistake," she says. "It's Persian." You check, later. It's Persian. | love.a+10; next=lv_office2@9
+* Ask her never to do it again
+= She puts down your seal. You hadn't noticed that she had your seal. | love.a-15; op.a-6
+
+@lv_office2 | cat=love img=throne | cast=a:court_her
+# The men would like a word about {a}
+Five of them have come together, so that none of them's to blame. They say that it's her voice from behind your chair. They say that people are asking for her, not for you. They're quite right.
+* Move her chair out from behind yours, and put it beside
+= Nobody breathes. Then an old general, who hates everyone, bows to her. The rest go down after him like a row of tents. | love.a+28; op.a+16; iqbal+3; mood.ulama-7; mood.g-3
+* "Yes. She's better at it than you"
+= She was listening. She's pretending to read. The page is upside down. | love.a+22; op.a+10; mood.ulama-4
+* Ask her to be less visible
+= "Less visible," says {a}. She tries it out, like a coat. She's gone from the council by evening, and in a month so is some of the sense. | love.a-24; op.a-12; mood.ulama+5
+
+// ------------------------------------------------- learning
+
+@lv_learning | cat=love w=5 cd=70 img=schoolroom when=any | cast=a:court_her,want=learning
+# {a} hasn't been to bed
+She's on the library floor in yesterday's clothes with eleven books open. She's found something. She tries to tell you what it is. You understand about a third of it, and all of her face.
+* Sit down on the floor, and ask her to begin again
+= She does, slower, with an orange for the sun. At some point it's morning. You've eaten the sun. | love.a+22; tech+15
+* Send to every city for the book that she's missing
+= It comes in four months, half eaten by mice. She holds it as if it might fly off. She holds you like that too, afterwards. | gold-5; love.a+20; tech+15; next=lv_learning2@8
+* Argue with her [lrn 13]
++ You're right, about one small thing. She goes quite pink. "Nobody's ever," she says, and then doesn't finish it, and then crosses the room. | love.a+28; me.lrn+1; next=lv_learning2@8
+- You're wrong for two hours. She's delighted. She says that you're wrong in a very interesting way. | love.a+16; next=lv_learning2@8
+
+@lv_learning2 | cat=love img=mushaira | cast=a:court_her
+# They want to burn {a}'s book
+It's finished. It's got her name on it. A jurist and a pandit, who haven't agreed since they were born, have come together to tell you that it's dangerous.
+* Have it copied a hundred times, and send them the first two
+= By winter it's being read in Samarkand. She pretends that she doesn't mind about Samarkand. She's bought a map, and put a pin in it. | gold-4; love.a+28; tech+30; mood.ulama-7; mood.pandits-6
+* Let her answer them in open court
+= She takes them apart so politely that the pandit thanks her. That night she can't stop shaking. You hold on to her until it stops. | love.a+26; iqbal+4; mood.ulama-4; mood.pandits+2
+* Ask her to leave out chapter six
+= She takes it out herself. It was the one that she'd read to you on the floor. | love.a-24; mood.ulama+6; mood.pandits+5
+
+// ------------------------------------------------- to be remembered
+
+@lv_fame | cat=love w=5 cd=70 img=mehfil when=any | cast=a:court_her,want=fame
+# {a}'s the best that there is
+You'd thought that she was good. Tonight's different. Two hundred people have forgotten to eat. When it's over there's a silence as long as a street, and in all of it she's looking for one face, to see what it's doing. It's yours.
+* Let her see that you've been crying
+= She comes straight through the crowd, still out of breath. "Good," she says, and puts her forehead against yours. The two hundred find something to look at. | love.a+24; iqbal+1
+* Give her the biggest stage in the country
+= They come from nine cities. The roof's full. You can't get a seat, and you own the building. | gold-6; love.a+20; iqbal+4; next=lv_fame2@8
+* Clap first
+= She'd have liked another second of the silence. She forgives you, by about Tuesday. | love.a+8; next=lv_fame2@8
+
+@lv_fame2 | cat=love img=mushaira | cast=a:court_her
+# An offer from another king
+He's heard about {a}. Everyone has. He'll give her a palace, a pension and a street with her name on it. She's put the letter on your pillow, and gone out to look at the moon.
+* Go out, and ask her to stay
+= "I was always going to," says {a}. "I wanted to be asked." It's cold. You've only brought one shawl. It's enough. | love.a+28; op.a+10
+* Name a street after her, by morning
+= It's a very short street. It's got a goat in it. She laughs until she has to sit down on the kerb, and she won't let anyone change the sign. | gold-2; love.a+24; iqbal+2
+* Tell her that she should take it
+= It's the generous thing to say. She looks at you for a long time to see if it's also the true one. In the morning her rooms are empty, and there's a song in the bazaar about a fool. It's a very good song. | leave.a; honour+2; iqbal+3
+
+// ------------------------------------------------- peace
+
+@lv_peace | cat=love w=5 cd=70 img=shalimar when=any | cast=a:court_her,want=peace
+# {a}'s found a place with no door
+It's an old garden behind the elephant stables. The wall's fallen in, and nobody's looked at it since your grandfather's time. She's cleared a corner, the size of two people. "You're not allowed to be anybody in here," she says.
+* Be nobody
+= You lie on your back. She names the birds, and gets two of them wrong on purpose to see if you're listening. They look for you for four hours. | love.a+24; health+5; next=lv_peace2@8
+* Tell her that you've got a council
+= "They'll still be cross in an hour," she says, and she's right. You go anyway. She's left a cushion there for you. It's still there in the morning, wet. | love.a-8; iqbal+1
+* Mend the wall with her, by hand
+= You're terrible at it. Your stones fall down, and hers don't. Your hands bleed a bit. You've won battles that you were less proud of. | love.a+26; health+3; next=lv_peace2@8
+
+@lv_peace2 | cat=love img=shalimar | cast=a:court_her
+# The day that {a} asks you to stop
+"I'm not asking for ever," she says. She's holding your arm where the last cut was. "One season. No horses, no maps. I'd like to find out what you're like."
+* Give her the season
+= You sleep. You get fat. You find out that you sing in the bath. Somewhere, somebody takes a fort, and you hear about it a week late. You'll think about this summer when you're dying. | love.a+32; health+14; iqbal-5
+* Give her a week
+= It's a very good week. She counts the days on her fingers, and she folds the last one down slowly. | love.a+12; health+5
+* "They'd smell it. They'd come for both of us"
+= She knows. She'd wanted, for one evening, not to. She lets go of your arm, and she kisses the scar. | love.a+4; me.mar+1
+
+// ------------------------------------------------- faith
+
+@lv_faith | cat=love w=5 cd=70 img=kumbh when=any | cast=a:court_her,want=faith
+# Come with me, says {a}
+She means now, before it's light, on foot, in a borrowed blanket. There's a place that she goes. Nobody there knows who she is. "They won't know who you are, either," she says. "It's the best thing about it."
+* Go
+= There's singing. There's a leper on one side of you and a banker on the other. An old woman tells you to budge up. On the way home {a} takes your hand, and neither of you says anything, because it'd be smaller. | love.a+26; mood.peasants+3; next=lv_faith2@9
+* Tell her that you don't believe a word of it
+= "I know," she says. "I didn't ask you that. I asked you to come." You go. You don't believe a word of it. You hum it for a week. | love.a+20; honour+1; next=lv_faith2@9
+* Send money
+= They're very grateful. She brings back the receipt, and goes on her own after that. | gold-3; love.a-7; mood.peasants+3
+
+@lv_faith2 | cat=love img=village | cast=a:court_her
+# {a} has brought someone home
+She found him on the steps. He's about six. He's from the sort of people that your cook won't touch, and she's sat him at your table. The cook's in the doorway with his apron off. The whole kitchen's behind him.
+* Pass the boy the bread yourself
+= The cook looks at the bread for a long time. Then he puts his apron back on. Half of the kitchen doesn't. {a}'s hand finds yours under the table, and holds it hard enough to hurt. | love.a+32; mood.pandits-6; mood.peasants+8; honour+1
+* Find him a good home and a trade
+= It's kind, and it's sensible, and it's in another part of the city. She thanks you. She goes to see him on Fridays. She doesn't ask you to come. | gold-2; love.a+6; mood.peasants+3
+* Ask her to think of the court
+= "I am thinking of it," says {a}. She takes the boy's hand, and her own plate, and they eat in the yard with the grooms. | love.a-22; mood.pandits+4
+
+// ------------------------------------------------- the two of you
+
+@lv_dare | cat=love w=4 cd=60 img=river when=any | cast=a:court_her,trait=brave,love>5
+# {a} says that you wouldn't
+It's a long way down, the water's black, and you've got an ambassador at nine. She's already taken off her shoes.
+* Jump
+= She holds your hand the whole way. You both come up shrieking. The ambassador remarks that you seem refreshed. | love.a+22; health+2
+* Jump first
+= There's a second with nothing in it at all. Then the cold, and then {a} landing more or less on top of you, laughing with her mouth full of river. | love.a+25; health-2; iqbal+1
+* Hold her shoes
+= "Sensible," says {a}, from a long way down. It's the worst thing that she's ever called you. | love.a-7
+
+@lv_clever | cat=love w=4 cd=60 img=act_debate when=any | cast=a:court_her,trait=clever,love>5
+# Chess with {a}
+She's beaten you eleven times. Tonight she's put a stake on it. The loser answers one question, truthfully. She moves a pawn, and rests her chin on her hand. The lamp's behind her. You think that it might be deliberate.
+* Play to win [lrn 13]
++ You take her queen, and she actually gasps. You ask what she was going to ask. She goes red to the ears. She has to tell you. It's the rules. | love.a+27; me.lrn+1
+- Mate in nine. "When did you last want something," says {a}, "that you didn't then take?" You look at her for a moment too long. "Ah," she says. | love.a+23
+* Lose on purpose
+= "Don't you dare," she says, and puts your bishop back. | love.a+9
+* Knock the board over
+= She's very quiet. Then she says, "I'd have done that eleven games ago." You spend an hour looking for the rook. You don't look very hard. | love.a+17
+
+@lv_merry | cat=love w=4 cd=60 img=holi when=any | cast=a:court_her,trait=merry,love>5
+# {a} does an impression of you
+You're behind the screen, and she doesn't know. It's the walk, and the eyebrow, and the thing that you say when you haven't been listening. The maids are on the floor.
+* Come out, and do one of her
+= You've got the laugh exactly. There's a terrible pause. Then she throws a cushion, and then there's a war, and there are feathers in the fountain till spring. | love.a+24
+* Tiptoe away
+= You try to walk differently for a week. "What's wrong with your leg?" she says. | love.a+12
+* Cough
+= She finishes the sentence, in your voice, looking right at you. She's got nerve. You find that you can't be angry, and that you can't look away either. | love.a+17
+
+@lv_proud | cat=love w=4 cd=60 img=darbar when=any | cast=a:court_her,trait=proud,love>5
+# {a} won't come down
+You were late. You were three hours late, and she'd dressed. She's sent word that she's got a headache. The maid who brought it is trying very hard to look like someone who believes in headaches.
+* Climb up to the window
+= You're not as young as the plan. A bit of the wall comes with you. "You'll break your neck," says {a}, holding you by the collar. She doesn't let go until you're inside. She doesn't let go then. | love.a+26; health-2
+* Sit on the stairs, and wait
+= One hour. Two. Then the door, and bare feet, and somebody sits down on the step above yours. "Three hours is what you owed," she says. "You can stop now." | love.a+22; honour+1
+* Go to bed
+= In the morning she's charming. It's awful. | love.a-13
+
+@lv_kind | cat=love w=4 cd=60 img=hakim when=any | cast=a:court_her,trait=kind
+# You've been ill
+It was four days. You don't remember it well. You remember a cold cloth and somebody humming. You wake up, and {a}'s asleep in the chair with her mouth open and her hand on your wrist, counting.
+* Don't move
+= You stay like that for an hour, with your arm going numb. It's the best hour of the year. | love.a+20; health+6
+* Tell her what you've never told anyone
+= You say it to the ceiling, because you think she's asleep. The hand on your wrist gets tighter. | love.a+26; health+4
+* Send for a proper nurse
+= She goes and washes her face. The nurse is excellent. She doesn't hum. | love.a-10; health+8
+
+@lv_worldly | cat=love w=4 cd=60 img=minabazaar when=any | cast=a:court_her,trait=worldly,love>5
+# {a}'s seen this before
+"This is the part," she says, "where you tell me that I'm not like the others." She holds out her cup. She's smiling. She isn't, underneath. "I'd skip it, if I were you."
+* Skip it. Fill the cup
+= You drink. You talk about nothing. Around midnight she takes out her earrings, one and then the other, and puts them on your table as if she lived there. | love.a+23
+* Tell her exactly how many others
+= She puts up one eyebrow at the number. Then she tells you hers. It's a much better evening after that. | love.a+20; honour+1
+* Tell her that she isn't like the others
+= "Oh, well," says {a}. She finishes the wine, anyway. It's good wine. | love.a-4
+
+@lv_far | cat=love w=5 cd=60 img=sonepur when=any | cast=a:court_her,group=irani,love>5
+# Something from home
+{a}'s sitting very straight with a parcel in her lap. It's taken fourteen months to get here. Inside there's a dried fruit that you don't know, and some earth. She's trying to explain why it's funny. She's stopped being able to.
+* Ask her to teach you a word of her own language
+= You say it wrong. She says it again. You say it wrong all evening, until she's laughing with a wet face. After that you use it instead of her name. | love.a+26
+* Plant the earth in a pot, and the stone out of the fruit in the earth
+= Nothing comes up. You water it every day, and so does she, and neither of you tells the other. In the spring there are two leaves. | love.a+24; health+1
+* Offer to send her home
+= "No," says {a}, quickly. Then she hears how quickly. So do you. | love.a+15; honour+1
+
+@lv_south | cat=love w=4 cd=80 img=monsoon when=any | cast=a:court_her,love>15
+# The first rain
+It's been forty days of dust. Then there's one drop, as big as a coin. You find {a} in the middle of the courtyard with her arms out and her face up. Everybody else is running for the door.
+* Go out to her
+= You're both wet to the skin in a second. She says something, and the thunder takes it. She says it again, into your neck. A shutter closes, tactfully, upstairs. | love.a+27; health+2
+* Watch her from the arch
+= You'll be able to see it for the rest of your life, whenever it rains. You tell her so when you're old. She says that she knew you were there. | love.a+17
+* Shout that she'll catch cold
+= She does. So do you. You share a blanket and a bad temper. It's not a bad week. | love.a+11; health-3
+
+// ------------------------------------------------- she isn't waiting for you
+
+@lv_asks | cat=love w=5 cd=90 img=jharokha when=any | if=wives<4 | cast=a:court_her,free,love>42
+# {a} has a question, and she's going to ask it standing up
+"I've thought about it," she says. "I've made a list of what's wrong with you. It's a long list. I'd like to do this anyway. You can say no. I'd rather you said it quickly."
+* "Yes." Marry her, properly, with the drums
+= "You haven't seen the list," says {a}. You read it together, on the night. Some of it's fair. | gold-6; wife.a; love.a+16; op.a+14; iqbal+5
+* "Yes." But no drums, and no uncles
+= She thinks about it. Then she blows out the lamp. The rest's nobody's business, and by morning it's everyone's. | lover.a; love.a+14; op.a+6
+* "Not yet"
+= "That isn't quickly," she says. She keeps the list. She adds to it. | love.a-16
+
+@lv_rivals | cat=love w=4 cd=70 img=zenana when=any | cast=a:close;b:court_her,free,love>12
+# {a} and {b} are having tea
+They've sent for you. There are three cups. They're both smiling, and they've plainly been talking for some time. "We were wondering," says {b}, "what you'd told her about me." "Yes," says {a}. "I told her what you'd told me."
+* The truth, all of it
+= It takes a second pot. At the end they look at each other, not at you. "He's not as bad as I thought," says {b}. "No," says {a}. "It's annoying." | love.a+6; love.b+9; honour+1
+* Choose {a}, there and then
+= {b} puts down her cup without a sound. She's very gracious. You see her hand, though. {a} doesn't gloat until you're both round the corner. | love.a+24; love.b-34
+* Remember an urgent war
+= You can hear them laughing all the way to the stables. | love.a-9; love.b-9; iqbal-2
+
+@lv_poison | cat=love w=3 cd=150 img=kitchen when=any | cast=a:close,secret=killer
+# {a} knocks the cup out of your hand
+It goes over the carpet, and the carpet hisses. "It wasn't me," she says. She's very white. "But I know the smell. I know it because, once, a long time ago, it was me."
+* Ask who he was
+= She tells you. By the end you'd have done it too, and you'd have been slower. She waits to see if you'll move away from her. You don't. | love.a+30; op.a+14; clue
+* Thank her, and have your food tasted from now on
+= It's only sense. You see her notice who the taster's told to watch. | love.a-12; fn=taster
+* Ask her to teach you the smells
+= There are nine. It's an odd sort of evening. It'll save your life one day, and you both know that it's how she says it. | love.a+20; me.int+1; clue
+
+@lv_debt | cat=love w=3 cd=150 img=mint when=any | cast=a:close,secret=debt
+# A man at the gate says that he owns {a}'s earrings
+And her horse, and, if you read the small print, her. She's gone as red as a brick. "I was going to win it back," she says.
+* Pay him, and say nothing else about it, ever
+= You never do. She waits a whole year for you to bring it up. Then she stops waiting, and something in her sits down at last. | gold-6; love.a+26; op.a+12
+* Buy the paper from him, and burn it in front of her
+= It makes a very small fire. "Now I owe you," says {a}. "No," you say. It's a good line, and it cost you a fortune. | gold-8; love.a+30; iqbal+2
+* Have him thrown in the river
+= He can swim. He can also write, and he does, to everyone. | love.a+8; iqbal-3; mood.merchants-7
+
+@lv_other | cat=love w=3 cd=150 img=kites when=any | cast=a:court_her,secret=lover,love>10
+# Somebody's waiting for {a} at the river gate
+You weren't following her. You were walking, in the same direction, behind some trees. He's got a kind face. It'd be easier if he hadn't. She's giving something back to him. He's crying, and she's not, and then she is.
+* Go home, and don't mention it
+= She comes in late with cold hands. "You were behind the trees," she says. "Your turban shows." Then she puts the hands inside your coat, to warm them. | love.a+24
+* Step out, and wish him a safe journey
+= He bows. He's got better manners than you have. She's silent until the bridge. Then she says, "That was well done," and takes your arm. | love.a+18; honour+1
+* Have him sent to a very distant fort
+= He writes to her from it. You read one of the letters. You wish that you hadn't. | love.a-28; tyranny+4
+
+@lv_heretic | cat=love w=3 cd=150 img=chowk when=any | cast=a:close,secret=heretic
+# They've read out {a}'s name at Friday prayers
+And at the temple too, the same week, which must be a record. She said something about God to a friend, and the friend told a cousin. There's a crowd at the gate, and somebody's brought a rope.
+* Walk out through the gate with her on your arm
+= They part. It's very quiet. She's gripping you so hard that there'll be marks. "Keep walking," you say. "What do I look like?" she says. "Beautiful," you say. "Furious." | love.a+32; iqbal+3; mood.ulama-8; mood.pandits-5
+* Talk to them [dip 13]
++ You make them laugh, and nobody hangs people after that. She's behind the door with a sword. She couldn't have used it. She'd have tried. | love.a+26; iqbal+4; mood.ulama-2
+- You talk for an hour. At the end they burn her books instead. You'd call it a victory. You don't call it that to her. | love.a+4; mood.ulama+2
+* Ask her to say that she's sorry
+= She says it, clearly, in front of everyone. She's not sorry. She's looking at you when she says it. | love.a-26; mood.ulama+8; mood.pandits+5
+
+@lv_leaves | cat=love w=5 cd=60 img=road when=any | cast=a:lover,free_wife,love<0
+# {a}'s horse is saddled
+It's early. She'd hoped not to meet anyone. "I'm not angry," says {a}. "I was, and I liked that better. I've left you the parrot."
+* Ask her what it'd take
+= "You, last spring," she says. She waits, in case there's more. | love.a+14
+* Get on a horse, and ride with her as far as the river
+= You talk the whole way, more than you have in a year. At the river she stops. She looks at the water. Then she turns the horse round, without a word, and goes home ahead of you. | love.a+38; iqbal-2
+* Let her go
+= She's right about the parrot. It does her voice. | leave.a
+
+@lv_scar | cat=love w=4 cd=60 img=c_return | if=wins>=2 | cast=a:close
+# {a} counts them
+You're lying on your front, with the lamp low. She's got one finger on your back, and she's going from scar to scar. "This one's Tuesday," she says. "This one's that idiot with the spear. What's this?" You can't see it. You've no idea.
+* Make something up
+= There were nine of them, and a tiger. She adds another tiger. By the end it's the best battle that you've ever been in. | love.a+20; health+2
+* Promise her that there won't be any more
+= She stops. "Don't," says {a}. "I'd rather have the scars than the lie." She puts her mouth against the newest one, and leaves it there. | love.a+17; honour-1
+* "What if there's one that you can't count?"
+= "Then I'll burn down whoever did it," she says. She's perfectly calm. You believe her completely. You sleep better than you have in months. | love.a+25; iqbal+1
+
+@lv_old | cat=love w=5 cd=70 img=morning | if=age>=36 | cast=a:close,love>15
+# {a}'s found a white hair
+It's yours. She's pulled it out to show you. Then she looks in the mirror, and finds one of hers, and puts the two of them side by side on the pillow. "Well," she says.
+* "I'd do all of it again"
+= "Even the goat?" There's a story about a goat. "Even the goat," you say. You're both still laughing when the council sends someone to look for you. | love.a+28; health+3
+* Tie them together
+= She keeps it in the box with the good earrings. The children'll find it one day, and wonder. | love.a+26
+* Call for the man with the hair dye
+= He does you both. It comes out purple. You go about in hats for a month like a pair of thieves. | gold-1; love.a+18
+
+@lv_grief | cat=love w=3 cd=200 img=chhath | if=kids>=1 | cast=a:wife,love>10
+# The small bed
+It was a fever, and it was quick. They always say that it was quick. This one wouldn't have had a name until spring. {a} had already picked it. She hasn't told anyone else. She tells you.
+* Say the name back to her
+= It's the only time that anyone does. She folds up. You get down on the floor with her, and that's where they find you both, much later, and they shut the door again. | love.a+34; health-3
+* Plant a tree, and don't let anyone say what it's for
+= People wonder why the king waters it himself. She sits there in the evenings. After a year, so do you. | love.a+26; gold-1
+* Go back to work
+= You don't know what else to do. You sign things all night. She hears the pen. | love.a-20; iqbal+2

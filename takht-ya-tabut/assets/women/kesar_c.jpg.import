@@ -15,10 +15,10 @@ dest_files=["res://.godot/imported/kesar_c.jpg-d2c115732f9e8161a842b6307755a06d.
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/high_quality_mode=0
-compress/lossy_quality=0.7
+compress/lossy_quality=0.9
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

@@ -42,6 +42,7 @@ func check_data() -> void:
 	for r in Data.realms:
 		check(ResourceLoader.exists("res://assets/men/%s.jpg" % Data.realms[r].pic), r + " has a portrait")
 	for e in Data.events.values():
+		if e.cat == "love": check(not e.cast.is_empty(), e.id + " is about somebody")
 		check(e.title != "" and e.text != "" and e.opts.size() >= 1, e.id + " is complete")
 		check(ResourceLoader.exists("res://assets/scenes/%s.jpg" % e.img), "%s has its picture %s" % [e.id, e.img])
 		for o in e.opts:
@@ -174,6 +175,7 @@ func check_reigns(n: int) -> void:
 	prov.sort()
 	print("reigns: %d   average %.1f years   median peak %d provinces   cards a year %.1f   ends: %s   events seen: %d of %d   in debt: %d" % [n, months / 12.0 / n, prov[n / 2], cards / (months / 12.0), died, uniq.size(), Data.events.size(), broke])
 	var never := Data.events.keys().filter(func(e): return not uniq.has(e))
+	print("love scenes seen: ", Data.events.keys().filter(func(e): return e.begins_with("lv_") and uniq.has(e)))
 	print("never seen: ", never)
 
 

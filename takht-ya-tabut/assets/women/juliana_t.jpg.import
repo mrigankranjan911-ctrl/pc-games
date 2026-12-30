@@ -15,10 +15,10 @@ dest_files=["res://.godot/imported/juliana_t.jpg-6da9e2b64d0b3fb19282b18a6a484a7
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/high_quality_mode=0
-compress/lossy_quality=0.7
+compress/lossy_quality=0.9
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

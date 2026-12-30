@@ -60,7 +60,7 @@ static func load_all() -> void:
 			"mar": int(r[8]), "dip": int(r[9]), "ste": int(r[10]), "int": int(r[11]), "lrn": int(r[12]), "q": float(r[13]), "aggr": float(r[14])}
 	for r in rows("people"):
 		var sk: PackedStringArray = r[8].split(" ")
-		people[r[0]] = {"id": r[0], "name": r[1], "sex": r[2], "age": int(r[3]), "group": Data.group_of(r[4]), "faith": r[5], "start": r[6], "role": r[7],
+		people[r[0]] = {"id": r[0], "name": r[1], "sex": r[2], "age": int(r[3]), "group": Data.group_of(r[4]), "from": {"firangi": "From abroad", "assamese": "Assamese", "deccani": "Deccani", "gond": "Gond"}.get(r[4], ""), "faith": r[5], "start": r[6], "role": r[7],
 			"mar": int(sk[0]), "dip": int(sk[1]), "ste": int(sk[2]), "int": int(sk[3]), "lrn": int(sk[4]),
 			"traits": Array(r[9].split(",")), "want": r[10], "fear": r[11], "secret": r[12], "pic": r[13], "bio": r[14]}
 	for r in rows("laws"):
@@ -88,5 +88,5 @@ static func load_all() -> void:
 	geo = m.geo
 	order = m.order
 	map_size = Vector2(m.w, m.h)
-	for f in ["events_court", "events_realm", "events_life", "events_story", "events_rise", "events_samaj", "events_throne"]:
+	for f in ["events_court", "events_realm", "events_life", "events_story", "events_rise", "events_samaj", "events_throne", "events_love"]:
 		Events.parse(FileAccess.get_file_as_string("res://data/%s.txt" % f), f, events)

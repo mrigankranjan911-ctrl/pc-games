@@ -15,10 +15,10 @@ dest_files=["res://.godot/imported/pema_c.jpg-62a7e868f92f21f1bc1b34709097b9f7.c
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/high_quality_mode=0
-compress/lossy_quality=0.7
+compress/lossy_quality=0.9
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

@@ -895,6 +895,7 @@ func role(id: String) -> String:
 		if g.S.office[k] == id: o.append({"general": "general", "diwan": "diwan", "spymaster": "spymaster", "envoy": "envoy", "scholar": "chief scholar"}[k])
 	if g.S.host.leader == id: o.append("leads the host")
 	for p in g.holder_of(id): o.append(Data.provinces[p].name)
+	if o.is_empty() and Data.people.get(id, {}).get("from", "") != "": o.append(Data.people[id].from)
 	if o.is_empty(): o.append(Data.GROUP_NAME[c.group].trim_suffix("s"))
 	return "%d  ·  %s" % [g.age(c), ", ".join(o)]
 
@@ -1012,7 +1013,17 @@ func page_court(v: Container) -> void:
 	v.add_child(Kit.label("The number is what they think of you, out of 100. Lowest first.", 13, Kit.DIM))
 	var a := g.court()
 	a.sort_custom(func(x, y): return g.opinion(x) < g.opinion(y))
-	for id in a: v.add_child(face_row(id))
+	var women: Array = a.filter(func(id): return g.can_court(id))
+	women.sort_custom(func(x, y): return g.ch(x).love > g.ch(y).love)
+	for id in a:
+		if not id in women: v.add_child(face_row(id))
+	if women.is_empty(): return
+	v.add_child(Kit.rule())
+	v.add_child(Kit.title("Hearts" if g.me().sex == "f" else "The women of the court", 20))
+	v.add_child(Kit.label("Those of about your own age. Each of them wants something, and goes after it with you or without you.", 13, Kit.DIM, null, true))
+	for id in women:
+		var c := g.ch(id)
+		v.add_child(face_row(id, "%s  ·  love %d  ·  wants %s" % ["Your wife" if c.get("wife", false) and c.sex == "f" else ("Your lover" if c.get("lover", false) else role(id)), c.love, c.want]))
 
 const OFFICE_SKILL := {"general": "mar", "diwan": "ste", "spymaster": "int", "envoy": "dip", "scholar": "lrn"}
 
@@ -1046,6 +1057,7 @@ func page_person(v: Container) -> void:
 	v.add_child(Kit.rule())
 	var o := g.opinion(who)
 	v.add_child(meter("Opinion", o, Kit.feel(o)))
+	if g.can_court(who): v.add_child(meter("Love", clampf(c.love, 0, 100), Kit.ROSE, str(roundi(c.love))))
 	var gr := GridContainer.new()
 	gr.columns = 2
 	gr.add_theme_constant_override("h_separation", 18)

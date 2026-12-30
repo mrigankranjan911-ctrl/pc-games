@@ -64,6 +64,15 @@ whose problem is other kings), **Rule** (twelve or more: an emperor whose proble
 - **The rule for writing it:** people first. No faith is the joke, no faith is the villain, and nobody's pain is. Caste cruelty is shown as cruelty, and
   doing something about it has a price, because it did.
 
+## Love, and what it costs (version 0.3)
+- **158 women**, all of Takht's, each an adult with a want, a fear and a secret of her own. They come from Kabul to Kandy, and from abroad. Takht's
+  1600s princesses became fictional women of the 1520s. About half of the people who come to court are women.
+- **Her story follows her want:** an army, land, gold, a post, learning, fame, peace or faith. There's a scene when she reaches for it, and
+  months later a second one about what came of it. What she does with it can help the realm, scandalise it, or both.
+- **She isn't waiting for you.** She can propose, compare notes with your other lover, be lured away by another king, be found out, or saddle her horse and go.
+- Scenes fade to black. Courting needs both to be 21 or over and no more than 12 years apart. Women who arrive late in your life are nearer your age.
+- All love together is at most a fifth of the event draw, so it never crowds out the realm.
+
 ## Fair death: the promise
 - Every risk of death is shown as a percentage before you choose it. The arrow is always a number.
 - No plot can kill you without at least **two clues** reaching you first. Better spies make clues sharper, not more frequent.
@@ -98,7 +107,7 @@ seat, or more of it than you can govern, slowly slips out of control.
 **Romance.** Adult women (21 and over at the start, within twelve years of you) with ambitions of their own. Each wants
 something that isn't you, can refuse you, can hold office, command troops or run your spies, and can turn on you. Fade to black.
 
-**Events.** 221 so far, in ten or so kinds: service, court, realm, love, letters, petitions, council dilemmas, faith and caste, threats, story. Written as plain text (`data/events_*.txt`) so that adding one is cheap. Cast from living characters, so the same
+**Events.** 255 so far, in ten or so kinds: service, court, realm, love, letters, petitions, council dilemmas, faith and caste, threats, story. Written as plain text (`data/events_*.txt`) so that adding one is cheap. Cast from living characters, so the same
 event reads differently with a different traitor in it. Calm / Normal / Wild sets how often fate interferes.
 
 ## The world (chosen)

@@ -206,6 +206,8 @@ func _career_world(st: Dictionary) -> void:
 
 func add_person(c: String) -> void:
 	var d: Dictionary = Data.people[c].duplicate(true)
+	# whoever turns up late in your life has been living too
+	if d.sex == "f" and d.start == "-" and S.C.has(S.me): d.age = maxi(d.age, mini(age(me()) - rng.randi_range(3, 9), 42))
 	d.merge({"born": S.t - d.age * 12 - rng.randi() % 12, "at": "court", "alive": true, "health": 95.0, "mods": [], "love": 0.0, "glory": 0.0, "seclevel": 0, "since": S.t})
 	S.C[c] = d
 	S.pool.erase(c)
@@ -667,13 +669,15 @@ func _people() -> void:
 	var want := mini(26, 9 + mine().size())
 	if career.on(): want = 14
 	if court().size() < want and roll(20):
-		var a: Array = S.pool.keys()
+		# more women than men are written, so choose which first or the army has nobody to lead it
+		var sex := "f" if roll(50) else "m"
+		var a: Array = S.pool.keys().filter(func(x): return Data.people[x].sex == sex)
 		var id: String
 		if a.size(): 
 			a.sort_custom(func(x, y): return hash(x + str(S.t)) < hash(y + str(S.t)))
 			id = a[0]
 			add_person(id)
-		else: id = make_person(pick(Data.NOBLES), "f" if roll(30) else "m", rng.randi_range(22, 40))
+		else: id = make_person(pick(Data.NOBLES), sex, rng.randi_range(22, 40))
 		if career.on():
 			note("%s has come to court." % ch(id).name)
 			return
@@ -996,6 +1000,9 @@ func save_data() -> Dictionary: return {"S": S, "rng": rng.state, "seed": rng.se
 
 func load_data(d: Dictionary) -> void:
 	S = d.S
+	# a game begun in an older version meets the people written since
+	for c in Data.people:
+		if Data.people[c].start == "-" and not S.C.has(c) and not S.pool.has(c): S.pool[c] = true
 	rng.seed = d.seed
 	rng.state = d.rng
 	recalc()
