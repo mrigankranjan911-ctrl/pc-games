@@ -54,6 +54,26 @@ var parries := 0
 var hits_landed := 0
 
 
+var was_pos := Vector3.INF   ## one step ago, so that pictures between steps can be drawn
+var was_yaw := 0.0
+var was_seat := 0.0
+
+
+func remember() -> void:
+	was_pos = pos
+	was_yaw = yaw
+	was_seat = horse.yaw if horse else 0.0
+
+
+## Where he is between two steps. part = 1 is now.
+func pos_at(part: float) -> Vector3:
+	return pos if was_pos.distance_squared_to(pos) > 1.0 else was_pos.lerp(pos, part)
+
+
+func yaw_at(part: float) -> float:
+	return yaw if was_pos == Vector3.INF else lerp_angle(was_yaw, yaw, part)
+
+
 func forward() -> Vector3:
 	return Vector3(sin(yaw), 0, cos(yaw))
 

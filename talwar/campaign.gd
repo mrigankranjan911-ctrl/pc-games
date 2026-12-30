@@ -343,7 +343,7 @@ func _siege(id: String) -> void:
 	var c: Dictionary = World.data.cities[id]
 	var st: Dictionary = w.s.cities[id]
 	var k: Dictionary = w.s.camp_at
-	var box := _page("The siege of %s" % c.name, _scene("siege_wall" if _scene("siege_wall") else c.pic), ["Your tents are up. Theirs is the better view.", "They're singing on the wall tonight. It's meant for you, and it's quite good.", "It's gone quiet inside. A dog was barking last week, and now it isn't.", "A woman lowers a basket from the wall every evening. Your men have begun putting bread in it."][mini(k.days / 6, 3)])
+	var box := _page("The siege of %s" % c.name, _scene("siege"), ["Your tents are up. Theirs is the better view.", "They're singing on the wall tonight. It's meant for you, and it's quite good.", "It's gone quiet inside. A dog was barking last week, and now it isn't.", "A woman lowers a basket from the wall every evening. Your men have begun putting bread in it."][mini(k.days / 6, 3)])
 	_note(box, "Day %d. %d men on the walls, %s. You've food for %d days." % [k.days, st.garrison, "fed and cheerful" if k.days < 10 else ("on half rations" if k.days < 20 else "eating the horses"), int(w.food_days())])
 	var how: String = w.best_way()
 	_note(box, "If you stormed it now: %s" % _odds_text(w.power(), w.storm_power(id, how)), Kit.CREAM)
@@ -895,7 +895,7 @@ func kin(id: String, back: Callable) -> void:
 				w.wed(id, false)
 				_digest_quiet()
 				_tell(k.name, _scene("wedding", 260), "Two horses, one lamp, and a priest who's been paid to be asleep and then paid again to wake up. %s doesn't look back once. You do, twice." % k.name.split(" ")[0], back), "Her family won't forgive it" if k.sex == "f" else "His family won't forgive it")
-		if st.love >= 40:
+		if st.love >= 40 and not app.janta:
 			var need := w.lover_needs(id)
 			_act(box, "Come and live with me, without a wedding", _ask_lover.bind(id, back), "%s'd have to love you very deeply, and the family will take offence" % her if not w.s.emperor else "You're the Emperor. The family will call it an honour", true if need else false)
 		if bar != "" and st.love >= 40:
@@ -1401,7 +1401,7 @@ func _my_companion(id: String) -> void:
 	if w.may_court(id):
 		box.add_child(_heart(st.love))
 	_act(box, "Sit and talk", _talk.bind(id, _my_companion.bind(id)), "Every two days", w.s.day - st.talk > 2)
-	if w.may_court(id) and st.love >= 35 and w.bond(id) == "" and World.data.people.get(id, {}).get("wed", "") != "wife":
+	if w.may_court(id) and st.love >= 35 and w.bond(id) == "" and not app.janta and World.data.people.get(id, {}).get("wed", "") != "wife":
 		_act(box, "Share my tent", _ask_lover.bind(id, _my_companion.bind(id)))
 	if w.may_court(id) and st.love >= 55 and w.bond(id) != "wed":
 		var bar := w.marriage_bar(id)

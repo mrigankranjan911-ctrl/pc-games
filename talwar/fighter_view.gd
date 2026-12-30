@@ -23,6 +23,12 @@ var held := ""
 var arrow: Node3D
 var skinned: MeshInstance3D
 var fall_from := 0.0
+var between := 0.0           ## how far this picture is behind the last step, in steps
+var going := Vector2.ZERO    ## smoothed speed, so the legs don't twitch
+var gait := 0                ## 0 walk, 1 jog, 2 sprint
+var heading := 0             ## 0 ahead, 1 back, 2 sideways
+var turned := 0.0            ## smoothed turning on the spot
+var last_yaw := 0.0
 var shield_model: Node3D
 
 
@@ -132,7 +138,13 @@ func unhorse() -> HorseView:
 func _play(c: String, speed: float, blend := 0.18) -> void:
 	if clip != c:
 		clip = c
+		var gaits := ["walk", "jog", "sprint", "back", "left", "right"]
+		var part := -1.0
+		if c in gaits and player.current_animation in gaits and player.current_animation_length > 0.0:
+			part = player.current_animation_position / player.current_animation_length
 		player.play(c, blend)
+		if part >= 0.0:      # the same foot stays forward
+			player.seek(part * player.current_animation_length)
 	player.speed_scale = speed
 
 
@@ -143,17 +155,19 @@ func on_hit(head: bool) -> void:
 		player.speed_scale = 1.1
 
 
-func sync(dt: float, _alpha: float) -> void:
+func sync(dt: float, alpha: float) -> void:
+	between = 1.0 - alpha
 	if f.weapon.model != held:
 		_take()
 	fall_from = move_toward(fall_from, 0.0, dt * 2.6)
-	position = f.pos + Vector3(0, lift + fall_from, 0)
-	rotation = Vector3(0, f.yaw, 0)
+	var at := f.pos_at(alpha)
+	position = at + Vector3(0, lift + fall_from, 0)
+	rotation = Vector3(0, f.yaw_at(alpha), 0)
 	if mount:
-		mount.position = f.pos + Vector3(0, lift, 0)
-		mount.sync(dt)
+		mount.position = at + Vector3(0, lift, 0)
+		mount.sync(dt, lerp_angle(f.was_seat, f.horse.yaw, alpha) if f.was_pos != Vector3.INF else f.horse.yaw)
 		# The hips follow the horse, the chest follows the eyes.
-		rotation.y = f.horse.yaw
+		rotation.y = mount.rotation.y
 		position += Vector3(0, Combat.SEAT, 0) + mount.basis * (mount.bob() + Vector3(0, 0, 0.02))
 		rotation.z = mount.bank * 0.7
 	step_due = false
@@ -172,8 +186,12 @@ func sync(dt: float, _alpha: float) -> void:
 
 
 func _legs(dt: float) -> void:
-	var local := Vector2(f.vel.dot(f.right()), f.vel.dot(f.forward()))
+	going = going.lerp(Vector2(f.vel.dot(f.right()), f.vel.dot(f.forward())), 1.0 - exp(-dt * 14.0))
+	var local := going
 	var speed := local.length()
+	if dt > 0.0:
+		turned = lerpf(turned, wrapf(f.yaw - last_yaw, -PI, PI) / dt, 1.0 - exp(-dt * 9.0))
+	last_yaw = f.yaw
 	if mount:
 		_ride(dt)
 		return
@@ -182,19 +200,34 @@ func _legs(dt: float) -> void:
 		pass
 	elif cheer and speed < 0.3:
 		_play("win", 1.0)
+	elif speed < 0.35 and absf(turned) > 1.3:      # feet step round with the body
+		_play("left" if turned > 0.0 else "right", clampf(absf(turned) / 3.0, 0.6, 1.2), 0.15)
 	elif speed < 0.35:
-		_play("idle", 1.0, 0.22)
+		_play("idle", 1.0, 0.25)
 	else:
 		var a := atan2(local.x, local.y)   # 0 ahead, positive to the right
-		if absf(a) < 1.1:
-			if speed > 5.4:
+		var off := absf(a)
+		if off < (1.25 if heading == 0 else 0.95):
+			heading = 0
+		elif off > (1.95 if heading == 1 else 2.25):
+			heading = 1
+		else:
+			heading = 2
+		if speed > (5.0 if gait == 2 else 5.5):
+			gait = 2
+		elif speed > (2.1 if gait >= 1 else 2.5):
+			gait = 1
+		else:
+			gait = 0
+		if heading == 0:
+			if gait == 2:
 				_play("sprint", clampf(speed / 6.0, 0.8, 1.2))
-			elif speed > 2.3:
+			elif gait == 1:
 				_play("jog", clampf(speed / 3.7, 0.7, 1.3))
 			else:
 				_play("walk", clampf(speed / 1.35, 0.7, 1.7))
 			hips = -a
-		elif absf(a) > 2.1:
+		elif heading == 1:
 			_play("back", clampf(speed / 1.9, 0.6, 1.5))
 			hips = -wrapf(a - PI, -PI, PI)
 		else:
@@ -231,7 +264,7 @@ func _arm(dt: float) -> void:
 			goal = Combat.pitched(Combat.DRAW[f.dir], f.pitch * 0.5)
 			rate = 13.0
 		Fighter.State.SWING:
-			goal = f.swing_pose_at(f.swing_part())
+			goal = f.swing_pose_at(maxf(f.swing_part() - between / 60.0 / (Combat.RELEASE * f.weapon.slow), 0.0))
 			rate = 60.0
 		Fighter.State.RECOVER:
 			goal = Combat.mix(Combat.FOLLOW[f.dir], Combat.GUARD, smoothstep(0.0, 1.0, f.t / Combat.RECOVER))

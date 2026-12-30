@@ -352,6 +352,8 @@ func _physics_process(dt: float) -> void:
 		me.pitch = clampf(tilt + 0.23 + _lean(me, dt), -0.8, 0.7)
 		if me.weapon.has("bow"):
 			_aim_bow(me)
+	for f in battle.fighters:
+		f.remember()
 	for i in (3 if not me.alive() and Input.is_physical_key_pressed(KEY_SPACE) else 1):
 		battle.step(dt, wish, look)
 	_show_events()
@@ -578,10 +580,12 @@ func _process(dt: float) -> void:
 			m.position = m.at + Vector3(0, field.height(m.at.x, m.at.z), 0)
 		elif not m.dead:
 			m.visible = false
+	var part := Engine.get_physics_interpolation_fraction()
 	for v in views:
 		if v.dead_for < 6.0:
-			v.lift = field.height(v.f.pos.x, v.f.pos.z)
-			v.sync(dt, 1.0)
+			var on := v.f.pos_at(part)
+			v.lift = field.height(on.x, on.z)
+			v.sync(dt, part)
 		if v.mount:
 			v.mount.visible = v.visible or v.dead_for >= 0.0
 		if v.step_due and v.position.distance_squared_to(cam.position) < 200.0:
@@ -602,7 +606,7 @@ func _camera(dt: float) -> void:
 		look = lerp_angle(look, me.yaw, 1.0 - exp(-dt * 5.0))
 	shake = move_toward(shake, 0.0, dt * 3.0)
 	# When you're down, the eye goes on with one of your men
-	var on := me.pos
+	var on := me.pos_at(Engine.get_physics_interpolation_fraction())
 	if not me.alive() and dead_wait > 2.5:
 		if follow == null or not follow.alive() and follow_wait > 1.5:
 			follow_wait = 0.0
@@ -615,7 +619,7 @@ func _camera(dt: float) -> void:
 						follow = f
 		if follow:
 			follow_wait += dt if not follow.alive() else 0.0
-			on = follow.pos
+			on = follow.pos_at(Engine.get_physics_interpolation_fraction())
 			if town and not follow.horse:
 				look = lerp_angle(look, follow.yaw, 1.0 - exp(-dt * 1.2))
 	elif not me.alive():

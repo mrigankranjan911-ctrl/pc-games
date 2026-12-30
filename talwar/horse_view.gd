@@ -46,11 +46,11 @@ func _play(c: String, speed: float) -> void:
 	player.speed_scale = speed
 
 
-func sync(dt: float) -> void:
+func sync(dt: float, facing := INF) -> void:
 	beat_due = false
 	if dead:
 		return
-	rotation.y = h.yaw
+	rotation.y = h.yaw if facing == INF else facing
 	bank = lerpf(bank, h.turning * clampf(h.v / 9.0, 0.0, 1.0) * 0.11, 1.0 - exp(-dt * 5.0))
 	rotation.z = bank
 	var v := absf(h.v)

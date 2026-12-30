@@ -170,7 +170,7 @@ static func told(c: Campaign, what: String) -> void:
 		"deposed":
 			c._tell("Emperor no longer", c._scene("jharokha"), "There's a crowd under the balcony, and it isn't looking at you. The drums that beat the hours for you beat them for somebody else now.\n\nYou've still got your cities. You've still got your men. Take Delhi and Agra back, and they'll remember how the prayer went.", c.close)
 		"fallen":
-			c._tell("The end of a kingdom", c._scene("exiles") if c._scene("exiles") else c._scene("road"), "The seal goes into the river, so that nobody else can use it. The clerks ask who they should send the bills to.\n\nYou came into this with six men and somebody else's horse. You know the way from here.", c.close)
+			c._tell("The end of a kingdom", c._scene("road"), "The seal goes into the river, so that nobody else can use it. The clerks ask who they should send the bills to.\n\nYou came into this with six men and somebody else's horse. You know the way from here.", c.close)
 
 
 static func plot(c: Campaign) -> void:
