@@ -1,0 +1,7 @@
+Batch notes
+
+- Followed the current brief: starting love score is 0; romantic characters are adults aged 18 or older. No charisma stat or charisma field is defined in the requested schemas.
+- Customs marks exact travel durations, some regional prices, and festival-date reconstruction as unsure where evidence is thin or retrospective.
+- Text parts 1–13 and the optional follow-up text files are committed on nyx/night.
+- Part 14 is incomplete: the 36 lord portraits, eight female player portraits, and 20 wide paintings are not in the Git branch. The image generator produced a coronation preview, but the connected Git tools available here cannot add binary image blobs while preserving the branch tree. The generated preview was not passed off as a committed asset.
+- The optional 60 extra events favor city and camp, which were the least represented lands before that addition.
