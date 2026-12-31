@@ -355,3 +355,24 @@
 > [trade] Set a price that includes eighteen months of labour. | The buyer complains, then pays. Lone shares the sum by the work recorded. | money 30, deed trade 2
 > [justice] Make a shared wage ledger. | Each weaver signs their own line. The debt collector has less room to change the totals. | deed justice 2
 > [kind] Keep one shawl for the sick household. | The family receives cloth and the order is smaller. Lone says no one should freeze for an invoice. | goods shawls -1, morale 2
+
+@ istalif 1
+: Ustad Ghulam has found broken blue pots under the old picnic trees. The fruit is ripe, and the potters say a travelling camp has used their kiln without asking.
+> [honest] Ask the camp who broke the pots. | Ghulam sends a boy with the pieces. The camp admits it used the kiln and offers to pay. | deed honour 1, path a
+> [trade] Charge for the kiln and the fruit. | The camp pays. The potters ask whether the old picnic trees are now a market. | money 20, path b
+> [kind] Let the camp leave and repair the kiln together. | The potters agree to mend it after harvest. The camp leaves fruit for the workers. | food 2, deed peace 1, path a
+@ istalif 2 a
+: The camp has paid for the kiln. Ustad Ghulam asks whether the money should go to the potters or the tree path that brings buyers.
+> [justice] Pay the potters for the repair. | The potters accept the coin and set a date to reopen the kiln. | money -20, deed justice 2, path a
+> [trade] Repair the path to attract more buyers. | The path improves. The potters still need to borrow clay until the kiln is fixed. | money -15, deed trade 1, path b
+> [kind] Split the payment between both. | Each receives less than asked. Both agree the next fruit cart will use the repaired path. | money -10, deed peace 2, path b
+@ istalif 2 b
+: The camp paid its fee, and the potters want a rule against outsiders using the kiln. Ghulam worries a strict rule will turn away winter work.
+> [honest] Set a posted kiln rate and booking day. | Ghulam writes the terms. The camp's cook agrees to pay before lighting the fire. | deed justice 2, path a
+> [trade] Keep the kiln open to anyone who pays. | The potters gain work, but the fee is argued over each time a new party arrives. | money 15, path b
+> [kind] Let the potters decide each request. | Ghulam trusts them. They accept the next traveller and refuse the one after. | deed peace 1, path a
+@ istalif 3
+: At the next picnic season, Ustad Ghulam places a blue pot beside the kiln and asks what should be done with the first fruit sale.
+> [kind] Feed the kiln workers before selling. | The workers eat under the trees. Ghulam says the pot looks better with no cracks. | food -2, morale 2
+> [trade] Sell the fruit and replace the kiln tools. | The tools arrive on time. The next pot comes out blue and whole. | money 25, deed trade 2
+> [learned] Record the kiln's users and repairs. | The potters keep the book by the oven, where no traveller can mistake the rule. | deed learning 2, deed justice 1
