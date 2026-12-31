@@ -2,6 +2,10 @@ extends SceneTree
 ## What a battle costs. Headless: time per frame for the rules, the poses and everything. With a screen: triangles and draws by part.
 ## godot [--headless] --path . -s res://tests/cost_test.gd -- <a side> [level]
 class App:
+	const PACES := [0.82, 1.0, 1.2]
+	var pace := 1
+	var speedo := false
+	var janta := false
 	var easy_block := false
 	var warnings := true
 	var sensitivity := 1.0

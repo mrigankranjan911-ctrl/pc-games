@@ -3,13 +3,13 @@ extends "res://tests/kit_test.gd"
 func _init() -> void:
 	var to := OS.get_cmdline_user_args()[0]
 	await process_frame
-	root.size = Vector2i(960, 540)
+	root.size = Vector2i(1600, 900)
 	app = load("res://main.tscn").instantiate()
 	root.add_child(app)
 	await frames(3)
 	Look.hold = true
-	Look.step = 1
-	app.speedo = true
+	Look.step = 0
+	app.speedo = false
 	RenderingServer.render_loop_enabled = false     # drawn only for the pictures; needs --fixed-fps
 	var shots := [["flesh", "jama", "plain", Combat.Dir.RIGHT, 0], ["mail", "mail", "helmet", Combat.Dir.LEFT, 0], ["helmet", "plate", "helmet", Combat.Dir.UP, 0], ["dead", "jama", "plain", Combat.Dir.RIGHT, 80], ["janta", "jama", "plain", Combat.Dir.RIGHT, 0], ["struck", "jama", "plain", Combat.Dir.LEFT, 0]]
 	var only := OS.get_cmdline_user_args().slice(1)
