@@ -574,3 +574,75 @@
 > [kind] Let the book wait until morning. | She closes it. "All right. I wanted to see that you would ask." | love 5
 > [tease] I will eat the bigger half. | She gives you the smaller one. "You should have counted first." | love 4
 > [leave] Finish the account. | She nods, finishes the sum, then leaves half the sweet beside your cup. | love 2
+
+@ mehro stranger
+: People here sing about a girl who loved the wrong man. The uncles were wrong. The song has not caught up.
+> [learned] What did the uncles decide? | That distance was proof of guilt. It was only distance. | like 6
+> [tease] Can the song be corrected? | I am writing a better ending. The singer will complain. | like 4
+> [honest] What do you want the ending to say? | That two people were allowed to finish their own sentences. | like 5
+
+@ mehro court1
+: I have a letter across the river. The boatman says the water is too high. The boatman says that every time he wants to charge more.
+> [trade] Ask another boatman. | I did. He is cheaper and less careful. I have not decided which is worse. | like 5
+> [brave] I will cross with you. | I did not ask you to cross. I asked whether the water was high. | like 3
+> [honest] Wait until it falls. | The letter will wait. I have waited longer than the river has been high. | like 6
+
+@ mehro court2 needs love 20
+: The letter arrived. It says the singer is still waiting, and his uncle is still counting the boats.
+> [kind] I am glad you heard from him. | So am I. I wanted to tell someone who would not make it a contest. | love 5
+> [tease] Did he mention the song? | He did. He says the new ending is better. He has not read it yet. | love 4
+> [hard] You should stop writing. | I will stop if I choose to. I have not chosen that. | love 2
+
+@ mehro family
+: My uncles want a match that ends the letters. I want them to stop using my silence as an answer.
+> [honest] I will not ask you to stop writing. | Good. Do not carry the letters either. I can carry my own. | like 6
+> [kind] I can speak to your family. | You may speak to them about their own conduct. Do not promise them my answer. | like 5
+> [hard] A family must choose what is safe. | I am old enough to know what is safe for me. I am asking to be heard. | like -3
+
+@ mehro secret needs love 40
+: I have written to the same person across the river for a year. I have kept every reply, including the one that only said "wait."
+> [honest] Do you still want him? | I want to hear his answer in person. I cannot claim more than that. | like 7, learn secret
+> [kind] I will keep the letters private. | Thank you. They are not evidence for someone else's case. | like 6, learn secret
+> [tease] Was "wait" in good handwriting? | No. That is why I know it was him. | like 4
+
+@ mehro answer needs love 55
+: I care for you, but I will not marry you while I am waiting to hear whether he can cross the river. I will not use you to make him jealous.
+> [honest] I respect that. | Thank you. My answer is no to marriage. I would still like to speak with you when I return. | love 6, quest mehro_letter
+> [kind] I can help him cross. | I will ask him what he wants first. Help is useful only when he has asked for it. | love 5, quest mehro_cross
+> [hard] Choose me now. | No. I will not make a promise to calm you. | love -4
+
+@ mehro married needs love 60
+: The wedding is over. I have folded the last letter and put it in the chest with my old shawl.
+> [honest] Do you want to keep it there? | Yes. It is part of what happened before us. I do not need to burn my past to be here. | love 7
+> [kind] I can put the chest away. | Leave it where I can reach it. I have no wish to hide it. | love 5
+> [tease] Did the singer write a better ending? | He did. I am still editing the last line. | love 4
+
+@ mehro lover needs love 60
+: My family says the letters make me look disloyal. The person across the river has asked me to stop writing until his uncle leaves.
+> [honest] What do you want to do? | I want to write one final answer and then wait. I need you to hear that without claiming me. | love 6
+> [kind] I can stay beside you. | Stay. Do not make my letter a test of whether I care for you. | love 5
+> [leave] Perhaps I should go. | That may be right. I will not ask you to remain while I wait for someone else. | love 4
+
+@ mehro love1
+: You did not ask to read the letter. You asked whether I wanted the ink bottle refilled.
+> [honest] It is your letter. | Yes. I liked that you understood without making a speech. | love 5
+> [tease] I wanted to know if it was a good letter. | It was. The ink was not. I have refilled it. | love 4
+> [kind] I can bring paper too. | Bring one sheet. I do not want the whole shop following me home. | love 3
+
+@ mehro love2 needs love 24
+: I want to know you, but I am not ready to promise marriage. I do not want kindness mistaken for an answer.
+> [honest] I will keep listening. | Then listen when I say I am not ready, and when I say something else later. | love 6
+> [kind] I can wait with you. | Wait for the river to fall, not for me to become a different person. | love 5
+> [hard] I need a promise. | I cannot give you one today. That is not a trick. | love 2
+
+@ mehro love3 needs love 42
+: My answer is still no to marriage. I care for you, but I will not make a home while I am waiting for a reply from someone else.
+> [honest] I accept your answer. | Thank you. I hope we can still be friends without pretending that this is a yes. | love 6
+> [kind] I will help with the crossing. | I will ask him first. I will remember that you offered. | love 5
+> [hard] I will not wait for you. | You do not have to. I have not asked you to. | love 3
+
+@ mehro camp needs love 50
+: She folds the letter and sets it beneath her shawl. The river is too loud to hear the camp's stories.
+> [kind] Sit quietly with me. | She rests beside you and watches the dark water. At the flap, she says, "I am glad you did not ask for the letter." | love 5
+> [tease] The river is the singer tonight. | It has a better voice. She smiles, then lets the night stay quiet. | love 4
+> [leave] I will give you the tent. | She nods and keeps the letter with her. In the morning she brings tea and asks whether the boatman has spoken. | love 2
