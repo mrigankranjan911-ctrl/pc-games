@@ -604,3 +604,69 @@
 > [kind] Stay until the fire goes out. | She sits close and talks about the names of her six riders. At the flap, she says, "Tomorrow, you ride with us." | love 5
 > [tease] Is this for the quietest rider? | No. This one is for the person who noticed the cold. She stays until the coals fade. | love 4
 > [leave] Keep it for the horses. | She folds it and leaves it by your bedroll. In the morning, it is warm from her side. | love 2
+
+@ khurshid stranger
+: The shawls are woven in Srinagar, finished by women who are paid by the piece, and sold by people who claim all three jobs.
+> [honest] Who owns Mir and Sons? | The people who work there, if the account is honest. I am checking. | like 6
+> [coin] I would like to buy one. | Then ask who finished the fringe. I will tell you the price after. | like 4
+> [tease] Do you sell to strangers? | I sell to customers. Strangers may become one if they can pay. | like 3
+
+@ khurshid road1
+: A customer says this shawl is too light. He is wearing it over three layers and standing in the sun.
+> [tease] Perhaps he is too warm. | He says I have insulted him. I said the shawl is still light. | like 5
+> [trade] Offer a heavier weave. | I did. He asked for the same colour and half the price. | like 4
+> [hard] Let him keep it. | He has. He is still arguing with the cloth. | like 2
+
+@ khurshid road2
+: I pay the fringe workers on Fridays. Two missed the last market because the ferry fee doubled.
+> [honest] Pay them at home. | I will. I will also ask the ferry keeper why he charged twice. | like 6
+> [coin] Raise the price. | The buyers will complain. They can complain after the workers are paid. | like 5
+> [leave] Let the next payment wait. | No. They cannot eat a promise. | like 3
+
+@ khurshid trouble
+: My brother wants to use the shop's money to buy a court title. The roof leaks over the stock room and the workers are waiting for wages.
+> [hard] Pay the workers and mend the roof. | Yes. The title can be bought after the shawls stop getting wet. | like 7, money -50, deed trade 2
+> [honest] Ask him to show the price. | I will. A title that cannot be written in the ledger is usually more expensive than it says. | like 5, wait 1
+> [kind] Split the money fairly. | Fairly between whom? I will pay wages first, then show him what remains. | like 4, money -25
+
+@ khurshid secret needs like 40
+: I keep a separate ledger of the wages paid to women who finish the fringe. My brothers say it is needless detail. They do not know every name.
+> [kind] The names should stay in the book. | They will. A person's work should not disappear because the account calls it a household cost. | like 7, learn secret
+> [hard] Show them the book. | I have. They asked whether the names were customers. I said they should learn to read. | like 6, learn secret
+> [tease] Can I see the accounts? | You can see the public book. This one is not for buyers. | like 3
+
+@ khurshid quarrel
+: Ponni says I should take the Srinagar shawls to Multan before the weather turns. I say she has never had to dry wet stock in a tent.
+> [honest] She knows the market. | She does. I know the road. We are both planning to be right. | like 5
+> [learned] Ask what buyers want there. | She says colour. I say dry cloth. We have not found a buyer who wants wet colour. | like 4
+> [tease] Send one shawl to test. | I will. If it sells, she can say she was right. If it gets soaked, I will say I was. | like 6
+
+@ khurshid parting
+: You wanted stock on credit and wages deferred. I will not keep a shop open by borrowing against the women who finish its work.
+> [honest] I put the wrong risk on them. | You did. I am closing my account with you. | like 1
+> [kind] I will pay the wages now. | Pay them directly. Then we can discuss whether you have learned anything. | like 3
+> [leave] The shop is yours to choose. | It is. I am choosing to leave your camp. | like 2
+
+@ khurshid love1
+: I brought you a shawl with a loose fringe. I want to see whether you notice before I tell you.
+> [learned] The thread is doubled here. | It is. I tied it that way to see whether you look closely. | love 5
+> [tease] I only noticed the colour. | It is a good colour. I will take half the compliment. | love 4
+> [kind] I like it because you brought it. | That is not a useful way to value cloth. It is a pleasant way to value a gift. | love 3
+
+@ khurshid love2 needs love 24
+: I want to open a second shop. If I share my life with someone, I will still sign the accounts myself.
+> [honest] I want you to keep signing. | Good. I have no wish to explain our decisions to a man who has not read the ledger. | love 6
+> [brave] Let me help you build it. | Help by carrying stock and listening to the workers. Do not decide for them. | love 5
+> [tease] I can be the shop's best customer. | That would be useful for one afternoon. You would need to learn the returns policy. | love 4
+
+@ khurshid love3 needs love 42
+: I will say yes if our partnership leaves me a business of my own and a life of my own. I will not trade either for a title.
+> [honest] Yes. I want you beside me, not beneath my name. | She closes the ledger. "Then we can start with the second shop." | love 7
+> [kind] I want to meet your workers first. | Good. If they approve, my mother may begin to worry. | love 5
+> [hard] The business should belong to my house. | Then I cannot say yes. You want the shop, not the person who built it. | love -3
+
+@ khurshid camp needs love 50
+: She sets the wage book beside the lamp and leaves space for your cup without closing the ledger.
+> [kind] Let us finish the tea, then talk. | She pours, makes a note, and listens. At the flap, she says, "Tomorrow I will show you the shop accounts." | love 5
+> [tease] I am not on the payroll. | You are not. That is why I did not write your name beside the cup. She smiles and closes the book. | love 4
+> [leave] Keep the book open. | She nods. In the morning the book is still there, and breakfast is waiting beside it. | love 2
