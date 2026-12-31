@@ -256,3 +256,69 @@
 > [honest] You were right about the pass. | I was. I would rather have been wrong. | like 3
 > [kind] Keep the lantern. | I will leave it at my sister's. The goats can have a turn with it. | like 4
 > [leave] I will miss your forecasts. | The moon will miss your attention. It has managed before. | like 2
+
+@ itibar stranger
+: Three people remember dismissing me. One cannot remember hiring me. I know which of them has the right key.
+> [learned] What did the key open? | A household chest. The argument was about who had put the lock on backward. | like 5
+> [tease] You kept the key? | I returned it. I kept the shape in my memory. | like 4
+> [honest] That sounds like a difficult post. | It was a very easy post. The people made it difficult. | like 6
+
+@ itibar road1
+: I counted the horses twice. We have twelve. The quartermaster has written eleven and a half.
+> [trade] Ask him what the half is worth. | He says it is a foal. He has not seen the foal. | like 5
+> [hard] Make him count again. | I have. He now says the horse is a mule. | like 3
+> [tease] Maybe he sold half a horse. | Then he should return half the coin. This is not complicated. | like 4
+
+@ itibar road2
+: Brass locks are better than iron ones in damp weather. My cousin sells brass locks. I mention both facts without interest.
+> [tease] Your interest is written on your face. | My face has no columns. The account book does. | like 4
+> [coin] Give me the cousin's address. | Agra, beside the grain lane. Tell him Itibar sent you and expect a worse price. | like 3
+> [honest] You miss keeping the keys. | I miss knowing who has them. Those are different occupations. | like 6
+
+@ itibar trouble
+: A steward wants me to record a missing purse as a kitchen expense. The kitchen has asked me not to.
+> [honest] Record the purse missing. | I will. Then the steward will ask who misplaced it. I have kept the names. | like 6, deed justice 2
+> [coin] Take a share and be quiet. | No. I have been dismissed for less than that and kept the key anyway. | like -5, deed lies -2
+> [kind] Tell the cook the account is safe. | I will. She has more reason to fear the ledger than the steward does. | like 5, morale 1
+
+@ itibar secret needs like 40
+: I kept a duplicate key after my last dismissal. I returned it unopened the following week, by the same servant who brought my notice.
+> [hard] Why keep it at all? | I wanted proof that someone had trusted me once. It was an unwise proof. | like 5, learn secret
+> [kind] You could have used it. | I could. I did not want to become the story they were telling. | like 7, learn secret
+> [tease] The servant had a good week. | He was paid both times. The only honest person in the exchange. | like 4
+
+@ itibar quarrel
+: Bijli says I overcharge for market weights. She used my scale, then paid the wrong price to the wrong seller.
+> [tease] Perhaps the scale was offended. | The scale is innocent. She has apologized to the seller, not me. | like 3
+> [honest] Show her the receipt. | I did. It is accurate. She says the ink looks smug. | like 5
+> [hard] Let her learn from it. | I will. The seller has offered her another scale. A poor substitute. | like 2
+
+@ itibar parting
+: You wanted the accounts quiet. I kept them accurate. I have been dismissed for that twice before, so I will save you the trouble.
+> [honest] I should have backed you. | Yes. You should have. The cousin in Agra may have work. | like 2
+> [kind] Come back when the steward is gone. | I will not return to a house that mistakes silence for trust. | like 1
+> [leave] I will keep your name clear. | Keep the account clear. My name can travel without you. | like 3
+
+@ itibar love1
+: I brought you the key to the store room. It was the only one not tied to somebody's belt.
+> [tease] Did you steal it? | No. The cook lent it. She said you would return it before she needed the onions. | love 3
+> [kind] You trust me with it? | I trust you to give it back. Trust begins with a small lock. | love 5
+> [honest] I will not lose it. | Then I will stop pretending I am worried about the onions. | love 4
+
+@ itibar love2 needs love 24
+: My cousin asked whether you know how to keep an account. I told him you remember what people owe each other.
+> [honest] I remember what people give too. | That is not on the ledger. It is a good thing you keep it somewhere else. | love 6
+> [tease] Tell him I am very expensive. | I did. He asked whether you were worth the price. I said that was not his account. | love 4
+> [kind] I want to meet your family. | Then come to Agra with me. My cousin will offer you the worst lock in his shop. | love 5
+
+@ itibar love3 needs love 42
+: I can make a home with you if we both keep our own keys. I will not become a steward in your house.
+> [honest] Yes. We each keep our own. | Itibar places his key beside yours. "Then we can choose which door to open." | love 7
+> [kind] Let us begin with one room. | One room, two keys, and an account that neither of us has to hide. | love 5
+> [hard] I need someone to manage my household. | Then you need a steward. You do not need me. | love -3
+
+@ itibar camp needs love 50
+: He hangs both keys on the tent pole and listens to the wind worry the canvas.
+> [kind] Sit with me until the kettle cools. | He sits close enough to share the warmth. At the flap he asks, "Will you keep the lamp lit?" | love 5
+> [tease] Keep the keys under your pillow. | I would, but then I would wake up accounting for them. He smiles and leaves them on the pole. | love 4
+> [leave] Take your key back. | He does. "Good night," he says, and takes the outer watch without complaint. | love 2
