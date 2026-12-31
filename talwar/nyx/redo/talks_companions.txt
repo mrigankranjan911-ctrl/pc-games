@@ -538,3 +538,69 @@
 > [kind] We can leave the flap open. | She nods and settles near you. At dawn she says, "The horses stayed dry. So did we." | love 5
 > [tease] The rain can guard the tent. | It is doing a poor job. She smiles and closes the flap when you are both ready. | love 4
 > [leave] I will take the outer watch. | She takes the first watch anyway. In the morning she wakes you with tea and no comment. | love 2
+
+@ gupse stranger
+: I have six riders who answer to me. I need forty. Do not offer me men who have to ask their uncle before they saddle.
+> [brave] I can bring you riders. | Bring me riders who know how to leave a camp without taking the cook's kettle. | like 5
+> [honest] Why forty? | Because a road is not held by six people and a good speech. | like 6
+> [coin] I can pay them. | Pay the widows first. The living can negotiate after breakfast. | like 3
+
+@ gupse road1
+: The rear rider has a loose girth. I told him once. If he falls, I will tell him twice.
+> [kind] Let me ride back and fix it. | Go. Check his saddle too; he is too proud to admit it hurts. | like 5
+> [hard] He should know better. | He does. That is why I am giving him one chance to correct it. | like 3
+> [tease] You sound like his aunt. | His aunt would have brought a switch. I brought a spare strap. | like 4
+
+@ gupse road2
+: I keep one spare blanket for the rider who complains least. Last night the loudest man got it because he was shivering.
+> [honest] That seems fair. | It was practical. He was too cold to hold the reins. | like 5
+> [tease] You reward silence? | No. I reward a horse that can keep its feet. The blanket was an emergency. | like 4
+> [kind] I can carry another. | Then carry it for the camp, not for a place on my list. | like 6
+
+@ gupse trouble
+: One rider injured a mare during practice. Her owner is a widow and wants the full price by sundown.
+> [honest] Pay her full price. | I will. The rider can repay me from his wages. I will not make the widow wait. | like 7, money -40, deed honour 2
+> [hard] Let the rider pay himself. | He will. But I will stay with the widow until he brings the coin. | like 4, wait 1
+> [coin] Offer half now and half later. | I can ask. She may refuse, and she has earned the right to. | like 5, money -20
+
+@ gupse secret needs like 40
+: I paid the widow the full price for a mare my own rider injured. I did not tell him until he had eaten.
+> [kind] You protected the widow. | I paid a debt. If I wanted thanks, I would have told the whole camp. | like 7, learn secret
+> [hard] Your rider should pay it. | He will. He is young, and I am responsible for the people I recruit. | like 5, learn secret
+> [tease] Is the mare still angry? | She is. I have not found a way to pay her in coin. | like 4
+
+@ gupse quarrel
+: Zheng Lan says I recruit riders who follow me instead of the house that paid for their horses. I said that is exactly what I recruit.
+> [honest] She is right to ask. | She is. I am right to choose. That is why we still argue. | like 5
+> [hard] Tell her to stop interfering. | No. She knows what a horse costs and what a promise costs. | like 6
+> [tease] Invite her to recruit them. | She would. Then we would have twelve riders and one very long argument. | like 4
+
+@ gupse parting
+: You promised forty riders and brought me six excuses. I am going to find people who want the work.
+> [honest] I promised what I could not deliver. | Yes. I will not be here to hear you promise it again. | like 1
+> [kind] Take the six and their wages. | I will. They are good riders. They deserve an honest captain. | like 4
+> [leave] You can return if you wish. | I know. I am leaving because I wish to. | like 3
+
+@ gupse love1
+: You checked the saddle straps before mine. I noticed. I also noticed you did not ask to lead.
+> [brave] I would rather ride beside you. | Then keep beside me. I do not need another shadow at my back. | love 5
+> [tease] I am waiting to see if you ask. | I do not ask for help with a strap. I might ask you to ride the flank. | love 4
+> [kind] I wanted you safe. | That matters. So does letting me decide what safe looks like. | love 6
+
+@ gupse love2 needs love 24
+: If you join my household, my riders will still follow my orders. I will not ask them to serve a couple as one command.
+> [honest] I would not want that. | Good. They need a captain who can be contradicted at supper. | love 6
+> [brave] I will earn my place among them. | Earn your place beside me. The riders can decide their own opinion. | love 5
+> [tease] I could be in charge of blankets. | Then you will be very busy. One rider has already claimed three. | love 3
+
+@ gupse love3 needs love 42
+: I want you with me, but my riders and my name are mine to lead. If that is not enough, say so now.
+> [honest] It is enough. I want to build beside you. | She nods and gives you the spare strap. "Then help me with the horses tomorrow." | love 7
+> [kind] I need time to understand your life. | Take it. Come on the next ride and ask the riders yourself. | love 4
+> [hard] I want you to leave the riders. | Then I cannot say yes. They are people who chose me, not baggage to put down. | love -3
+
+@ gupse camp needs love 50
+: She checks the picket line once, then puts the spare blanket over your knees.
+> [kind] Stay until the fire goes out. | She sits close and talks about the names of her six riders. At the flap, she says, "Tomorrow, you ride with us." | love 5
+> [tease] Is this for the quietest rider? | No. This one is for the person who noticed the cold. She stays until the coals fade. | love 4
+> [leave] Keep it for the horses. | She folds it and leaves it by your bedroll. In the morning, it is warm from her side. | love 2
