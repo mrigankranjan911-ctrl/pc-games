@@ -63,7 +63,8 @@ for line in open(LIST):
         p.use_smooth = True
     try: bpy.ops.object.shade_smooth_by_angle(angle=0.75)
     except Exception as e: print('smooth', e)
-    me.materials.clear(); ob.name = name; me.name = name; made.append(ob)
+    me.materials.clear(); name = name.replace('wheel', 'whorl'); ob.name = name; me.name = name;      # Godot takes a name with wheel in it for a car's
+    made.append(ob)
     for o in obs:
         try:
             if o != ob and o.name in bpy.data.objects: bpy.data.objects.remove(o)

@@ -439,6 +439,17 @@ func _city_home(id: String) -> void:
 
 var street: TownScene
 
+## Building a city takes a few seconds, so say what's happening first.
+func _walk_in(id: String) -> void:
+	if app.cover("You ride in to %s" % (World.data.cities[id].name if World.data.cities.has(id) else World.data.villages[id].name)):
+		await get_tree().process_frame
+		await get_tree().process_frame
+		_enter(id)
+		await get_tree().process_frame
+		await get_tree().process_frame
+		app.uncover()
+
+
 func _enter(id: String) -> void:
 	close()
 	Guard.save(w)
@@ -476,7 +487,7 @@ func _city_menu(id: String) -> void:
 	_note(box, ("Yours, with %d men on the walls." % st.garrison) if home else "Held by %s, with %d men on the walls.%s" % [w.realm_name(st.realm), st.garrison, " It's under siege." if st.siege > 0 else ""])
 	_note(box, w.rumour(id))
 	if street == null:
-		_act(box, "Walk the streets", _enter.bind(id), "Go in on foot. Everything below is also somewhere in the city")
+		_act(box, "Walk the streets", _walk_in.bind(id), "Go in on foot. Everything below is also somewhere in the city")
 	var h := _flow(box)
 	_act(h, "Market", _market.bind(id))
 	_act(h, "Armourers and horse dealers", _armoury.bind(id, "weapon"), "Weapons, shields, armour and horses")
@@ -1003,7 +1014,7 @@ func village_menu(id: String) -> void:
 		_act(box, "Ride on", _go_out)
 		return
 	if street == null:
-		_act(box, "Walk into the village", _enter.bind(id))
+		_act(box, "Walk into the village", _walk_in.bind(id))
 	if st.trouble != "none":
 		_note(box, World.TROUBLE[st.trouble], Kit.ROSE)
 		_act(box, "Help them", _trouble.bind(id))

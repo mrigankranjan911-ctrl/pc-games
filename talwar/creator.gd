@@ -46,12 +46,12 @@ func _portrait() -> void:
 	_empty(hold)
 	studio = null
 	if hero.get("painted", false):
-		hold.add_child(Kit.portrait("women/%s_t.jpg" % hero.face if hero.sex == "f" else "men/%s.jpg" % hero.face, 300, hero.sex == "f"))
+		hold.add_child(Kit.portrait("women/%s_t.jpg" % hero.face if hero.sex == "f" else "men/%s.jpg" % hero.face, 380, hero.sex == "f"))
 	else:
-		studio = Studio.new().setup(Gear.look_of({coat = "jama", hat = _hat(), own = hero.own}, hero.sex, World.data.samaj[hero.samaj].colour, 0.3), 300, true)
+		studio = Studio.new().setup(Gear.look_of({coat = "jama", hat = _hat(), own = hero.own}, hero.sex, World.data.samaj[hero.samaj].colour, 0.3), 380, true)
 		hold.add_child(studio)
 	var who := Kit.label("", 15, Kit.DIM, null, true)
-	who.custom_minimum_size.x = 300
+	who.custom_minimum_size.x = 380
 	who.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	who.text = "%s, %s, of %s" % [World.data.samaj[hero.samaj].name, World.FAITHS[hero.faith], World.data.cities[hero.home].name]
 	hold.add_child(who)
@@ -225,7 +225,7 @@ func _face(v: Control) -> void:
 			_redraw())
 	var worn := Kit.row(6)
 	v.add_child(worn)
-	var wl := Kit.label("Worn", 15, Kit.DIM)
+	var wl := Kit.label("Hair is worn", 15, Kit.DIM)
 	wl.custom_minimum_size.x = 110
 	worn.add_child(wl)
 	var styles := HFlowContainer.new()

@@ -999,7 +999,7 @@ func _hut(at: Vector3, angle: float, kind := "mud") -> void:
 			1: M.prop("wicker_basket_02", g, rng.randf() * TAU, 1.5)
 			2: M.prop("wooden_bucket_01", g, 0.0, 0.9)
 			3: _pot(g, 1.1)
-			4: M.prop("spinning_wheel_01", g, rng.randf() * TAU, 0.8)
+			4: M.prop("spinning_whorl_01", g, rng.randf() * TAU, 0.8)
 			5:
 				for k in 7:          # firewood
 					M.box(g + Vector3((k % 4) * 0.13 - 0.2 + (0.06 if k > 3 else 0.0), (k / 4) * 0.12, 0), Vector3(0.11, 0.11, 1.0), Color(0.44, 0.32, 0.22), Masonry.WOOD)

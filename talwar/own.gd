@@ -105,7 +105,7 @@ static func material(id: String, own: Dictionary, b: Array, lady: bool, hat: Str
 	m.set_shader_parameter("stubble", b[5] if not lady else 0.0)
 	m.set_shader_parameter("reach", b[6])
 	m.set_shader_parameter("old", clampf(age, 0.0, 1.0))
-	m.set_shader_parameter("scalp", 0.30 if not lady and int(own.get("locks", 0)) >= 5 else 0.92)
+	m.set_shader_parameter("scalp", 0.30 if not lady and int(own.get("locks", 0)) >= 5 else 1.0)
 	m.set_shader_parameter("lady", 1.0 if lady else 0.0)
 	for k in MARKS:
 		m.set_shader_parameter(k[0], 1.0 if k[0] in own.get("mark", []) else 0.0)
@@ -179,15 +179,17 @@ void fragment() {
 	c = mix(c, min(tone * vec3(1.45, 1.05, 0.95), vec3(0.8)), a.g * scar * 0.8);
 	c *= 1.0 - m.g * kajal * 0.80;
 	float rough = max(h.g, h.b) * stubble;
-	float k = max(h.r * scalp, max(rough * (0.16 + 0.30 * s), grows(h, a, texture(t_curl, UV).r * smoothstep(14.0, 30.0, -VERTEX.z)) * mix(0.50 + 0.30 * s, 0.85, smoothstep(14.0, 30.0, -VERTEX.z))));
-	k = max(k, m.r * mix(0.74 + 0.22 * s, 0.90 + 0.10 * s, lady));
+	float k = max(h.r * 0.92, max(rough * (0.16 + 0.30 * s), grows(h, a, texture(t_curl, UV).r * smoothstep(14.0, 30.0, -VERTEX.z)) * mix(0.50 + 0.30 * s, 0.85, smoothstep(14.0, 30.0, -VERTEX.z))));
+	k = max(k, m.r * mix(0.74 + 0.22 * s, 0.90 + 0.10 * s, lady) * scalp);
 	k = clamp(k * (1.0 - a.g * scar * 0.8), 0.0, 1.0);
-	c = mix(c, hair_c * (0.65 + 0.7 * s), k);
+	float under = smoothstep(0.55, 0.95, m.r) * step(0.5, scalp);      // the skin beneath thick hair is as dark as the hair
+	k = max(k, under);
+	c = mix(c, hair_c * (0.65 + 0.7 * s) * (1.0 - 0.50 * under), k);
 	ALBEDO = lit(pow(c, vec3(0.4545)));
 	NORMAL_MAP = mix(texture(t_skin_n, UV).rgb, texture(t_old_n, UV).rgb, aged);
 	NORMAL_MAP_DEPTH = 0.9 + 0.5 * aged;
 	ROUGHNESS = mix(mix(0.50, 0.36, m.b), 0.75, k);
-	SPECULAR = mix(0.38, 0.15, k) * mix(0.3, 1.0, ao);
+	SPECULAR = mix(0.38, 0.15, k) * mix(0.3, 1.0, ao) * (1.0 - 0.9 * under);
 	BACKLIGHT = ALBEDO * vec3(0.30, 0.09, 0.05) * (1.0 - k);
 }
 ",

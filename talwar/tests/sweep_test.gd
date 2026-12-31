@@ -65,6 +65,24 @@ func walk(c: Campaign, id: String, city: bool) -> void:
 				print("  %s half %s through %s" % [id, town.half, Vector2(s) * STEP])
 		check(out == 0, "%s: a way out through the walls" % id)
 	check(st.crowd.size() > 12, id + " has people in it")
+	if city:
+		for what in ["court", "inn"]:      # the rooms: everybody within reach, everybody answers, and you can get out
+			st.go_in(what)
+			var room: Town = st.town
+			var on := flood(room, st.me.position)
+			var far_ := []
+			for p in st.crowd.duplicate():
+				if p.talk.is_valid():
+					if not on.keys().any(func(q): return Vector2(q.x * STEP, q.y * STEP).distance_to(Vector2(p.position.x, p.position.z)) < (2.4 if p.has_meta("kind") else 3.2)):
+						far_.append(p.called)
+					st.speak(p)
+					await process_frame
+					c.close()
+			check(far_.is_empty(), "%s %s: can't get to %s" % [id, what, ", ".join(far_)])
+			check(st.crowd.size() >= 5, "%s %s has people in it (%d)" % [id, what, st.crowd.size()])
+			check(st.inside == what, "%s: talking keeps you in the %s" % [id, what])
+			st.go_out()
+			check(st.inside == "" and st.town == town, id + ": back in the street")
 	c._go_out()
 	await process_frame
 

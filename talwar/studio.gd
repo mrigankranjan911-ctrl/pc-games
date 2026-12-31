@@ -54,7 +54,7 @@ func _room() -> void:
 	env.background_mode = Environment.BG_COLOR
 	env.background_color = Color(0.05, 0.035, 0.03)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.62, 0.50, 0.44)
+	env.ambient_light_color = Color(0.62, 0.50, 0.44) if good else Color(0.56, 0.52, 0.50)
 	env.ambient_light_energy = 0.5
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES if good else Environment.TONE_MAPPER_FILMIC
 	env.ssao_enabled = good
@@ -65,8 +65,8 @@ func _room() -> void:
 	for l in [[Vector3(-22, -38, 0), Color(1.0, 0.90, 0.80), 0.90, true], [Vector3(-12, 158, 0), Color(0.62, 0.74, 1.0), 0.8, false], [Vector3(-5, 50, 0), Color(1.0, 0.62, 0.40), 0.35, false]]:
 		var s := DirectionalLight3D.new()
 		s.rotation_degrees = l[0]
-		s.light_color = l[1]
-		s.light_energy = l[2] * (1.0 if good else 0.45)
+		s.light_color = l[1] if good else (l[1] as Color).lerp(Color.WHITE, 0.62)      # the simple renderer mixes colours harder
+		s.light_energy = l[2] * (1.0 if good else 0.40)
 		s.shadow_enabled = l[3]
 		s.directional_shadow_max_distance = 6.0
 		s.shadow_bias = 0.02

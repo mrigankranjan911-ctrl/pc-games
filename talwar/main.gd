@@ -33,6 +33,10 @@ const HOW := "You start with a handful of men. Fight bandits, help villages, tra
 
 Renown lets you lead more men and join a kingdom. An oath brings villages. Ask your ruler what he'd have you do: each of the 17 has four tasks, and what you choose changes his kingdom. A gold flag on the map shows where to go.
 
+In every city you can walk through the palace gate to the throne room, and through the inn door to the sarai. Stand near anybody and press E. The sarai has companions, dice and supper for your men.
+
+Your first six battles are the gentlest. After that they mean it. Settings has a slower pace for fights.
+
 There are three ways to a throne. Finish his tasks and be named his heir, take it at night with his own lords, or take a city by storm and call it yours. Every old throne has its own way of making a king.
 
 Men eat every day and are paid every week. Buy where a thing's made (green) and sell where it's wanted (gold).
@@ -120,6 +124,7 @@ func _ready() -> void:
 	_apply()
 	tune.play()
 	title()
+	_fetch()
 	_test_options()
 
 
@@ -469,6 +474,46 @@ func pause_campaign() -> void:
 
 
 ## The street has its own sky and camera, so the map's music goes quieter.
+## A dark page with a line on it, while something big is made ready. False if one's up already.
+var covered: CanvasLayer
+
+func cover(words: String) -> bool:
+	if covered:
+		return false
+	covered = CanvasLayer.new()
+	covered.layer = 50
+	var dark := ColorRect.new()
+	dark.color = Color("1c1114")
+	dark.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var l := Kit.label(words + "...", 26, Kit.CREAM)
+	l.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	dark.add_child(l)
+	covered.add_child(dark)
+	add_child(covered)
+	return true
+
+
+func uncover() -> void:
+	if covered:
+		covered.queue_free()
+	covered = null
+
+
+## The big things that every street needs are fetched while the title's up.
+const EARLY := ["assets/town/walls_a.webp", "assets/town/walls_n.webp", "assets/town/props_a.webp", "assets/town/props_n.webp", "assets/town/props.glb", "assets/people/cloth.webp", "assets/people/crowd_m.res", "assets/people/crowd_f.res"]
+var kept: Array = []
+
+func _fetch() -> void:
+	for p in EARLY:
+		ResourceLoader.load_threaded_request("res://" + p)
+	for p in EARLY:
+		while ResourceLoader.load_threaded_get_status("res://" + p) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			await get_tree().process_frame
+		kept.append(ResourceLoader.load_threaded_get("res://" + p))
+
+
 func streets(on: bool) -> void:
 	tune.volume_db = linear_to_db(maxf(music, 0.0001)) - (16 if on else 9)
 

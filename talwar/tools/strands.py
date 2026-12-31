@@ -94,7 +94,7 @@ def drawn(skin, scalp, eye, rng, knot, n=460):
     """Parted in the middle and drawn back over the ears to one place behind."""
     r = skin.scatter(lambda p: scalp(p) * (.30 + .70 * np.exp(-(p[:, 0] / .16) ** 2) * (p[:, 1] > eye[1] + .5)), n, rng); r[:, 0] += np.where(r[:, 0] >= 0, .012, -.012); knot = knot(r) if callable(knot) else knot; d = np.linalg.norm(r - knot, axis=1)
     def way(p, t): to = unit(knot - p); s = np.where(p[:, 0] >= 0, 1., -1.); f = sm(p[:, 2], .2, 1.0) * sm(p[:, 1], eye[1] + .4, eye[1] + .8); return to + np.stack([s * f * 1.0 * sm(.72 - np.abs(p[:, 0]), 0, .3), -.10 * f, 0 * f], 1)
-    return grow(skin, r, way, np.minimum(d * 1.05, 1.5) * (.8 + .25 * rng.random(n)), .19 * (.30 + .70 * sm(soft(scalp, r, .16), .55, 1.)), 8, rng, lift=.10, out=.03 + .05 * rng.random(n), wave=.05, taper=.8, flat=.95, root=.03)
+    return grow(skin, r, way, np.minimum(d * 1.05, 1.5) * (.8 + .25 * rng.random(n)), .19 * (.30 + .70 * sm(soft(scalp, r, .16), .55, 1.)), 8, rng, lift=.10, out=.03 + .05 * rng.random(n), wave=.05, taper=.8, flat=.95, root=.03 + .65 * sm(r[:, 1], eye[1] + .70, eye[1] + .92) * (1 - sm(r[:, 2], .60, .90)))
 def tied(skin, scalp, eye, rng, knot=None, R=(.40, .37, .27), way=(0, 0, -.10), n=460):
     """Wound into a knot: low at the back, unless knot says where."""
     knot = np.array([0, eye[1] + .12, -.60]) if knot is None else knot; g = [drawn(skin, scalp, eye, rng, knot, n)]
@@ -158,9 +158,9 @@ def loose(skin, body, scalp, eye, rng, L, n=430, seg=12, gap=.10):
     r = skin.scatter(lambda p: scalp(p) * (.35 + .65 * np.exp(-(p[:, 0] / .18) ** 2) * (p[:, 1] > eye[1] + .5)), n, rng); r[:, 0] += np.where(r[:, 0] >= 0, .012, -.012); top = sm(r[:, 1], eye[1] + .2, eye[1] + .95)
     def way(p, t):
         s_ = np.where(p[:, 0] >= 0, 1., -1.); up = sm(p[:, 1], eye[1] + .45, eye[1] + .95); fr = sm(p[:, 2], .15, .9); face = sm(p[:, 2], .05, .35) * (1 - sm(np.abs(p[:, 0]), .60, .80)) * sm(p[:, 1], eye[1] - 1.2, eye[1] - .9); low = 1 - sm(p[:, 1], eye[1] - 1.1, eye[1] - .3)
-        way_ = np.stack([s_ * (1.15 * up * sm(.75 - np.abs(p[:, 0]), 0, .3) - .10 * low), -.35 - .9 * (1 - up), -.75 * fr - .28 * (1 - fr) - .25 * low], 1)
+        way_ = np.stack([s_ * (.95 * up * sm(.75 - np.abs(p[:, 0]), 0, .3) - .10 * low), -.35 - .9 * (1 - up), -.75 * fr - .28 * (1 - fr) - .25 * low], 1)
         return way_ * (1 - face)[:, None] + np.stack([s_ * 1.0, np.full(len(p), -.12), np.full(len(p), -.75)], 1) * face[:, None]
-    g = grow(skin, r, way, (L * (.62 + .38 * top)) * (.82 + .22 * rng.random(n)), .25 * (.35 + .65 * sm(soft(scalp, r, .16), .55, 1.)), seg, rng, lift=.12, pull=.25, out=.04 + .09 * rng.random(n), body=(body, gap), wave=.16, taper=.62, flat=.85, root=.06)
+    g = grow(skin, r, way, (L * (.62 + .38 * top)) * (.82 + .22 * rng.random(n)), .25 * (.35 + .65 * sm(soft(scalp, r, .16), .55, 1.)), seg, rng, lift=.12 * (1 - .8 * top), pull=.25, out=(.04 + .09 * rng.random(n)) * (1 - .65 * top), body=(body, gap), wave=.16, taper=.62, flat=.85, root=.03 + .65 * sm(r[:, 1], eye[1] + .70, eye[1] + .92) * (1 - sm(r[:, 2], .60, .90)))
     # what still crosses the face is cut out, whole locks at a time
     k = len(g['p']) // ((seg + 1) * 2); P = g['p'].reshape((seg + 1) * 2, k, 3); bad = ((np.abs(P[..., 0]) < .60) & (P[..., 2] > .30) & (P[..., 1] < eye[1] + .62)).any(0)
     g['f'] = g['f'][~bad[g['f'][:, 0] % k]]; return join(clean(g), wisps(skin, scalp, eye, rng))

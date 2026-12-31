@@ -90,7 +90,7 @@ func _init() -> void:
 		mouse(moves[d])
 		await frames(1)
 		button(MOUSE_BUTTON_LEFT, true)
-		await frames(30)
+		await frames(40)
 		check(me.state == Fighter.State.DRAW and me.dir == d, "mouse %s and hold draws a %s" % [moves[d], Combat.DIR_NAMES[d]])
 		button(MOUSE_BUTTON_LEFT, false)
 		await frames(3)

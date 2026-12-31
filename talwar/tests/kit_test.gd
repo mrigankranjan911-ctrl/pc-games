@@ -231,7 +231,7 @@ func town() -> void:
 			w.s.at = v
 			c.village(v)
 			press(c.page, "Walk into the village")
-			await frames(5)
+			await frames(8)
 			check(c.street != null and c.street.crowd.size() > 12, "%s has people in it" % World.data.villages[v].name)
 			c._go_out()
 			await frames(2)
