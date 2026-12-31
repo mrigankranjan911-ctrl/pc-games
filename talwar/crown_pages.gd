@@ -7,8 +7,11 @@ static func ruler(w: World, realm: String) -> Dictionary:
 	return World.data.lords[w.ruler_of(realm)]
 
 
+## Several kingdoms share a painting of their crowning.
+const CROWNING := {mewar = "rajput", marwar = "rajput", amber = "rajput", bijapur = "deccan", golconda = "deccan", mysore = "south", madurai = "south", calicut = "malabar"}
+
 static func pic_of(realm: String, crowning := false) -> String:
-	var own := "%s_%s" % ["crown" if crowning else "court", realm]
+	var own := "crown_" + CROWNING.get(realm, realm) as String if crowning else "court_" + realm
 	if ResourceLoader.exists("res://assets/scenes/%s.jpg" % own):
 		return own
 	return Crowns.thrones[realm].crowning if crowning else Crowns.thrones[realm].pic

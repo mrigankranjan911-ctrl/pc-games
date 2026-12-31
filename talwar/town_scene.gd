@@ -206,6 +206,9 @@ func _city_folk() -> void:
 	_key(court + Vector3(-3.4, 0, 2.0), PI, "The doorkeeper of the court", _look("m", "jama", true), func(): c._court(id), "idle-a", true)
 	if id == "delhi":
 		_key(court + Vector3(3.4, 0, 2.0), PI, "The keeper of the throne", _look("m", "jama", true), c._throne, "idle-a")
+	var seat := CrownPages.realm_at(id)
+	if seat not in ["", "dara"] and st.realm == "mine":
+		_key(court + Vector3(3.4, 0, 2.0), PI, "The keeper of the throne", _look("m", "jama", true), CrownPages.throne.bind(c, seat), "idle-a")
 	_key(sarai + _off(3.5, 1.0), PI, "The innkeeper", _look("m", "kurta"), _inn, "idle-talking")
 	_key(town.spots.gate.at + Vector3(-3.6, 0, 2.0), 0.4, "The gatekeeper", _look("m", "mail"), _gate_talk, "idle-foldarms", true)
 	var here: Array = w.s.comps.keys().filter(func(k): return w.s.comps[k].city == id and w.s.comps[k].state == "")
@@ -240,7 +243,8 @@ func _walkers(n: int) -> void:
 		var way: Array = town.ways[i % town.ways.size()]
 		var t := rng.randf()
 		var sex := "f" if rng.randf() < 0.42 else "m"
-		var p := _add((way[0] as Vector3).lerp(way[1], t), 0.0, _look(sex, "", rng.randf() < 0.3))
+		var l := _look(sex, "", rng.randf() < 0.3)
+		var p := _add((way[0] as Vector3).lerp(way[1], t), 0.0, l)
 		var side := Vector3(rng.randf_range(-0.9, 0.9), 0, 0) if absf(way[0].x - way[1].x) < 1.0 else Vector3(0, 0, rng.randf_range(-0.9, 0.9))
 		p.line = [way[0] + side, way[1] + side]
 		p.position += side
@@ -249,7 +253,7 @@ func _walkers(n: int) -> void:
 		p.walk_clip = "walk-female" if sex == "f" else ["walk-relaxed", "walk-formal", "walk-relaxed", "walk-large"][i % 4]
 		p.idle_clip = "idle-a"
 		var said: Array = (["widow", "farmer", "porter"] if town.is_city else ["farmer", "widow"]) if sex == "f" else (["porter", "clerk", "soldier", "farmer", "mulla", "priest", "beggar", "drunk", "singer"] if town.is_city else ["farmer", "porter", "soldier", "beggar"])
-		_give_words(p, said[rng.randi() % said.size()])
+		_give_words(p, "foreigner" if l.get("hat", "") == "hat" and sex == "m" else said[rng.randi() % said.size()])
 
 
 func _village_folk() -> void:
@@ -456,7 +460,10 @@ func _draw_hud() -> void:
 		var al := HORIZONTAL_ALIGNMENT_CENTER if wide > 0.0 else HORIZONTAL_ALIGNMENT_LEFT
 		hud.draw_string_outline(font, at, text, al, wide, px, 6, Color(0, 0, 0, 0.7))
 		hud.draw_string(font, at, text, al, wide, px, colour)
-	for p in crowd:
+	var names: Array = []        # where names already stand, nearest first, so that they never print over one another
+	var order := crowd.duplicate()
+	order.sort_custom(func(a, b): return a.position.distance_squared_to(me.position) < b.position.distance_squared_to(me.position))
+	for p: Person in order:
 		if p.get_meta("left", 0.0) > 0.0 and p.position.distance_to(me.position) < 13.0 and not cam.is_position_behind(p.position + Vector3(0, 2.0, 0)):
 			var b := cam.unproject_position(p.position + Vector3(0, 2.05, 0)).clamp(Vector2(230, 90), s - Vector2(230, 170))
 			var words: String = p.get_meta("says")
@@ -470,6 +477,10 @@ func _draw_hud() -> void:
 			continue
 		var q := cam.unproject_position(at)
 		var on := p == near
+		var half := font.get_string_size(p.called, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x * 0.5 + 6.0
+		if names.any(func(o): return absf(o.x - q.x) < o.z + half and absf(o.y - q.y) < 17.0):
+			continue
+		names.append(Vector3(q.x, q.y, half))
 		line.call(q - Vector2(160, 0), p.called, 17 if on else 14, Color(0.98, 0.80, 0.38) if on else Color(1, 0.95, 0.85, 0.8), 320.0)
 	if near:
 		var who: String = near.get_meta("kind", "")

@@ -172,7 +172,8 @@ func _walls(big: float) -> void:
 	for s: Array in [[Vector3(-X, 0, 0), Vector3(2.4, h, Z * 2.0)], [Vector3(X, 0, 0), Vector3(2.4, h, Z * 2.0)], [Vector3(0, 0, Z), Vector3(X * 2.0, h, 2.4)],
 			[Vector3(-X / 2.0 - 3.6, 0, -Z), Vector3(X - 7.2, h, 2.4)], [Vector3(X / 2.0 + 3.6, 0, -Z), Vector3(X - 7.2, h, 2.4)]]:
 		_long_box(s[0], s[1], c)
-		M.solid(s[0], s[1])
+		var lap := 3.0 if s[0].z < 0.0 else 0.0        # it runs on into the gatehouse, so there's no crack between them
+		M.solid(s[0] - Vector3(signf(s[0].x) * lap / 2.0, 0, 0), s[1] + Vector3(lap, 0, 0))
 	for s: Array in [[Vector3(-X, h, -Z), Vector3(-X, h, Z)], [Vector3(X, h, Z), Vector3(X, h, -Z)], [Vector3(-X, h, Z), Vector3(X, h, Z)], [Vector3(-X, h, -Z), Vector3(-7.2, h, -Z)], [Vector3(7.2, h, -Z), Vector3(X, h, -Z)]]:
 		M.merlons(s[0], s[1], c, Masonry.STONE, 1.1)
 	for p: Vector3 in [Vector3(-X, 0, -Z), Vector3(X, 0, -Z), Vector3(-X, 0, Z), Vector3(X, 0, Z), Vector3(-X, 0, 0), Vector3(X, 0, 0), Vector3(-X / 2, 0, -Z), Vector3(X / 2, 0, -Z)]:

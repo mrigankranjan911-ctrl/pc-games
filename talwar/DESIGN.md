@@ -2,11 +2,16 @@
 
 Mount & Blade: Warband, but richer, in the India of March 1658. Asked for by Mrigank on 30 Dec 2026. Free hand on design.
 
-## Where it stands: 0.9.0
+## Where it stands: 1.0.0
 
-One kingdom, Dara Shukoh's, from first steps to the throne. The other kingdoms are alive on the map (they trade, fight, take cities and send armies) and are visited through menus.
+All 17 kingdoms, from first steps to their thrones. You can start in any of the 27 cities, and every city and village can be walked in.
 
 - Agreed: sword fighting approved at 0.1.0. Straight through to 0.5 without stopping for approval. One kingdom end to end, then the rest.
+- 1.0.0: Mrigank, 31 Dec 2026: "lets do all the other kingdoms, right now. We will iterate as the time goes."
+  - Towns (`landmarks.gd`, `town.gd`): ten styles (Mughal, Rajput, Deccani, Maratha, forest, southern, Malabar, foreign, eastern, Ahom) with their own temples, mosques, churches, squares and palaces. Every other city outside the Mughal lands is built the other way round. Four ports have a foreign quarter. Seven kinds of village house. People dress by country (`town_scene.gd`, WEAR) and have their own street talk (`data/street_lands.txt`).
+  - Royal tasks (`crowns.gd`, `crown_pages.gd`, `data/missions.txt`): four for each ruler. The third and fourth need an oath. Each ends in a choice that moves lords, communities, garrisons, wars and peaces. One is a duel in Madurai, another the duel at Wai.
+  - Thrones (`data/thrones.txt`): three ways in. Heir: all four tasks, 70 with the ruler, 400 renown, and the whole kingdom comes with its wars. Coup: needs an oath, odds shown, 5 to 85 in 100, and it leaves you with low standing. Storm: any city, as before. Then each old throne asks for its own things before it crowns you (its city, a community's goodwill, money, a duel), and gives a custom with a good and a bad side for as long as you hold its capital.
+  - 26 lords and 18 relatives more (106 and 60), and 34 events that belong to one kingdom each.
 - 0.8.0: asked for by Mrigank, who found beards and hair "still looking painted on" and hands "not gripping any of the weapons". Fingers now close round whatever is held (`grip.gd`), spears are held in both hands, bowstrings and shield cords run to the fist. Hair and beards are strands grown on the skin (`tools/strands.py`); women wear a knot or a long plait. Clothes have quilting, sword belts, buckles, daggers, purses and gold thread, and women have necklaces, earrings, bangles, anklets and a brow jewel. No free Mughal hair, beards or soldiers were found, so all of it is made here. Cost: 50 men are 713 thousand triangles (627 in 0.7.0).
 - 0.9.0: Mrigank's first fights, on a company i5 laptop: too fast and too deadly, hard to tell what a blow did, and lag at 10 v 10.
   - Pace: wind-up 0.34 to 0.46 s, swing 0.36 to 0.42 s, running 4.4 to 4.0 m/s. A blow gives itself away for longer. One man at a time swings at you (two on Veteran and Wild), and after a wound they leave you a breather. You take 45, 60 or 85% of the harm by level. A beginner's stand-in (`tests/pace_test.gd`) lives 13.9 s after his first wound in a duel with a Soldier (8.1 before) and wins 70% (33% before). Settings has Fights: Slower, Normal, Faster.
@@ -20,7 +25,7 @@ One kingdom, Dara Shukoh's, from first steps to the throne. The other kingdoms a
 1. **Nobody.** A few men and a borrowed horse. Bandits, village errands, trade.
 2. **Captain.** Hired by lords, joined by companions, known in the towns.
 3. **Sworn man.** An oath, villages, sieges, politics, marriage into a house.
-4. **King.** A city in your own name. Laws, governors, petitions, plots, and everybody's armies.
+4. **King.** A city in your own name, or a whole kingdom left to you or stolen, and the crowns of old thrones. Laws, governors, petitions, plots, and everybody's armies.
 5. **Emperor.** Crowned in Delhi. Then every king has to kneel, or you lose it.
 
 ## The rules that matter
@@ -62,11 +67,11 @@ Claude owns the code and checks everything. Nyx (ChatGPT) writes people, talk, e
 
 ## Next
 
-Companions, relatives and village stories written one at a time (`nyx/REDO.md`; what's on `nyx/night` so far is still mostly repeated, so it isn't in); the other town styles (Rajput, Deccani, southern temple, eastern river, foreign quarter) one kingdom at a time; muskets and elephants; tournaments; building in villages.
+Companions, relatives and village stories written one at a time (`nyx/REDO.md`; what's on `nyx/night` so far is still mostly repeated, so it isn't in); throne-room and crowning paintings from Nyx (`nyx/KINGDOMS.md`); children in the streets; muskets and elephants; tournaments; building in villages.
 
 ## Still missing in the art
 
-Every lord, companion and relative has a portrait. Nyx's came with names and pictures shuffled, so `tools/take_paintings.py` holds the right pairs. Lords' ages were changed where the painting is clearly younger and the man is little known.
+26 new lords and 18 new relatives show a shield until Nyx paints them. Court and crowning pages share a few paintings until hers arrive (the game picks up `court_mewar.jpg`, `crown_rajput.jpg` and so on by name). Everyone else has a portrait. Nyx's came with names and pictures shuffled, so `tools/take_paintings.py` holds the right pairs. Lords' ages were changed where the painting is clearly younger and the man is little known.
 
 ## People
 

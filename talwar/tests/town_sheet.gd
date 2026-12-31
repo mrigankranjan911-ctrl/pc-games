@@ -17,6 +17,8 @@ func _init() -> void:
 		for i in 3:
 			await process_frame
 		st.set_process(false)
+		st.layer.hide()
+		game.ui.hide()
 		st.set_physics_process(false)
 		var t := st.town
 		var x: float = t._cross

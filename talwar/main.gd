@@ -31,7 +31,9 @@ In a siege: stay with the ram or the gate crew until the gate's down, then get i
 On the map: click to ride. Drag or use W A S D to look round, and the wheel to zoom. Shift goes faster, Space waits, Esc is the menu."
 const HOW := "You start with a handful of men. Fight bandits, help villages, trade and take pay from lords until people know your name.
 
-Renown lets you lead more men and join a kingdom. An oath brings villages. A city in your own name brings a kingdom, and enemies.
+Renown lets you lead more men and join a kingdom. An oath brings villages. Ask your ruler what he'd have you do: each of the 17 has four tasks, and what you choose changes his kingdom. A gold flag on the map shows where to go.
+
+There are three ways to a throne. Finish his tasks and be named his heir, take it at night with his own lords, or take a city by storm and call it yours. Every old throne has its own way of making a king.
 
 Men eat every day and are paid every week. Buy where a thing's made (green) and sell where it's wanted (gold).
 
