@@ -28,6 +28,10 @@ var bubble := StyleBoxFlat.new()
 
 const KINDS := {beggar = "a beggar", child = "a child", clerk = "a clerk", drunk = "a man who's leaning", farmer = "a farmer", foreigner = "a foreigner", guard = "a guard", mulla = "a mulla", porter = "a porter", priest = "a priest", seller = "a stallholder", singer = "a singer", soldier = "a soldier", widow = "a widow"}
 var horses: Array[HorseView] = []
+var inside := ""                  ## the room you're in
+var outside := {}                 ## the street, folded away while you're in one
+var doors: Array = []             ## {at, called, words, go}
+var door := {}
 
 const WORK := {fruit = "farm-harvest"}
 const SELLERS := ["Pepper! Straight off the boat!", "Feel that. Go on, feel it. That's muslin.", "Brass! It'll outlive your sons!", "Pots! If it breaks, you were holding it wrong.", "Grain, grain, honest weight!", "Mangoes from Malihabad, sahib!"]
@@ -91,6 +95,10 @@ func grab() -> void:
 
 func _exit_tree() -> void:
 	get_viewport().use_occlusion_culling = false
+	if not outside.is_empty() and is_queued_for_deletion():
+		for n in [outside.town] + outside.crowd + outside.horses:
+			n.free()
+		outside = {}
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
@@ -163,7 +171,7 @@ func land() -> String:
 func _add(at: Vector3, yaw: float, look_: Dictionary, idle := "idle-a", sword := false) -> Person:
 	var p := Person.new()
 	add_child(p)
-	if look_.has("own") or not Crowd.knows(idle):
+	if not look_.get("own", {}).is_empty() or not Crowd.knows(idle):
 		p.setup(look_, sword)
 	else:
 		p.join(look_, sword)
@@ -210,18 +218,16 @@ func _city_folk() -> void:
 		horses.append(h)
 	_key(Vector3(4.6, 0, -town.half.y + 13.0), -0.6 + PI, "The recruiting officer", _look("m", "mail"), func(): c._hire(id), "idle-foldarms", true)
 	var court: Vector3 = town.spots.court.at
-	_key(court + Vector3(-3.4, 0, 2.0), PI, "The doorkeeper of the court", _look("m", "jama", true), func(): c._court(id), "idle-a", true)
+	_key(court + Vector3(-3.4, 0, 2.0), PI, "The doorkeeper of the court", _look("m", "jama", true), go_in.bind("court"), "idle-a", true)
+	doors.append({at = court + Vector3(0, 0, 2.6), called = "The court", words = "Go into the court", go = go_in.bind("court")})
+	doors.append({at = sarai + _off(0.0, 2.2), called = "The sarai", words = "Go into the sarai", go = go_in.bind("inn")})
 	if id == "delhi":
 		_key(court + Vector3(3.4, 0, 2.0), PI, "The keeper of the throne", _look("m", "jama", true), c._throne, "idle-a")
 	var seat := CrownPages.realm_at(id)
 	if seat not in ["", "dara"] and st.realm == "mine":
 		_key(court + Vector3(3.4, 0, 2.0), PI, "The keeper of the throne", _look("m", "jama", true), CrownPages.throne.bind(c, seat), "idle-a")
-	_key(sarai + _off(3.5, 1.0), PI, "The innkeeper", _look("m", "kurta"), _inn, "idle-talking")
+	_key(sarai + _off(3.5, 1.0), PI, "The innkeeper's boy", _look("m", "kurta"), go_in.bind("inn"), "idle-talking")
 	_key(town.spots.gate.at + Vector3(-3.6, 0, 2.0), 0.4, "The gatekeeper", _look("m", "mail"), _gate_talk, "idle-foldarms", true)
-	var here: Array = w.s.comps.keys().filter(func(k): return w.s.comps[k].city == id and w.s.comps[k].state == "")
-	for i in here.size():
-		var k: Dictionary = World.data.comps[here[i]]
-		_key(sarai + _off(-4.0 + i * 2.4, 6.2 + (i % 2) * 1.4), PI + (i - 1) * 0.3, k.name, comp_look(k), c.companion.bind(here[i], id), ["idle-a", "idle-foldarms", "idle-listening"][i % 3], float(k.fight) > 45)
 	for i in 4:       # guards at the gates
 		var at: Vector3 = (town.spots.gate.at if i < 2 else court + Vector3(0, 0, 5.0)) + Vector3(2.9 if i % 2 else -2.9, 0, 0.0)
 		var l := _look("m", "mail")
@@ -233,7 +239,7 @@ func _city_folk() -> void:
 	for i in shops.size():
 		var s: Dictionary = shops[i]
 		if i % 3 == 0:
-			_give_words(_add(s.seat, s.face, _look("m"), "sit-ground-idle"), "seller")
+			_give_words(_add(s.seat, s.face, _look("m"), ["sit-cross", "sit-cross-talk", "sit-ground-idle"][i / 3 % 3]), "seller")
 		elif i % 4 == 1:
 			var p := _add(s.at + Vector3(0, 0, rng.randf_range(-0.8, 0.8)), s.face + PI + rng.randf_range(-0.4, 0.4), _look("f" if rng.randf() < 0.45 else "m"), ["idle-talking", "idle-listening", "idle-a"][i % 3])
 			p.called = ""
@@ -294,6 +300,210 @@ func comp_look(k: Dictionary) -> Dictionary:
 	return _look(k.sex)
 
 
+# --- Rooms --------------------------------------------------------------------
+
+## Folds the street away and builds the room. The street is still there when you come out.
+func go_in(what: String) -> void:
+	if inside != "":
+		return
+	c.close()
+	Guard.doing("a visit to the %s in %s" % ["court" if what == "court" else "sarai", World.data.cities[id].name])
+	outside = {town = town, crowd = crowd, horses = horses, doors = doors, at = me.position, look = look, lamp = Look.lamp, air = Look.air}
+	for n in [town] + crowd + horses:
+		remove_child(n)
+	inside = what
+	crowd = []
+	horses = []
+	doors = []
+	var r := Room.new()
+	r.kind_ = what
+	r.id = id
+	r.land = town.land
+	r.size = town.size
+	r.seed_ = town.seed_
+	var held: String = w.s.cities[id].realm
+	r.tint = Color("8a1f2a").lerp(w.realm_colour(held), 0.35).darkened(0.08)
+	town = r
+	add_child(r)
+	me.position = r.start
+	look = 0.0
+	tilt = -0.06
+	near = null
+	if what == "court":
+		_court_folk()
+	else:
+		_inn_folk()
+	doors.append({at = r.spots.exit.at, called = "The way out", words = "Back to the street", go = go_out})
+	cam.position = me.position + Vector3(0, 2, -1)
+	_camera(1.0)
+	app.sound("deal")
+	asked = true
+
+
+func go_out() -> void:
+	if inside == "":
+		return
+	c.close()
+	for n in [town] + crowd + horses:
+		n.queue_free()
+	inside = ""
+	town = outside.town
+	crowd = outside.crowd
+	horses = outside.horses
+	doors = outside.doors
+	for n in [town] + crowd + horses:
+		add_child(n)
+	for p: Person in crowd:
+		p.resume()
+	me.position = outside.at + Vector3(0, 0, -1.2)
+	look = PI
+	Look.lamp = outside.lamp
+	Look.air = outside.air
+	Look.apply(get_viewport())
+	Look.opened()
+	outside = {}
+	near = null
+	_camera(1.0)
+	app.sound("deal")
+	asked = true
+	Guard.doing("a walk in " + World.data.cities[id].name)
+
+
+## Clothes for somebody who matters. seed_: the same person always wears the same thing.
+func _great_look(p: Dictionary, sex: String, culture: String, kind: String) -> Dictionary:
+	var r := RandomNumberGenerator.new()
+	r.seed = hash(p.id)
+	var l := TownScene.folk(kind, sex, r, true)
+	l.dye = ["8a1f2a", "2a4a6a", "3f6a4a", "c9a04a", "6a2a5a", "e8dcc0", "a8481e", "35566e", "d8c8a0"][r.randi() % 9]
+	l.dye2 = ["d9a441", "e0c080", "b5382c", "f0e8d6"][r.randi() % 4]
+	l.print = 0.9
+	if sex == "m":
+		if p.get("faith", "") == "C" and kind == "firangi":
+			return {body = "m_jama", head = "m6", hat = "hat", dye = "2a2a30", dye2 = "f0e8d6", print = 0.0}
+		if kind not in ["southern", "malabar", "forest"]:
+			l.body = "m_jama"
+		l.hat = Gear.HATS[Gear.HAT_OF.get(culture, "plain")].model
+		if int(p.age) >= 56:
+			l.head = "m4"
+		elif l.head == "m4":
+			l.head = "m1"
+	return l
+
+
+func _court_folk() -> void:
+	var r: Room = town
+	var held: String = w.s.cities[id].realm
+	var culture := w.realm_culture(held)
+	var colour: String = w.realm_colour(held).to_html(false)
+	var kind := land()
+	# Who's at home: lords, best first, then their relatives
+	var lords: Array = World.data.lords.values().filter(func(l): return l.city == id and w.s.lords[l.id].realm == held and w.s.lords[l.id].held == "" and w.s.lords[l.id].party < 0)
+	var rank := {ruler = 0, great = 1, zamindar = 2}
+	lords.sort_custom(func(a, b): return rank[a.rank] + (3 if w.s.lords[a.id].get("retired", false) else 0) < rank[b.rank] + (3 if w.s.lords[b.id].get("retired", false) else 0))
+	var spare: Array = r.stands.duplicate()
+	var seat: Dictionary = r.seats[0]
+	if held != "mine" and not lords.is_empty():
+		var l: Dictionary = lords.pop_front()
+		_key(seat.at, seat.face, l.name, _great_look(l, l.get("sex", "m"), culture, kind), c.lord.bind(l.id, c.close), "sit-cross-talk")
+	elif held == "mine":
+		doors.append({at = Vector3(0, 0, r.half.y - 5.9), called = "Your seat", words = "Sit down and rule", go = c._court.bind(id)})
+	for i in lords.size():
+		if spare.is_empty():
+			break
+		var s: Dictionary = spare.pop_front()
+		_key(s.at, s.face, lords[i].name, _great_look(lords[i], lords[i].get("sex", "m"), culture, kind), c.lord.bind(lords[i].id, c.close), ["idle-a", "idle-foldarms", "idle-listening"][i % 3], true)
+	var kin: Array = World.data.kin.values().filter(func(k): return w.s.kin[k.id].state in ["", "promised"] and w.s.lords[k.house].realm == held and World.data.lords[k.house].city == id and w.s.lords[k.house].held == "")
+	for i in mini(kin.size(), spare.size()):
+		var k: Dictionary = kin[i]
+		var s: Dictionary = spare.pop_back()
+		_key(s.at, s.face, k.name, _great_look(k, k.sex, culture, kind), c.kin.bind(k.id, c.close), ["idle-listening", "idle-a", "idle-talking"][i % 3])
+	# The secretary on the carpet, guards by the throne and the door, and people who want something
+	var clerk := _add(Vector3(-1.7, 0, 6.3), PI - 0.5, _look("m", "jama", true), "sit-cross")
+	_give_words(clerk, "clerk")
+	for q: float in [-1.0, 1.0]:
+		for z: float in [r.half.y - 2.6, -r.half.y + 1.0]:
+			var g := _look("m", "mail")
+			g.dye = colour
+			g.dye2 = colour
+			g.hat = "helmet"
+			_give_words(_add(Vector3(q * (3.1 if z > 0.0 else 2.3), 0, z), PI if z > 0.0 else 0.0, g, "idle-a", true), "guard")
+	for i in mini(spare.size(), 9):
+		var s: Dictionary = spare[i * 2 % spare.size()] if i * 2 < spare.size() else spare[(i * 2 + 1) % spare.size()]
+		var p := _add(s.at, s.face, _look("m", "jama", true), ["idle-listening", "idle-talking", "idle-a", "idle-foldarms"][i % 4], i % 3 == 0)
+		_give_words(p, ["clerk", "soldier", "mulla" if kind in ["mughal", "afghan", "deccani"] else "priest"][i % 3])
+	_give_words(_add(Vector3(0.7, 0, 3.4), 0.05, _look("m"), "idle-subtle"), "farmer")
+	_give_words(_add(Vector3(-0.5, 0, 3.0), 0.1, _look("f"), "idle-listening"), "widow")
+	if held in World.data.realms and World.data.realms[held].capital == id and w.s.own != "" or held == "mine" and CrownPages.realm_at(id) != "":
+		var realm := CrownPages.realm_at(id)
+		_key(Vector3(1.9, 0, 6.2), PI, "The keeper of the throne", _look("m", "jama", true), c._throne if realm == "dara" else CrownPages.throne.bind(c, realm), "idle-a")
+
+
+func _inn_folk() -> void:
+	var r: Room = town
+	var k: Dictionary = r.spots.keeper
+	_key(k.at, k.face, "The innkeeper", _look("m", "kurta"), _inn, "idle-talking")
+	var seats: Array = r.seats.duplicate()
+	var stands: Array = r.stands.duplicate()
+	var here: Array = w.s.comps.keys().filter(func(x): return w.s.comps[x].city == id and w.s.comps[x].state == "")
+	for i in here.size():
+		var d: Dictionary = World.data.comps[here[i]]
+		var s: Dictionary = stands[i / 2] if i % 2 and i / 2 < 3 else seats.pop_at(mini(2 + i, seats.size() - 1))
+		var p := _key(s.at, s.face, d.name, comp_look(d), c.companion.bind(here[i], id), ["sit-cross", "idle-foldarms", "sit-ground-idle", "idle-listening"][i % 4], i % 2 == 1 and float(d.fight) > 45)
+		p.set_meta("comp", here[i])
+	stands = stands.slice(3)
+	var s: Dictionary = seats.pop_back()
+	_key(s.at, s.face, "A man with dice", _look("m", "kurta"), _dice, "sit-cross")
+	s = seats.pop_back()
+	_key(s.at, s.face, "A traveller", _look("m", "jama", true), _traveller, "sit-cross-talk")
+	s = stands.pop_front()
+	_key(s.at, s.face, "Men looking for a master", _look("m", "padded"), c._hire.bind(id), "idle-foldarms", true)
+	_add(s.at + Vector3(0.9, 0, 0.35), s.face + 0.4, _look("m", "kurta"), "idle-listening", true)
+	for i in mini(seats.size(), 8):
+		s = seats[i]
+		_give_words(_add(s.at, s.face, _look("f" if i % 5 == 3 else "m"), ["sit-cross", "sit-ground-idle", "sit-cross-talk", "sit-cross"][i % 4]), ["porter", "soldier", "clerk", "widow", "drunk", "farmer", "singer", "porter"][i])
+	var at: Vector3 = r.spots.music.at
+	_add(at + Vector3(0.7, 0, 0.4), PI, _look("m"), "drumming")
+	_give_words(_add(at + Vector3(-0.9, 0, 0.3), PI - 0.3, _look("m"), "sit-ground-idle"), "singer")
+	_give_words(_add(at + Vector3(-0.1, 0, -0.9), PI, _look("f"), "dance-reach-hip"), "singer")
+	_add(Vector3(-3.3, 0, r.half.y - 1.75), 0.0, _look("m"), "idle-talking")       # the cook
+
+
+## Dice for money. The house odds are on the button.
+func _dice() -> void:
+	var day := int(w.s.day)
+	var d: Dictionary = w.s.get_or_add("dice", {day = -1, n = 0})
+	if d.day != day:
+		d.day = day
+		d.n = 0
+	var box := c._page("A man with dice", null, "He's got three fingers on one hand, and he throws with that one. \"Two dice each, high total takes the money. Ties are mine, because it's my mat.\"")
+	c._note(box, "You'd win 44 times in 100. You have %d rupees." % w.s.money)
+	for stake: int in [20, 100, 400]:
+		c._act(box, "Play for %d rupees" % stake, func():
+			d.n += 1
+			var a := [w.rng.randi_range(1, 6), w.rng.randi_range(1, 6)]
+			var b := [w.rng.randi_range(1, 6), w.rng.randi_range(1, 6)]
+			var won: bool = a[0] + a[1] > b[0] + b[1]
+			w.s.money += stake if won else -stake
+			app.sound("cash" if won else "bad")
+			c._tell("You throw %d and %d. He throws %d and %d." % [a[0], a[1], b[0], b[1]], null, ("You're %d rupees up. He looks at his own dice as though they'd been introduced to him under a false name." if won else "You're %d rupees down. \"Somebody has to be,\" he says kindly.") % stake, _dice), "He's had enough of you for today" if d.n >= 6 else "", w.s.money >= stake and d.n < 6)
+	c._act(box, "Leave it", c.close)
+
+
+func _traveller() -> void:
+	var box := c._page("A traveller", null, "\"I've come a long way to sit on this floor,\" the traveller says, moving over to make room.")
+	c._note(box, w.rumour(id))
+	var news: Array = w.s.realms.keys().filter(func(r): return w.s.realms[r].alive)
+	var a: String = news[absi(hash(int(w.s.day / 3.0)) + hash(id)) % news.size()]
+	var foes: Array = news.filter(func(o): return o != a and w.at_war(a, o)).map(func(o): return w.realm_name(o))
+	c._note(box, "%s is %s." % [World.cap(w.realm_name(a)), "at war with " + ", ".join(foes) if not foes.is_empty() else "at peace, for now"])
+	c._act(box, "Where can I find people worth hiring?", func():
+		var free: Array = w.s.comps.keys().filter(func(x): return w.s.comps[x].state == "" and w.s.comps[x].city != id)
+		free.sort_custom(func(x, y): return World.data.cities[w.s.comps[x].city].at.distance_to(w.s.pos) < World.data.cities[w.s.comps[y].city].at.distance_to(w.s.pos))
+		var said: Array = free.slice(0, 3).map(func(x): return "%s, %s, was in %s." % [World.data.comps[x].name, World.data.comps[x].job.to_lower(), World.data.cities[w.s.comps[x].city].name])
+		c._tell("A traveller", null, "\n".join(said) if not said.is_empty() else "\"You've got all the good ones already.\"", _traveller))
+	c._act(box, "Safe roads to you", c.close)
+
+
 # --- Small talk ----------------------------------------------------------------
 
 func _inn() -> void:
@@ -305,8 +515,17 @@ func _inn() -> void:
 		c._digest_quiet()
 		w.s.hp = w.full_hp()
 		c.close())
+	var men: int = w.men()
+	var cost := 10 + men * 2
+	var fed: bool = w.s.get("feast", -9) >= int(w.s.day) - 3
+	c._act(box, "Buy supper for all your men (%d rupees)" % cost, func():
+		w.s.money -= cost
+		w.s.feast = int(w.s.day)
+		w.s.spirits = minf(100.0, w.s.spirits + 8.0)
+		app.sound("cash")
+		c._tell("The sarai", c._scene("caravanserai", 260), "%d men, two cauldrons and one song, which has forty verses. They'll complain about the road tomorrow, and mean it less." % maxi(men, 1), c.close), "Raises their spirits. Once every four days" if not fed else "They've only just eaten here", w.s.money >= cost and not fed)
 	c._act(box, "Who's in town?", c._people.bind(id))
-	c._act(box, "Back to the street", c.close)
+	c._act(box, "Thank you", c.close)
 
 
 func _gate_talk() -> void:
@@ -341,10 +560,16 @@ func _unhandled_input(e: InputEvent) -> void:
 			KEY_E, KEY_ENTER:
 				if near:
 					speak(near)
+				elif not door.is_empty():
+					app.click()
+					door.go.call()
 			KEY_TAB:
 				c._city_menu(id) if town.is_city else c.village_menu(id)
 			KEY_L:
-				c._go_out()
+				if inside != "":
+					go_out()
+				else:
+					c._go_out()
 
 
 ## What this passer-by has to say. Nobody says the same thing twice in one visit.
@@ -396,6 +621,7 @@ func _process(dt: float) -> void:
 		asked = true
 	elif asked:
 		asked = false
+		_tidy()
 		grab()
 	var wish := Vector2.ZERO
 	if not stop:
@@ -421,10 +647,23 @@ func _process(dt: float) -> void:
 		d = p.position.distance_to(me.position)
 		if d < 0.62 and d > 0.01 and p.position.y < 0.3:
 			me.position += (me.position - p.position).normalized() * (0.62 - d)
+	door = {}
+	if near == null:
+		for d in doors:
+			if (d.at as Vector3).distance_to(me.position) < 2.6:
+				door = d
 	for h in horses:
 		h.sync(dt)
 	_camera(dt)
 	hud.queue_redraw()
+
+
+## People who've joined you don't go on sitting there.
+func _tidy() -> void:
+	for p in crowd.duplicate():
+		if p.has_meta("comp") and w.s.comps[p.get_meta("comp")].state != "":
+			crowd.erase(p)
+			p.queue_free()
 
 
 func walk(wish: Vector2, run: bool, dt: float) -> void:
@@ -459,6 +698,8 @@ func _camera(dt: float) -> void:
 	at.y = maxf(at.y, 0.25)
 	at = head.lerp(at, town.clear_way(head, at))
 	cam.position = cam.position.lerp(at, 1.0 - exp(-dt * 18.0))
+	if inside != "":
+		cam.position = (town as Room).round_pillars(cam.position)
 	cam.look_at(cam.position + ahead)
 	me.visible = cam.position.distance_to(head) > 0.7
 
@@ -494,7 +735,13 @@ func _draw_hud() -> void:
 			continue
 		names.append(Vector3(q.x, q.y, half))
 		line.call(q - Vector2(160, 0), p.called, 17 if on else 14, Color(0.98, 0.80, 0.38) if on else Color(1, 0.95, 0.85, 0.8), 320.0)
+	for d in doors:
+		var at: Vector3 = d.at + Vector3(0, 2.3, 0)
+		if (d.at as Vector3).distance_to(me.position) < 16.0 and not cam.is_position_behind(at):
+			line.call(cam.unproject_position(at) - Vector2(160, 0), d.called, 17 if d == door else 14, Color(0.98, 0.80, 0.38) if d == door else Color(0.80, 0.90, 1.0, 0.85), 320.0)
+	if near == null and not door.is_empty():
+		line.call(Vector2(0, s.y * 0.80), "E   %s" % door.words, 21, Color(1, 0.95, 0.85), s.x)
 	if near:
 		var who: String = near.get_meta("kind", "")
-		line.call(Vector2(0, s.y * 0.80), "E   Talk to %s" % (KINDS[who] if who != "" else near.called[0].to_lower() + near.called.substr(1) if near.called.begins_with("The ") or near.called.begins_with("A ") or near.called.begins_with("Young") else near.called.split(",")[0]), 21, Color(1, 0.95, 0.85), s.x)
-	line.call(Vector2(24, s.y - 24), "WASD walk    Shift run    E talk    Tab everything in one list    L leave    Esc pause", 14, Color(1, 0.95, 0.85, 0.85))
+		line.call(Vector2(0, s.y * 0.80), "E   Talk to %s" % (KINDS[who] if who != "" else near.called[0].to_lower() + near.called.substr(1) if near.called.begins_with("The ") or near.called.begins_with("A ") or near.called.begins_with("Young") or near.called.begins_with("Men ") else near.called.split(",")[0]), 21, Color(1, 0.95, 0.85), s.x)
+	line.call(Vector2(24, s.y - 24), "WASD walk    Shift run    E talk    Tab everything in one list    %s    Esc pause" % ("L back outside" if inside != "" else "L leave"), 14, Color(1, 0.95, 0.85, 0.85))

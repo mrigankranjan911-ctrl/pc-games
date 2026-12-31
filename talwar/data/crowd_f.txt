@@ -27,3 +27,5 @@ chop-wood|1588|39|1.6250
 greeting|1628|118|4.9167
 kneel|1747|70|2.9167
 idle-shield|1818|59|2.4583
+sit-cross|1878|61|2.5417
+sit-cross-talk|1940|87|3.6250

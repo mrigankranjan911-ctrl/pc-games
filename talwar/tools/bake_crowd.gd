@@ -4,7 +4,8 @@ extends SceneTree
 ## A row is a moment (24 a second); each bone takes three pixels, the rows of its matrix. The .txt says where each clip begins.
 
 const FPS := 24.0
-const CLIPS := ["idle-a", "idle-foldarms", "idle-talking", "idle-subtle", "idle-listening", "sit-ground-idle", "sitting-talking", "walk-relaxed", "walk-female", "walk-formal", "walk-carry", "walk-large", "hammering", "fixing-kneeling", "pray", "farm-harvest", "farm-watering", "farm-plantseed", "drumming", "singing", "dance-reach-hip", "dance-simple", "shovel-dig", "sleeping", "chop-wood", "greeting", "kneel", "idle-shield"]
+const CLIPS := ["idle-a", "idle-foldarms", "idle-talking", "idle-subtle", "idle-listening", "sit-ground-idle", "sitting-talking", "walk-relaxed", "walk-female", "walk-formal", "walk-carry", "walk-large", "hammering", "fixing-kneeling", "pray", "farm-harvest", "farm-watering", "farm-plantseed", "drumming", "singing", "dance-reach-hip", "dance-simple", "shovel-dig", "sleeping", "chop-wood", "greeting", "kneel", "idle-shield", "sit-cross", "sit-cross-talk"]
+const FROM := {"sit-cross": "idle-subtle", "sit-cross-talk": "idle-talking"}      ## legs folded under, made from people standing
 
 func _init() -> void:
 	await process_frame
@@ -27,7 +28,8 @@ func _init() -> void:
 		var rows: Array = []
 		var text := ""
 		for key: String in CLIPS:
-			var a := Clips.one("res://assets/anims/%s.glb" % key, key, path, "pelvis")
+			var file: String = FROM.get(key, key)
+			var a := Clips.one("res://assets/anims/%s.glb" % file, file, path, "pelvis")
 			lib.add_animation(key, a)
 		ap.add_animation_library("", lib)
 		for key: String in CLIPS:
@@ -38,6 +40,8 @@ func _init() -> void:
 				sk.reset_bone_poses()
 				ap.play(key)
 				ap.seek(a.length * (f % n if a.loop_mode == Animation.LOOP_LINEAR else mini(f, n - 1)) / n, true)
+				if FROM.has(key):
+					_fold(sk, key == "sit-cross-talk")
 				var row := PackedFloat32Array()
 				for i in bones.size():
 					var t: Transform3D = sk.get_bone_global_pose(bones[i]) * skin.get_bind_pose(i)
@@ -56,3 +60,52 @@ func _init() -> void:
 		body.queue_free()
 		await process_frame
 	quit()
+
+
+## Turns a bone so that it points along dir, with its back (what's behind you when you stand) towards back.
+func _aim(sk: Skeleton3D, bone: String, child: String, dir: Vector3, back := Vector3.ZERO) -> void:
+	var b := sk.find_bone(bone)
+	var g := sk.get_bone_global_pose(b)
+	var c := sk.get_bone_global_pose(sk.find_bone(child)).origin
+	dir = dir.normalized()
+	if back == Vector3.ZERO:
+		g.basis = Basis(Quaternion((c - g.origin).normalized(), dir)) * g.basis
+	else:
+		var r := sk.get_bone_global_rest(b)
+		var d0 := (sk.get_bone_global_rest(sk.find_bone(child)).origin - r.origin).normalized()
+		var frame := func(d: Vector3, k: Vector3) -> Basis:
+			var z := (k - d * k.dot(d)).normalized()
+			return Basis(d.cross(z), d, z)
+		g.basis = (frame.call(dir, back) as Basis) * (frame.call(d0, Vector3(0, 0, -1)) as Basis).inverse() * r.basis
+	sk.set_bone_global_pose(b, g)
+
+
+func _fold(sk: Skeleton3D, talking: bool) -> void:
+	var p := sk.find_bone("pelvis")
+	var at := sk.get_bone_global_pose(p)
+	at.origin = Vector3(0, 0.15, at.origin.z)
+	sk.set_bone_global_pose(p, at)
+	for q: Array in [["_l", 1.0, 0.40], ["_r", -1.0, 0.24]]:
+		var s: String = q[0]
+		var hip := sk.get_bone_global_pose(sk.find_bone("thigh" + s)).origin
+		var thigh := Vector3(q[1] * 0.76, 0.0, 0.64).normalized()
+		var knee := hip + thigh * 0.43
+		var shin := (Vector3(q[1] * -0.10, 0.07, q[2]) - knee).normalized()
+		_aim(sk, "thigh" + s, "calf" + s, thigh, shin)
+		_aim(sk, "calf" + s, "foot" + s, shin, -thigh)
+		if talking and q[1] < 0.0:
+			continue
+		var sh := sk.get_bone_global_pose(sk.find_bone("upperarm" + s)).origin
+		var el := sk.get_bone_global_pose(sk.find_bone("lowerarm" + s)).origin
+		var ha := sk.get_bone_global_pose(sk.find_bone("hand" + s)).origin
+		var a := sh.distance_to(el)
+		var b := el.distance_to(ha)
+		var to := knee + Vector3(q[1] * -0.04, 0.13, 0.0)
+		var d := clampf(sh.distance_to(to), 0.1, (a + b) * 0.995)
+		var n := (to - sh).normalized()
+		var x := (a * a - b * b + d * d) / (2.0 * d)
+		var out := Vector3(q[1], -0.3, -0.5)
+		out = (out - n * out.dot(n)).normalized()
+		var elbow := sh + n * x + out * sqrt(maxf(a * a - x * x, 0.0))
+		_aim(sk, "upperarm" + s, "lowerarm" + s, elbow - sh)
+		_aim(sk, "lowerarm" + s, "hand" + s, to - elbow)

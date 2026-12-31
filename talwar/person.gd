@@ -98,6 +98,13 @@ func start(c := "") -> void:
 	player.seek(randf() * player.current_animation_length)
 
 
+## Back in the street after it was folded away.
+func resume() -> void:
+	if not bits.is_empty():
+		var c := clip
+		_do(c, rate, true)
+
+
 ## One step of a day in town. me: where the player is.
 func live(dt: float, me: Vector3) -> void:
 	var away := position.distance_squared_to(me)
