@@ -1339,3 +1339,218 @@
 > [tease] Is the board a gift? | It is a table. You may call it a gift if you keep using it. | love 4
 > [kind] Sit by me while the tea cools. | He sits and tells you how the shop roof will sound in rain. At the flap he says, "I want to hear it with you." | love 5
 > [leave] Keep the tools nearby. | He nods and leaves the cup on the board. In the morning he has already packed the tools. | love 3
+@ bakhtawar stranger
+: I arrange introductions. If I introduce you to a merchant, you will pay the merchant. If I introduce you to a friend, do not ask for the commission.
+> [trade] What is the fee? | For business, we agree first. For friendship, there is no fee. | like 6
+> [honest] I will not mix the two. | Good. Most trouble begins when someone pretends they are the same. | like 5
+> [tease] Can you introduce me to a rich patron? | I can. I cannot promise the patron likes you. | like 4
+
+@ bakhtawar road1
+: The letter says "come at once." It does not say why. The messenger says the sender was in a hurry.
+> [learned] Ask the messenger what he saw. | He saw a sealed room and a very calm cook. That is not enough to know. | like 5
+> [honest] Go and read the letter yourself. | I will. A message is only useful if you know who wrote it. | like 6
+> [tease] Perhaps it is about tea. | Then we should go quickly. Tea should not be kept waiting. | like 4
+
+@ bakhtawar road2
+: I wear a clean coat to every meeting. People tell the truth more freely when they think someone important is listening.
+> [tease] Is that why you look expensive? | I look careful. Expensive is what people decide after. | like 4
+> [honest] Do you ever dress plainly? | Yes. When I need people to notice the account, not the coat. | like 6
+> [coin] Can I borrow it? | No. It has a pocket with a hole. You would lose the coin. | like 3
+
+@ bakhtawar trouble
+: A friend owes money to a merchant who is also my client. Both have asked me to speak first.
+> [honest] Tell them you will not choose for them. | I will. Then I will ask each to say the terms in the same room. | like 6, deed justice 1
+> [trade] Charge both for mediation. | I could. I will not charge the debtor for asking for time. | like 4
+> [kind] Pay the debt yourself. | No. It would make my friend a debtor to me and the merchant a rival. | like 5
+
+@ bakhtawar secret needs like 40
+: I once returned a commission after I learned the buyer had been cheated. The seller asked whether I was still a broker.
+> [honest] What did you say? | I said I was a broker who could still sleep. The seller laughed and kept the contract. | like 7, learn secret
+> [kind] You gave up your fee. | I gave up a fee I did not earn. There is a difference. | like 6, learn secret
+> [tease] Did you get a better one later? | Yes. The buyer came back because the next bargain was fair. | like 4
+
+@ bakhtawar quarrel
+: Mirza Rustam says I charge for ink. I say he charges for a line that does not end.
+> [tease] Which costs more? | The line. Ink can be counted. | like 4
+> [honest] You both charge for work. | Yes. We both dislike admitting it when the other is right. | like 5
+> [learned] Let him read the accounts. | He did. He asked me to reduce one fee and raise another. | like 6
+
+@ bakhtawar parting
+: You asked me to introduce you to a friend and then demanded a commission when he refused. I am leaving before you call it a bargain.
+> [honest] I crossed the line. | Yes. I will not carry that introduction for you again. | like 2
+> [kind] Keep the account book. | I will. I have written the fee down and the reason beside it. | like 4
+> [leave] I will make it right. | Make it right with him. I am not the one who refused you. | like 3
+
+@ bakhtawar love1
+: I kept the seat beside me open at the meeting. No one else noticed. You did.
+> [honest] I wanted to sit with you. | I know. I am glad you did not ask the others to move. | love 5
+> [tease] Was it a costly seat? | Only in the sense that I was expected to fill it with a client. | love 4
+> [kind] I like being invited quietly. | Then I will do it again when I can. | love 6
+
+@ bakhtawar love2 needs love 24
+: If we marry, my accounts will still belong to me. I do not want our affection used as a reason to take my work.
+> [honest] Your accounts remain yours. | Good. I want a partner, not a purchaser. | love 6
+> [kind] We can make a shared household book. | Yes, for shared costs. The business book stays in my hand. | love 5
+> [coin] I will make you an offer. | You may. I will still decide whether to accept it. | love 4
+
+@ bakhtawar love3 needs love 42
+: I say yes, if we agree on our own terms and neither family calls the marriage a transaction.
+> [honest] Yes. We will write the terms together. | She takes your hand. "Then we will both read the page before signing." | love 7
+> [kind] I will speak to both families. | Speak with me, not for me. I will answer for myself. | love 5
+> [hard] I want to manage your business. | Then I say no. I am not offering it with my hand. | love -3
+
+@ bakhtawar camp needs love 50
+: She sets her account book under her pillow and closes the lantern shutter.
+> [kind] Put the book away and rest. | She does, then sits beside you. At the flap she says, "Tomorrow we can talk without clients." | love 5
+> [tease] Is the book safer than I am? | The book has fewer opinions. She smiles and keeps it close. | love 4
+> [leave] I will take the outer watch. | She nods and offers the lantern. In the morning the book is still under her pillow. | love 3
+
+@ clerk stranger
+: Govind. I can write the number, but I want to know who will read it before I put it on the page.
+> [learned] Why does the reader matter? | A number without a reader becomes a rumour. | like 6
+> [honest] Write it for the people who paid. | Good. They should be able to see the total. | like 5
+> [tease] Can you write my name? | I can. I will ask you how it is spelled first. | like 4
+
+@ clerk road1
+: This receipt says the tax was paid yesterday. The collector says he has never seen the paper.
+> [justice] Keep the receipt and ask the village headman. | I will. If he saw the payment, his name goes beside mine. | like 6
+> [hard] Tell the collector to search his own books. | I will. He may have filed it under the wrong district. | like 5
+> [coin] Pay again to end it. | No. If the first payment was real, we should not charge the village twice. | like 4
+
+@ clerk road2
+: The ink froze in the bottle last night. I have been copying with charcoal, and my sums look very dramatic.
+> [tease] Does charcoal add interest? | It does. The numbers look larger than they are. | like 4
+> [learned] Can you still keep the account? | Yes. The strokes are rough, but the columns line up. | like 6
+> [kind] I will warm the ink by the fire. | Thank you. I will write the totals after it flows. | like 5
+
+@ clerk trouble
+: A village receipt is missing from the record room. The official says there was no payment. I remember copying it.
+> [honest] Write what you remember and mark it as memory. | I will. Then the headman can add his account beside mine. | like 6, deed justice 1
+> [hard] Accuse the official now. | No. I can prove the receipt existed; I cannot prove who took it. | like 5
+> [coin] Offer to pay the tax again. | I will not. That would make the missing record convenient for the office. | like 4
+
+@ clerk secret needs like 40
+: I kept a duplicate of a village receipt after an official said the original never existed. The village was charged again.
+> [honest] You kept proof. | I kept a copy. The headman still had to argue for the money. | like 7, learn secret
+> [kind] Did the village get its money back? | Yes, after a clerk from another district recognised my hand. | like 6, learn secret
+> [hard] You broke the record rules. | I did. The rule was being used to erase a payment. | like 5
+
+@ clerk quarrel
+: Itibar says I count too slowly. I say he counts people before he counts the coins.
+> [tease] Who is right? | We are both right when the account is finished. | like 5
+> [honest] Does he count fairly? | Yes. He does not always wait for the answer. | like 6
+> [learned] Ask him to teach you. | He has. He says I should keep my hand from shaking. | like 4
+
+@ clerk parting
+: You asked me to erase a payment from the ledger. I will not write my name beside that blank.
+> [honest] I was wrong to ask. | Yes. I am leaving before the request comes with a seal. | like 2
+> [kind] Take the duplicate book. | I will. The villages may need to show what they paid. | like 5
+> [leave] I will not stop you. | Good. I would not want that written down either. | like 3
+
+@ saint stranger
+: Haridas Baba. I have walked between shrines and markets. I can tell where supper is by the number of people looking at the door.
+> [kind] There is room by our fire. | Then I will sit after the cook eats. I do not want the first bowl. | like 6
+> [tease] Can you smell the stew? | I can smell the pot. The stew is still a question. | like 4
+> [honest] Where are you going? | Toward the river before the monsoon. The road is clearer when it rains. | like 5
+
+@ saint road1
+: The inn has one mat left. The family beside the door has a child with fever.
+> [kind] Give them the mat. | I will sleep on the ground. I have done it before. | like 6
+> [trade] Pay for another mat. | The keeper has one in storage. It costs more after dusk. | like 5, money -5
+> [hard] Keep the mat. | I will. The family can sit by the fire; the child needs warmth. | like 3
+
+@ saint road2
+: A man asked me for advice, then argued with every answer. He is now walking beside me.
+> [tease] Did he find his answer? | He found the road. The answer may catch up. | like 4
+> [honest] Did you keep listening? | I did. He was not ready to hear himself. | like 6
+> [kind] Let him walk with us. | He may. I will ask whether he has eaten before asking why. | like 5
+
+@ saint trouble
+: A family has lost its way after dark. The road forks, and neither path leads straight to the river.
+> [kind] Walk them to the nearest village. | I will. It is farther than my own road, but they have a child. | like 6, wait 1
+> [learned] Ask a local herder for directions. | I will. The herder knows which path floods at night. | like 5
+> [hard] Leave them with a lantern. | I will leave the lantern and ask the next traveller to check. | like 3, goods oil -1
+
+@ saint secret needs like 40
+: I stayed all night with a family during a fever and left before they could thank me. I was afraid they would ask me to stay.
+> [kind] You were afraid of being needed. | I was. I am old enough to know I cannot be every family's answer. | like 7, learn secret
+> [honest] You should have let them thank you. | Perhaps. I wanted to leave before the morning made it harder. | like 6, learn secret
+> [tease] Did you take breakfast? | I did. The cook left it by the door and did not ask questions. | like 4
+
+@ saint quarrel
+: Tewabech says I give too much advice. I say she asks too many questions.
+> [tease] Which of you is right? | She is. I am old enough to admit it before lunch. | like 6
+> [honest] Do you ask before advising now? | I try. Sometimes the words arrive before the question. | like 5
+> [kind] Let her ask you one more. | She will. I will listen without answering at once. | like 4
+
+@ saint parting
+: You mocked a family asking for shelter. I am going back to the road. I will not sit where a hungry person is treated as a joke.
+> [honest] I spoke cruelly. | You did. Say that to the family, not only to me. | like 2
+> [kind] Take the last food. | I will take enough for the road and leave the rest at the door. | like 5
+> [leave] I will not hold you here. | Good. I was not asking to be held. | like 3
+
+@ sukhlal stranger
+: Sukhlal. I repair saddles, keep a list of unpaid jobs and charge for the time it takes you to argue about the bill.
+> [trade] Show me the account. | I will. The number is the same before and after the argument. | like 6
+> [tease] Does the argument improve the saddle? | No. It improves my patience, which is already a full price. | like 4
+> [honest] What if I cannot pay today? | Tell me before I start. I can wait; I cannot guess. | like 5
+
+@ sukhlal road1
+: The saddle strap is fraying. Your horse will notice it before you do.
+> [learned] Show me where it is weak. | Here. If the leather bends white, it has started to split. | like 6
+> [trade] Replace the whole saddle. | No need. A good strap will last through the next road. | like 5
+> [hard] It held yesterday. | Yesterday is not a repair method. | like 4
+
+@ sukhlal road2
+: I repaired a saddle for a captain who has not paid. The horse came back to ask after him.
+> [tease] Did the horse pay? | It brought a carrot. I accepted the carrot and kept the account open. | like 4
+> [honest] Will the captain pay? | He will. His horse has a better memory than he does. | like 6
+> [kind] I can cover the bill. | Pay me when you have it. The horse is not in debt. | like 5
+
+@ sukhlal trouble
+: A rider wants a cheap strap for a long march. The leather is old and the road is rough.
+> [honest] Tell him it will not hold. | I will. I can make a stronger one, but he will need to wait. | like 6, wait 1
+> [trade] Charge the cheaper price and mark it as risk. | I can. He will know what he is buying, and I will keep a copy. | like 5
+> [hard] Sell it as it is. | No. I will not let him ride out with a strap I know will fail. | like 4
+
+@ sukhlal secret needs like 40
+: I replaced a poor strap for free after a rider's horse stumbled. The rider never knew it had been my work.
+> [kind] You kept the horse safe. | I kept the horse safe. The rider had enough to worry about. | like 7, learn secret
+> [honest] Why not tell him? | He would have paid me. I did not want his thanks to become a debt. | like 6, learn secret
+> [tease] Did the horse thank you? | It stood still while I worked. That was enough. | like 4
+
+@ sukhlal quarrel
+: Ilyas wants me to repair a cart before he knows who owns it. I told him a cart has a name on the axle.
+> [tease] Did it? | No. I was hoping to make him look at the axle. | like 4
+> [honest] Should you repair it anyway? | If the grain is in danger, yes. If it is only a dispute, no. | like 6
+> [trade] Ask the owner for payment. | I will. He can pay when the cart reaches the road. | like 5
+
+@ sukhlal parting
+: You used my work and left the bill unpaid. I am taking the account to the next market and closing this one.
+> [honest] I should pay what I owe. | Yes. I will wait until sundown. After that, I sell the debt to your enemy. | like 2
+> [kind] Take the spare strap. | I will. It is better leather than the one you left on the horse. | like 5
+> [leave] I will not argue. | Good. An argument is not a payment. | like 4
+
+@ sukhlal love1
+: I put a small stool by the workshop so you could sit while I finished the repair.
+> [tease] Is it sturdy? | I built it for a customer who never returned. It has held up better than the account. | love 4
+> [kind] You thought I might stay. | I did. I made room before I asked. | love 5
+> [honest] I like being here. | Then I will finish the saddle slowly. | love 6
+
+@ sukhlal love2 needs love 24
+: I want a home with a workshop at the back and a door we both have keys to.
+> [honest] I can live with that. | Good. I will put your key on the hook and my tools in the back. | love 6
+> [kind] I will help build the workshop. | Help if you want. I will not make you prove your care by carrying timber. | love 5
+> [tease] Can I be your apprentice? | If you can sweep the floor without losing the nails. | love 4
+
+@ sukhlal love3 needs love 42
+: I say yes. I want to share a home and keep my work. If a customer comes late, I may have to finish the strap first.
+> [honest] Yes. I will save you a place at supper. | He smiles. "Then I will leave the last repair for after supper." | love 7
+> [kind] We can set working hours together. | We can. The horses do not keep hours, but we can try. | love 5
+> [hard] I want you to stop working. | Then I say no. My work is not something I am willing to give up. | love -3
+
+@ sukhlal camp needs love 50
+: He brings a small piece of leather and lets you choose its colour.
+> [kind] Make it into a key ring. | He cuts it and punches a hole. At the flap he says, "Now we both have a key." | love 5
+> [tease] Can it hold a horse? | No. It can hold a promise, if you do not leave it in the rain. | love 4
+> [leave] Keep it for the next repair. | He nods and puts the leather away. In the morning he leaves a small strip beside your cup. | love 3
