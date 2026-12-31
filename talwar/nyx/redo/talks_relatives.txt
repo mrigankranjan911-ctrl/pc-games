@@ -1447,3 +1447,149 @@
 > [honest] I will stand with you. | Good. Let him tell me what he thinks, then I will tell him what I think. | love 6
 > [kind] I can ask what they want. | Please don't. I want to hear it in the room, not through another letter. | love 5
 > [leave] We can stop if it hurts your family. | I know. I want to go home first and decide with the facts in front of me. | love 4
+
+@ lalitha stranger
+: The book comes back on Tuesday. You may borrow it until then, if you promise not to dog-ear the page.
+> [honest] I will keep it clean. | Good. Tell me what you read when you return it. I ask everyone. | like 5
+> [tease] Can I keep it until Wednesday? | You can. I will ask about the missing day and the dog-ear. | like 4
+> [boast] I read faster than anyone. | Speed is not the same thing as understanding. There is a question at the end. | like 3
+
+@ lalitha court1
+: I lent the clerk a history of the Hoysala kings. He returned it with a bookmark in the wrong century.
+> [tease] Was it a good century? | It was a very bad bookmark. The history is not pleased. | like 4
+> [honest] Did he finish the book? | He says yes. I will ask him who built the temple on page forty. | like 5
+> [kind] I'll help him find the page. | Help him find the answer, not the page. He needs practice looking. | like 6
+
+@ lalitha court2 needs love 20
+: I put a reading shelf near the window. The youngest page has already hidden a sweet inside a grammar book.
+> [tease] Did he learn grammar? | He learned that I check the books. The sweet is still there. | love 4
+> [kind] Let him keep it. | I will, if he tells me which word he has learned today. | love 5
+> [honest] A book can hold both. | Precisely. He has become less afraid of the shelf. | love 6
+
+@ lalitha family
+: My uncle wants a marriage that keeps our library in the family. I want a roof that does not leak on the books.
+> [honest] We can repair the roof first. | Bring the mason and the catalogue. The books move before the tiles come off. | like 6
+> [coin] I will fund a new library. | Repair this one. A new building is a fine way to avoid the problem we have. | like 4
+> [kind] What would you choose? | A dry room with a table and enough light to read after sunset. | like 5
+
+@ lalitha secret needs love 40
+: I lend books to people who cannot pay. I keep a second list so my uncle does not charge them later.
+> [kind] That is generous. | It is also practical. They return the books more often when no one shames them. | like 7, learn secret
+> [honest] You can trust me with the list. | I can. It is names and dates, not a weapon. Keep it private. | like 6, learn secret
+> [hard] They should pay something. | They do. They bring back the book and tell me what they learned. | like 3
+
+@ lalitha answer needs love 55
+: I would marry you if the library remains mine to manage and our home has a table where anyone may read.
+> [honest] Yes. You keep the library and the table. | Then yes. I will marry you and make sure the roof is finished before the rains. | love 7
+> [kind] Let us wait for the roof to be fixed. | I will. I want to see whether you help with the work or only the promise. | love 5
+> [hard] Books can be sent to the palace. | Then no. My library is for the people who use it, not a shelf for your name. | love -5
+
+@ lalitha married needs love 60
+: The roof is mended. I put the last volume back on the shelf and found a dry patch of sunlight for us.
+> [tease] Is there a test? | Only this: tell me what you think the book is about. | love 4
+> [kind] I will read beside you. | Good. I have set out two cups, and the page is already open. | love 6
+> [honest] You made the room feel like home. | It was home before. Now it is a place I can share without guarding every shelf. | love 7
+
+@ lalitha lover needs love 60
+: My uncle says the library is no longer mine if I live with you. I want to tell him the keys stay in my hand.
+> [honest] Tell him plainly; I'll listen. | I will. Please do not turn it into a quarrel about your rank. | love 6
+> [kind] I can protect the library. | I do not need a guard. I need the keys returned to me after he visits. | love 5
+> [leave] We can stop if it costs too much. | I know. Today I want to keep the keys and stay with you. | love 4
+
+
+@ piari stranger
+: The boat is my house. If you want a chair, sit on the crate. It has survived two floods and one tax man.
+> [tease] Is the crate stronger than the tax man? | It is quieter. That is why I keep it. | like 4
+> [honest] How do you pay the tax? | When the water allows me to meet the collector. The house does not sit still for him. | like 5
+> [coin] I can clear what you owe. | Then I would owe you instead. I prefer debts with a date and a river mark. | like 3
+
+@ piari court1
+: The collector came to the bank and could not find my house. He has now asked the ferry man where I live.
+> [tease] Did the ferry man tell him? | He gave directions. The river changed them before the collector arrived. | like 4
+> [honest] You are behind on tax. | Two years. I have the account and I will pay when he brings the correct measure. | like 5
+> [hard] Move onto the bank. | Then it would not be my house. It would be an office for a collector. | like 2
+
+@ piari court2 needs love 20
+: I found a dry patch of deck for the rice basket. It is smaller than my hand and better placed than the governor's store room.
+> [tease] The governor has poor shelves. | He has many shelves and not enough sense to keep them dry. | love 4
+> [kind] I'll move the basket. | Hold the rope while I do it. The boat is drifting and the rice is innocent. | love 5
+> [honest] You know how to save what matters. | I have had practice. Water is patient, but it is not kind. | love 6
+
+@ piari family
+: My family wants a safe bank and a regular tax account. I want my boat left where the river leaves it and a collector who can count.
+> [honest] We can meet the collector together. | Yes. Bring the measure, the account, and no soldiers. I can speak for my own house. | like 6
+> [coin] I will buy you land. | I live on water. Land is not safety just because it stays still. | like 3
+> [kind] What does the family need? | Grain money before flood season and a fair account of what the boat can carry. | like 5
+
+@ piari secret needs love 40
+: I keep two tax books. One for the collector and one for the river. The river's book has never once been wrong.
+> [tease] Does it collect interest? | Only in silt. It is a terrible lender. | like 4
+> [honest] What does the second one show? | Which bank moved, who lost a field, and what I cannot pay yet. | like 6, learn secret
+> [kind] I will keep it safe. | Keep the account safe, not the paper. It is the facts that matter. | like 7, learn secret
+
+@ piari answer needs love 55
+: I would marry you if I can keep my boat as home and decide when the river has made it safe to travel.
+> [honest] Yes. The boat and its routes stay yours. | Then yes. I will marry you and learn to read the water before asking where we go. | love 7
+> [kind] Take the next flood season to decide. | I will. The water will answer some questions, and I will answer the rest. | love 5
+> [hard] A wife needs a fixed home. | Then no. My home moves, and I will not apologize for it. | love -5
+
+@ piari married needs love 60
+: The boat is tied for the night. I have checked the ropes twice and left one loose enough for the rising water.
+> [tease] Can the water come in? | It can. It is a poor guest and never knocks. | love 4
+> [kind] I'll watch the rope with you. | Stay near the lamp. I know this river; I like company while it changes its mind. | love 6
+> [honest] I trust your reading of it. | Good. Tomorrow I will show you the bank that moved while we were sleeping. | love 7
+
+@ piari lover needs love 60
+: My tax is late again. I am not asking you to pay it. I want someone to come with me when I show the collector the new bank.
+> [honest] I'll come and let you lead. | Good. I will explain the measure; you can help him keep the page dry. | love 6
+> [kind] I can speak to the collector. | Let me speak first. If he ignores me, then I may ask you to help. | love 5
+> [leave] We can end this before the debt grows. | We can. Today I want to face the account, not run from it. | love 4
+
+
+@ champa stranger
+: The hills are better company than these flat roads. I have been homesick for the slope of a roof.
+> [tease] Does a roof have a slope? | In my village, yes. Here it looks like it has given up. | like 4
+> [honest] What do you miss most? | Cold water from the spring and a hill that blocks the wind from one side. | like 5
+> [boast] I can take you home. | You can take me to the road. The hill is a longer journey. | like 3
+
+@ champa court1
+: The tailor has measured my sleeves twice and still made them too long. I have never seen cloth so afraid of my arms.
+> [tease] Perhaps the sleeves are ambitious. | They have reached the tea before I have. | like 4
+> [honest] Should I find another tailor? | Find one who asks what I carry, not only how much room I take. | like 5
+> [kind] I'll shorten them. | Bring the needle. I can do it, but I will tell you if your stitches are poor. | like 6
+
+@ champa court2 needs love 20
+: A hill chief sent me a basket of dried fruit. The note says it was picked near my home; I have eaten half before reading it.
+> [tease] Is the note still readable? | Barely. The fruit is excellent and the handwriting has survived. | love 4
+> [honest] Did it taste like home? | It tasted like a journey and a little smoke. I did not expect that to make me happy. | love 6
+> [kind] Save some for later. | I will. I want to share the last piece with whoever asks without making a speech. | love 5
+
+@ champa family
+: My father wants a match near the court. I want a road back to the hills and a home where my family can visit without an invitation sealed in wax.
+> [honest] We can keep the road open. | Keep it open for traders and families, not just our riders. | like 6
+> [coin] I'll buy an estate near your village. | My village is not an estate to be purchased. Ask whether I can visit. | like 2
+> [kind] How often would you go home? | When I miss it, and when my family needs me. I cannot put a number on either. | like 5
+
+@ champa secret needs love 40
+: I joke about the plains because I am afraid I will stop remembering the hills clearly. I have not told my father.
+> [kind] Tell me what you remember. | The spring tastes of stone. The dogs sleep in the warm dust by the grain shed. | like 7, learn secret
+> [honest] You can go back and see them. | I can. I worry the place will look different, and that I will too. | like 6, learn secret
+> [tease] I can build a hill here. | Please do. I will climb it once and complain that it is too small. | like 4
+
+@ champa answer needs love 55
+: I will marry you if I can return to the hills when I need to and if you will come once without bringing an army.
+> [honest] Yes. I will come as a guest. | Then yes. I want to show you the spring and hear you complain about the climb. | love 7
+> [kind] Let me visit first. | Good. My father wants to meet you before he hears an answer. | love 5
+> [hard] I cannot travel without my guards. | Then no. I will not bring a campaign to the one place I go to rest. | love -5
+
+@ champa married needs love 60
+: I put the dried fruit on the table. It is from home, but the tea is yours, and both are good together.
+> [tease] Is the tea allowed on the hill? | Only if you carry it yourself. The spring water will judge your kettle. | love 4
+> [kind] I'll pack for the visit. | Pack lightly. The path is narrow and my cousins will give us food at every turn. | love 6
+> [honest] Thank you for sharing it. | I wanted you to know the taste before we go. Now it belongs to both memories. | love 7
+
+@ champa lover needs love 60
+: My father has asked me to come home alone. I want to visit, but I am afraid he will call this a return instead of a visit.
+> [honest] We can go together if you want. | Come to the first ridge, then wait while I speak to him. I want to arrive on my own feet. | love 6
+> [kind] I can write to him first. | No. I want to hear his voice before I answer what he thinks I should do. | love 5
+> [leave] We can stop if home is calling. | It is calling. I am not ready to leave you; I am ready to go see it. | love 4
