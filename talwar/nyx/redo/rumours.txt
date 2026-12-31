@@ -159,3 +159,44 @@ any|A cook has hidden the salt. The soldiers are pretending not to notice.
 any|A village meeting has been postponed because the chair is missing.
 any|A buyer has paid with coins from three different mints and one very good story.
 any|A lantern has been left burning in the empty watchtower.
+
+delhi|A guard at the western gate has taken to asking every cart driver for the name of the ox.
+delhi|The Persian copyist is looking for someone who can distinguish three kinds of old paper.
+delhi|A woman is selling spare buttons from a tray and insists none came from a uniform.
+delhi|The judge's clerk has been told to stop using the word "urgent" on ordinary petitions.
+delhi|A soldier says the parade ground has a hole where the earth swallowed a cannonball.
+delhi|The sweet shop has started taking orders for a feast no one has announced.
+agra|A mason says the river wall needs work. A boatman says the wall is not the river's concern.
+agra|The cloth seller will stitch a torn sleeve if you bring the thread and do not ask about the price.
+agra|A child is counting flower petals at the tomb and charging for the answer.
+agra|The grain store has new locks and the same old argument over who keeps the key.
+agra|A groom has been sleeping by the mare he sold yesterday. He says the sale was temporary.
+agra|The ferry crew has put a bell on the rope so the fog can hear them.
+lahore|The weavers' lane is short of dye pots, but full of people with opinions about colour.
+lahore|A clerk says the new road list is correct. His horse refuses the first turn.
+lahore|A woman is buying wool with a list of names and no mention of her own household.
+lahore|The watch captain has asked the market to keep one street clear for the night patrol.
+lahore|A singer's apprentice is teaching a tune to the bakery boys. The bakery is quieter now.
+lahore|Someone has left a basket of walnuts outside the school and claimed not to know why.
+kabul|A pass guide has drawn the river on his sleeve because the map got wet.
+kabul|The saddle maker will work through the night if the customer brings tea and dry leather.
+kabul|A family is moving its winter stores early. The neighbour says the snow has already voted.
+kabul|The horse buyers have agreed to inspect the hooves before arguing about the price.
+kabul|A courier says the northern route is open until the next cloud changes its mind.
+kabul|The old potter will trade a blue bowl for a sack of sound apples.
+multan|A date seller says the river owes him a ferry fare from last year.
+multan|The cotton press is closed because the beam is being inspected by three uncles.
+multan|A caravan guard is asking the toll clerk to write the amount before taking the coin.
+multan|A water seller has marked his jars with chalk so customers can return the clean ones.
+multan|The sugar market has a new rule: no ox may eat the goods it is pulling.
+multan|A boy is selling reeds to boatmen and says the river will need them soon.
+srinagar|A shawl buyer says the new fringe is too fine. The worker says he should look closer.
+srinagar|The village healer has asked the fruit seller to keep a separate basket for the sick.
+srinagar|A horse has walked home alone from the upper road and refuses to explain the trip.
+srinagar|The library keeper has moved the oldest book away from the wall and the damp followed it.
+srinagar|A boatman says he can cross the river at night if the passenger brings a lamp that works.
+srinagar|The saffron field workers have asked for their pay before the buyer arrives.
+any|A cook says the new pot makes the lentils taste honest.
+any|Someone is looking for a witness who remembers a date but not the argument.
+any|A merchant has sent a bill to a man who died last year. The dead man's brother is considering a reply.
+any|A horse has learned the sound of its owner's purse and comes when it is empty.
