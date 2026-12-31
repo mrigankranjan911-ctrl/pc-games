@@ -322,3 +322,45 @@
 > [kind] Sit with me until the kettle cools. | He sits close enough to share the warmth. At the flap he asks, "Will you keep the lamp lit?" | love 5
 > [tease] Keep the keys under your pillow. | I would, but then I would wake up accounting for them. He smiles and leaves them on the pole. | love 4
 > [leave] Take your key back. | He does. "Good night," he says, and takes the outer watch without complaint. | love 2
+
+@ lalkhan stranger
+: I taught half the court to sing. The other half has gone to war, and the first half has forgotten the second verse.
+> [tease] Teach me the verse. | If you can keep a tune, I can teach you. If not, I can still use you as a drum. | like 4
+> [honest] What song do you miss? | The one the stable boys sang while they waited for their wages. It had a good ending. | like 6
+> [coin] I can pay for a lesson. | Pay the tea seller. I have already had the lesson. | like 3
+
+@ lalkhan road1
+: This road has no rhythm. We stop, the carts catch up, then the carts stop and we catch them.
+> [tease] Make the carts sing. | I have tried. They make a noise like a broken tanpura. | like 4
+> [kind] Walk beside the horses. | I will. They at least keep time with their feet. | like 5
+> [hard] Keep pace with the column. | I am trying. The column changes its mind every mile. | like 2
+
+@ lalkhan road2
+: A wedding singer asked me to perform the old song in a new key. I told him the bride should choose the key.
+> [honest] Did she choose? | She chose a song neither family knew. It was a good evening. | like 6
+> [tease] Did the groom keep up? | He did not. That is why we all remember it. | like 4
+> [learned] What was the old key? | The one that fits the door. I am paid to sing, not open houses. | like 2
+
+@ lalkhan trouble
+: Two young singers want to leave for different camps. Each says the other has the better voice. They have been arguing for an hour.
+> [kind] Pay them both for one more song. | I will. They should hear what they sound like together before they go. | like 6, money -20, morale 2
+> [hard] Let them choose their own road. | They will. I will give each a verse to carry. | like 5
+> [tease] Make them sing their argument. | They did. The cook says the lentils improved while they were singing. | like 4, morale 1
+
+@ lalkhan secret needs like 40
+: I have been paying the tea seller to keep two of my pupils fed. Their teacher has no court post and their father has no wages.
+> [kind] Let me help with the cost. | Give the seller the money, not me. He knows what the children eat. | like 7, learn secret
+> [hard] Why not tell them? | They would spend the coin on paper and reeds. I would too, at their age. | like 5, learn secret
+> [tease] The tea seller is your patron now. | He says I am a poor singer and a worse customer. He is right twice. | like 4
+
+@ lalkhan quarrel
+: Gulnaz says the court song belongs to her now. I say she has changed the words until the tune does not recognise them.
+> [tease] Perhaps the tune is old. | It is. That does not mean it has to marry every new lyric. | like 4
+> [honest] Ask what she wants the song to say. | I did. She wants it to say what happened. I want it to say what it cost. | like 5
+> [hard] Let her sing her version. | I will. Then she can listen to mine after the crowd has gone. | like 3
+
+@ lalkhan parting
+: You kept asking me to sing for men who never listened. I am going back to the bazaar corner. The tea seller pays in hot cups.
+> [honest] You deserved an audience. | I did. I found one. The tea seller's children know the second verse now. | like 4
+> [kind] Take the old songbook. | No. It belongs to the pupils. I have the tune in my head. | like 3
+> [leave] I will remember your songs. | Remember the children singing them. That is where the song is going. | like 5
