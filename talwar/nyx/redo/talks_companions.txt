@@ -1817,3 +1817,218 @@
 > [tease] Is the song about the bow? | It is about a man who thinks a bow is easier to understand than a woman. | love 4
 > [kind] Let me hear the whole verse. | She sings it once, then asks what you heard. At the flap she says, "I will keep the part you noticed." | love 5
 > [leave] Finish tuning the string. | She nods and stays with the bow. In the morning, the songbook is beside your cup. | love 3
+@ cornelia stranger
+: Cornelia van Dijk. Ask what was lost before what was sold. A shipmaster's first account is usually for himself.
+> [trade] What is the cargo worth? | I will tell you after I know what arrived. | like 6
+> [honest] What would make you trust my account? | Let me count the bales in daylight, with you watching. | like 5
+> [tease] What if I only brought tea? | Then we will count the cups. That is often harder. | like 4
+
+@ cornelia road1
+: The captain says two bales are missing. The ledger says one. The dockhand says the tide took none.
+> [learned] Count the bundles again. | I will. The tide does not usually leave one bale on the pier. | like 6
+> [honest] Ask the dockhand what he saw. | I will. He may remember more than the captain. | like 5
+> [hard] Blame the dockhand. | No. His account is not the only one here. | like 4
+
+@ cornelia road2
+: The cargo list is written in three hands. The fourth hand is the one that moved the line.
+> [tease] Can you identify the fourth? | I can identify the ink. The hand belongs to someone who wanted to hide it. | like 4
+> [learned] Compare the entries by date. | I will. The days may be clearer than the signatures. | like 6
+> [honest] Ask the shipmaster to explain. | I will. He may tell the truth when the record is open. | like 5
+
+@ cornelia trouble
+: The shipmaster asks me to certify a cargo that has not been counted in daylight. If I refuse, the ship may sail without the account.
+> [honest] Refuse until the cargo is counted. | I will. The ship can wait one morning; the account must last longer. | like 6, deed honour 1
+> [trade] Certify the count with a note. | I can write that the count is unverified. He will dislike the note. | like 5
+> [hard] Sign as requested. | No. I will not attach my name to a number I have not seen. | like 4
+
+@ cornelia secret needs like 40
+: I once refused to certify a cargo that had not been counted in daylight. The captain called me difficult, then hired me again.
+> [honest] He knew you were right. | He knew the next buyer would ask for the same account. | like 7, learn secret
+> [kind] You protected your name. | I protected the people who had paid for the cargo. My name came second. | like 6, learn secret
+> [tease] Did he call you difficult again? | Yes. He also brought better light. | like 4
+
+@ cornelia quarrel
+: Juliana says I make every meeting sound like an audit. I say she softens words the captain should hear exactly.
+> [honest] You both want the truth heard. | Yes. I want the number; she wants the person behind it. | like 5
+> [kind] Ask her what she would change. | I will. Her ear is useful when the ledger leaves the room. | like 6
+> [tease] Can she translate your face? | She can. It means I am counting. | like 4
+
+@ cornelia parting
+: You asked me to sign an account before the cargo was counted. I will not let a hurried ship make a false number permanent.
+> [honest] I should have waited. | Yes. I am leaving before you ask me to sign another guess. | like 2
+> [kind] Take the ledger. | I will. The dockhands need a copy before the next tide. | like 5
+> [leave] I will correct the record. | Correct it for the buyers. That is who the record belongs to. | like 4
+
+@ cornelia love1
+: I saved the seat beside me at the counting table. It has better light and fewer people who interrupt.
+> [honest] I wanted to sit with you. | I know. You waited until the count was finished. | love 6
+> [tease] Is the seat in the ledger? | It is now. Under "useful arrangements." | love 4
+> [kind] I like the quieter place. | So do I. We can keep the room quiet without hiding the numbers. | love 5
+
+@ cornelia love2 needs love 24
+: I want to build a trading house with my seal on its papers. I need to know you will not call that a family asset.
+> [honest] Your seal stays yours. | Good. Then we can speak about the household without confusing the accounts. | love 6
+> [kind] I will help you open it. | Help by asking what the first shipment costs. Do not choose the cargo for me. | love 5
+> [hard] Our house should control it. | Then I cannot say yes. The house is not the person who built the ledger. | love -3
+
+@ cornelia love3 needs love 42
+: I say yes if I keep my name on the house and we decide together how much of our money becomes shared.
+> [honest] Yes. Your work will remain yours. | She hands you a blank page. "Then write the first shared expense in your hand." | love 7
+> [kind] Let us open the house together. | We can. I will keep the seal and you can keep the key. | love 5
+> [hard] I want you to stop trading. | Then I say no. My work is not a debt I can repay by leaving it. | love -4
+
+@ cornelia camp needs love 50
+: She closes the ledger and turns the lantern away from the page.
+> [kind] Leave the numbers until morning. | She rests beside you. At the flap she says, "Tomorrow we count the bales together." | love 5
+> [tease] The ledger is jealous. | The ledger is patient. It has never asked where I was. She smiles and leaves it closed. | love 4
+> [leave] Finish the last entry. | She nods and writes it. In the morning she brings the ledger and an extra cup. | love 3
+
+@ samudra stranger
+: I can mend a net, sell fish, or tell you which boat will return late. I cannot promise the fish will cooperate.
+> [trade] How much for a net? | It depends on the holes. Bring it here and I will tell you the price. | like 5
+> [tease] Can you mend a boat too? | I can mend a net. I can also tell you which boat is about to sink. | like 4
+> [honest] What do you want most? | A boat of my own and a coast my sisters can see. | like 6
+
+@ samudra road1
+: The net is tangled around a broken reed. If we pull it, the knots will tighten.
+> [learned] Find the reed before pulling. | I will. A knot tells you where the trouble starts. | like 6
+> [kind] Let me hold the net steady. | Good. Keep the line loose and I can save most of it. | like 5
+> [hard] Cut it free. | No. We can mend this if we are patient. | like 4
+
+@ samudra road2
+: My sisters want to see the sea. They have never been farther than the market.
+> [kind] I hope you can take them. | I will. We are saving the money one net at a time. | like 6
+> [trade] I can help you find a boat. | Help me find one that can cross the bay safely. | like 5
+> [tease] Will they like the fish? | They like the fish. It is the water they want to see. | like 4
+
+@ samudra trouble
+: The net maker's child broke a hand. He cannot finish the order. My sisters' boat fund is enough to pay for the repair.
+> [kind] Use the fund to help him. | I will. My sisters can wait a little; the child cannot. | like 6, money -20, deed peace 1
+> [trade] Ask the maker to repay later. | I will. He is honest and the work is still due. | like 5, deed trade 1
+> [hard] Keep the fund for the boat. | I will. The maker can ask someone else, though I do not like the choice. | like 3
+
+@ samudra secret needs like 40
+: I gave a day's profit to a net maker whose child had broken a hand. I did not tell my sisters until the next morning.
+> [kind] They understood. | They did. My younger sister asked why I had not told her first. | like 7, learn secret
+> [honest] You should have asked them. | Yes. The money was ours to save. I was trying to help quickly. | like 6, learn secret
+> [tease] Did the net maker pay you back? | He did, in two small sums and one very good fish. | like 4
+
+@ samudra quarrel
+: Ponni says I price my nets too low. I say she prices her own work too high.
+> [tease] Who has the better net? | She does. That is why I argue. | like 5
+> [honest] Does she charge fairly? | She does. I am learning to do the same. | like 6
+> [trade] Ask her to set the price. | I have. She charged me extra for the lesson. | like 4
+
+@ samudra parting
+: You asked me to leave my sisters behind and travel with you. I will not trade their future for your convenience.
+> [honest] I asked for too much. | Yes. I am staying to work for the boat. | like 2
+> [kind] I can go with you to the coast. | You can. My sisters will come too, if they choose. | like 5
+> [leave] I will not stop you. | Good. I have a net to finish before the tide turns. | like 4
+
+@ samudra love1
+: I asked my sisters to save the last seat at supper. They asked whether you were coming.
+> [honest] I would like to meet them. | Then come hungry. They will ask about your plans before the first bowl. | love 6
+> [tease] Is the seat next to you? | It is between my sisters. That is the only place they agreed on. | love 4
+> [kind] I will bring something for them. | Bring a story about the road. They already have enough food. | love 5
+
+@ samudra love2 needs love 24
+: I want to share a life with you, but my sisters are part of the plan. I will not leave them behind to make things simpler.
+> [honest] I want to know them too. | Then we can talk about a boat, a house and a place on the coast. | love 6
+> [kind] We can save together. | Yes. I will keep the account. You can help decide when we have enough. | love 5
+> [hard] They can stay with someone else. | Then I cannot say yes. I will not treat my sisters as a burden to move. | love -4
+
+@ samudra love3 needs love 42
+: I say yes if we make room for my sisters and keep the boat dream alive, even if it takes another season.
+> [honest] Yes. We will plan the coast together. | She smiles. "Then you can help me mend the next net." | love 7
+> [kind] I will help them see the sea. | Thank you. I want them to choose whether to come, not be carried along. | love 5
+> [hard] I want a home without your sisters. | Then my answer is no. I cannot build a home by leaving them outside it. | love -3
+
+@ samudra camp needs love 50
+: She sits with the net in her lap and shows you where the first knot should go.
+> [kind] Let me learn the knot. | She guides your hands once. At the flap she says, "Tomorrow we can teach my sisters too." | love 5
+> [tease] I may tangle it. | You will. That is how the knot learns you. | love 4
+> [leave] Finish it yourself. | She nods and works in the firelight. In the morning she leaves the net repaired beside your pack. | love 3
+
+@ ponni stranger
+: I carry water and goods between villages. If you want a price, ask before I lift the pot.
+> [trade] What do you charge? | The same as yesterday, unless the road has changed. | like 6
+> [kind] I can carry the pot for you. | You can. Keep it level and do not call it light. | like 5
+> [tease] Does the pot weigh more in the heat? | The pot does not. People do. | like 4
+
+@ ponni road1
+: This well is not for everyone, the keeper says. The road is for everyone, he says. I would like to hear how he measures the difference.
+> [justice] Ask who wrote the rule. | I will. A rule should have a name and a reason. | like 6
+> [hard] Take water anyway. | I will not let him make a fight out of my need. I can ask the neighbours first. | like 4
+> [kind] Walk to the other well with her. | Thank you. The other well is farther, but it is open. | like 5
+
+@ ponni road2
+: The well cart axle is cracked. It may hold today, but I paid for a cart that should last.
+> [trade] Ask the seller to repair it. | I will. I have the receipt and the crack is fresh. | like 6
+> [learned] Check the axle grain. | I will. If it was already weak, the seller should know. | like 5
+> [hard] Keep using it. | I will not. The cart will break with water on it and someone underneath. | like 4
+
+@ ponni trouble
+: The landlord says he will take the cart when the last payment is made. The receipt says the cart is mine.
+> [justice] Show the receipt to the village headman. | I will. The headman saw the sale and can read the date. | like 6, deed justice 1
+> [trade] Offer the landlord a written lease. | I can. If he wants to use the cart, he can pay for its use. | like 5
+> [hard] Take the cart away tonight. | No. I will not make my ownership depend on being quicker than him. | like 4
+
+@ ponni secret needs like 40
+: I turned down a cheaper cart after seeing the axle crack at the seller's yard. He told people I was too proud to bargain.
+> [honest] You were careful. | I was. It is easier to bargain before the cart is broken. | like 7, learn secret
+> [tease] Did he repair it? | He did. Another buyer saw the crack too. | like 5, learn secret
+> [hard] He should have lowered the price. | He should have repaired the cart. A cheap danger is still danger. | like 4
+
+@ ponni quarrel
+: Samudra says I charge too much for a net. I say she charges too little and then complains when the work takes a week.
+> [honest] You both know the work. | Yes. We are still learning how to price our own labour. | like 6
+> [tease] Who wins the argument? | I do. Then she sells me a net at her price. | like 4
+> [trade] Set a price together. | I will. We can ask the other workers what they charge too. | like 5
+
+@ ponni parting
+: You kept me from the well because you wanted to avoid an argument. I am going home by the longer road.
+> [honest] I should have gone with you. | You should. I do not need a guard; I need someone who will not leave me alone with the rule. | like 2
+> [kind] Take the cart and go. | I will. The cart is mine, and the road is open. | like 4
+> [leave] I will speak to the keeper. | Speak to him. I have already started walking. | like 5
+
+@ tulsi stranger
+: Tulsi Dai. If a baby is coming, bring clean cloth and hot water. If you are here for a title, ask someone else.
+> [kind] I brought the cloth. | Then you may stay. Put it where the mother can reach it. | like 6
+> [honest] How can I help? | Boil water, move the stools and keep the room quiet. | like 5
+> [tease] Can I bring the title later? | You can. The baby will still need cloth. | like 4
+
+@ tulsi road1
+: The village healer is not home. A woman has begun labour, and the house has no clean water.
+> [kind] Find the nearest clean well. | I will. Someone else can boil it while I stay with her. | like 6
+> [learned] Ask what she has already tried. | I will. Her account matters more than the neighbour's guess. | like 5
+> [hard] Send for the healer again. | I will. He may be closer than we think. | like 4
+
+@ tulsi road2
+: A father is arguing with the midwife about the fee. The mother says she would like them both to stop.
+> [honest] Tell him to pay after the birth. | I will. The mother's voice comes first. | like 6
+> [kind] Bring the father outside. | I will. He can be frightened without filling the room with it. | like 5
+> [hard] Leave him to argue. | No. The mother asked for quiet. I will give her that. | like 4
+
+@ tulsi trouble
+: A child is ill and the family asks me to stay overnight. My apprentice is alone at home with the other children.
+> [kind] Send for the apprentice's aunt. | I will. Then both households can be cared for without leaving the child alone. | like 6, deed peace 1
+> [honest] Tell the family you must go home. | I will. They can ask another healer to stay the night. | like 5
+> [hard] Stay and leave the apprentice alone. | No. I will not solve one family's worry by making another child unsafe. | like 4
+
+@ tulsi secret needs like 40
+: I stayed through the night with a mother who had no kin nearby. She asked me to sit until she fell asleep.
+> [kind] Did you stay? | I did. I was tired, but she had no one else in the room. | like 7, learn secret
+> [honest] You could have gone home. | I could. I also knew the child was safe and the mother was frightened. | like 6, learn secret
+> [tease] Did the baby sleep? | For an hour. The mother slept for two. That was a good night. | like 4
+
+@ tulsi quarrel
+: Harinath says I give too much advice. I say he gives it before the mother asks.
+> [honest] You both should ask first. | Yes. I am working on it. He is working on it too. | like 5
+> [kind] Let him help with the water. | He can. I will tell him where to carry it. | like 6
+> [tease] Ask the baby to decide. | The baby has already decided to cry. | like 4
+
+@ tulsi parting
+: You told me to leave a patient for a noble's visit. I will not return to a camp where rank decides who gets care.
+> [honest] I made the wrong choice. | You did. The patient needed you more than the noble needed a greeting. | like 2
+> [kind] Take the clean cloth. | I will. There is another family waiting at the next village. | like 5
+> [leave] I will not ask you back. | Good. Ask the next healer to come when the mother calls. | like 4
