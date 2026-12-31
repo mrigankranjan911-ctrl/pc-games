@@ -1,0 +1,126 @@
+# village|sequence; every branch carries a consequence into the later meeting
+@ najafgarh 1
+: Chaudhuri Surat has three tax notices for the same grain field, each stamped by a different prince's clerk. The wheat is ready and the carts are not.
+> [justice] Keep the grain in the village until the claims are compared. | Surat shuts the store and posts the notices side by side. The collectors will complain; the wheat will stay dry. | deed justice 2, food 3, path a
+> [coin] Pay one notice now and appeal later. | Surat pays the smallest sum, but the other two clerks mark him as a man who can be pressed. | money -20, samaj jats -2, path b
+> [hard] Send the collectors away by force. | The carts turn back, but the village has made three enemies at once. | men -1, deed cruelty 1, path b
+@ najafgarh 2 a
+: Weeks later, Surat has kept the wheat under lock. One clerk arrives with a corrected seal; the other two say he has insulted their offices.
+> [learned] Ask each clerk to show his account. | The figures do not agree. Surat keeps the grain until the court can compare them. | deed justice 2, wait 5, path a
+> [kind] Feed the clerks before arguing. | They eat at the village edge and lower their voices. Surat writes down what each one claims. | food -2, morale 2, path b
+> [coin] Pay a copyist to settle the sums. | The copyist finds a duplicated field number, but the fee comes out of next month's seed money. | money -15, deed learning 1, path b
+@ najafgarh 2 b
+: The village paid one claim and borrowed against the next harvest. Surat has not told the farmers how much the debt will cost.
+> [honest] Read the debt aloud at the meeting. | The farmers argue over the sum, then agree to share the next payment by acreage. | deed honour 2, morale -1, path a
+> [trade] Lend the village money for the next claim. | Surat accepts the loan and gives you the store key until it is repaid. | money -30, deed trade 1, path b
+> [hard] Make Surat answer for the debt. | He names the collector who took the payment. That man is gone, but his receipt remains. | deed justice 1, wait 3, path a
+@ najafgarh 3
+: At harvest, Chaudhuri Surat lays out the grain and all three notices. The village can keep more seed, clear the claim, or store grain for the hungry households.
+> [kind] Keep a share for the households short of grain. | The store is not full, but no family leaves the meeting empty-handed. | food -3, morale 3, samaj jats 3
+> [trade] Sell the surplus and clear the debt. | The lender closes the account. Surat keeps the receipt where the next collector can see it. | money 25, deed trade 2
+> [hard] Save the seed and let the debt wait. | The next crop has a chance. The lender will return with a larger book. | food 2, deed honour 1
+
+@ faridabad 1
+: Gujar Bhola's new wells have brought water and strangers. Bandits have begun taking grain from the road before it reaches the market.
+> [brave] Put two riders on the road. | Bhola marks a watch schedule beside the well. The riders will miss a market day, but the carts may pass. | men -2, morale 2, path a
+> [trade] Pay a caravan guard for one trip. | The guard agrees, though his fee is nearly the price of the grain. | money -25, path b
+> [justice] Ask the neighbouring hamlets to share the watch. | Bhola sends a runner. The answer will come after the next cart is due. | wait 2, deed peace 1, path b
+@ faridabad 2 a
+: The riders caught one bandit taking a sack of grain. He is a hungry boy from a settlement on the far side of the road.
+> [kind] Return the sack and hear him out. | The boy names the men who hired him. Bhola feeds him, then asks him to guide the patrol. | food -1, men 1, path a
+> [hard] Put him in the stockade. | The sacks are safe for now. His settlement will hear that Faridabad keeps prisoners. | morale -2, deed justice -1, path b
+> [coin] Pay him to show the gang's camp. | He takes the coin and points to the wrong ravine. Bhola says he looked frightened, not clever. | money -10, wait 3, path b
+@ faridabad 2 b
+: The guard and the neighbouring hamlets arrive together. They disagree about who will pay if the watch loses a horse.
+> [trade] Pay the horse loss in advance. | The agreement is signed. The guards take the road, and the villages keep the ledger. | money -20, deed trade 1, path a
+> [honest] Let each hamlet provide a rider. | Bhola names the shifts. One hamlet refuses the night watch and must make it up later. | morale 1, men 2, path b
+> [hard] End the watch and escort only your own carts. | The grain reaches market, but the new wells are no longer a shared road. | renown -2, path b
+@ faridabad 3
+: The first harvest after the wells is weighed at Bhola's door. The road is open, but the villages still disagree about the watch.
+> [justice] Record each household's share and duty. | Bhola pins the ledger beside the well. The next dispute will have names and numbers. | deed justice 2, samaj herders 3
+> [trade] Use the grain to repair the road. | The carts move faster. One hamlet says it gave more grain than the others. | goods grain -1, renown 2
+> [kind] Share grain with the neighbouring settlement. | The boy's mother sends a pot of milk. Bhola pretends not to be pleased. | food -2, deed peace 2
+
+@ panipat 1
+: Mistri Karim says the iron in his village is sound, but farmers keep bringing him bent plough tips from fields where old armies fought.
+> [learned] Test the iron before selling it. | Karim breaks one sample and finds a bad batch. The smith loses a day's work but saves his name. | goods iron -1, deed learning 2, path a
+> [trade] Sell the iron as it is. | The buyers get a low price. Karim keeps the best pieces for the ploughs and loses a market stall. | money 15, renown -2, path b
+> [kind] Repair the farmers' tools first. | Karim sends the apprentices to the fields. The forge will run late and the next order will wait. | goods iron -1, morale 2, path a
+@ panipat 2 a
+: The farmers bring their tools back. One ploughshare is cracked along an old seam, and the field owner wants to know who made it.
+> [honest] Show the crack and name the smith. | Karim does. The owner is angry, but lets the apprentices repair it in front of him. | deed honour 2, wait 2, path a
+> [trade] Replace the share at half price. | The owner accepts. Karim loses money but keeps the field's custom. | money -15, deed trade 1, path b
+> [hard] Blame the old battlefield soil. | The owner does not believe him. He takes the cracked share to another forge. | renown -2, path b
+@ panipat 2 b
+: The market accepted the cheaper iron. Farmers now bring their broken tools to Karim after dark, embarrassed by what they bought.
+> [kind] Repair the tools without charge. | Karim works through the night. The farmers return at dawn with tea and more work. | money -20, morale 2, path a
+> [trade] Offer repairs at a reduced rate. | The forge stays open, though the poorest farmers still wait outside. | money -10, deed trade 1, path b
+> [honest] Tell the buyers the batch was poor. | Karim posts a notice. The next market will be smaller, but the story will be clear. | renown 2, deed honour 1, path a
+@ panipat 3
+: The fields are ready for another season. Mistri Karim has iron enough for either farm tools or a military order.
+> [kind] Make plough tips before weapons. | The farmers plant on time. The army's order goes to a larger forge. | goods iron -1, food 2, samaj artisans 2
+> [trade] Take the military contract. | The forge earns well. Karim asks who will repair the tools when the next rains come. | money 35, deed trade 2
+> [learned] Split the iron and post the accounts. | Both orders are smaller, and no buyer can claim Karim hid the choice. | deed honour 2, morale 1
+
+@ sikandra 1
+: Lala Bishan's paper shop has sold out of flower wrappings and court petitions. A clerk wants him to print a flattering account of Akbar's tomb.
+> [honest] Refuse the flattering account. | Bishan loses the fee and keeps his usual customers. The clerk leaves with an empty folder. | renown 2, money -15, path a
+> [trade] Print it, but mark it as paid praise. | The clerk dislikes the note. He pays anyway, and Bishan keeps the wording in his ledger. | money 25, deed trade 1, path b
+> [learned] Print a plain history with sources. | Bishan asks for two days and a witness who can check the dates. | wait 2, deed learning 2, path a
+@ sikandra 2 a
+: Bishan has found an old paper list with no writer's name. The dates look sound, but the clerk says the source must be a court.
+> [learned] Ask the shrine keeper to check the dates. | The keeper knows the festival days, not the emperors. Bishan now has one reliable part. | deed learning 2, path a
+> [honest] Print only what can be proved. | The page is short. The clerk calls it unhelpful; the flower sellers order copies. | renown 2, goods paper -1, path b
+> [kind] Pay a copyist to find another record. | The copyist finds a second list in a private house and charges for the trip. | money -20, path b
+@ sikandra 2 b
+: The paid account is ready. Bishan has written the clerk's name in the margin, and the clerk wants that line removed.
+> [honest] Keep the name and the payment note. | The clerk takes his copy elsewhere. Bishan keeps the record and loses the fee. | money -25, deed honour 2, path a
+> [coin] Remove the name for another payment. | The clerk pays twice. Bishan has enough for paper and a reason not to trust him. | money 30, deed lies -1, path b
+> [hard] Refuse the whole job. | The clerk leaves empty-handed. Bishan keeps the first payment and will return it later. | deed honour 1, path a
+@ sikandra 3
+: The shop's next batch of paper is ready. Lala Bishan asks whether the public should get a short account or the full messy record.
+> [learned] Print the sources and the disagreements. | Readers argue over the dates, not the truth that the arguments happened. | goods paper -1, deed learning 2
+> [trade] Sell the short account first. | The paper pays for itself. Bishan keeps the longer record locked for another day. | money 20, deed trade 1
+> [kind] Give copies to the flower sellers. | They wrap flowers with the pages and read them aloud at the well. | goods paper -1, morale 2
+
+@ bayana 1
+: Shaikh Nabi's indigo vats are working, but two dyers have fever after drinking from the same well. The best colour is ready for market.
+> [kind] Close the vats and clean the well. | Nabi loses the dye day. The sick dyers get water boiled at the workshop. | goods indigo -1, deed peace 2, path a
+> [trade] Send the indigo to market and hire a healer. | The cloth leaves on time. The healer asks why the well was still open. | money -20, deed trade 1, path b
+> [learned] Test the well water before deciding. | Nabi sends a pot to the healer. The dye sits one more day while everyone waits. | wait 2, deed learning 1, path a
+@ bayana 2 a
+: The healer says the well is contaminated by a cracked drain. The dyers want wages while they recover; the vats need labour.
+> [honest] Pay the dyers their day's wage. | Nabi pays them. Two other workers ask whether the same rule applies to them. | money -20, deed honour 2, path a
+> [trade] Hire new hands for the vats. | The indigo is saved. The sick dyers see strangers working their place. | money -15, renown -1, path b
+> [kind] Let the whole workshop rest. | The vats are covered. Nabi shares the lost day across the shop rather than blame the sick. | morale 2, goods indigo -1, path a
+@ bayana 2 b
+: The indigo reached market and the healer has come back. The dyers want the well fixed before they return to work.
+> [kind] Repair the drain first. | Nabi asks the workers to help inspect it, and pays them for the lost day. | money -25, deed justice 1, path a
+> [hard] Open the vats now. | The best colour is saved. The dyers refuse the well and take their work to another shop. | goods indigo 1, renown -2, path b
+> [trade] Pay for water from the next village. | The vats can work while the well is repaired, but the cart charge is high. | money -20, path b
+@ bayana 3
+: The next indigo season begins with a clean well and a shorter purse. Shaikh Nabi must decide how to spread the cost.
+> [justice] Put the repair in the workshop account. | The workers see the bill and agree to return. Nabi will raise the cloth price by a small amount. | deed honour 2, morale 2
+> [trade] Add the cost to the buyers' orders. | The buyers accept some of it. The dyers return, though two ask for the old wage. | money 15, deed trade 1
+> [kind] Keep the price and reduce the vats. | The shop stays small. The workers keep their wages and the well stays clean. | goods indigo -1, deed peace 2
+
+@ bateshwar 1
+: Mahant Gopal's horse fair is due beside the temples. Bandits have been taking payment from sellers and claiming they protect the road.
+> [brave] Guard the fair with village riders. | Gopal asks the horse traders to stand watch too. They dislike it, but know the road. | men -2, morale 2, path a
+> [trade] Hire a separate guard. | The guard arrives late and charges by the horse. Sellers ask whether the temples have a cheaper gate. | money -25, path b
+> [justice] Ask the bandits to name their toll. | They name a number. Gopal writes it down and asks which king authorised it. | deed justice 2, path a
+@ bateshwar 2 a
+: The village riders catch a bandit at the fair. He is a horse groom who says the gang has been taking his wages too.
+> [honest] Hear the groom before sentencing. | He names the gang's camp and the horse trader who paid them. Gopal asks for witnesses. | deed justice 2, path a
+> [hard] Lock him up with the bandits. | The fair is quieter. The groom's employer refuses to send more horses next month. | renown -2, path b
+> [kind] Let him work off the toll. | He agrees to guide the riders. The horse traders will watch him closely. | men 1, path b
+@ bateshwar 2 b
+: The hired guard wants more money before the second day. The horse sellers say they will leave if the price rises.
+> [trade] Charge a small fair fee to everyone. | The guard stays. Small sellers complain, while larger traders accept the cost. | money 20, path a
+> [kind] Ask the temples to feed the watch. | The guard agrees to one meal a day. Gopal says the kitchens were already stretched. | food -3, morale 1, path b
+> [hard] Send the hired guard away. | The sellers keep their coin, but the fair's outer road is unprotected. | money 25, path b
+@ bateshwar 3
+: At the next fair, Mahant Gopal and the horse traders meet before the gates open. The bandits' toll has stopped, but the guard still costs money.
+> [justice] Post the fee and the watch roster. | Sellers can see who is paid and when. The groom is named as a witness, not a scapegoat. | deed justice 2, morale 1
+> [trade] Let each trader hire their own guard. | The costs vary by stall. Small sellers pay more and complain to Gopal. | money 10, deed trade 1
+> [kind] Keep a shared watch and cap the fee. | The fair opens on time. Gopal takes the first shift and misses the morning prayer bell. | food -2, deed peace 2
