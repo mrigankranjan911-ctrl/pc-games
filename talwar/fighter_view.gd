@@ -62,6 +62,7 @@ func setup(fighter: Fighter) -> void:
 	player.root_node = NodePath("..")
 	player.add_animation_library("", Clips.fighting(str(made.node.get_path_to(skeleton))))
 	player.playback_default_blend_time = 0.18
+	player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL      # sync() moves it, so far men can move less often
 	skeleton.add_child(arm)
 	if kit.get("shield", "") != "":
 		shield_model = _thing("shield_" + Gear.SHIELDS[kit.shield].model, People.cloth(Color.WHITE, Color(side), Color(side)))
@@ -179,6 +180,13 @@ func _play(c: String, speed: float, blend := 0.18) -> void:
 	player.speed_scale = speed
 
 
+## Blood soaks into his clothes the worse he's hurt.
+func bleed(part: float) -> void:
+	for mi: GeometryInstance3D in find_children("*", "MeshInstance3D", true, false):
+		if mi.material_override == cloth or (mi as MeshInstance3D).get_surface_override_material_count() and (mi as MeshInstance3D).get_active_material(0) == cloth:
+			mi.set_instance_shader_parameter("blood", clampf(part, 0.0, 1.0))
+
+
 func on_hit(head: bool) -> void:
 	if f.alive():
 		clip = ""
@@ -186,7 +194,10 @@ func on_hit(head: bool) -> void:
 		player.speed_scale = 1.1
 
 
-func sync(dt: float, alpha: float) -> void:
+var owed := 0.0              ## time his limbs haven't been moved for yet
+
+## limbs = false only slides him along; the limbs catch up next time.
+func sync(dt: float, alpha: float, limbs := true) -> void:
 	between = 1.0 - alpha
 	if f.weapon.model != held:
 		_take()
@@ -202,6 +213,11 @@ func sync(dt: float, alpha: float) -> void:
 		position += Vector3(0, Combat.SEAT, 0) + mount.basis * (mount.bob() + Vector3(0, 0, 0.02))
 		rotation.z = mount.bank * 0.7
 	step_due = false
+	owed += dt
+	if not limbs:
+		return
+	dt = owed
+	owed = 0.0
 	if not f.alive():
 		if dead_for < 0.0:
 			dead_for = 0.0
@@ -211,9 +227,12 @@ func sync(dt: float, alpha: float) -> void:
 		if dead_for > 4.0 and player.active:
 			player.active = false
 			arm.active = false
+		if player.active:
+			player.advance(dt)
 		return
 	_legs(dt)
 	_arm(dt)
+	player.advance(dt)
 
 
 func _legs(dt: float) -> void:

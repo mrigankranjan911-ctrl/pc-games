@@ -15,7 +15,10 @@ var hold_yaw := 0.0
 var events: Array[Dictionary] = []
 var time := 0.0
 var damage_to_player := 1.0
-var warning := 0.30          ## how long an enemy gives himself away before he strikes at the player
+var warning := 0.42          ## how long an enemy gives himself away before he strikes at the player
+var at_once := 2             ## how many may swing at the player at the same moment
+var breather := 0.0          ## after a wound, nobody new swings at the player for this long
+var mercy := 0.0             ## what is left of that
 var rng := RandomNumberGenerator.new()
 var _near: Array[Fighter] = []
 var reserves := [[], []]      ## men still coming up the road, each a dictionary as World.soldier makes
@@ -289,11 +292,13 @@ func crowd(target: Fighter, me: Fighter) -> int:
 
 ## At most two men swing at the same enemy at once, so being outnumbered is deadly but not hopeless.
 func may_attack(me: Fighter, target: Fighter) -> bool:
+	if target.is_player and mercy > 0.0:
+		return false
 	var n := 0
 	for b: Brain in brains.values():
 		if b.me != me and b.target == target and b.me.alive() and (b.me.state == Fighter.State.DRAW or b.me.state == Fighter.State.SWING):
 			n += 1
-	return n < 2
+	return n < (at_once if target.is_player else 2)
 
 
 func tell_for(_me: Fighter, target: Fighter) -> float:
@@ -322,6 +327,7 @@ func threat_to(me: Fighter) -> Fighter:
 
 func step(dt: float, wish := Vector2.ZERO, look := 0.0) -> void:
 	time += dt
+	mercy -= dt
 	_reinforce(dt)
 	if fort:
 		_siege_step(dt)
@@ -447,11 +453,14 @@ func _wound(f: Fighter, o: Fighter, amount: float, through: float, where: String
 		if o.horse.hp <= 0.0:
 			_unhorse(o)
 		return
-	amount *= 1.0 - (o.helmet if where == "head" else o.armour) * (1.0 - through)
+	var cover := o.helmet if where == "head" else o.armour
+	var stopped := cover * (1.0 - through)
+	amount *= 1.0 - stopped
 	if arrow and where == "head":
 		amount *= 1.7
 	if o.is_player:
 		amount *= damage_to_player
+		mercy = breather
 	o.hp -= amount
 	if not o.horse:
 		o.vel += push
@@ -466,7 +475,7 @@ func _wound(f: Fighter, o: Fighter, amount: float, through: float, where: String
 			o.horse = null
 	elif not (arrow and o.state == Fighter.State.SWING):
 		o.enter(Fighter.State.STAGGER)
-	events.append({what = "hit", who = f, on = o, at = at, head = where == "head", amount = amount, dead = not o.alive(), way = push, arrow = arrow})
+	events.append({what = "hit", who = f, on = o, at = at, head = where == "head", amount = amount, dead = not o.alive(), way = push, arrow = arrow, cover = cover, stopped = stopped})
 
 
 func _unhorse(o: Fighter) -> void:

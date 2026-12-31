@@ -1,6 +1,6 @@
 class_name Look
 ## Light, sky and picture quality, in one place. Two renderers: the good one (Vulkan), and an old one for weak computers.
-## 0 fast (old renderer), 1 good, 2 best
+## 0 fast (old renderer), 1 automatic, 2 best
 
 static var level := 1
 
@@ -88,6 +88,8 @@ static func light(into: Node3D, L: Dictionary, seed_: int, turn := Vector3(-36, 
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS if good else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	sun.directional_shadow_blend_splits = good and level == 2
 	sun.directional_shadow_max_distance = reach * (1.6 if good else 1.0)
+	sun.set_meta("reach", sun.directional_shadow_max_distance)
+	lamp = sun
 	into.add_child(sun)
 	var env := Environment.new()
 	env.background_mode = Environment.BG_SKY
@@ -121,34 +123,120 @@ static func light(into: Node3D, L: Dictionary, seed_: int, turn := Vector3(-36, 
 		env.adjustment_saturation = 1.08
 	var we := WorldEnvironment.new()
 	we.environment = env
+	air = env
 	into.add_child(we)
 
 
-## Called once, and again when the setting changes.
+## What each step down gives up, the least missed first. On "Automatic" the game picks the step by watching its own speed.
+## scale = size it's drawn at, ssao = soft shading in corners, msaa = smooth edges, splits/reach/map = how fine the shadows are and how far they go, detail = how soon far things get simpler
+const STEPS := [
+	{scale = 1.0, ssao = true, msaa = true, glow = true, splits = 4, reach = 96.0, map = 4096, soft = true, grass = 1.0, detail = 1.0},
+	{scale = 1.0, ssao = false, msaa = true, glow = true, splits = 4, reach = 80.0, map = 4096, soft = false, grass = 1.0, detail = 1.5},
+	{scale = 1.0, ssao = false, msaa = false, glow = true, splits = 2, reach = 48.0, map = 2048, soft = false, grass = 0.8, detail = 2.5},
+	{scale = 0.82, ssao = false, msaa = false, glow = false, splits = 2, reach = 42.0, map = 2048, soft = false, grass = 0.6, detail = 3.0},
+	{scale = 0.67, ssao = false, msaa = false, glow = false, splits = 2, reach = 32.0, map = 2048, soft = false, grass = 0.4, detail = 4.0},
+	{scale = 0.55, ssao = false, msaa = false, glow = false, splits = 1, reach = 22.0, map = 1024, soft = false, grass = 0.25, detail = 5.0},
+]
+static var step := 0
+static var best_step := 0           ## it has already failed to keep up with anything finer than this
+static var thin := false            ## the processor is what's slow, so far men move in fewer frames
+static var hold := false            ## tests: stay on this step
+static var gpu_ms := 0.0
+static var frame_ms := 0.0
+static var lamp: DirectionalLight3D
+static var air: Environment
+static var blades: MultiMesh
+
+
+## Laptops without a graphics card of their own start lower down.
+static func first_step() -> int:
+	return 3 if RenderingServer.get_video_adapter_type() in [RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU, RenderingDevice.DEVICE_TYPE_CPU] else 0
+
+
+## Called when a scene opens, when the setting changes, and when the game changes step.
 static func apply(view: Viewport) -> void:
-	if not rich():
+	var S: Dictionary = STEPS[0 if level == 2 else step]
+	var tall := maxf(view.get_visible_rect().size.y, 1.0)
+	if view is Window:
+		tall = maxf(view.size.y, 1.0)
+	view.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
+	view.scaling_3d_scale = 1.0 if level == 2 else S.scale * minf(1.0, 1080.0 / tall)      # a 4K screen needn't mean 4K work
+	view.mesh_lod_threshold = S.detail
+	if rich():
+		view.msaa_3d = Viewport.MSAA_4X if level == 2 else (Viewport.MSAA_2X if S.msaa else Viewport.MSAA_DISABLED)
+		view.screen_space_aa = Viewport.SCREEN_SPACE_AA_SMAA if S.msaa else Viewport.SCREEN_SPACE_AA_FXAA
+		RenderingServer.environment_set_ssao_quality(RenderingServer.ENV_SSAO_QUALITY_MEDIUM if level == 2 else RenderingServer.ENV_SSAO_QUALITY_LOW, true, 0.5, 2, 50, 300)
+	else:
+		view.msaa_3d = Viewport.MSAA_2X if step == 0 else Viewport.MSAA_DISABLED
+	RenderingServer.directional_shadow_atlas_set_size(8192 if level == 2 else S.map, true)
+	RenderingServer.directional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_HIGH if level == 2 else (RenderingServer.SHADOW_QUALITY_SOFT_LOW if S.soft else RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW))
+	if is_instance_valid(lamp):
+		var splits: int = S.splits if rich() else mini(S.splits, 2)
+		lamp.directional_shadow_mode = {4: DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS, 2: DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS, 1: DirectionalLight3D.SHADOW_ORTHOGONAL}[splits]
+		lamp.directional_shadow_max_distance = minf(lamp.get_meta("reach"), S.reach) if level < 2 else lamp.get_meta("reach")
+	if is_instance_valid(air) and rich():
+		air.ssao_enabled = S.ssao
+		air.glow_enabled = S.glow
+	if is_instance_valid(blades):
+		blades.visible_instance_count = int(blades.instance_count * S.grass)
+	RenderingServer.viewport_set_measure_render_time(view.get_viewport_rid(), true)
+
+
+static var _then := 0
+static var _wait := 0.0
+static var _sum := 0.0
+static var _n := 0
+static var _easy := 0.0
+static var _gpu := 0.0
+
+
+static func opened() -> void:      # loading isn't slowness
+	_wait = 1.2
+	_sum = 0.0
+	_gpu = 0.0
+	_n = 0
+	_easy = 0.0
+
+
+## Watches the time each picture takes. Too slow: a step down, or two. Easy for a while: a step up, but never back to one that failed.
+static func keep_pace(view: Viewport) -> void:
+	var now := Time.get_ticks_usec()
+	var dt := (now - _then) / 1000000.0
+	_then = now
+	if dt > 0.5 or level == 2 or hold:
 		return
-	view.msaa_3d = Viewport.MSAA_4X if level == 2 else Viewport.MSAA_2X
-	view.screen_space_aa = Viewport.SCREEN_SPACE_AA_SMAA
-	RenderingServer.directional_shadow_atlas_set_size(8192 if level == 2 else 4096, true)
-	RenderingServer.directional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_HIGH if level == 2 else RenderingServer.SHADOW_QUALITY_SOFT_LOW)
-	RenderingServer.environment_set_ssao_quality(RenderingServer.ENV_SSAO_QUALITY_MEDIUM if level == 2 else RenderingServer.ENV_SSAO_QUALITY_LOW, true, 0.5, 2, 50, 300)
+	judge(view, dt, RenderingServer.viewport_get_measured_render_time_gpu(view.get_viewport_rid()))
 
 
-static var _slow := 0.0
-static var _fast := 0.0
-
-
-## Draws at a lower size when the computer can't keep up, and goes back up when it can.
-static func keep_pace(view: Viewport, dt: float) -> void:
-	if level == 2 or dt <= 0.0:
+static func judge(view: Viewport, dt: float, gpu: float) -> void:
+	_wait -= dt
+	if _wait > 0.0:
 		return
-	_slow = _slow + dt if dt > 1.0 / 42.0 else maxf(_slow - dt * 2.0, 0.0)
-	_fast = _fast + dt if dt < 1.0 / 58.0 else 0.0
-	if _slow > 1.2 and view.scaling_3d_scale > 0.56:
-		view.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if rich() else Viewport.SCALING_3D_MODE_BILINEAR
-		view.scaling_3d_scale -= 0.1
-		_slow = 0.0
-	elif _fast > 12.0 and view.scaling_3d_scale < 0.99:
-		view.scaling_3d_scale = minf(view.scaling_3d_scale + 0.1, 1.0)
-		_fast = 0.0
+	_sum += dt
+	_n += 1
+	_gpu += gpu
+	if _sum < 0.6:
+		return
+	var took := _sum / _n
+	gpu_ms = _gpu / _n
+	_gpu = 0.0
+	frame_ms = took * 1000.0
+	_easy = _easy + _sum if took < 1.0 / 56.0 and (gpu_ms <= 0.0 or gpu_ms < 8.0) else 0.0
+	_sum = 0.0
+	_n = 0
+	if took > 1.0 / 48.0:
+		if not thin and gpu_ms > 0.5 and gpu_ms < took * 1000.0 * 0.45:      # the picture was ready in good time, so it's the processor
+			thin = true
+			_wait = 0.6
+			return
+		if step >= STEPS.size() - 1:
+			return
+		best_step = maxi(best_step, step + 1)
+		step = mini(step + (2 if took > 1.0 / 30.0 else 1), STEPS.size() - 1)
+		_wait = 0.5
+		apply(view)
+	elif _easy > 8.0 and step > best_step:
+		step -= 1
+		_easy = 0.0
+		_wait = 0.5
+		apply(view)

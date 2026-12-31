@@ -6,19 +6,19 @@ enum Dir { LEFT, RIGHT, UP, THRUST }
 const DIR_NAMES := ["left", "right", "overhead", "thrust"]
 
 const BLADE := 0.87
-const WINDUP := 0.34        ## shortest time to draw the blade back
-const RELEASE := 0.36       ## the swing itself
+const WINDUP := 0.46        ## shortest time to draw the blade back
+const RELEASE := 0.42       ## the swing itself
 const LIVE_FROM := 0.18     ## part of the swing in which the blade can hurt
 const LIVE_TO := 0.88
-const RECOVER := 0.26
-const REBOUND := 0.52       ## attacker thrown back by a good block
+const RECOVER := 0.36
+const REBOUND := 0.62       ## attacker thrown back by a good block
 const STAGGER := 0.42
 const BLOCK_RAISE := 0.03   ## a block works only once the blade is up
-const PARRY_TIME := 0.18    ## blocked this soon after raising: a perfect parry
-const GUARD_TIME := 0.42    ## blocked this soon: stopped. Later than this the guard is stale and only softens the blow
+const PARRY_TIME := 0.20    ## blocked this soon after raising: a perfect parry
+const GUARD_TIME := 0.50    ## blocked this soon: stopped. Later than this the guard is stale and only softens the blow
 const GUARD_REST := 0.28    ## pause before the next raise counts, so mashing the button fails
 const STALE_CUT := 0.55     ## share of the damage that gets through a stale guard
-const REBOUND_PARRY := 0.85
+const REBOUND_PARRY := 1.0
 const CONTACT := 0.42       ## part of the swing in which the blow usually lands
 enum Guard { OPEN, STALE, BLOCKED, PARRIED }
 const BLOCK_ARC := 1.25     ## radians either side of straight ahead

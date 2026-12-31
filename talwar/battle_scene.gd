@@ -42,6 +42,8 @@ var next_voice := 0
 var drums := AudioStreamPlayer.new()
 var horn := AudioStreamPlayer.new()
 var world := Node3D.new()
+var hits := Hits.new()
+var knock := AudioStreamPlayer.new()
 
 
 func _ready() -> void:
@@ -73,7 +75,10 @@ func _ready() -> void:
 	add_child(layer)
 	hud.game = self
 	layer.add_child(hud)
-	for n in ["clang", "hit", "whoosh", "step"]:
+	add_child(hits)
+	add_child(knock)
+	sounds.mark = [load("res://assets/sounds/mark0.wav"), load("res://assets/sounds/mark1.wav")]
+	for n in ["clang", "hit", "whoosh", "step", "flesh", "mail", "helm"]:
 		sounds[n] = range(3).map(func(i): return load("res://assets/sounds/%s%d.wav" % [n, i]))
 	sounds.fall = [load("res://assets/sounds/fall.wav")]
 	for i in 24:
@@ -94,7 +99,9 @@ func _ready() -> void:
 
 	battle = Battle.new(spec.get("seed", randi()))
 	battle.damage_to_player = spec.get("harm", 0.85)
-	battle.warning = spec.get("warning", 0.30)
+	battle.warning = spec.get("warning", 0.42)
+	battle.at_once = spec.get("at_once", 1)
+	battle.breather = spec.get("breather", 0.9)
 	battle.level_skill = spec.get("skill", 0.0)
 	if town:
 		battle.line_up_siege(Fort.new(town.half, town.wall_h, town.street, town.M.solids, spec.siege.prep), spec.mine, spec.theirs, spec.hero)
@@ -355,7 +362,7 @@ func _physics_process(dt: float) -> void:
 	for f in battle.fighters:
 		f.remember()
 	for i in (3 if not me.alive() and Input.is_physical_key_pressed(KEY_SPACE) else 1):
-		battle.step(dt, wish, look)
+		battle.step(dt * app.PACES[app.pace], wish, look)
 	_show_events()
 	if not over and battle.winner() >= 0:
 		_finish()
@@ -463,7 +470,7 @@ func _show_events() -> void:
 			"ram":
 				_sound("clang", e.at, 3.0)
 				_sound("fall", e.at, 6.0)
-				_burst(e.at + Vector3(0, 0.4, 0), Color(0.45, 0.30, 0.18), 30 if e.open else 12, 4.0, 0.06, false)
+				hits.burst("chips", _lift(e.at + Vector3(0, 0.4, 0)), Vector3.UP)
 				if me_near(e.at):
 					shake = maxf(shake, 0.9 if e.open else 0.45)
 				if e.open:
@@ -482,9 +489,11 @@ func _show_events() -> void:
 				if stuck.size() > 90:
 					stuck.pop_front().queue_free()
 			"horse_hit":
-				_sound("hit", e.at, -1.0 if mine else -6.0)
-				_burst(e.at, Color(0.42, 0.02, 0.01), 10, 2.4, 0.03, false)
+				_sound("flesh", e.at, 1.0 if mine else -6.0)
+				hits.burst("dust" if app.janta else "drops", _lift(e.at), Vector3.UP)
 				if who.is_player:
+					hud.mark("horse", "Horse")
+					_knock(0, -4.0)
 					hud.add_log("You hit the horse", Hud.GOLD)
 			"horse_down":
 				_lose_horse(who, true)
@@ -501,22 +510,28 @@ func _show_events() -> void:
 					hud.say("Your shield is broken", 1.6)
 			"block":
 				_sound("clang", e.at, 2.0 if mine else -5.0)
-				_burst(e.at, Color(1.0, 0.80, 0.35), 24 if e.perfect and mine else 10, 5.0 if e.perfect and mine else 3.4, 0.022, true)
+				hits.burst("flash" if e.perfect and mine else "sparks", _lift(e.at), Vector3.UP)
+				if who.is_player:
+					hud.mark("block", "Shield" if e.on.has_shield() and not e.perfect else "Blocked")
 				if mine:
 					shake = maxf(shake, 0.35)
 				if e.on.is_player and e.perfect:
 					hud.parry_glow = 1.0
 					hud.add_log("Perfect block. He's open!", Hud.BLUE)
 			"hit":
-				_sound("hit", e.at, 2.0 if mine else -5.0)
-				_burst(e.at, Color(0.42, 0.02, 0.01), 14, 2.4, 0.03, false)
+				_show_hit(e)
 				views[e.on.id].on_hit(e.head)
 				if e.on.is_player:
 					hud.hurt = 1.0
-					shake = maxf(shake, 0.9)
+					shake = maxf(shake, 0.7)
+					hud.struck_from(wrapf(e.on.angle_to(who.pos), -PI, PI))
+					hud.add_log("You took %d%s%s" % [int(e.amount), " from an arrow" if e.arrow else "", ", to the head" if e.head else ""], Hud.RED.lightened(0.25))
 				elif who.is_player:
 					shake = maxf(shake, 0.3)
-					hud.add_log("%d damage, %s%s" % [int(e.amount), "arrow" if e.get("arrow", false) else Combat.DIR_NAMES[who.dir], ", to the head" if e.head else ""], Hud.GOLD)
+					var kind: String = "kill" if e.dead else ("head" if e.head else ("armour" if e.stopped >= 0.3 else "flesh"))
+					hud.mark(kind, "%d" % roundi(e.amount), e.on)
+					_knock(1 if e.dead else 0, 0.0 if e.dead else -2.0)
+					hud.add_log("%d damage, %s%s" % [int(e.amount), "arrow" if e.get("arrow", false) else Combat.DIR_NAMES[who.dir], (", to the head" if e.head else "") + (". His armour took the rest" if e.stopped >= 0.3 and not e.dead else "")], Hud.GOLD)
 				if e.dead:
 					_sound("fall", e.on.pos, -3.0)
 					if who.is_player:
@@ -541,32 +556,42 @@ func _sound(n: String, at: Vector3, db: float) -> void:
 	v.play()
 
 
-func _burst(at: Vector3, colour: Color, n: int, speed: float, size: float, glow: bool) -> void:
-	var p := CPUParticles3D.new()
-	p.one_shot = true
-	p.explosiveness = 1.0
-	p.amount = n
-	p.lifetime = 0.45
-	p.direction = Vector3.UP
-	p.spread = 85
-	p.initial_velocity_min = speed * 0.4
-	p.initial_velocity_max = speed
-	p.gravity = Vector3(0, -9, 0)
-	var m := SphereMesh.new()
-	m.radius = size
-	m.height = size * 2
-	m.radial_segments = 5
-	m.rings = 3
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = colour
-	if glow:
-		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.material = mat
-	p.mesh = m
-	world.add_child(p)
-	p.global_position = at + Vector3(0, field.height(at.x, at.z), 0)
-	p.emitting = true
-	p.finished.connect(p.queue_free)
+## Your own blows are heard close by, wherever the eye is.
+func _knock(n: int, db: float) -> void:
+	knock.stream = sounds.mark[n]
+	knock.volume_db = db
+	knock.play()
+
+
+func _lift(at: Vector3) -> Vector3:
+	return at + Vector3(0, field.height(at.x, at.z), 0)
+
+
+## Steel on steel, or steel on a man. What it struck decides what you see and hear.
+func _show_hit(e: Dictionary) -> void:
+	var who: Fighter = e.who
+	var on: Fighter = e.on
+	var close := who.is_player or on.is_player
+	var steel: bool = e.cover >= 0.3                 # mail, plate or a helmet
+	var soft: bool = e.stopped < 0.3 or e.dead      # enough of it got through
+	var at := _lift(e.at)
+	var way: Vector3 = e.way.normalized() if e.way.length() > 0.01 else Vector3.UP
+	if who.is_player and not e.arrow:                # the blood follows the blade
+		way = who.right() * [1.0, -1.0, 0.0, 0.0][who.dir] + way * 0.6
+	_sound(("helm" if e.head else "mail") if steel else "flesh", e.at, 4.0 if close else -5.0)
+	if steel and soft:
+		_sound("flesh", e.at, 1.0 if close else -9.0)
+	var near := cam.position.distance_squared_to(at) < 1200.0
+	if near and steel:
+		hits.burst("sparks", at, -way + Vector3(0, 0.5, 0))
+	if near and app.janta:
+		hits.burst("dust", at, way + Vector3(0, 0.4, 0))
+	elif near:
+		hits.burst("blood" if soft else "drops", at, way + Vector3(0, 0.45, 0))
+		if soft or e.dead:
+			hits.stain(on.pos + way * randf_range(0.2, 0.9), randf_range(0.35, 0.6) + (0.5 if e.dead else 0.0), field)
+	if not app.janta:
+		views[on.id].bleed(1.0 - on.hp / on.max_hp)
 
 
 func _process(dt: float) -> void:
@@ -585,7 +610,13 @@ func _process(dt: float) -> void:
 		if v.dead_for < 6.0:
 			var on := v.f.pos_at(part)
 			v.lift = field.height(on.x, on.z)
-			v.sync(dt, part)
+			var far := cam.position.distance_squared_to(v.position)
+			var every := 1 if v.f.is_player or far < 150.0 else (2 if far < 700.0 else 3)
+			if Look.thin:
+				every = mini(every * 2, 4) if not v.f.is_player and far > 40.0 else every
+			if far > 40.0 and not cam.is_position_in_frustum(v.position + Vector3(0, 1, 0)):
+				every = 6
+			v.sync(dt, part, (Engine.get_process_frames() + v.f.id) % every == 0)
 		if v.mount:
 			v.mount.visible = v.visible or v.dead_for >= 0.0
 		if v.step_due and v.position.distance_squared_to(cam.position) < 200.0:

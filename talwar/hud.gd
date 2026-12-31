@@ -32,6 +32,55 @@ func say(text: String, secs := 2.0) -> void:
 	note_left = secs
 
 
+var mark_kind := ""
+var mark_text := ""
+var mark_left := 0.0
+var foe: Fighter             ## the man you hit last, with his health over his head
+var foe_left := 0.0
+var from_way := 0.0          ## where the last blow on you came from
+var from_left := 0.0
+const MARKS := {flesh = Color(1.0, 0.95, 0.85), head = Color(1.0, 0.42, 0.25), kill = Color(0.95, 0.16, 0.10), armour = Color(0.72, 0.78, 0.86), block = Color(0.45, 0.78, 0.98), horse = Color(0.95, 0.74, 0.30)}
+
+
+## A sign in the middle of the screen: your blow met something.
+func mark(kind: String, text: String, on: Fighter = null) -> void:
+	mark_kind = kind
+	mark_text = text
+	mark_left = 0.9 if kind == "kill" else 0.65
+	if on:
+		foe = on
+		foe_left = 3.0
+
+
+func struck_from(way: float) -> void:
+	from_way = way
+	from_left = 1.3
+
+
+func _marks(mid: Vector2) -> void:
+	if mark_left > 0.0:
+		var c := Color(MARKS[mark_kind], clampf(mark_left * 3.0, 0.0, 1.0))
+		var big := 1.0 + maxf(mark_left - 0.5, 0.0) * 1.6
+		if mark_kind == "block":      # a bar: stopped
+			for w in [[8.0, Color(0, 0, 0, c.a * 0.6)], [4.0, c]]:
+				draw_line(mid + Vector2(-20, -22) * big, mid + Vector2(20, -22) * big, w[1], w[0])
+		else:
+			for q in [Vector2(1, 1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]:
+				for w in [[7.0, Color(0, 0, 0, c.a * 0.6)], [3.5 if mark_kind != "kill" else 5.0, c]]:
+					draw_line(mid + q * 9.0 * big, mid + q * (22.0 if mark_kind == "kill" else 17.0) * big, w[1], w[0])
+		_text(mid + Vector2(34, -26), mark_text, 26 if mark_kind in ["head", "kill"] else 21, c)
+	if from_left > 0.0:
+		var a := -from_way - PI / 2.0
+		draw_arc(mid, 118.0, a - 0.34, a + 0.34, 20, Color(RED, clampf(from_left, 0.0, 0.9)), 9.0, true)
+	if foe and foe_left > 0.0 and foe.alive():
+		var at: Vector3 = foe.pos + Vector3(0, 2.08 + foe.seat() + game.field.height(foe.pos.x, foe.pos.z) + foe.pos.y, 0)
+		if not game.cam.is_position_behind(at):
+			var p: Vector2 = game.cam.unproject_position(at) * size / Vector2(game.get_viewport().get_visible_rect().size)
+			var fade := clampf(foe_left, 0.0, 1.0)
+			draw_rect(Rect2(p - Vector2(35, 4), Vector2(70, 8)), Color(0, 0, 0, 0.6 * fade))
+			draw_rect(Rect2(p - Vector2(34, 3), Vector2(68 * foe.hp / foe.max_hp, 6)), Color(RED, fade))
+
+
 func add_log(text: String, colour: Color) -> void:
 	log_lines.push_front({text = text, colour = colour, left = 5.0})
 	if log_lines.size() > 6:
@@ -42,6 +91,9 @@ func _process(dt: float) -> void:
 	hurt = move_toward(hurt, 0.0, dt * 1.6)
 	parry_glow = move_toward(parry_glow, 0.0, dt * 2.5)
 	note_left -= dt
+	mark_left -= dt
+	foe_left -= dt
+	from_left -= dt
 	for l in log_lines:
 		l.left -= dt
 	log_lines = log_lines.filter(func(l): return l.left > 0.0)
@@ -128,6 +180,7 @@ func _draw() -> void:
 			_arrow(mid, d, 30, 17 if on else 9, c)
 		draw_circle(mid, 2.0, Color(1, 1, 1, 0.7))
 		_ring(b, me, mid)
+		_marks(mid)
 		# Health
 		var w := 260.0
 		var at := Vector2(28, size.y - 48)
@@ -162,6 +215,8 @@ func _draw() -> void:
 	if mine > 1 or b.fighters.size() > 2:
 		var line: String = "F1 Hold    F2 Follow    F3 Charge       Now: " + Battle.ORDER_NAMES[b.order]
 		_text(Vector2(size.x - 420, size.y - 32), line, 15, Color(INK, 0.85), HORIZONTAL_ALIGNMENT_RIGHT, 392)
+	if game.app.speedo:
+		_text(Vector2(size.x - 420, 28), "%d pictures a second, detail step %d of 6" % [Engine.get_frames_per_second(), Look.step + 1], 14, Color(INK, 0.8), HORIZONTAL_ALIGNMENT_RIGHT, 392)
 	for i in log_lines.size():
 		_text(Vector2(28, 40 + i * 22), log_lines[i].text, 15, Color(log_lines[i].colour, clampf(log_lines[i].left, 0, 1)))
 	if note_left > 0.0:

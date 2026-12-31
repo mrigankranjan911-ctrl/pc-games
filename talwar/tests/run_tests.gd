@@ -7,7 +7,7 @@ var failures := 0
 ## Name a part to run only that: -- arms
 func _init() -> void:
 	var only := OS.get_cmdline_user_args()
-	for part: Callable in [rules, single_blows, duels, battles, arms]:
+	for part: Callable in [rules, single_blows, duels, battles, arms, keeper]:
 		if only.is_empty() or part.get_method() in only:
 			part.call()
 	print("TESTS FAILED: %d" % failures if failures else "ALL TESTS PASSED")
@@ -118,6 +118,30 @@ func battles() -> void:
 			wins += int(b.winner() == 0)
 			secs += b.time
 		print("  battle %d v %d: first side wins %d of 6, %.0f s, rules cost %.2f ms a step (worst %.1f)" % [size, size, wins, secs / 6, cost / 1000.0 / steps, worst / 1000.0])
+
+
+## The part that gives up fine detail on a slow computer.
+func keeper() -> void:
+	var run := func(ms: float, gpu: float, secs: float) -> void:
+		for i in int(secs * 1000.0 / ms):
+			Look.judge(root, ms / 1000.0, gpu)
+	Look.level = 1
+	Look.step = 0
+	Look.opened()
+	run.call(16.6, 5.0, 10.0)
+	check(Look.step == 0, "a quick computer keeps everything")
+	run.call(50.0, 48.0, 3.0)
+	check(Look.step >= 2, "a slow one sheds detail within three seconds (step %d)" % Look.step)
+	run.call(50.0, 48.0, 10.0)
+	check(Look.step == Look.STEPS.size() - 1, "and goes as low as it must")
+	run.call(16.6, 4.0, 60.0)
+	check(Look.step == Look.best_step, "it climbs back, but never to a step that failed")
+	Look.step = 0
+	Look.best_step = 0
+	Look.opened()
+	Look.thin = false
+	run.call(30.0, 4.0, 2.0)
+	check(Look.thin and Look.step == 0, "when the processor's slow, far men move in fewer frames first")
 
 
 ## Every culture and tier with its real weapons, shields, bows and horses.

@@ -30,3 +30,17 @@ for bar in range(4):
     if bar == 3:
         for k in range(8): drum(b + 2 + k * .25, 118, .25 + k * .04, 14)
 x[:R] += x[L:]; save('drums', x[:L], .6)
+# --- what a blow meets: flesh, armour, a helmet; and the knock that says it was your blow
+for i in range(3):                               # a cut into something soft: a slap, then a wet tear
+    t = T(.42); f = 130 - 14 * i; n = rng.normal(size=len(t))
+    tear = band(n, 700, 3200 + 400 * i) * np.exp(-((t - .055) / .045) ** 2) * (1 + .7 * np.sin(2 * np.pi * (46 + 9 * i) * t))
+    save(f'flesh{i}', 1.5 * np.sin(2 * np.pi * f * t * (1 - t * .9)) * np.exp(-t * 26) + 1.5 * band(n, 200, 1500) * np.exp(-t * 60) + 1.1 * tear, .85)
+for i, b in enumerate((610, 740, 540)):          # on mail or plate: a dull clank with a body behind it
+    t = T(.5); x = sum(a * np.sin(2 * np.pi * b * r * t + rng.random() * 6) * np.exp(-t * d) for r, a, d in ((1, 1, 26), (1.73, .8, 30), (2.62, .6, 36), (3.9, .5, 44), (5.6, .3, 55)))
+    rattle = sum(np.roll(band(rng.normal(size=len(t)), 3000, 8000) * np.exp(-t * 120), int(R * d)) * g for d, g in ((0, 1.6), (.028, .7), (.055, .45), (.09, .3)))
+    save(f'mail{i}', x + rattle + 1.6 * np.sin(2 * np.pi * 105 * t) * np.exp(-t * 28), .85)
+for i, b in enumerate((880, 1010, 790)):         # a helmet rings
+    t = T(.8); x = sum(a * np.sin(2 * np.pi * b * r * t + rng.random() * 6) * np.exp(-t * d) for r, a, d in ((1, 1, 6), (2.1, .7, 9), (2.9, .5, 13), (4.6, .4, 22)))
+    save(f'helm{i}', x + 2 * band(rng.normal(size=len(t)), 1500, 6000) * np.exp(-t * 80) + 1.3 * np.sin(2 * np.pi * 140 * t) * np.exp(-t * 30), .8)
+t = T(.16); save('mark0', np.sin(2 * np.pi * 330 * t) * np.exp(-t * 42) + .6 * np.sin(2 * np.pi * 165 * t) * np.exp(-t * 30) + .4 * band(rng.normal(size=len(t)), 1200, 4000) * np.exp(-t * 130), .7)
+t = T(.5); save('mark1', np.sin(2 * np.pi * 98 * t) * np.exp(-t * 11) + .6 * np.sin(2 * np.pi * 196 * t) * np.exp(-t * 14) + .35 * np.sin(2 * np.pi * 392 * t) * np.exp(-t * 9), .7)

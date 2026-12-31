@@ -4,9 +4,9 @@ extends RefCounted
 
 enum State { READY, DRAW, SWING, RECOVER, BLOCK, REBOUND, STAGGER, DEAD }
 
-const SPEED_FORWARD := 4.4
-const SPEED_SIDE := 3.1
-const SPEED_BACK := 2.4
+const SPEED_FORWARD := 4.0
+const SPEED_SIDE := 2.8
+const SPEED_BACK := 2.3
 
 var id := 0
 var team := 0

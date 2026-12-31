@@ -98,6 +98,7 @@ uniform vec3 skin;
 uniform vec3 dye;
 uniform vec3 dye2;
 uniform float print_;
+instance uniform float blood = 0.0;
 varying float code;
 %s
 float hash(vec2 p) { return fract(sin(dot(p, vec2(12.99, 78.23))) * 43758.5); }
@@ -162,6 +163,12 @@ void fragment() {
 	}
 	else if (abs(c.g / c.r - 0.80) < 0.03 && abs(c.b / c.r - 0.436) < 0.04) { c = pow(c, vec3(1.1)) * vec3(0.94, 0.90, 0.80); ROUGHNESS = 0.42; METALLIC = 0.85; }
 	else { c *= 0.90 + 0.16 * noise(UV * vec2(24.0, 60.0)); }
+	if (blood > 0.01 && kind >= 1 && kind <= 4) {
+		float soak = noise(UV * vec2(8.0, 7.0)) * 0.55 + noise(UV * vec2(31.0, 13.0)) * 0.30 + noise(UV * vec2(90.0, 70.0)) * 0.15;
+		float wet = smoothstep(0.80 - blood * 0.24, 0.92 - blood * 0.24, soak);
+		c = mix(c, vec3(0.42, 0.055, 0.045), wet * (kind == 4 ? 0.6 : 0.88));
+		ROUGHNESS = mix(ROUGHNESS, 0.45, wet);
+	}
 	ALBEDO = lit(c * 0.86);
 	RIM = kind == 1 || kind > 3 ? 0.0 : 0.10; RIM_TINT = 0.8;
 }

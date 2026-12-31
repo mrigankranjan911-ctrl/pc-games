@@ -2,7 +2,7 @@ extends Node
 ## Title, character creator, settings, saves, music, and the switch between the campaign and a battle.
 
 const SAVE := "user://campaign.sav"
-const SETTINGS := ["easy_block", "warnings", "sensitivity", "volume", "music", "grass", "quality", "janta"]
+const SETTINGS := ["easy_block", "warnings", "sensitivity", "volume", "music", "grass", "quality", "janta", "pace", "speedo"]
 const PRACTICE_KIT := [
 	["Sword and shield", {weapon = "talwar", side = "mace", shield = "steel", coat = "mail", hat = "rajput", head = "m1"}],
 	["Sword only", {weapon = "talwar", coat = "jama", hat = "rajput", head = "m1"}],
@@ -11,15 +11,18 @@ const PRACTICE_KIT := [
 	["Horse and sword", {weapon = "talwar", side = "spear", shield = "hide", coat = "mail", hat = "rajput", head = "m1", horse = "marwari"}],
 	["Horse and bow", {weapon = "turkbow", side = "talwar", coat = "padded", hat = "rajput", head = "m1", horse = "marwari"}],
 ]
-const LEVELS := [["Recruit", 0.15, 0.6], ["Soldier", 0.45, 0.85], ["Veteran", 0.78, 1.0]]
+## name, skill, share of the harm you take, how long a blow gives itself away, how many swing at you at once, the pause they leave you after a wound
+const LEVELS := [["Recruit", 0.15, 0.45, 0.60, 1, 1.3], ["Soldier", 0.45, 0.60, 0.45, 1, 0.9], ["Veteran", 0.78, 0.85, 0.32, 2, 0.4]]
+const PACES := [0.82, 1.0, 1.2]
 const SIZES := [["1 v 1", 1], ["10 v 10", 10], ["25 v 25", 25]]
 const LANDS := ["plains", "desert", "hills", "forest", "delta", "coast", "mountain"]
 ## [harm to the player, seconds of warning, extra enemy skill]
-const WILD := [[0.55, 0.36, -0.12], [0.85, 0.30, 0.0], [1.1, 0.24, 0.12]]
+const WILD := [[0.45, 0.60, -0.12, 1, 1.3], [0.60, 0.45, 0.0, 1, 0.9], [0.90, 0.30, 0.12, 2, 0.4]]
 const CONTROLS := "Move: W A S D, and the mouse to look.
 Attack: move the mouse to a side, hold the left button to draw back, let go to strike. Up chops down, and down thrusts.
 Block: click the right button just before the blow lands. Any side will do, because only the timing counts. If you click too early your arm tires and the blow gets through. If you click at the last moment, he reels and you've a free cut.
 Ring: when somebody swings at you a ring closes. Block as it shuts.
+Hits: a white cross means you cut him, grey that his armour took most of it, red a head or a kill, and a blue bar that he blocked. A red arc shows where a blow on you came from.
 Feint: press block while your sword is drawn back.
 Orders: F1 hold here, F2 follow me, F3 charge.
 On a horse: W spurs him on, S reins him in, and Shift holds him to a trot. Q changes weapon. With a bow, hold the left button to draw, aim with the middle of the screen, and let go.
@@ -72,6 +75,8 @@ var music := 0.5
 var grass := 1
 var quality := 1               ## 0 old renderer, 1 good, 2 best
 var janta := false
+var pace := 1                  ## how fast fights run, of PACES
+var speedo := false            ## show how fast the pictures come
 var bot := false
 
 var ui := CanvasLayer.new()
@@ -95,6 +100,7 @@ func _ready() -> void:
 	if _right_renderer():
 		return
 	Look.level = quality
+	Look.step = Look.first_step()
 	Look.apply(get_viewport())
 	add_child(ui)
 	ui.layer = 5
@@ -265,7 +271,9 @@ func _settings(back: Callable) -> void:
 	var v := _box("Settings", 760)
 	_pick(v, "Blocking", ["By timing", "Automatic"], int(easy_block), func(i): easy_block = i == 1; _save_settings(), ["Click just before the blow lands", "Hold the right button and you'll block most blows"])
 	_pick(v, "Timing ring", ["Off", "On"], int(warnings), func(i): warnings = i == 1; _save_settings())
-	_pick(v, "Picture", ["Fast", "Good", "Best"], quality, _set_quality, ["For old computers. The game starts again to change to this", "", "Needs a proper graphics card"])
+	_pick(v, "Fights", ["Slower", "Normal", "Faster"], pace, func(i): pace = i; _save_settings())
+	_pick(v, "Picture", ["Fast", "Automatic", "Best"], quality, _set_quality, ["For old computers. The game starts again to change to this", "Watches its own speed and gives up fine detail before it lags", "Needs a proper graphics card"])
+	_pick(v, "Show speed", ["Off", "On"], int(speedo), func(i): speedo = i == 1; _save_settings(), ["", "Pictures a second, in the corner of a fight"])
 	_pick(v, "Grass", ["None", "Some", "Plenty"], grass, func(i): grass = i; _save_settings(), ["Fastest", "", "Needs a graphics card"])
 	_pick(v, "Version", ["Full", "Janta (U/A)"], int(janta), func(i): janta = i == 1; _save_settings(), ["Nights in camp fade to black", "Leaves out lovers and nights in camp"])
 	_slide(v, "Mouse speed", sensitivity, 0.2, 3.0, func(x): sensitivity = x)
@@ -346,7 +354,7 @@ func start_practice() -> void:
 			a.append(World.soldier("rajput", 2))
 	_clear()
 	fight({mine = a, theirs = b, land = LANDS[practice.land], place = "", seed = randi() % 9999, title = "Beat him" if n == 1 else "Charge!",
-		hero = {hp = 100.0, sword = 3, turban = "c8262c", name = "You", gear = PRACTICE_KIT[practice.get("kit", 0)][1]}, harm = LEVELS[practice.level][2], colours = [Color("c8262c"), Color("2f6f5a")]}, _practice_over)
+		hero = {hp = 100.0, sword = 3, turban = "c8262c", name = "You", gear = PRACTICE_KIT[practice.get("kit", 0)][1]}, harm = LEVELS[practice.level][2], warning = LEVELS[practice.level][3], at_once = LEVELS[practice.level][4], breather = LEVELS[practice.level][5], colours = [Color("c8262c"), Color("2f6f5a")]}, _practice_over)
 
 
 func _practice_over(r: Dictionary) -> void:
@@ -433,7 +441,9 @@ func streets(on: bool) -> void:
 func fight(spec: Dictionary, then: Callable) -> void:
 	var wild: Array = WILD[campaign.w.s.wild if campaign else 1]
 	spec.harm = spec.get("harm", wild[0])
-	spec.warning = wild[1]
+	spec.warning = spec.get("warning", wild[1])
+	spec.at_once = spec.get("at_once", wild[3])
+	spec.breather = spec.get("breather", wild[4])
 	spec.skill = wild[2] if campaign else 0.0
 	after = then
 	scene = BattleScene.new()

@@ -2,12 +2,16 @@
 
 Mount & Blade: Warband, but richer, in the India of March 1658. Asked for by Mrigank on 30 Dec 2026. Free hand on design.
 
-## Where it stands: 0.8.0
+## Where it stands: 0.9.0
 
 One kingdom, Dara Shukoh's, from first steps to the throne. The other kingdoms are alive on the map (they trade, fight, take cities and send armies) and are visited through menus.
 
 - Agreed: sword fighting approved at 0.1.0. Straight through to 0.5 without stopping for approval. One kingdom end to end, then the rest.
 - 0.8.0: asked for by Mrigank, who found beards and hair "still looking painted on" and hands "not gripping any of the weapons". Fingers now close round whatever is held (`grip.gd`), spears are held in both hands, bowstrings and shield cords run to the fist. Hair and beards are strands grown on the skin (`tools/strands.py`); women wear a knot or a long plait. Clothes have quilting, sword belts, buckles, daggers, purses and gold thread, and women have necklaces, earrings, bangles, anklets and a brow jewel. No free Mughal hair, beards or soldiers were found, so all of it is made here. Cost: 50 men are 713 thousand triangles (627 in 0.7.0).
+- 0.9.0: Mrigank's first fights, on a company i5 laptop: too fast and too deadly, hard to tell what a blow did, and lag at 10 v 10.
+  - Pace: wind-up 0.34 to 0.46 s, swing 0.36 to 0.42 s, running 4.4 to 4.0 m/s. A blow gives itself away for longer. One man at a time swings at you (two on Veteran and Wild), and after a wound they leave you a breather. You take 45, 60 or 85% of the harm by level. A beginner's stand-in (`tests/pace_test.gd`) lives 13.9 s after his first wound in a duel with a Soldier (8.1 before) and wins 70% (33% before). Settings has Fights: Slower, Normal, Faster.
+  - Hits (`hits.gd`, `Hud.mark`): blood from soft places and stains that grow with the wound, sparks and a clank on mail and plate, a ring on a helmet, the damage by the crosshair, his health over his head, and a red arc for where a blow on you came from. The Janta version has dust instead of blood.
+  - Lag (`look.gd`): six steps of detail, chosen by watching the time each picture takes. Graphics built into the processor start on step 4.
 - 0.7.0: the people were redone after Mrigank called their looks a problem ("necks are too long, and they just don't look human"). Bodies, hands and faces now come from one real human model with photo skin, in the game and in the character editor. Cities were left alone: "fine for now".
 - Riding and bows: at most 3 rounds of fixes after Mrigank plays them. Used: 0. Fallback: horses for travel and charges only, and fights on foot.
 
@@ -70,8 +74,8 @@ Everyone is the same MakeHuman person, posed into the game's skeleton (`tools/mh
 
 ## Pictures
 
-Three settings. **Good** (the start) and **Best** use the newer renderer, with soft shadows, a moving sky and wet ground. **Fast** uses the old one. If the game runs slowly it draws fewer pixels by itself.
+Three settings. **Automatic** (the start) and **Best** use the newer renderer, with soft shadows, a moving sky and wet ground. **Fast** uses the old one. Automatic sheds soft corner shading, edge smoothing, shadow reach, grass and then size as it needs to. In software here, a 10 v 10 takes 384 ms a picture on step 1, 205 on step 4 and 120 on step 6 (`tests/cost_test.gd`); real graphics chips will differ. Settings can show the speed in a fight.
 
 ## Minimum computer assumed
 
-Windows 10, 64-bit, 4-core processor, 8 GB memory. For Good: a graphics chip from about 2018 onwards with Vulkan. For Fast: anything with OpenGL 3.3. Only ever run on a computer without a graphics card, so all of this is an estimate until somebody plays it.
+Windows 10, 64-bit, 4-core processor, 8 GB memory. For Automatic: a graphics chip from about 2018 onwards with Vulkan. For Fast: anything with OpenGL 3.3. 0.8.0 lagged on an i5 laptop at 10 v 10. 0.9.0 hasn't been tried there yet.

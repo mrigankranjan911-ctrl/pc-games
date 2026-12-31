@@ -92,6 +92,8 @@ func _ready() -> void:
 	for t in L.trees:
 		_plant(t[0], t[1], rng)
 	_rocks(rng)
+	Look.apply(get_viewport())
+	Look.opened()
 	if level > 0.0:
 		return
 	for team in 2:
@@ -180,14 +182,15 @@ func _grass(mask: Texture2D) -> void:
 		mm.set_instance_transform(i, Transform3D(Basis(Vector3.UP, rng.randf() * TAU), Vector3(rng.randf() * span, 0, rng.randf() * span)))
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = mm
+	Look.blades = mm
 	node.material_override = grass
 	node.custom_aabb = AABB(Vector3(-300, -20, -300), Vector3(600, 80, 600))
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(node)
 
 
-func _process(dt: float) -> void:
-	Look.keep_pace(get_viewport(), dt)
+func _process(_dt: float) -> void:
+	Look.keep_pace(get_viewport())
 	var cam := get_viewport().get_camera_3d()
 	if cam and grass:
 		var ahead := -cam.global_basis.z
