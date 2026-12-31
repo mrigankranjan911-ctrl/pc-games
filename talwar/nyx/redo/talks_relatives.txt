@@ -502,3 +502,75 @@
 > [kind] Rest. I will keep the watch. | She lets her feet warm by the fire. At the tent flap she says, "Wake me before the grain count." | love 5
 > [tease] The ledger can sleep too. | It has been more useful than most of the meeting. She closes it and stays beside you until the coals settle. | love 4
 > [leave] I will bring the stool. | Bring it in the morning. Tonight she takes your offered hand and rests quietly. | love 2
+
+@ amrita stranger
+: I have already named my price. You do not need to pretend you will pay it; just tell me what you can afford.
+> [honest] I have not brought a purse. | Good. Then we can discuss a person instead of a purchase. | like 6
+> [coin] I can pay more than the last man. | I am not a horse at auction. You may keep your offer. | like -4
+> [tease] What if I bargain? | Then bargain for the debts to be paid first. That is where the trouble is. | like 5
+
+@ amrita court1
+: My cousin's debt is written in three hands. I want it settled before anyone talks about my dowry.
+> [honest] Show me the three accounts. | I will. The total changes depending on who is holding the pen. | like 6
+> [kind] I can pay it today. | Pay the lender directly, and get a receipt with the amount written twice. | like 5
+> [hard] Your cousin made the debt. | Yes. I am still allowed to care what happens to him. | like 3
+
+@ amrita court2 needs love 20
+: The debt is smaller than we thought. I am glad. I am also annoyed that nobody checked the first account.
+> [honest] We should check every account. | We should. I will not let relief replace the arithmetic. | love 6
+> [tease] The lender may be disappointed. | He can be disappointed with the receipt. It is a very clear one. | love 4
+> [kind] You did the hard part. | No. The clerk did. I asked him to show his work. | love 5
+
+@ amrita family
+: My house wants a match with a full purse. I want enough for everyone to eat and no one to pretend a debt is a gift.
+> [honest] We can keep the accounts open. | Yes. I want to know what is owed, what is given, and who decided. | like 6
+> [coin] I can provide a large dowry. | I do not want to buy peace. Let us settle the old debts and keep the rest. | like 3
+> [kind] We can start small. | We can start honestly. Small will do. | like 5
+
+@ amrita secret needs love 40
+: I have been giving away a share of my bargaining money to women whose husbands owe the grain shop. I keep the names in a separate list.
+> [kind] You should not have to hide it. | I know. The list is not shameful. The people who made the debt fear it. | like 7, learn secret
+> [honest] May I read the list? | You may read it with me. Do not take it away from me. | like 6, learn secret
+> [hard] You are making the debts worse. | I am paying some of them. The debt is not the same as the person. | like 3
+
+@ amrita answer needs love 55
+: I will marry you if we keep one household account, open to both of us, and no one uses it to silence a person who owes money.
+> [honest] Yes. We will read it together. | Then I say yes. I will bring the book, and you can bring the ink. | love 7, quest amrita_ledger
+> [kind] I will pay the debts first. | Pay the ones we can prove. We will not buy silence with coin. | love 6, quest amrita_debt
+> [hard] I want your family to owe me. | Then the answer is no. I will not make a household out of a debt. | love -4
+
+@ amrita married needs love 60
+: The account book is open on the floor. My mother has already found an arithmetic mistake in the wedding costs.
+> [tease] Shall I blame the scribe? | Blame the price of sugar. It is easier and probably correct. | love 4
+> [kind] Let me add the costs. | Add them. I will check your sum and then feed the guests. | love 5
+> [honest] We should make it fair. | We have. The book is open and everyone has seen it. | love 7
+
+@ amrita lover needs love 60
+: My family says I have embarrassed them by living with you unmarried. The women on my list say they are worried I will stop helping.
+> [honest] What do you want to do? | I will tell them I am still here, and I will keep the list. You need to decide whether you can stand beside that. | love 6
+> [kind] We can help together. | Help the women, not my reputation. I can manage my family. | love 5
+> [leave] I do not want to cost you your family. | I can bear an argument. I cannot bear you deciding I have already lost. | love 4
+
+@ amrita love1
+: You returned the coin I overpaid you by. I was testing whether you count carefully.
+> [honest] I count when it matters. | It matters when another person is waiting for that coin. | love 5
+> [tease] I thought it was a gift. | Then next time I will wrap it. The amount will still be exact. | love 4
+> [kind] I did not want to take what was yours. | That is a good beginning. I am not giving you a medal for it. | love 6
+
+@ amrita love2 needs love 24
+: I do not need someone to rescue me from my family. I need someone who can sit through a difficult meal without changing the subject.
+> [honest] I can listen. | Listen to the whole thing. My aunt takes a long time to get to the point. | love 6
+> [kind] I will come to supper. | Come hungry. The lentils are good, and the conversation is not optional. | love 5
+> [tease] I can bring a better subject. | Bring dessert. My uncle will still talk about the debt. | love 4
+
+@ amrita love3 needs love 42
+: I say yes to you. I will still bargain, give money away, and ask where the account went. I hope you can live with that.
+> [honest] Yes. Keep doing all three. | Amrita smiles. "Then you can hold the book while I speak to my mother." | love 7
+> [kind] I want to help with the giving. | Help if asked. I know where the money goes. | love 5
+> [hard] I want a wife who saves every coin. | Then I say no. You want a different household. | love -4
+
+@ amrita camp needs love 50
+: She divides the last sweet between you, then checks the account by firelight before she sleeps.
+> [kind] Let the book wait until morning. | She closes it. "All right. I wanted to see that you would ask." | love 5
+> [tease] I will eat the bigger half. | She gives you the smaller one. "You should have counted first." | love 4
+> [leave] Finish the account. | She nods, finishes the sum, then leaves half the sweet beside your cup. | love 2
