@@ -1,0 +1,201 @@
+# id|moment|line
+dara|hello|Your name reached me before your horse. I prefer to hear the rider first.
+dara|friend|You have listened to scholars and soldiers without pretending they ask the same question.
+dara|foe|You mistake certainty for strength. I have watched stronger men do the same.
+dara|boast|I have translated books that my own court will not open.
+dara|gossip|Jafar Khan can leave a council without moving his chair. That is a rare skill.
+dara|war|My brothers have armies; I have a kingdom that still expects its grain.
+dara|beaten|You have beaten me in the field. Do not confuse the field with the empire.
+dara|mercy|You have let me ride away. I will remember the space you left between us.
+dara|ransom|My captors have counted the jewels. Have they counted the friends they just made?
+dara|emperor|The khutba may name you. The people will ask what the name has done.
+jafar|hello|I am Jafar Khan. If you have a complaint, make it before the tea cools.
+jafar|friend|You have kept your temper through two meetings. I will recommend you for a third.
+jafar|foe|I dislike men who make a simple bargain expensive by talking.
+jafar|boast|I have avoided three wars without raising a sword. My wife says this is not a record.
+jafar|gossip|Raghunath keeps accounts so carefully that even his enemies know what they owe.
+jafar|war|The princes have found a use for every horse in the city. The stables are not impressed.
+jafar|beaten|You have won the argument with steel. Let us see whether you can close the account.
+jafar|mercy|You spared me. I will repay you with the inconvenience of being remembered.
+jafar|ransom|They have set my price. My wife will tell them the number is vulgar.
+jafar|emperor|I have seen men become emperors. The clever ones ask who is feeding the kitchens.
+raghunath|hello|Give me your district, the revenue, and the date. We can discuss your name afterward.
+raghunath|friend|You brought receipts. It is a small courtesy with a long life.
+raghunath|foe|Your men call it a gift. The villages call it a tax with a better coat.
+raghunath|boast|I have found a missing lakh by asking three clerks what they ate.
+raghunath|gossip|Dara reads the old books. Someone must still count the new grain.
+raghunath|war|Four princes want money. None has asked how much the road can bear.
+raghunath|beaten|You have taken the field. The revenue register remains where it was.
+raghunath|mercy|You let me go. I will not call that kindness until the account is clear.
+raghunath|ransom|Write the sum down. If you cannot, you have not earned it.
+raghunath|emperor|The seal is yours. The figures are not; they belong to the land.
+bahadur|hello|I am Bahadur Khan. I ride early, eat late, and dislike a soft saddle.
+bahadur|friend|Your scouts did not leave the rear men behind. I saw that.
+bahadur|foe|You brought too few men and too much confidence. That is an expensive mixture.
+bahadur|boast|A tiger skin is warm. The tiger had a different opinion.
+bahadur|gossip|Diler bends horseshoes at council. I bend them after council, when the iron is cooler.
+bahadur|war|My men are ready. The horses are ready. The grain cart is not.
+bahadur|beaten|You have beaten us. My men still know how to ride home.
+bahadur|mercy|You let me keep my horse. I will not spend that kindness cheaply.
+bahadur|ransom|A fair price buys my release. An insult buys you another fight.
+bahadur|emperor|If you take the throne, pay the riders before you praise them.
+mahabat|hello|I am Mahabat Khan. Stand where I can see your hands and your companions.
+mahabat|friend|You kept your word when silence would have been easier.
+mahabat|foe|My father took an emperor. I learned not to confuse nerve with judgment.
+mahabat|boast|I have survived thirty years of men who believed a loud room was a safe room.
+mahabat|gossip|Dara leaves books open. Raghunath leaves accounts closed. Both know who may enter.
+mahabat|war|A prince has asked for my loyalty and another has asked for my road. Neither asked for my advice.
+mahabat|beaten|You have won this day. Do not make me repeat it for your officers.
+mahabat|mercy|You have released me. I will not mistake that for friendship.
+mahabat|ransom|My family knows how to pay. They also know how to remember.
+mahabat|emperor|The throne is not a shield. It is a place where every hand can reach you.
+diler|hello|I am Diler Khan. If you have a plan, make it short enough to survive a council.
+diler|friend|You paid the men before asking for another march. That is uncommon sense.
+diler|foe|You have spoken for an hour. I could have bent three horseshoes in that time.
+diler|boast|This shoe was straight when I began. The council was not.
+diler|gossip|Bahadur takes the early road. I take the road with better water.
+diler|war|The war has eaten the oats and now it has started on the horseshoes.
+diler|beaten|You have won. My men will still remember the road you left open.
+diler|mercy|You let me go. I will tell the truth about your command, which may annoy you.
+diler|ransom|Name the price once. If it changes, I will need a new horse.
+diler|emperor|Take the throne if you like. Keep the road open and the smiths paid.
+sinsini|hello|The collector came here once. He left lighter than he arrived.
+sinsini|friend|You let the village finish its count before you offered a number.
+sinsini|foe|A horse and a title do not make a tax fair.
+sinsini|boast|My women can hide grain faster than your clerk can find the ledger.
+sinsini|gossip|Bhadawar charges for a guide. At least he tells you where the ravine is.
+sinsini|war|The village has heard four princes are fighting. It has only one harvest.
+sinsini|beaten|You can take my men. You will still need the farmers next spring.
+sinsini|mercy|You let me go. I will remember which villages you did not burn.
+sinsini|ransom|I have no jewel to give you. I have grain, and the measure is honest.
+sinsini|emperor|A throne does not grow wheat. Remember who puts it on the table.
+bhadawar|hello|You have reached the ravines. Leave the map out; it is useful for finding your way back.
+bhadawar|friend|You asked the guide before ordering the column. That is why they returned.
+bhadawar|foe|You brought an army into my ravine and called the lost men a surprise.
+bhadawar|boast|A whole army once got lost here. I charged it for the guide and the water.
+bhadawar|gossip|Kirat Singh has lost villages to settlers and papers. I would keep both in sight.
+bhadawar|war|The ravines are quiet. It is the roads above them that keep sending trouble down.
+bhadawar|beaten|You found the path out. That is better than most.
+bhadawar|mercy|You let me keep my guide. I will show you the dry crossing.
+bhadawar|ransom|I can pay in silver or directions. One will last longer.
+bhadawar|emperor|If you need a throne, build it where the river cannot undercut the stones.
+mewat|hello|Welcome. We have two calendars and one meal. You may choose which arrives first.
+mewat|friend|You asked what the neighbours celebrate before you set the date. That saved us a quarrel.
+mewat|foe|You can call my customs untidy after you have learned the road.
+mewat|boast|I keep both festival lists. It is the only way to know when the market closes.
+mewat|gossip|Firoz says a toll should be clear. Dost Ali says the same thing after collecting it.
+mewat|war|The war has made the caravan late. The wedding has not agreed to wait.
+mewat|beaten|You have beaten my riders. They will still know every turn in the lane.
+mewat|mercy|You let me ride home. I will send you the date of the next fair.
+mewat|ransom|My people can raise a ransom. They will ask why first.
+mewat|emperor|Keep the roads safe and the festivals possible. The rest can be argued over tea.
+katehr|hello|My village boundary is the old stone, not the line your clerk drew last week.
+katehr|friend|You brought the map and asked the neighbours where the marker stood.
+katehr|foe|Three villages are gone from my account. Four more are trapped in somebody else's handwriting.
+katehr|boast|I can name every field that changed hands and every clerk who moved the line.
+katehr|gossip|Dip Chand worries about one road. He is right; a road can be a promise or a threat.
+katehr|war|The settlers have asked for a guard. The old families have asked for their land.
+katehr|beaten|You have taken my post. The boundary has not moved with it.
+katehr|mercy|You let me go. I will bring the witnesses next time.
+katehr|ransom|I will pay you when the claim is settled, not before.
+katehr|emperor|Rule the papers as well as the swords, or the villages will go missing again.
+kahlur|hello|We have seven temples and one road. You may inspect either; the road needs more work.
+kahlur|friend|You asked where the road floods before promising to build it.
+kahlur|foe|Your men can cross the pass. Your carts cannot. I said this yesterday.
+kahlur|boast|I know every stone on the road. Most of them are loose.
+kahlur|gossip|Kaul has eleven villages and nine thousand books. He worries about the damp in only one.
+kahlur|war|If the pass closes, no prince will hear our message until spring.
+kahlur|beaten|You have beaten my small force. You have not opened the pass.
+kahlur|mercy|You let me return. I will show you where the road needs a bridge.
+kahlur|ransom|I can give you a road crew, not a purse. They are more useful here.
+kahlur|emperor|A king who keeps one road open may govern better than one with many banners.
+kartarpur|hello|I can sell you a horse. I may give away the profit after supper.
+kartarpur|friend|You paid the price we agreed. I have already decided what to do with the coin.
+kartarpur|foe|You haggled until the horse was tired. The horse still cost the same.
+kartarpur|boast|I bargain hard. Then I give half away. The arithmetic is mine.
+kartarpur|gossip|Bidhi Chand's nephew had a good horse. The story is better when the horse stays in it.
+kartarpur|war|The caravans have stopped trusting the road. The horses are getting restless.
+kartarpur|beaten|You have won the fight. I still know what your horse is worth.
+kartarpur|mercy|You let me go. I will return with a horse and a bill.
+kartarpur|ransom|I will pay the sum. I will also tell everyone what you charged.
+kartarpur|emperor|Pay the people who carry your goods. Then ask them to carry your name.
+sial|hello|At this bend, people argue about Heer. I keep the crossing open and let the argument pass.
+sial|friend|You did not ask me to settle the old story. You asked whether the ferry was safe.
+sial|foe|I will not sell the tale of Heer to make your court seem wise.
+sial|boast|My men know this bend at night. The river does not care who owns the bank.
+sial|gossip|Dost Ali charges every caravan. He also guards the road. Ask which part you paid for.
+sial|war|The river is high. The armies are still asking for a crossing.
+sial|beaten|You have taken the bank. The current has not agreed to your command.
+sial|mercy|You let me go. I will tell the ferrymen to take your wounded first.
+sial|ransom|You can have coin or a safe crossing. Choose before the water rises.
+sial|emperor|The river will carry your orders only as far as the next bend.
+langah|hello|You have paid a toll. I will also guard you. It is a confusing arrangement.
+langah|friend|You asked what the caravan was carrying before setting the price.
+langah|foe|You want a safe road without paying the people who keep it safe.
+langah|boast|My riders guard the pass and collect its toll. They do both before breakfast.
+langah|gossip|Sial holds one bend. I hold the road to it. We make a useful disagreement.
+langah|war|The caravan route is full of soldiers who cannot read a toll board.
+langah|beaten|You have beaten my riders. The pass remains narrow and the toll remains due.
+langah|mercy|You let me keep my horse. I will take your message across the pass.
+langah|ransom|Pay the toll and the ransom separately. I am not a careless accountant.
+langah|emperor|If you want trade, protect the road and publish the price.
+rajauri|hello|The pass has one road and two stories. I keep both, and the letter in my chest.
+rajauri|friend|You asked for the letter without demanding to read it in public.
+rajauri|foe|You have mistaken a family connection for a promise of obedience.
+rajauri|boast|I can keep a pass open in snow and a secret closed in summer.
+rajauri|gossip|Dip Chand keeps one road. I keep a pass. Neither is a small duty.
+rajauri|war|The snow has closed the upper path. The messengers have started arguing with it.
+rajauri|beaten|You have my post. You do not have the letter.
+rajauri|mercy|You let me go. I will carry your reply if it is written plainly.
+rajauri|ransom|A letter has no ransom price. The seal may have one.
+rajauri|emperor|Keep the pass safe, and do not ask every household to prove its loyalty.
+kaul|hello|Mind the damp. The books are dry because I am not.
+kaul|friend|You asked before moving the manuscripts. The rain has ruined enough of my life.
+kaul|foe|You are welcome to take the village. Leave the books where they are.
+kaul|boast|I have eleven villages, nine thousand books, and one leak I cannot locate.
+kaul|gossip|Sharika can name the kings. I keep the books that prove they made mistakes.
+kaul|war|The library has no walls thick enough for the princes' arguments.
+kaul|beaten|You have won the village. The books are still in order.
+kaul|mercy|You let me stay with the library. That is the first sensible order today.
+kaul|ransom|I can offer a manuscript copy. The original stays here.
+kaul|emperor|A ruler who reads only praise will be badly informed by winter.
+khattak|hello|I have fifty sons and two thousand poems. You may ask for either list.
+khattak|friend|You listened to the poem before asking how many men I could raise.
+khattak|foe|You came for my riders and left before hearing the verse. That is poor bargaining.
+khattak|boast|I can recite a poem longer than your council can keep quiet.
+khattak|gossip|Khushal says Bahadur's tiger was annoyed. I would like to hear the tiger's version.
+khattak|war|The pass is full of messengers. None have brought me a good poem.
+khattak|beaten|You have taken the field. I will write what I saw, not what you prefer.
+khattak|mercy|You let me leave. I will remember the road and the verse I did not finish.
+khattak|ransom|I can pay in coin, horses, or a poem you will hear for the rest of the evening.
+khattak|emperor|If you want to be remembered, do something worth a poem and survive the telling.
+hazara|hello|The snow keeps better count than my clerk. It has not forgotten the last army.
+hazara|friend|You gave the scouts a day to read the pass before sending the column.
+hazara|foe|You have brought a lowland plan into a high valley. The valley is not obliged to agree.
+hazara|boast|Two hundred archers and one hawk are enough to make a long road feel longer.
+hazara|gossip|Mahabat watches the room. I watch the ridge. We both prefer not to be surprised.
+hazara|war|The pass is closing. A letter can still travel if the messenger is light.
+hazara|beaten|You have beaten my archers. The snow is still on my side.
+hazara|mercy|You let me keep the hawk. I will send you a warning before the pass closes.
+hazara|ransom|You can ask for silver after the thaw. Today you can ask for a safe way down.
+hazara|emperor|A throne at Delhi cannot command snow. Plan for what it cannot command.
+kishangarh|hello|My lake is small. The painter is good. The court has made a very large claim about my death.
+kishangarh|friend|You asked me to live before asking me to die for Dara's elephant.
+kishangarh|foe|I swore an oath. I did not swear to make it your joke.
+kishangarh|boast|My painter can make a small court look larger than it is. I cannot.
+kishangarh|gossip|Chhatrasal has fought fifty-two battles. He keeps a saffron robe ready for the next.
+kishangarh|war|The lake is low. The soldiers have begun asking whether paint can feed them.
+kishangarh|beaten|You have beaten my guard. Do not call the oath broken for me.
+kishangarh|mercy|You let me keep my life. My painter will need a new subject.
+kishangarh|ransom|The treasury is small. The lake is smaller. The painter may be able to help.
+kishangarh|emperor|The oath was mine. The people around it were never yours to spend.
+bundi|hello|I have fought fifty-two battles. I am having a robe made for the fifty-third.
+bundi|friend|You let my old soldiers rest before you asked for another march.
+bundi|foe|You call this reckless. I call it a battle that has not yet started.
+bundi|boast|Fifty-two battles, and the tailor still asks for my measurements.
+bundi|gossip|Roop Singh swore to die before an elephant. I hope he has reconsidered the position.
+bundi|war|The robe is not ready. The war has ignored the tailor's schedule.
+bundi|beaten|You beat me. The robe is still being made.
+bundi|mercy|You let me go. I will wear the saffron at home, where the tea is better.
+bundi|ransom|Name the price. I have paid more to a tailor for less cloth.
+bundi|emperor|Do not count battles as years. Some of us would be very old.
