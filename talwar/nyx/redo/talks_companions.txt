@@ -670,3 +670,170 @@
 > [kind] Let us finish the tea, then talk. | She pours, makes a note, and listens. At the flap, she says, "Tomorrow I will show you the shop accounts." | love 5
 > [tease] I am not on the payroll. | You are not. That is why I did not write your name beside the cup. She smiles and closes the book. | love 4
 > [leave] Keep the book open. | She nods. In the morning the book is still there, and breakfast is waiting beside it. | love 2
+@ english stranger
+: Tom Hasker. The Company pays me to count cargo and my mother pays me to write home. Both employers think I am late.
+> [honest] What do you want to do after this? | Buy a passage home. I have already told my mother I am well. | like 6
+> [tease] Is she likely to believe you? | She knows my cough. She will know I am lying by the second line. | like 4
+> [coin] I can pay your passage. | I will earn it. I do not want to arrive home as somebody else's favour. | like 5
+
+@ english road1
+: That cloud has the shape of a ship. It is probably a cart. I have been wrong about ships before.
+> [tease] Does it have a cargo? | If it is a ship, onions. The Company has been buying onions everywhere. | like 3
+> [honest] You miss the sea. | I miss my mother's kitchen. The sea came between us, but it was not the worst part. | like 6
+> [learned] What did you carry last? | Cloth and a barrel of vinegar. The vinegar survived the voyage. | like 4
+
+@ english road2
+: My cough is worse at night. I have told my mother it is the dust.
+> [kind] Let the healer listen to your chest. | I will. If he says it is dust, I can write that with a straight hand. | like 6
+> [hard] You need to stop hiding it. | I know. I will tell her when I have something useful to say. | like 3
+> [tease] Write home in larger letters. | She reads them aloud. The neighbours know my health already. | like 4
+
+@ english trouble
+: The Company wants me to sign the cargo list before the bales are counted. If I refuse, the ship leaves without my pay.
+> [honest] Count them first and sign after. | I will. If the ship sails, I will send my mother the unpaid list. | like 6, deed honour 1
+> [coin] Sign and take the wages. | I have already thought about it. I would rather be hungry than explain that signature. | like 4, money 20
+> [hard] Tell the captain you will report him. | He will laugh. I will still say it, and see whether he can keep laughing. | like 5, renown 1
+
+@ english secret needs like 40
+: I wrote home that I was well, though this cough has lasted all winter. My mother knows the lie; she has not named it yet.
+> [kind] Write the truth next time. | I will. I want her to hear it from me, not from a Company clerk. | like 7, learn secret
+> [honest] Why not tell her sooner? | She is alone. I did not want another worry crossing the sea. | like 5, learn secret
+> [tease] Tell her the cough is a ship's bell. | She would ask what ship. She asks good questions. | like 4
+
+@ english quarrel
+: Moti says my road will bring soldiers to his kin. I said the Company road already has soldiers on it.
+> [honest] Did you hear what he meant? | I did. I still have to earn my passage, but I can stop calling the road empty. | like 5
+> [hard] Tell him to keep out of the port. | He knows the port better than I do. That is not the same as agreeing. | like 2
+> [kind] Ask him how to travel without harm. | I will. I will also ask him what harm already looks like. | like 6
+
+@ english parting
+: I have enough coin for the passage. I am going home. The cough is still here, but at least the letter will be true.
+> [kind] Take a warmer coat. | I will. My mother will inspect it before she asks about the voyage. | like 5
+> [honest] I hope she is glad to see you. | She will be. Then she will ask why I wrote that I was well. | like 6
+> [leave] Go safely. | I know the route now. It is the arriving that worries me. | like 3
+
+@ e_ottoman stranger
+: Mustafa Rumi. I can repair the spring on a matchlock, but I cannot repair a captain who fires before the line is ready.
+> [battle] Show the recruits how to hold it. | I will. Keep them away from the powder until they can count to ten. | like 6
+> [learned] What kind of spring? | The one that failed on night watch. The old part is still in my pouch. | like 5
+> [tease] Can you fix my captain? | No. I can only make his weapon behave. | like 4
+
+@ e_ottoman road1
+: The weapon has a clean barrel and a bad strap. We should fix the strap before we admire the barrel.
+> [honest] I will find leather. | Bring a strip without a cut. I would like one morning without a repair. | like 5
+> [hard] The strap can wait. | It can. The weapon will fall at the worst moment. Then it will not wait. | like 4
+> [tease] You enjoy being right. | I enjoy the weapon staying in one piece. The rest is an accident. | like 3
+
+@ e_ottoman road2
+: The recruit keeps polishing the stock. He has not cleaned the pan.
+> [learned] Teach him the order again. | I will. This time he can teach it back to me before he touches the powder. | like 6
+> [kind] Let him learn at his pace. | I do. A slow recruit is better than a quick funeral. | like 5
+> [tease] Give him a mirror. | He would polish the mirror. Then perhaps he would see the pan. | like 4
+
+@ e_ottoman trouble
+: The captain wants to use a damaged matchlock for a demonstration. The spring may break, and the recruits will be standing close.
+> [hard] Refuse the demonstration. | I will. He can call me disobedient after the recruits are safe. | like 6, deed honour 1
+> [learned] Replace the spring first. | I have a spare. It will take an hour and one less weapon on the line. | like 5, wait 1
+> [brave] Stand behind the recruits and watch. | I will stand behind them. I will also tell them to step back. | like 3
+
+@ e_ottoman secret needs like 40
+: I kept the broken spring from a matchlock that failed on night watch. The captain blamed the soldier, but the metal was cracked.
+> [honest] You kept the proof. | Yes. The soldier was punished. I still have not found a way to return the man's name. | like 7, learn secret
+> [hard] You should have spoken then. | I should. I was afraid the captain would put the same fault on me. | like 5, learn secret
+> [kind] I will help clear the soldier's name. | Bring the spring to the quartermaster. I will stand beside you. | like 6, deed justice 1
+
+@ e_ottoman quarrel
+: Guard calls my repair notes a library. I say his axe has never needed a spring.
+> [tease] Perhaps he should add one. | He tried. It did not improve the axe or the conversation. | like 4
+> [honest] He trusts the weapon more than paper. | Then I will show him the notes on the day the blade cracks. | like 5
+> [hard] Make him read them. | I did. He asked why an axe has no spring. I said exactly. | like 6
+
+@ e_ottoman parting
+: You kept asking me to sign off weapons I had not checked. I am leaving before one of them breaks in a recruit's hand.
+> [honest] I asked you to do wrong. | Yes. I will not do it again for you. | like 2
+> [kind] Take the spare spring. | Keep it. Someone on your next watch will need a careful repair. | like 4
+> [leave] I will stop asking. | Good. A repaired weapon should not need a repaired promise. | like 3
+
+@ e_ava stranger
+: Nay Myo. I can tie a boat in rising water. I cannot tie a man to a promise he did not make.
+> [honest] What promise do you want? | A way home with enough coin to settle what my brother owes. | like 6
+> [brave] I will help you earn it. | Earn it beside me. I will not ask you to carry my family's debt. | like 5
+> [tease] Can you tie my boots? | If you stop moving. The boat is easier. | like 4
+
+@ e_ava road1
+: The river is rising. The cart is still tied to the tree. This is the wrong order.
+> [brave] Cut the line and move the cart. | I will cut it. You take the front wheel; the ground is soft. | like 5
+> [learned] Which bank is safer? | The one with fewer trees leaning over it. The river has been there first. | like 6
+> [hard] Leave the cart. | If it belongs to someone, we should at least move it above the waterline. | like 3
+
+@ e_ava road2
+: The ferry rope is too short for this current. The boatman says it worked yesterday.
+> [honest] Yesterday is not today. | Exactly. Tie a second line to the upstream tree. | like 5
+> [kind] Help the boatman find another route. | I will. He has been hauling all morning and is too tired to admit the river changed. | like 6
+> [tease] Ask the river for yesterday back. | I did. It sent me a wet boot. | like 4
+
+@ e_ava trouble
+: My brother's debt is due. If I send coin, the crew will be short for provisions. If I keep it, he may lose the boat.
+> [kind] Send enough to keep the boat. | I will. The crew can eat from my share until the next port. | like 6, money -20, food -1
+> [trade] Pay the crew first and negotiate later. | That is fair. I will write to him before the boat leaves. | like 5, deed honour 1
+> [hard] Let your brother lose the boat. | He may. I will not ask the crew to pay for a debt they did not make. | like 4
+
+@ e_ava secret needs like 40
+: I once paid a ferry fee for a stranger who could not speak to the boatman. I was afraid the boat would leave before he could explain.
+> [kind] You helped him cross. | I did. He gave me a small shell. I have kept it in my pocket. | like 7, learn secret
+> [honest] You did not need a reward. | I know. It was still good to hear him say thank you. | like 6, learn secret
+> [tease] Was the shell valuable? | No. It is only a shell. It reminds me the man got home. | like 4
+
+@ e_ava quarrel
+: Tuan Rahim says my boat crew took his pepper crate. My crew says his cargo list is wrong.
+> [honest] Check both tallies. | I will. If my men took it, I will return it before we leave the port. | like 6
+> [hard] Tell him to prove it. | He can. He has a receipt. The trouble is that the receipt is in the wrong language. | like 4
+> [trade] Split the crate's value. | No. We will find the crate or the record first. | like 5
+
+@ e_ava parting
+: I have enough to pay the debt and a little left to repair the boat. I am going home before the crew spends it.
+> [kind] Let me come to the port with you. | Come if you want. I am not asking you to carry the debt. | like 6
+> [honest] Your brother will be glad. | He will. He will complain about the boat first. | like 5
+> [leave] I hope the boat holds. | It will. I have checked the rope twice. | like 4
+
+@ e_aceh stranger
+: Tuan Rahim. I carry pepper and letters. I do not carry a false weight, even when the profit is good.
+> [trade] Show me your pepper. | I will. You can smell the cargo before I ask what you are willing to pay. | like 5
+> [honest] Why refuse the false weight? | Because the same buyer may meet me at another port. | like 6
+> [tease] The pepper will tell on you. | It has already done so. My nose is ruined. | like 4
+
+@ e_aceh road1
+: The cart is too heavy for the bridge. We can unload the pepper or wait for a larger ferry.
+> [trade] Move half the load at a time. | Good. The bridge will hold and the pepper will stay dry. | like 6
+> [brave] Take the whole cart across. | No. I will not test a bridge with another person's cargo. | like 2
+> [learned] Ask the bridge keeper for its limit. | I will. It is better to know the number than argue with wood. | like 5
+
+@ e_aceh road2
+: The letter has been in the rain. The seal is intact, but the paper may not be.
+> [honest] Dry it before opening. | I will. The sender deserves to know if the ink ran. | like 6
+> [kind] Wrap it in my cloth. | Thank you. I will return the cloth after the message is delivered. | like 5
+> [tease] Ask the rain to read it. | The rain is a poor reader. It takes the words away. | like 4
+
+@ e_aceh trouble
+: A buyer offers a high price for pepper with the weights changed. The crew could pay its debts with the profit.
+> [honest] Refuse the altered weight. | I will. We can pay what we owe with an honest cargo. | like 7, deed honour 2
+> [trade] Offer a smaller load at a fair weight. | He may refuse. If he accepts, the crew still earns enough for provisions. | like 5, deed trade 1
+> [hard] Sell it and hide the record. | No. I have already refused this sort of cargo three times. | like 3, deed lies -1
+
+@ e_aceh secret needs like 40
+: I refused three offers to carry cargo with a false weight. My brother says the lost profit could have paid his debt.
+> [honest] Your brother should know why. | I told him. He was angry, then asked me to send the next fair price. | like 7, learn secret
+> [kind] You protected your name. | I protected the buyer too. A name is easier to keep when no one else pays for it. | like 6, learn secret
+> [coin] Maybe one false load would help. | It might. Then the next one would be easier to accept. | like 4
+
+@ e_aceh quarrel
+: Nay Myo wants to send a boat out in rising water. He says the crew can tie a line. I say the river has already taken one.
+> [honest] Ask the crew what they think. | I will. They should choose the risk, not either of us alone. | like 6
+> [hard] Stop the crossing. | I have. He says the boat can manage. We will argue until the water decides. | like 3
+> [brave] Tie two lines and go. | That is better than one. I still want the crew to agree first. | like 5
+
+@ e_aceh parting
+: I am leaving for the next port. You keep asking me to carry goods without a fair manifest.
+> [honest] I should have trusted your account. | Yes. I have spent too long proving what should have been obvious. | like 2
+> [kind] Take the pepper and sell it fairly. | I will. The crew gets its share before the buyer gets his. | like 5
+> [leave] I will change the manifest. | Change it before you load. I will not come back to check twice. | like 3
