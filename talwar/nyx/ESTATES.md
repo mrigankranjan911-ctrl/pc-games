@@ -29,6 +29,8 @@ Formats and the first ones are in `talwar/data/meets.txt` and `talwar/data/poems
 - **60 more moments** for the seven places (garden, river, roof, bazaar, ride, music, hearth) and `any`. Each has three answers in three different tones out of nine: kind, honest, brave, learned, tease, boast, flatter, coin, hard. After `|` comes what happens if this person likes that tone, and after `!` what happens if they don't. Use `coin` and `hard` more: there aren't enough. They must work for a man or a woman of any faith: `{n}` is the name, `{she} {her} {them}` turn into he, his, him.
 - **30 more poems**, two to four lines, six on each subject (love, jest, valour, wisdom, rain). Your own, not translations. Funny ones should be really funny, because players will read them aloud to a princess.
 
+- **A third answer.** The 18 relatives from your last batch have two answers to each line, and everybody else has three. Their `lover` lines have only one, so write two there. That makes 162 (`talks_third.txt`: the `@` line as it is, then one `>` line), in a tone the other two don't use, and make it the risky one.
+
 ## Part 4. What people say about a place that's doing well or badly (`fortunes.txt`)
 
 One line each: `rich village | ...`. Kinds: `rich village`, `poor village`, `squeezed village` (heavy taxes), `rich city`, `poor city`, `besieged city`. Then one kind for each thing that's been built, said by somebody who uses it: `well`, `tower`, `granary`, `road`, `mill`, `school`, `healer`, `house` in villages, and `sarai`, `bazaar`, `canal`, `karkhana`, `mint`, `walls`, `stores`, `hospital`, `college`, `wonder` in cities. Eight lines for every kind, so about 190.

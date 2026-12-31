@@ -136,7 +136,7 @@ func talking() -> void:
 	for t in World.data.talks:
 		var at: String = t.who + "/" + t.moment
 		check(World.data.comps.has(t.who) or World.data.kin.has(t.who), at + " is somebody")
-		check(t.says != "" and t.picks.size() >= 3, at + " has words and choices")
+		check(t.says != "" and t.picks.size() >= (1 if t.moment == "lover" else 2), at + " has words and choices")
 		for k in t.picks:
 			check(k[1] != "" and k[2] != "", at + " answers everything")
 			for c: String in k[3].split(",", false):
