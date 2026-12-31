@@ -718,3 +718,148 @@
 > [kind] Stay and talk until sleep comes. | He tells you about the dullest day he ever had. At the flap, he says, "I hope tomorrow is dull too." | love 5
 > [tease] You put the sword away? | Only for tonight. He checks that it is within reach, then stays close until the fire dies low. | love 4
 > [leave] Keep the letter to yourself. | He nods. In the morning he says, "I will tell you before I ride." | love 2
+@ chandravati stranger
+: My horse is mine, the sword is mine, and the apology is my brother's. You may ask about any of them.
+> [honest] Why bring the apology? | He sent it after I left. It is not a leash, though he hopes it works like one. | like 5
+> [tease] Is the horse faster than you? | It has better manners. That is why I ride it. | like 4
+> [coin] I could buy a finer sword. | This one has already been paid for. I am not looking to be bought with another. | like -2
+
+@ chandravati court1
+: The men at supper discussed my brother's apology for half an hour. No one asked what I did.
+> [honest] What did you do? | I stopped a quarrel between cousins before either family had to pay for it. | like 6
+> [kind] I'll ask them to listen. | Ask me first. Then they may hear the account from the person who was there. | like 5
+> [boast] They should discuss my victories. | Then you have misunderstood the room as thoroughly as they have. | like 1
+
+@ chandravati court2 needs love 20
+: I bought a girth strap at the market. The seller charged me my brother's price, then looked surprised when I paid it.
+> [tease] Was his surprise worth it? | No. The strap was. His face came free. | love 4
+> [honest] I would have asked why. | I did. He had never been corrected by a woman who knew the saddle. | love 5
+> [boast] I would have paid more. | Then you would have paid for a story about yourself. | love 2
+
+@ chandravati family
+: My brother wants an alliance with a command attached. I want to ride where I choose and keep my own horse.
+> [honest] I'll say those terms are yours. | Say it in council, with me there. He hears promises better when others remember them. | like 6
+> [coin] I can give him a horse. | He has horses. He wants to decide where I ride. | like 1
+> [kind] What would make this safe? | A clear boundary and the chance to tell you when you cross it. | like 5
+
+@ chandravati secret needs love 40
+: I let my brother believe I had lost his letter. I needed a week to learn whether I wanted to come back.
+> [honest] You returned because you chose to. | Yes. I want that to remain true if I choose you as well. | like 7, learn secret
+> [kind] I won't use it against you. | Thank you. The paper is his; the week was mine. | like 6, learn secret
+> [hard] You should have answered him. | I did. I sent the apology back with a note. He disliked both. | like 1
+
+@ chandravati answer needs love 55
+: My horse is saddled for home. I'd rather stay, if marriage leaves room to ride back when my family needs me.
+> [honest] I will make room for both homes. | Then yes. I will marry you, with my horse and family still mine. | love 7
+> [kind] Take time and write them first. | I will. I am not ready before they know what I am choosing. | love 5
+> [hard] A wife stays where her husband is. | Then no. I will not trade my road for a rule you made alone. | love -5
+
+@ chandravati married needs love 60
+: The guests have gone. I put my sword within reach and the apology where it cannot interrupt us.
+> [tease] Which is sharper? | The sword. The letter has already done its worst. | love 4
+> [kind] Shall we visit your family? | Yes. My brother can see I came as myself, not as a returned apology. | love 6
+> [honest] I am glad you stayed. | I stayed because I chose this. Keep asking me, even when the answer is easy. | love 7
+
+@ chandravati lover needs love 60
+: My brother sent a rider asking why I have not returned. I want to answer him myself, with you beside me.
+> [honest] I'll ride with you and let you speak. | Good. Do not answer for me when he makes the question yours. | love 6
+> [kind] I'll invite him here. | Not yet. I will write first; he should hear my words before he sees your camp. | love 5
+> [leave] We can stop if this costs too much. | I know. I am staying tonight and will decide again when I wake. | love 4
+
+
+@ padmini stranger
+: I sold one of my father's reports to Mewar. Ask what I told them; you may not like it.
+> [honest] What did you tell them? | His captains were careless with grain. They were. Both courts corrected their store rooms. | like 5
+> [boast] I can keep your secret. | It is not a secret. It is a useful fact with two buyers. | like 3
+> [hard] You betrayed your father. | I gave him a warning he would not take from his daughter. | like 1
+
+@ padmini court1
+: I have a council seat today. The steward placed it behind a pillar and called it a courtesy.
+> [tease] The pillar may have opinions. | It says the council can hear me if I speak loudly enough. | like 4
+> [honest] I'll move the chair. | Move it where the account can be seen. Then ask me about the figures. | like 6
+> [boast] I'll have the steward thrown out. | I want the seat moved, not another household quarrel. | like 2
+
+@ padmini court2 needs love 20
+: The grain ledger has two totals. My father believes the larger one because it flatters his storekeeper.
+> [learned] Show us both columns. | I have. He is now angry at arithmetic, which is progress. | love 5
+> [kind] I'll back your finding. | Do that after checking it. I like support better when it has read the page. | love 6
+> [tease] Perhaps grain multiplied. | Only in the storekeeper's ink. The rats remain unconvinced. | love 4
+
+@ padmini family
+: My father wants a match that secures our house. I want a council seat where maps are not turned away from me.
+> [honest] I'll keep your place at the table. | Keep it when we disagree too. A chair is no gift if it vanishes after a hard question. | like 6
+> [coin] I can promise your father a title. | He has titles. He wants leverage. I want a voice. | like 2
+> [learned] Let us read the terms together. | Bring the clerk and leave the flattering language out. | like 5
+
+@ padmini secret needs love 40
+: I send Mewar facts that make both courts cautious. I have never sold a troop route or a name.
+> [honest] You keep a balance. | I keep people from mistaking a boast for a safe plan. | like 6, learn secret
+> [kind] Stop if it puts you at risk. | I can. I have not decided to stop. Ask again when the border is quiet. | like 5, learn secret
+> [hard] Pick one court. | Both demand that. Neither has earned that much trust. | like 1
+
+@ padmini answer needs love 55
+: Riders wait with dispatches. I want marriage if I keep sending reports on my own terms.
+> [honest] Yes, the terms stay yours. | Then yes. I will marry you and keep my council work, with no one editing my letters. | love 7
+> [kind] Wait until the border settles. | I will. Do not let my father call waiting a refusal for me. | love 5
+> [hard] A wife cannot trade with an enemy court. | Then no. I won't marry a house that calls my judgement treason when convenient. | love -5
+
+@ padmini married needs love 60
+: The clerk left. I corrected the account and found a line saying my horse belongs to the stable.
+> [tease] Shall I correct the clerk? | I did. You can help me teach the stableman to read it. | love 5
+> [honest] Your horse stays yours. | And my work stays mine. A useful beginning. | love 6
+> [kind] Leave the account for tomorrow. | Gladly. Walk with me to the garden; I have counted since dawn. | love 7
+
+@ padmini lover needs love 60
+: My father stopped sending accounts. He wants me home. I want to write before I answer.
+> [honest] I'll sit while you write. | Stay. Read it only if I ask. Otherwise, let the ink dry. | love 6
+> [kind] I can speak to him. | Not yet. I need him to hear my words without mistaking them for yours. | love 5
+> [leave] We can end it here. | We could. Today I want to send the letter and see what comes back. | love 4
+
+
+@ hansa stranger
+: I came to look at you. You have looked back long enough; say something worth hearing.
+> [honest] What would you like to hear? | Tell me what you did last week when no one was praising you. | like 5
+> [boast] I won a skirmish. | Everyone here has. Did you keep the cook's cart out of the mud? | like 1
+> [tease] That depends what you saw. | A late arrival checking that the horses had water. Go on. | like 4
+
+@ hansa court1
+: I asked for a boundary account. They gave me a poem about my ancestors instead.
+> [learned] Which village is disputed? | Two fields by the canal. The poem has not helped either family plant them. | like 6
+> [kind] I'll fetch the account. | Fetch it, then sit and let me read it. I already waited through the poem. | like 5
+> [boast] Your ancestors sound impressive. | They are dead. The boundary is not. | like 3
+
+@ hansa court2 needs love 20
+: The steward called me a future wife, then asked my cousin where I wanted to sit. I moved my own chair.
+> [tease] Comfortable chair? | Adequate. The look on his face had better balance. | love 4
+> [honest] You should have been asked. | Yes. I gave my answer with the chair, since no one heard the first one. | love 5
+> [kind] Where do you want to sit? | Near the window, where I can see who arrives and who is sent away. | love 6
+
+@ hansa family
+: My house wants a match honouring Mewar. I want a partner who can hear a plain answer without calling it an insult.
+> [honest] I can hear no. | Then we may have a useful conversation. Do not make me prove it twice. | like 6
+> [boast] I've been insulted by better people. | A strange boast for a marriage talk. | like 2
+> [kind] What would your house accept? | A promise to keep the border quiet. My answer is separate from theirs. | like 5
+
+@ hansa secret needs love 40
+: I want a song about settling that boundary, not about being the daughter sent away.
+> [kind] Let the record name you. | It should name both village headmen. I only got them in the same room. | like 7, learn secret
+> [honest] We can tell it together. | Tell how each family kept its fields. That's the ending I want. | like 6, learn secret
+> [tease] I can commission a song. | Commission one about the canal. It has carried more quarrels than I have. | like 4
+
+@ hansa answer needs love 55
+: I would say yes if marriage means I can still ride to Mewar and settle disputes under my own name.
+> [honest] Yes, under your own name. | Then yes. I'll marry you and keep the work that made you look at me. | love 7
+> [kind] Give it a month. | A month is fair. My family should hear the terms before I answer. | love 5
+> [hard] A wife rides where her husband sends her. | No. I came to look at you, not to be sent. | love -5
+
+@ hansa married needs love 60
+: The singer asked what verse to use. I told him to start with the canal and leave the ancestors out.
+> [tease] He may need a longer song. | Then write one. The boundary took three weeks and deserves a full verse. | love 4
+> [honest] You should choose the story. | I did. Two families got their fields back. | love 6
+> [kind] Shall we walk to the canal? | Yes. I want to see whether the marker survived last night's rain. | love 7
+
+@ hansa lover needs love 60
+: My family says I have gone quiet. I am not quiet; I am choosing what to tell them.
+> [honest] I'll visit with you and let you speak. | Good. Let me answer first. I need them to hear my voice. | love 6
+> [kind] I can write for you. | No. I can write. I want you there to listen, not speak in my place. | love 5
+> [leave] We can stop if you miss home. | I do miss it. I also want to stay tonight. Both things can be true. | love 4
