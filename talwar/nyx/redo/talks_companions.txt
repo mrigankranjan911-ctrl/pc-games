@@ -1,0 +1,108 @@
+# Character conversations, rewritten with distinct voices.
+@ barha stranger
+: Say your name clearly. The charge line must hear it before the drums.
+> [brave] I can keep up with your riders. | Then learn not to look at the banners. Look at the gap. | like 4
+> [honest] I have never led a charge. | Better. A man who admits that can be placed somewhere useful. | like 5
+> [tease] Do the drums make you faster? | No. They make the slow men feel watched. | like 2
+
+@ barha road1
+: The dust is getting into my teeth. If I spit, the rear rank will think it is a signal.
+> [learned] What signal would that be? | A very poor one. The good signals require a horn. | like 3
+> [boast] I can ride through worse. | You can ride through this. The horse is doing the work. | like -1
+> [kind] Take my water. | Keep it. I have a flask and a reputation for refusing water. | like 4
+
+@ barha road2
+: My mother tied that lancehead by the kitchen door. It keeps my cousins from borrowing it.
+> [tease] Does it stop the cousins? | No. It makes them put it back before supper. | like 5
+> [honest] Why keep it there? | She says the dead should be able to see where the charge ended. | like 4
+> [leave] I'll let you ride. | Good. The horse has been listening to this story twice. | like 2
+
+@ barha trouble
+: The footmen are waiting in the open while the riders argue about who gets the first line. I can move them now, but someone will call it an insult.
+> [kind] Put the footmen under my banner. | They will be covered. I will take the insult. | like 6, morale 2
+> [hard] Give the first line to the loudest rider. | Then the footmen will remember who left them there. | like -4, morale -2
+> [learned] Ask the captains to draw lots. | A fair method. They will still accuse me of loading the lots. | like 3, wait 1
+
+@ barha secret needs like 40
+: At Samugarh I held a second line back until the foot soldiers cleared the road. The first charge still gets the songs.
+> [honest] You saved men by waiting. | I saved a road. The men made their own luck. | like 7, learn secret
+> [boast] Tell the singers to mention it. | Let them sing the first charge. My mother knows where I stood. | like -2
+> [kind] I will remember it. | Then remember the foot soldiers too. They did the hard part. | like 6, learn secret
+
+@ barha quarrel
+: Farid says the stars settle every argument. My men have had enough of being sent to bed by a cloud.
+> [learned] He can still tell you when the moon rises. | I know when the moon rises. I need him to tell me when the bridge will hold. | like 4
+> [tease] Challenge him to race the moon. | He will accept and then charge us for the date. | like 3
+> [hard] Stop mocking his work. | I am not mocking him. I am asking for a useful answer before breakfast. | like 1
+
+@ barha parting
+: Five months and you still ask the footmen to walk first. I have had worse commanders. I have had warmer tents.
+> [leave] I thought you wanted a better army. | I do. I also wanted a warmer tent. Those are separate things. | like 2
+> [honest] I failed you. | You did. Keep the men out of the mud next time. | like 1
+> [kind] Take the lancehead's copy. | My mother will say I gave away the wrong one. Keep it safe. | like 4
+
+@ guard stranger
+: I am Sultan Kakar. The axe is for work. The soft voice is for people.
+> [brave] I can handle both. | We will discover that when the road makes a decision for us. | like 4
+> [honest] I would rather be judged by the work. | Good. The axe is plain and the work is usually unpleasant. | like 6
+> [tease] Which one comes first? | The greeting. The axe has no manners. | like 3
+
+@ guard road1
+: The cook says the lentils are thin. He says that every march. I think he likes the argument.
+> [tease] Give him a spoon and a witness. | He will need two witnesses. One to taste, one to hear him. | like 5
+> [kind] Let him cook them longer. | I told him. Now he says the fire is lazy. | like 4
+> [hard] Make him eat his own pot. | He does. That is why he complains before the meal. | like -2
+
+@ guard road2
+: My sister's boys in Kabul think I carry sweets in this beard. They are wrong, but I let them check.
+> [kind] Bring them something next time. | I will. Their mother says dates. They say dates and a knife. | like 6
+> [boast] Bring them an axe. | They are eight and ten. I am gentle, not careless. | like 1
+> [tease] The beard looks guilty. | It has been accused before. It has no witness. | like 4
+
+@ guard trouble
+: A sentry slept through the second bell. No one was hurt. He says his child has fever and he stood the first watch too.
+> [kind] Give him the day and send medicine. | I will take the next watch myself. Tell the healer to charge it to my pay. | like 7, morale 1, money -10
+> [hard] Strip him of duty. | He will be safer at home, and we will need another pair of eyes. | like 2, morale -1
+> [brave] Put him back on the wall with me. | He may do it. I would rather know whether he can stay awake before nightfall. | like 4, wait 1
+
+@ guard secret needs like 40
+: I once opened the postern for a prisoner who said his wife was giving birth. He came back after dawn and gave himself up.
+> [kind] That was a decent thing. | It was a risky thing. The child is named Sultan, which seems excessive. | like 8, learn secret
+> [hard] You broke your orders. | Yes. I reported myself before the captain asked. | like 4, learn secret
+> [boast] I would have done the same. | Then I hope you had the good sense to come back too. | like 3
+
+@ guard quarrel
+: E Ottoman keeps asking why an axe man stands watch at a gate. I keep asking why he keeps walking past the gate.
+> [tease] Perhaps he is looking for a door. | He found one. He says the hinges are badly made. | like 4
+> [hard] Tell him to mind his post. | I did. He said he was inspecting the hinges for the post. | like 3
+> [learned] Ask him to teach you the lock. | I would, but he wants a week and a written report. | like 5
+
+@ guard parting
+: I have stood your watches for five months. You still send me to guard the cook's pot. At least the cook knows my name.
+> [honest] I should have trusted you with more. | Yes. You should have. I am leaving before I start guarding your shoes. | like 1
+> [kind] I will put your name in the roster. | Put it in the right column. My sister can read. | like 3
+> [leave] Keep the axe. | I will. The cook says I owe him for lentils. The axe is collateral. | like 2
+
+@ guard love1
+: I brought your cloak back from the wall. It was wet through, so I dried it by the cookfire and listened to the cook complain.
+> [tease] You stayed for the whole complaint? | I have stood longer watches. Also, the lentils improved. | love 3
+> [kind] You did not have to do that. | I know. I wanted the cloak dry before you noticed you were cold. | love 5
+> [leave] I owe you a better fire. | You owe the cook. I am only asking for a warmer place beside it. | love 2
+
+@ guard love2 needs love 24
+: My sister says I have begun saving the best dates for you. Her boys have filed a formal complaint.
+> [honest] Are you asking me to answer? | I am asking whether you want me to keep doing small things like this. | love 5
+> [tease] Offer the boys a share. | I did. They demanded a share in writing and both signed the same name. | love 4
+> [brave] I want you here. | Then let me choose the watch I take, and I will stay for supper. | love 6
+
+@ guard love3 needs love 42
+: I have a room in Kabul and a sister who will ask if you can mend a roof. If you want a life with me, it will include both.
+> [honest] Yes. I will meet her and bring a hammer. | Sultan smiles, then checks the strap on your pack. "Good. Her roof leaks." | love 7
+> [kind] Give me time to know the boys. | Take the time. They will ask about the axe before they ask your name. | love 4
+> [hard] I cannot promise that. | Thank you for saying it plainly. I will not ask again. | love -2
+
+@ guard camp needs love 50
+: I have the first watch. The fire is low, and your cloak is dry now.
+> [kind] Sit until the coals fade. | He sits beside you, shoulder to shoulder. At the tent flap, he says, "Sleep. I will wake you before dawn." | love 5
+> [tease] I thought you liked the wall. | I like the wall. I like this quiet too. He checks the flap and leaves the lamp burning low. | love 4
+> [leave] Take the watch alone. | He nods and steps outside. In the morning he brings hot water and says nothing about the cold. | love 1
