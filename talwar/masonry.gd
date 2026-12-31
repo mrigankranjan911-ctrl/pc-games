@@ -2,10 +2,12 @@ class_name Masonry
 extends RefCounted
 ## Builds walls, arches, domes and roofs into a few big meshes. Colours are screen colours; the material number goes in alpha.
 
-enum { PLASTER, STONE, WOOD, CLOTH, WATER, PAVING, MUD, THATCH, TILES, BRICK, FIGURES }
+enum { PLASTER, STONE, WOOD, CLOTH, WATER, PAVING, MUD, THATCH, TILES, BRICK, FIGURES, ASHLAR, MARBLE, FRIEZE, FLOOR, BROCADE, RUBBLE, EARTH, JALI, DOOR, CARVED, OLD, METAL, GLOW, PLAIN }
 const CHUNK := 34.0
 static var shader: Shader
-var v := {}          ## chunk -> [verts, normals, colours, uvs]
+static var mat: ShaderMaterial
+var fine := false    ## small things that needn't be drawn from far off
+var v := {}          ## chunk -> [verts, normals, colours, uvs, order]
 var solids: Array = []   ## {at: Vector2, half: Vector2, turn, top}
 var turn := 0.0      ## everything is turned and moved by these
 var base := Vector3.ZERO
@@ -13,9 +15,9 @@ var flip := 1.0      ## -1 builds everything the other way round
 
 
 func _bin(p: Vector3) -> Array:
-	var k := Vector2i(floori(p.x / CHUNK), floori(p.z / CHUNK))
+	var k := Vector3i(floori(p.x / CHUNK), 1 if fine else 0, floori(p.z / CHUNK))
 	if not v.has(k):
-		v[k] = [PackedVector3Array(), PackedVector3Array(), PackedColorArray(), PackedVector2Array()]
+		v[k] = [PackedVector3Array(), PackedVector3Array(), PackedColorArray(), PackedVector2Array(), PackedInt32Array()]
 	return v[k]
 
 
@@ -24,7 +26,7 @@ func place(at: Vector3, angle := 0.0) -> void:
 	turn = angle
 
 
-func quad(a: Vector3, b: Vector3, c: Vector3, d: Vector3, n: Vector3, col: Color, code := PLASTER, uv0 := Vector2.ZERO, uv1 := Vector2.ZERO) -> void:
+func quad(a: Vector3, b: Vector3, c: Vector3, d: Vector3, n: Vector3, col: Color, code := PLASTER, uv0 := Vector2.ZERO, uv1 := Vector2.ZERO, uvs: Array = [], ns: Array = []) -> void:
 	var by := Basis(Vector3.UP, turn)
 	a = by * a + base
 	b = by * b + base
@@ -40,15 +42,22 @@ func quad(a: Vector3, b: Vector3, c: Vector3, d: Vector3, n: Vector3, col: Color
 	var bin := _bin((a + c) * 0.5)
 	if uv1 == Vector2.ZERO:
 		uv1 = Vector2(a.distance_to(b), b.distance_to(c))
-	col.a = (code + 0.5) / 16.0
+	col.a = (code + 0.5) / 32.0
 	var fl := (b - a).cross(c - a).dot(n) > 0.0       # clockwise is the front
 	var P := [a, b, c, d]
-	var U := [uv0, Vector2(uv1.x, uv0.y), uv1, Vector2(uv0.x, uv1.y)]
-	for i: int in ([0, 2, 1, 0, 3, 2] if fl else [0, 1, 2, 0, 2, 3]):
+	var U := uvs if uvs.size() == 4 else [uv0, Vector2(uv1.x, uv0.y), uv1, Vector2(uv0.x, uv1.y)]
+	var first: int = bin[0].size()
+	for i in 4:
 		bin[0].append(P[i])
-		bin[1].append(n)
+		bin[1].append(n if ns.is_empty() else _turned(by * (ns[i] as Vector3)))
 		bin[2].append(col)
 		bin[3].append(U[i])
+	for i: int in ([0, 2, 1, 0, 3, 2] if fl else [0, 1, 2, 0, 2, 3]):
+		bin[4].append(first + i)
+
+
+func _turned(n: Vector3) -> Vector3:
+	return Vector3(n.x * flip, n.y, n.z).normalized()
 
 
 ## A box standing on y. Corners at the middle of x and z.
@@ -73,30 +82,46 @@ func solid(at: Vector3, size: Vector3) -> void:
 	solids.append({at = Vector2(p.x * flip, p.z), half = Vector2(size.x, size.z) * 0.5, turn = turn * flip, top = p.y + size.y})
 
 
-## Rings of (radius, height) turned round an upright axis.
+## Rings of (radius, height) turned round an upright axis. Round things are lit as round.
 func lathe(at: Vector3, rings: Array, sides: int, col: Color, code := PLASTER, ribs := 0.0) -> void:
+	var slopes: Array = []
+	for i in rings.size() - 1:
+		slopes.append(Vector2(rings[i + 1].y - rings[i].y, rings[i].x - rings[i + 1].x).normalized())
+	var round_: bool = sides > 8 or (sides == 8 and rings[0].x < 0.8)
+	var along := 0.0
 	for i in rings.size() - 1:
 		var a: Vector2 = rings[i]
 		var b: Vector2 = rings[i + 1]
-		var slope := Vector2(b.y - a.y, a.x - b.x).normalized()
+		var slope: Vector2 = slopes[i]
+		var low := slope
+		var high := slope
+		if i > 0 and slope.dot(slopes[i - 1]) > 0.62:
+			low = (slope + slopes[i - 1]).normalized()
+		if i < slopes.size() - 1 and slope.dot(slopes[i + 1]) > 0.62:
+			high = (slope + slopes[i + 1]).normalized()
+		var next := along + a.distance_to(b)
+		var wide := maxf(a.x, b.x)
 		for j in sides:
 			var t0 := TAU * j / sides
 			var t1 := TAU * (j + 1) / sides
 			var d0 := Vector3(cos(t0), 0, sin(t0))
 			var d1 := Vector3(cos(t1), 0, sin(t1))
 			var mid := (d0 + d1).normalized()
+			var e0 := d0 if round_ and ribs == 0.0 else mid
+			var e1 := d1 if round_ and ribs == 0.0 else mid
 			var c := col.darkened(ribs * (j % 2))
 			quad(at + d0 * a.x + Vector3(0, a.y, 0), at + d1 * a.x + Vector3(0, a.y, 0), at + d1 * b.x + Vector3(0, b.y, 0), at + d0 * b.x + Vector3(0, b.y, 0), mid * slope.x + Vector3(0, slope.y, 0), c, code,
-				Vector2(t0 * a.x, a.y), Vector2(t1 * a.x, b.y))
+				Vector2(t0 * wide, along), Vector2(t1 * wide, next), [], [e0 * low.x + Vector3(0, low.y, 0), e1 * low.x + Vector3(0, low.y, 0), e1 * high.x + Vector3(0, high.y, 0), e0 * high.x + Vector3(0, high.y, 0)])
+		along = next
 
 
 func dome(at: Vector3, r: float, col: Color, sides := 14, onion := 1.0) -> void:
 	var rings: Array = [Vector2(r * 0.92, 0)]
 	for k: Array in [[1.02, 0.18], [1.06, 0.40], [1.0, 0.64], [0.84, 0.88], [0.58, 1.10], [0.28, 1.28], [0.07, 1.42], [0.03, 1.62]]:
 		rings.append(Vector2(r * k[0], r * k[1] * onion))
-	lathe(at, rings, sides, col, PLASTER, 0.05)
+	lathe(at, rings, sides, col, MARBLE)
 	var top: float = r * 1.60 * onion
-	lathe(at + Vector3(0, top, 0), [Vector2(0.02, 0), Vector2(r * 0.09, r * 0.09), Vector2(0.02, r * 0.18), Vector2(r * 0.055, r * 0.24), Vector2(0.01, r * 0.45)], 6, Color(0.86, 0.68, 0.30))
+	lathe(at + Vector3(0, top, 0), [Vector2(0.02, 0), Vector2(r * 0.09, r * 0.09), Vector2(0.02, r * 0.18), Vector2(r * 0.055, r * 0.24), Vector2(0.01, r * 0.45)], 6, Color(0.95, 0.72, 0.30), METAL)
 
 
 ## A sloping roof, ridge along the longer side. at is the middle of its foot. ridge: how long the top is, 1 = a plain gable, less = hipped.
@@ -153,18 +178,147 @@ func bangla(at: Vector3, s: Vector2, rise: float, col: Color, code := BRICK) -> 
 	quad(f.call(-L, -W, -droop * 0.3), f.call(L, -W, -droop * 0.3), f.call(L, W, -droop * 0.3), f.call(-L, W, -droop * 0.3), Vector3.DOWN, col.darkened(0.5), code)
 
 
-## A little domed kiosk on four or eight posts.
+## A little domed kiosk on four posts, with eaves.
 func chhatri(at: Vector3, r: float, h: float, col: Color, cap: Color) -> void:
-	box(at + Vector3(0, -0.12, 0), Vector3(r * 2.3, 0.12, r * 2.3), col)
+	box(at + Vector3(0, -0.12, 0), Vector3(r * 2.3, 0.12, r * 2.3), col, ASHLAR)
 	for x in [-1, 1]:
 		for z in [-1, 1]:
-			box(at + Vector3(x * r * 0.86, 0, z * r * 0.86), Vector3(0.17, h, 0.17), col)
-	box(at + Vector3(0, h, 0), Vector3(r * 2.7, 0.12, r * 2.7), col)
-	dome(at + Vector3(0, h + 0.12, 0), r * 0.92, cap, 10, 0.95)
+			var p := at + Vector3(x * r * 0.86, 0, z * r * 0.86)
+			box(p, Vector3(0.15, h, 0.15), col, ASHLAR)
+			box(p, Vector3(0.24, 0.16, 0.24), col, ASHLAR)
+			box(p + Vector3(0, h - 0.18, 0), Vector3(0.28, 0.18, 0.28), col, ASHLAR)
+	var e := r * 1.05
+	var f := r * 1.38
+	for d: Vector3 in [Vector3(0, 0, 1), Vector3(1, 0, 0), Vector3(0, 0, -1), Vector3(-1, 0, 0)]:
+		var q := Vector3(d.z, 0, -d.x)
+		quad(at + d * f - q * f + Vector3(0, h - 0.10, 0), at + d * f + q * f + Vector3(0, h - 0.10, 0), at + d * e + q * e + Vector3(0, h + 0.14, 0), at + d * e - q * e + Vector3(0, h + 0.14, 0), d * 0.4 + Vector3.UP, col, ASHLAR)
+		quad(at + d * f - q * f + Vector3(0, h - 0.13, 0), at + d * f + q * f + Vector3(0, h - 0.13, 0), at + d * f + q * f + Vector3(0, h - 0.06, 0), at + d * f - q * f + Vector3(0, h - 0.06, 0), d, col, ASHLAR)
+	quad(at + Vector3(-f, h - 0.13, -f), at + Vector3(f, h - 0.13, -f), at + Vector3(f, h - 0.13, f), at + Vector3(-f, h - 0.13, f), Vector3.DOWN, col.darkened(0.3), ASHLAR)
+	lathe(at + Vector3(0, h + 0.12, 0), [Vector2(r * 1.02, 0), Vector2(r * 1.02, 0.14)], 10, col, ASHLAR)
+	dome(at + Vector3(0, h + 0.24, 0), r * 0.92, cap, 12, 0.95)
+
+
+## A sloping stone eave on carved brackets, along the bottom of a line o + r * w at height y.
+func eave(o: Vector3, r: Vector3, n: Vector3, w: float, y: float, out: float, col: Color, code := ASHLAR, every := 1.15) -> void:
+	var u := Vector3.UP
+	var drop := out * 0.42
+	var a := o + u * y
+	quad(a + n * out - u * drop, a + r * w + n * out - u * drop, a + r * w, a, n * 0.45 + u, col, code)
+	quad(a + n * out - u * (drop + 0.07), a + r * w + n * out - u * (drop + 0.07), a + r * w + n * out - u * drop, a + n * out - u * drop, n, col, code)
+	quad(a - u * 0.07, a + r * w - u * 0.07, a + r * w + n * out - u * (drop + 0.07), a + n * out - u * (drop + 0.07), -n * 0.4 - u, col.darkened(0.30), code)
+	if every <= 0.0:
+		return
+	var k := maxi(1, roundi(w / every))
+	var was := fine
+	for i in k:          # brackets, each a curved step
+		var c := a + r * (w * (i + 0.5) / k) - u * 0.07
+		for s: float in [-0.055, 0.055]:
+			quad(c + r * s - u * out * 0.95, c + r * s + n * out * 0.18 - u * out * 0.80, c + r * s + n * out * 0.80 - u * out * 0.36, c + r * s, r * signf(s), col.darkened(0.06), code)
+		quad(c - r * 0.055 - u * out * 0.95, c + r * 0.055 - u * out * 0.95, c + r * 0.055 + n * out * 0.18 - u * out * 0.80, c - r * 0.055 + n * out * 0.18 - u * out * 0.80, n - u, col.darkened(0.12), code)
+		quad(c - r * 0.055 + n * out * 0.18 - u * out * 0.80, c + r * 0.055 + n * out * 0.18 - u * out * 0.80, c + r * 0.055 + n * out * 0.80 - u * out * 0.36, c - r * 0.055 + n * out * 0.80 - u * out * 0.36, n - u, col.darkened(0.05), code)
+	fine = was
+
+
+## A strip along a wall that stands out a little: carving, a cornice, a painted line.
+func strip(o: Vector3, r: Vector3, n: Vector3, w: float, y: float, h: float, out: float, col: Color, code := CARVED) -> void:
+	var u := Vector3.UP
+	var a := o + u * y + n * out
+	quad(a, a + r * w, a + r * w + u * h, a + u * h, n, col, code, Vector2(0, 0), Vector2(w * (1.0 / h if code == CARVED else 1.0), 1.0 if code == CARVED else h))
+	quad(a + u * h, a + r * w + u * h, a + r * w + u * h - n * out, a + u * h - n * out, u, col, ASHLAR)
+	quad(a, a + r * w, a + r * w - n * out, a - n * out, -u, col.darkened(0.35), ASHLAR)
+
+
+## A wheel standing up. axis is the way the axle points.
+func wheel(c: Vector3, axis: Vector3, rad: float, col: Color) -> void:
+	var up := Vector3.UP
+	var f := axis.cross(up).normalized()
+	for i in 12:
+		var a0 := TAU * i / 12.0
+		var a1 := TAU * (i + 1) / 12.0
+		var d0 := f * cos(a0) + up * sin(a0)
+		var d1 := f * cos(a1) + up * sin(a1)
+		for s: float in [-0.045, 0.045]:
+			quad(c + d0 * rad * 0.82 + axis * s, c + d1 * rad * 0.82 + axis * s, c + d1 * rad + axis * s, c + d0 * rad + axis * s, axis * signf(s), col, WOOD)
+		quad(c + d0 * rad - axis * 0.045, c + d1 * rad - axis * 0.045, c + d1 * rad + axis * 0.045, c + d0 * rad + axis * 0.045, d0 + d1, col.darkened(0.2), WOOD)
+		quad(c + d0 * rad * 0.82 - axis * 0.045, c + d1 * rad * 0.82 - axis * 0.045, c + d1 * rad * 0.82 + axis * 0.045, c + d0 * rad * 0.82 + axis * 0.045, -d0 - d1, col.darkened(0.4), WOOD)
+		if i % 2 == 0:
+			var t := axis.cross(d0) * 0.035
+			for s: float in [-0.02, 0.02]:
+				quad(c - t + axis * s, c + t + axis * s, c + t + d0 * rad * 0.84 + axis * s, c - t + d0 * rad * 0.84 + axis * s, axis * signf(s), col, WOOD)
+	for s: float in [-0.10, 0.10]:
+		quad(c + (f + up) * 0.09 + axis * s, c + (up - f) * 0.09 + axis * s, c - (f + up) * 0.09 + axis * s, c + (f - up) * 0.09 + axis * s, axis * signf(s), col.darkened(0.2), WOOD)
+
+
+# --- Real things, from photographed models ---------------------------------------
+
+static var stock := {}          ## name -> mesh
+static var prop_mat: ShaderMaterial
+var tools := {}                 ## chunk -> SurfaceTool
+
+
+static func load_props() -> void:
+	if not stock.is_empty():
+		return
+	var s: Node = load("res://assets/town/props.glb").instantiate()
+	for n in s.get_children():
+		if n is MeshInstance3D:
+			stock[String(n.name)] = n.mesh
+	s.free()
+	prop_mat = ShaderMaterial.new()
+	prop_mat.shader = Shader.new()
+	prop_mat.shader.code = PROP_CODE.replace("%s", Look.COLOUR)
+	prop_mat.set_shader_parameter("pics", load("res://assets/town/props_a.webp"))
+	prop_mat.set_shader_parameter("bumps", load("res://assets/town/props_n.webp"))
+
+
+## Stands a thing on at, turned by angle.
+func prop(what: String, at: Vector3, angle := 0.0, size := 1.0, tip := 0.0) -> void:
+	load_props()
+	if not stock.has(what):
+		push_error("no such thing: " + what)
+		return
+	var p := Basis(Vector3.UP, turn) * at + base
+	var a := angle + turn
+	if flip < 0.0:
+		p.x = -p.x
+		a = -a
+	var k := Vector2i(floori(p.x / CHUNK), floori(p.z / CHUNK))
+	if not tools.has(k):
+		tools[k] = SurfaceTool.new()
+	var b := Basis(Vector3.UP, a)
+	if tip != 0.0:
+		b = b * Basis(Vector3.RIGHT, tip)
+	tools[k].append_from(stock[what], 0, Transform3D(b.scaled(Vector3.ONE * size), p))
+
+
+const PROP_CODE := "
+shader_type spatial;
+render_mode diffuse_burley, specular_schlick_ggx, cull_back;
+uniform sampler2DArray pics : filter_linear_mipmap, repeat_enable;
+uniform sampler2DArray bumps : filter_linear_mipmap, repeat_enable;
+varying flat float layer;
+%s
+void vertex() { layer = floor(UV2.x * 64.0); }
+void fragment() {
+	vec4 t = texture(pics, vec3(UV, layer));
+	ALBEDO = lit(t.rgb);
+	float metal = step(t.a, 0.5);
+	METALLIC = metal * 0.7;
+	ROUGHNESS = clamp(metal > 0.5 ? t.a * 2.0 : t.a * 2.0 - 1.0, 0.22, 1.0);
+	SPECULAR = 0.3;
+	if (length(VERTEX) < 14.0) {
+		vec2 m = texture(bumps, vec3(UV, layer)).ag * 2.0 - 1.0;
+		vec3 dx = dFdx(VERTEX); vec3 dy = dFdy(VERTEX); vec2 ux = dFdx(UV); vec2 uy = dFdy(UV);
+		vec3 a = cross(dy, NORMAL); vec3 b = cross(NORMAL, dx);
+		vec3 T = a * ux.x + b * uy.x; vec3 B = a * ux.y + b * uy.y;
+		NORMAL = normalize(NORMAL + (T * m.x - B * m.y) * inversesqrt(max(max(dot(T, T), dot(B, B)), 1e-12)) * 0.8);
+	}
+}
+"
 
 
 ## A wall face w wide and h high with an arch cut in it. o is the bottom left corner, r points along the wall, n out of it.
-func arch(o: Vector3, r: Vector3, n: Vector3, w: float, h: float, open_w: float, spring: float, rise: float, depth: float, col: Color, code := PLASTER, inside := Color(0.16, 0.10, 0.08), frame := Color.TRANSPARENT, cusps := 0) -> void:
+func arch(o: Vector3, r: Vector3, n: Vector3, w: float, h: float, open_w: float, spring: float, rise: float, depth: float, col: Color, code := PLASTER, inside := Color(0.16, 0.10, 0.08), frame := Color.TRANSPARENT, cusps := 0, fill := PLASTER) -> void:
 	var u := Vector3.UP
 	var x0 := (w - open_w) * 0.5
 	var x1 := x0 + open_w
@@ -182,21 +336,49 @@ func arch(o: Vector3, r: Vector3, n: Vector3, w: float, h: float, open_w: float,
 	for i in N:
 		var a: Vector2 = pts[i]
 		var b: Vector2 = pts[i + 1]
-		quad(o + r * a.x + u * a.y, o + r * b.x + u * b.y, o + r * b.x + u * h, o + r * a.x + u * h, n, col, code, Vector2(a.x, o.y + a.y), Vector2(b.x, o.y + h))
+		quad(o + r * a.x + u * a.y, o + r * b.x + u * b.y, o + r * b.x + u * h, o + r * a.x + u * h, n, col, code, Vector2.ZERO, Vector2.ONE, [Vector2(a.x, o.y + a.y), Vector2(b.x, o.y + b.y), Vector2(b.x, o.y + h), Vector2(a.x, o.y + h)])
 		quad(o + r * a.x + u * a.y, o + r * b.x + u * b.y, o + r * b.x + u * b.y - n * depth, o + r * a.x + u * a.y - n * depth, Vector3.DOWN, col.darkened(0.25), code)
 		if inside.a > 0.0:
-			quad(o + r * a.x - n * depth, o + r * b.x - n * depth, o + r * b.x + u * b.y - n * depth, o + r * a.x + u * a.y - n * depth, n, inside, PLASTER)
+			quad(o + r * a.x - n * depth, o + r * b.x - n * depth, o + r * b.x + u * b.y - n * depth, o + r * a.x + u * a.y - n * depth, n, inside, fill, Vector2.ZERO, Vector2.ONE, [Vector2(a.x, 0), Vector2(b.x, 0), Vector2(b.x, b.y), Vector2(a.x, a.y)])
 	for x: Array in [[x0, 1.0], [x1, -1.0]]:
 		quad(o + r * x[0], o + r * x[0] - n * depth, o + r * x[0] - n * depth + u * spring, o + r * x[0] + u * spring, r * x[1], col.darkened(0.12), code)
-	if frame.a > 0.0:      # a pale line round the panel
-		var e := 0.09
-		var fx0 := x0 - 0.22
-		var fx1 := x1 + 0.22
-		var top := minf(spring + rise + 0.3, h - 0.12)
-		var out := n * 0.015
-		quad(o + r * fx0 + out, o + r * (fx0 + e) + out, o + r * (fx0 + e) + u * top + out, o + r * fx0 + u * top + out, n, frame)
-		quad(o + r * (fx1 - e) + out, o + r * fx1 + out, o + r * fx1 + u * top + out, o + r * (fx1 - e) + u * top + out, n, frame)
-		quad(o + r * fx0 + u * (top - e) + out, o + r * fx1 + u * (top - e) + out, o + r * fx1 + u * top + out, o + r * fx0 + u * top + out, n, frame)
+	if frame.a > 0.0:      # a moulding that stands out round the opening, and a panel round that
+		var wide := open_w > 1.4
+		var e := 0.13 if wide else 0.07
+		var lift := n * (0.07 if wide else 0.04)
+		var mid := Vector2((x0 + x1) * 0.5, spring)
+		for i in N:
+			var a: Vector2 = pts[i]
+			var b: Vector2 = pts[i + 1]
+			var a2 := a + (a - mid).normalized() * e
+			var b2 := b + (b - mid).normalized() * e
+			quad(o + r * a.x + u * a.y + lift, o + r * b.x + u * b.y + lift, o + r * b2.x + u * b2.y + lift, o + r * a2.x + u * a2.y + lift, n, frame, ASHLAR)
+			if wide:
+				quad(o + r * a2.x + u * a2.y, o + r * b2.x + u * b2.y, o + r * b2.x + u * b2.y + lift, o + r * a2.x + u * a2.y + lift, u, frame.darkened(0.1), ASHLAR)
+		for x: float in [x0 - e, x1]:
+			quad(o + r * x + lift, o + r * (x + e) + lift, o + r * (x + e) + u * spring + lift, o + r * x + u * spring + lift, n, frame, ASHLAR)
+			for q: float in ([0.0, e] if wide else []):
+				quad(o + r * (x + q), o + r * (x + q) + lift, o + r * (x + q) + lift + u * spring, o + r * (x + q) + u * spring, r * (1.0 if q > 0.0 else -1.0), frame.darkened(0.08), ASHLAR)
+		if wide and w - open_w > 0.7:
+			var f := 0.07
+			var fx0 := maxf(x0 - 0.30, 0.02)
+			var fx1 := minf(x1 + 0.30, w - 0.02)
+			var top := minf(spring + rise + 0.32, h - 0.08)
+			var out := n * 0.035
+			quad(o + r * fx0 + out, o + r * (fx0 + f) + out, o + r * (fx0 + f) + u * top + out, o + r * fx0 + u * top + out, n, frame, ASHLAR)
+			quad(o + r * (fx1 - f) + out, o + r * fx1 + out, o + r * fx1 + u * top + out, o + r * (fx1 - f) + u * top + out, n, frame, ASHLAR)
+			quad(o + r * fx0 + u * (top - f) + out, o + r * fx1 + u * (top - f) + out, o + r * fx1 + u * top + out, o + r * fx0 + u * top + out, n, frame, ASHLAR)
+
+
+## The same arch as a shallow niche or a shut window on a wall that's already there.
+func niche(o: Vector3, r: Vector3, n: Vector3, w: float, h: float, open_w: float, spring: float, rise: float, col: Color, code: int, ink: Color, frame := Color.TRANSPARENT, cusps := 0, fill := PLASTER, out := 0.11) -> void:
+	var u := Vector3.UP
+	var a := o + n * out
+	arch(a, r, n, w, h, open_w, spring, rise, out - 0.012, col, code, ink, frame, cusps, fill)
+	quad(a, a + u * h, a + u * h - n * out, a - n * out, -r, col.darkened(0.1), code)
+	quad(a + r * w, a + r * w + u * h, a + r * w + u * h - n * out, a + r * w - n * out, r, col.darkened(0.1), code)
+	quad(a + u * h, a + r * w + u * h, a + r * w + u * h - n * out, a + u * h - n * out, u, col, code)
+	quad(a, a + r * w, a + r * w - n * out, a - n * out, -u, col.darkened(0.3), code)
 
 
 ## Pointed battlements along a line.
@@ -235,12 +417,19 @@ func awning(o: Vector3, r: Vector3, n: Vector3, w: float, y: float, out: float, 
 		box(p, Vector3(0.09, y - 0.78, 0.09), Color(0.42, 0.28, 0.17), WOOD)
 
 
-func meshes(into: Node3D) -> void:
-	if shader == null:
+static func material() -> ShaderMaterial:
+	if mat == null:
 		shader = Shader.new()
 		shader.code = CODE.replace("%s", Look.COLOUR)
-	var m := ShaderMaterial.new()
-	m.shader = shader
+		mat = ShaderMaterial.new()
+		mat.shader = shader
+		mat.set_shader_parameter("walls", load("res://assets/town/walls_a.webp"))
+		mat.set_shader_parameter("bumps", load("res://assets/town/walls_n.webp"))
+	return mat
+
+
+func meshes(into: Node3D) -> void:
+	var m := material()
 	for k in v:
 		var a: Array = []
 		a.resize(Mesh.ARRAY_MAX)
@@ -248,100 +437,85 @@ func meshes(into: Node3D) -> void:
 		a[Mesh.ARRAY_NORMAL] = v[k][1]
 		a[Mesh.ARRAY_COLOR] = v[k][2]
 		a[Mesh.ARRAY_TEX_UV] = v[k][3]
+		a[Mesh.ARRAY_INDEX] = v[k][4]
 		var am := ArrayMesh.new()
 		am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
 		var n := MeshInstance3D.new()
 		n.mesh = am
 		n.material_override = m
+		if k.y == 1:
+			n.visibility_range_end = 62.0
+			n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		into.add_child(n)
 	v.clear()
+	for k in tools:
+		var n := MeshInstance3D.new()
+		tools[k].index()
+		n.mesh = tools[k].commit()
+		n.material_override = prop_mat
+		n.visibility_range_end = 46.0
+		n.visibility_range_end_margin = 4.0
+		into.add_child(n)
+	tools.clear()
 
 
+## Photographed materials laid over the painted colours. Each has its own size in metres; the sheet holds them in the enum's order.
 const CODE := "
 shader_type spatial;
 render_mode diffuse_burley, specular_schlick_ggx, cull_disabled;
+uniform sampler2DArray walls : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2DArray bumps : filter_linear_mipmap, repeat_enable;
+const float SIZE[25] = float[](3.2, 2.5, 1.5, 0.9, 3.0, 3.2, 3.0, 1.8, 2.2, 0.95, 1.0, 2.6, 2.8, 1.8, 2.4, 1.1, 2.4, 3.4, 0.8, 1.5, 1.0, 3.6, 1.0, 1.0, 1.0);
+const float DEEP[25] = float[](0.8, 1.0, 1.0, 0.5, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.2, 0.8, 1.0, 0.8, 0.7, 1.0, 0.8, 1.0, 1.1, 1.0, 1.0, 0.0, 0.0, 0.0);
 varying flat int kind;
 varying vec3 w;
 %s
 float h2(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
-float noise(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
-void vertex() { kind = int(floor(COLOR.a * 16.0)); w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
+void vertex() { kind = int(floor(COLOR.a * 32.0)); w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
 void fragment() {
 	vec3 c = COLOR.rgb;
-	float near = clamp(1.5 - length(VERTEX) * 0.022, 0.0, 1.0);
-	vec2 flatp = abs(NORMAL.y) > 2.0 ? w.xz : UV;
-	float big = noise(w.xz * 0.45 + w.y * 0.6);
-	float fine = noise(UV * 9.0);
-	float h = 0.0;
-	ROUGHNESS = 0.95; SPECULAR = 0.15; METALLIC = 0.0;
-	if (kind == 0 || kind == 6) {
-		c *= 0.86 + 0.18 * big + 0.07 * (fine - 0.5) * near;
-		float streak = noise(vec2(UV.x * 3.1, UV.y * 0.35));
-		c *= 1.0 - 0.16 * smoothstep(0.55, 0.9, streak);
-		c *= mix(vec3(0.70, 0.62, 0.54), vec3(1.0), smoothstep(0.0, 0.9, w.y + big * 0.5));
-		h = (noise(UV * 3.0) * 0.6 + fine * 0.4) * 0.018;
-		if (kind == 6) c *= 0.88 + 0.24 * noise(UV * vec2(3.0, 14.0));
-	} else if (kind == 1) {
-		vec2 b = vec2(UV.x / 0.66, UV.y / 0.32);
-		b.x += 0.5 * mod(floor(b.y), 2.0);
-		vec2 f = fract(b); vec2 id = floor(b);
-		float edge = min(min(f.x, 1.0 - f.x) * 0.66, min(f.y, 1.0 - f.y) * 0.32);
-		c *= 0.84 + 0.26 * h2(id + 7.0);
-		c *= 1.0 - 0.38 * near * (1.0 - smoothstep(0.0, 0.028, edge));
-		h = smoothstep(0.0, 0.035, edge) * 0.022 + h2(id) * 0.008 + fine * 0.004;
-		c *= 0.86 + 0.2 * big;
-		c *= mix(vec3(0.74, 0.68, 0.62), vec3(1.0), smoothstep(0.0, 1.0, w.y + big * 0.5));
-	} else if (kind == 2) { c *= 0.80 + 0.30 * noise(UV * vec2(30.0, 2.5)); }
-	else if (kind == 3) { c *= 0.93 + 0.10 * sin(UV.x * 160.0) * near; ROUGHNESS = 1.0; }
-	else if (kind == 4) {
-		float r = noise(w.xz * 2.2 + TIME * 0.35) + noise(w.xz * 3.7 - TIME * 0.28);
-		c *= 0.8 + 0.25 * r; ROUGHNESS = 0.08; SPECULAR = 0.7;
-	} else if (kind == 5) {
-		vec2 b = w.xz / vec2(0.86, 0.58); b.x += 0.5 * mod(floor(b.y), 2.0); vec2 f = fract(b);
-		float edge = min(min(f.x, 1.0 - f.x), min(f.y, 1.0 - f.y));
-		c *= 0.84 + 0.24 * h2(floor(b)); c *= 1.0 - 0.28 * near * (1.0 - smoothstep(0.0, 0.05, edge));
-		h = smoothstep(0.0, 0.07, edge) * 0.016 + noise(w.xz * 9.0) * 0.004;
-		c = mix(c, vec3(0.60, 0.48, 0.36), 0.55 * smoothstep(0.45, 0.75, noise(w.xz * 0.22)));
-	} else if (kind == 8) {      // clay tiles, in rows that lap
-		vec2 b = UV / vec2(0.24, 0.32); vec2 f = fract(b);
-		float round_ = sin(f.x * 3.14159);
-		float lap = smoothstep(0.0, 0.18, f.y);
-		c *= mix(0.92, (0.62 + 0.46 * round_) * (0.66 + 0.34 * lap), near) * (0.82 + 0.32 * h2(floor(b)));
-		c = mix(c, vec3(0.34, 0.30, 0.24), 0.45 * smoothstep(0.55, 0.85, big));
-		h = (round_ * 0.03 + lap * 0.012);
-	} else if (kind == 9) {      // small flat bricks
-		vec2 b = vec2(UV.x / 0.27, UV.y / 0.075);
-		b.x += 0.5 * mod(floor(b.y), 2.0);
-		vec2 f = fract(b);
-		float edge = min(min(f.x, 1.0 - f.x) * 0.27, min(f.y, 1.0 - f.y) * 0.075);
-		c *= 0.80 + 0.32 * h2(floor(b));
-		c = mix(c, c * 1.25 + 0.05, near * (1.0 - smoothstep(0.003, 0.010, edge)));
-		c *= 0.84 + 0.24 * big;
-		h = smoothstep(0.0, 0.010, edge) * 0.008;
-	} else if (kind == 10) {     // rows of painted figures in niches
-		vec2 b = UV / vec2(0.62, 0.95); vec2 id = floor(b); vec2 f = fract(b) - vec2(0.5, 0.0);
-		float r = h2(id + 3.0);
-		float body = smoothstep(0.24, 0.19, abs(f.x + 0.05 * sin(f.y * 9.0 + r * 6.0)) + 0.10 * abs(f.y - 0.38)) * step(0.06, f.y) * step(f.y, 0.62);
-		float head_ = smoothstep(0.13, 0.10, length((f - vec2(0.0, 0.70)) * vec2(0.65, 1.0)));
-		float arms = smoothstep(0.06, 0.03, abs(f.y - 0.50 - abs(f.x) * (r - 0.4))) * step(abs(f.x), 0.36);
-		float man = max(max(body, head_), arms);
-		vec3 paint = r < 0.2 ? vec3(0.30, 0.56, 0.52) : (r < 0.4 ? vec3(0.78, 0.30, 0.22) : (r < 0.6 ? vec3(0.90, 0.68, 0.26) : (r < 0.8 ? vec3(0.88, 0.82, 0.70) : vec3(0.36, 0.44, 0.66))));
-		float show = near * 0.85 + 0.15;
-		vec3 niche = c * (0.62 + 0.38 * smoothstep(0.30, 0.46, abs(f.x)));
-		vec3 fig = mix(c * 1.12, paint, c.r - c.b > 0.42 ? 0.05 : 0.62);
-		c = mix(c * 0.95, mix(niche, fig * (0.78 + 0.3 * f.y), man), show);
-		c *= 0.86 + 0.2 * big;
-		h = man * 0.05 + smoothstep(0.34, 0.46, abs(f.x)) * 0.03;
-	} else { c *= 0.70 + 0.5 * noise(UV * vec2(26.0, 2.0)); c *= 0.85 + 0.2 * big; }
-	ALBEDO = lit(c * 0.72);
+	float far = length(VERTEX);
+	vec2 p = (kind == 5 || kind == 14 || kind == 17) ? w.xz : vec2(UV.x, -UV.y);
+	int layer = kind == 20 ? 10 : (kind == 21 ? 4 : kind);
+	float big = texture(walls, vec3(vec2(w.x + w.z, w.y * 0.7 + w.z * 0.3) * 0.045, 0.0)).g * 2.0;
+	ROUGHNESS = 0.92; SPECULAR = 0.2; METALLIC = 0.0;
+	vec3 n = vec3(0.5, 0.5, 1.0);
+	if (kind < 22 && kind != 4 && kind != 10 && kind != 13) {
+		vec4 t = texture(walls, vec3(p / SIZE[kind], float(layer)));
+		vec3 d = t.rgb * 2.0;
+		if (kind == 20) d = mix(vec3(0.62), vec3(1.12), smoothstep(0.35, 0.62, t.g));
+		c *= d;
+		ROUGHNESS = clamp(t.a, 0.25, 1.0);
+		if (far < 34.0) n.xy = texture(bumps, vec3(p / SIZE[kind], float(layer))).ag;
+		if (kind != 3 && kind != 15) {
+			c *= 0.80 + 0.22 * big;
+			if (kind != 5 && kind != 14 && kind != 17) c *= mix(vec3(0.66, 0.58, 0.50), vec3(1.0), smoothstep(-0.1, 1.1, w.y + big * 0.4));
+		}
+	} else if (kind == 4) {
+		vec2 a = texture(bumps, vec3(w.xz * 0.35 + TIME * 0.03, 6.0)).ag + texture(bumps, vec3(w.zx * 0.22 - TIME * 0.022, 6.0)).ag - 1.0;
+		n.xy = 0.5 + a * 1.2; c *= 0.85; ROUGHNESS = 0.06; SPECULAR = 0.7;
+	} else if (kind == 10 || kind == 13) {     // painted figures in niches, carved in the round
+		vec2 q = UV / vec2(2.6, 1.3); q.y = -q.y;
+		vec4 t = texture(walls, vec3(q, 13.0));
+		if (far < 50.0) n.xy = texture(bumps, vec3(q, 13.0)).ag;
+		vec2 id = floor(UV / vec2(0.65, 1.3)); float r = h2(id + 3.0);
+		vec3 paint = r < 0.2 ? vec3(0.26, 0.50, 0.50) : (r < 0.4 ? vec3(0.70, 0.27, 0.20) : (r < 0.6 ? vec3(0.86, 0.64, 0.26) : (r < 0.8 ? vec3(0.86, 0.78, 0.66) : vec3(0.32, 0.40, 0.62))));
+		float man = smoothstep(0.42, 0.62, t.g) * step(abs(fract(UV.x / 0.65) - 0.5), 0.385);
+		if (kind == 10) c = mix(c, mix(paint, c, c.r - c.b > 0.42 ? 0.9 : 0.45), man);
+		c *= 0.42 + 0.92 * t.g;
+		c *= 0.82 + 0.2 * big;
+	} else if (kind == 22) { METALLIC = 0.75; ROUGHNESS = 0.32; SPECULAR = 0.5; c *= 0.9 + 0.2 * big; }
+	else if (kind == 23) { EMISSION = lit(c) * 1.6; }
+	ALBEDO = lit(clamp(c, 0.0, 1.0) * 0.77);
 	if (!FRONT_FACING) NORMAL = -NORMAL;
-	if (near > 0.1 && h > 0.0) {
+	if (far < 34.0 && n.xy != vec2(0.5)) {      // lean the light the way the photograph says
 		vec3 dx = dFdx(VERTEX); vec3 dy = dFdy(VERTEX);
-		vec3 r1 = cross(dy, NORMAL); vec3 r2 = cross(NORMAL, dx);
-		float det = dot(dx, r1);
-		h *= near;
-		NORMAL = normalize(abs(det) * NORMAL - sign(det) * (dFdx(h) * r1 + dFdy(h) * r2));
+		vec2 ux = dFdx(p); vec2 uy = dFdy(p);
+		vec3 a = cross(dy, NORMAL); vec3 b = cross(NORMAL, dx);
+		vec3 T = a * ux.x + b * uy.x; vec3 B = a * ux.y + b * uy.y;
+		float k = inversesqrt(max(max(dot(T, T), dot(B, B)), 1e-12));
+		vec2 m = (n.xy * 2.0 - 1.0) * (kind == 4 ? 1.0 : DEEP[kind]) * clamp(1.6 - far * 0.045, 0.0, 1.0);
+		NORMAL = normalize(NORMAL + (T * m.x - B * m.y) * k);
 	}
 }
 "

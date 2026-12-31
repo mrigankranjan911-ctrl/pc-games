@@ -92,13 +92,13 @@ static func square(t: Town, what: String, p: Vector3) -> void:
 		"lamps":       # a stone tower for oil lamps, on a stepped base
 			var s := Color(0.40, 0.38, 0.36) if t.S.kind == "maratha" else Color(0.66, 0.61, 0.55)
 			for i in 3:
-				M.box(p + Vector3(0, i * 0.3, 0), Vector3(4.6 - i * 0.9, 0.3, 4.6 - i * 0.9), s, Masonry.STONE)
-			M.lathe(p + Vector3(0, 0.9, 0), [Vector2(0.9, 0), Vector2(0.62, 6.4), Vector2(0.8, 6.6), Vector2(0.5, 7.0), Vector2(0.0, 7.8)], 8, s, Masonry.STONE)
+				M.box(p + Vector3(0, i * 0.3, 0), Vector3(4.6 - i * 0.9, 0.3, 4.6 - i * 0.9), s, Masonry.ASHLAR)
+			M.lathe(p + Vector3(0, 0.9, 0), [Vector2(0.9, 0), Vector2(0.62, 6.4), Vector2(0.8, 6.6), Vector2(0.5, 7.0), Vector2(0.0, 7.8)], 8, s, Masonry.ASHLAR)
 			for i in 6:
 				for j in 8:
 					var a := TAU * j / 8.0
 					var r := 0.92 - i * 0.045
-					M.box(p + Vector3(cos(a) * r, 1.7 + i * 0.85, sin(a) * r), Vector3(0.22, 0.12, 0.22), s.lightened(0.12), Masonry.STONE)
+					M.box(p + Vector3(cos(a) * r, 1.7 + i * 0.85, sin(a) * r), Vector3(0.22, 0.12, 0.22), s.lightened(0.12), Masonry.ASHLAR)
 					M.box(p + Vector3(cos(a) * r, 1.82 + i * 0.85, sin(a) * r), Vector3(0.10, 0.10, 0.10), Color(1.0, 0.72, 0.30))
 			M.solid(p, Vector3(4.6, 1.0, 4.6))
 		"posts":       # carved posts for the dead, and drums
@@ -109,7 +109,7 @@ static func square(t: Town, what: String, p: Vector3) -> void:
 			M.solid(p, Vector3(4.6, 1.0, 4.6))
 		"cross":
 			for i in 4:
-				M.box(p + Vector3(0, i * 0.28, 0), Vector3(4.4 - i * 0.9, 0.28, 4.4 - i * 0.9), c, Masonry.STONE)
+				M.box(p + Vector3(0, i * 0.28, 0), Vector3(4.4 - i * 0.9, 0.28, 4.4 - i * 0.9), c, Masonry.ASHLAR)
 			M.box(p + Vector3(0, 1.12, 0), Vector3(0.8, 0.9, 0.8), c)
 			M.box(p + Vector3(0, 2.0, 0), Vector3(0.28, 3.4, 0.28), c)
 			M.box(p + Vector3(0, 4.3, 0), Vector3(1.7, 0.28, 0.28), c)
@@ -137,8 +137,8 @@ static func tank(t: Town, p: Vector3, h: Vector2, pavilion: bool) -> void:
 		var g := 0.55 * (1 - i)
 		var y := 0.28 * (i + 1)
 		for q: float in [-1.0, 1.0]:
-			M.box(p + Vector3(q * (h.x + g), 0, 0), Vector3(0.62, y, h.y * 2.0 + g * 2.0 + 0.6), c.darkened(0.06 * i), Masonry.STONE)
-			M.box(p + Vector3(0, 0, q * (h.y + g)), Vector3(h.x * 2.0 + g * 2.0 + 0.6, y, 0.62), c.darkened(0.06 * i), Masonry.STONE)
+			M.box(p + Vector3(q * (h.x + g), 0, 0), Vector3(0.62, y, h.y * 2.0 + g * 2.0 + 0.6), c.darkened(0.06 * i), Masonry.ASHLAR)
+			M.box(p + Vector3(0, 0, q * (h.y + g)), Vector3(h.x * 2.0 + g * 2.0 + 0.6, y, 0.62), c.darkened(0.06 * i), Masonry.ASHLAR)
 	M.quad(p + Vector3(-h.x, 0.36, -h.y), p + Vector3(h.x, 0.36, -h.y), p + Vector3(h.x, 0.36, h.y), p + Vector3(-h.x, 0.36, h.y), Vector3.UP, Color(0.26, 0.46, 0.44), Masonry.WATER)
 	for i in 5:       # lotuses
 		var a := i * 2.4
@@ -146,12 +146,12 @@ static func tank(t: Town, p: Vector3, h: Vector2, pavilion: bool) -> void:
 		M.lathe(o, [Vector2(0.42, 0), Vector2(0.0, 0.02)], 8, Color(0.30, 0.50, 0.24))
 		M.lathe(o, [Vector2(0.05, 0.02), Vector2(0.20, 0.16), Vector2(0.06, 0.24)], 6, Color(0.92, 0.62, 0.70))
 	if pavilion:
-		M.box(p, Vector3(3.4, 0.9, 3.4), c, Masonry.STONE)
+		M.box(p, Vector3(3.4, 0.9, 3.4), c, Masonry.ASHLAR)
 		M.chhatri(p + Vector3(0, 1.0, 0), 1.6, 2.3, t.S.trim, t.S.dome)
 	M.solid(p, Vector3(h.x * 2.0 + 1.6, 1.2, h.y * 2.0 + 1.6))
 
 
-static func _pillar(M: Masonry, p: Vector3, h: float, c: Color, r := 0.24, code := Masonry.STONE) -> void:
+static func _pillar(M: Masonry, p: Vector3, h: float, c: Color, r := 0.24, code := Masonry.ASHLAR) -> void:
 	M.lathe(p, [Vector2(r * 1.5, 0), Vector2(r * 1.5, h * 0.12), Vector2(r, h * 0.16), Vector2(r * 0.9, h * 0.45), Vector2(r * 1.15, h * 0.5), Vector2(r * 0.9, h * 0.55), Vector2(r * 0.9, h * 0.82), Vector2(r * 1.8, h * 0.95), Vector2(r * 1.8, h)], 8, c, code)
 
 
@@ -190,7 +190,7 @@ static func _temple3(t: Town, p: Vector3, k: float) -> void:
 		for i in 9:
 			var y := i / 8.0
 			rings.append(Vector2(1.7 * k * (1.0 - 0.8 * pow(y, 1.9)), 7.4 * k * y))
-		t.M.lathe(o, rings, 12, Color(0.93, 0.89, 0.82), Masonry.STONE, 0.14)
+		t.M.lathe(o, rings, 12, Color(0.93, 0.89, 0.82), Masonry.ASHLAR, 0.14)
 		t.M.lathe(o + Vector3(0, 7.4 * k, 0), [Vector2(0.3, 0), Vector2(0.6, 0.2), Vector2(0.2, 0.6), Vector2(0.0, 1.2)], 10, Color(0.88, 0.70, 0.32))
 	t.S.trim = was
 
@@ -204,11 +204,11 @@ static func _cenotaphs(t: Town, p: Vector3) -> void:
 		var o: Vector3 = p + a[0]
 		var r: float = a[1]
 		for i in 3:
-			M.box(o + Vector3(0, i * 0.42, 0), Vector3(r * 2.9 - i * 0.7, 0.42, r * 2.9 - i * 0.7), c.darkened(0.05 * i), Masonry.STONE)
+			M.box(o + Vector3(0, i * 0.42, 0), Vector3(r * 2.9 - i * 0.7, 0.42, r * 2.9 - i * 0.7), c.darkened(0.05 * i), Masonry.ASHLAR)
 		for i in 8:
 			var th := TAU * (i + 0.5) / 8.0
 			_pillar(M, o + Vector3(cos(th) * r, 1.26, sin(th) * r), r * 1.15, c, 0.17)
-		M.lathe(o + Vector3(0, 1.26 + r * 1.15, 0), [Vector2(r * 1.35, 0), Vector2(r * 1.42, 0.14), Vector2(r * 1.05, 0.4), Vector2(r * 1.0, 0.8)], 16, c, Masonry.STONE)
+		M.lathe(o + Vector3(0, 1.26 + r * 1.15, 0), [Vector2(r * 1.35, 0), Vector2(r * 1.42, 0.14), Vector2(r * 1.05, 0.4), Vector2(r * 1.0, 0.8)], 16, c, Masonry.ASHLAR)
 		M.dome(o + Vector3(0, 2.0 + r * 1.15, 0), r * 0.98, t.S.dome, 16, 0.85)
 		M.solid(o, Vector3(r * 2.9, 1.3, r * 2.9))
 
@@ -228,7 +228,7 @@ static func _bulb(M: Masonry, p: Vector3, r: float, c: Color) -> void:
 		var a := TAU * i / 12.0
 		var d := Vector3(cos(a), 0, sin(a))
 		var s := Vector3(-d.z, 0, d.x) * r * 0.27
-		M.quad(p + d * r * 0.80 - s, p + d * r * 0.80 + s, p + d * r * 1.13 + s * 0.3 + Vector3(0, r * 0.55, 0), p + d * r * 1.13 - s * 0.3 + Vector3(0, r * 0.55, 0), d + Vector3(0, -0.3, 0), c.darkened(0.12), Masonry.STONE)
+		M.quad(p + d * r * 0.80 - s, p + d * r * 0.80 + s, p + d * r * 1.13 + s * 0.3 + Vector3(0, r * 0.55, 0), p + d * r * 1.13 - s * 0.3 + Vector3(0, r * 0.55, 0), d + Vector3(0, -0.3, 0), c.darkened(0.12), Masonry.ASHLAR)
 	M.lathe(p, [Vector2(r * 0.80, 0), Vector2(r * 0.98, r * 0.35), Vector2(r * 1.05, r * 0.75), Vector2(r * 0.98, r * 1.10), Vector2(r * 0.76, r * 1.42), Vector2(r * 0.42, r * 1.66), Vector2(0.03, r * 1.80)], 18, c, Masonry.PLASTER)
 	M.lathe(p + Vector3(0, r * 1.76, 0), [Vector2(0.05, 0), Vector2(r * 0.10, r * 0.10), Vector2(0.02, r * 0.2), Vector2(r * 0.05, r * 0.27), Vector2(0.0, r * 0.5)], 6, Color(0.86, 0.68, 0.30))
 
@@ -242,10 +242,10 @@ static func _lotus(t: Town, p: Vector3, k: float) -> void:
 	var M := t.M
 	var c: Color = t.S.house[0]
 	var w := 11.5
-	M.box(p + Vector3(0, 0, 1), Vector3(w * 2.0 + 2.0, 0.9, 20.0), t.S.wall, Masonry.STONE, t.S.trim)
+	M.box(p + Vector3(0, 0, 1), Vector3(w * 2.0 + 2.0, 0.9, 20.0), t.S.wall, Masonry.ASHLAR, t.S.trim)
 	M.solid(p + Vector3(0, 0, 1), Vector3(w * 2.0 + 2.0, 0.9, 20.0))
 	for i in 3:
-		M.box(p + Vector3(0, 0, -9.4 - i * 0.36), Vector3(6.0, 0.68 - i * 0.22, 0.38), t.S.trim, Masonry.STONE)
+		M.box(p + Vector3(0, 0, -9.4 - i * 0.36), Vector3(6.0, 0.68 - i * 0.22, 0.38), t.S.trim, Masonry.ASHLAR)
 	var z := p.z + 3.5
 	M.box(Vector3(p.x, 0.9, z + 4.0), Vector3(w * 2.0, 6.5, 4.0), c)
 	M.box(Vector3(p.x, 7.0, z + 3.0), Vector3(w * 2.0, 0.4, 6.0), c)
@@ -264,19 +264,19 @@ static func _great_dome(t: Town, p: Vector3) -> void:
 	var s := 19.0
 	var h := 13.0
 	p.z += 1.5
-	M.box(p, Vector3(s + 4.0, 0.8, s + 2.0), t.S.wall, Masonry.STONE, t.S.trim)
+	M.box(p, Vector3(s + 4.0, 0.8, s + 2.0), t.S.wall, Masonry.ASHLAR, t.S.trim)
 	for n: Array in [[Vector3(0, 0, -1), Vector3(-1, 0, 0)], [Vector3(1, 0, 0), Vector3(0, 0, -1)], [Vector3(-1, 0, 0), Vector3(0, 0, 1)], [Vector3(0, 0, 1), Vector3(1, 0, 0)]]:
 		var o: Vector3 = p + n[0] * s / 2.0 - n[1] * s / 2.0 + Vector3(0, 0.8, 0)
 		for i in 3:
 			var ww := [s * 0.30, s * 0.40, s * 0.30][i] as float
-			M.arch(o + n[1] * (s * [0.0, 0.30, 0.70][i]), n[1], n[0], ww, h, ww * 0.72, h * 0.44, h * 0.30, 0.9, c, Masonry.STONE, c.darkened(0.45), t.S.trim)
-		M.box(o + n[1] * s / 2.0 + Vector3(0, h, 0) + n[0] * 0.5, Vector3(absf(n[1].x) * (s + 2.0) + 1.0, 0.5, absf(n[1].z) * (s + 2.0) + 1.0), t.S.trim, Masonry.STONE)
-		M.merlons(o + n[1] * 1.6 + Vector3(0, h + 0.5, 0), o + n[1] * (s - 1.6) + Vector3(0, h + 0.5, 0), c, Masonry.STONE, 1.3)
-	M.box(p + Vector3(0, h + 0.6, 0), Vector3(s, 0.3, s), c, Masonry.STONE)
+			M.arch(o + n[1] * (s * [0.0, 0.30, 0.70][i]), n[1], n[0], ww, h, ww * 0.72, h * 0.44, h * 0.30, 0.9, c, Masonry.ASHLAR, c.darkened(0.45), t.S.trim)
+		M.box(o + n[1] * s / 2.0 + Vector3(0, h, 0) + n[0] * 0.5, Vector3(absf(n[1].x) * (s + 2.0) + 1.0, 0.5, absf(n[1].z) * (s + 2.0) + 1.0), t.S.trim, Masonry.ASHLAR)
+		M.merlons(o + n[1] * 1.6 + Vector3(0, h + 0.5, 0), o + n[1] * (s - 1.6) + Vector3(0, h + 0.5, 0), c, Masonry.ASHLAR, 1.3)
+	M.box(p + Vector3(0, h + 0.6, 0), Vector3(s, 0.3, s), c, Masonry.ASHLAR)
 	for x: float in [-1.0, 1.0]:
 		for z: float in [-1.0, 1.0]:
 			var o := p + Vector3(x * s / 2.0, 0, z * s / 2.0)
-			M.lathe(o, [Vector2(1.9, 0), Vector2(1.8, h + 3.0)], 8, c, Masonry.STONE)
+			M.lathe(o, [Vector2(1.9, 0), Vector2(1.8, h + 3.0)], 8, c, Masonry.ASHLAR)
 			for i in 6:
 				M.lathe(o + Vector3(0, 1.4 + i * 2.4, 0), [Vector2(1.85, 0), Vector2(2.15, 0.15), Vector2(1.85, 0.3)], 8, t.S.trim)
 				for j in 8:
@@ -315,7 +315,7 @@ static func _four_towers(t: Town, p: Vector3) -> void:
 static func _akhara(t: Town, p: Vector3) -> void:
 	var M := t.M
 	var wood: Color = t.S.wood
-	_court(t, p, Vector2(13, 10.5), 1.5, t.S.wall, Masonry.STONE, 2.6)
+	_court(t, p, Vector2(13, 10.5), 1.5, t.S.wall, Masonry.ASHLAR, 2.6)
 	M.box(p + Vector3(-4.5, 0, -1.0), Vector3(8.0, 0.22, 7.0), Color(0.66, 0.34, 0.20), Masonry.MUD)
 	for q: float in [-1.0, 1.0]:
 		M.box(p + Vector3(-4.5 + q * 4.0, 0, -1.0), Vector3(0.3, 0.42, 7.3), wood, Masonry.WOOD)
@@ -339,26 +339,26 @@ static func _akhara(t: Town, p: Vector3) -> void:
 static func _basalt(t: Town, p: Vector3, k: float) -> void:
 	var M := t.M
 	var c := Color(0.34, 0.32, 0.32)
-	M.box(p, Vector3(15 * k, 1.1, 14 * k), c, Masonry.STONE)
+	M.box(p, Vector3(15 * k, 1.1, 14 * k), c, Masonry.ASHLAR)
 	M.solid(p, Vector3(15 * k, 1.1, 14 * k))
 	var o := p + Vector3(2.6 * k, 1.1, 0)
 	for i in 9:           # a stepped tower, turned a little so that it reads as a star
 		var w := (7.6 - i * 0.72) * k
 		var y := i * 1.15 * k
-		M.box(o + Vector3(0, y, 0), Vector3(w, 1.0 * k, w), c.lightened(0.02 * i), Masonry.STONE)
-		M.box(o + Vector3(0, y + 1.0 * k, 0), Vector3(w + 0.35, 0.15 * k, w + 0.35), c.lightened(0.14), Masonry.STONE)
+		M.box(o + Vector3(0, y, 0), Vector3(w, 1.0 * k, w), c.lightened(0.02 * i), Masonry.ASHLAR)
+		M.box(o + Vector3(0, y + 1.0 * k, 0), Vector3(w + 0.35, 0.15 * k, w + 0.35), c.lightened(0.14), Masonry.ASHLAR)
 		for q: float in [-1.0, 1.0]:
-			M.box(o + Vector3(0, y, q * w * 0.5), Vector3(w * 0.4, 1.0 * k, 0.5), c.lightened(0.05), Masonry.STONE)
-			M.box(o + Vector3(q * w * 0.5, y, 0), Vector3(0.5, 1.0 * k, w * 0.4), c.lightened(0.05), Masonry.STONE)
+			M.box(o + Vector3(0, y, q * w * 0.5), Vector3(w * 0.4, 1.0 * k, 0.5), c.lightened(0.05), Masonry.ASHLAR)
+			M.box(o + Vector3(q * w * 0.5, y, 0), Vector3(0.5, 1.0 * k, w * 0.4), c.lightened(0.05), Masonry.ASHLAR)
 	M.lathe(o + Vector3(0, 10.4 * k, 0), [Vector2(0.7, 0), Vector2(1.0, 0.4), Vector2(0.5, 0.9), Vector2(0.0, 1.9)], 12, Color(0.88, 0.70, 0.32))
 	_flag(M, o + Vector3(0.6, 10.6 * k, 0), 3.6, Color(0.93, 0.46, 0.10), t.S.wood)
 	var h := p + Vector3(-4.2 * k, 1.1, 0)
 	for x: float in [-2.2, 0.0, 2.2]:
 		for z: float in [-3.2, -1.1, 1.1, 3.2]:
 			_pillar(M, h + Vector3(x * k, 0, z * k), 2.9, c.lightened(0.12), 0.24)
-	M.box(h + Vector3(0, 2.9, 0), Vector3(6.2 * k, 0.45, 8.0 * k), c, Masonry.STONE)
+	M.box(h + Vector3(0, 2.9, 0), Vector3(6.2 * k, 0.45, 8.0 * k), c, Masonry.ASHLAR)
 	for i in 3:
-		M.box(h + Vector3(0, 3.35 + i * 0.4, 0), Vector3((5.4 - i * 1.4) * k, 0.4, (7.0 - i * 1.8) * k), c.lightened(0.05), Masonry.STONE)
+		M.box(h + Vector3(0, 3.35 + i * 0.4, 0), Vector3((5.4 - i * 1.4) * k, 0.4, (7.0 - i * 1.8) * k), c.lightened(0.05), Masonry.ASHLAR)
 	t.spots.temple = {at = p + Vector3(-7.5 * k - 3.0, 0, 0), face = -PI / 2.0}
 
 
@@ -386,7 +386,7 @@ static func _forest_shrine(t: Town, p: Vector3) -> void:
 	var M := t.M
 	var c := Color(0.62, 0.40, 0.30)
 	for i in 3:
-		M.box(p + Vector3(0, i * 0.5, 0), Vector3(9.0 - i * 1.6, 0.5, 9.0 - i * 1.6), c, Masonry.STONE)
+		M.box(p + Vector3(0, i * 0.5, 0), Vector3(9.0 - i * 1.6, 0.5, 9.0 - i * 1.6), c, Masonry.ASHLAR)
 	M.box(p + Vector3(0, 1.5, 0), Vector3(3.6, 2.8, 3.6), Color(0.80, 0.34, 0.20))
 	M.box(p + Vector3(-1.75, 1.5, 0), Vector3(0.3, 2.0, 1.1), DARK)
 	M.gable(p + Vector3(0, 4.3, 0), Vector2(3.8, 3.8), 2.2, THATCH, Masonry.THATCH, 0.7, 0.25)
@@ -413,11 +413,11 @@ static func gopuram(t: Town, p: Vector3, w: float, h: float, tint: Color, throug
 	var base := h * 0.24
 	for s: float in [-1.0, 1.0]:
 		var r := Vector3(s, 0, 0)
-		M.arch(p + Vector3(-s * w / 2.0, 0, s * d / 2.0), r, Vector3(0, 0, s), w, base, 3.0, minf(base - 0.7, 3.8), 0.02, d / 2.0 if through else 0.8, c, Masonry.STONE, Color.TRANSPARENT if through else DARK)
-		M.quad(p + Vector3(s * w / 2.0, 0, -d / 2.0), p + Vector3(s * w / 2.0, 0, d / 2.0), p + Vector3(s * w / 2.0, base, d / 2.0), p + Vector3(s * w / 2.0, base, -d / 2.0), Vector3(s, 0, 0), c, Masonry.STONE)
+		M.arch(p + Vector3(-s * w / 2.0, 0, s * d / 2.0), r, Vector3(0, 0, s), w, base, 3.0, minf(base - 0.7, 3.8), 0.02, d / 2.0 if through else 0.8, c, Masonry.ASHLAR, Color.TRANSPARENT if through else DARK)
+		M.quad(p + Vector3(s * w / 2.0, 0, -d / 2.0), p + Vector3(s * w / 2.0, 0, d / 2.0), p + Vector3(s * w / 2.0, base, d / 2.0), p + Vector3(s * w / 2.0, base, -d / 2.0), Vector3(s, 0, 0), c, Masonry.ASHLAR)
 		for i in 5:
 			for q: float in [-1.0, 1.0]:
-				M.box(p + Vector3(q * (w / 2.0 - 0.3 - i * (w / 2.0 - 2.2) / 5.0), 0, s * d / 2.0), Vector3(0.28, base, 0.3), c.lightened(0.06), Masonry.STONE)
+				M.box(p + Vector3(q * (w / 2.0 - 0.3 - i * (w / 2.0 - 2.2) / 5.0), 0, s * d / 2.0), Vector3(0.28, base, 0.3), c.lightened(0.06), Masonry.ASHLAR)
 		M.solid(p + Vector3(s * (w / 4.0 + 0.75), 0, 0), Vector3(w / 2.0 - 1.5, h, d)) if through else M.solid(p, Vector3(w, h, d))
 	var n := 6
 	var y := base
@@ -448,7 +448,7 @@ static func gopuram(t: Town, p: Vector3, w: float, h: float, tint: Color, throug
 static func _vimana(M: Masonry, p: Vector3, w: float, n: int, c: Color, gold := true) -> void:
 	for i in n:
 		var k := w * (1.0 - i * 0.17)
-		M.box(p + Vector3(0, i * 1.7, 0), Vector3(k, 1.45, k), c, Masonry.FIGURES if i else Masonry.STONE)
+		M.box(p + Vector3(0, i * 1.7, 0), Vector3(k, 1.45, k), c, Masonry.FIGURES if i else Masonry.ASHLAR)
 		M.box(p + Vector3(0, i * 1.7 + 1.45, 0), Vector3(k + 0.4, 0.25, k + 0.4), c.darkened(0.15))
 	M.lathe(p + Vector3(0, n * 1.7, 0), [Vector2(w * 0.26, 0), Vector2(w * 0.32, w * 0.10), Vector2(w * 0.28, w * 0.22), Vector2(w * 0.12, w * 0.32), Vector2(0.05, w * 0.36), Vector2(0.12, w * 0.40), Vector2(0.0, w * 0.52)], 8, Color(0.88, 0.70, 0.32) if gold else c)
 
@@ -457,7 +457,7 @@ static func _great_temple(t: Town, p: Vector3) -> void:
 	var M := t.M
 	var c := Color(0.68, 0.62, 0.55)
 	var tint: Color = t.S.get("gopura", Color(0.90, 0.72, 0.56))
-	_court(t, p, Vector2(13, 11), 4.2, c, Masonry.STONE, 5.0)
+	_court(t, p, Vector2(13, 11), 4.2, c, Masonry.ASHLAR, 5.0)
 	for q: float in [-1.0, 1.0]:      # red and white stripes, as on every temple wall
 		for i in 9:
 			M.quad(p + Vector3(q * (5.3 + i * 0.85), 0.2, -11.32), p + Vector3(q * (5.3 + i * 0.85 + 0.42), 0.2, -11.32), p + Vector3(q * (5.3 + i * 0.85 + 0.42), 4.1, -11.32), p + Vector3(q * (5.3 + i * 0.85), 4.1, -11.32), Vector3(0, 0, -1), Color(0.72, 0.24, 0.17) if i % 2 else Color(0.92, 0.88, 0.80))
@@ -466,15 +466,15 @@ static func _great_temple(t: Town, p: Vector3) -> void:
 	gopuram(t, back, 8.0, 14.0, tint, false)
 	# The hall of pillars, and the god's own house behind it
 	var h := p + Vector3(0, 0, 0.5)
-	M.box(h, Vector3(11, 0.7, 8.6), c, Masonry.STONE)
+	M.box(h, Vector3(11, 0.7, 8.6), c, Masonry.ASHLAR)
 	for x in 4:
 		for z in 4:
 			_pillar(M, h + Vector3((x - 1.5) * 3.2, 0.7, (z - 1.5) * 2.5), 3.2, c.lightened(0.08), 0.27)
-	M.box(h + Vector3(0, 3.9, 0), Vector3(11.6, 0.5, 9.2), c, Masonry.STONE)
+	M.box(h + Vector3(0, 3.9, 0), Vector3(11.6, 0.5, 9.2), c, Masonry.ASHLAR)
 	M.solid(h, Vector3(11, 0.7, 8.6))
 	_vimana(M, p + Vector3(0, 0.7, 6.4), 4.4, 4, Color(0.88, 0.76, 0.58))
 	M.box(p + Vector3(8.6, 0, -4.0), Vector3(0.3, 7.5, 0.3), Color(0.86, 0.66, 0.28))        # the flag post
-	M.box(p + Vector3(-9.0, 0, 2.0), Vector3(3.0, 0.8, 3.0), c, Masonry.STONE)
+	M.box(p + Vector3(-9.0, 0, 2.0), Vector3(3.0, 0.8, 3.0), c, Masonry.ASHLAR)
 	t.spots.temple = {at = p + Vector3(0, 0, -14.5), face = PI}
 
 
@@ -483,11 +483,11 @@ static func _mandapa(t: Town, p: Vector3) -> void:
 	var c := Color(0.68, 0.62, 0.55)
 	tank(t, p + Vector3(1.5, 0, 0), Vector2(7.5, 7.5), false)
 	var o := p + Vector3(1.5, 0, 0)
-	M.box(o, Vector3(4.0, 1.1, 4.0), c, Masonry.STONE)
+	M.box(o, Vector3(4.0, 1.1, 4.0), c, Masonry.ASHLAR)
 	for x: float in [-1.0, 1.0]:
 		for z: float in [-1.0, 1.0]:
 			_pillar(M, o + Vector3(x * 1.5, 1.1, z * 1.5), 2.3, c, 0.2)
-	M.box(o + Vector3(0, 3.4, 0), Vector3(4.2, 0.35, 4.2), c, Masonry.STONE)
+	M.box(o + Vector3(0, 3.4, 0), Vector3(4.2, 0.35, 4.2), c, Masonry.ASHLAR)
 	_vimana(M, o + Vector3(0, 3.75, 0), 3.0, 2, Color(0.88, 0.76, 0.58))
 
 
@@ -498,7 +498,7 @@ static func _mishkal(t: Town, p: Vector3) -> void:
 	var M := t.M
 	var c := Color(0.92, 0.90, 0.84)
 	var o := p + Vector3(0, 0, 2.0)
-	M.box(o, Vector3(20, 0.9, 16), t.S.wall, Masonry.STONE)
+	M.box(o, Vector3(20, 0.9, 16), t.S.wall, Masonry.ASHLAR)
 	M.solid(o, Vector3(20, 0.9, 16))
 	var y := 0.9
 	for i in 3:
@@ -514,13 +514,13 @@ static func _mishkal(t: Town, p: Vector3) -> void:
 		M.gable(o + Vector3(0, y + 2.75, 0), Vector2(w, d), 2.4 if i < 2 else 3.4, TILE, Masonry.TILES, 1.7 if i == 0 else 1.0, 0.55)
 		y += 4.3
 	for i in 3:
-		M.box(o + Vector3(0, 0, -8.2 - i * 0.36), Vector3(4.4, 0.68 - i * 0.22, 0.38), c, Masonry.STONE)
+		M.box(o + Vector3(0, 0, -8.2 - i * 0.36), Vector3(4.4, 0.68 - i * 0.22, 0.38), c, Masonry.ASHLAR)
 
 
 static func _round_temple(t: Town, p: Vector3) -> void:
 	var M := t.M
 	var c := Color(0.62, 0.38, 0.28)
-	M.box(p, Vector3(18, 0.6, 18), c, Masonry.STONE)
+	M.box(p, Vector3(18, 0.6, 18), c, Masonry.ASHLAR)
 	M.solid(p, Vector3(18, 0.6, 18))
 	M.lathe(p + Vector3(1.5, 0.6, 0), [Vector2(4.4, 0), Vector2(4.4, 3.0)], 18, Color(0.90, 0.84, 0.72))
 	M.lathe(p + Vector3(1.5, 3.2, 0), [Vector2(6.4, 0), Vector2(4.0, 2.2), Vector2(1.6, 4.6), Vector2(0.05, 6.2)], 18, TILE, Masonry.TILES)
@@ -533,7 +533,7 @@ static func _round_temple(t: Town, p: Vector3) -> void:
 		M.box(g + Vector3(0, 0, z), Vector3(2.4, 2.8, 2.6), Color(0.90, 0.84, 0.72))
 	M.gable(g + Vector3(0, 2.8, 0), Vector2(3.0, 8.4), 2.4, TILE, Masonry.TILES, 0.7, 0.72)
 	for i in 3:
-		M.box(p + Vector3(-9.2 - i * 0.36, 0, 0), Vector3(0.38, 0.45 - i * 0.14, 3.6), c, Masonry.STONE)
+		M.box(p + Vector3(-9.2 - i * 0.36, 0, 0), Vector3(0.38, 0.45 - i * 0.14, 3.6), c, Masonry.ASHLAR)
 	t.spots.temple = {at = p + Vector3(-11.6, 0, 0), face = -PI / 2.0}
 
 
@@ -557,7 +557,7 @@ static func _many_domes(t: Town, p: Vector3) -> void:
 			var x1 := x0 + w / 10.0
 			var y0 := h + 0.2 + 0.8 * (1.0 - pow(x0 / (w / 2.0), 2.0))
 			var y1 := h + 0.2 + 0.8 * (1.0 - pow(x1 / (w / 2.0), 2.0))
-			M.quad(o + Vector3(x0, h - 0.4, s * d / 2.0), o + Vector3(x1, h - 0.4, s * d / 2.0), o + Vector3(x1, y1, s * d / 2.0), o + Vector3(x0, y0, s * d / 2.0), Vector3(0, 0, s), c.lightened(0.05), Masonry.FIGURES)
+			M.quad(o + Vector3(x0, h - 0.4, s * d / 2.0), o + Vector3(x1, h - 0.4, s * d / 2.0), o + Vector3(x1, y1, s * d / 2.0), o + Vector3(x0, y0, s * d / 2.0), Vector3(0, 0, s), c.lightened(0.05), Masonry.CARVED)
 			M.quad(o + Vector3(x0, y0, s * d / 2.0), o + Vector3(x1, y1, s * d / 2.0), o + Vector3(x1, y1 - 0.1, 0), o + Vector3(x0, y0 - 0.1, 0), Vector3.UP, c, Masonry.BRICK)
 	for i in 5:
 		for k in 2:
@@ -574,12 +574,12 @@ static func _terracotta(t: Town, p: Vector3, k: float) -> void:
 	M.solid(p, Vector3(15 * k, 1.0, 15 * k))
 	var o := p + Vector3(0, 1.0, 0)
 	var w := 11.0 * k
-	M.box(o, Vector3(w - 0.4, 4.4, w - 0.4), c, Masonry.FIGURES)
+	M.box(o, Vector3(w - 0.4, 4.4, w - 0.4), c, Masonry.FRIEZE)
 	for i in 3:
-		M.arch(o + Vector3(-w / 2.0, 0, -w / 2.0 + i * w / 3.0), Vector3(0, 0, 1), Vector3(-1, 0, 0), w / 3.0, 4.4, 2.0, 1.9, 0.8, 1.0, c, Masonry.FIGURES, DARK)
+		M.arch(o + Vector3(-w / 2.0, 0, -w / 2.0 + i * w / 3.0), Vector3(0, 0, 1), Vector3(-1, 0, 0), w / 3.0, 4.4, 2.0, 1.9, 0.8, 1.0, c, Masonry.FRIEZE, DARK)
 	M.bangla(o + Vector3(0, 4.4, 0), Vector2(w, w), 2.6, c, Masonry.BRICK)
 	var b := o + Vector3(0, 6.2, 0)
-	M.lathe(b, [Vector2(2.1 * k, 0), Vector2(2.1 * k, 2.6)], 8, c, Masonry.FIGURES)
+	M.lathe(b, [Vector2(2.1 * k, 0), Vector2(2.1 * k, 2.6)], 8, c, Masonry.FRIEZE)
 	M.bangla(b + Vector3(0, 2.6, 0), Vector2(4.2, 4.2) * k, 1.8, c.lightened(0.05), Masonry.BRICK)
 	M.lathe(b + Vector3(0, 4.2, 0), [Vector2(0.1, 0), Vector2(0.45, 0.4), Vector2(0.12, 0.9), Vector2(0.0, 1.9)], 8, Color(0.88, 0.70, 0.32))
 	for i in 3:
@@ -591,23 +591,23 @@ static func _terracotta(t: Town, p: Vector3, k: float) -> void:
 static func _deul(t: Town, p: Vector3, k: float) -> void:
 	var M := t.M
 	var c := Color(0.88, 0.80, 0.68)
-	M.box(p, Vector3(18 * k, 0.9, 13 * k), c.darkened(0.15), Masonry.STONE)
+	M.box(p, Vector3(18 * k, 0.9, 13 * k), c.darkened(0.15), Masonry.ASHLAR)
 	M.solid(p, Vector3(18 * k, 0.9, 13 * k))
 	var o := p + Vector3(4.2 * k, 0.9, 0)
 	var rings: Array = []
 	for i in 15:
 		var y := i / 14.0
 		rings.append(Vector2(3.9 * k * (1.0 - 0.45 * pow(y, 4.0) - 0.10 * y), 19.0 * k * y))
-	M.lathe(o, rings, 20, c, Masonry.STONE, 0.18)
-	M.lathe(o + Vector3(0, 19.0 * k, 0), [Vector2(1.5, 0), Vector2(2.7, 0.5), Vector2(2.7, 1.1), Vector2(1.2, 1.7), Vector2(0.6, 2.2), Vector2(0.0, 3.4)], 20, c.darkened(0.06), Masonry.STONE, 0.12)
+	M.lathe(o, rings, 20, c, Masonry.ASHLAR, 0.18)
+	M.lathe(o + Vector3(0, 19.0 * k, 0), [Vector2(1.5, 0), Vector2(2.7, 0.5), Vector2(2.7, 1.1), Vector2(1.2, 1.7), Vector2(0.6, 2.2), Vector2(0.0, 3.4)], 20, c.darkened(0.06), Masonry.ASHLAR, 0.12)
 	_flag(M, o + Vector3(0, 22.0 * k, 0), 2.6, Color(0.90, 0.30, 0.12), t.S.wood)
 	var h := p + Vector3(-3.8 * k, 0.9, 0)
-	M.box(h, Vector3(8.0 * k, 3.6, 8.0 * k), c, Masonry.FIGURES)
+	M.box(h, Vector3(8.0 * k, 3.6, 8.0 * k), c, Masonry.FRIEZE)
 	M.box(h + Vector3(-4.02 * k, 0, 0), Vector3(0.2, 2.6, 1.6), DARK)
 	for i in 8:
 		var w := (8.8 - i * 0.98) * k
-		M.box(h + Vector3(0, 3.6 + i * 0.55, 0), Vector3(w, 0.42, w), c.darkened(0.04 * (i % 2)), Masonry.STONE)
-	M.lathe(h + Vector3(0, 8.0, 0), [Vector2(1.0, 0), Vector2(1.3, 0.5), Vector2(0.4, 1.1), Vector2(0.0, 1.9)], 14, c, Masonry.STONE)
+		M.box(h + Vector3(0, 3.6 + i * 0.55, 0), Vector3(w, 0.42, w), c.darkened(0.04 * (i % 2)), Masonry.ASHLAR)
+	M.lathe(h + Vector3(0, 8.0, 0), [Vector2(1.0, 0), Vector2(1.3, 0.5), Vector2(0.4, 1.1), Vector2(0.0, 1.9)], 14, c, Masonry.ASHLAR)
 	t.spots.temple = {at = p + Vector3(-9.0 * k - 3.0, 0, 0), face = -PI / 2.0}
 
 
@@ -635,7 +635,7 @@ static func _dol(t: Town, p: Vector3, k: float) -> void:
 	M.lathe(p, [Vector2(8.0 * k, 0), Vector2(8.0 * k, 0.8), Vector2(0, 0.8)], 8, c.darkened(0.15), Masonry.BRICK)
 	M.solid(p, Vector3(13.0 * k, 0.8, 13.0 * k))
 	var o := p + Vector3(1.0, 0.8, 0)
-	M.lathe(o, [Vector2(4.6 * k, 0), Vector2(4.6 * k, 3.6), Vector2(5.0 * k, 3.8), Vector2(5.0 * k, 4.2)], 8, c, Masonry.FIGURES)
+	M.lathe(o, [Vector2(4.6 * k, 0), Vector2(4.6 * k, 3.6), Vector2(5.0 * k, 3.8), Vector2(5.0 * k, 4.2)], 8, c, Masonry.FRIEZE)
 	M.lathe(o + Vector3(0, 4.2, 0), [Vector2(4.4 * k, 0), Vector2(4.6 * k, 1.6), Vector2(4.2 * k, 3.6), Vector2(3.1 * k, 5.6), Vector2(1.6 * k, 7.0), Vector2(0.3, 7.6)], 16, c, Masonry.BRICK, 0.10)
 	M.lathe(o + Vector3(0, 11.7, 0), [Vector2(0.2, 0), Vector2(0.75, 0.6), Vector2(0.25, 1.2), Vector2(0.5, 1.6), Vector2(0.12, 2.1), Vector2(0.0, 3.6)], 10, Color(0.90, 0.72, 0.30))
 	var h := p + Vector3(-5.4 * k, 0.8, 0)
@@ -663,16 +663,16 @@ static func _church(t: Town, p: Vector3, k: float) -> void:
 			M.arch(o + Vector3(q * (w / 2.0 + 0.02), 2.4, -l / 2.0 + 2.4 + i * 3.6 + (1.1 if q > 0 else 0.0)), Vector3(0, 0, -q), Vector3(q, 0, 0), 1.1, h * 0.5, 0.75, h * 0.3, 0.5, 0.3, g, Masonry.PLASTER, DARK)
 			M.box(o + Vector3(q * (w / 2.0 + 0.3), 0, -l / 2.0 + 0.6 + i * 3.6 + 3.2), Vector3(0.6, h * 0.8, 0.6), c.darkened(0.04))
 	# The front
-	M.arch(f + Vector3(2.0, 0, -0.25), Vector3(-1, 0, 0), Vector3(0, 0, -1), 4.0, 6.0 * k, 2.0, 2.9 * k, 1.0, 0.5, g, Masonry.STONE, t.S.get("wood", DARK).darkened(0.3))
+	M.arch(f + Vector3(2.0, 0, -0.25), Vector3(-1, 0, 0), Vector3(0, 0, -1), 4.0, 6.0 * k, 2.0, 2.9 * k, 1.0, 0.5, g, Masonry.ASHLAR, t.S.get("wood", DARK).darkened(0.3))
 	M.lathe(f + Vector3(0, h * 0.80, -0.05), [Vector2(1.2, 0), Vector2(1.2, 0.1)], 14, g)
 	M.box(f + Vector3(0, h * 0.70, -0.2), Vector3(1.6, 1.6, 0.3), DARK)
 	for x: float in [-1.0, 1.0]:
-		M.box(f + Vector3(x * w * 0.30, 0, -0.2), Vector3(0.6, h, 0.6), g, Masonry.STONE)
-	M.box(f + Vector3(0, h, -0.1), Vector3(w + 0.6, 0.45, 1.0), g, Masonry.STONE)
+		M.box(f + Vector3(x * w * 0.30, 0, -0.2), Vector3(0.6, h, 0.6), g, Masonry.ASHLAR)
+	M.box(f + Vector3(0, h, -0.1), Vector3(w + 0.6, 0.45, 1.0), g, Masonry.ASHLAR)
 	var y := h + 0.45
 	for i in 4:
 		M.box(f + Vector3(0, y, -0.1), Vector3(w * (0.62 - i * 0.14), 0.95 * k, 0.7), c)
-		M.box(f + Vector3(0, y + 0.95 * k, -0.1), Vector3(w * (0.62 - i * 0.14) + 0.3, 0.16, 0.85), g, Masonry.STONE)
+		M.box(f + Vector3(0, y + 0.95 * k, -0.1), Vector3(w * (0.62 - i * 0.14) + 0.3, 0.16, 0.85), g, Masonry.ASHLAR)
 		y += 0.95 * k + 0.16
 	M.box(f + Vector3(0, y, -0.1), Vector3(0.2, 1.9, 0.2), g)
 	M.box(f + Vector3(0, y + 1.1, -0.1), Vector3(1.1, 0.2, 0.2), g)
@@ -682,17 +682,17 @@ static func _church(t: Town, p: Vector3, k: float) -> void:
 		if k < 0.9 and x > 0.0:      # the English could only pay for one
 			continue
 		M.box(b, Vector3(s, h * 1.35, s), c)
-		M.box(b + Vector3(0, h, 0), Vector3(s + 0.4, 0.3, s + 0.4), g, Masonry.STONE)
+		M.box(b + Vector3(0, h, 0), Vector3(s + 0.4, 0.3, s + 0.4), g, Masonry.ASHLAR)
 		for n: Vector3 in [Vector3(0, 0, -1), Vector3(x, 0, 0), Vector3(0, 0, 1), Vector3(-x, 0, 0)]:
 			var r := Vector3(n.z, 0, -n.x)
 			M.arch(b + n * (s / 2.0 + 0.02) - r * 0.8 * k + Vector3(0, h * 1.06, 0), r, n, 1.6 * k, h * 0.26, 1.1 * k, h * 0.13, 0.5 * k, 0.5, g, Masonry.PLASTER, DARK)
-		M.box(b + Vector3(0, h * 1.35, 0), Vector3(s + 0.5, 0.35, s + 0.5), g, Masonry.STONE)
+		M.box(b + Vector3(0, h * 1.35, 0), Vector3(s + 0.5, 0.35, s + 0.5), g, Masonry.ASHLAR)
 		M.lathe(b + Vector3(0, h * 1.35 + 0.35, 0), [Vector2(s * 0.62, 0), Vector2(s * 0.40, 1.5 * k), Vector2(0.05, 4.4 * k)], 8, TILE, Masonry.TILES)
 		M.box(b + Vector3(0, h * 1.35 + 4.4 * k, 0), Vector3(0.12, 1.3, 0.12), g)
 		M.solid(b, Vector3(s, h, s))
 	M.solid(o, Vector3(w + 1.2, h, l))
 	for i in 3:
-		M.box(f + Vector3(0, 0, -0.9 - i * 0.4), Vector3(6.0, 0.42 - i * 0.14, 0.42), g, Masonry.STONE)
+		M.box(f + Vector3(0, 0, -0.9 - i * 0.4), Vector3(6.0, 0.42 - i * 0.14, 0.42), g, Masonry.ASHLAR)
 	t.spots.church = {at = f + Vector3(0, 0, -3.5), face = PI}
 
 
@@ -777,7 +777,7 @@ static func palace(t: Town, c: Vector3) -> void:
 			M.solid(c + Vector3(0, 0, 1), Vector3(33, 12, 6))
 		"nayak":           # fat white pillars, scalloped arches and domes
 			var w := Color(0.95, 0.90, 0.78)
-			M.box(c, Vector3(32, 0.8, 9.0), w.darkened(0.1), Masonry.STONE)
+			M.box(c, Vector3(32, 0.8, 9.0), w.darkened(0.1), Masonry.ASHLAR)
 			M.quad(c + Vector3(-16, 0.8, 4.0), c + Vector3(16, 0.8, 4.0), c + Vector3(16, 9.5, 4.0), c + Vector3(-16, 9.5, 4.0), Vector3(0, 0, -1), Color(0.74, 0.40, 0.26))
 			for i in 8:
 				M.lathe(c + Vector3((i - 3.5) * 4.4, 0.8, -3.6), [Vector2(0.95, 0), Vector2(0.95, 0.5), Vector2(0.72, 0.7), Vector2(0.68, 5.0), Vector2(1.0, 5.4), Vector2(1.0, 5.8)], 14, w)
@@ -788,7 +788,7 @@ static func palace(t: Town, c: Vector3) -> void:
 				M.dome(c + Vector3((i - 1) * 10.0, 10.2, 0), 4.0 if i == 1 else 2.9, S.dome, 18, 0.85)
 			M.solid(c, Vector3(32, 8, 9))
 		"bangla":
-			M.box(c, Vector3(28, 0.9, 9.0), S.trim, Masonry.STONE)
+			M.box(c, Vector3(28, 0.9, 9.0), S.trim, Masonry.ASHLAR)
 			for i in 9:
 				M.arch(c + Vector3(13.5 - i * 3.0, 0.9, -3.8), Vector3(-1, 0, 0), Vector3(0, 0, -1), 3.0, 4.6, 2.2, 2.3, 1.2, 0.4, S.trim, Masonry.PLASTER, Color.TRANSPARENT, Color.TRANSPARENT, 5)
 			M.quad(c + Vector3(-13.5, 0.9, 3.8), c + Vector3(13.5, 0.9, 3.8), c + Vector3(13.5, 5.5, 3.8), c + Vector3(-13.5, 5.5, 3.8), Vector3(0, 0, -1), S.house[0], Masonry.FIGURES)
@@ -800,7 +800,7 @@ static func palace(t: Town, c: Vector3) -> void:
 		"viceroy":
 			var w := Color(0.94, 0.92, 0.87)
 			M.box(c, Vector3(30, 9.6, 7.0), w)
-			M.box(c + u * 4.7, Vector3(30.4, 0.3, 7.4), S.wall, Masonry.STONE)
+			M.box(c + u * 4.7, Vector3(30.4, 0.3, 7.4), S.wall, Masonry.ASHLAR)
 			for f in 2:
 				for i in 9:
 					var at := c + Vector3(14.6 - i * 3.24, 0.4 + f * 4.7, -3.52)

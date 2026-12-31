@@ -29,6 +29,7 @@ uniform sampler2D ground_mask : filter_linear_mipmap, repeat_enable;
 uniform vec3 soil;
 uniform vec3 sod;
 uniform float amount = 0.6;
+uniform float trod = 0.0;
 uniform float snow = 0.0;
 uniform float damp = 0.0;
 varying vec3 w;
@@ -42,15 +43,17 @@ void fragment() {
 	vec3 d = mix(texture(dirt, w.xz / 3.7).rgb, texture(dirt, w.zx / 21.0).rgb, 0.3 + far * 0.55);
 	float k = smoothstep(1.0 - amount - 0.16, 1.0 - amount + 0.10, mask + (g.g - 0.45) * 0.35);
 	k *= smoothstep(0.62, 0.86, n.y);
+	k *= mix(1.0, smoothstep(trod, trod * 1.5, length(w.xz) + mask * trod * 0.35), step(1.0, trod));      // feet have worn the grass away
 	vec3 sod_col = mix(g * sod * 0.95, vec3(0.40, 0.41, 0.42) * (0.75 + 0.6 * d.g), snow);
-	vec3 c = mix(d * soil * 0.72, sod_col, k) * (0.86 + 0.28 * texture(ground_mask, w.xz / 90.0).r);
+	float path = step(1.0, trod) * (1.0 - smoothstep(trod * 0.7, trod * 1.7, length(w.xz) + mask * trod * 0.4));
+	vec3 c = mix(d * mix(soil * 0.72, max(soil, vec3(0.80, 0.68, 0.54)) * 1.25, path), sod_col, k) * (0.86 + 0.28 * texture(ground_mask, w.xz / 90.0).r);
 	ALBEDO = lit(c);
 	float h = mix(d.g, g.g * 0.8, k) * 0.05 * (1.0 - far);
 	vec3 dx = dFdx(VERTEX); vec3 dy = dFdy(VERTEX);
 	vec3 r1 = cross(dy, NORMAL); vec3 r2 = cross(NORMAL, dx);
 	float det = dot(dx, r1);
 	NORMAL = normalize(abs(det) * NORMAL - sign(det) * (dFdx(h) * r1 + dFdy(h) * r2));
-	float wet = smoothstep(0.62, 0.30, mask) * (1.0 - k) * damp;
+	float wet = smoothstep(0.62, 0.30, mask) * (1.0 - k) * damp * (1.0 - path);
 	ROUGHNESS = mix(1.0, 0.45, wet); SPECULAR = 0.25;
 	ALBEDO *= 1.0 - 0.35 * wet;
 }"
@@ -147,6 +150,7 @@ func _ground(mask: Texture2D) -> void:
 	m.set_shader_parameter("soil", _plain(L.soil))
 	m.set_shader_parameter("sod", _plain(L.sod))
 	m.set_shader_parameter("amount", maxf(L.grass, 0.6 if land == "mountain" else 0.0) * (1.0 if level == 0.0 else 0.62))
+	m.set_shader_parameter("trod", 84.0 if place == "town" else (24.0 if place == "hamlet" else 0.0))
 	m.set_shader_parameter("damp", {delta = 1.0, forest = 0.5, coast = 0.4}.get(land, 0.0))
 	m.set_shader_parameter("snow", 1.0 if land == "mountain" else 0.0)
 	mi.material_override = m
