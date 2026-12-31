@@ -6,7 +6,7 @@ The Godot version for every game is in `GODOT_VERSION`.
 | Folder | What it is |
 | --- | --- |
 | `test-game` | A tiny game that proves the build and download path. Not a real game. |
-| `talwar` | Sword fighting and small battles, in the spirit of Mount & Blade: Warband. A combat test so far. |
+| `talwar` | Mount & Blade: Warband in the India of 1658. One kingdom from start to finish so far. |
 
 ## Playing
 

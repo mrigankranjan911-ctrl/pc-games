@@ -1,45 +1,71 @@
 # Talwar (working title): design
 
-A battle game in the spirit of Mount & Blade: Warband. Asked for by Mrigank on 30 Dec 2026.
+Mount & Blade: Warband, but richer, in the India of March 1658. Asked for by Mrigank on 30 Dec 2026. Free hand on design.
 
-## Where it stands
+## Where it stands: 0.6.0
 
-Version 0.1.0 is a **combat test only**, with rough art. Its one question: is the sword fighting fun?
-Nothing else gets built until Mrigank says yes.
+One kingdom, Dara Shukoh's, from first steps to the throne. The other kingdoms are alive on the map (they trade, fight, take cities and send armies) and are visited through menus.
 
-- Limit proposed: 3 rounds of fixes. Used: 0.
-- Fallback proposed: command the warband from above instead of swinging the sword yourself.
+- Agreed: sword fighting approved at 0.1.0. Straight through to 0.5 without stopping for approval. One kingdom end to end, then the rest.
+- Riding and bows: at most 3 rounds of fixes after Mrigank plays them. Used: 0. Fallback: horses for travel and charges only, and fights on foot.
 
-## Waiting for Mrigank
+## What the player does, by stage
 
-- Setting and look. Suggested: 1520s Hindustan, stylised low-detail 3D. The test already uses it, and only the clothes and field would change.
-- What matters most: fighting, building the warband, or conquering the map.
-- Length of a sitting. Assumed: about an hour.
-- A free hand on the rest.
+1. **Nobody.** A few men and a borrowed horse. Bandits, village errands, trade.
+2. **Captain.** Hired by lords, joined by companions, known in the towns.
+3. **Sworn man.** An oath, villages, sieges, politics, marriage into a house.
+4. **King.** A city in your own name. Laws, governors, petitions, plots, and everybody's armies.
+5. **Emperor.** Crowned in Delhi. Then every king has to kneel, or you lose it.
 
-## Proposed size of the full game
+## The rules that matter
 
-Battles of 40 to 60 men, one map, a few factions, hiring, looting and taking castles. No multiplayer.
-Order: foot combat, then shields and spears, bows, horses, then the map.
+- **Blocking is by timing.** Click just before the blow lands. Any side will do. Too early tires the arm; at the last moment the attacker reels.
+- **Weapons:** sword, spear, axe, mace, bow; shields and armour in several weights. Weight slows you.
+- **Horses** have a mind of their own about stopping and turning. A gallop needs room.
+- **Sieges:** surround, starve, parley, or prepare a ram, a felled tree, guns, a mine or a friend inside. The way in is always the gate, then the streets. No ladders and nobody rides.
+- **Love** starts at 18, and everybody can refuse. Hindu men may have any number of wives, Hindu, Buddhist or Jain. Muslim men four, of any faith. Christian men one. Highborn women live unmarried with you only if they love you dearly, and the house takes offence unless you're Emperor.
+- **Skills:** sword, command, trade, talk, charisma, scouting.
+- **Communities** each hold their own opinion of you, moved by what you do and what laws you pass.
+- **Ruling:** standing runs from 0 to 100. Kind laws cost money, hard ones cost loyalty. Low standing brings plots, lost lords and lost cities. In tests over two years, kind kings held nearly everything, middling ones lost some, and hard ones were left with one city.
+- **Who you are:** four pages. Your people, faith and home; a face you shape with sliders, which is the face that fights and walks about; a past of eight picks (63 so far, some only open to some people), each with something good and something bad; and a last look.
+- **Your past is remembered.** Lords, companions and relatives bring it up once each, when they meet you, know you or love you, and lords who come to fight you use it. Your answer counts. Some picks bring their own events. The last pick is a vow that the game checks: keeping it gives 40 renown and two skill points, and breaking it costs you. A two-year vow is 730 days.
+- **People in the street** have something to say if you stop them.
+- **Two versions, one switch.** Full: nights fade to black. Janta (U/A): no lovers and no nights in camp.
 
-## The fight
+## Warband, feature by feature
 
-- Four attacks: left cut, right cut, overhead, thrust. The mouse's movement picks one, holding draws back, letting go strikes.
-- Four blocks. A block works only on the matching side, facing the attacker, once the blade is up (0.07 s). Two men can still hurt you while you block one.
-- A blocked attacker is thrown back for 0.52 s. That is the opening for a counter.
-- Blocking while drawn back cancels the blow, which is the feint.
-- Draw 0.34 s, swing 0.36 s, recovery 0.26 s, stagger when hit 0.42 s.
-- Damage: 25 to 33 a blow out of 100 health. Head x1.7. Stronger moving in, weaker backing off or at the edges of the swing. Armour takes off up to 28%.
-- The blade itself is traced through the air, so distance and turning matter. Reach is about 1.6 m.
-- Computer fighters have one skill number. It sets how fast and how truly they block, how often they feint and how long they wait. They try to hit the side you aren't covering. At most two swing at the same man at once.
-- Orders: hold, follow, charge.
-- Help for the player: automatic block direction (off), red arrow showing where to block (on).
+| In Warband | Here |
+| --- | --- |
+| Directional melee, shields | Yes, but blocks are by timing |
+| Mounted fighting, archery | Yes. Crossbows and throwing: not yet. Muskets: not yet |
+| Troop trees | Yes |
+| Map, parties, bandits, trade | Yes, with real distances and prices that move |
+| Companions | Yes, with stories, traits, promises and nights by the fire |
+| Tournaments | Not yet |
+| Village and lord errands | Yes |
+| Vassal, land, marriage | Yes, plus faith and house politics |
+| Sieges | Yes, by the gate. No ladders or towers |
+| Own kingdom | Yes, plus laws, petitions, plots, tribute and an ending |
+| Building in villages | Not yet |
+| Prisoners and ransom | Lords only |
+| Multiplayer | Never |
 
-## Left out on purpose
+## Who makes what
 
-Shields, spears, bows, horses, jumping, kicking, controller support, a tutorial, any map or story.
+Claude owns the code and checks everything. Nyx (ChatGPT) writes people, talk, events, research and portraits to the formats in `nyx/`, on `nyx/...` branches.
+
+## Next
+
+Nyx's second try at companions, relatives and village stories (`nyx/REDO.md`; the first was mostly copied, so it isn't in); the other town styles (Rajput, Deccani, southern temple, eastern river, foreign quarter) one kingdom at a time; muskets and elephants; tournaments; building in villages.
+
+## Still missing in the art
+
+About 38 lords have a painted shield instead of a portrait until Nyx's arrive.
+
+## Pictures
+
+Three settings. **Good** (the start) and **Best** use the newer renderer, with soft shadows, a moving sky and wet ground. **Fast** uses the old one. If the game runs slowly it draws fewer pixels by itself.
 
 ## Minimum computer assumed
 
-Windows 10, 64-bit, 4-core processor, 8 GB memory, graphics from about 2017 onwards that support OpenGL 3.3.
-Not yet proven on a real laptop.
+Windows 10, 64-bit, 4-core processor, 8 GB memory. For Good: a graphics chip from about 2018 onwards with Vulkan. For Fast: anything with OpenGL 3.3. Only ever run on a computer without a graphics card, so all of this is an estimate until somebody plays it.

@@ -117,3 +117,64 @@
 > Feed them | They eat like people who've stopped expecting to. | goods grain -2, morale 5, deed justice 1, renown 3
 > Take the ones who can fight | Six step forward. One of them's holding a rolling pin, and you believe her. | men 6
 > Ask which way the army went | They all point in different directions. | 
+
+# Only if it's in your past
+@ p_uncle tag:debtor
+: Uncle's sent a man. He's small, and very polite, and he's brought a chair to sit on while you think.
+> Pay a hundred | He counts it, stands up and folds the chair. "He'll be so pleased," he says. "He worries about you." | money -100, samaj khatris 5, deed honour 1
+> Offer him a job | He's a much better clerk than he is a threat. Uncle sends another man for the first one. | renown 2, samaj khatris -3, morale 4
+> Be out | You're behind the water cart. He talks to it for a while, about responsibility. | deed lies 1, morale -2
+
+@ p_temper tag:temper
+: A captain's told you that you're wrong, in front of everyone. He's right. You can feel it coming up from your boots.
+> Say it | You say all of it. It takes some time. He's got a brother in the next company, and they've both stopped saluting. | morale -9, deed fame 1
+> Walk round the camp | You go round four times. On the fourth he falls in beside you. Neither of you mentions it. | morale 5, deed honour 1
+> Tell him he's right | There's a silence, as if someone had dropped a tray. | morale 8, renown -1, deed honour 2
+
+@ p_drink tag:drinker
+: It's the second lamp. There's a jar left, and a wrestler who says that nobody's ever finished one with him.
+> Finish it | You won, they say. You've won a goat, a bad head and a song that you don't remember writing. | morale 9, food -3, renown 2, deed lies 0.5
+> Watch him finish it | He sings beautifully. You'd never have known. You sleep, and the morning's got edges. | morale 3, deed honour 1
+> Pour it out | You both look at the wet place on the ground for a bit. "Well," says the wrestler. "Tomorrow, then." | morale -3, deed honour 2
+
+@ p_soft tag:soft
+: There's a boy at the edge of the camp with a bundle, a sick aunt and a chicken. It's the fourth aunt this month.
+> Let him stay | He can shoe a horse, it turns out. The aunt arrives on Thursday. She's real, and she's furious. | men 1, food -3, morale 5
+> Give him a meal and point him home | He eats, and he leaves you the chicken. It feels worse than if he'd shouted. | food -1, morale -2
+> Ask about the aunt | He tells you such a good story that three grown men are crying, and he gets paid for it. | money -10, morale 6
+
+@ p_lie tag:honest
+: A lord wants you to swear that his nephew was in camp on the night of the robbery. He wasn't. There'd be three hundred rupees.
+> Tell the truth | You go red before you've even opened your mouth. The nephew starts running. | renown 6, deed honour 3, deed justice 2
+> Try | "He was in the camp," you say, "and I'm sorry, no, he wasn't." You're thanked by the other side. | renown 2, deed honour 1, money 20
+> Send your clerk to say it | He's very good at it. You can't look at him for a week. | money 300, deed lies 4, morale -3
+
+@ p_vain tag:vain
+: A painter's offering portraits at the crossroads. He's very bad. He's done one of you already, from memory.
+> Buy it | It looks like your horse. You hang it up. The horse seems to like it. | money -15, morale 5
+> Sit for a better one | It takes the whole day, and three men are robbed while you hold your chin up. In the painting, you look wonderful. | money -60, renown 5, morale -3
+> Burn it | He paints that as well. It sells very well indeed. | renown -3, samaj artisans -3
+
+@ p_lamp tag:lamp
+: There's no oil. It's a night with no moon, and they're waiting for you to give the order to sleep.
+> Tell stories till dawn | You're hoarse by the end. The men say it was the best night of the march. Nobody asks why. | morale 9, deed learning 1
+> Say why | You say it quite quickly. After a moment somebody lights a rag on a stick, and then there are six of them, all round your tent. | morale 12, renown -2, deed honour 2
+> Lie awake | You hear everything. At two in the morning some of it's a thief, and he's never been so surprised. | renown 3, morale -2
+
+@ p_grain tag:granary
+: A thin man stops you in the road, and holds out a fistful of wheat. "From the third dry year," he says. "I've planted yours ever since. It's nine acres now."
+> Take a handful | You keep it in your belt. It gets into everything. | morale 8, goods grain 2, samaj jats 4
+> Ask for his sons | "Take two," he says. "You fed them." | men 2, samaj jats 2
+> Say it was somebody else | "Yes," he says. "He was about your height." | deed peace 1, morale 4
+
+@ p_duel tag:duellist
+: This year's letter isn't blank. She wants to know if he said anything.
+> Write that he was brave | She writes back at once. "He was never brave," it says. "Thank you." | morale 5, deed lies 1, deed peace 2
+> Write what he said | It was a joke. You write it down as well as you can. In the spring she sends you his good shirt. | morale 8, deed honour 3
+> Don't answer | You put it with the others. | morale -7
+
+@ p_road tag:hired
+: Your old paymaster's working a toll now. He's still short-changing people. He hasn't seen your face yet.
+> Count it in front of him | You count it aloud, the way you used to. He's gone grey by six. | money 12, renown 3, deed justice 2
+> Pay double | He looks at it, and at you, and at your men. He resigns on the spot. | money -10, morale 6, deed fame 1
+> Ride on | You do it with your chin up. Then you go back and count it. | money 6

@@ -29,7 +29,7 @@ func _init() -> void:
 			for p in World.route(from, World.data.cities[b].at):
 				check((p as Vector2).is_finite(), "routes are finite")
 	var only := OS.get_cmdline_user_args()
-	for part: String in ["years", "trade", "marriage", "saving", "talking", "sieges", "ruling"]:
+	for part: String in ["years", "trade", "marriage", "saving", "talking", "sieges", "ruling", "past"]:
 		if only.is_empty() or part in only:
 			call(part)
 	print("WORLD TESTS FAILED: %d" % failures if failures else "ALL WORLD TESTS PASSED")
@@ -256,3 +256,68 @@ func ruling() -> void:
 			check(kept >= 14, "a decent king can hold most of it (%d of 24)" % kept)
 		elif kind_ == "hard":
 			check(kept <= 14, "a hated one can't (%d of 24)" % kept)
+
+
+## Every pick works, every vow can be kept, and people have heard.
+func past() -> void:
+	for t in Story.origins:
+		var w := World.new()
+		var h := hero({story = [t.tag]})
+		w.begin(h, 3)
+		check(Story.words(t.does).size() >= 2, t.tag + " gives and costs something")
+		check(Story.talks.any(func(x): return x.tag == t.tag), t.tag + " is remembered by somebody")
+	for f in ["H", "M", "X"]:
+		for sx in ["m", "f"]:
+			var h := hero({faith = f, sex = sx, samaj = {H = "outside", M = "afghans", X = "firangis"}[f]})
+			for i in 30:
+				Story.roll(h)
+				check(h.story.size() == 8, "a whole life has eight picks")
+			for st in Story.STEPS:
+				check(Story.choices(st[0], h).size() >= 6, "at least six picks for " + st[0])
+	var h2 := hero({samaj = "outside", story = []})
+	Story.pick(h2, Story.find("tannery"))
+	h2.samaj = "jats"
+	Story.tidy(h2)
+	check(h2.story.is_empty(), "a pick that no longer fits is dropped")
+	var ways := {
+		v_throne = func(w): w.s.emperor = true,
+		v_land = func(w): w.s.fiefs.append(World.data.villages.keys()[0]),
+		v_prince = func(w): w.s.lords.aurangzeb.held = "dara",
+		v_mercy = func(w): w.s.day = 731.0,
+		v_house = func(w):
+			w.s.kin.rupmati.state = "wed"
+			for c in ["ganga", "bijli", "moti", "guard"]: w.s.comps[c].state = "with",
+		v_hundred = func(w): w.add_men("rajput", 0, 100),
+		v_rich = func(w): w.s.money = 10000,
+		v_delhi = func(w): w.s.day = 731.0,
+	}
+	for v in ways:
+		var w := World.new()
+		w.begin(hero({story = [v]}), 4)
+		Story.watch_vow(w)
+		check(w.s.get("vow", "") == "", v + " isn't kept on the first day")
+		ways[v].call(w)
+		w.news.clear()
+		Story.watch_vow(w)
+		check(w.s.vow == "vow_kept" and w.news.any(func(n): return n.kind == "vow"), v + " can be kept")
+	for v in ["v_mercy", "v_delhi"]:
+		var w := World.new()
+		w.begin(hero({story = [v]}), 4)
+		if v == "v_mercy": w.deed("cruelty", 5)
+		else: w.s.cities.delhi.realm = "aurangzeb"
+		Story.watch_vow(w)
+		check(w.s.vow == "vow_broken", v + " can be broken")
+	var w := World.new()
+	w.begin(hero({story = ["tannery"]}), 5)
+	var t := Story.remark(w, "dara", "meet")
+	check(not t.is_empty(), "Dara has heard")
+	Story.said(w, "dara", t)
+	Story.answer(w, "dara", t.picks[0])
+	check(Story.remark(w, "dara", "meet").is_empty() and w.s.lords.dara.rel > 10, "he says it once, and your answer counts")
+	for e in World.data.events + World.data.petitions:
+		check(e.options.size() >= 2 and e.text != "", e.id + " can be answered")
+		if e.lands[0].begins_with("tag:"):
+			check(not Story.find(e.lands[0].substr(4)).is_empty(), e.id + " belongs to a real pick")
+		for o in e.options:
+			w.effects(o.does)
+	print("  past: %d picks, %d reactions, 8 vows" % [Story.origins.size(), Story.talks.size()])

@@ -27,12 +27,18 @@ SK, PLAIN, A, B = .2, 0., .4, .6
 
 def smooth(x, a, b): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 
+def tuck(P):
+    """The neck narrows and runs down inside the collar."""
+    t = smooth(6.12 - V[:, 1], 0, .36) * (V[:, 1] < 6.2) * (np.abs(V[:, 0]) < .8); ring = (V[:, 1] > HEAD) & (V[:, 1] < HEAD + .25) & (np.abs(V[:, 0]) < .66); cz = P[ring][:, 2].mean()
+    P[:, 0] *= 1 - .20 * t; P[:, 2] = cz + (P[:, 2] - cz) * (1 - .24 * t); P[:, 1] -= .75 * t; return P
+
 def build(name, sex, mix, extra, hair=(.03, .02, .017), beard=0., moustache=0., old=0., stubble=.0, scalp=True, kajal=0., long=False, age_grey=0., bindi_=False):
     P = V.copy()
     for race, k in mix.items():
         P += target(f'macrodetails/{race}-{sex}-young') * k * (1 - old) + (target(f'macrodetails/{race}-{sex}-old') * k * old if old else 0)
     P += target(f'macrodetails/universal-{sex}-young-averagemuscle-averageweight') * (1 - old) + (target(f'macrodetails/universal-{sex}-old-averagemuscle-averageweight') * old if old else 0)
     for n, k in extra.items(): P += (both(n) if '%s' in n else target(n)) * k
+    P = tuck(P)
     eye = P[np.unique(np.concatenate([np.array(f) for f in G['helper-l-eye']]))]; ec = eye.mean(0); er = (eye.max(0) - eye.min(0)).max() / 2
     F = [f for f in G['body'] if V[f][:, 1].min() > HEAD and (V[f][:, 1].mean() > 6.3 or np.abs(V[f][:, 0]).max() < .66)]
     x, y, z = P[:, 0], P[:, 1], P[:, 2]
@@ -60,7 +66,7 @@ def build(name, sex, mix, extra, hair=(.03, .02, .017), beard=0., moustache=0., 
         m = np.exp(-((y - (mouth[1] + .125 - .12 * smooth(ax, .1, .38))) / .058) ** 4) * (1 - smooth(ax + ed, .28, .40)) * (z > 1.) * (1 - np.clip(lips * 1.3, 0, 1)) * smooth(ax, -.02, .03)
         kb, km = (max(beard, stubble * .6), max(moustache, stubble * .7)); H = np.maximum(H, np.maximum(b * kb * (.6 + .8 * fine if beard else .8), m * km * (.7 + .6 * fine)))
         line = ec[1] + .64 - 1.3 * smooth(.72 - z, 0, 1.0)
-        if sex == 'female': line = line - .12 * smooth(ax, .3, .6)
+        if sex == 'female': line = line - .07 - .16 * smooth(ax, .25, .6)
         cap = smooth(y - line + ed, -.05, .06) * (~ear) if scalp else np.zeros(n); H = np.clip(np.maximum(H, cap), 0, 1)
         if sex == 'female': col *= 1 - ((0 * ax))[:, None]
         if kajal:
@@ -75,7 +81,7 @@ def build(name, sex, mix, extra, hair=(.03, .02, .017), beard=0., moustache=0., 
         a = np.cross(P[f[1]] - P[f[0]], P[f[2]] - P[f[0]])
         for i in f: N[i] += a
     N /= np.maximum(np.linalg.norm(N, axis=1), 1e-9)[:, None]
-    lift = cap * (.07 if sex == 'male' else .13) + bearded * beard * .085 + mo * moustache * .06; P = P + N * lift[:, None]
+    lift = cap * (.08 if sex == 'male' else (.25 - .15 * np.exp(-(P[:, 0] / .06) ** 2))) + bearded * beard * .085 + mo * moustache * .06; P = P + N * lift[:, None]
     if beard > .8: P[:, 1] -= bearded * smooth(z, .7, 1.2) * .12 * beard
         # paint the picture: every dot of the face map is coloured by where it sits on the head
     N_ = 1024; TB = {tuple(f): t for f, t in zip(G['body'], FT['body'])}; tf = [TB[tuple(f)] for f in F]; uv = VT[np.array(tf)]; lo = uv.reshape(-1, 2).min(0); hi = uv.reshape(-1, 2).max(0)
@@ -95,7 +101,7 @@ def build(name, sex, mix, extra, hair=(.03, .02, .017), beard=0., moustache=0., 
     r = np.random.default_rng(7).random((N_, N_)); r = (r + np.roll(r, 1, 0) + np.roll(r, 2, 0) + np.roll(r, 3, 0) + np.roll(r, 4, 0)) / 5; r = np.clip((r - .5) * 2.2 + .5, 0, 1)
     im[PX[:, 0], PX[:, 1]] = paint(PP, PL, r[PX[:, 0], PX[:, 1]])[0]
     # swatches along the top for eyes, hair and gold
-    hcol = np.array(hair) * (1 - age_grey) + np.array([.33, .32, .30]) * age_grey; SW = [(.75, .71, .67), (.02, .012, .008), (.10, .045, .02), (.004, .003, .003), tuple(hcol * .9), (.75, .45, .12)]
+    hcol = np.array(hair) * (1 - age_grey) + np.array([.33, .32, .30]) * age_grey; SW = [(.50, .46, .42), (.02, .012, .008), (.042, .020, .010), (.004, .003, .003), tuple(hcol * .9), (.75, .45, .12)]
     for i, k in enumerate(SW): im[N_ - 90:, i * 90:(i + 1) * 90] = (*k, 0)
     for i in range(90): im[N_ - 90 + i, 360:450, :3] = hcol * (.5 + r[i, 100:190, None] * 1.1)
     srgb = np.where(im[..., :3] < .0031308, im[..., :3] * 12.92, 1.055 * np.maximum(im[..., :3], 1e-6) ** (1 / 2.4) - .055)
@@ -122,7 +128,7 @@ def build(name, sex, mix, extra, hair=(.03, .02, .017), beard=0., moustache=0., 
             for j in range(14):
                 f = 2 * math.pi * j / 14; pv.append((c + er * .985 * np.array([math.sin(t) * math.cos(f), math.sin(t) * math.sin(f), math.cos(t)])).tolist())
         for i in range(R):
-            k = 3 if i < 1 else (2 if i < 2 else (1 if i < 3 else 0))
+            k = 3 if i < 1 else (2 if i < 3 else (1 if i < 4 else 0))
             for j in range(14): fs.append([i * 14 + j, i * 14 + (j + 1) % 14, (i + 1) * 14 + (j + 1) % 14, (i + 1) * 14 + j][::-1]); us.append([sw(k)] * 4)
         add(pv, fs, us)
         if sex == 'female': ball([.80 * s, ec[1] - .42, .2], [.035, .06, .035], 5, 8, 5)

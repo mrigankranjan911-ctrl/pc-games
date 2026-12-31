@@ -143,7 +143,7 @@ func _digest() -> void:
 		var n: Dictionary = w.news.pop_front()
 		match n.kind:
 			"news": say(n.text, n.get("big", false))
-			"arrive", "event", "captive", "left", "reign": queue.append(n)
+			"arrive", "event", "captive", "left", "reign", "vow": queue.append(n)
 	if not open and not queue.is_empty():
 		var n: Dictionary = queue.pop_front()
 		match n.kind:
@@ -156,6 +156,11 @@ func _digest() -> void:
 			"event": event(n.event)
 			"captive": captive(n.id)
 			"reign": ReignPages.told(self, n.what)
+			"vow":
+				var o := Story.find(n.tag)
+				var box := _page({vow_kept = "A vow kept", vow_broken = "A vow broken"}.get(n.what, "Close now"), _my_face(), Story.vow_says(n.tag, n.what))
+				_note(box, "You swore %s." % (o.title[0].to_lower() + o.title.substr(1)) + {vow_kept = " Two skill points, and a name.", vow_broken = " The men have heard."}.get(n.what, ""))
+				_act(box, "Go on", close)
 			"left":
 				var c: Dictionary = World.data.comps[n.id]
 				var box := _page(c.name, _face(c), "%s has packed, and is standing by the road.\n\n\"%s\"" % [c.name, w.voice(n.id, "farewell") if w.voice(n.id, "farewell") != "" else "I said that I'd ride with you. I didn't say that I'd watch."])
@@ -345,6 +350,11 @@ func _siege(id: String) -> void:
 	var k: Dictionary = w.s.camp_at
 	var box := _page("The siege of %s" % c.name, _scene("siege"), ["Your tents are up. Theirs is the better view.", "They're singing on the wall tonight. It's meant for you, and it's quite good.", "It's gone quiet inside. A dog was barking last week, and now it isn't.", "A woman lowers a basket from the wall every evening. Your men have begun putting bread in it."][mini(k.days / 6, 3)])
 	_note(box, "Day %d. %d men on the walls, %s. You've food for %d days." % [k.days, st.garrison, "fed and cheerful" if k.days < 10 else ("on half rations" if k.days < 20 else "eating the horses"), int(w.food_days())])
+	if k.days >= 10:
+		if k.get("word_day", -9) != k.days:
+			k.word_day = k.days
+			k.word = w.siege_line("hunger")
+		_note(box, "Word from inside: \"%s\"" % k.word)
 	var how: String = w.best_way()
 	_note(box, "If you stormed it now: %s" % _odds_text(w.power(), w.storm_power(id, how)), Kit.CREAM)
 	if k.work != "":
@@ -404,7 +414,7 @@ func _parley(id: String) -> void:
 		w.s.camp_at = {}
 		_tell("A white cloth on the gate", _scene(World.data.cities[id].pic), "He asks for a day to think. Then he asks for an hour. Then the gate opens, and he's wearing his best coat.", _taken.bind(id))
 	else:
-		_tell("The commander on the wall", null, ["\"I can't hear you,\" he shouts. \"Come closer.\" You've heard about the ones who came closer.", "He says he'll surrender when the river runs uphill, and that he's sent a man to look.", "\"My mother held this wall in her day,\" he calls down. \"She'd want to know who your people are.\"", "He doesn't answer. Somebody empties a pot."][w.rng.randi() % 4], _siege.bind(id))
+		_tell("The commander on the wall", null, ["\"I can't hear you,\" he shouts. \"Come closer.\" You've heard about the ones who came closer.", "He says he'll surrender when the river runs uphill, and that he's sent a man to look.", "\"My mother held this wall in her day,\" he calls down. \"She'd want to know who your people are.\"", "He doesn't answer. Somebody empties a pot.", "\"%s\"" % w.siege_line("insult"), "\"%s\"" % w.siege_line("insult"), "\"%s\"" % w.siege_line("parley")][w.rng.randi() % 7], _siege.bind(id))
 
 
 func _sneak(id: String) -> void:
@@ -469,7 +479,7 @@ func _city_menu(id: String) -> void:
 		w.s.path = []
 		w.step(1.0)
 		_digest_quiet()
-		w.s.hp = 100.0
+		w.s.hp = w.full_hp()
 		_city_home(id))
 	if home:
 		var k := _flow(box)
@@ -604,6 +614,8 @@ func companion(cid: String, at: String) -> void:
 	var c: Dictionary = World.data.comps[cid]
 	var st: Dictionary = w.s.comps[cid]
 	st.met = true
+	if _remark(cid, "meet", companion.bind(cid, at)):
+		return
 	var hello := w.voice(cid, "hello")
 	var box := _page(c.name, _face(c), c.text + ("\n\n\"%s\"" % hello if hello != "" else ""))
 	_note(box, "%s, %s, aged %d. Good at: %s." % [World.data.samaj[c.samaj].name, World.FAITHS[c.faith], int(c.age), _skills_text(c)])
@@ -640,6 +652,10 @@ func _talk(id: String, back: Callable) -> void:
 	var t := w.next_talk(id)
 	if not t.is_empty():
 		_converse(id, t, back)
+		return
+	if st.get("love", 0) >= 35 and w.may_court(id) and _remark(id, "love", back):
+		return
+	if (w.s.kin.has(id) or st.state == "with" and st.like >= 35) and _remark(id, "later", back):
 		return
 	var bit: Dictionary = talk_bits[w.rng.randi() % talk_bits.size()]
 	var box := _page(p.name, _face(p), bit.says)
@@ -738,6 +754,8 @@ func lord(id: String, back: Callable) -> void:
 	var l: Dictionary = World.data.lords[id]
 	var st: Dictionary = w.s.lords[id]
 	st.met = true
+	if not (st.party >= 0 and w.s.at != "") and _remark(id, "meet", lord.bind(id, back)):
+		return
 	var box := _page(l.name, _face(l), l.text)
 	_note(box, "%s of %s, aged %d, %s. He leads up to %d men, and he thinks %s of you." % [{ruler = "Ruler", great = "Great noble", zamindar = "Zamindar"}[l.rank], w.realm_name(st.realm), int(l.age), World.FAITHS[l.faith], int(l.men), _rel_text(st.rel)])
 	if st.party >= 0 and w.s.at != "":
@@ -876,6 +894,8 @@ func kin(id: String, back: Callable) -> void:
 	var k: Dictionary = World.data.kin[id]
 	var st: Dictionary = w.s.kin[id]
 	st.met = true
+	if _remark(id, "meet", kin.bind(id, back)):
+		return
 	var l: Dictionary = World.data.lords[k.house]
 	var box := _page(k.name, _face(k), k.text)
 	_note(box, "%s, %s, aged %d, %s of %s. Wants %s. Admires %s." % [World.data.samaj[k.samaj].name, World.FAITHS[k.faith], int(k.age), k.tie, l.name, k.want, _deed_name(k.likes)])
@@ -1098,6 +1118,8 @@ func meet(pid: int) -> void:
 	w.s.path = []
 	if p.is_empty():
 		return
+	if p.lord != "" and w.hostile(p.realm) and not p.lord + "/foe" in w.s.get_or_add("remarks", []) and _taunt(p, pid):
+		return
 	var foe: bool = p.kind == "bandits" or p.kind == "lord" and w.hostile(p.realm)
 	var l: Dictionary = World.data.lords.get(p.lord, {})
 	var pic := _face(l) if not l.is_empty() else _scene("dacoits" if p.kind == "bandits" else "road", 250)
@@ -1141,6 +1163,22 @@ func meet(pid: int) -> void:
 			close())
 
 
+## A lord who's come to fight you has heard about you too. Each says it once.
+func _taunt(p: Dictionary, pid: int) -> bool:
+	for t in Story.talks:
+		if t.moment == "foe" and t.tag in w.s.me.get("story", []) and not (t.tag + "/foe") in w.s.remarks:
+			w.s.remarks.append_array([t.tag + "/foe", p.lord + "/foe"])
+			var l: Dictionary = World.data.lords[p.lord]
+			var box := _page(p.name, _face(l), "\"%s\"" % t.says)
+			for k in t.picks:
+				_act(box, k.text, func():
+					w.effects(k.does)
+					_digest_quiet()
+					_tell(p.name, _face(l), k.after, meet.bind(pid)))
+			return true
+	return false
+
+
 func _ambush(n: int, q: float, cul: String, who: String, text: String) -> void:
 	var box := _page(who, _scene("dacoits", 250), text)
 	_act(box, "Fight", func():
@@ -1164,7 +1202,7 @@ func _battle(foes: Array, place: String, title: String) -> void:
 	var spec := {
 		mine = w.my_line(120), theirs = foes, title = title, land = World.land_at(w.s.pos), place = place, seed = int(w.s.pos.x * 7 + w.s.pos.y * 13),
 		colours = [Color("c8262c") if w.my_realm() == "" else w.realm_colour(w.my_realm()), _foe_colour()],
-		hero = {sex = w.s.me.sex, gear = _my_gear(), hp = w.s.hp, sword = w.s.skill.sword, turban = World.data.samaj[w.s.me.samaj].colour, name = w.s.me.name},
+		hero = {sex = w.s.me.sex, gear = _my_gear(), hp = w.s.hp, full = w.full_hp(), sword = w.s.skill.sword, turban = World.data.samaj[w.s.me.samaj].colour, name = w.s.me.name},
 	}
 	if fight.why == "storm":
 		spec.siege = {city = fight.city, prep = fight.how, size = float(World.data.cities[fight.city].people)}
@@ -1177,7 +1215,16 @@ func _battle(foes: Array, place: String, title: String) -> void:
 func _my_gear() -> Dictionary:
 	var g: Dictionary = w.gear().duplicate()
 	g.head = w.s.me.get("head", "f1" if w.s.me.sex == "f" else "m1")
+	g.own = w.s.me.get("own", {})
 	return g
+
+
+## You, as you look today: your own face in whatever you're wearing, or the painting you picked.
+func _my_face(wide := 230.0) -> Control:
+	var me: Dictionary = w.s.me
+	if me.get("own", {}).is_empty():
+		return _face({name = me.name, pic = me.face, sex = me.sex}, wide)
+	return Studio.new().setup(Gear.look_of(_my_gear(), me.sex, "c8262c" if w.my_realm() == "" else w.realm_colour(w.my_realm()).to_html(false), 0.3), wide)
 
 
 func _foe_colour() -> Color:
@@ -1192,7 +1239,7 @@ func _foe_colour() -> Color:
 func _settle(r: Dictionary) -> void:
 	var f := fight
 	if r.has("hp"):
-		w.s.hp = clampf(r.hp, 15.0, 100.0)
+		w.s.hp = clampf(r.hp, 15.0, w.full_hp())
 	var toll := w.after_battle(r, f.men, f.q)
 	var lines: Array = []
 	if r.get("kills", 0) > 0:
@@ -1267,6 +1314,8 @@ func _after_road() -> void:
 func _taken(id: String) -> void:
 	var c: Dictionary = World.data.cities[id]
 	var box := _page("%s is yours" % c.name, _scene(c.pic), "The keys are heavier than they look. Everyone in the square's waiting to hear whose name they should shout.")
+	_note(box, w.siege_line("yield"))
+	_note(box, w.siege_line("mercy"))
 	if w.s.own != "":
 		w.take_city(id, "mine")
 		w.add_renown(30)
@@ -1450,7 +1499,7 @@ func _my_love(id: String) -> void:
 func _you() -> void:
 	if app.busy() or not fight.is_empty(): return
 	var me: Dictionary = w.s.me
-	var box := _page(me.name, _face({name = me.name, pic = me.face, sex = me.sex}), "%s, %s, aged %d. %s" % [World.data.samaj[me.samaj].name, World.FAITHS[me.faith], int(me.age) + int(w.s.day / 365), "Emperor of Hindustan." if w.s.emperor else ("Ruler of %s." % w.realm_name("mine") if w.s.own != "" else ("In the service of %s." % w.realm_name(w.s.serve) if w.s.serve != "" else "Nobody's servant."))])
+	var box := _page(me.name, _my_face(), "%s, %s, aged %d. %s" % [World.data.samaj[me.samaj].name, World.FAITHS[me.faith], int(me.age) + int(w.s.day / 365), "Emperor of Hindustan." if w.s.emperor else ("Ruler of %s." % w.realm_name("mine") if w.s.own != "" else ("In the service of %s." % w.realm_name(w.s.serve) if w.s.serve != "" else "Nobody's servant."))])
 	var row := Kit.row(22)
 	box.add_child(row)
 	var a := Kit.col(5)
@@ -1489,7 +1538,41 @@ func _you() -> void:
 		r.add_child(Kit.bar(w.s.samaj[id], 90, Kit.feel(w.s.samaj[id])))
 	var foot := _flow(box)
 	_act(foot, "What you carry and wear", _bag)
+	if not me.get("story", []).is_empty():
+		_act(foot, "Your past", _your_past)
 	_act(foot, "Close", _back_home)
+
+
+func _your_past() -> void:
+	var v := Story.vow(w)
+	var box := _page("Your past", _my_face(), "")
+	var list := _scroll(box, 430)
+	for t in w.s.me.story:
+		var o := Story.find(t)
+		if o.is_empty():
+			continue
+		list.add_child(Kit.label(o.title, 17, Kit.GOLD, Kit.semi))
+		list.add_child(Kit.label(o.text, 14, Kit.CREAM, null, true))
+		if t == v:
+			_note(list, {vow_kept = "Kept.", vow_broken = "Broken."}.get(w.s.get("vow", ""), Story.progress(w)[3]), Kit.GOLD)
+	_act(box, "Back", _you)
+
+
+## Somebody's heard about you. True if they had something to say.
+func _remark(id: String, moment: String, back: Callable) -> bool:
+	var t := Story.remark(w, id, moment)
+	if t.is_empty():
+		return false
+	Story.said(w, id, t)
+	var p: Dictionary = World.data.lords[id] if World.data.lords.has(id) else w.person(id)
+	var box := _page(p.name, _face(p), "\"%s\"" % t.says)
+	_note(box, "They've heard about you: %s." % Story.find(t.tag).title.to_lower())
+	for k in t.picks:
+		_act(box, k.text, func():
+			Story.answer(w, id, k)
+			_digest_quiet()
+			_tell(p.name, _face(p), k.after, back))
+	return true
 
 
 # --- Gear ----------------------------------------------------------------------

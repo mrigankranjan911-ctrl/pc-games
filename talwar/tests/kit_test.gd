@@ -156,7 +156,7 @@ func on_foot(g, f: Fighter) -> void:
 
 func town() -> void:
 	app.hero = {name = "Test", sex = "m", age = 23, faith = "H", samaj = "rajputs", home = "delhi", past = "soldier", face = "-", wild = 1}
-	app.name_box = null
+	app.creator = null
 	app.begin()
 	await frames(2)
 	var c: Campaign = app.campaign

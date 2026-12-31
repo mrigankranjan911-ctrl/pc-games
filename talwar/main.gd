@@ -2,7 +2,7 @@ extends Node
 ## Title, character creator, settings, saves, music, and the switch between the campaign and a battle.
 
 const SAVE := "user://campaign.sav"
-const SETTINGS := ["easy_block", "warnings", "sensitivity", "volume", "music", "grass", "janta"]
+const SETTINGS := ["easy_block", "warnings", "sensitivity", "volume", "music", "grass", "quality", "janta"]
 const PRACTICE_KIT := [
 	["Sword and shield", {weapon = "talwar", side = "mace", shield = "steel", coat = "mail", hat = "rajput", head = "m1"}],
 	["Sword only", {weapon = "talwar", coat = "jama", hat = "rajput", head = "m1"}],
@@ -22,6 +22,9 @@ Block: click the right button just before the blow lands. Any side will do, beca
 Ring: when somebody swings at you a ring closes. Block as it shuts.
 Feint: press block while your sword is drawn back.
 Orders: F1 hold here, F2 follow me, F3 charge.
+On a horse: W spurs him on, S reins him in, and Shift holds him to a trot. Q changes weapon. With a bow, hold the left button to draw, aim with the middle of the screen, and let go.
+In a street: E talks, Tab opens the town's menu, Shift runs, and L leaves.
+In a siege: stay with the ram or the gate crew until the gate's down, then get inside.
 On the map: click to ride. Drag or use W A S D to look round, and the wheel to zoom. Shift goes faster, Space waits, Esc is the menu."
 const HOW := "You start with a handful of men. Fight bandits, help villages, trade and take pay from lords until people know your name.
 
@@ -29,8 +32,11 @@ Renown lets you lead more men and join a kingdom. An oath brings villages. A cit
 
 Men eat every day and are paid every week. Buy where a thing's made (green) and sell where it's wanted (gold).
 
-Companions, lovers and lords all remember what you do. Every one of them can say no."
-const PASTS := [["soldier", "Soldier", "Better sword, four old comrades"], ["trader", "Trader", "350 more rupees, bullocks, better prices"], ["scholar", "Scholar", "Talks well, and is trusted at court"], ["noble", "Poor noble", "Charming, with a known name and an empty purse"]]
+A king passes laws, picks governors and hears petitions. Rule badly and lords plot, and cities go. With Delhi, Agra, ten more cities and enough friends, you can be crowned Emperor.
+
+Companions, lovers and lords all remember what you do. Every one of them can say no.
+
+People have heard about your past too. How your vow stands is under You, Your past."
 const FOLK := {H = ["brahmins", "rajputs", "kayasths", "khatris", "jats", "herders", "artisans", "weavers", "outside", "forest", "banjaras", "marathas"],
 	M = ["sayyids", "afghans", "turks", "weavers", "artisans", "banjaras", "jats"], S = ["khatris", "jats", "artisans", "outside"], J = ["khatris"], X = ["firangis"]}
 const MEN := ["player_m1", "player_m2", "player_m3", "player_m4", "player_m5", "player_m6", "player_m7", "player_m8"]
@@ -45,6 +51,7 @@ var sensitivity := 1.0
 var volume := 0.8
 var music := 0.5
 var grass := 1
+var quality := 1               ## 0 old renderer, 1 good, 2 best
 var janta := false
 var bot := false
 
@@ -58,7 +65,7 @@ var last_spec := {}
 var tune := AudioStreamPlayer.new()
 var blip := AudioStreamPlayer.new()
 var hero := {}
-var name_box: LineEdit
+var creator: Creator
 var practice := {size = 0, level = 1, land = 0}
 
 
@@ -66,6 +73,10 @@ func _ready() -> void:
 	randomize()
 	World.load_data()
 	_load_settings()
+	if _right_renderer():
+		return
+	Look.level = quality
+	Look.apply(get_viewport())
 	add_child(ui)
 	ui.layer = 5
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -235,6 +246,7 @@ func _settings(back: Callable) -> void:
 	var v := _box("Settings", 760)
 	_pick(v, "Blocking", ["By timing", "Automatic"], int(easy_block), func(i): easy_block = i == 1; _save_settings(), ["Click just before the blow lands", "Hold the right button and you'll block most blows"])
 	_pick(v, "Timing ring", ["Off", "On"], int(warnings), func(i): warnings = i == 1; _save_settings())
+	_pick(v, "Picture", ["Fast", "Good", "Best"], quality, _set_quality, ["For old computers. The game starts again to change to this", "", "Needs a proper graphics card"])
 	_pick(v, "Grass", ["None", "Some", "Plenty"], grass, func(i): grass = i; _save_settings(), ["Fastest", "", "Needs a graphics card"])
 	_pick(v, "Version", ["Full", "Janta (U/A)"], int(janta), func(i): janta = i == 1; _save_settings(), ["Nights in camp fade to black", "Leaves out lovers and nights in camp"])
 	_slide(v, "Mouse speed", sensitivity, 0.2, 3.0, func(x): sensitivity = x)
@@ -242,6 +254,32 @@ func _settings(back: Callable) -> void:
 	_slide(v, "Music", music, 0.0, 1.0, func(x): music = x)
 	_pick(v, "Screen", ["Window", "Full screen"], int(DisplayServer.window_get_mode() >= DisplayServer.WINDOW_MODE_FULLSCREEN), func(i): DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if i else DisplayServer.WINDOW_MODE_WINDOWED))
 	_but(v, "Back", back)
+
+
+## The renderer is chosen when the game starts, so the game starts itself again when it's the wrong one.
+func _right_renderer() -> bool:
+	var args := OS.get_cmdline_args()
+	if OS.has_feature("editor") or "--rendering-method" in args or DisplayServer.get_name() == "headless":
+		return false
+	if quality == 0 and Look.rich():
+		OS.set_restart_on_exit(true, PackedStringArray(["--rendering-method", "gl_compatibility"]))
+		get_tree().quit()
+		return true
+	return false
+
+
+func _set_quality(i: int) -> void:
+	var was := quality
+	quality = i
+	_save_settings()
+	Look.level = i
+	if (i == 0) != (was == 0) and not OS.has_feature("editor"):
+		if campaign:
+			campaign.w.save(SAVE)
+		OS.set_restart_on_exit(true, PackedStringArray(["--rendering-method", "gl_compatibility" if i == 0 else "forward_plus"]))
+		get_tree().quit()
+		return
+	Look.apply(get_viewport())
 
 
 func _load_settings() -> void:
@@ -304,71 +342,24 @@ func _practice_over(r: Dictionary) -> void:
 # --- A new life --------------------------------------------------------------
 
 func _new_hero() -> void:
-	hero = {name = "", sex = "m", age = 23, faith = "H", samaj = "rajputs", home = "delhi", past = "soldier", face = MEN[1], wild = 1}
+	hero = {name = "", sex = "m", age = 23, faith = "H", samaj = "rajputs", home = "delhi", face = MEN[1], wild = 1}
 	_creator()
 
 
 func _creator() -> void:
-	if name_box and is_instance_valid(name_box):
-		hero.name = name_box.text
 	_screen("village", 0.55)
-	var v := _box("Who are you?", 1180)
-	var row := Kit.row(26)
-	v.add_child(row)
-	var left := Kit.col(8)
-	left.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	row.add_child(left)
-	var all: Array = FACES if hero.sex == "f" else MEN
-	left.add_child(Kit.portrait("women/%s_t.jpg" % hero.face if hero.sex == "f" else "men/%s.jpg" % hero.face, 230, hero.sex == "f"))
-	_but(left, "Another face", func():
-		hero.face = all[(all.find(hero.face) + 1) % all.size()]
-		_creator())
-	var f := Kit.col(8)
-	f.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(f)
-	var nr := Kit.row(8)
-	f.add_child(nr)
-	var nl := Kit.label("Name", 15, Kit.DIM)
-	nl.custom_minimum_size.x = 110
-	nr.add_child(nl)
-	name_box = LineEdit.new()
-	name_box.max_length = 24
-	name_box.text = hero.name
-	name_box.placeholder_text = "Your name"
-	name_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	nr.add_child(name_box)
-	_pick(f, "You are", ["A man", "A woman"], int(hero.sex == "f"), func(i):
-		hero.sex = "f" if i else "m"
-		hero.face = FACES[0] if i else MEN[0]
-		_creator())
-	_slide(f, "Age: %d" % hero.age, hero.age, 18, 30, func(x): hero.age = int(x))
-	var sl: HSlider = f.get_child(-1).get_child(1)
-	sl.step = 1
-	sl.value_changed.connect(func(x): f.get_child(2).get_child(0).text = "Age: %d" % int(x))
-	var fs: Array = FOLK.keys()
-	_pick(f, "Faith", fs.map(func(k): return World.FAITHS[k]), fs.find(hero.faith), func(i):
-		hero.faith = fs[i]
-		if not hero.samaj in FOLK[hero.faith]:
-			hero.samaj = FOLK[hero.faith][0]
-		_creator(), ["Any number of wives, of Hindu, Buddhist, Jain or Sikh families", "Up to four wives, of any faith", "Any number of wives, of Hindu, Buddhist, Jain or Sikh families", "Any number of wives, of Hindu, Buddhist, Jain or Sikh families", "One wife"])
-	var sm: Array = FOLK[hero.faith]
-	_pick(f, "People", sm.map(func(k): return World.data.samaj[k].name), sm.find(hero.samaj), func(i): hero.samaj = sm[i], sm.map(func(k): return World.data.samaj[k].text))
-	var homes: Array = World.data.cities.keys().filter(func(c): return World.data.cities[c].realm == "dara")
-	_pick(f, "Home", homes.map(func(c): return World.data.cities[c].name), homes.find(hero.home), func(i): hero.home = homes[i])
-	_pick(f, "Before this", PASTS.map(func(p): return p[1]), PASTS.map(func(p): return p[0]).find(hero.past), func(i): hero.past = PASTS[i][0], PASTS.map(func(p): return p[2]))
-	_pick(f, "The world is", ["Calm", "Normal", "Wild"], hero.wild, func(i): hero.wild = i, ["Fewer shocks, gentler blows", "", "More trouble, harder fights"])
-	var foot := Kit.row(8)
-	v.add_child(foot)
-	_but(foot, "Ride out", begin)
-	_but(foot, "Back", title)
+	creator = Creator.new().setup(self, hero)
+	screen.add_child(creator)
 
 
 func begin() -> void:
-	if name_box and is_instance_valid(name_box):
-		hero.name = name_box.text.strip_edges()
+	if creator and is_instance_valid(creator):
+		creator._keep_name()
 	if hero.name == "":
 		hero.name = "Veer" if hero.sex == "m" else "Chandni"
 	hero.head = HEADS.get(hero.face, "m1")
+	if hero.get("painted", false):
+		hero.erase("own")
 	var w := World.new()
 	w.begin(hero)
 	_open(w)

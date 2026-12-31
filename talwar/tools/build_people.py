@@ -21,7 +21,7 @@ class Mesh:
             for j in range(n if closed else n - 1):
                 k = (j + 1) % n; q = [o + i * n + j, o + i * n + k, o + (i + 1) * n + k, o + (i + 1) * n + j]; t = [(j, i), (j + 1, i), (j + 1, i + 1), (j, i + 1)]
                 if flip: q.reverse(); t.reverse()
-                s.f.append(q); s.c.append([colour(b, a % n) for a, b in t]); s.uv.append([(a * uvs[0] / n, b * uvs[1] / len(rows)) for a, b in t])
+                s.f.append(q); cs = [colour(b, a % n) for a, b in t]; code = colour(i + 1, j)[3]; s.c.append([(*c[:3], code) for c in cs]); s.uv.append([(a * uvs[0] / n, b * uvs[1] / len(rows)) for a, b in t])
     def ball(s, c, r, col, weight=None, sg=12, rg=8, cut=(0, 1), turn=None):
         rows = []
         for i in range(rg + 1):
@@ -99,12 +99,12 @@ def body(name, sex, coat, legs=True, sash=True, armour='', flare=1.):
         k = .45 * sm(abs(x), .08, .17) * sm(z, B['spine_03'].z + .04, B['upperarm_l'].z); return {'spine_03': 1 - k, 'clavicle_l' if x > 0 else 'clavicle_r': k}
     ua, la, hd = B['upperarm_l'], B['lowerarm_l'], B['hand_l']
     def wa(p):
-        x = abs(p[0]); s = 'l' if p[0] > 0 else 'r'; a = sm(x, ua.x - .06, ua.x + .05); e = sm(x, la.x - .05, la.x + .05); return {'spine_03': (1 - a) * .55, 'clavicle_' + s: (1 - a) * .45, 'upperarm_' + s: a * (1 - e), 'lowerarm_' + s: a * e}
+        x = abs(p[0]); s = 'l' if p[0] > 0 else 'r'; a = sm(x, ua.x - .07, ua.x + .085); e = sm(x, la.x - .05, la.x + .05); return {'spine_03': (1 - a) * .55, 'clavicle_' + s: (1 - a) * .45, 'upperarm_' + s: a * (1 - e), 'lowerarm_' + s: a * e}
     def wl(p):
         s = 'l' if p[0] > 0 else 'r'; k = sm(knee - p[2], -.05, .05); t = sm(p[2], hip - .04, hip + .06); return {'pelvis': t, 'thigh_' + s: (1 - t) * (1 - k), 'calf_' + s: (1 - t) * k}
     # --- body of the coat
     if fem: prof = [(1.53, .062, .058), (1.505, .085, .072), (1.475, .135, .088), (1.44, .158, .10), (1.37, .162, .128), (1.30, .152, .132), (1.22, .132, .104), (1.12, .118, .092), (1.05, .128, .10), (.97, .165, .125)]
-    else: prof = [(1.535, .072, .07), (1.51, .098, .083), (1.48, .158, .098), (1.44, .186, .115), (1.36, .192, .135), (1.25, .178, .130), (1.14, .162, .118), (1.06, .160, .12), (.97, .180, .135)]
+    else: prof = [(1.535, .072, .07), (1.51, .098, .083), (1.485, .150, .096), (1.45, .178, .112), (1.36, .192, .135), (1.25, .178, .130), (1.14, .162, .118), (1.06, .160, .12), (.97, .180, .135)]
     fat = {'padded': .02}.get(coat, 0.)
     end = {'kurta': .62, 'jama': .40, 'padded': .56, 'ghagra': .05}[coat]; wide = {'kurta': .245, 'jama': .37, 'padded': .27, 'ghagra': .46}[coat] * flare
     n = 44; rows, zs = [], []
@@ -120,7 +120,7 @@ def body(name, sex, coat, legs=True, sash=True, armour='', flare=1.):
         s = sm(prof[-1][0] * H - z, 0, .3); R = []
         for j in range(n):
             f = TAU * j / n; w = math.sin(waves * f + 1.7 * math.sin(f * 2)) * .6 + math.sin((waves // 2) * f + 2) * .4; fold[i, j] = w * s; c, q = math.cos(f), math.sin(f)
-            sup = (abs(c) ** 2.3 + abs(q) ** 2.3) ** (-1 / 2.3) if z > .95 * H else 1; k = 1 + (.075 if coat != 'padded' else .02) * w * s
+            sup = (abs(c) ** 2.3 + abs(q) ** 2.3) ** (-1 / 2.3) if z > .95 * H else 1; k = 1 + (.115 if coat != 'padded' else .02) * w * s
             bust = .022 * (math.exp(-((c * a - .062) / .045) ** 2) + math.exp(-((c * a + .062) / .045) ** 2)) * math.exp(-((z / H - 1.345) / .05) ** 2) * (q < 0) if fem else 0
             crease = .004 * math.sin(z * 95 + 3 * math.sin(f * 3)) * (1 - s) * (z < 1.44 * H)
             R.append((c * a * sup * k + crease * c, cy(z) + (b * sup * k + crease) * q - bust, z))
@@ -164,8 +164,8 @@ def body(name, sex, coat, legs=True, sash=True, armour='', flare=1.):
     for s in (-1, 1):
         R = []; m_ = 20; x0, x1 = ua.x - .055, hd.x - .012
         for i in range(m_ + 1):
-            t = i / m_; x = x0 + (x1 - x0) * t; r = np.interp(t, [0, .08, .15, .3, .55, .8, 1], [.030, .070, .080, .068, .058, .050, .040] if not loose else [.030, .072, .083, .074, .068, .066, .062]) * (.80 if fem else 1) + fat * .7
-            r += (.0045 * math.sin(i * 2.6) * sm(t, .45, .8) if not loose else .002 * math.sin(i * 1.9)); y = np.interp(x, [ua.x, la.x, hd.x], [ua.y, la.y, hd.y]); z = ua.z - .05 * max(0, 1 - t / .15) - .006
+            t = i / m_; x = x0 + (x1 - x0) * t; r = np.interp(t, [0, .08, .15, .3, .55, .8, 1], [.026, .054, .063, .060, .054, .047, .037] if not loose else [.026, .056, .066, .065, .062, .060, .056]) * (.80 if fem else 1) + fat * .7
+            r += (.0045 * math.sin(i * 2.6) * sm(t, .45, .8) if not loose else .002 * math.sin(i * 1.9)); y = np.interp(x, [ua.x, la.x, hd.x], [ua.y, la.y, hd.y]); z = ua.z - .034 * max(0, 1 - t / .18) - .004
             if fem and coat == 'ghagra' and t > .45: r = .034 - .012 * (t - .45)
             R.append([(s * x, y + r * math.cos(TAU * j / 14), z + r * (1.12 if t < .15 else 1) * math.sin(TAU * j / 14)) for j in range(14)])
         def cs(i, j, s=s):
@@ -176,9 +176,9 @@ def body(name, sex, coat, legs=True, sash=True, armour='', flare=1.):
         if legs:
             R = []; m_ = 20
             for i in range(m_ + 1):
-                t = i / m_; z = hip - .03 + (.085 - hip + .03) * t; r = np.interp(z / H, [.08, .2, .35, .54, .75, .97], [.040, .046, .060, .063, .074, .078]) * (.95 if fem else 1); r += .0035 * math.sin(i * 2.4) * sm(t, .5, .7); fy = np.interp(z, [B['foot_l'].z, knee, hip], [B['foot_l'].y - .012, B['calf_l'].y, B['thigh_l'].y])
+                t = i / m_; z = hip - .03 + (.085 - hip + .03) * t; r = np.interp(z / H, [.08, .2, .35, .54, .75, .97], [.036, .043, .055, .064, .078, .082]) * (.95 if fem else 1); r += .0025 * math.sin(i * 2.4) * sm(t, .6, .8); fy = np.interp(z, [B['foot_l'].z, knee, hip], [B['foot_l'].y - .012, B['calf_l'].y, B['thigh_l'].y])
                 R.append([(s * tx + r * math.cos(TAU * j / 12), fy + r * 1.05 * math.sin(TAU * j / 12), z) for j in range(12)])
-            M.grid(R, lambda i, j: (*[.62 * (.82 + .18 * math.sin(i * 2.4))] * 3, PAINT) if coat != 'padded' else (.20, .09, .05, PAINT), wl, flip=True)
+            M.grid(R, lambda i, j: (.50 * (.92 + .08 * math.sin(i * 2.4)), .47 * (.92 + .08 * math.sin(i * 2.4)), .40 * (.92 + .08 * math.sin(i * 2.4)), PAINT) if coat != 'padded' else (.20, .09, .05, PAINT), wl, flip=True)
         wf = lambda p, s=s: {'foot_' + ('l' if s > 0 else 'r'): 1 - sm(-p[1], .0, .06), 'ball_' + ('l' if s > 0 else 'r'): sm(-p[1], .0, .06)}
         fx = s * B['foot_l'].x; M.ball((fx, B['foot_l'].y - .075, .042), (.043, .135, .046), (.22, .07, .03, PAINT), wf, 12, 8); M.tube([(fx, B['foot_l'].y - .19, .035), (fx, B['foot_l'].y - .225, .05), (fx, B['foot_l'].y - .222, .078)], [.018, .011, .004], (*GOLD, PAINT), wf, 6)
         if armour == 'plate' or armour == 'mail':          # arm guards
@@ -190,7 +190,7 @@ def body(name, sex, coat, legs=True, sash=True, armour='', flare=1.):
         R = R[1:]; M.grid(R, lambda i, j: (*GOLD, PAINT) if i == len(R) - 1 else (*[.62 * (.8 + .2 * math.cos(j * .6))] * 3, MAIL), wt, flip=True, uvs=(1.25, .75))
         for s in (-1, 1):
             Q = []
-            for i in range(9): t = i / 8; x = ua.x - .05 + .25 * t; r = np.interp(t, [0, .25, .45, 1], [.045, .092, .094, .080]) * (.82 if fem else 1); Q.append([(s * x, ua.y + r * math.cos(TAU * j / 14), ua.z - .008 - .045 * max(0, 1 - t / .3) + r * 1.06 * math.sin(TAU * j / 14)) for j in range(14)])
+            for i in range(9): t = i / 8; x = ua.x - .05 + .25 * t; r = np.interp(t, [0, .25, .45, 1], [.040, .074, .080, .073]) * (.82 if fem else 1); Q.append([(s * x, ua.y + r * math.cos(TAU * j / 14), ua.z - .008 - .045 * max(0, 1 - t / .3) + r * 1.06 * math.sin(TAU * j / 14)) for j in range(14)])
             M.grid(Q, lambda i, j: (*GOLD, PAINT) if i == 8 else (.6, .6, .62, MAIL), wa, flip=s < 0, uvs=(.5, .25))
     if armour == 'plate':
         def plate(ang, half, z0, z1, up):

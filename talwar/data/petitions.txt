@@ -59,3 +59,104 @@
 > Seat them together at dinner, every night, for a month | By the third week they've written a book together. It's dreadful. | standing 3, deed learning 3
 > Give them each a school at opposite ends of the city | The students meet in the middle, at the sweet shop. | money -140, standing 2, deed learning 2
 > Choose one | He's delighted. He's got a list of who else is going. | standing -4, deed peace -2
+# From here on, written by Nyx.
+@ petition_01 court
+: Canal repairs leave two fields dry.
+> Repair from the treasury | The chest is lighter; next harvest may be better. | money -120, deed justice 1
+> Leave it to the district officer | His report is neat. The channel stays dry. | samaj jats -3
+@ petition_02 court
+: A widow asks that her husband's debt not pass to her sons.
+> Hear the account in public | The lender loses face and part of the claim. | renown 3, deed justice 2
+> Enforce the bond | The household sells its ox and settles the account. | deed cruelty 1
+@ petition_03 court
+: A fort captain asks for garrison arrears.
+> Pay the arrears | The men stay at their posts. The treasury notices. | money -180, morale 5
+> Promise payment after harvest | The captain accepts. His soldiers don't all believe him. | morale -4
+@ petition_04 court
+: A merchant asks for a toll exemption.
+> Grant it for one season | Caravans return; local toll keepers lose income. | deed trade 1, money -20
+> Keep the toll | The treasury holds steady; traffic takes another road. | money 30
+@ petition_05 court
+: Two villages dispute a tank.
+> Send surveyors | The boundary is marked. Both villages dislike the line. | money -40, deed justice 1
+> Divide water by week | Both agree to the schedule and watch the clock. | morale 2
+@ petition_06 court
+: A noble's men seize a potter's kiln.
+> Order restitution | The noble pays; his friends call it an insult. | renown 4, deed justice 2
+> Avoid a public quarrel | The kiln stays silent and the noble stays close. | samaj artisans -4
+@ petition_07 court
+: A city gate needs timber before monsoon.
+> Buy timber now | The price is high. The gate holds through the rain. | money -90, deed fame 1
+> Wait for cheaper timber | The price falls. The first storm finds the weak hinge. | money 20
+@ petition_08 court
+: A grain dealer hides sacks during a shortage.
+> Seize and sell at a fixed price | The queue moves; the dealer pays a fine. | goods grain 2, deed justice 1
+> Negotiate a release | Grain returns slowly, at a price the poor can't meet. | money 60
+@ petition_09 court
+: A temple and a mosque claim the same lane.
+> Hear both witnesses | The lane stays open; both committees dislike the ruling. | renown 2, deed justice 1
+> Let the local judge decide | The judge rules quickly. The losing side remembers. | morale -2
+@ petition_10 court
+: An envoy asks safe conduct for a rival's messenger.
+> Grant the pass | Your allies grumble; the letter arrives. | deed peace 2, renown -1
+> Keep the messenger under guard | The letter arrives late and the envoy leaves early. | money -25
+@ petition_11 court
+: A cavalry troop wants remounts.
+> Buy new horses | The stable is full and the accounts are not. | money -200, men 4
+> Use the old mounts | Two riders fall behind on the march. | men -2
+@ petition_12 court
+: A clerk reports a forged seal in the revenue office.
+> Audit the office | The ledgers open. So do old grudges. | money -35, deed justice 1
+> Transfer the clerk | The seal remains in use under a new hand. | deed lies 1
+@ petition_13 court
+: A village asks for seed after locusts.
+> Send seed grain | Fields are planted; the army eats less this week. | food -20, deed honour 1
+> Offer a loan | Seed goes out with interest attached. | money 30
+@ petition_14 court
+: The city watch asks for night wages.
+> Pay them | Lamps stay lit and the treasury shrinks. | money -60, morale 3
+> Reduce patrols | The streets are quiet on paper. | deed cruelty 1
+@ petition_15 court
+: A court poet asks for advance payment.
+> Pay half now | He writes the verse. The treasurer complains in rhyme. | money -25, renown 2
+> Ask for the poem first | He leaves with the draft and no promise to return. | renown -2
+@ petition_16 court
+: A bridge toll doubled without an order.
+> Remove the excess toll | Travelers cheer; the toll keeper's patron is displeased. | deed justice 2, money -15
+> Keep the increase for the crown | Revenue rises; carts avoid the bridge. | money 40
+@ petition_17 court
+: A physician asks for port medicine.
+> Send a guarded shipment | The apothecary opens a second room. | money -70, deed honour 1
+> Buy one costly dose | One patient is treated. Others wait. | money -20
+@ petition_18 court
+: A frontier chief offers hostages for a truce.
+> Accept with terms | The border quiets; families are divided. | deed peace 2, renown 2
+> Refuse the exchange | Officers applaud. Raids resume before winter. | morale -3
+@ petition_19 court
+: Masons ask to set their own rates.
+> Allow a season's trial | Work improves; the court loses its usual bargain. | money -45, deed trade 1
+> Fix rates from court | Costs stay low; skilled masons take other work. | deed cruelty 1
+@ petition_20 court
+: A tax farmer missed the payment date.
+> Extend the term | He pays part now and keeps his post. | money 75, like 2
+> Take his estate | The treasury gains land; tenants lose tools. | money 120, deed cruelty 1
+@ petition_21 court
+: A caravan reports bandits by the pass.
+> Send scouts | The road is safer after a costly week. | men -1, deed battle 1
+> Offer pardon for surrender | Some disarm. Others ride away with horses. | renown 2
+@ petition_22 court
+: A judge asks to move after threats.
+> Give him an escort | The court keeps its judge and loses two guards. | men -2, deed justice 1
+> Move the case elsewhere | Threats stop. The case slows to a crawl. | deed lies 1
+@ petition_23 court
+: A captain asks leave to bury his mother.
+> Grant leave | The company waits; he returns with a new sword belt. | wait 3, morale 3
+> Refuse until campaign's end | He stays in rank and stops speaking at supper. | morale -5
+@ petition_24 court
+: A port officer wants a share of seized cargo.
+> Dismiss and audit him | Books are cleaner. Port runs slower for a month. | money -30, deed justice 2
+> Take the share for the crown | The cargo pays twice; the officer learns the method. | money 80, deed lies 1
+@ petition_25 court
+: A district reports fever among workers.
+> Send physicians and rice | The works lose a week; the sick get beds. | wait 5, food -12, deed honour 1
+> Keep the works moving | The road opens sooner. Fewer hands return to it. | men -3, deed cruelty 1

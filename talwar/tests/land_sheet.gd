@@ -5,6 +5,7 @@ func _init() -> void:
 	await process_frame
 	var args := OS.get_cmdline_user_args()
 	root.size = Vector2i(1280, 720)
+	Look.apply(root)
 	for land in args.slice(1):
 		var f := Field.new()
 		f.land = land
@@ -17,7 +18,7 @@ func _init() -> void:
 		cam.current = true
 		cam.position = Vector3(3, f.height(3, 5) + 2.0, 5)
 		cam.look_at(Vector3(4, 4.0, 40))
-		for i in 2:
+		for i in (1 if OS.has_environment("ONE") else 2):
 			if i:
 				cam.position = Vector3(44, f.height(44, 30) + 2.0, 30)
 				cam.look_at(Vector3(70, 4.0, 20))

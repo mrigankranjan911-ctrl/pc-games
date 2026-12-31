@@ -158,7 +158,7 @@ func _init() -> void:
 ## A whole small adventure through the real screens: ride, meet a gang, fight, save, load.
 func campaign_test() -> void:
 	app.hero = {name = "Test", sex = "m", age = 23, faith = "H", samaj = "rajputs", home = "agra", past = "soldier", face = "-", wild = 1}
-	app.name_box = null
+	app.creator = null
 	app.begin()
 	await frames(2)
 	var c: Campaign = app.campaign

@@ -109,6 +109,9 @@ static func load_data() -> void:
 			data.voices[c[0] + "/" + c[1]] = c[2]
 	data.talks = _read_talks()
 	data.petitions = _read_events("petitions")
+	Story.read()
+	data.street = _by_kind("street")
+	data.siege_says = _by_kind("siege_says")
 	data.promises = table("promises", ["id", "kind", "args", "days", "text", "after", "like", "does"])
 	data.people = table("people", ["id", "traits", "past", "want", "fear", "secret", "family", "ends", "wed"])
 	for id in data.people:
@@ -311,6 +314,19 @@ func promise_kept(q: Dictionary) -> String:
 	return d.after
 
 
+## Lines sorted by who says them, or when.
+static func _by_kind(from: String) -> Dictionary:
+	var out := {}
+	for l in Story._lines(from):
+		out.get_or_add(l[0], []).append(l[1])
+	return out
+
+
+func siege_line(moment: String) -> String:
+	var pool: Array = data.siege_says.get(moment, [""])
+	return pool[rng.randi() % pool.size()]
+
+
 static func _read_events(from := "events") -> Array:
 	var out: Array = []
 	var f := FileAccess.open("res://data/%s.txt" % from, FileAccess.READ)
@@ -423,7 +439,10 @@ func begin(hero: Dictionary, sd := 0) -> void:
 	s.path = []
 	s.at = hero.home
 	add_men(data.realms[home.realm].culture, 0, 6)
-	if hero.past == "soldier":
+	if hero.has("story"):
+		Story.live(self)
+		s.hp = full_hp()
+	elif hero.past == "soldier":
 		s.skill.sword += 2
 		add_men(data.realms[home.realm].culture, 1, 4)
 	elif hero.past == "trader":
@@ -575,6 +594,10 @@ func warmth(n: float) -> float:
 	return n * (1.0 + c * 0.07) if n > 0.0 else n * (1.0 - c * 0.03)
 
 
+func full_hp() -> float:
+	return 100.0 + s.get("body", 0.0)
+
+
 ## The best the company has at something: you or a companion.
 func best(skill: String) -> int:
 	var n: int = {trade = s.skill.trade, talk = s.skill.talk, scout = s.skill.scout}.get(skill, 0)
@@ -633,7 +656,7 @@ func wages() -> int:
 		w += t.n * TIER_WAGE[t.t]
 	for id in with_me():
 		w += 4 + int(data.comps[id].price) / 60
-	return w
+	return int(w * (1.0 + s.get("wage", 0.0) / 100.0))
 
 
 func power() -> float:
@@ -909,12 +932,16 @@ func _new_day() -> void:
 	if s.at == "" and s.day >= s.next_event:
 		s.next_event = s.day + rng.randf_range(7, 13) - s.wild * 2
 		var here := land_at(s.pos)
-		var pool: Array = data.events.filter(func(e): return (e.lands[0] == "any" or here in e.lands) and s.day - s.seen.get(e.id, -999.0) > 90)
+		var pool: Array = data.events.filter(func(e): return (e.lands[0] == "any" or here in e.lands or e.lands[0].begins_with("tag:") and e.lands[0].substr(4) in s.me.get("story", [])) and s.day - s.seen.get(e.id, -999.0) > 90)
 		if not pool.is_empty():
 			var e: Dictionary = pool[rng.randi() % pool.size()]
+			var mine := pool.filter(func(x): return x.lands[0].begins_with("tag:"))
+			if not mine.is_empty() and rng.randf() < 0.2:
+				e = mine[rng.randi() % mine.size()]
 			s.seen[e.id] = s.day
 			news.append({kind = "event", event = e})
-	s.hp = minf(100.0, s.hp + 9.0 + best("heal") * 2.0)
+	s.hp = minf(full_hp(), s.hp + (9.0 + best("heal") * 2.0) * (1.0 + s.get("mend", 0.0) / 100.0))
+	Story.watch_vow(self)
 
 
 func _eat() -> void:
@@ -1596,6 +1623,8 @@ static func start_gear(hero: Dictionary) -> Dictionary:
 		"hunter": g.merge({side = "bow"}, true)
 	if hero.get("sex", "m") == "f":
 		g.hat = "veil"
+	if hero.has("hat"):
+		g.hat = hero.hat
 	return g
 
 
@@ -1824,6 +1853,16 @@ func effects(text: String) -> void:
 			"samaj": stand(w[1], float(w[2]))
 			"deed": deed(w[1], float(w[2]))
 			"standing": Reign.add(self, float(w[1]))
+			"skill": s.skill[w[1]] = clampi(s.skill[w[1]] + int(w[2]), 0, 10)
+			"lord": like_lord(w[1], float(w[2]))
+			"realm":
+				like_realm(w[1], float(w[2]))
+			"comp": s.comps[w[1]].like = clampf(s.comps[w[1]].like + float(w[2]), -100, 100)
+			"kin": s.kin[w[1]].love = clampf(s.kin[w[1]].love + float(w[2]), -50, 100)
+			"give": Story.give(self, w[1])
+			"health": s.body = clampf(s.get("body", 0.0) + float(w[1]), -40, 40)
+			"wage": s.wage = s.get("wage", 0.0) + float(w[1])
+			"heal": s.mend = s.get("mend", 0.0) + float(w[1])
 			"wait": s.wait_until = s.day + float(w[1])
 			"goods":
 				s.goods[w[1]] = maxi(0, s.goods.get(w[1], 0) + int(w[2]))

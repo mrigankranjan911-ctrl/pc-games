@@ -116,4 +116,4 @@ static func outfit(culture: String, tier: int, roll: float) -> Dictionary:
 static func look_of(o: Dictionary, sex: String, dye2: String, roll: float) -> Dictionary:
 	var coat: Dictionary = COATS[o.get("coat", "jama")]
 	var fancy: bool = o.get("coat", "") in ["jama", "plate"]
-	return {body = coat[sex], head = o.get("head", "f1" if sex == "f" else "m1"), hat = HATS[o.get("hat", "plain")].model, dye = o.get("dye", People.CLOTH[int(roll * 997.0) % People.CLOTH.size()]), dye2 = dye2, print = (0.9 if fancy or o.has("dye") else 0.0)}
+	return {own = o.get("own", {}), body = coat[sex], head = o.get("head", "f1" if sex == "f" else "m1"), hat = HATS[o.get("hat", "plain")].model, dye = o.get("dye", People.CLOTH[int(roll * 997.0) % People.CLOTH.size()]), dye2 = dye2, print = (0.9 if fancy or o.has("dye") else 0.0)}

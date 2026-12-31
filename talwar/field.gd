@@ -5,7 +5,7 @@ extends Node3D
 const SPAN := 240.0
 const CELLS := 121
 const LANDS := {
-	plains = {soil = Color(0.72, 0.55, 0.36), sod = Color(0.66, 0.70, 0.34), grass = 0.62, tall = 1.0, low = Color(0.10, 0.14, 0.04), high = Color(0.39, 0.41, 0.16), dry = Color(0.58, 0.50, 0.26),
+	plains = {soil = Color(0.72, 0.55, 0.36), sod = Color(0.58, 0.72, 0.34), grass = 0.62, tall = 1.0, low = Color(0.10, 0.14, 0.04), high = Color(0.34, 0.44, 0.17), dry = Color(0.55, 0.51, 0.27),
 		trees = [["broad", 60], ["neem", 60], ["bush", 110]], leaf = Color(0.64, 0.64, 0.48), leaf2 = Color(0.84, 0.72, 0.43), rocks = 40, hills = 9.0, bumps = 0.7, sun = Color(1.0, 0.88, 0.70), sky = Color(0.25, 0.46, 0.74), haze = Color(0.90, 0.80, 0.66), fog = 0.0022},
 	desert = {soil = Color(1.02, 0.76, 0.47), sod = Color(0.94, 0.76, 0.48), grass = 0.34, tall = 0.9, low = Color(0.30, 0.24, 0.10), high = Color(0.57, 0.42, 0.24), dry = Color(0.69, 0.57, 0.34),
 		trees = [["babul", 54], ["bush", 70]], leaf = Color(0.67, 0.60, 0.41), leaf2 = Color(0.84, 0.68, 0.38), rocks = 60, hills = 15.0, bumps = 1.2, sun = Color(1.0, 0.90, 0.72), sky = Color(0.27, 0.50, 0.78), haze = Color(0.96, 0.83, 0.62), fog = 0.0030},
@@ -22,16 +22,18 @@ const LANDS := {
 }
 const GROUND_SHADER := "
 shader_type spatial;
-render_mode diffuse_burley, specular_disabled;
-uniform sampler2D grassy : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D dirt : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+render_mode diffuse_burley, specular_schlick_ggx;
+uniform sampler2D grassy : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D dirt : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D ground_mask : filter_linear_mipmap, repeat_enable;
-uniform vec3 soil : source_color;
-uniform vec3 sod : source_color;
+uniform vec3 soil;
+uniform vec3 sod;
 uniform float amount = 0.6;
 uniform float snow = 0.0;
+uniform float damp = 0.0;
 varying vec3 w;
 varying vec3 n;
+"+Look.COLOUR+"
 void vertex() { w = VERTEX; n = NORMAL; }
 void fragment() {
 	float mask = texture(ground_mask, w.xz / 47.0).r * 0.65 + texture(ground_mask, w.xz / 13.0 + 0.37).r * 0.35;
@@ -41,8 +43,16 @@ void fragment() {
 	float k = smoothstep(1.0 - amount - 0.16, 1.0 - amount + 0.10, mask + (g.g - 0.45) * 0.35);
 	k *= smoothstep(0.62, 0.86, n.y);
 	vec3 sod_col = mix(g * sod * 0.95, vec3(0.40, 0.41, 0.42) * (0.75 + 0.6 * d.g), snow);
-	ALBEDO = mix(d * soil * 0.72, sod_col, k) * (0.86 + 0.28 * texture(ground_mask, w.xz / 90.0).r);
-	ROUGHNESS = 1.0;
+	vec3 c = mix(d * soil * 0.72, sod_col, k) * (0.86 + 0.28 * texture(ground_mask, w.xz / 90.0).r);
+	ALBEDO = lit(c);
+	float h = mix(d.g, g.g * 0.8, k) * 0.05 * (1.0 - far);
+	vec3 dx = dFdx(VERTEX); vec3 dy = dFdy(VERTEX);
+	vec3 r1 = cross(dy, NORMAL); vec3 r2 = cross(NORMAL, dx);
+	float det = dot(dx, r1);
+	NORMAL = normalize(abs(det) * NORMAL - sign(det) * (dFdx(h) * r1 + dFdy(h) * r2));
+	float wet = smoothstep(0.62, 0.30, mask) * (1.0 - k) * damp;
+	ROUGHNESS = mix(1.0, 0.45, wet); SPECULAR = 0.25;
+	ALBEDO *= 1.0 - 0.35 * wet;
 }"
 
 var land := "plains"
@@ -94,35 +104,7 @@ func _ready() -> void:
 
 
 func _light() -> void:
-	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-36, -128, 0)
-	sun.light_color = L.sun
-	sun.light_energy = 1.0
-	sun.shadow_enabled = true
-	sun.shadow_opacity = 0.88
-	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
-	sun.directional_shadow_max_distance = 60.0
-	add_child(sun)
-	var sky := ProceduralSkyMaterial.new()
-	sky.sky_top_color = L.sky
-	sky.sky_horizon_color = L.haze
-	sky.ground_horizon_color = L.haze
-	sky.ground_bottom_color = (L.haze as Color).darkened(0.4)
-	sky.sky_curve = 0.13
-	var env := Environment.new()
-	env.background_mode = Environment.BG_SKY
-	env.sky = Sky.new()
-	env.sky.sky_material = sky
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	env.ambient_light_energy = 0.5
-	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	env.fog_enabled = true
-	env.fog_light_color = (L.haze as Color).darkened(0.06)
-	env.fog_density = L.fog
-	env.fog_sky_affect = 0.0
-	var we := WorldEnvironment.new()
-	we.environment = env
-	add_child(we)
+	Look.light(self, L, seed_)
 
 
 ## Where grass grows and where it doesn't. Shared by the ground and the grass, so they agree.
@@ -160,9 +142,10 @@ func _ground(mask: Texture2D) -> void:
 	m.set_shader_parameter("grassy", load("res://assets/field/ground_grass.jpg"))
 	m.set_shader_parameter("dirt", load("res://assets/field/ground_dirt.jpg"))
 	m.set_shader_parameter("ground_mask", mask)
-	m.set_shader_parameter("soil", L.soil)
-	m.set_shader_parameter("sod", L.sod)
+	m.set_shader_parameter("soil", _plain(L.soil))
+	m.set_shader_parameter("sod", _plain(L.sod))
 	m.set_shader_parameter("amount", maxf(L.grass, 0.6 if land == "mountain" else 0.0) * (1.0 if level == 0.0 else 0.62))
+	m.set_shader_parameter("damp", {delta = 1.0, forest = 0.5, coast = 0.4}.get(land, 0.0))
 	m.set_shader_parameter("snow", 1.0 if land == "mountain" else 0.0)
 	mi.material_override = m
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -178,13 +161,13 @@ func _grass(mask: Texture2D) -> void:
 			im.set_pixel(x, y, Color(height(((x + 0.5) / CELLS - 0.5) * SPAN, ((y + 0.5) / CELLS - 0.5) * SPAN), 0, 0))
 	grass = ShaderMaterial.new()
 	grass.shader = Shader.new()
-	grass.shader.code = Flora.GRASS_SHADER
+	grass.shader.code = Flora.GRASS_SHADER.replace("%s", Look.COLOUR)
 	grass.set_shader_parameter("ground_h", ImageTexture.create_from_image(im))
 	grass.set_shader_parameter("ground_mask", mask)
 	grass.set_shader_parameter("h_span", SPAN)
 	grass.set_shader_parameter("amount", L.grass * (0.55 if place == "hamlet" else 1.0))
 	for k in ["tall", "low", "high", "dry"]:
-		grass.set_shader_parameter(k, L[k])
+		grass.set_shader_parameter(k, _plain(L[k]) if L[k] is Color else L[k])
 	var span := 46.0 if grass_level == 2 else 34.0
 	grass.set_shader_parameter("span", span)
 	var mm := MultiMesh.new()
@@ -203,7 +186,8 @@ func _grass(mask: Texture2D) -> void:
 	add_child(node)
 
 
-func _process(_dt: float) -> void:
+func _process(dt: float) -> void:
+	Look.keep_pace(get_viewport(), dt)
 	var cam := get_viewport().get_camera_3d()
 	if cam and grass:
 		var ahead := -cam.global_basis.z
@@ -384,3 +368,7 @@ func _banner(at: Vector3, colour: Color) -> void:
 	flag.material_override = m
 	flag.position = at + Vector3(0.97, 4.6, 0)
 	add_child(flag)
+
+
+static func _plain(c: Color) -> Vector3:
+	return Vector3(c.r, c.g, c.b)
