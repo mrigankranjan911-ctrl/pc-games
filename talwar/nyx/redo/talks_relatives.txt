@@ -430,3 +430,75 @@
 > [kind] Rest beside me tonight. | She rests her hand on yours. At the flap, she says, "The letter can wait until morning." | love 5
 > [tease] The ledger gets a better pillow. | It has more important things written in it. She smiles, then leaves the book under the blanket. | love 4
 > [leave] Keep the book open. | She nods. The lamp stays lit until she finishes the page, then she comes to sit with you. | love 2
+
+@ bhagwanti stranger
+: The collector came for grain and left without his trousers. I have told the story enough times; ask what happened to the grain.
+> [honest] Was it taken? | Some. The women kept the rest in a room he had not thought to search. | like 6
+> [tease] Did he come back for his trousers? | He sent a boy. The boy got a meal and no trousers. | like 4
+> [hard] You should have let him take them. | He had already taken more than his due. I did not owe him the cloth too. | like 2
+
+@ bhagwanti court1
+: I led the women when the collector came. Now everyone wants me to lead the next meeting. I would like one day with my feet up.
+> [kind] Take the day. | I will. The grain can wait until morning; my back cannot. | like 6
+> [brave] The tax farmer is still out there. | I know. I will find him after I have eaten. | like 4
+> [tease] I will bring a stool. | Bring two. My cousin will arrive and say she is only staying a minute. | like 5
+
+@ bhagwanti court2 needs love 20
+: I sat down for an hour. No one died. The village has survived my rest.
+> [tease] We should tell the elders. | They know. They have started leaving their disputes at my door. | love 4
+> [honest] Did you enjoy the quiet? | I enjoyed the food. The quiet was mostly a rumour. | love 5
+> [kind] I can help with the next meeting. | Help by listening first. The headman has a habit of answering questions that were not asked. | love 6
+
+@ bhagwanti family
+: My father wants the tax farmer gone. My mother wants the grain counted. I want both, and I want the women who stood with me paid for their lost work.
+> [honest] We will name their work in the account. | Do that. A line in a ledger can be harder to erase than a compliment. | like 7
+> [coin] I can pay the women now. | Pay them directly. Do not hand it to my father and call it settled. | like 5, money -20
+> [hard] The village must choose one demand. | No. The farmer can be removed while the workers are paid. It is not one choice. | like -2
+
+@ bhagwanti secret needs love 40
+: I know where the last collector's trousers are. I hid them in the grain loft because the cloth was good and his claim was bad.
+> [tease] Should I ask for them back? | No. They have been cut into bandages. That is the most useful they have ever been. | like 7, learn secret
+> [honest] Did you tell your mother? | She knows. She chose the cloth and told me to stop bragging about it. | like 6, learn secret
+> [hard] That was theft. | He took grain without a lawful measure. I will answer for the cloth if he answers for the grain. | like 3
+
+@ bhagwanti answer needs love 55
+: I have thought about marrying you. I want to know whether you will keep standing with the women who worked beside me after the village meeting is over.
+> [honest] Yes. Their work stays in the account. | Then I say yes. I want a marriage where the grain is counted and the people are named. | love 7, quest bhagwanti_wages
+> [kind] We can start by paying them. | Pay them, and we can talk about the wedding after the work is done. | love 5, quest bhagwanti_pay
+> [hard] I will handle the village for you. | No. I need a partner, not a landlord with a kinder voice. | love -4
+
+@ bhagwanti married needs love 60
+: My mother has sent a pot of lentils and a note saying the wedding is no reason to forget supper.
+> [tease] She knows me already. | She knows everyone who eats at her table. You are not special yet. | love 4
+> [kind] I will wash the pot. | Wash it well. It is the one she gave me when I first ran the meeting. | love 5
+> [honest] I will remember the women too. | Good. They were there before the garland and they will be here after it. | love 7
+
+@ bhagwanti lover needs love 60
+: The tax farmer's cousin has started telling people I am your kept woman. I want to answer him in the village square.
+> [honest] I will stand with you. | Stand there, but let me speak. I am tired of men explaining my own life. | love 6
+> [kind] We can leave the village. | I do not want to leave the people who worked beside me. I want the insult answered. | love 5
+> [hard] Ignore him. | No. Silence is what he is counting on. | love 4
+
+@ bhagwanti love1
+: You brought a stool to the meeting and then sat on the ground beside me. That was a better choice than the stool.
+> [tease] The stool looked uncomfortable. | It was. I was testing whether you would notice. | love 4
+> [honest] You had been standing all day. | I had. Thank you for seeing the work before the speech. | love 5
+> [kind] I can bring it tomorrow. | Bring the wide one. My aunt will claim the narrow one first. | love 3
+
+@ bhagwanti love2 needs love 24
+: I like that you do not ask me to make a village complaint sound pretty. Can you still hear me when I am tired and short with you?
+> [honest] Yes. I will ask what happened before I answer. | Good. I may say I need sleep before I say what happened. | love 6
+> [kind] I will give you room. | Give me room and a meal. I am not difficult after a meal. | love 5
+> [tease] I can bring two stools. | Bring food. The stools can wait. | love 4
+
+@ bhagwanti love3 needs love 42
+: I say yes to marrying you, if you remember my name belongs to me and the village work is not a favour from your house.
+> [honest] Yes. Your work and name stay yours. | Then I say yes. I will tell my mother before the village tells her. | love 7
+> [kind] We will make the account together. | We will. I will check every line and you can check my sums. | love 5
+> [hard] I need you to leave the village work. | Then I say no. I will not marry out of my own life. | love -3
+
+@ bhagwanti camp needs love 50
+: She leaves the meeting ledger open beside the fire and takes off her shoes. The day has finally caught up with her.
+> [kind] Rest. I will keep the watch. | She lets her feet warm by the fire. At the tent flap she says, "Wake me before the grain count." | love 5
+> [tease] The ledger can sleep too. | It has been more useful than most of the meeting. She closes it and stays beside you until the coals settle. | love 4
+> [leave] I will bring the stool. | Bring it in the morning. Tonight she takes your offered hand and rests quietly. | love 2
