@@ -62,7 +62,7 @@ static func make(look: Dictionary) -> Dictionary:
 		if look.has("beard") and own.sex == "m":
 			own.beard = look.beard
 	var hat: String = look.get("hat", "")
-	var m := cloth(Own.hands(own), Color(look.get("dye", "d8cdb4")), Color(look.get("dye2", "a3301f")), -1.0 if str(look.body).ends_with("padded") else look.get("print", 0.0))
+	var m := cloth(Own.hands(own), Color(look.get("dye", "d8cdb4")), Color(look.get("dye2", "a3301f")), -1.0 if str(look.body).ends_with("padded") and look.get("print", 0.0) >= 0.0 and look.get("print", 0.0) < 2.5 else look.get("print", 0.0))
 	paint(node, m)
 	# the head, neck and all, moves onto this body's skeleton
 	var parts := {}
@@ -87,9 +87,31 @@ static func make(look: Dictionary) -> Dictionary:
 		hold.transform = rest.affine_inverse() * Transform3D(Basis.IDENTITY, TOP_M if own.sex == "m" else TOP_F)
 		at.add_child(hold)
 		var top := scene("hat_" + hat)
-		paint(top, m)
+		paint(top, m if look.get("hat_dye", "") == "" else cloth(Color.WHITE, Color(look.get("dye", "d8cdb4")), Color(look.hat_dye)))
 		hold.add_child(top)
+	for w: String in look.get("wear", []):
+		put_on(sk, w, str(look.body)[0], m)
 	return {node = node, skeleton = sk, material = m, face = parts}
+
+
+## Hangs boots, bracers and jewels on a body. Each piece is named after the bone it belongs to.
+static func put_on(sk: Skeleton3D, what: String, sex: String, m: Material) -> void:
+	var all := scene("worn_%s_%s" % [what, sex])
+	for mi: MeshInstance3D in all.find_children("*", "MeshInstance3D", true, false):
+		var bone := sk.find_bone(str(mi.name))
+		if bone < 0:
+			continue
+		var at := BoneAttachment3D.new()
+		at.bone_name = str(mi.name)
+		sk.add_child(at)
+		mi.owner = null
+		mi.get_parent().remove_child(mi)
+		at.add_child(mi)
+		mi.transform = sk.get_bone_global_rest(bone).affine_inverse()
+		mi.material_override = m
+		mi.visibility_range_end = 45.0 if what in ["dastana", "giltarm", "boots", "mailboots", "greaves", "fur", "mailglove", "bracer"] else 16.0
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	all.free()
 
 
 const CODE := "
@@ -100,6 +122,7 @@ uniform vec3 dye;
 uniform vec3 dye2;
 uniform float print_;
 instance uniform float blood = 0.0;
+instance uniform float wear = 0.0;      // steel: above 0 rust, below 0 the water in a wootz blade
 varying float code;
 %s
 // cloth sheet: red shade, green and alpha normal, blue roughness. 0 cotton, 1 folds, 2 brocade, 3 quilting, 4 mail, 5 velvet, 6 leather, 7 satin
@@ -118,7 +141,11 @@ void fragment() {
 		c = mix(vec3(1.0), c, 0.8) * (kind == 2 ? dye : dye2);
 		vec4 f = texture(weave, vec3(UV.x * 0.995, UV.y * 0.8, 1.0));
 		float layer = 0.0; float size = 4.0; float bite = 0.8;
-		if (print_ < 0.0) { layer = 3.0; size = 2.985; bite = 3.6; }
+		if (print_ < -4.5) { layer = 6.0; size = 1.99; bite = 1.6; }
+		else if (print_ < -3.5) { layer = 5.0; size = 4.0; bite = 0.8; }
+		else if (print_ < -2.5) { layer = 1.0; size = 1.0; bite = 0.0; }
+		else if (print_ < -1.5 || print_ > 2.5) { layer = 5.0; size = 2.985; bite = 1.0; }
+		else if (print_ < 0.0) { layer = 3.0; size = 2.985; bite = 3.6; }
 		else if (print_ > 1.5) { layer = kind == 2 ? 2.0 : 7.0; size = 2.985; bite = 1.0; }
 		vec4 t = texture(weave, vec3(UV * size, layer));
 		if (layer == 2.0) c = mix(c, mix(dye2, vec3(0.86, 0.66, 0.30), 0.55), smoothstep(0.44, 0.52, t.r) * 0.75);
@@ -136,6 +163,27 @@ void fragment() {
 		tilt = slope(f) * (print_ < 0.0 ? 0.35 : 0.62) + slope(t) * bite;
 		ROUGHNESS = print_ > 1.5 ? 0.62 : 0.90;
 		SPECULAR = print_ > 1.5 ? 0.45 : 0.22;
+		if (kind == 2 && print_ < -1.5 && print_ > -2.5) {      // gilt nails through velvet
+			vec2 q = UV * vec2(37.81, 30.0); q.x += 0.5 * mod(floor(q.y), 2.0);
+			float r = length((fract(q) - 0.5) * vec2(1.0, 1.25));
+			float nail = smoothstep(0.20, 0.15, r);
+			c = mix(c, vec3(0.78, 0.60, 0.26) * (1.25 - 2.2 * r), nail);
+			METALLIC = nail * 0.7; ROUGHNESS = mix(0.8, 0.35, nail);
+		} else if (kind == 2 && print_ < -2.5 && print_ > -3.5) {      // small plates, laced in rows
+			vec2 q = UV * vec2(37.81, 25.0); float row = floor(q.y); q.x += 0.5 * mod(row, 2.0);
+			vec2 e = fract(q); float gap = smoothstep(0.0, 0.10, e.x) * smoothstep(1.0, 0.90, e.x) * smoothstep(0.0, 0.14, e.y);
+			float lace = smoothstep(0.10, 0.06, abs(e.x - 0.5)) * step(0.72, e.y);
+			c = mix(vec3(0.10, 0.08, 0.07), vec3(0.60, 0.60, 0.62) * (0.62 + 0.45 * e.y) * (0.6 + 0.8 * f.r), gap);
+			c = mix(c, dye2, lace);
+			tilt += vec2((e.x - 0.5) * 0.7, (e.y - 0.5) * 0.4) * gap;
+			METALLIC = 0.62 * gap * (1.0 - lace); ROUGHNESS = 0.40; SPECULAR = 0.6;
+		} else if (kind == 2 && print_ < -3.5 && print_ > -4.5) {      // a tiger's
+			float w1 = texture(weave, vec3(UV * vec2(0.995, 0.6), 1.0)).r * 3.0;
+			float s = sin(UV.y * 62.0 + w1 * 2.2 + sin(UV.x * 19.0) * 1.8);
+			float belly = smoothstep(0.25, 0.75, 0.5 + 0.5 * cos((UV.x + 0.25) * 6.2832));
+			c = mix(c, vec3(0.86, 0.80, 0.68), belly * 0.55);
+			c = mix(c, vec3(0.07, 0.05, 0.04), smoothstep(0.52, 0.72, s + 0.12 * w1));
+		}
 	} else if (kind == 4) {
 		vec4 t = texture(weave, vec3(UV * 6.0, 4.0));
 		vec4 f = texture(weave, vec3(UV.x * 0.995, UV.y * 0.8, 1.0));
@@ -146,6 +194,14 @@ void fragment() {
 		vec4 t = texture(weave, vec3(UV * 1.6 + 0.3, 6.0));
 		c *= vec3(0.62, 0.63, 0.66) * (0.55 + 0.9 * t.r);
 		ROUGHNESS = 0.18 + 0.45 * t.r * t.r + 0.06; METALLIC = 0.85; SPECULAR = 0.7;
+		if (wear > 0.01) {
+			float r = smoothstep(0.95 - wear * 0.75, 1.15 - wear * 0.6, texture(weave, vec3(UV * 2.3, 1.0)).r * 0.8 + t.r * 0.6);
+			c = mix(c * (1.0 - wear * 0.25), vec3(0.34, 0.17, 0.08) * (0.6 + t.r), r); METALLIC = mix(0.85, 0.1, r); ROUGHNESS = mix(ROUGHNESS, 0.9, max(r, wear * 0.4));
+		} else if (wear < -0.01) {
+			float w1 = texture(weave, vec3(UV * 1.3, 1.0)).r + texture(weave, vec3(UV * 3.1, 6.0)).r * 0.6;
+			float water = 0.5 + 0.5 * sin(w1 * 44.0 + UV.y * 150.0);
+			c *= mix(1.0, 0.66 + 0.55 * water, -wear); ROUGHNESS = 0.20;
+		}
 	}
 	else if (abs(c.g / c.r - 0.80) < 0.03 && abs(c.b / c.r - 0.436) < 0.04) { c = pow(c, vec3(1.1)) * vec3(0.94, 0.90, 0.80); ROUGHNESS = 0.42; METALLIC = 0.85; }
 	else { vec4 t = texture(weave, vec3(UV * 3.0, 6.0)); c *= 0.4 + 1.2 * t.r; tilt = slope(t) * 0.8; ROUGHNESS = 0.62; SPECULAR = 0.35; }

@@ -496,7 +496,7 @@ func _trample(f: Fighter) -> void:
 			continue
 		h.trampled[o.id] = 1.2
 		# A levelled spear stops a horse.
-		if o.weapon.model == "spear" and o.weapon.reach > 1.0 and absf(o.angle_to(f.pos)) < 0.6 and o.state in [Fighter.State.READY, Fighter.State.DRAW] and h.v > 5.0:
+		if o.weapon.has("long") and absf(o.angle_to(f.pos)) < 0.6 and o.state in [Fighter.State.READY, Fighter.State.DRAW] and h.v > 5.0:
 			h.hp -= 30.0 + h.v * 7.0
 			h.v *= 0.25
 			h.rear = 1.0

@@ -1,0 +1,114 @@
+# The legendary things. @ id slot city | ~ what you hear in a sarai | : the scene when you go and ask | > a way to get it.
+# > what you do | what it takes | what it does to the world | what happens ! what happens if it fails | what failing does
+# takes: duel culture name / fight culture men strength name / pay n / skill name n (a chance) / lord id n / samaj id n / hold city / crown
+@ raktapaan weapon udaipur
+~ "There's a khanda in Udaipur that was at the last gate of Chittor. The family that keeps it doesn't sell, doesn't lend, and doesn't lose."
+: The keeper's seventy, and he's laid the sword across his knees like a sleeping child. "Ninety years," he says. "Akbar's men came through the gate, and my grandfather's father was the gate. You want it? His great-grandson's outside. He'd love to talk about it."
+> "Then I'll talk to him." | duel rajput The keeper's grandson | deed honour 5, samaj rajputs 10, renown 40 | He sits down in the dust, laughing, with blood in his teeth. The old man washes the sword one last time, dries it, and puts it in your hands. "Now he's yours to be worthy of," he says.
+> "I've stood in a gate or two myself." (needs the Rajputs' goodwill at 80) | samaj rajputs 80 | renown 30 | "I know," says the old man. "I've heard the songs. They're badly rhymed, but they agree with each other." He doesn't let go of it at once. Then he does.
+
+@ tulja weapon rajgad
+~ "The Raja of the hills has a sword that he named for the goddess. He owns three, they say, and he gives them away to surprise people."
+: Shivaji turns the sword over so that you can see the light run down it. "Everybody asks whether she gave it to me," he says. "Nobody asks what she wanted for it."
+> "What did she want?" (needs Shivaji's friendship at 60) | lord shivaji 60 | lord shivaji 5, renown 40 | "That I'd never draw it for myself." He looks at it a while, and then he holds it out, hilt first. "I've been thinking about who else she could mean."
+> "Let your best man decide who carries it." | duel deccani The Raja's swordmaster | lord shivaji 10, samaj marathas 8, renown 40 | The swordmaster's on his back, looking at the sky, and he says that it was worth climbing down from the fort for. Shivaji's delighted. "He's been unbearable since the last fort," he says, and he gives you the sword.
+
+@ firdaus weapon golconda
+~ "The wootz smiths of Nirmal don't tell anybody how it's done. The last one who really knew is dying near Golconda, and there's one blade left on his wall."
+: He's coughing into a cloth, and there's no fire in the forge. "My sons make ploughs," he says. "Good ploughs. Nobody's ever died of one." The blade on the wall moves like water when your lamp moves.
+> Pay for his sons' forges, all three: 2,600 rupees | pay 2600 | samaj artisans 12, deed justice 3 | "I didn't want it to go to a buyer," he says. "But you've bought something else, haven't you?" He tells you its name, and he tells you never to clean it with lemon.
+> Sit with him, and let him tell you how it's done (Learning's in the listening: Talk 6) | skill talk 6 | samaj artisans 8, deed learning 5 | It takes four days. You don't understand half of it, and you write down all of it. When he's finished, he points at the wall. "You listened," he says. "My sons always had something on the fire." ! You fall asleep on the second night, at the part about the charcoal. When you wake up, he's looking at you kindly, and he won't go on. | samaj artisans -2
+
+@ goarapier weapon goa
+~ "The Viceroy's fencing master in Goa wears Albuquerque's rapier. He's offered it to anybody who can touch him with a sword, and he's still wearing it."
+: He's sixty, and he bows like a door closing. "Eleven men have owned this," he says. "I'm the only one who earned it from the front. Shall we?"
+> "After you, senhor." | duel firangi The Viceroy's fencing master | samaj firangis 10, renown 40 | You've touched him, and he looks down at the place with real interest. "There," he says. "I'd wondered what that was like." He unbuckles the belt.
+> Win it off him at cards (Trade 7) | skill trade 7 | samaj firangis 4, deed fame 2 | He's the best swordsman in the Indies, and he can't see that his own eyebrows move. By dawn you've got the rapier, a boat and a parrot. You give back the parrot. ! He wins eighty rupees and your spare shirt, and he's extremely gracious about both. | money -80
+
+@ sukaphaa weapon garhgaon
+~ "The first Ahom king came over the mountains with a long sword. It's in a grave-mound near Garhgaon, and there's a man there whose whole family's job is to say no."
+: The mound's as green as a frog, and the guardian's sitting on it, eating a mango. "No," he says, before you've opened your mouth. Then he looks at your hands. "Hm," he says.
+> "Who do I have to fight?" | duel eastern The guardian of the mounds | samaj forest 5, renown 40 | You help him up. "It isn't in the mound," he says, rubbing his knee. "It's under my bed. In four hundred years nobody's ever thought of asking."
+> "I've come with a word from the king." (needs Jayadhwaj Singha's friendship at 60) | lord jayadhwaj 60 | renown 30 | He finishes the mango first. "He could have come himself," he says. "It's his great-great-something's." But he gets up, and he's smiling.
+
+@ prithvibow weapon delhi
+~ "South of Delhi, in the old fort that nobody lives in, there's a wall that Prithviraj had built round his armoury. My uncle saw a bow in there. My uncle also saw a talking goat."
+: It's Prithviraj's fort, or what the goats have left of it. There's a chamber under the third tower, and the stair's fallen in. A bat comes out, and then a great many bats.
+> Climb down in the dark (Scouting 5) | skill scout 5 | renown 40, deed fame 3 | You put your hand on something cold and curved, and it hums. It isn't a snake. You check several times that it isn't a snake. ! There's a step that isn't there. You're at the bottom of the wrong hole with a bad knee and a surprised goat. It doesn't talk. | health -2
+> Hire forty diggers for a month: 1,500 rupees | pay 1500 | samaj outside 6, renown 20 | On the twenty-sixth day a man called Bhola walks up with it over his shoulder and asks if it's anything. You tell him. He sits down.
+
+@ durgavati weapon deogarh
+~ "The Gonds have the Rani's spear. Durgavati, who fought Akbar's general in the pass. They'll tell you about her for a week, if you've got a week."
+: It's standing in the ground outside a hut, with fresh flowers round it. A very old woman looks you over. "She was better looking than you," she says, "and she had two arrows in her."
+> "Tell me about her. I've got a week." (needs the forest people's goodwill at 70) | samaj forest 70 | samaj forest 5, deed learning 4, renown 30 | On the seventh evening, the old woman pulls the spear out of the ground as if it were a carrot. "You didn't interrupt," she says. "The last one kept telling me about his horse."
+> "Is there anything that she'd have wanted done?" | fight hindustani 16 1.6 The slavers in the pass | samaj forest 20, deed justice 6, renown 40 | You come back with eleven of their children walking in front of you. Nobody says anything. The old woman takes the flowers off the spear, one at a time, and gives it to you.
+
+@ vajra weapon cuttack
+~ "The wrestlers at the big akhara in Cuttack train with a mace that was made for a god. It takes two of them to put it away. They let anybody try, because they like watching."
+: The guru's as wide as he's tall. "Swing it a hundred and eight times," he says. "Everybody stops at nine." There's a bench along the wall, for the people who've come to watch you stop at nine.
+> A hundred and eight, then (Sword 7) | skill sword 7 | renown 40, samaj outside 6 | At ninety, you can't feel your hands. At a hundred, you can't feel your name. At a hundred and eight, there's no sound at all, and then the bench falls over. ! You stop at eleven. They give you a glass of milk, and a round of applause that you decide to believe in. | renown 2
+> "I'll wrestle your best man for it, with weapons." | duel eastern The pride of the akhara | renown 30 | He goes over like a wall, slowly, and with everybody shouting advice. The guru has already started oiling the mace for you. "He'll be so pleased," he says. "He's been bored since Holi."
+
+@ ambar shield aurangabad
+~ "Malik Ambar came here as a slave and built that city. His shield's still in Aurangabad, with an old Habshi officer who doesn't care for princes."
+: The officer has it over his arm while he talks, as if somebody might still come. "He was sold four times," he says. "In Harar, in Mocha, in Baghdad, and here. The fourth buyer was the only one who got his money's worth. What have you done?"
+> Tell him the truth about it (Talk 7) | skill talk 7 | deed honour 4, renown 30 | It takes an hour, and you leave in the parts that you usually leave out. He listens to those parts the hardest. "All right," he says, and he slides it off his arm. ! You leave out the bit about the bridge. He knows. People have told him about the bridge. | deed lies 1
+> "Try me." | duel turk The Habshi officer | renown 40, deed honour 3 | He's twice your age, and it was very nearly enough. He gives you the shield himself, sitting down. "Forty-one," he says, and he puts his thumb on the new dent.
+
+@ sangamail coat amber
+~ "Rana Sanga had eighty wounds, one arm and one eye. A temple near Amber has the armour. They aren't guarding it from thieves. They're guarding it from relatives."
+: There are two priests and four cousins in the courtyard, and they've been arguing since the battle of Khanwa. "It should go to somebody who isn't family," says the older priest. Everybody looks at you with sudden warmth.
+> Settle it between them (Talk 6) | skill talk 6 | samaj rajputs 8, samaj brahmins 4, renown 30 | By evening every cousin's been given a reason why none of the others should have it. That leaves you. They carry it out to your horse, singing. ! By evening they've all agreed on one thing, which is that you should go. | samaj rajputs -3
+> Endow the temple: 2,400 rupees | pay 2400 | samaj brahmins 12, renown 20 | "He'd have liked you," says the priest, counting. "He'd have borrowed money from you."
+
+@ timurhelm hat multan
+~ "Somebody in Multan has Timur's own helmet. He took this city on his way to Delhi, and he left in a hurry, because of the smell."
+: It's in a shop full of brass pots. The man's using it for lentils. "It came with the building," he says.
+> Buy it, and say nothing: 300 rupees and a straight face (Trade 5) | skill trade 5 | money -300, deed lies 1 | "Three hundred?" he says. "For a pot?" He throws in the lentils. ! "Three hundred?" he says slowly. "For a pot?" He takes it down and looks inside, and you watch him learn to read. He won't talk to you for a month. | money 0
+> Tell him what it is, and pay him what it's worth: 3,200 rupees | pay 3200 | deed honour 6, samaj khatris 6, renown 30 | He has to sit down. Then he has to lie down. His wife shakes your hand for a long time, and she says that she never liked the lentils in it anyway.
+
+@ kohinoor jewel agra
+~ "There's a diamond in the Emperor's treasury as big as a hen's egg. They say that it's worth half of what the whole world eats in a day. They say it to people who are hungry, mostly."
+: The treasurer shows you the box from across the room. "That's as near as it comes," he says, "to anybody who isn't the Emperor."
+> "And if I were?" (you have to be Emperor) | crown | renown 60 | You hold it up to the window, and there's a mountain in it, and light coming down the side. The treasurer says that every man who's owned it has died. You tell him that it's the same with shoes.
+
+@ timurruby jewel agra
+~ "The great red stone in the fort at Agra has six emperors' names on it. It goes with the city. Whoever has the keys has the stone."
+: The keeper of the jewel house has a small file and a very steady hand. "It goes with the keys," he says. "It always has. I only do the lettering."
+> Give him your name, and how it's spelled (you have to hold Agra) | hold agra | renown 50 | It takes him nine days. He's left room underneath, you notice. "One always does," he says.
+
+@ nurpearls jewel lahore
+~ "Nur Jahan's buried at Lahore, across the river, and it's a small tomb for somebody who ran the empire. Her pearls never went into it. Ask the women who sweep there."
+: There are three of them, with brooms. "She used to say that the men could have the throne," the eldest tells you, "as long as she could have the ink." They aren't in any hurry to tell you about pearls.
+> Rebuild the garden wall, and pay the sweepers for life: 2,200 rupees | pay 2200 | deed justice 5, samaj outside 6, renown 20 | They were in the broom cupboard. They've been in the broom cupboard for thirteen years. "Well, nobody ever looked at us," she says.
+> Bring them a story about her that they haven't heard (Charisma 7) | skill charm 7 | deed learning 4, renown 20 | It's the one about the tiger. You tell it with the voices. There's a silence, and then the eldest gets up and moves a bucket. ! "Everybody knows the one about the tiger," says the eldest, and she goes back to her sweeping. | deed fame -1
+
+@ tansenring jewel patna
+~ "Akbar gave Tansen a ring for singing the lamps alight. His great-grandson's in Patna, and he'd sooner lose the finger. He's drunk most evenings, and he sings all the same."
+: He's on a roof by the river, with a tanpura and an empty jug. "I can't light lamps," he says. "I can make a dog cry. Sit down. If you can sing the next line back to me, we'll talk."
+> Sing it (Charisma 6) | skill charm 6 | deed fame 4, renown 30 | You sing it badly and you mean it. He puts down the tanpura. "He'd have hated your voice," he says, "and he'd have given you the ring." The dog's crying. ! He listens to the end, which is generous. "No," he says. The dog agrees with him. | renown -1
+> Pay what he owes, in every shop on the river: 1,900 rupees | pay 1900 | samaj khatris 8, deed justice 2 | It takes you all day, and you meet nineteen people who'd given up. He takes the ring off without looking at it. "It never fitted," he says. "He had fat hands."
+
+@ baburcoat coat kabul
+~ "Babur asked to be buried in Kabul, in a garden, under the sky. The gardener's family has his old coat. They wear it for the first melon of the year."
+: The garden goes down the hill in steps, with water talking all the way. The gardener's got the coat on, and he's planting something. "He did this himself," he says. "He conquered Hindustan, and he wrote home about the melons."
+> Stay and dig (needs the Afghans' goodwill at 70) | samaj afghans 70 | deed peace 6, renown 20 | On the last evening he takes it off, shakes out the earth, and holds it up for you to put your arms in. Some of the earth stays where it was. You leave it there.
+> Bring the water back: pay for the broken channel, 2,300 rupees | pay 2300 | samaj afghans 12, samaj jats 4, deed justice 4 | When the water comes, he takes his shoes off and stands in it. He gives you the coat without turning round, because he doesn't want you to see his face.
+
+@ rupmati coat burhanpur
+~ "When Mandu fell, somebody carried off the robe that Rupmati sang in. It's in Burhanpur, with a troupe of singers. They've never washed it, and it still smells of rain."
+: The oldest singer has it folded in neem leaves. "Akbar's general wanted her," she says. "She put on this robe and drank poison, and made him wait outside the door while she did it. Who are you going to wear it for?"
+> Answer her honestly (Charisma 8) | skill charm 8 | deed honour 3, renown 30 | You tell her. She doesn't say whether it's a good answer. She starts to hum, and one by one the others join in, and she puts it round your shoulders. ! You tell her what you think she'd like to hear. She folds the neem leaves back over it. "He used to do that," she says. "The general." | deed lies 1
+> Clear the road that they travel by | fight deccani 18 1.6 The robbers on the Mandu road | deed peace 5, renown 40 | They sing at your camp that night, on the road, in the open, very loudly. In the morning the robe's on your saddle, and they've gone.
+
+@ nayakshoes boots madurai
+~ "Tirumala Nayak's best dancer left the palace barefoot, in the rain. The shoes are still on the step where she took them off. Nobody's allowed to move them."
+: They're smaller than you'd thought, and there's a guard for each shoe. The old Nayak comes out himself. "I had the hall built for her," he says. "Two hundred and forty pillars. She said that it echoed."
+> "Do you want to know what became of her?" (Scouting 6) | skill scout 6 | lord tirumala 20, renown 30 | It takes you three weeks. She's got a school in a village by the sea, and forty small girls stamping in the sand. You tell him, and he laughs until he has to hold on to a pillar. "Take the shoes," he says. "She won." ! You find a dancer by the sea, and it isn't her. The Nayak thanks you anyway, and that's worse. | lord tirumala -2
+> "You could let them go, you know." (needs Tirumala Nayak's friendship at 60) | lord tirumala 60 | deed peace 4, renown 20 | He thinks about it through two whole ragas. Then he picks them up himself, which makes both of the guards jump.
+
+@ chetak horse ahmedabad
+~ "Rana Pratap's horse came from Kathiawar, and there's a breeder outside Ahmedabad with the last of that blood. Blue-grey. He's turned down two kings and a bishop."
+: The horse looks at you over the rail for a long time, as if it's trying to remember where it saw you. "I don't choose," says the breeder. "I used to. It was embarrassing."
+> Get on (Sword 5: it's mostly holding on) | skill sword 5 | renown 40, samaj herders 6 | You come back an hour later from a different direction, with a branch in your hair. The horse isn't even breathing hard. It puts its nose in your hand. "Well," says the breeder. "That's that." ! You come back an hour later, on foot. The horse got back before you did. | health -2
+> Outride his four sons, who are armed | fight rajput 4 3.0 The breeder's sons | renown 40 | "They'll be sore," says the breeder, "but they'll be quiet." The horse has watched the whole thing, and it walks over by itself.

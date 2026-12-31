@@ -461,7 +461,7 @@ def s_small(M): dish(M, .17, .05, (.8, .8, .85, STEEL), BR, BR)
 
 if __name__ == '__main__':
     only = os.environ.get('ONLY', '')
-    J = dict(m_kurta=('m', 'kurta'), m_jama=('m', 'jama'), m_padded=('m', 'padded'), m_mail=('m', 'jama', True, True, 'mail', .82), m_plate=('m', 'jama', True, True, 'plate', .85), f_jama=('f', 'jama'), f_mail=('f', 'jama', True, True, 'mail', .85), f_ghagra=('f', 'ghagra', True, False), f_sari=('f', 'sari', False, False), m_dhoti=('m', 'dhoti', False, True))
+    J = dict(m_kurta=('m', 'kurta'), m_jama=('m', 'jama'), m_padded=('m', 'padded'), m_mail=('m', 'jama', True, True, 'mail', .82), m_plate=('m', 'jama', True, True, 'plate', .85), f_jama=('f', 'jama'), f_mail=('f', 'jama', True, True, 'mail', .85), f_padded=('f', 'padded'), f_plate=('f', 'jama', True, True, 'plate', .87), f_ghagra=('f', 'ghagra', True, False), f_sari=('f', 'sari', False, False), m_dhoti=('m', 'dhoti', False, True))
     if only != 'things':
         for k, a in J.items():
             if not os.environ.get('JUST') or k in os.environ['JUST'].split(','): body(k, *a)

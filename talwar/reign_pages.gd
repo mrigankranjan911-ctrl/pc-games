@@ -201,7 +201,7 @@ static func plot(c: Campaign) -> void:
 					w.like_lord(id, -4)
 			c._tell("The plot", c._scene("prison"), "He's in bed with his boots on. He asks who told you. You say that everybody did.", c.close), "Your other lords won't like it")
 		c._act(box, "Ask him to dinner", func():
-			var n: float = 0.30 + w.s.skill.charm * 0.06 + w.best("talk") * 0.03
+			var n: float = 0.30 + w.charm() * 0.06 + w.best("talk") * 0.03
 			if w.rng.randf() < n:
 				w.like_lord(who, 45)
 				w.s.reign.plot = {}

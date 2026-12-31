@@ -82,7 +82,7 @@ static func week(w: World) -> void:
 	if cities.is_empty():
 		fall(w, "Your last city's gone. You've a horse, some men, and a very good story.")
 		return
-	add(w, sum(w, "standing") + (50.0 - r.standing) * 0.045 + (w.s.skill.charm - 2) * 0.05)
+	add(w, sum(w, "standing") + (50.0 - r.standing) * 0.045 + (w.charm() - 2) * 0.05)
 	if r.waiting < 6 and w.rng.randf() < 0.75:
 		r.waiting += 1
 	if r.waiting >= 5:
@@ -175,7 +175,7 @@ static func _plot(w: World) -> void:
 ## The chance, in a hundred, that the plot works.
 static func plot_odds(w: World) -> int:
 	var r: Dictionary = w.s.reign
-	return clampi(int(62 - r.standing * 0.3 - r.plot.guard - w.best("talk") * 2 - w.s.skill.charm), 5, 85)
+	return clampi(int(62 - r.standing * 0.3 - r.plot.guard - w.best("talk") * 2 - w.charm()), 5, 85)
 
 
 static func plot_ends(w: World) -> bool:
@@ -199,7 +199,7 @@ static func plot_ends(w: World) -> bool:
 ## Will this lord leave his master for you? A number out of a hundred.
 static func turn_odds(w: World, id: String) -> int:
 	var st: Dictionary = w.s.lords[id]
-	return clampi(int(st.rel * 0.9 + (w.s.reign.standing - 50) * 0.6 + w.s.skill.charm * 4 + w.best("talk") * 2 - 22 - (15 if World.data.lords[id].rank == "great" else 0)), 0, 95)
+	return clampi(int(st.rel * 0.9 + (w.s.reign.standing - 50) * 0.6 + w.charm() * 4 + w.best("talk") * 2 - 22 - (15 if World.data.lords[id].rank == "great" else 0)), 0, 95)
 
 
 static func turn(w: World, id: String) -> bool:
@@ -231,7 +231,7 @@ static func kneel_odds(w: World, realm: String) -> int:
 		if w.s.cities[c].realm == realm:
 			his += w.s.cities[c].garrison * 0.8
 	var ratio := strength(w) / his
-	return clampi(int((ratio - 1.4) * 34.0 + (w.s.reign.standing - 50) * 0.5 + (22 if w.s.emperor else 0) + w.s.realms[realm].rel * 0.25 + w.s.skill.charm * 1.5), 0, 95)
+	return clampi(int((ratio - 1.4) * 34.0 + (w.s.reign.standing - 50) * 0.5 + (22 if w.s.emperor else 0) + w.s.realms[realm].rel * 0.25 + w.charm() * 1.5), 0, 95)
 
 
 static func kneel(w: World, realm: String) -> bool:

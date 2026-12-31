@@ -242,7 +242,7 @@ func _city_folk() -> void:
 	# The ones that matter, near the square where you can find them
 	var by := shops.duplicate()
 	by.sort_custom(func(a, b): return absf(a.at.z - town._cross) < absf(b.at.z - town._cross))
-	var trades := [["The grain and cloth merchant", func(): c._market(id), "idle-talking"], ["The armourer", func(): c._armoury(id, "weapon"), "idle-foldarms"], ["The coat and turban maker", func(): c._armoury(id, "coat"), "idle-a"]]
+	var trades := [["The grain and cloth merchant", func(): c._market(id), "idle-talking"], ["The armourer", func(): c._armoury(id, "weapon"), "idle-foldarms"], ["The coat and turban maker", func(): c._armoury(id, "coat"), "idle-a"], ["The jeweller", func(): c._armoury(id, "jewel"), "idle-talking"]]
 	for i in trades.size():
 		var s: Dictionary = by[i * 2 % by.size()]
 		_key(s.at - Vector3(sin(s.face), 0, cos(s.face)) * 0.2, s.face, trades[i][0], _look("m", "jama", true), trades[i][1], trades[i][2])
@@ -250,7 +250,7 @@ func _city_folk() -> void:
 	_key(sarai + _off(-3.0, 3.0), PI, "The horse dealer", _look("m", "jama", true), func(): c._armoury(id, "horse"), "idle-foldarms")
 	for i in 3:
 		var h := HorseView.new()
-		var hk: Dictionary = Gear.HORSES.values()[(i + absi(hash(id))) % 4]
+		var hk: Dictionary = Gear.HORSES[["tattu", "marwari", "turki", "arabi"][(i + absi(hash(id))) % 4]]
 		h.setup(Horse.new(hk, -0.4 + i * 0.5), realm)
 		add_child(h)
 		h.position = sarai + _off(-7.0 - i * 2.6 + (0 if i < 2 else 1.0), 5.0 + i * 1.3) + Vector3(0, 0.02, 0)
@@ -562,6 +562,7 @@ func _traveller() -> void:
 func _inn() -> void:
 	var box := c._page("The sarai", c._scene("caravanserai", 260), "\"A bed's two rupees, and the bugs are free,\" says the innkeeper. \"They all say they're going to Agra. Nobody ever says why.\"")
 	c._note(box, w.rumour(id))
+	c._act(box, "Buy the storyteller a drink (12 rupees)", func(): Legends.ask(c, id, _inn), "He knows about things that aren't for sale" if Legends.may_ask(w) else "One a night. He has to walk home", Legends.may_ask(w))
 	c._act(box, "Rest until morning", func():
 		w.s.path = []
 		w.step(1.0)

@@ -82,7 +82,7 @@ func _folk() -> void:
 	var hk: String = w.gear().get("horse", "")
 	for n in 1 + mini(3, w.men() / 6):
 		var h := HorseView.new()
-		var kind: Dictionary = Gear.HORSES[hk] if n == 0 and Gear.HORSES.has(hk) else Gear.HORSES.values()[n % 2]
+		var kind: Dictionary = Gear.find("horse", hk) if n == 0 and hk != "" else Gear.HORSES.values()[n % 2]
 		h.setup(Horse.new(kind, -0.3 + n * 0.3), realm)
 		add_child(h)
 		var s: Dictionary = t.spots.horses[n]

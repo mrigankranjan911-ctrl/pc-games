@@ -22,6 +22,7 @@ var shield := {}
 var shield_hp := 0.0
 var arrows := 0
 var weight := 0.0            ## slows him down
+var draw := 1.0              ## below 1, the bow's drawn quicker
 var horse: Horse
 var sex := "m"
 var kit := {}                ## the ids of all this, for the picture
@@ -144,7 +145,7 @@ func swing_part() -> float:
 
 
 func windup() -> float:
-	return Combat.BOW_DRAW * weapon.slow if weapon.has("bow") else Combat.WINDUP * weapon.slow
+	return Combat.BOW_DRAW * weapon.slow * draw if weapon.has("bow") else Combat.WINDUP * weapon.slow
 
 
 ## How far off he can hit a man, body to body.
@@ -179,11 +180,20 @@ func equip(o: Dictionary) -> void:
 	shield_hp = shield.get("hp", 0)
 	var coat: Dictionary = Gear.find("coat", o.get("coat", "kurta"))
 	armour = coat.armour
-	helmet = Gear.find("hat", o.get("hat", "plain")).armour
+	helmet = minf(Gear.find("hat", o.get("hat", "plain")).armour, 0.68)
 	weight = coat.weight + shield.get("weight", 0.0)
+	draw = 1.0
+	for slot in ["hands", "boots", "jewel"]:
+		if o.get(slot, "") != "":
+			var d := Gear.find(slot, o[slot])
+			armour += d.get("armour", 0.0)
+			weight += d.get("weight", 0.0) - d.get("pace", 0.0)
+			draw -= d.get("draw", 0.0)
+	armour = minf(armour, 0.68)
+	weight = maxf(weight, -0.06)
 	arrows = maxi(weapon.get("arrows", 0), other.get("arrows", 0))
 	if o.get("horse", "") != "":
-		horse = Horse.new(Gear.HORSES[o.horse], yaw)
+		horse = Horse.new(Gear.find("horse", o.horse), yaw)
 
 
 ## x = to the right, y = forward, each -1 to 1.

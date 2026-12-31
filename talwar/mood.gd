@@ -22,6 +22,7 @@ static func reasons(w: World) -> Array:
 			out.append([what, roundf(n), why])
 	add.call("Your command", s.skill.command * 2.0, "2 for each point of Command.")
 	add.call("Your charisma", s.skill.charm * 1.0, "1 for each point of Charisma.")
+	add.call("The way you look on the field", minf(6.0, w.awe_worn().n * 0.5), "1 for every 2 awe in your warrior's garb, up to 6.")
 	add.call("Your name", minf(8.0, s.renown / 50.0), "1 for every 50 renown, up to 8. They like to say whose men they are.")
 	var had := foods(w)
 	var names: Array = had.map(func(g): return World.data.goods[g].name.to_lower())

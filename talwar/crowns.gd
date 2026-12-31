@@ -226,7 +226,7 @@ static func able(w: World, pick: Dictionary) -> bool:
 	if pick.needs == "":
 		return true
 	var n: Array = pick.needs.split(" ")
-	return (w.s.skill.charm if n[0] == "charm" else w.best(n[0])) >= int(n[1])
+	return (w.charm() if n[0] == "charm" else w.best(n[0])) >= int(n[1])
 
 
 ## Makes the choice, and closes the task.
@@ -329,7 +329,7 @@ static func heir(w: World, realm: String) -> void:
 
 ## In a hundred.
 static func coup_odds(w: World, realm: String) -> int:
-	return clampi(8 + fond(w, realm).size() * 11 + w.best("talk") * 3 + w.s.skill.charm * 2 + w.s.skill.sword + road(w, realm).step * 3 + int(w.fit_men() / 5.0), 5, 85)
+	return clampi(8 + fond(w, realm).size() * 11 + w.best("talk") * 3 + w.charm() * 2 + w.s.skill.sword + road(w, realm).step * 3 + int(w.fit_men() / 5.0), 5, 85)
 
 
 static func coup(w: World, realm: String) -> bool:

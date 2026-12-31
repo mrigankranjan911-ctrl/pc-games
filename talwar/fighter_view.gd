@@ -5,7 +5,10 @@ extends Node3D
 static var COLOURS := [Color(0.85, 0.42, 0.06), Color(0.10, 0.30, 0.22)]
 
 ## Radius of each handle, in metres
-const GRIPS := {talwar = 0.0155, khanda = 0.0155, shamshir = 0.0155, spear = 0.013, axe = 0.014, mace = 0.013, bow = 0.013}
+const GRIPS := {talwar = 0.0155, khanda = 0.0155, shamshir = 0.0155, spear = 0.013, axe = 0.014, mace = 0.013, bow = 0.013, katar = 0.012, pata = 0.012, lathi = 0.013, knife = 0.013, pesh = 0.013, khanjar = 0.013, zaghnal = 0.0125, bhuj = 0.013, shashpar = 0.0125,
+	greataxe = 0.0145, ballam = 0.014, sang = 0.0125, bhala = 0.0125, trishul = 0.0135, rapier = 0.0125, bamboobow = 0.014, steelbow = 0.013, ankus = 0.013}
+## Where the left hand takes hold of a long one, measured along it from the right
+const SECOND := {hengdang = -0.16, greataxe = 0.30}
 
 var f: Fighter
 var player: AnimationPlayer
@@ -23,6 +26,7 @@ var mount: HorseView
 var arms := {}               ## models by name
 var worn := {}               ## where a thing hangs when it isn't in use
 var held := ""
+var both := false            ## a shaft or a long handle, for two hands if the left one's free
 var arrow: Node3D
 var skinned: MeshInstance3D
 var fall_from := 0.0
@@ -50,7 +54,7 @@ func setup(fighter: Fighter) -> void:
 	if f.sex == "f" and o.head[0] != "f":
 		o.head = People.WOMEN[f.id % People.WOMEN.size()]
 	var look := Gear.look_of(o, f.sex, side, roll)
-	if o.coat in ["padded", "mail", "plate"] and not o.has("dye"):      # soldiers of a house wear its colour
+	if Gear.base(o.coat) in ["padded", "mail", "plate"] and not o.has("dye"):      # soldiers of a house wear its colour
 		look.dye = COLOURS[f.team].lerp(Color(look.dye), 0.45).to_html(false)
 		look.dye2 = side
 	var made := People.make(look)
@@ -65,10 +69,13 @@ func setup(fighter: Fighter) -> void:
 	player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL      # sync() moves it, so far men can move less often
 	skeleton.add_child(arm)
 	if kit.get("shield", "") != "":
-		shield_model = _thing("shield_" + Gear.SHIELDS[kit.shield].model, People.cloth(Color.WHITE, Color(side), Color(side)))
+		shield_model = _thing("shield_" + f.shield.model, People.cloth(Color.WHITE, Color(side), Color(side)))
 	for w in [f.weapon, f.other]:
 		if not w.is_empty() and not arms.has(w.model):
 			arms[w.model] = _thing("arm_" + w.model, cloth)
+			if w.get("wear", 0.0) != 0.0:
+				for mi: MeshInstance3D in arms[w.model].find_children("*", "MeshInstance3D", true, false):
+					mi.set_instance_shader_parameter("wear", w.wear)
 	if f.arrows > 0:
 		var q := _thing("arm_quiver", cloth)
 		_hang(q, "spine_02", Vector3(-0.12, 0.10, -0.17), Vector3(0.1, 0, -0.45))
@@ -105,6 +112,8 @@ func _hang(n: Node3D, bone: String, at: Vector3, turn: Vector3) -> void:
 ## Puts the weapon in use in his hand and the other on his belt or back.
 func _take() -> void:
 	held = f.weapon.model
+	both = f.weapon.has("pole") or f.weapon.has("two")
+	arm.punch = f.weapon.has("punch")
 	for m: String in arms:
 		var n: Node3D = arms[m]
 		if m == held:
@@ -112,8 +121,8 @@ func _take() -> void:
 			n.reparent(skeleton, false)
 			if was != skeleton:
 				was.queue_free()
-		elif m in ["spear", "bow"]:
-			_hang(n, "spine_02", Vector3(0.05, 0.0 if m == "bow" else -0.35, -0.16), Vector3(0, PI / 2.0 if m == "bow" else 0.0, 0.5))
+		elif _long(m):
+			_hang(n, "spine_02", Vector3(0.05, 0.0 if m.ends_with("bow") else -0.35, -0.16), Vector3(0, PI / 2.0 if m.ends_with("bow") else 0.0, 0.5))
 		else:
 			_hang(n, "pelvis", Vector3(0.20, 0.06, 0.06), Vector3(-2.2, 0, 0.12))
 	var bow: bool = f.weapon.has("bow")
@@ -123,12 +132,20 @@ func _take() -> void:
 	_close_hands()
 
 
+## Too long for a belt: it goes on the back.
+func _long(m: String) -> bool:
+	for w in [f.weapon, f.other]:
+		if not w.is_empty() and w.model == m:
+			return w.has("bow") or w.has("pole") or w.has("two")
+	return false
+
+
 func _close_hands() -> void:
 	var thick: float = GRIPS.get(held, 0.015)
 	arm.grip_r = 0.004 if arm.sword == null else thick
-	arm.grip_l = thick if arm.sword == null or held == "spear" and shield_model == null else 0.011
+	arm.grip_l = thick if arm.sword == null or both and shield_model == null else 0.011
 	Grip.close(skeleton, "_r", arm.grip_r)
-	Grip.close(skeleton, "_l", arm.grip_l if arm.off_hand or mount or held == "spear" else -1.0)
+	Grip.close(skeleton, "_l", arm.grip_l if arm.off_hand or mount or both else -1.0)
 	if arm.sword == null and arm.string.is_empty():
 		for i in 2:
 			var s := MeshInstance3D.new()
@@ -337,8 +354,9 @@ func _arm(dt: float) -> void:
 		arm.weight = move_toward(arm.weight, 0.0, dt * 3.0)
 	else:
 		arm.weight = move_toward(arm.weight, 0.55 if f.state == Fighter.State.STAGGER else 1.0, dt * 6.0)
-	if held == "spear" and not mount and not arm.is_shield and is_same(goal, Combat.GUARD):
-		goal = SPEAR_READY      # the shaft across the body, where both hands reach it
+	if both and not mount and not arm.is_shield and is_same(goal, Combat.GUARD):
+		if held != "hengdang":
+			goal = SPEAR_READY      # the shaft across the body, where both hands reach it
 	shown = Combat.mix(shown, goal, 1.0 - exp(-dt * rate))
 	arm.pose = shown
 	if mount:      # the sword arm works from the shoulders, so turn with the look
@@ -373,22 +391,22 @@ func _other_hand(dt: float) -> void:
 		w = 0.9
 		to = Vector3(-0.06, 1.12, 0.36)
 		front = Vector3(0.2, 0.0, 1.0)
-	elif held == "spear" and f.state != Fighter.State.STAGGER:
+	elif both and f.state != Fighter.State.STAGGER:
 		w = 0.95
-		to = shown[0] + shown[1].normalized() * (0.34 if f.dir != Combat.Dir.THRUST or f.state != Fighter.State.SWING else 0.10) + Vector3(0, 0, 0.0)
+		to = shown[0] + shown[1].normalized() * SECOND.get(held, 0.34 if f.dir != Combat.Dir.THRUST or f.state != Fighter.State.SWING else 0.10) + Vector3(0, 0, 0.0)
 		up = shown[1]
 		front = Vector3(0.6, -0.2, 0.6)
 	if cheer:
 		w = 0.0
 	arm.shaft = 0.0
-	if held == "spear" and not arm.is_shield and not mount and w > 0.0:
-		arm.shaft = 0.34 if f.dir != Combat.Dir.THRUST or f.state != Fighter.State.SWING else 0.16
+	if both and not arm.is_shield and not mount and w > 0.0:
+		arm.shaft = SECOND.get(held, 0.34 if f.dir != Combat.Dir.THRUST or f.state != Fighter.State.SWING else 0.16)
 	_left(to, up, front, w, dt, 14.0)
 
 
 func _left(to: Vector3, up: Vector3, front: Vector3, w: float, dt: float, rate: float) -> void:
 	var k := 1.0 - exp(-dt * rate)
-	if held == "spear" and not arm.is_shield:
+	if both and not arm.is_shield:
 		k = 1.0
 	arm.left = arm.left.lerp(to, k) if arm.left_weight > 0.02 else to
 	arm.left_up = arm.left_up.lerp(up, k)

@@ -232,7 +232,7 @@ func work_days(n: String) -> int:
 
 
 func would_yield(id: String) -> bool:
-	var push: float = power() / maxf(storm_power(id, best_way()), 1.0) * 0.5 + s.camp_at.days * 0.022 + best("talk") * 0.02 + s.skill.charm * 0.025 + s.renown / 900.0
+	var push: float = power() / maxf(storm_power(id, best_way()), 1.0) * 0.5 + s.camp_at.days * 0.022 + best("talk") * 0.02 + charm() * 0.025 + s.renown / 900.0
 	return push > 1.15
 
 
@@ -607,12 +607,12 @@ func with_me() -> Array:
 
 ## Charisma: people warm to you faster, and are slower to walk out.
 func warmth(n: float) -> float:
-	var c: float = s.skill.charm - 1
+	var c: float = (s.skill.charm if in_armour() else charm()) - 1
 	return n * (1.0 + c * 0.07) if n > 0.0 else n * (1.0 - c * 0.03)
 
 
 func full_hp() -> float:
-	return 100.0 + s.get("body", 0.0)
+	return 100.0 + s.get("body", 0.0) + (Gear.find("jewel", gear().jewel).get("health", 0.0) if gear().get("jewel", "") != "" else 0.0)
 
 
 ## The best the company has at something: you or a companion.
@@ -683,7 +683,7 @@ func power() -> float:
 	for id in with_me():
 		if s.comps[id].hurt <= 0.0:
 			p += float(data.comps[id].fight) / 24.0
-	return p * (0.8 + s.morale / 300.0)
+	return p * (0.8 + s.morale / 300.0) * (1.0 + awe())
 
 
 func party_power(p: Dictionary) -> float:
@@ -1496,7 +1496,7 @@ func dowry(id: String) -> int:
 func family_view(id: String) -> Dictionary:
 	var k: Dictionary = data.kin[id]
 	var l: Dictionary = data.lords[k.house]
-	var why: Array = [["Your name", minf(s.renown / {ruler = 7.0, great = 5.0, zamindar = 3.0}[l.rank], 60)], ["What %s thinks of you" % l.name, s.lords[k.house].rel * 0.6], ["Your way with words", best("talk") * 1.5], ["Your charm", s.skill.charm * 2.5]]
+	var why: Array = [["Your name", minf(s.renown / {ruler = 7.0, great = 5.0, zamindar = 3.0}[l.rank], 60)], ["What %s thinks of you" % l.name, s.lords[k.house].rel * 0.6], ["Your way with words", best("talk") * 1.5], ["Your charm, and your clothes", charm() * 2.5]]
 	if s.me.samaj == l.samaj:
 		why.append(["You're one of their own people", 18])
 	elif l.samaj in ["brahmins", "rajputs"] and s.me.samaj in ["outside", "weavers", "forest", "herders"]:
@@ -1655,7 +1655,7 @@ static func start_gear(hero: Dictionary) -> Dictionary:
 	return g
 
 
-## Older saves have no gear.
+## The warrior's garb: what you fight in. Older saves have no gear.
 func gear() -> Dictionary:
 	if not s.has("gear"):
 		s.gear = start_gear(s.me)
@@ -1663,19 +1663,97 @@ func gear() -> Dictionary:
 	return s.gear
 
 
+## The courtier's garb: what you talk in. It starts as your own coat and hat, if they'd let you in wearing them.
+func court() -> Dictionary:
+	if not s.has("court"):
+		var g := gear()
+		s.court = {coat = "jama", hat = g.hat if Gear.courtly("hat", g.hat) else "plain", weapon = "", hands = "", boots = "", jewel = "", jewel2 = ""}
+	return s.court
+
+
+## In towns and on the road you wear one or the other. At court, you always change.
+func in_armour() -> bool:
+	return s.get("garb", "court") == "war"
+
+
+func garb(name_: String) -> Dictionary:
+	return court() if name_ == "court" else gear()
+
+
+## Whose country is this, as far as clothes go?
+func here_style() -> String:
+	var at: String = s.at
+	if data.villages.has(at):
+		at = data.villages[at].city
+	return CRAFTS[at][0] if CRAFTS.has(at) else ""
+
+
+func charm_worn() -> Dictionary:
+	return Gear.total("charm", court(), here_style())
+
+
+func awe_worn() -> Dictionary:
+	return Gear.total("awe", gear())
+
+
+const CHARM_STEP := 4       ## this much charm in what you wear is worth a point of Charisma
+const CHARM_MOST := 6
+
+## Your Charisma, dressed for it.
+func charm() -> int:
+	return s.skill.charm + clampi(charm_worn().n / CHARM_STEP, 0, CHARM_MOST)
+
+
+## How much better your men fight behind somebody dressed like that: 0 to 0.08.
+func awe() -> float:
+	return clampf(awe_worn().n * 0.005, 0.0, 0.08)
+
+
+## Whose workshops a city has. The first is also how people there dress.
+const CRAFTS := {kabul = ["afghan", "turk"], lahore = ["turk", "afghan", "hindustani"], multan = ["afghan", "hindustani"], srinagar = ["turk", "hindustani"], delhi = ["turk", "hindustani", "rajput"], agra = ["turk", "hindustani", "rajput"],
+	patna = ["eastern", "hindustani"], rajmahal = ["eastern", "hindustani"], dhaka = ["eastern", "turk"], cuttack = ["eastern", "southern"], udaipur = ["rajput"], jodhpur = ["rajput"], amber = ["rajput", "turk"],
+	ahmedabad = ["hindustani", "rajput"], surat = ["hindustani", "firangi", "turk"], burhanpur = ["deccani", "turk"], aurangabad = ["turk", "deccani"], deogarh = ["forest", "hindustani"], rajgad = ["deccani", "rajput"], bijapur = ["deccani", "turk"],
+	golconda = ["deccani", "southern"], goa = ["firangi", "deccani"], srirangapatna = ["southern", "deccani"], madurai = ["southern"], calicut = ["southern", "firangi"], madras = ["firangi", "southern"], garhgaon = ["eastern", "forest"]}
+
+
 ## What a city's armourers have this week: big cities stock better things.
 func armoury(id: String) -> Array:
 	var c: Dictionary = data.cities[id]
 	var r := RandomNumberGenerator.new()
 	r.seed = hash(id) + int(s.day / 7.0) * 7919
+	var big := clampf(float(c.people) / 100.0, 0.0, 2.0)
 	var top := 90.0 + float(c.people) * 9.0
 	var out: Array = []
-	for slot in ["weapon", "shield", "coat", "hat", "horse"]:
+	for slot in ["weapon", "shield", "coat", "hat", "hands", "boots", "jewel", "horse"]:
 		for g in Gear.TABLES[slot]:
-			var p: int = Gear.TABLES[slot][g].price
-			if p > 0 and (p < 60 or (p < top * r.randf_range(0.5, 1.6) and r.randf() < 0.75)):
-				out.append([slot, g])
+			var d: Dictionary = Gear.TABLES[slot][g]
+			if d.price <= 0 or d.has("legend"):
+				r.randf()
+				continue
+			var local: bool = CRAFTS[id].any(func(k): return Gear.sold(d, k))
+			var luck := r.randf()
+			if not (local and luck < (0.9 if d.price < 60 else 0.72) or not local and luck < 0.05 + big * 0.06):
+				continue
+			if d.price >= 60 and d.price > top * r.randf_range(0.5, 1.6):
+				continue
+			out.append([slot, Gear.graded(slot, g, -0.25 + big * 0.5, r)])
+			if big > 0.6 and r.randf() < 0.22:      # and the good one, from under the counter
+				var better := Gear.graded(slot, g, 1.6, r)
+				if Gear.find(slot, better).rank > 0 and better != out[-1][1]:
+					out.append([slot, better])
+	var gone: Array = s.get("bought", {}).get("%s/%d" % [id, int(s.day / 7.0)], [])
+	out = out.filter(func(x): return not x[0] + "/" + x[1] in gone)
+	out.sort_custom(func(a, b): return Gear.find(a[0], a[1]).price < Gear.find(b[0], b[1]).price if a[0] == b[0] else a[0] < b[0])
 	return out
+
+
+## The fine ones and the worn ones are the only one of their kind.
+func bought(id: String, slot: String, g: String) -> void:
+	if ":" in g:
+		var k := "%s/%d" % [id, int(s.day / 7.0)]
+		if not s.get("bought", {}).has(k):
+			s.bought = {k: []}
+		s.bought[k].append(slot + "/" + g)
 
 
 func gear_price(slot: String, g: String, buying: bool) -> int:
@@ -1685,11 +1763,15 @@ func gear_price(slot: String, g: String, buying: bool) -> int:
 
 
 ## Puts a thing on. What you had there goes in the bag.
-func wear(slot: String, g: String) -> void:
-	var old: String = gear().get(slot, "")
-	if old != "" and Gear.find(slot, old).get("price", 0) > 0:
-		s.bag.append([("weapon" if slot == "side" else slot), old])
-	s.gear[slot] = g
+func wear(slot: String, g: String, garb_ := "war") -> void:
+	var set_ := garb(garb_)
+	var old: String = set_.get(slot, "")
+	if old != "" and Gear.find(slot, old).get("price", 0) > 0 and not (garb_ == "court" and old in FREE_COURT):
+		s.bag.append([{side = "weapon", jewel2 = "jewel"}.get(slot, slot), old])
+	set_[slot] = g
+
+
+const FREE_COURT := ["jama", "plain", "veil"]      ## what the courtier's garb is made up from when there's nothing better
 
 
 ## Was that in your past, or has it become true since? "hearts" is a weakness for a pretty face, whichever kind you like.
@@ -1718,12 +1800,12 @@ func loot(foes: Array) -> Array:
 	pick.shuffle()
 	for d in pick.slice(0, 3 + int(s.skill.scout / 3.0)):
 		var g: Dictionary = d.get("gear", {})
-		var slots := ["weapon", "shield", "coat", "hat", "horse"].filter(func(k): return g.get(k, "") != "" and Gear.find(k, g[k]).get("price", 0) >= 25)
+		var slots := ["weapon", "shield", "coat", "hat", "hands", "boots", "horse"].filter(func(k): return g.get(k, "") != "" and Gear.find(k, g[k]).get("price", 0) >= 25 and not Gear.find(k, g[k]).has("legend"))
 		if slots.is_empty() or rng.randf() > 0.6:
 			continue
 		slots.sort_custom(func(a, b): return Gear.find(a, g[a]).price > Gear.find(b, g[b]).price)
 		var k: String = slots[0] if rng.randf() < 0.35 else slots[rng.randi() % slots.size()]
-		out.append([k, g[k]])
+		out.append([k, Gear.graded(k, g[k], -0.7 + float(d.get("skill", 0.3)) * 1.3 + (0.8 if d.get("chief", false) else 0.0), rng)])
 	return out
 
 
@@ -1736,9 +1818,10 @@ func my_line(cap_ := 60) -> Array:
 	for i in s.troops.size():
 		var t: Dictionary = s.troops[i]
 		for n in t.n - t.hurt:
-			if out.size() >= cap_:
-				return out
-			out.append(soldier(t.c, t.t, i))
+			if out.size() < cap_:
+				out.append(soldier(t.c, t.t, i))
+	for d in out:
+		d.skill = minf(d.skill + awe(), 0.97)
 	return out
 
 

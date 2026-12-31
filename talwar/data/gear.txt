@@ -1,0 +1,161 @@
+# Everything you can carry, wear and ride. Lines starting with @ say which kind follows.
+# made in: the peoples whose cities sell it (turk afghan rajput hindustani deccani southern eastern forest firangi), or * for everywhere.
+# traits: charm (at court), awe (on the field), two (both hands), pole (long shaft), punch (held across the fist), blunt, breaks (shields), bow, arrows,
+#   draw (quicker bow), pace (quicker feet), court (may be worn at court), legend (never sold), and for looks: dye, dye2, print, wear, look
+@weapon id|name|model|left right over thrust|reach|slow|through|price|traits|made in|text
+stick|Lathi|lathi|15 15 19 12|0.95|1.0|0.35|4|blunt|*|A bamboo stick. Every village has forty.
+talwar|Talwar|talwar|27 27 33 25|0.87|1.0|0|60||*|The curved sabre of Hindustan. Good at everything.
+shamshir|Shamshir|shamshir|32 32 32 14|0.93|0.95|0|260|court, charm 1|turk afghan deccani|Persian steel, curved like a new moon. It cuts beautifully and stabs badly.
+khanda|Khanda|khanda|29 29 38 30|0.94|1.10|0.12|190||rajput southern hindustani|The straight, heavy Rajput sword. It asks more of your arm, and more of his.
+damascus|Wootz talwar|talwar|35 35 41 31|0.89|0.94|0.08|900|look wootz, awe 1, court, charm 1|deccani southern turk|Watered steel from the Deccan. There's a verse on the blade, and it's about you.
+axe|Tabar|axe|33 33 42 12|0.70|1.14|0.22|80|breaks 2.6|*|A saddle axe. Shields don't like it.
+mace|Gurz|mace|25 25 33 12|0.68|1.06|0.72|110|blunt, breaks 1.4|turk rajput hindustani deccani|An iron flower on a stick. Mail doesn't help much.
+spear|Neza|spear|13 13 24 34|1.36|1.08|0.15|35|pole, long|*|Long, cheap and patient. Thrust with it, on foot or from the saddle.
+bow|Bow|bow|30 30 30 30|0.6|1.0|0.10|90|bow, arrows 24|*|A horn bow. Hold to draw, let go to loose.
+turkbow|Turki bow|bow|40 40 40 40|0.6|0.85|0.18|420|bow, arrows 30|turk afghan|Horn, sinew and two years of somebody's life. It'll go through a door.
+chhura|Chhura|knife|18 18 22 25|0.42|0.80|0.05|12|court|*|A knife. It peels fruit, mostly.
+katar|Katar|katar|20 20 26 41|0.45|0.84|0.46|95|punch, court|rajput hindustani deccani southern|You hold it like a promise and use it like a fist. Rajputs have killed tigers with one, and never stop mentioning it.
+peshkabz|Pesh-kabz|pesh|16 16 27 36|0.44|0.82|0.55|120|court|afghan turk|An Afghan dagger with a spine like a needle. It was made to find the holes in mail.
+khanjar|Jade khanjar|khanjar|21 21 24 29|0.43|0.80|0.10|380|court, charm 2|turk hindustani deccani|The handle's a jade horse with ruby eyes. The other end still works.
+khukuri|Khukuri|kukri|31 31 38 14|0.50|0.88|0.10|70||eastern hindustani|From the hills above Patna. It bends the wrong way, and that's the right way.
+sosun|Sosun pata|sosun|34 34 36 21|0.84|1.0|0.06|210||rajput deccani|The lily leaf. It leans forward, as if it can't wait.
+tegha|Tegha|tegha|37 37 45 10|0.88|1.20|0.18|240|awe 1, breaks 1.5|rajput hindustani|As broad as a hand and as heavy as a grudge.
+pata|Pata|pata|30 30 34 39|1.05|1.05|0.16|310|awe 1|deccani|A sword that starts at the elbow. Your whole arm is the handle. Maratha riders swear by it, and at it.
+firangi|Firangi sword|firangi|28 28 34 34|0.98|1.0|0.10|280||deccani firangi rajput|A blade from Toledo with a grip from Pune. The best of both, and it knows.
+rapier|Rapier|rapier|17 17 18 38|1.10|0.90|0.24|340|court, charm 1|firangi|All point. The Portuguese stand sideways to use it, like men in a narrow passage.
+dhup|Dhup|dhup|28 28 36 32|1.0|1.05|0.10|230||deccani southern|The long straight sword of the Deccan. Officers carry it upright, so that you can see them coming.
+hengdang|Hengdang|hengdang|36 36 46 27|1.12|1.14|0.14|360|two, awe 1|eastern|An Ahom sword with a handle as long as your forearm. Both hands, please.
+zaghnal|Zaghnal|zaghnal|24 24 44 10|0.64|1.10|0.66|140|breaks 1.6|rajput deccani hindustani|A crow's beak on a stick. It opens helmets the way that crows open snails.
+bhuj|Bhuj|bhuj|30 30 38 30|0.66|0.98|0.20|170|court|rajput hindustani|A knife that wanted to be an axe. There's an elephant on the neck, and a smaller knife in the handle.
+tabarzin|Two-handed tabar|greataxe|42 42 56 14|1.05|1.30|0.30|260|two, breaks 3.4, awe 1|turk afghan hindustani|For arguments that have gone on long enough.
+shashpar|Shashpar|shashpar|28 28 37 14|0.72|1.08|0.82|330|blunt, breaks 1.5, court, awe 1|turk hindustani deccani|Six blades round a gilded shaft. Generals point at things with it.
+ballam|Ballam|ballam|18 18 28 36|1.08|0.98|0.18|45|pole, long|deccani southern forest hindustani|A short, broad spear for tigers and tax collectors.
+sang|Sang|sang|24 24 34 40|1.30|1.16|0.42|290|pole, long|rajput deccani forest|A spear that's steel from end to end. Nobody has ever cut the head off one.
+bhala|Bhala|bhala|12 12 22 44|1.72|1.22|0.20|85|pole, long|rajput deccani turk|A rider's lance. On foot it's mostly a way to find out how low doorways are.
+trishul|Trishul|trishul|22 22 30 38|1.26|1.12|0.20|130|pole, long, awe 1|southern hindustani eastern|Three points. Hold it kindly in a temple, and firmly everywhere else.
+gandasa|Gandasa|gandasa|38 38 48 12|1.34|1.26|0.16|60|pole, two, breaks 2.0|hindustani|A blade for chopping fodder, on a stick for chopping neighbours. Punjab has strong feelings about boundaries.
+kora|Kora|kora|33 33 44 8|0.72|1.08|0.14|120||eastern|It widens to a flourish at the tip, with an eye engraved on it to see where it's going.
+aruval|Aruval|aruval|34 34 38 9|0.62|0.98|0.08|40||southern|A billhook. By day it opens coconuts.
+dao|Dao|dao|31 31 40 16|0.66|1.0|0.12|38||eastern|Square at the end and sharp down one side. It builds houses and settles things.
+ankus|Ankus|ankus|18 18 30 27|0.62|1.0|0.40|65|awe 1|southern eastern hindustani|An elephant goad. If it can change an elephant's mind, it can change his.
+bhilbow|Bhil bow|bamboobow|26 26 26 26|0.6|0.80|0.05|40|bow, arrows 34|forest rajput deccani|Split bamboo with a string of bamboo too. Light, quick, and never out of arrows.
+steelbow|Kaman-i-fulad|steelbow|46 46 46 46|0.6|1.12|0.26|640|bow, arrows 22, awe 1|rajput turk hindustani|A steel bow for the rains, when horn goes soft. It takes a strong back and a short memory.
+raktapaan|Raktapaan|khanda|36 36 48 36|0.97|1.02|0.24|4200|legend, awe 4, look wootz|rajput|The khanda of the last man at the last gate of Chittor. It's been cleaned every day for ninety years, and it isn't clean.
+tulja|Tulja|firangi|36 36 41 42|1.0|0.90|0.18|5200|legend, awe 5, charm 1|deccani|Shivaji named it for the goddess. He says that it was her idea.
+firdaus|Firdaus|shamshir|43 43 42 20|0.95|0.86|0.14|4800|legend, awe 2, charm 3, court, look wootz|deccani|The last blade of the last smith of Nirmal who knew how. The water in the steel moves if you look away.
+goarapier|The Viceroy's rapier|rapier|23 23 24 50|1.14|0.82|0.38|3900|legend, charm 2, awe 1, court|firangi|It came out with Albuquerque and has outlived eleven owners. All of them were excellent swordsmen.
+sukaphaa|Sukaphaa's hengdang|hengdang|46 46 58 36|1.16|1.04|0.22|4600|legend, two, awe 4, look wootz|eastern|The Ahoms walked over the mountains behind this sword four hundred years ago. They say that it still knows the way back.
+prithvibow|Prithviraj's bow|steelbow|56 56 56 56|0.6|0.92|0.36|4400|legend, bow, arrows 30, awe 3|rajput|He hit a man he couldn't see, by the sound of his voice. Speak softly near it.
+durgavati|The Rani's sang|sang|32 32 42 52|1.40|1.02|0.50|4100|legend, pole, long, awe 4|forest|Rani Durgavati of Garha held a pass with it, on an elephant, with two arrows in her.
+vajra|Vajra|mace|38 38 50 20|0.74|0.98|0.88|3800|legend, blunt, breaks 2.4, awe 3|southern eastern|The wrestlers of Puri use it for exercise. It takes two of them to put it away.
+@shield id|name|model|health|arc|weight|price|traits|made in|text
+small|Buckler|small|70|1.0|0.02|30||*|A steel plate the size of a plate.
+hide|Hide dhal|hide|130|1.25|0.03|55||*|Buffalo hide and four brass bosses.
+dyed|Lacquered dhal|dyed|170|1.35|0.05|140||*|Large, light, and in your own colours.
+steel|Steel dhal|steel|270|1.25|0.06|380|awe 1|turk rajput hindustani deccani|Heavy. It'll outlive you, which isn't the idea.
+rhino|Rhinoceros dhal|rhino|230|1.35|0.04|460|awe 1|rajput eastern hindustani|Boiled, scraped and polished until you can see lamplight through it. The rhinoceros wanted to keep it.
+cane|Cane shield|cane|115|1.35|0.01|28||eastern forest|Basketwork, wound as tight as a drum. Arrows stick in it, and you get to keep them.
+madu|Madu|madu|85|1.05|0.01|75|awe 1|deccani forest rajput|Two antelope horns and a small steel plate. Holy men carry it, since they aren't allowed swords.
+naga|Naga long shield|naga|190|1.55|0.07|110|awe 1|eastern|As tall as a boy, with goat hair down both sides. You can sleep behind it.
+target|Firangi target|target|210|1.20|0.06|260||firangi deccani|Steel, with a saint on the front. He's had a hard life.
+ambar|Malik Ambar's dhal|steel|480|1.45|0.03|4300|legend, awe 3, charm 1, look wootz|deccani|He came to the Deccan as a slave and stopped four emperors. There are forty dents in it, and he'd have known them all by name.
+@coat id|name|man|woman|armour|weight|price|traits|made in|text
+kurta|Kurta|m_kurta|f_jama|0|0|3||*|Cotton. It stops the sun.
+jama|Jama|m_jama|f_jama|0.05|0|25|print 0.9, charm 1|*|A good robe, tied at the side. People take you seriously in it.
+padded|Quilted chilta|m_padded|f_padded|0.18|0.03|90|print -1|*|A coat with a mattress inside. Hot in May. Everything's hot in May.
+mail|Mail zirah|m_mail|f_mail|0.34|0.08|420|awe 1|*|Ten thousand rings, each one closed by hand.
+plate|Char-aina|m_plate|f_plate|0.48|0.12|1250|awe 2, print 0.9|turk rajput hindustani deccani|Mail with four mirrors of steel strapped over it.
+leather|Leather jerkin|m_padded|f_padded|0.14|0.02|45|print -5, dye 5a3a22|forest southern afghan firangi|It creaks. You'll get used to it. They'll hear you coming.
+peti|Peti|m_padded|f_padded|0.22|0.03|130|print -1, dye d8c8a4|southern deccani|A corset of quilted cotton from Mysore, wound so thick that a sword gets tired.
+buff|Buff coat|m_padded|f_padded|0.24|0.05|220|print -5, dye b08a50|firangi|Ox hide from Antwerp. It turned swords at Lützen, and it's turning heads here.
+kesariya|Kesariya|m_jama|f_jama|0.08|0|160|awe 3, dye e08a1a, dye2 b8301a, print 0.9|rajput|The saffron robe that Rajputs put on when they aren't planning to come home. Your men will notice.
+brigandine|Coat of a thousand nails|m_padded|f_padded|0.38|0.08|780|print -2, dye 6a1420, awe 2, court|turk rajput hindustani deccani|Red velvet, gold nails, and steel where nobody sees it. It's the only armour you can wear to supper.
+jaushan|Jaushan|m_padded|f_padded|0.43|0.10|980|print -3, awe 2|turk afghan hindustani|Small steel plates laced in rows, like a very serious fish.
+tigercoat|Tiger-skin coat|m_padded|f_padded|0.20|0.03|520|print -4, dye c87a28, awe 3|forest southern eastern|There was a disagreement, and you're wearing it.
+muslin|Muslin jama|m_jama|f_jama|0.02|0|240|charm 3, dye f0ece0, dye2 d8c890, print 0.9|eastern hindustani turk|Dhaka cloth called running water. Seven layers, and your mother would still ask what you're wearing.
+kimkhwab|Kimkhwab jama|m_jama|f_jama|0.06|0|620|charm 4, dye 6a1a3a, dye2 c89a30, print 2|turk hindustani rajput|Gold thread woven into silk. The name means "a little dream", and so does the bill.
+choga|Kashmir choga|m_jama|f_jama|0.08|0.01|480|charm 3, dye 2a4a5a, dye2 c8b080, print 2, wear fur|turk afghan|A long coat with a fur collar, from people who know what cold is.
+angarkha|Angarkha|m_jama|f_jama|0.03|0|110|charm 2, dye d8b090, dye2 a02838, print 0.9|rajput hindustani|Cut in a curve across the chest. It's meant to look as though you dressed in a hurry, and it takes an hour.
+paithani|Paithani silk|m_jama|f_sari|0.03|0|420|charm 4, dye 2a6a4a, dye2 c89030, print 2|deccani|Peacocks along the edge, in gold. A weaver in Paithan went half blind over it, and he'd like you to stand straight.
+kanchi|Kanchi silk|m_dhoti|f_sari|0.02|0|380|charm 4, dye 8a1a2a, dye2 d09a28, print 2|southern|From Kanchi, where they weave the border first and argue about it afterwards.
+mundu|Mundu|m_dhoti|f_sari|0|0|18|charm 1, dye f0e8d0, dye2 c89a30|southern|White cotton with a gold edge. In Malabar a king wears the same thing as his cook, and knots it better.
+lehenga|Bandhani|m_jama|f_ghagra|0.03|0|300|charm 3, dye b8263a, dye2 d8a020, print 0.9|rajput hindustani|Ten thousand knots, tied by fingernail and dyed one colour at a time.
+muga|Muga silk|m_dhoti|f_sari|0.02|0|360|charm 4, dye c8963a, dye2 8a2a1a, print 2|eastern|Gold without any dye in it. Assam's worms do that by themselves, and they don't take orders.
+doublet|Velvet doublet|m_jama|f_ghagra|0.06|0.01|330|charm 2, dye 1a1a28, dye2 b8a070, print 3|firangi|Black velvet, in Goa, in June. You have to admire the commitment.
+sufi|Patched robe|m_kurta|f_jama|0|0|30|charm 2, dye 6a7a4a, dye2 8a6a3a|turk hindustani deccani afghan|A dervish's robe. Kings stand up for it, now and then, and it cost thirty rupees.
+khilat|Khilat|m_jama|f_jama|0.08|0|1400|charm 5, dye 7a1a1a, dye2 e0b040, print 2, wear fur|turk|A robe of honour from an emperor's own wardrobe. Somebody sold it. Best not to ask who.
+sangamail|Rana Sanga's mail|m_plate|f_plate|0.56|0.06|5400|legend, awe 5|rajput|He had eighty wounds, one eye, one arm and a limp, and this is what he was wearing. The rest of him was worse.
+baburcoat|Babur's garden coat|m_jama|f_jama|0.10|0|4700|legend, charm 7, wear fur, dye 3a5a3a, dye2 d8b060, print 2|afghan turk|The first Mughal wore it to plant melons in Kabul, and wept over them. There's still earth in the hem.
+rupmati|The Mandu robe|m_jama|f_ghagra|0.04|0|4500|legend, charm 7, dye c8a0b8, dye2 d8b050, print 2|hindustani rajput|Baz Bahadur and Rupmati sang to each other in it, turn about, until Akbar's army came. It smells of rain.
+@hat id|name|model|armour|price|traits|made in|text
+none|Bare head||0|0|||Nothing. People will ask if you're unwell.
+plain|Turban|plain|0.12|6||*|Nine yards of cotton. It has turned a blade before.
+cap|Cap|cap|0.03|5||*|Embroidered.
+mughal|Court turban|mughal|0.14|60|charm 1|turk hindustani deccani|With a jewel in front, so they know whom to bow to.
+rajput|Rajput safa|rajput|0.16|30|charm 1|rajput hindustani|The bigger the turban, the older the grudge.
+afghan|Lungi and kulah|afghan|0.15|25||afghan turk|Wound round a cap, with a tail down the back.
+deccan|Deccani pagri|deccan|0.14|25||deccani southern|Tilted. It's supposed to be.
+veil|Dupatta|veil|0.02|12||*|Thin cotton with a gold edge.
+hat|Firangi hat|hat|0.08|40||firangi deccani|Wide felt, one feather, no shade for the neck.
+helmet|Khud|helmet|0.46|340|awe 1|*|A steel helmet with a mail curtain.
+coif|Mail hood|coif|0.34|180||turk afghan hindustani deccani|Mail from brow to shoulder. It pulls your hair, and you'll be glad of it.
+zhelmet|Turbaned khud|turbanhelm|0.42|290|awe 1|rajput hindustani turk|A steel cap with a turban round it. Cool from the outside.
+morion|Morion|morion|0.40|270||firangi|It looks like a boat, and most of its owners came in one.
+plumed|Plumed khud|plumed|0.50|820|awe 3|turk rajput hindustani|Two egret feathers and a spike, so that your men can find you. So can everybody else's.
+padcap|Quilted cap|padcap|0.22|40||southern deccani forest|A quilted cap with flaps. You look like a teapot, and you'll live.
+kalgi|Turban with a kalgi|kalgi|0.12|360|charm 3|turk hindustani rajput|A black heron's plume in a jewelled clip. Only the right people may wear one. Walk as if you're the right people.
+pearls|Pearl turban|pearlturban|0.12|520|charm 4|deccani hindustani southern turk|Eleven strings of Korkai pearls, and a headache by evening.
+peshwai|Puneri pagri|peshwai|0.10|70|charm 2|deccani|Flat, red and folded like an argument. Clerks in Pune can tell your village from the pleats.
+karakul|Karakul cap|karakul|0.08|90|charm 2|afghan turk|Lambskin, tight as handwriting. From Bukhara by way of somebody's uncle.
+jaapi|Jaapi|jaapi|0.06|55|charm 2|eastern|A sun hat as wide as a doorway, with red cloth and mica on it. In Assam it's an honour to be given one, and a job to carry it.
+odhni|Gold-edged odhni|veil|0.02|190|charm 3, dye2 b8860b|rajput hindustani turk deccani|There's more gold than cloth. It has its own opinion on where it should sit.
+diadem|Jhoomar and diadem|diadem|0.02|680|charm 4|hindustani turk rajput southern|A band of gold leaves that shiver when you turn your head. Turn it slowly.
+mukut|Mukut|mukut|0.08|1900|charm 5, awe 1|southern eastern rajput|A crown, near enough. A goldsmith had it in the back, under a cloth, and he looked both ways first.
+timurhelm|Timur's helm|plumed|0.60|4900|legend, awe 6|afghan turk|It came down from Samarkand in Babur's baggage. There's a line of Persian on the brow: "The world is not worth two sovereigns."
+@hands id|name|model|armour|price|traits|made in|text
+bracer|Archer's bracer|bracer|0.02|30|draw 0.10|*|Leather on the bow arm. The string's quicker, and the skin stays on.
+dastana|Dastana|dastana|0.05|150||turk rajput hindustani deccani|Steel from the wrist to the elbow.
+mailglove|Mail mittens|mailglove|0.06|190||*|Rings on the outside and quilting on the inside. You can't pick your nose, which is another point in their favour.
+giltarm|Gilded dastana|giltarm|0.06|620|awe 1, charm 1, court|turk rajput hindustani|A verse in gold from the elbow to the wrist. He'll have time to read one word of it.
+kidglove|Kid gloves|kidglove|0|70|charm 1, court|firangi|From Lisbon. You take them off slowly while you're thinking of an answer.
+zihgir|Jade thumb ring|thumbring|0|260|draw 0.16, charm 1, court|turk afghan hindustani|Turks draw the string with the thumb, and emperors carve their own rings. Shah Jahan did.
+bangles|Gold kangan|kangan|0|210|charm 2, court|*|They announce you two rooms early.
+@boots id|name|model|armour|price|traits|made in|text
+sandals|Kolhapuri sandals|sandals|0|8|pace 0.02|deccani southern forest|One strap and a loop for the toe. They get better with rain, unlike everything else.
+ridingboots|Riding boots|boots|0.03|60|pace 0.02|turk afghan firangi hindustani|Tall, soft and greased. They've been to Kabul more often than you have.
+juttis|Embroidered juttis|jutti|0|45|charm 1, court|*|There's no left and no right. After a week your feet decide.
+mojari|Pearl mojari|mojari|0|280|charm 2, court|rajput hindustani turk deccani|Curled toes and seed pearls. Not for running, and people who wear them don't.
+greaves|Steel greaves|greaves|0.06|240||turk rajput hindustani|Steel down the shin, where low swords go.
+mailboots|Mail boots|mailboots|0.07|380|awe 1|turk hindustani deccani|Mail to the knee. You'll sound like money being counted.
+paduka|Silver paduka|paduka|0|150|charm 2, court|southern eastern deccani|One peg between the toes. A saint's shoe, in a rich man's metal.
+nayakshoes|The Nayak's dancing shoes|dancer|0.02|3600|legend, charm 4, pace 0.09, court|southern|Tirumala Nayak's best dancer left them on the palace steps and walked out barefoot into the rain. Nobody has moved as well since.
+@jewel id|name|model|price|traits|made in|text
+taviz|Silver taviz|taviz|15|health 6|*|A verse in a silver box, on a black thread. Everybody's grandmother swears by it.
+rudraksha|Rudraksha beads|rudraksha|25|charm 1, health 4|hindustani southern eastern deccani|A hundred and eight berries. It's hard to lose your temper while you're counting.
+crucifix|Gold crucifix|crucifix|140|charm 1|firangi|From Goa, with a hollow in the back where something used to be.
+mala|Pearl mala|mala|320|charm 2|southern deccani firangi hindustani|Three strings, from divers who can hold a breath longer than most men can hold a thought.
+tigerclaw|Tiger-claw pendant|tigerclaw|180|awe 2|forest deccani rajput southern eastern|Two claws set in gold. Boys get one so that they'll be brave. Men wear one to say that it worked.
+turquoise|Turquoise string|turquoise|110|charm 1, awe 1|afghan turk|It turns pale when you're in danger, they say. It's always been rather pale.
+emerald|Carved emerald|emerald|1500|charm 4|turk deccani firangi|From the far side of the world, by way of Goa, with a prayer cut into it in Agra.
+kundan|Kundan collar|kundan|900|charm 3|rajput hindustani turk|Uncut diamonds in pure gold, with birds enamelled on the back, where only you will know.
+sarpech|Sarpech|sarpech|760|charm 3|turk rajput hindustani deccani|A jewel for the front of a turban. It says that somebody important once liked you.
+signet|Signet ring|ring|240|charm 2|*|Your name in reverse. It's surprising how many doors that opens.
+nath|Pearl nath|nath|130|charm 2|deccani hindustani rajput southern|A nose ring the size of a bangle. Half of flirting is moving it aside to drink.
+spinel|Badakhshan spinel|pendant|1100|charm 3, awe 1|afghan turk|Red as a pomegranate seed and as big as a date. Everybody will call it a ruby. Let them.
+tansenring|Tansen's ring|ring|3200|legend, charm 5|hindustani turk|He sang the lamps alight, and Akbar took this off his own hand. Hum near it and it hums back.
+nurpearls|Nur Jahan's pearls|mala|4400|legend, charm 6|turk hindustani|She ran an empire from behind a curtain with these round her neck. They're still warm.
+timurruby|The Timur ruby|pendant|6500|legend, charm 4, awe 4|turk|Six emperors have had their names cut into it. There's room for one more, if you write small.
+kohinoor|Koh-i-Noor|diamond|9000|legend, charm 8, awe 3|turk|The Mountain of Light. They say that it's bad luck for any man who wears it. They say it quietly, and from further back each time.
+@horse id|name|health|top|turn|price|colour|traits|made in|text
+tattu|Tattu pony|90|7.0|1.0|70|8a6a48||*|Small, sturdy and full of opinions.
+marwari|Marwari|130|9.2|1.12|420|5a3a26||rajput hindustani|Ears that curl in to touch each other. Won't leave a wounded rider.
+turki|Turki|160|8.8|0.95|650|3a2a20||turk afghan hindustani|Came over the Khyber with a caravan, and hasn't forgiven it.
+arabi|Arab|135|10.4|1.08|1600|b8b0a4|charm 1|firangi southern deccani turk|Off the boat at Surat. It cost more than the boatman's house.
+bhimthadi|Bhimthadi|115|9.0|1.20|260|7a5230||deccani|A Deccan pony. It lives on thorns and climbs like a goat, and it has made a great many slow armies look foolish.
+kathiawari|Kathiawari|125|9.6|1.14|480|a87848||rajput deccani|From Gujarat, with ears like a pair of question marks.
+tangun|Tangun|120|7.6|1.10|180|c8b898||eastern|A hill pony from above the clouds. It looks at drops with interest.
+kabuli|Kabuli|150|9.0|1.0|540|6a4a34||afghan turk|Broad, calm, and brought up on melons.
+manipuri|Manipuri|105|8.8|1.28|300|4a342a||eastern|They play a game on it, with sticks and a ball. It'll turn before you've thought of turning.
+iraqi|Iraqi|155|10.0|1.02|1300|2a2220|awe 1|turk deccani|Black as a well and very sure of itself.
+bharthari|Lakhi grey|170|9.6|0.96|1150|a8a8a8|awe 1|hindustani turk|From the great fair in the Lakhi jungle. It carries a man in mail as if he were news.
+chetak|Child of Chetak|185|11.2|1.20|5800|8a94a4|legend, awe 4, charm 1|rajput|Blue-grey, like the horse that carried Rana Pratap out of Haldighati on three legs. It knows, and it expects you to be worth it.

@@ -495,8 +495,10 @@ func _city_menu(id: String) -> void:
 		_act(box, "Walk the streets", _walk_in.bind(id), "Go in on foot. Everything below is also somewhere in the city")
 	var h := _flow(box)
 	_act(h, "Market", _market.bind(id))
-	_act(h, "Armourers and horse dealers", _armoury.bind(id, "weapon"), "Weapons, shields, armour and horses")
+	_act(h, "Armourers, tailors, jewellers and horse dealers", _armoury.bind(id, "weapon"), "Weapons, armour, court clothes, jewels and horses")
 	_act(h, "Hire soldiers", _hire.bind(id))
+	for l in Legends.here(w, id):
+		_act(box, "Ask about %s" % Legends.item(l).name, func(): Legends.visit(self, l)).add_theme_color_override("font_color", Color(Gear.RANK_COLOURS[9]))
 	_act(h, "Sarai: who's in town?", _people.bind(id))
 	_act(h, "Court", _court.bind(id))
 	_act(h, "Rest until morning", func():
@@ -618,6 +620,7 @@ func _people(id: String) -> void:
 			_person_row(v, c, "%s, %d. %s." % [c.name, int(c.age), c.job], companion.bind(cid, id))
 	if none:
 		_note(v, "Nobody you'd want to share a tent with. Other cities have other people.")
+	_act(box, "Buy the storyteller a drink (12 rupees)", func(): Legends.ask(self, id, _people.bind(id)), "He knows about things that aren't for sale" if Legends.may_ask(w) else "One a night. He has to walk home", Legends.may_ask(w))
 	_act(box, "Back", _city_home.bind(id))
 
 
@@ -1026,7 +1029,7 @@ func village_menu(id: String) -> void:
 		_act(box, "Help them", _trouble.bind(id))
 	var cul := "forest" if v.samaj == "forest" else w.realm_culture(realm)
 	var cost := w.cost_of(cul, 0)
-	var n: int = maxi(0, st.men + (2 if w.good("jats") else (-2 if w.bitter("jats") else 0)))
+	var n: int = maxi(0, st.men + (2 if w.good("jats") else (-2 if w.bitter("jats") else 0)) + (clampi(w.awe_worn().n / 3, 0, 4) if w.in_armour() and st.men > 0 else 0))
 	_act(box, "Take on young men: %d willing, %d rupees each" % [n, cost], func():
 		var take := mini(mini(n, w.s.money / cost), w.max_men() - w.men())
 		w.add_men(cul, 0, take)
@@ -1246,13 +1249,27 @@ func _battle(foes: Array, place: String, title: String, alone := false) -> void:
 	app.fight(spec, _settle)
 
 
-func _my_gear(armed := false) -> Dictionary:
+## What you have on: which is "war" or "court".
+func _dressed(which: String) -> Dictionary:
 	var g: Dictionary = w.gear().duplicate()
+	if which == "court":
+		for k in ["side", "shield"]:
+			g[k] = ""
+		g.merge(w.court(), true)
 	g.head = w.s.me.get("head", "f1" if w.s.me.sex == "f" else "m1")
 	g.own = w.s.me.get("own", {})
+	return g
+
+
+func _my_gear(armed := false) -> Dictionary:
+	var g := _dressed("war" if armed or w.in_armour() else "court")
 	if w.s.me.get("bare", false) and not armed:      # in company; it goes back on for a fight
 		g.hat = "none"
 	return g
+
+
+func _my_colour() -> String:
+	return "c8262c" if w.my_realm() == "" else w.realm_colour(w.my_realm()).to_html(false)
 
 
 ## You, as you look today: your own face in whatever you're wearing, or the painting you picked.
@@ -1260,7 +1277,7 @@ func _my_face(wide := 230.0) -> Control:
 	var me: Dictionary = w.s.me
 	if me.get("own", {}).is_empty():
 		return _face({name = me.name, pic = me.face, sex = me.sex}, wide)
-	return Studio.new().setup(Gear.look_of(_my_gear(), me.sex, "c8262c" if w.my_realm() == "" else w.realm_colour(w.my_realm()).to_html(false), 0.3), wide)
+	return Studio.new().setup(Gear.look_of(_my_gear(), me.sex, _my_colour(), 0.3), wide)
 
 
 func _foe_colour() -> Color:
@@ -1289,7 +1306,7 @@ func _settle(r: Dictionary) -> void:
 		var found: Array = w.loot(f.get("foes", [])) if f.why != "burn" else []
 		if not found.is_empty():
 			w.s.bag.append_array(found)
-			lines.append("From the field: %s. It's in your bag." % ", ".join(found.map(func(x): return Gear.find(x[0], x[1]).name.to_lower())))
+			lines.append("From the field: %s. It's in your bag." % ", ".join(found.map(func(x): return Gear.find(x[0], x[1]).name)))
 		match f.why:
 			"party":
 				var p := w.party(f.party)
@@ -1324,10 +1341,13 @@ func _settle(r: Dictionary) -> void:
 				w.s.get_or_add("duels", []).append(f.realm)
 				next = CrownPages.throne.bind(self, f.realm)
 				lines.append("There's a silence, and then the whole city's shouting. You're not sure what. You think it's your name.")
+			"legend":
+				next = Legends.won.bind(self, f.legend, f.way)
 			"ambush": lines.append("You're over the wall before the drums start.")
 	else:
 		app.sound("bad")
 		match f.why:
+			"legend": Legends.state(w, f.legend).rest = w.s.day + Legends.WAIT
 			"party":
 				var p := w.party(f.party)
 				p.men = maxi(3, r.get("left", int(p.men * 0.6)))
@@ -1340,9 +1360,9 @@ func _settle(r: Dictionary) -> void:
 			lines.append("You got away with what could run.")
 			w.s.morale = maxf(0, w.s.morale - 5)
 		else:
-			if f.why in ["duel", "task"] and f.men == 1:
+			if f.why in ["duel", "task", "legend"] and f.men == 1:
 				w.s.hp = 25.0
-				next = close if f.why == "task" else CrownPages.throne.bind(self, f.realm)
+				next = close if f.why == "task" else (_city_home.bind(Legends.all[f.legend].city) if f.why == "legend" else CrownPages.throne.bind(self, f.realm))
 				lines.append("He helps you up himself. \"Come back when that's healed,\" he says. He means it kindly, and that's worse.")
 			else:
 				w.robbed()
@@ -1666,7 +1686,7 @@ func _you() -> void:
 	row.add_child(a)
 	a.add_child(Kit.title("Skills", 20))
 	_note(a, "Level %d. Points to spend: %d. Next level at %d, you have %d." % [w.s.level, w.s.points, int(60.0 * w.s.level * w.s.level), int(w.s.xp)])
-	for k in [["sword", "Sword", "You hit harder"], ["command", "Command", "8 more men, and one more companion"], ["trade", "Trade", "Better prices"], ["talk", "Talk", "Bargains, bribes and quarrels go your way"], ["charm", "Charisma", "People warm to you faster, families say yes, two more men follow you"], ["scout", "Scouting", "Ride faster, see further, get away"]]:
+	for k in [["sword", "Sword", "You hit harder"], ["command", "Command", "8 more men, and one more companion"], ["trade", "Trade", "Better prices"], ["talk", "Talk", "Bargains, bribes and quarrels go your way"], ["charm", "Charisma", "People warm to you faster, families say yes, two more men follow you. Your courtier's garb adds %d" % (w.charm() - w.s.skill.charm)], ["scout", "Scouting", "Ride faster, see further, get away"]]:
 		var r := Kit.row(8)
 		a.add_child(r)
 		var l := Kit.label("%s %d" % [k[1], w.s.skill[k[0]]], 15)
@@ -1737,55 +1757,123 @@ func _remark(id: String, moment: String, back: Callable) -> bool:
 
 # --- Gear ----------------------------------------------------------------------
 
-const GROUPS := [["weapon", "Weapons"], ["shield", "Shields"], ["coat", "Coats and armour"], ["hat", "Headgear"], ["horse", "Horses"]]
+const GROUPS := [["weapon", "Weapons"], ["shield", "Shields"], ["coat", "Coats and armour"], ["hat", "Headgear"], ["hands", "Hands"], ["boots", "Shoes"], ["jewel", "Jewels"], ["horse", "Horses"]]
+const GARBS := {war = "Warrior", court = "Courtier"}
+var garb_for := "war"        ## which garb you're shopping for: war, court, or "" for the bag
 
 func _facts(slot: String, g: String) -> String:
 	var d := Gear.find(slot, g)
+	var out: Array = []
 	match slot:
 		"weapon", "side":
 			if d.has("bow"):
-				return "Damage %d, %d arrows" % [d.hurt[0], d.arrows]
-			var best: int = d.hurt.max()
-			return "Damage %d, %s, %s%s" % [best, "short" if d.reach < 0.75 else ("very long" if d.reach > 1.2 else "normal reach"), "fast" if d.slow < 0.97 else ("slow" if d.slow > 1.07 else "normal speed"), ", beats armour" if d.through > 0.5 else (", breaks shields" if d.get("breaks", 1.0) > 2.0 else "")]
-		"shield": return "Takes %d before it breaks" % d.hp
-		"coat", "hat": return "Stops %d%% of a blow%s" % [int(d.armour * 100), ", heavy" if d.get("weight", 0.0) > 0.07 else ""]
-		"horse": return "%d km an hour, health %d" % [int(d.top * 3.6), d.hp]
-	return ""
+				out = ["Damage %d" % d.hurt[0], "%d arrows" % d.arrows] + (["quick to draw"] if d.slow < 0.9 else (["slow to draw"] if d.slow > 1.07 else []))
+			else:
+				out = ["Damage %d" % d.hurt.max(), "short" if d.reach < 0.75 else ("very long" if d.reach > 1.2 else "normal reach"), "fast" if d.slow < 0.97 else ("slow" if d.slow > 1.07 else "normal speed")]
+				if d.hurt[3] == d.hurt.max() and d.hurt[3] > d.hurt[0] * 1.3: out.append("best at the thrust")
+				if d.through > 0.4: out.append("beats armour")
+				if d.get("breaks", 1.0) > 2.0: out.append("breaks shields")
+				if d.has("two"): out.append("takes both hands, so no shield")
+		"shield": out = ["Takes %d before it breaks" % d.hp]
+		"horse": out = ["%d km an hour" % int(d.top * 3.6), "health %d" % d.hp, "turns well" if d.turn > 1.12 else ("turns slowly" if d.turn < 0.98 else "steady")]
+		_:
+			if d.armour > 0.0 and not (d.armour < 0.05 and d.charm > 1): out.append("Stops %d%% of a blow%s" % [roundi(d.armour * 100), {coat = " to the body", hat = " to the head"}.get(slot, " more")])
+			if d.get("weight", 0.0) > 0.07: out.append("heavy")
+			if d.get("draw", 0.0) > 0.0: out.append("a bow's drawn %d%% quicker" % roundi(d.draw * 100))
+			if d.get("pace", 0.0) > 0.0: out.append("you're %d%% quicker on your feet" % roundi(d.pace * 100))
+			if d.get("health", 0.0) > 0.0: out.append("%d more health" % d.health)
+	if d.charm > 0: out.append("charm %d" % d.charm)
+	if d.awe > 0: out.append("awe %d" % d.awe)
+	return World.cap(", ".join(out)) if not out.is_empty() else "It covers you, and that's all"
+
+
+## Better or worse than what you have on? Returns [words, good or bad].
+func _versus(slot: String, g: String, garb_: String) -> Array:
+	var d := Gear.find(slot, g)
+	var had := Gear.find(slot, w.garb(garb_).get(slot, ""))
+	var out: Array = []
+	var sum := 0.0
+	var add := func(what: String, n: float, worth: float) -> void:
+		if absf(n) >= 0.5:
+			out.append("%+d %s" % [roundi(n), what])
+			sum += n * worth
+	var get_ := func(x: Dictionary, k: String) -> float: return float(x.get(k, 0.0)) if not x.is_empty() else 0.0
+	if garb_ == "war":
+		match slot:
+			"weapon":
+				if not had.is_empty() and had.has("bow") == d.has("bow"):
+					add.call("damage", d.hurt.max() - had.hurt.max(), 1.0)
+			"shield": add.call("strength", get_.call(d, "hp") - get_.call(had, "hp"), 0.1)
+			"horse":
+				add.call("km an hour", (get_.call(d, "top") - get_.call(had, "top")) * 3.6, 1.0)
+				add.call("health", get_.call(d, "hp") - get_.call(had, "hp"), 0.1)
+			_: add.call("% armour", (get_.call(d, "armour") - get_.call(had, "armour")) * 100.0, 1.0)
+		add.call("awe", get_.call(d, "awe") - get_.call(had, "awe"), 2.0)
+	else:
+		add.call("charm", get_.call(d, "charm") - get_.call(had, "charm"), 1.0)
+	return [", ".join(out).replace(" % ", "% "), sum]
 
 
 func _armoury(id: String, slot: String) -> void:
-	var box := _page("Armourers of %s" % World.data.cities[id].name, null, "You have %d rupees. What you replace goes into your bag, and you can sell it here." % w.s.money)
+	var box := _page("Armourers, tailors and jewellers of %s" % World.data.cities[id].name, null, "You have %d rupees. What you replace goes into your bag, and you can sell it here." % w.s.money, 1120.0)
 	var tabs := _flow(box)
 	for g in GROUPS:
 		_act(tabs, ("• " if g[0] == slot else "") + g[1], _armoury.bind(id, g[0]))
-	_act(tabs, ("• " if slot == "sell" else "") + "Sell from your bag (%d)" % w.s.bag.size(), _armoury.bind(id, "sell"))
-	var list := _scroll(box, 330)
+	_act(tabs, ("• " if slot == "sell" else "") + "Sell (%d)" % w.s.bag.size(), _armoury.bind(id, "sell"))
+	if slot in ["weapon", "shield", "horse"] and garb_for == "court" and slot != "weapon":
+		garb_for = "war"
+	if slot != "sell":
+		var f := _flow(box)
+		f.add_child(Kit.label("When you buy it:", 14, Kit.DIM))
+		for k in [["war", "Wear it with your warrior's garb"], ["court", "Wear it with your courtier's garb"], ["", "Put it in the bag"]]:
+			if k[0] == "court" and slot in ["shield", "horse"]:
+				continue
+			var b := _act(f, k[1], func():
+				garb_for = k[0]
+				_armoury(id, slot))
+			b.toggle_mode = true
+			b.button_pressed = garb_for == k[0]
+	var list := _scroll(box, 355)
 	if slot == "sell":
 		if w.s.bag.is_empty():
 			_note(list, "Your bag's empty.")
 		for i in w.s.bag.size():
 			var x: Array = w.s.bag[i]
 			var p := w.gear_price(x[0], x[1], false)
-			_gear_row(list, x[0], x[1], "Sell for %d" % p, func():
+			_gear_row(list, x[0], x[1], [["Sell for %d" % p, func():
 				w.s.money += p
 				w.s.bag.remove_at(i)
 				app.sound("cash")
-				_armoury(id, "sell"), true)
+				_armoury(id, "sell"), true]])
 	else:
+		var any := false
 		for x in w.armoury(id):
 			if x[0] == slot:
+				any = true
 				var p := w.gear_price(slot, x[1], true)
-				_gear_row(list, slot, x[1], "Buy for %d" % p, func():
+				var to := garb_for if garb_for != "court" or Gear.courtly(slot, x[1]) else ""
+				var says := "Buy for %d" % p
+				_gear_row(list, slot, x[1], [[says, func():
 					w.s.money -= p
 					w.gear()
+					w.bought(id, slot, x[1])
 					w.s.bag.append([slot, x[1]])
 					app.sound("cash")
-					_wear_from_bag(w.s.bag.size() - 1, slot)
-					_armoury(id, slot), w.s.money >= p)
+					if to != "":
+						_wear_from_bag(w.s.bag.size() - 1, slot, to)
+					_armoury(id, slot), w.s.money >= p]], to if to != "" else ("war" if garb_for != "court" else "-"))
+		if not any:
+			_note(list, "Nobody here has any this week. Big cities have more, and the stock changes every seven days.")
 	_act(_flow(box), "Back", _city_home.bind(id))
 
 
-func _gear_row(list: Control, slot: String, g: String, label: String, f: Callable, ok: bool) -> void:
+## Quality has a colour: grey for poor, gold for ordinary, green, blue, purple, and orange for a legend.
+static func rank_colour(d: Dictionary) -> Color:
+	return Color(Gear.RANK_COLOURS[int(d.get("rank", 0))])
+
+
+## acts: [[label, what it does, can you]]. against: compare it with this garb.
+func _gear_row(list: Control, slot: String, g: String, acts: Array, against := "") -> void:
 	var d := Gear.find(slot, g)
 	var r := Kit.row(12)
 	list.add_child(r)
@@ -1794,51 +1882,145 @@ func _gear_row(list: Control, slot: String, g: String, label: String, f: Callabl
 	c.size_flags_horizontal = SIZE_EXPAND_FILL
 	c.size_flags_vertical = SIZE_SHRINK_CENTER
 	r.add_child(c)
-	var worn: bool = w.gear().get(slot, "") == g or (slot == "weapon" and w.s.gear.side == g)
-	c.add_child(Kit.label(d.name + ("   (you have this on)" if worn else ""), 16, Kit.GOLD, Kit.semi))
-	c.add_child(Kit.label(_facts(slot, g) + ". " + d.text, 13, Kit.CREAM, null, true))
-	var b := Kit.button(label, f, "", ok)
-	b.custom_minimum_size.x = 130
-	b.size_flags_vertical = SIZE_SHRINK_CENTER
-	r.add_child(b)
+	var head := Kit.row(10)
+	c.add_child(head)
+	head.add_child(Kit.label(d.name, 16, rank_colour(d), Kit.semi))
+	if against in GARBS:
+		var worn: bool = w.garb(against).get(slot, "") == g or (slot == "weapon" and against == "war" and w.gear().side == g)
+		var v := _versus(slot, g, against)
+		if worn:
+			head.add_child(Kit.label("You have this on", 13, Kit.DIM))
+		elif v[0] != "":
+			head.add_child(Kit.label(v[0], 13, Kit.feel(90.0 if v[1] > 0 else (50.0 if v[1] == 0 else 8.0))))
+	elif against == "-":
+		head.add_child(Kit.label("Not for court. It'll go in your bag", 13, Kit.DIM))
+	c.add_child(Kit.label(_facts(slot, g) + ".", 14, Kit.CREAM, null, true))
+	c.add_child(Kit.label(d.text, 13, Kit.DIM, null, true))
+	for a in acts:
+		var b := _act(r, a[0], a[1], "", a[2])
+		b.custom_minimum_size.x = 112
+		b.size_flags_vertical = SIZE_SHRINK_CENTER
 
 
-func _wear_from_bag(i: int, slot: String) -> void:
+func _wear_from_bag(i: int, slot: String, garb_ := "war") -> void:
 	var x: Array = w.s.bag[i]
 	w.s.bag.remove_at(i)
-	w.wear(slot, x[1])
+	w.wear(slot, x[1], garb_)
+
+
+## One set of clothes: your picture in it, a square for each thing, and what it adds up to.
+func _garb_panel(row: Control, which: String) -> void:
+	var set_ := w.garb(which)
+	var p := Kit.panel(Kit.box("card", 24, Vector4(14, 10, 14, 10)))
+	p.size_flags_horizontal = SIZE_EXPAND_FILL
+	row.add_child(p)
+	var c := Kit.col(6)
+	p.add_child(c)
+	c.add_child(Kit.title({war = "The warrior's garb", court = "The courtier's garb"}[which], 20))
+	var top := Kit.row(12)
+	c.add_child(top)
+	var me: Dictionary = w.s.me
+	top.add_child(Studio.new().setup(Gear.look_of(_dressed(which), me.sex, _my_colour(), 0.3), 150) if not me.get("own", {}).is_empty() else _face({name = me.name, pic = me.face, sex = me.sex}, 150))
+	var grid := GridContainer.new()
+	grid.columns = 5 if which == "war" else 4
+	grid.add_theme_constant_override("h_separation", 6)
+	grid.add_theme_constant_override("v_separation", 4)
+	top.add_child(grid)
+	for k in (Gear.SLOTS if which == "war" else Gear.COURT_SLOTS):
+		var id: String = set_.get(k[0], "")
+		var has := id != "" and id != "none"
+		var cell := Kit.col(0)
+		grid.add_child(cell)
+		var base: bool = has and id in {coat = ["kurta"], weapon = ["stick"]}.get(k[0], []) or which == "court" and id in World.FREE_COURT
+		var b := Button.new()
+		b.custom_minimum_size = Vector2(66, 66)
+		b.flat = true
+		b.size_flags_horizontal = SIZE_SHRINK_CENTER
+		cell.add_child(b)
+		if has:
+			var ic := Icons.of(k[0], id, 66, me.sex)
+			b.add_child(ic)
+			b.tooltip_text = "%s\n%s.%s" % [Gear.find(k[0], id).name, _facts(k[0], id), "" if base else "\nClick to take it off."]
+			if not base:
+				b.pressed.connect(func():
+					app.click()
+					w.wear(k[0], _bare(which, k[0]), which)
+					_bag())
+		else:
+			b.add_child(Icons.empty(66))
+			b.tooltip_text = "%s: nothing" % k[1]
+		var l := Kit.label(k[1], 11, Kit.DIM)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		cell.add_child(l)
+	if which == "war":
+		var body := 0.0
+		for k in ["coat", "hands", "boots"]:
+			body += Gear.find(k, set_.get(k, "")).get("armour", 0.0) if set_.get(k, "") != "" else 0.0
+		var a := w.awe_worn()
+		var l := Kit.label("Stops %d%% to the body and %d%% to the head. Awe %d: your men fight %.1f%% better." % [roundi(minf(body, 0.68) * 100), roundi(minf(Gear.find("hat", set_.hat).armour, 0.68) * 100), a.n, w.awe() * 100], 14, Kit.CREAM, null, true)
+		l.tooltip_text = _sum_text(a.why, "Every point of awe makes your men 0.5% better, up to 8%.")
+		l.mouse_filter = MOUSE_FILTER_PASS
+		c.add_child(l)
+	else:
+		var a := w.charm_worn()
+		var l := Kit.label("Charm %d: +%d Charisma, so yours is %d. Every %d charm is a point, up to %d." % [a.n, w.charm() - w.s.skill.charm, w.charm(), World.CHARM_STEP, World.CHARM_MOST], 14, Kit.CREAM, null, true)
+		l.tooltip_text = _sum_text(a.why, "Three things in one style go together. So do a robe and headgear in the style of the country you're in.")
+		l.mouse_filter = MOUSE_FILTER_PASS
+		c.add_child(l)
+
+
+func _sum_text(why: Array, rule: String) -> String:
+	return "\n".join(why.map(func(x): return "%+d  %s" % [x[1], x[0]])) + ("\n\n" if not why.is_empty() else "") + rule
+
+
+## What's left when you take a thing off.
+func _bare(which: String, slot: String) -> String:
+	if which == "court":
+		return {coat = "jama", hat = "veil" if w.s.me.sex == "f" else "plain"}.get(slot, "")
+	return {hat = "none", coat = "kurta", weapon = "stick"}.get(slot, "")
 
 
 func _bag() -> void:
-	var g := w.gear()
-	var box := _page("What you carry", null, "The coat and headgear stop part of every blow. In battle, Q changes weapon.")
-	var row := Kit.row(24)
+	var box := _page("What you carry", null, "You fight in one set of clothes and talk in the other. You change by yourself: armour for a battle, silk for a throne room.", 1190.0)
+	var row := Kit.row(14)
 	box.add_child(row)
-	var a := _scroll(row, 350)
-	a.add_child(Kit.title("On you", 20))
-	for k in Gear.SLOTS:
-		var id: String = g.get(k[0], "")
-		var has := id != "" and id != "none"
-		if has:
-			_gear_row(a, k[0], id, "Take off", func():
-				w.wear(k[0], "none" if k[0] == "hat" else ("kurta" if k[0] == "coat" else ("stick" if k[0] == "weapon" else "")))
-				_bag(), not (k[0] == "coat" and id == "kurta") and not (k[0] == "weapon" and id == "stick"))
-		else:
-			_note(a, "%s: nothing" % k[1])
-	var b := _scroll(row, 350)
-	b.add_child(Kit.title("In your bag", 20))
+	_garb_panel(row, "war")
+	_garb_panel(row, "court")
+	var f := _flow(box)
+	f.add_child(Kit.label("In the streets and on the road, wear:", 14, Kit.DIM))
+	for k in [["court", "the courtier's garb", "People you meet warm to you faster"], ["war", "the warrior's garb", "People are warier of you, but young men want to follow you: up to 4 more in each village, going by your awe"]]:
+		var b := _act(f, k[1], func():
+			w.s.garb = k[0]
+			_bag(), k[2])
+		b.toggle_mode = true
+		b.button_pressed = w.in_armour() == (k[0] == "war")
+	var list := _scroll(box, 186)
 	if w.s.bag.is_empty():
-		_note(b, "Nothing. Armourers sell gear in every city, and the fallen leave some behind.")
+		_note(list, "Your bag's empty. Every city sells arms, clothes and jewels, and the fallen leave some behind.")
 	for i in w.s.bag.size():
 		var x: Array = w.s.bag[i]
-		_gear_row(b, x[0], x[1], "Put on", func():
-			_wear_from_bag(i, x[0])
-			_bag(), true)
+		var acts: Array = []
 		if x[0] == "weapon":
-			_act(b, "Carry the %s as your second weapon" % Gear.find("weapon", x[1]).name.to_lower(), func():
-				_wear_from_bag(i, "side")
-				_bag())
-	_act(_flow(box), "Back", _you)
+			acts.append(["In hand", _put_on.bind(i, "weapon", "war"), true])
+			acts.append(["Second", _put_on.bind(i, "side", "war"), true])
+			if Gear.courtly("weapon", x[1]):
+				acts.append(["At court", _put_on.bind(i, "weapon", "court"), true])
+		else:
+			acts.append(["Warrior" if x[0] not in ["shield", "horse"] else "Use it", _put_on.bind(i, x[0], "war"), true])
+			if x[0] not in ["shield", "horse"] and Gear.courtly(x[0], x[1]):
+				acts.append(["Courtier", _put_on.bind(i, x[0] if x[0] != "jewel" or w.court().jewel == "" or w.court().jewel2 != "" else "jewel2", "court"), true])
+		_gear_row(list, x[0], x[1], acts, "court" if Gear.find(x[0], x[1]).charm > 1 and x[0] != "weapon" else "war")
+	var foot := _flow(box)
+	_act(foot, "Legends you've heard of", func(): Legends.page(self, _bag))
+	_act(foot, "Back", func():
+		if street:
+			street.dress_me()
+		_you())
+
+
+func _put_on(i: int, slot: String, which: String) -> void:
+	_wear_from_bag(i, slot, which)
+	_bag()
 
 
 func _kingdoms() -> void:

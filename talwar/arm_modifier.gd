@@ -21,6 +21,7 @@ var grip_l := 0.015
 var fist_r := Vector3.ZERO        ## the middle of each closed hand
 var fist_l := Vector3.ZERO
 var shaft := 0.0                  ## how far along the spear the left hand holds it; 0 if it doesn't
+var punch := false                ## the blade comes out of the knuckles, not the thumb side
 var string: Array[Node3D] = []    ## the two halves of a bowstring
 var drawn := false
 var arrow: Node3D
@@ -43,7 +44,7 @@ func _process_modification_with_delta(_delta: float) -> void:
 		_apply(sk)
 	_hold(sk)
 	if left_weight > 0.01:
-		if shaft > 0.0 and sword:
+		if shaft != 0.0 and sword:
 			_on_shaft(sk)
 		else:
 			_left_arm(sk)
@@ -71,7 +72,10 @@ func _apply(sk: Skeleton3D) -> void:
 		_spin(sk, b, Basis(Vector3.RIGHT, (lean - pitch * 0.35) / 3.0) * Basis(Vector3.UP, each))
 	_spin(sk, "neck_01", Basis(Vector3.UP, -turn * 0.85))
 
-	_limb(sk, "_r", flip(pose[0]), flip(pose[1]).normalized(), flip(pose[2]), weight, -1.0)
+	if punch:
+		_limb(sk, "_r", flip(pose[0]), flip(pose[2]).normalized(), flip(pose[1]), weight, -1.0, 0.35, 0.95)
+	else:
+		_limb(sk, "_r", flip(pose[0]), flip(pose[1]).normalized(), flip(pose[2]), weight, -1.0)
 
 
 func _left_arm(sk: Skeleton3D) -> void:
@@ -79,13 +83,14 @@ func _left_arm(sk: Skeleton3D) -> void:
 
 
 ## Two-bone reach. blade: thumb side of the fist. edge: where the knuckles point. out: +1 left arm, -1 right arm.
-func _limb(sk: Skeleton3D, s: String, to: Vector3, blade: Vector3, edge: Vector3, w: float, out: float) -> void:
+func _limb(sk: Skeleton3D, s: String, to: Vector3, blade: Vector3, edge: Vector3, w: float, out: float, line := 0.75, lead := 0.45) -> void:
 	var up: Transform3D = sk.get_bone_global_pose(ids["upperarm" + s])
 	var fore: Transform3D = sk.get_bone_global_pose(ids["lowerarm" + s])
 	var hand: Transform3D = sk.get_bone_global_pose(ids["hand" + s])
 	var l1 := up.origin.distance_to(fore.origin)
 	var l2 := fore.origin.distance_to(hand.origin)
-	edge = (edge - blade * edge.dot(blade)).normalized()
+	if line > 0.5:
+		edge = (edge - blade * edge.dot(blade)).normalized()
 	var target: Vector3 = hand.origin.lerp(to, w)
 	var reach := target - up.origin
 	var d := clampf(reach.length(), absf(l1 - l2) + 0.02, l1 + l2 - 0.005)
@@ -104,8 +109,12 @@ func _limb(sk: Skeleton3D, s: String, to: Vector3, blade: Vector3, edge: Vector3
 	sk.set_bone_global_pose(ids["lowerarm" + s], fore)
 	# The fist: thumb side along the blade, knuckles between the forearm line and the edge.
 	hand = sk.get_bone_global_pose(ids["hand" + s])
-	var knuckles := (target - elbow).normalized() * 0.75 + edge * 0.45
-	knuckles = (knuckles - blade * knuckles.dot(blade)).normalized()
+	var knuckles := (target - elbow).normalized() * line + edge * lead
+	if line > 0.5:
+		knuckles = (knuckles - blade * knuckles.dot(blade)).normalized()
+	else:      # a punch dagger points where it's going, and the thumb gives way
+		knuckles = knuckles.normalized()
+		blade = (blade - knuckles * blade.dot(knuckles)).normalized()
 	var fist := Basis(knuckles.cross(blade), knuckles, blade)
 	hand.basis = Basis(hand.basis.get_rotation_quaternion().slerp(fist.get_rotation_quaternion(), w))
 	sk.set_bone_global_pose(ids["hand" + s], hand)

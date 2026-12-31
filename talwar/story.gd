@@ -101,7 +101,7 @@ static func live(w: World) -> void:
 
 static func give(w: World, item: String) -> void:
 	var g := w.gear()
-	for slot in ["weapon", "shield", "coat", "horse"]:
+	for slot in ["weapon", "shield", "coat", "hat", "hands", "boots", "jewel", "horse"]:
 		if Gear.find(slot, item).is_empty():
 			continue
 		if g.get(slot, "") != "":
@@ -245,7 +245,7 @@ static func words(does: String) -> Array:
 			"deed": out.append([{learning = "Known for learning", justice = "Known to be just", honour = "Known for a kept word" if n > 0 else "Word doubted", peace = "Known for peace", fame = "Famous", cruelty = "Called cruel", lies = "Called a liar"}.get(w[1], World.cap(w[1])), not (n < 0 or w[1] in ["cruelty", "lies"])])
 			"goods": out.append(["%s %s" % [World.data.goods[w[1]].name, sg], n > 0])
 			"give":
-				for slot in ["weapon", "shield", "coat", "horse"]:
+				for slot in ["weapon", "shield", "coat", "hat", "hands", "boots", "jewel", "horse"]:
 					var g := Gear.find(slot, w[1])
 					if not g.is_empty():
 						out.append([g.name, true])

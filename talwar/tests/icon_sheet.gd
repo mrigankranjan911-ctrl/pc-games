@@ -51,11 +51,16 @@ func _init() -> void:
 		await shoot("shield_" + s, func(): _part("shield_" + Gear.SHIELDS[s].model, Color("a3301f")), Vector3(0.0, 0.0, 0.0), 1.1)
 	for h: String in Gear.HATS:
 		if h != "none":
-			await shoot("hat_" + h, func(): _part("hat_" + Gear.HATS[h].model, Color("a3301f")), Vector3(0.65, 0.22, 1.0), 1.12)
+			await shoot("hat_" + h, func(): _part("hat_" + Gear.HATS[h].model, Color(Gear.HATS[h].get("dye2", "a3301f"))), Vector3(0.65, 0.22, 1.0), 1.12)
 	for c: String in Gear.COATS:
-		await shoot("coat_" + c, func(): _coat(Gear.COATS[c].m, c), Vector3(0.25, 0.05, 1.0), 0.0)
-	await shoot("coat_jama_f", func(): _coat("f_jama", "jama"), Vector3(0.25, 0.05, 1.0), 0.0)
-	await shoot("coat_mail_f", func(): _coat("f_mail", "mail"), Vector3(0.25, 0.05, 1.0), 0.0)
+		for sx in ["m", "f"]:
+			await shoot("coat_" + c + ("_f" if sx == "f" else ""), func(): _coat(c, sx), Vector3(0.25, 0.05, 1.0), 0.0)
+	for x in [["hands", Gear.HANDS, Vector3(0.1, 1.0, 0.75)], ["boots", Gear.BOOTS, Vector3(0.75, 0.45, 1.0)], ["jewel", Gear.JEWELS, Vector3(0.15, 0.35, 1.0)]]:
+		for g: String in x[1]:
+			var from: Vector3 = x[2]
+			if g in ["signet", "tansenring", "zihgir"]:
+				from = Vector3(0.9, 0.5, 0.5)
+			await shoot(x[0] + "_" + g, func(): _worn(x[1][g].model), from, 1.1)
 	for h: String in Gear.HORSES:
 		await shoot("horse_" + h, func(): _horse(h), Vector3(1.0, 0.16, 0.75), 1.0)
 	quit()
@@ -69,6 +74,8 @@ func shoot(name_: String, build: Callable, from: Vector3, room: float) -> void:
 	M = Masonry.new()
 	build.call()
 	M.meshes(stage)
+	for l: DirectionalLight3D in view.find_children("*", "DirectionalLight3D", true, false):
+		l.light_energy = (1.5 if l.shadow_enabled else 0.9) * (0.72 if name_.begins_with("coat") else 1.0)
 	for i in 3:
 		await process_frame
 	var box := AABB()
@@ -89,7 +96,7 @@ func shoot(name_: String, build: Callable, from: Vector3, room: float) -> void:
 		r = box.size.length() * 0.42
 	if name_.begins_with("weapon"):
 		r = maxf(box.size.x, box.size.y) * 0.5 * 1.12
-		if name_ in ["weapon_spear", "weapon_stick"]:
+		if name_.begins_with("weapon") and Gear.WEAPONS[name_.substr(7)].has("pole"):
 			box = AABB(Vector3(-0.72, -0.02, -0.1), Vector3(0.74, 0.74, 0.2))
 			r = 0.40
 	var mid := box.get_center()
@@ -122,14 +129,11 @@ func _part(file: String, dye2: Color) -> Node3D:
 
 
 func _weapon(w: String) -> void:
-	if w == "stick":
-		for i in 7:
-			var y := i * 0.24
-			M.lathe(Vector3(0, y, 0), [Vector2(0.030, 0), Vector2(0.024, 0.03), Vector2(0.024, 0.21), Vector2(0.030, 0.24)], 9, Color(0.72, 0.56, 0.28), Masonry.WOOD)
-	else:
-		_part("arm_" + Gear.WEAPONS[w].model, Color("a3301f"))
+	var p := _part("arm_" + Gear.WEAPONS[w].model, Color("a3301f"))
+	for mi: MeshInstance3D in p.find_children("*", "MeshInstance3D", true, false):
+		mi.set_instance_shader_parameter("wear", Gear.WEAPONS[w].get("wear", 0.0))
 	if Gear.WEAPONS[w].get("bow", false):
-		var q := _part("arm_quiver", Color("a3301f") if w == "bow" else Color("1f5a4a"))
+		var q := _part("arm_quiver", Color("a3301f"))
 		q.position = Vector3(0.0, 0.0, 0.0)
 	# lie it corner to corner, broad side on
 	var box := AABB()
@@ -140,7 +144,7 @@ func _weapon(w: String) -> void:
 		first = false
 	print(w, " ", box.size)
 	var keep := box.size.y
-	if w in ["spear", "stick"]:      # the business end is enough
+	if Gear.WEAPONS[w].has("pole"):      # the business end is enough
 		keep = 1.0
 	var flat := Node3D.new()
 	view.add_child(flat)
@@ -154,12 +158,25 @@ func _weapon(w: String) -> void:
 	flat.queue_free()
 
 
-func _coat(body: String, c: String) -> void:
-	var dye: String = {kurta = "e8dcc0", jama = "2f5a7a", padded = "8a3a2a", mail = "5a2a2a", plate = "3a2a4a"}[c]
-	var p := People.make({body = body, head = "f1" if body[0] == "f" else "m1", hat = "", dye = dye, dye2 = "d9a441", print = 2.0 if c == "jama" else 0.0})
+func _coat(c: String, sx: String) -> void:
+	var look := Gear.look_of({coat = c, hat = "none"}, sx, "d9a441", 0.3)
+	if not Gear.COATS[c].has("dye"):
+		look.dye = {kurta = "e8dcc0", jama = "2f5a7a", padded = "8a3a2a", mail = "5a2a2a", plate = "3a2a4a"}.get(c, "8a6a4a")
+	look.head = sx + "1"
+	var p := People.make(look)
 	stage.add_child(p.node)
 	for k in p.face:
 		p.face[k].visible = false
+
+
+## A pair of boots, a jewel, one bracer: by itself, where it would be on you.
+func _worn(what: String) -> void:
+	var n := People.scene("worn_%s_m" % what)
+	People.paint(n, People.cloth(Color("8a5a3a"), Color("e8dcc0"), Color("a3301f"), 0.0))
+	stage.add_child(n)
+	for mi: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false):
+		if str(mi.name) in ["lowerarm_r", "hand_r"]:
+			mi.free()
 
 
 func _horse(h: String) -> void:
