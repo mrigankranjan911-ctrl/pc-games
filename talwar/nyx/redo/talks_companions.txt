@@ -2206,3 +2206,177 @@
 > [honest] I made the work endless. | You did. I agreed to one journey, not to have my home taken by small requests. | like 3
 > [kind] Take the seed tin and go. | I will. My aunt saved a dry patch for it. | like 5
 > [leave] I won't ask you to stay. | Good. Tell the clerk that a promise ends when its work is done. | like 4
+Warning: truncated output (original token count: 4537)
+Total output lines: 251
+
+
+@ bernier stranger
+: I am François Bernier, a physician. I prefer a useful question to a flattering answer; I have had enough of both today.
+> [learned] What would be useful? | A clean bowl, a steady lamp, and the name of the person who first noticed the fever. | like 5
+> [honest] I have a patient, not a question. | Better. Tell me when the fever began and what the patient drank. | like 6
+> [boast] I know more medicine than you. | Then you may hold the lamp while I listen. | like 2
+
+
+@ bernier road1
+: The wheel has cracked. The driver says it happened at the last village; the wheel says nothing and is more credible.
+> [learned] Can it be mended? | With a new pin and an hour. The driver needs water while we wait. | like 5
+> [kind] I'll find a wheelwright. | Find the village carpenter. A wheelwright would be useful, but we are not near one. | like 6
+> [hard] Make the driver hurry. | He cannot make wood whole by walking faster. | like 1
+
+
+@ bernier road2
+: The interpreter has translated 'perhaps' as 'certainly'. The patient is now angry at me for a promise I did not make.
+> [honest] Correct the translation plainly. | I will. A careful uncertainty is better than a confident error. | like 5
+> [tease] Perhaps he meant certainly. | If he did, he may say so himself. I will not put the word in his mouth. | like 4
+> [hard] Let the patient blame him. | No. I am responsible for my words, even when they travel through another man's. | like 3
+
+
+@ bernier trouble
+: A fever has spread through the camp. The water skins are warm and the cook swears the well was clear yesterday.
+> [kind] Boil water and separate the sick. | Yes. Give them shade, clean cups, and room to rest. | like 6, deed justice 1
+> [learned] Ask the cook who drank first. | I will. Then ask the water carrier where he filled the skins. | like 5
+> [hard] Keep the march schedule. | No. A column of sick men cannot keep a schedule, however severe the order. | like 2
+
+
+@ bernier secret needs like 40
+: I corrected a translator about a fever after the patient had already recovered. He was annoyed; the patient was not.
+> [tease] Did the correction help? | It helped me. The translator had been right about the cause, and I had to write that down too. | like 6, learn secret
+> [honest] You admitted your mistake. | I was wrong. A physician who cannot write that sentence is a danger. | like 7, learn secret
+> [boast] You should have kept quiet. | Then the same error would have been repeated at the next bedside. | like 2
+
+
+@ bernier quarrel
+: Manucci claims he can diagnose a fever by looking at a man's boots. He says the mud tells him where the patient has been.
+> [learned] The mud may tell you something. | It tells me where the patient walked. It does not tell me why he shakes. | like 4
+> [tease] Let him inspect your boots. | He did. He says I have been standing in the same place too long. | like 5
+> [hard] He is only a gunner. | He is observant. That is useful, even when he is wrong about medicine. | like 3
+
+
+@ bernier parting
+: You have mistaken patience for agreement too often. I am going to find a place where a question can be finished.
+> [honest] I should have listened sooner. | You should. I am not angry; I have simply spent my share of time here. | like 3
+> [kind] Take the medical chest. | Keep it. I will travel lighter and buy what I need at the next town. | like 4
+> [leave] Farewell, doctor. | Farewell. Ask the patient what hurts before you ask the court what it costs. | like 5
+
+
+@ rampyari stranger
+: I count the cattle before I count the coin. If your men have taken a beast, tell me which one.
+> [honest] I have taken none. | Good. Then we can talk without naming a price for a lie. | like 5
+> [coin] I can pay for your guidance. | Pay the herdsman who lost a day finding my stray calf. I need no fee. | like 3
+> [tease] Can you count my horses too? | If they stand still. Your riders appear to have taught them otherwise. | like 2
+
+
+@ rampyari road1
+: The black clouds are still beyond the ridge. We have one day to move the cattle before the wash cuts the track.
+> [brave] We move now. | I'll take the young ones. They follow the old cow better than a trumpet. | like 6
+> [learned] Which ford stays shallow? | The western one, unless the hill rain has already reached it. I'll go look. | like 4
+> [hard] Leave the herd here. | I won't leave them tied where the water will rise. Find me a safer patch. | like -3
+
+
+@ rampyari road2
+: A drover says the Godara herd owes him two calves. He has no mark or witness, only a loud voice.
+> [honest] Ask the neighbours who saw the bargain. | I'll ask the women at the well. They remember every animal and every promise. | like 5
+> [hard] Take his claim to the headman. | I will. He can hear both sides before anyone reaches for a rope. | like 4
+> [coin] Pay him to leave. | That would buy one quiet morning and a larger lie tomorrow. | like -2
+
+
+@ rampyari trouble
+: A dry well has split the herd. The old cow knows the route to water, but two riders want to take her for the march.
+> [kind] Keep her with the cattle. | Then the herd finds water. I'll tell the riders to choose another horse. | like 6, morale 1
+> [hard] Take the cow; leave a payment. | Payment won't teach the calves where the next well is. Let me find a guide. | like -3
+> [learned] Send a boy ahead with a skin. | He knows the track. I'll send him with a skin and a grown drover beside him. | like 4, wait 1
+
+
+@ rampyari secret needs like 40
+: My neighbour's cart broke in the sand. I gave him my strongest bullock for the day, though my own debt is still due.
+> [kind] You helped him anyway. | His grain would have spoiled. I can answer the lender after harvest. | like 6, learn secret
+> [coin] I can clear the debt. | Keep your money for the road. I chose the risk, and I will speak to the lender myself. | like 3, learn secret
+> [hard] That was careless. | Perhaps. He got his grain home; I got another night counting what I owe. | like -2
+
+
+@ rampyari quarrel
+: Ayla wants …1537 tokens truncated… like 2
+
+
+@ revati parting
+: You allowed men to burn a grove used by three settlements. I have no reason to guide a force that closes our paths.
+> [honest] I should have stopped them. | Yes. The ash is still on the ridge, and the families will remember who watched. | like 2
+> [kind] I'll pay for saplings. | Pay the families who lost their shade first. Saplings take years to do that work. | like 4
+> [leave] Go home safely. | I will. There are children who still need the trail to school. | like 5
+
+
+@ revati love1
+: You went to the woodcutters before marking the new road. My brother says he got to speak without being shouted down.
+> [kind] I wanted them heard. | Come back with me tomorrow. We can measure a path that leaves their houses alone. | love 5
+> [flatter] Your family speaks well of you. | They speak well when I bring the salt home. They will judge you by what you do next. | love 3
+> [tease] So I passed the inspection? | No. The inspection is tomorrow, and you must carry the measuring rope. | love 4
+
+
+@ revati love2 needs love 24
+: My brother has marked the ridge with white stones. He left room for carts and for the people who walk to the shrine.
+> [learned] A careful line. | He knows the hill. I only helped him argue for his own route. | love 4
+> [boast] Tell him I approved it. | He will ask what you measured. Come see it before you claim it. | love 2
+> [kind] I'll carry the rope again. | Good. He has another slope to check, and the tea is already packed. | love 6
+
+
+@ revati love3 needs love 42
+: My cousins ask what marriage to a war leader would mean for their path and their home. I need to answer them plainly.
+> [honest] Your home remains yours. | Then yes. I will marry you, and my cousins keep their land and their path by our word. | love 7
+> [hard] They can move if they dislike it. | Then no. A husband who treats my family as baggage will not be my husband. | love -5
+> [kind] Give them time to meet me. | Yes. Let them meet you first. Their answer matters because they live with the consequences. | love 4
+
+
+@ revati camp needs love 50
+: You oil the hinges on the map case while I mend a split strap. Neither job needs a speech.
+> [tease] Mine is nearly done. | Mine too. We might be dangerous if we finish this early. | love 3
+> [kind] Take my better needle. | Keep yours. I have a spare, and your hands are steadier with it. | love 5
+> [honest] I like working beside you. | So do I. She sets the strap down and carries the lamp to the tent flap; at dawn, the map case is dry. | love 6
+
+
+@ ketaki stranger
+: Moti is a tusker, not a road sign. If you want to know the crossing, ask me before you ask him to kneel.
+> [honest] Is he hurt? | No. He is tired of strangers pointing at him. So am I. | like 5
+> [tease] Does he know the way? | Better than most officers. He simply has the good sense not to explain it. | like 4
+> [coin] I'll pay for a guide. | A boatman knows the crossing. I can find one if your people wait their turn. | like 3
+
+
+@ ketaki road1
+: The seed tin fell from my pack near the ferry. I want to search the bank before your scouts tramp over it.
+> [kind] We'll hold the line. | Thank you. The seeds are for my garden, and the river mud hides a small tin very well. | like 6
+> [learned] Which bank did you use? | The lower one, where the reeds bend toward the ferry rope. I'll start there. | like 4
+> [hard] Buy another tin. | These seeds came from my aunt. Coin cannot tell me which plant each one grows into. | like -3
+
+
+@ ketaki road2
+: A boat crew has a fever. They want medicine carried over, but the crossing is rough and the boatman refuses to sail.
+> [brave] I'll take it across. | Wait for the current to slacken. We can carry it in a skin and keep the medicine dry. | like 5
+> [learned] Ask the boatman for another crossing. | He says the upstream landing is sheltered. I will ask if he can take one small boat there. | like 4
+> [hard] Order him into the river. | No. He knows this water, and fear is not proof that he is wrong. | like -4
+
+
+@ ketaki trouble
+: A court clerk says the medicine run should become a permanent duty. I was promised one trip, not a post.
+> [honest] I'll correct the order. | Put it in writing. Then I can go home after this run without another clerk calling me back. | like 6, deed honour 1
+> [coin] Ask for a wage first. | A wage is fair if I accept the work. I did not accept it every week. | like 4
+> [hard] It is an honour to serve. | My aunt is waiting on the garden. Honour will not water it. | like -3
+
+
+@ ketaki secret needs like 40
+: The crew offered me a silver ring after I carried their medicine. I refused it and asked them to pay the boatman instead.
+> [kind] He took the fare? | He did. He had refused to cross until the medicine was wrapped properly. He earned it. | like 6, learn secret
+> [coin] You could have kept the ring. | I could. The boatman had a family to feed and did the harder part. | like 5, learn secret
+> [tease] Was it an ugly ring? | Very shiny. I have enough shiny things to polish already. | like 4
+
+
+@ ketaki quarrel
+: The Siamese elephant keeper says Moti should lead his tusker through the marsh. Moti has already put one foot in the boat.
+> [honest] Ask each keeper what their elephant will do. | I will. They know their animals; the rest of us know only the mud. | like 5
+> [tease] Let the elephants decide. | They are deciding. Moti has chosen the boat, and the other one is eating a reed. | like 4
+> [hard] Put both in the marsh. | No. One bad step can break a leg. We will take the longer route. | like -2
+
+
+@ ketaki parting
+: You kept giving me errands after I finished the medicine run. My garden has gone dry, and I am going home.
+> [honest] I made the work endless. | You did. I agreed to one journey, not to have my home taken by small requests. | like 3
+> [kind] Take the seed tin and go. | I will. My aunt saved a dry patch for it. | like 5
+> [leave] I won't ask you to stay. | Good. Tell the clerk that a promise ends when its work is done. | like 4
