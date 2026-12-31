@@ -646,3 +646,75 @@
 > [kind] Sit quietly with me. | She rests beside you and watches the dark water. At the flap, she says, "I am glad you did not ask for the letter." | love 5
 > [tease] The river is the singer tonight. | It has a better voice. She smiles, then lets the night stay quiet. | love 4
 > [leave] I will give you the tent. | She nods and keeps the letter with her. In the morning she brings tea and asks whether the boatman has spoken. | love 2
+
+@ mankuwar stranger
+: My grandfather is having saffron robes made for everyone. I asked for extra length. He thinks I am being polite; I am tall.
+> [tease] Is it for a statue? | He hopes so. I hope the tailor makes it fit a living person. | like 4
+> [honest] Do you want a statue? | No. I want to come home from one battle without someone writing my name on stone. | like 6
+> [brave] Then stay alive. | I have been trying. It is less simple when the orders are loud. | like 5
+
+@ mankuwar court1
+: My grandfather says a marriage makes a soldier think of tomorrow. I already think of tomorrow. I would like to think about lunch.
+> [tease] What is for lunch? | Whatever the cook has not burnt. I am lowering my ambitions. | like 4
+> [honest] Would you marry for family peace? | I would marry someone I chose. Peace can come after. | like 6
+> [hard] A soldier should not hesitate. | I do not hesitate in a charge. I hesitate before promising a life. | like 5
+
+@ mankuwar court2 needs love 20
+: I have stopped asking what your family wants from a match. I want to know whether you would speak to me when there is no battle to discuss.
+> [honest] I would. | Then tell me what you want from an ordinary morning. | love 5
+> [tease] I would ask about lunch. | Good. You may also ask about the horse. I have not promised to be interesting. | love 4
+> [kind] I would like a quiet day with you. | I can try one. I will need instructions. | love 6
+
+@ mankuwar family
+: My grandfather wants a match that keeps the house's name strong. My mother wants someone who will tell me to rest. I want both to stop choosing for me.
+> [honest] I will not decide for you. | Then I can tell you what I want, even if it is inconvenient for the house. | like 6
+> [kind] Your mother sounds wise. | She is. She is also capable of asking whether I have eaten six times. | like 5
+> [hard] Your grandfather knows best. | He knows many things. He does not know what I want. | like -3
+
+@ mankuwar secret needs love 40
+: I asked the tailor to make my robe plain inside. The family wants saffron cloth, but I wanted one part no one could see.
+> [kind] What does it mean to you? | That I am still a person under the colour they chose. | like 7, learn secret
+> [honest] Will you tell your grandfather? | I will. I am not ashamed; I just wanted one choice before the meeting. | like 6, learn secret
+> [tease] Is there a pocket? | There is. For a letter, not a weapon. I am allowed one quiet thing. | like 4
+
+@ mankuwar answer needs love 55
+: I would marry you, if we can speak plainly about the next campaign. I do not want to promise a household and then disappear into a war you did not choose.
+> [honest] Yes. We decide together what happens if war comes. | Then I say yes. I want a home, and I want us to be honest when it is threatened. | love 7, quest mankuwar_terms
+> [kind] Take time until the campaign ends. | I cannot tell you when that will be. I can say I want to keep seeing you. | love 5, quest mankuwar_wait
+> [hard] I need you to stay home. | Then I say no. I will not promise a life that excludes the work I choose. | love -4
+
+@ mankuwar married needs love 60
+: The robe fits. My mother says the inside stitching is good. She noticed the part I did not show anyone.
+> [kind] She knows you well. | She does. I am glad she saw the choice without making me explain it. | love 6
+> [tease] Will you wear it to lunch? | If the cook has not burnt it. I have not lowered that ambition. | love 4
+> [honest] What do you want now? | To spend the afternoon without being measured for a monument. | love 7
+
+@ mankuwar lover needs love 60
+: My grandfather wants me at the family house. My mother wants me to stop taking campaign work. I want to know what you want before I answer either.
+> [honest] I want you to choose your road. | Then I will. I may still be away sometimes; I want you to know before I go. | love 6
+> [kind] I want you here with me. | I want to be here too. I cannot promise it every day. | love 5
+> [leave] I cannot live with that uncertainty. | Then we should say so now. I will not ask you to pretend it is easy. | love 3
+
+@ mankuwar love1
+: You asked whether I had eaten before asking whether I had won. My mother would approve.
+> [tease] I want to meet your mother. | She will ask if you have eaten. You will be tested immediately. | love 4
+> [honest] I was worried about you. | I know. I want to hear it even when I return without a story worth telling. | love 5
+> [kind] I can bring food next time. | Bring enough for two. I will not share mine with the horse. | love 3
+
+@ mankuwar love2 needs love 24
+: When a campaign ends, I do not want to be asked what glory I brought home. Ask me what I missed.
+> [honest] What did you miss? | A warm room, a full meal, and hearing someone complain about a dull day. | love 6
+> [kind] I can give you those things. | You can share them. I do not want you to become responsible for my happiness. | love 5
+> [tease] I complain very well. | I have heard. That may be one reason I keep coming back. | love 4
+
+@ mankuwar love3 needs love 42
+: I say yes to a life with you. I will still take a campaign when I choose, and I will tell you before I ride out.
+> [honest] Yes. Tell me, and come back when you can. | He smiles, relieved. "Then I choose you, and I will not hide the hard parts." | love 7
+> [kind] Let us make a plan for each campaign. | I would like that. The plan may change, but we will have started together. | love 5
+> [hard] I need you never to leave. | Then I cannot say yes. I cannot promise a life without risk. | love -3
+
+@ mankuwar camp needs love 50
+: The robe lies folded at the foot of his bedroll. He has put the sword outside the tent and the letter inside.
+> [kind] Stay and talk until sleep comes. | He tells you about the dullest day he ever had. At the flap, he says, "I hope tomorrow is dull too." | love 5
+> [tease] You put the sword away? | Only for tonight. He checks that it is within reach, then stays close until the fire dies low. | love 4
+> [leave] Keep the letter to yourself. | He nods. In the morning he says, "I will tell you before I ride." | love 2
