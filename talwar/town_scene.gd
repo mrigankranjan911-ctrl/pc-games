@@ -349,6 +349,10 @@ func _chat(p: Person, kind: String) -> void:
 		for l in pool:
 			said.erase(hash(l))
 		fresh = pool
+	# About half the time it's something that you'd only hear in this country.
+	var local: Array = World.data.street_lands.get(land(), {}).get(kind, []).filter(func(l): return not hash(l) in said)
+	if not local.is_empty() and rng.randf() < 0.55:
+		fresh = local
 	var l: String = fresh[rng.randi() % fresh.size()]
 	said.append(hash(l))
 	p.set_meta("says", l)

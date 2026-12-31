@@ -58,6 +58,7 @@ static func bag(t: String) -> Dictionary:
 static func load_data() -> void:
 	if not data.is_empty():
 		return
+	Crowns.load_data()
 	data.goods = table("goods", ["id", "name", "price", "food"])
 	data.realms = table("realms", ["id", "name", "colour", "power", "aggr", "culture", "capital", "wars", "text"])
 	data.cities = table("cities", ["id", "name", "x", "y", "realm", "land", "people", "makes", "wants", "pic", "text"])
@@ -111,6 +112,9 @@ static func load_data() -> void:
 	data.petitions = _read_events("petitions")
 	Story.read()
 	data.street = _by_kind("street")
+	data.street_lands = {}      # land: {who: [lines]}
+	for l in Story._lines("street_lands"):
+		data.street_lands.get_or_add(l[0], {}).get_or_add(l[1], []).append(l[2])
 	data.siege_says = _by_kind("siege_says")
 	data.promises = table("promises", ["id", "kind", "args", "days", "text", "after", "like", "does"])
 	data.people = table("people", ["id", "traits", "past", "want", "fear", "secret", "family", "ends", "wed"])
@@ -465,7 +469,7 @@ func begin(hero: Dictionary, sd := 0) -> void:
 	for id in s.lords:
 		if data.lords[id].rank != "zamindar" and rng.randf() < 0.45:
 			ride_out(id)
-	tell("You ride out of %s with a sword, a few men and somebody else's horse. The old Emperor's ill, and his four sons are at war." % home.name)
+	tell("You ride out of %s with a sword, a few men and somebody else's horse. %s" % [home.name, "The old Emperor's ill, and his four sons are at war." if home.realm in ["dara", "aurangzeb", "shuja", "murad"] else "Far away in Agra the Emperor's ill, and his four sons are at war."])
 
 
 static func base_mult(c: Dictionary, g: String) -> float:
@@ -932,16 +936,21 @@ func _new_day() -> void:
 	if s.at == "" and s.day >= s.next_event:
 		s.next_event = s.day + rng.randf_range(7, 13) - s.wild * 2
 		var here := land_at(s.pos)
-		var pool: Array = data.events.filter(func(e): return (e.lands[0] == "any" or here in e.lands or e.lands[0].begins_with("tag:") and e.lands[0].substr(4) in s.me.get("story", [])) and s.day - s.seen.get(e.id, -999.0) > 90)
+		var near := near_city()
+		var pool: Array = data.events.filter(func(e): return (e.lands[0] == "any" or here in e.lands or e.lands[0].begins_with("in:") and data.cities[near].realm in e.lands[0].substr(3).split("+") or e.lands[0].begins_with("tag:") and e.lands[0].substr(4) in s.me.get("story", [])) and s.day - s.seen.get(e.id, -999.0) > 90)
 		if not pool.is_empty():
 			var e: Dictionary = pool[rng.randi() % pool.size()]
 			var mine := pool.filter(func(x): return x.lands[0].begins_with("tag:"))
+			var local := pool.filter(func(x): return x.lands[0].begins_with("in:"))
 			if not mine.is_empty() and rng.randf() < 0.2:
 				e = mine[rng.randi() % mine.size()]
+			elif not local.is_empty() and rng.randf() < 0.5:
+				e = local[rng.randi() % local.size()]
 			s.seen[e.id] = s.day
 			news.append({kind = "event", event = e})
 	s.hp = minf(full_hp(), s.hp + (9.0 + best("heal") * 2.0) * (1.0 + s.get("mend", 0.0) / 100.0))
 	Story.watch_vow(self)
+	Crowns.day(self)
 
 
 func _eat() -> void:
@@ -1794,6 +1803,7 @@ func robbed() -> void:
 
 
 func beaten_party(p: Dictionary) -> int:
+	Crowns.beaten(self, p)
 	var loot := int(p.men * p.q * rng.randf_range(3.0, 6.0))
 	if p.kind == "caravan":
 		loot = 40
@@ -1861,6 +1871,14 @@ func effects(text: String) -> void:
 			"kin": s.kin[w[1]].love = clampf(s.kin[w[1]].love + float(w[2]), -50, 100)
 			"give": Story.give(self, w[1])
 			"health": s.body = clampf(s.get("body", 0.0) + float(w[1]), -40, 40)
+			"garrison": s.cities[w[1]].garrison = clampi(s.cities[w[1]].garrison + int(w[2]), 15, 900)
+			"war":
+				if s.realms[w[1]].alive and s.realms[w[2]].alive:
+					declare(w[1], w[2])
+			"peace" when at_war(w[1], w[2]):
+				s.wars.erase(pair(w[1], w[2]))
+				s.truce[pair(w[1], w[2])] = s.day + 200
+				tell("%s and %s have made peace." % [cap(realm_name(w[1])), realm_name(w[2])], true)
 			"wage": s.wage = s.get("wage", 0.0) + float(w[1])
 			"heal": s.mend = s.get("mend", 0.0) + float(w[1])
 			"wait": s.wait_until = s.day + float(w[1])
@@ -1890,6 +1908,17 @@ func save(path: String) -> bool:
 	return true
 
 
+## Saves from before a lord or a relative was written don't know them yet.
+func _catch_up() -> void:
+	for id in data.lords:
+		if not s.lords.has(id):
+			var l: Dictionary = data.lords[id]
+			s.lords[id] = {rel = 0, realm = l.realm if s.realms[l.realm].alive else s.cities[l.city].realm, men = int(l.men), held = "", met = false, party = -1, wait = 6.0, visit = -99.0}
+	for id in data.kin:
+		if not s.kin.has(id):
+			s.kin[id] = {love = 0, met = false, state = "", visit = -99.0, secret = false}
+
+
 func restore(path: String) -> bool:
 	load_data()
 	var f := FileAccess.open(path, FileAccess.READ)
@@ -1899,5 +1928,6 @@ func restore(path: String) -> bool:
 	if not d is Dictionary or d.get("version") != 2:
 		return false
 	s = d.s
+	_catch_up()
 	rng.randomize()
 	return true

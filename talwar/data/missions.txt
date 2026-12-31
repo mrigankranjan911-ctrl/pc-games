@@ -1,0 +1,433 @@
+# The four royal tasks of every kingdom. You get them by serving its ruler.
+# @ realm step | what to do | title
+#   go place            ride there (a city or a village)
+#   beat who n          win n fights against bandits, or against a realm's men
+#   bring good n        carry it to the capital
+#   fight place n q culture    a set battle at a place; n = 1 is a duel, alone
+# : what the ruler says    ~ what you find when it's done    > choice | what happens | changes
+
+@ dara 1 | go lahore | The great secret
+: "I've had fifty books put into Persian with the help of Benares pandits, and I believe that they're the hidden book the Quran speaks of. My teacher's old friends in Lahore should read it before my brothers' friends do. Take it to them. Don't let anybody burn it on the way."
+~ The old men at Mian Mir's tomb read all night with one lamp. At dawn the eldest shuts the book. "It's true," he says, "and it'll be the death of him. A king may think it. He mayn't publish it."
+> Tell Dara to publish it | He's so happy that he forgets to ask about the army. Copies go out to every city, and so do the angry sermons. | lord dara 12, deed learning 3, samaj brahmins 6, lord jafar -6
+> Tell him to wait until he's won | He puts it in a drawer. He takes it out again whenever he thinks nobody's looking. | lord dara 6, deed honour 1, lord jafar 6
+> Bury the book at the tomb | You say it was lost at the river. He starts translating it again from memory. | lord dara 2, deed lies 2
+
+@ dara 2 | beat aurangzeb 2 | Dust in the south
+: "My brother says that he's only coming to see his sick father. He's bringing thirty thousand men to hold the flowers. Meet two of his columns before they meet each other, and I'll sleep. I haven't slept since January."
+~ You lay two of Aurangzeb's standards on the carpet. Dara looks at the blood on one of them and asks what the man's name was. The generals look at the ceiling.
+> Tell him the name | You did ask. He writes it down. He's the only prince who would, and you can see that it's going to matter. | lord dara 14, deed honour 2, renown 6
+> Tell him to hang them over the gate | They hang there by evening. The city cheers, and the bankers unlock their doors. | lord dara 8, renown 14, samaj khatris 5
+
+@ dara 3 | go agra | The general who agrees
+: "Khalilullah Khan commands my right wing. He agrees with everything I say. Raja Ram Singh Rathore has never agreed with me once. I'm told that one of them is writing to Aurangzeb. Go to Agra and find out which, before I have to stand between them."
+~ It takes one evening and one drunk secretary. Khalilullah's letters go south in a melon seller's cart. His last one says: "When he's winning, I'll tell him to get down from his elephant."
+> Arrest him at breakfast | He goes quietly, and he's still agreeing. Half the right wing goes home with him. | lord dara 16, garrison agra -15, realm aurangzeb -6
+> Feed him a false plan | Aurangzeb's guns spend a week pointing at an empty field. Nobody in camp trusts a melon now. | lord dara 12, deed lies 1, garrison agra 20
+> Sell him your silence | 500 rupees, in a very nice purse. You'll think of it later, on a bad day. | money 500, lord dara -5, deed lies 4
+
+@ dara 4 | fight agra 26 2.2 turk | Samugarh
+: "They've found a ford. They'll be on the plain at Samugarh by morning, eight miles from my father's bed. I'll be on the elephant, where the men can see me. I'd like you to be somewhere near its left foot."
+~ In the worst of it a voice shouts that he should get down and ride a horse, because the day's won. You've heard that sentence before. You hold on to the elephant's rope and shout louder. He stays up, the men can see him, and the line doesn't break.
+> Chase them to the river | They throw their guns in after them. Your name's in the bazaar before you are. | lord dara 20, renown 30, garrison agra 25, deed battle 3
+> Let them go, they're his brothers' men | He's crying when he thanks you. The bards don't know what to do with it, and then they do. | lord dara 24, renown 18, deed peace 3, peace dara murad
+
+@ aurangzeb 1 | go burhanpur | A man of prayer
+: "I want nothing. A corner to pray in. But my brother is an unbeliever and my father is his prisoner, so I'm obliged to take an army. Go to Burhanpur and see why the guns are late. Don't raise your voice. I'll hear if you do."
+~ The guns are late because the oxen haven't been paid for. The owner of the oxen is a widow. The quartermaster has offered her heaven.
+> Pay her from your own purse | The guns move by noon. A note comes, with the money in it, exact to the copper, and one word: "Noted." | money -60, lord aurangzeb 12, deed justice 2
+> Take the oxen | They move by noon as well. She follows them for two miles, asking each one to come home. | lord aurangzeb 4, deed cruelty 2
+
+@ aurangzeb 2 | go golconda | The arrest of a friend
+: "Mir Jumla has the best guns in India, and a family in Delhi that my brother can hang. So he must be my prisoner, against his will, with his full agreement. Go down to Golconda and let it be known how cruel I've been. Weep, if you can."
+~ You tell it in the wine shops, and by night it's a ballad. Then a man sits down by you and puts a very large diamond on the table. He says that Dara would pay more for the true version.
+> Push the diamond back | You hear nothing about it. A month later Aurangzeb mentions, in passing, the weight of it. | lord aurangzeb 16, deed honour 2, lord mirjumla 10
+> Take it, and say nothing useful | Dara gets a story about ghosts. You get the stone. | goods gems 1, deed lies 2, lord aurangzeb -3
+
+@ aurangzeb 3 | beat dara 2 | Your brother's keeper
+: "I've written to Dara as a brother. He's answered with cavalry. Break two of his columns. Be quick, and be clean about it. I shall have to answer for every one of them, and I keep a list."
+~ He's sewing a prayer cap when you come in. He asks how many of Dara's men there were. You tell him. He puts the needle down for as long as it takes to say one line for them, and picks it up again.
+> Ask what he'll do with Dara | "What he'd do with me," he says. It isn't true, and you both know it, and neither of you says so. | lord aurangzeb 12, deed honour 1
+> Ask for the prisoners' lives | He gives you all of them. "Mercy costs little before a victory," he says. "Remind me of it after." | lord aurangzeb 6, deed peace 3, men 8
+
+@ aurangzeb 4 | go agra | The water of Agra fort
+: "My father won't open the fort. He's an old man with a great deal of water. If the river gate were shut he'd have only the well, and that's bitter. I can't order it. I'm telling you what I can't order."
+~ The river gate has six guards. From the balcony above, a thin old voice asks who's there. He says he can see the tomb from up there, if somebody would move the curtain.
+> Shut the gate | In three days the keys come down. So does a letter: "Praise be to the Hindus, who give water to their dead." It's addressed to his son. You carry it. | lord aurangzeb 26, deed cruelty 4, renown 10, garrison agra -40
+> Leave it open, and move the curtain | You say that it couldn't be done. Aurangzeb looks at you for the length of a prayer. "No," he says. "I didn't think that it could." | lord aurangzeb -6, deed honour 4, renown 16
+> Talk the old man out | It takes a night, and he tells you about the marble. In the morning he opens it himself. It's the only gate in the war that nobody broke. | needs charm 5 | lord aurangzeb 18, deed peace 4, renown 24, garrison agra -40
+
+@ shuja 1 | go patna | Boats before dawn
+: "Come in, come in, mind the peacock. I'm Emperor, you know. I've had the coins done. Would you go up to Patna and see if the boatmen have heard? I need nine hundred boats, and they keep asking which emperor."
+~ They've heard. They've also not been paid since the last emperor. Their headman's playing cards on an upturned hull, and he's winning.
+> Pay a week in advance | Nine hundred boats, and a tenth of them sink. That's better than usual. | money -80, lord shuja 12, garrison patna 15
+> Play him for it | You lose your boots and win the fleet. | needs talk 4 | lord shuja 16, renown 8
+> Seize the boats | You get nine hundred boats and no one who can steer them. | lord shuja 3, deed cruelty 1
+
+@ shuja 2 | beat dara 2 | The nephew
+: "Dara's boy is coming down the river with Raja Jai Singh. He's a sweet boy. I taught him to swim. Do stop two of his columns for me, and if you see him, tell him that his aunt sends mangoes."
+~ Shuja's got a feast laid before you've washed. He wants to hear it all, and then he doesn't. He asks if you saw the boy. You did, on a grey horse, shouting at men twice his age to stand.
+> Say that he fought well | "He would," says Shuja, very pleased. He sends the mangoes through the lines that night. They come back with a thank-you note. | lord shuja 14, deed honour 2, realm dara 6
+> Say that the boy must be taken next time | He stops eating. Then he nods. Then he asks for the musicians, loudly. | lord shuja 8, renown 8
+
+@ shuja 3 | fight sripur 18 1.8 firangi | Men with parrots
+: "The Portuguese from Chittagong come up the tide in the dark and take people. Whole villages, with a cane through their palms. I've been meaning to do something for eighteen years. Would you? I'd come, but there's a poet staying."
+~ There are sixty people under the hatches of the last boat. The captain says that he's a gunner by trade, and a good one, and that he's never liked this work.
+> Hang him, and free them | The village plants a tree where it was done. It does very well. | lord shuja 12, deed justice 3, samaj jats 6, realm firangi -8, renown 14
+> Free them, and hire him | He's a very good gunner. The people you freed watch him from the bank until you're out of sight. | lord shuja 12, deed trade 1, garrison dhaka 25, samaj outside -5
+
+@ shuja 4 | go dhaka | The boat that's always ready
+: "I'm told there's a king in Arakan who gives shelter to princes. I keep a boat at Dhaka with my wife's trunks in it. I've never told anyone. Go and see that it's dry. And tell me, honestly, whether I ought to be on it."
+~ The boat's dry. It's got silk cushions, a chess set, and no fresh water. The boatman's from Arakan. He says that his king does take in princes. He says, looking at the trunks, that they never seem to leave.
+> Tell him to burn it, and fight | He does it himself, with a torch, in his slippers. The whole army sees it. Nobody who was there ever forgets it. | lord shuja 24, renown 20, garrison rajmahal 35, morale 8
+> Tell him to make peace with Dara | They write to each other like boys. Half of Bengal to one, the river to the other, and the aunt decides about the mangoes. | lord shuja 18, peace shuja dara, deed peace 4
+> Put water in it | "Yes," he says. "That's kind." He looks older. You've seen what's in that boatman's eye, and you've said nothing. | lord shuja 8, deed lies 2
+
+@ murad 1 | go surat | The loan
+: "I'm no good at sums. I took eleven lakhs from the Surat bankers and they've stopped asking me to dinner. Go and make it right! Hit somebody if you like. I always feel better after."
+~ Virji Vora gives you tea. He owns more ships than the prince has cannon. He says that the money isn't the matter. He'd like a paper, with a seal, that says it was a loan.
+> Give him the paper | He frames it. Lending starts again the same day. Murad signs without reading, and asks if there was any fighting. | lord murad 8, samaj khatris 12, deed trade 2
+> Tell him it was a tax | He nods, and pours your tea back into the pot. Four ships sail for Hormuz that week and don't come back. | lord murad 10, samaj khatris -10, money 120
+
+@ murad 2 | go ahmedabad | A letter in the night
+: "Ali Naqi's my minister, and he's the only one who tells me the truth, and now I've got a letter here in his own hand, to Dara! They found it on a courier. I'm going to put a spear through him in the morning. Sit with me. I hate mornings."
+~ You look at the letter by the lamp. The hand's right. The seal's right. But Ali Naqi has written "your servant" and spelt it properly, and you've seen forty of his letters, and he never does.
+> Say that it's forged | Murad looks at it upside down, and then at you. He lets out a breath like a horse. In the morning he puts the spear through the target instead, and Ali Naqi scolds him about the cost of targets. | lord murad 18, deed justice 4, renown 12, garrison ahmedabad 20
+> Say nothing | He does it himself, and he cries afterwards. The man who forged it sends you a fine shawl. | lord murad 6, deed lies 4, goods shawls 1
+
+@ murad 3 | beat dara 2 | The bravest man in India
+: "They say Dara's got a new army! Good! The last one was too small. Come and hit it with me. I'll take the front and you take whatever I leave. Two columns, before supper."
+~ He's got an arrow in his cheek, and he's laughing so hard that the surgeon can't get hold of it. His elephant looks like a hedgehog. He counts forty arrows in the howdah and has it sent to be kept for ever.
+> Drink with him all night | By morning he's told you everything: Aurangzeb's promise, the split, all of it. He's got it on the back of a menu. | lord murad 18, morale 8, renown 10
+> Tell him to wear a helmet | He's touched. Nobody's told him to be careful since his mother. | lord murad 14, deed honour 1
+
+@ murad 4 | go agra | Supper with a brother
+: "Aurangzeb's asked me to supper! He says I'm to be emperor of half of it, and he only wants a prayer mat. There'll be kababs. He's sent wine, and he doesn't even drink! Come with me. You look worried. You always look worried."
+~ The tent's lovely. There's wine for Murad and none for his brother. A girl's been told to rub his feet until he sleeps. Behind the carpet wall you can hear somebody counting out a set of golden chains, link by link, so that they won't clink.
+> Get him out through the kitchen | He thinks it's a joke until he sees the chains. He doesn't laugh again for a week, and he never forgets who carried him. | lord murad 30, renown 20, war murad aurangzeb, realm aurangzeb -30
+> Wake him, and let him choose | He wakes, and looks, and goes out and says to his brother's face what no one ever has. Then he rides home and sleeps with a sword. | needs talk 5 | lord murad 26, deed honour 4, war murad aurangzeb, renown 14
+> Finish your kabab | They take him out on an elephant with the curtains shut. Three others go the other way with their curtains shut too, so nobody will know which to rescue. You know. | lord murad -30, realm aurangzeb 25, deed lies 5, money 400
+
+@ mewar 1 | bring iron 4 | A garden with towers
+: "In my father's time we promised the Mughals never to mend the walls of Chittor. I'm not mending walls. I'm making a garden. It needs a great deal of stone, and four loads of iron, for the roses."
+~ The masons take the iron without a word. Up on the hill you can see the roses. They're thirty feet high, with slits for archers. A Mughal clerk has been sent to look, and he's standing at the bottom with his notebook.
+> Show him round | You talk about roses for three hours. He writes "roses". He's got a family. He'd like to get home to it. | lord rajsingh 14, renown 6, garrison udaipur 25
+> Buy his notebook | It costs you sixty rupees, and he throws in the pen. | money -60, lord rajsingh 12, garrison udaipur 25, deed lies 1
+
+@ mewar 2 | go jodhpur | Two houses, one horse
+: "Marwar and Mewar have the same enemies, and we've spent two hundred years arguing about who sits higher at dinner. Go to Jaswant Singh. Tell him that I'll sit wherever he likes, once, if he'll ride with me."
+~ Jaswant Singh hears it in front of his whole hall. There's a long quiet. Then an old Rathore gets up, carries his own cushion down the room and puts it on the floor, at nobody's end. "There," he says. "I'm tired."
+> Sit down on the floor beside it | In a minute the whole court's on the floor. It's the first joke the two houses have ever shared, and they get a treaty out of it. | lord rajsingh 14, lord jaswant 10, realm marwar 10, renown 10, deed peace 2
+> Insist on the Rana's place | You get it. You get everything you asked for, and nobody means a word of it. | lord rajsingh 8, deed honour 1
+
+@ mewar 3 | fight sambhar_v 20 1.9 hindustani | The new king's ride
+: "When a Rana's crowned he goes hunting in his enemy's land. It's called the tika ride. We haven't done it for a hundred years. The princes are all looking at one another, and there's a garrison at the salt lake that's eating our tax. Come hunting."
+~ The garrison's gone, and the treasury at the lake is standing open. It's the first time since Akbar that a Rana's flag has flown on this side of the hills. The salt workers have come out to look. They're owed six months.
+> Pay them out of the chest | They carry you round the lake. It's very salty. Next spring half of them turn up in Udaipur with pikes. | lord rajsingh 14, samaj artisans 10, men 6, deed justice 3, renown 12
+> Take it all home | The Rana builds a lake with it. They'll say for ever that it was a famine work. It was mostly your raid. | lord rajsingh 18, money 350, renown 12
+
+@ mewar 4 | go udaipur | Two letters
+: "Dara offers me the four districts his father took from mine. Aurangzeb offers me the same four, and two more. They've both sent the same sort of paper. You've carried my water for a year. Tell me what a Rana should do, and I'll do it."
+~ The two letters are lying side by side by the lake. There's a third thing on the table, an old one: the umbrella that a Jhala carried at Haldighati, so that they'd kill him and not the Rana.
+> Dara: he keeps his word when it hurts him | The Rana signs before the lamps are lit. "He'll lose," he says. "But I'd like to have been on that side." | lord rajsingh 20, war mewar aurangzeb, realm dara 30, renown 15
+> Aurangzeb: he'll win | The Rana signs, and washes his hand. You get the six districts. They're good ones. | lord rajsingh 10, realm aurangzeb 30, garrison udaipur 40, deed lies 1
+> Neither: burn both, and raise the umbrella | They burn very well. In the morning there's a red flag over Udaipur, and for the first time in forty years it isn't dipped to anyone. | lord rajsingh 26, renown 25, garrison udaipur 30, deed honour 4
+
+@ marwar 1 | go pali | The boy and the camels
+: "My camel men drove a herd through somebody's crops, and when they swore at the boy who owned them, he killed one. They want his head. His name's Durgadas, and he's Asakaran's son. Asakaran says that he hasn't got a son. Go and see."
+~ The boy's in the field, trying to stand the millet up again. He's not sorry. "He called the fort a white-roofed shed with no roof on," he says. "And he was riding on our food." His mother's behind the door with a sickle.
+> Bring him to court as he is | He tells the Maharaja the same thing in the same words. Jaswant Singh laughs until he has to sit. "This one'll hold up Marwar when it's falling," he says. He's right, too, but not yet. | lord jaswant 14, lord durgadas 20, deed justice 3, renown 8
+> Make him pay for the man | He pays in millet, a bag a year. He brings it himself, every harvest, and he never bows. | lord jaswant 8, lord durgadas 6
+
+@ marwar 2 | fight burhanpur 24 2.0 turk | The river at Dharmat
+: "I've been sent to stop two princes, with orders not to hurt either of them. I read philosophy, and even I can't make sense of it. They're over the river. I'm going to charge. It's what we do when we don't know what to do."
+~ The Rathores went through the guns twice, on foot at the end. When it's over Jaswant Singh's bleeding from two places and wants to go in again and die. Four old men have got hold of his bridle. They're all looking at you.
+> Lead his horse out | You take the rein and you walk. He curses you for eleven miles. He's alive for every one of them. | lord jaswant 16, renown 14, deed honour 2, men -4
+> Go in with him | You both come out of it. You don't really know how. There's a song about it by the next well. | lord jaswant 22, renown 26, men -9, deed battle 4
+
+@ marwar 3 | go jodhpur | The gates are shut
+: "Send somebody ahead to Jodhpur. Tell the Rani that I'm coming home. I'd go myself, but I've heard that she's shut the gates. She says that a Rathore comes home with a victory or on a shield. I seem to have come on a horse."
+~ She's standing over the gate herself. "That's not my husband," she calls down. "My husband's dead at Dharmat. This one's a guest, and we're not receiving." She's holding the rail very hard.
+> "He lost eight thousand men and didn't run. Who do you think walked here?" | It's quiet for a long time. Then she says that the food's cold, and that he can eat it cold. The gate opens about a foot. | lord jaswant 18, deed honour 3, renown 10
+> Send for her mother | Her mother comes, and has the cook serve him in wooden bowls. "We don't use iron in front of him," she says. "He's frightened of the noise." They all have to laugh, in the end. | needs charm 4 | lord jaswant 22, deed peace 2, renown 8
+
+@ marwar 4 | go amber | The word of a Rathore
+: "Dara's asked me to meet him at Ajmer with twenty thousand men. I swore I would. And Mirza Raja Jai Singh's written to say that only a fool keeps a promise to a man who's losing. Go to Amber. Find out what he's been paid, and then tell me what I am."
+~ Jai Singh gives you grapes. He hasn't been paid anything. "I've buried three emperors' plans," he says. "I'm trying to have some Rajputs left at the end of this one." He means it, and that's the worst of it.
+> "Tell Dara yes. You swore." | The Rathores ride for Ajmer. When Dara sees the dust he thinks that it's the enemy, and then he sees the kites on the flag, and he has to turn his face away. | lord jaswant 24, realm dara 35, war marwar aurangzeb, renown 22, deed honour 4
+> "Stay at home. He's right about the end of it." | Jaswant Singh stays at home. He writes a very good book that year, about duty. | lord jaswant 6, lord jaisingh 14, peace marwar aurangzeb, deed peace 2
+> "Hold the desert, and let them all starve in it" | He fills in the wells on the Ajmer road and stands at the last one. Both princes write, very politely, asking for water. | lord jaswant 18, garrison jodhpur 45, renown 14
+
+@ amber 1 | go patna | The prince's tutor
+: "I'm taking Dara's boy down the river to beat his uncle. I'm to win, but not too well, and the boy's to think that he did it. You'll carry my letters. You'll notice that there are two sets. You won't mention that you've noticed."
+~ One set's for the Emperor, and it's about the boy's courage. The other has no name on it. It's a list: which lords pray loudly, which ones sell horses to both sides, which ones have daughters at which court. It's the whole war on two sheets.
+> Deliver both, and say nothing | "Good," says Jai Singh, when you're back. It's the longest praise anyone in Amber's ever had from him. | lord jaisingh 16, deed honour 1
+> Copy the list first | It's worth a great deal, and you'll be reading it for years. He's left you a note at the bottom: "I'd have done the same. Don't do it twice." | lord jaisingh 4, skill talk 1, deed lies 2
+
+@ amber 2 | beat shuja 2 | Dawn at Bahadurpur
+: "Shuja gets up at ten. I've been getting up at four since I was a boy of ten. So we'll fight him at five. Do two of his columns for me, and don't break his furniture. I'd like him to have something to go home to."
+~ They were in their nightshirts. Shuja got away on a barge with one shoe on, still calling out to somebody to save the cook. Prince Sulaiman's flushed and happy and wants to chase him to the sea.
+> "Chase him, Highness" | He does, for a month, and he's brilliant at it. He's also four hundred miles from Agra when his father needs him. Jai Singh looks at the map and says nothing, in a particular way. | lord jaisingh 12, renown 12, realm shuja -10
+> "Your father'll need you by May" | The boy's face falls, and then it sets. He turns the army that night. Jai Singh looks at you as if you'd moved a piece that he'd been saving. | lord jaisingh 4, lord dara 16, garrison agra 30, deed honour 2
+
+@ amber 3 | go srinagar | A guest in the hills
+: "Sulaiman's run to the hills, and a raja there has given him shelter. I'm asked to have him handed over. The raja says that he'd sooner lose his kingdom than sell a guest. I'm surrounded by honest men. It's very tiring. Go and speak to the boy."
+~ He's grown a small beard, and he's teaching the raja's children chess. He isn't frightened of dying. He's frightened of the poppy water, the kind that they give to princes, a cup every morning until there's nobody there. He asks if you'd see that it's quick.
+> Take him over the snow to Tibet | You leave a pony's tracks going the other way. Next year a letter comes, about yaks. | lord jaisingh -4, lord dara 24, realm aurangzeb -15, deed honour 5, renown 14
+> Give your word and take him in | You give your word. They keep it for three weeks. | lord jaisingh 16, realm aurangzeb 25, deed lies 4, money 300
+> Tell Jai Singh that he wasn't there | "No," says Jai Singh. "I expect it was somebody like him." He crosses out a line. You think that he's relieved. You'd never be able to prove it. | lord jaisingh 12, deed honour 2
+
+@ amber 4 | go amber | What a Kachhwaha wants
+: "They'll offer me the Deccan when it's over, and I'll take it, and I'll win. Then they'll be afraid of me. My son says that I should ask for something for once. I've forgotten how. Come up on the roof. Nobody can hear us there except the monkeys."
+~ You can see it all from the roof: the wall going up and down the hills like a dropped rope, the lake, the elephants coming up from their bath. "My great-grandfather gave his daughter to Akbar for this," he says. "I've never been certain about the price."
+> "Then stop paying it" | He looks at the wall for a long time. In a month there isn't a Mughal clerk left in Amber, and everybody's far too polite to ask where they went. | lord jaisingh 24, renown 22, garrison amber 50, realm aurangzeb -15, realm dara -10
+> "Ask them for peace, while you can still name it" | He writes to all four princes in one night. For once, nobody can find the second set of letters, because there isn't one. | lord jaisingh 20, peace amber shuja, deed peace 4, renown 14
+> "Ask for Ajmer, and more daughters-in-law" | He laughs out loud. The guards come running, because they've never heard it. | lord jaisingh 14, money 400
+
+@ gond 1 | go pachmarhi | Whose tree is it?
+: "Two of my villages are fighting about a mahua tree. One says it fell on their side. It hasn't fallen. It's standing up. Go and see if you can make it a smaller war. And bring me back some of the flowers, before they drink them all."
+~ It's a very fine tree. The boundary runs straight through the middle of it. An old woman's sitting at the bottom, where she's sat for sixty years, and nobody's asked her.
+> Ask her | She says that the tree belongs to the bees, and that the two headmen are brothers-in-law and ought to be ashamed. The headmen are ashamed. You're drunk by four. | lord koksingh 14, samaj forest 8, morale 5, deed justice 2
+> Cut it down | There's nothing to fight about now. There's nothing to drink either. Nobody in the forest speaks to you until the rains. | lord koksingh -6, samaj forest -12
+
+@ gond 2 | bring salt 5 | Salt
+: "We've iron, teak, honey, tigers and lac, and not one grain of salt. The traders know it. They'd have the shirt off my back for a bag, if I wore a shirt. Bring me five loads and I'll show you something that I don't show the Mughals."
+~ He counts it with his own hands, and puts some on his tongue, and shuts his eyes. Then he takes you a mile into the trees. It's a city: walls, a tank, a gate with an elephant and a lion on it, all eaten by figs. "My grandfather's," he says. "We used to be rather large."
+> "You could be again" | "I know," he says. "That's why I keep the road bad." But he has the figs cut off the gate that winter. | lord koksingh 16, renown 8, garrison deogarh 25
+> Ask about the elephant and the lion | It's a Gond lion. It's riding on the elephant. "He's the Mughal, and we're on top," he says. "The sculptor told them it was a goat." | lord koksingh 14, deed learning 2
+
+@ gond 3 | fight ramtek 20 1.8 hindustani | Eleven years' tribute
+: "They've come for the tribute at last. All eleven years. They've brought a captain, some elephants and a clerk with an abacus. I've sent him eleven jars of honey, one for each year. He's sent back the jars."
+~ They came in on the bad road, in a line, and the forest did most of it. The clerk's up a tree with his abacus. He asks if he may go on with his sums. He says that they're the only thing keeping him calm.
+> Let him finish, then agree a figure | It comes to four elephants, over twenty years, to be chosen by the Raja. The Raja's got four in mind. | lord koksingh 16, deed peace 3, deed trade 1, renown 10
+> Send him home in a honey jar | Not all of him fits, but he's a good sport. Nobody comes for the tribute again. | lord koksingh 18, renown 16, garrison deogarh 20
+
+@ gond 4 | go deogarh | The boy who went to Delhi
+: "My grandson wants to go to the Emperor's court. He says that we're frogs in a well. If he goes he'll come back with a new name and a new god and an army of clerks. If he stays he'll hate me. You've been out there. Is it bigger than the well?"
+~ The boy's about twenty, with a Persian book under his arm and beads round his neck. He's got both sets of clothes laid out on the bed. The old king's waiting in the passage, being very quiet, and you can see his feet under the curtain.
+> "It's bigger. Go, and come back." | He goes in both sets of clothes. The old man gives him a jar of honey and one piece of advice: "Count the elephants." In three years there are roads here, and a school. | lord koksingh 18, samaj forest -4, garrison deogarh 25, deed learning 3
+> "It's another well, with marble round it" | The boy laughs, and he unpacks. He builds the school here. He teaches Persian under the mahua tree, and the bees can't stand it. | lord koksingh 22, samaj forest 10, renown 10
+> "Ask your grandfather. He's behind the curtain." | There's a pause. Then there's a sneeze. Then they're both shouting, and then they aren't. | needs talk 4 | lord koksingh 26, renown 12, deed peace 2
+
+@ maratha 1 | go bijapur | A letter to my father
+: "My father's a great man, and he works for my enemy. If I win they may brick him up in a wall again. They did it once, and they left one brick out for him to write to me through. Take him this. Read it if you like. It's mostly about mangoes."
+~ Shahaji reads it standing up, twice. He says loudly, for the servants, that his son's a scoundrel and that he's got no son. Then he writes four lines on the back of it, and his hand isn't steady. "He's got my temper," he says. "Tell him he's got my temper, and he's to hide it."
+> Take the four lines back | Shivaji reads them, and folds them small, and puts them in the sheath of his sword. He says nothing at all for an hour. He's a man who talks. | lord shivaji 16, lord shahaji 12, deed honour 2
+> Ask Shahaji to come over | "And be another chief in my son's tent?" he says. "No. I'm more use to him as a worry." He sends you off with forty horsemen who've lost their way, all facing Pune. | needs talk 5 | lord shivaji 18, men 12, lord shahaji 6, garrison rajgad 15
+
+@ maratha 2 | go chaul | The lady of Kalyan
+: "My men took a treasure convoy from Kalyan, and they've taken a woman with it. She's the governor's daughter-in-law. They thought that I'd be pleased. I want you to take her home, today, with everything she came with, and tell them all why."
+~ She's sitting very straight on a trunk, with a hairpin in her fist. She's been told a good many things about Shivaji. You give her his message: that he'd have been better looking if his mother had been as lovely as she is, and that she's going home.
+> Ride at her side all the way | At the gate she gives the hairpin to you. "I was going to use it," she says. By the next moon they're telling it in every village on the coast, and in this one thing they've got it right. | lord shivaji 18, deed honour 4, renown 16, realm bijapur 4
+> Send her with an escort, and count the treasure | She gets home. The treasure's eleven lakhs, and it builds four forts. Somebody's named one after her horse. | lord shivaji 10, money 200, garrison rajgad 25
+
+@ maratha 3 | beat bijapur 2 | Mountain rats
+: "They call us rats. Good. A rat's never where you put your foot. There are two Bijapuri columns on the plain. Hit them where the road's narrow, take the horses, and be gone before they've got their boots on. If you're feeling brave, go home and lie down until it passes."
+~ You bring in the horses with their hooves wrapped in rag. Shivaji walks down the line and feels each one's legs, like a farmer. He knows the price of all of them. "A kingdom's a thing you can feed," he says. "Write that down. No, don't. We need the paper."
+> Give the horses to the peasants who hid you | They're the worst cavalry in India for about six weeks. Then they aren't. | lord shivaji 18, samaj marathas 10, men 10, deed justice 2
+> Give them to the captains | Netaji Palkar chooses first, and grins at you with all his teeth. | lord shivaji 10, lord netaji 14, money 150
+
+@ maratha 4 | fight wai 1 2.8 afghan | The embrace
+: "Afzal Khan's broken my family's temples and sworn to bring me in alive. He wants to meet me, each of us with one man. He'll put his arms round me. He's got a dagger, and he's killed that way before. I'll be wearing mail under my shirt. I need somebody to be my one man. His is Sayyid Banda, and he's very good."
+~ It's done in the time that it takes to breathe in. Afzal's arm went round Shivaji's neck, and there was the scrape of a dagger on mail, and then the big man was looking down at himself in surprise. You had your own business to see to. Now the horns are blowing, and the whole forest's standing up.
+> Sound the attack | Bijapur's best army goes down in those woods in one afternoon. Shivaji has Afzal buried with honours, and a tomb built. "He was a brave man," he says. "He shouldn't have broken the temples." | lord shivaji 30, renown 40, realm bijapur -25, garrison bijapur -40, deed battle 4
+> Let the camp surrender | Four thousand men, sixty guns, and all their cooks. He gives them food and money and sends them home, and half of them turn round at the end of the road. | lord shivaji 26, renown 28, men 15, deed peace 3, garrison bijapur -25
+
+@ bijapur 1 | go torvi | The whispering dome
+: "I'm nineteen, and I'm the Sultan, and I'm not allowed out after supper. Somebody at court's telling Aurangzeb what I have for breakfast. Go and stand in the gallery of my father's tomb. Say nothing. They all go there to talk, and they've all forgotten how it works."
+~ You sit with your ear to the wall. The voice comes round the dome as clear as if it were on your shoulder. It's asking for a district and two elephants. It's the Wazir's voice. And there's a second one, that you know better. It's the Sultan's own mother, and she's beating the man down to one elephant.
+> Tell the Sultan about both | He's quiet for a bit. "Mother always could bargain," he says. Then he goes and has supper with her, and you don't know what's said, but he's let out in the evenings now. | lord adilshah 18, deed honour 2, realm aurangzeb -5
+> Tell him about the Wazir only | The Wazir retires to grow roses. The Sultan's mother sends you a ruby. There's no note with it. She knows that you'll understand. | lord adilshah 12, goods gems 1, deed lies 1, garrison bijapur 20
+
+@ bijapur 2 | beat maratha 2 | A boy with forty forts
+: "Everyone says that Shivaji's only a zamindar's son. Everyone keeps on losing forts to him. I'd write a poem about it if it weren't my own kingdom. Beat two of his bands, please, so that I can say in council that somebody has."
+~ The Sultan makes you tell it standing on the carpet with cushions for hills. He's quick. He sees what Shivaji was doing before you've finished. "He isn't raiding," he says. "He's collecting the taxes. My taxes. And they're paying him."
+> "Then tax them less than he does" | The council's horrified. He does it anyway, in nine districts. In nine districts nobody opens a gate to a Maratha that year. | lord adilshah 16, deed justice 3, samaj marathas 8, garrison bijapur 25
+> "Then send me with ten thousand more" | He gives you three, and a poem. The poem's better than the men. | lord adilshah 10, men 14, renown 10
+
+@ bijapur 3 | go goa | The guns of Janjira
+: "There's an African captain on an island who's never lost a siege, and he says that he belongs to me. He's asked for powder. So have the Portuguese, who sell it, and they say that he's a pirate. Go down to the coast and find out what I own."
+~ Siddi Fateh Khan's gun is as long as a river boat. He was sold at eleven, for a bag of dates. "Now I decide who passes," he says. He'll swear to the boy in Bijapur, if the boy will swear that nobody on this coast is sold again under his seal.
+> Swear it in the Sultan's name | You've no right to. The Sultan reads it, and turns rather red, and signs. Twenty war boats fly his flag by the monsoon, and two slave markets shut. | lord adilshah 14, lord siddi 24, deed justice 4, realm firangi -10, renown 14
+> Offer him powder and a title instead | He takes the powder. He says he's got a title. | lord adilshah 10, lord siddi 4, garrison bijapur 15
+
+@ bijapur 4 | go bijapur | The curtain
+: "I've been Sultan for two years, and I've never once given an order. She gives them. She's good at it. She kept Aurangzeb out with four letters and a cough. But I'm not a boy now. I want you in the hall tomorrow. I'm going to have the curtain taken down, or I'm going to have it nailed up. I haven't decided."
+~ The whole court's there. The curtain moves a little, as if somebody's breathing. The Sultan stands up. He's gone white, and he's forgotten his line. He looks at you.
+> Take the curtain down, and give her a chair beside his | There's a gasp you can hear in the dome. She walks out in plain white, sits, and says, "Item one." The two of them run it together, and God help their enemies. | lord adilshah 26, renown 20, garrison bijapur 45, deed honour 3
+> Kneel to him, alone | You kneel, and then they all have to. Behind the curtain there's the sound of someone getting up and going away. He rules by himself from then on, and he isn't bad. He isn't her. | lord adilshah 22, deed battle 1, renown 14
+> Shake your head | He sits down. "Mother will answer that," he says. It's a sensible thing to say, and you watch something go out in him. | lord adilshah 4, garrison bijapur 25, money 300
+
+@ golconda 1 | go kollur | A stone the size of an egg
+: "They've found a diamond at Kollur, and nobody will tell me how big it is. That's how I know. Sixty thousand people dig there, and not one can keep a secret except this one. Go and have a look. Don't hold it for long. People get ideas."
+~ The overseer opens his fist. It's like holding a piece of the river. The girl who found it is about twenty. By law she gets a turban and a few rupees. By custom she's searched every night for as long as she lives.
+> Give her its weight in silver | The overseer has to lie down. The Sultan's amused, and then he's thoughtful, and he lets it stand. Nobody hides a big one again that year. It's the best business he's ever done. | money -100, lord qutbshah 14, samaj outside 14, deed justice 4
+> Bring it straight to the Sultan | He puts it in a bowl of water, and it vanishes. He puts his hand in and takes it out, over and over, like a child. | lord qutbshah 18, money 200
+
+@ golconda 2 | go aurangabad | The invoice
+: "Two years ago Aurangzeb besieged me, and then he sent me a bill for it. A crore of rupees. I've paid half. Take him this elephant and these excuses. Be charming. I've lived on being charming for thirty years."
+~ Aurangzeb reads the excuses with a pencil. He corrects the addition. "Your master sings," he says. "Ask him what he'll sing when the money's gone." But he's short of men this spring, and everyone in the room knows it.
+> Offer him nothing until the war's over | There's a silence with a clock in it. He nods, once. He'd do the same. Golconda keeps half a crore, for now, and he writes your name down. | needs talk 4 | lord qutbshah 24, money 250, realm aurangzeb -6, renown 14
+> Pay half of the half | "Cheaper than a war," says the Sultan. He's done the sums. You start to see that they only ever come out one way. | lord qutbshah 12, realm aurangzeb 8
+
+@ golconda 3 | beat bandits 3 | The powder that didn't come
+: "Neknam Khan says that the road to Machilipatnam's full of robbers. He says it every month. He wants powder. I want quiet. Go and make three gangs of them quiet, and then perhaps he will be too."
+~ The last gang's got a mule-load of papers. They're good papers: receipts for the army's powder, two years of it, signed for and never sent. The hand's perfect. Everyone in Golconda knows that hand. It's Madanna Pant's, and he's the cleverest man in the kingdom, and he comes to see you before you've even unpacked.
+> Take the papers to the Sultan | Madanna isn't dismissed. Nobody else understands the books. But the powder comes, every month, with a note that says "as requested". | lord qutbshah 12, lord neknam 20, lord madanna -15, garrison golconda 45, deed justice 2
+> Let Madanna explain | He did sell it, to pay the interest, so that the crown jewels wouldn't have to go. It's all there in the last column. He'd like you to see that he took nothing. He didn't. | lord qutbshah 8, lord madanna 24, deed learning 1, money 200
+
+@ golconda 4 | go golconda | The man who might be next
+: "I've three daughters and no sons, and all my sons-in-law are waiting for me to cough. There's a poor cousin living in a hut with a holy man. He sings. He's got no ambition at all. I find I think about him. Go up and clap at the gate, and come and tell me if I'm mad."
+~ You clap at the gate, and at the top of the hill, a mile off, a man looks up. It's a clever fort. The cousin's sweeping the saint's yard, badly. When you tell him what it's about he goes on sweeping. "I'd be good at the parties," he says. "I'd be brave at the end, I think. Would that be enough?"
+> "It's more than most of them" | The old Sultan sends for him that night, and they sing till two. The sons-in-law listen through the wall, in despair. The people already like him. | lord qutbshah 24, renown 14, samaj sayyids 8, deed peace 2
+> "No. The fort needs a soldier." | The Sultan sighs. "Then I'd better learn to like one," he says, and he looks at you for a good deal longer than you were expecting. | lord qutbshah 18, renown 18, lord neknam 10
+
+@ mysore 1 | go melukote | The temple's grain
+: "They tell me I'm generous to the temple. I send it six hundred bags of rice each year. My wrestlers have just come back from there, and they were hungry, and they know what a hungry pilgrim looks like. Find me my rice."
+~ It takes a morning. Four hundred bags go in at the front of the store and out at the back. The head priest isn't hiding it. He's feeding the drummers' quarter, and he's written it down as "feeding the god", because if he wrote the truth the other priests would stop him.
+> Tell the king, and tell him why | He reads it, and he makes a fist, and everyone steps back. Then he laughs. Next year it's twelve hundred, and it goes in at the front of the drummers' quarter. | lord kanthirava 18, samaj outside 12, samaj brahmins -4, deed justice 4
+> Tell the king that it's all in order | "Good," says Kanthirava. The priest sends you a sweet, wrapped in a leaf, and nothing else. It's a very good sweet. | lord kanthirava 8, samaj outside 6, deed lies 1
+
+@ mysore 2 | beat madurai 2 | The war of the noses
+: "Tirumala Nayak's men have a new custom. They cut the noses off my farmers and send them to him in sacks. I'm told that he pays by weight. I don't want it answered in the same coin. But I want it answered."
+~ Two columns are broken, and there are prisoners. The Dalavay's tent has got a barber in it, sharpening something. A line of Mysore farmers has come to watch, with cloths tied across their faces.
+> Send the barber home | Nobody likes it. Then one of the farmers unties his cloth and stands in front of the prisoners, and makes each of them look at him for as long as it takes. None of them ever fights again. | lord kanthirava 18, deed honour 4, renown 12, lord dalavay -8
+> Look the other way | You hear it, though. The Dalavay sends the sack to Madurai with the receipt. | lord kanthirava 6, lord dalavay 14, deed cruelty 5
+
+@ mysore 3 | fight madurai 1 2.6 southern | The champion's sword
+: "When I was young I heard that a champion at Trichy had hung up his breeches over the gate, and everyone had to walk under them. So I went there in a merchant's coat. You know the rest. Well, he had a son. He's at Madurai now, and he's hung up mine."
+~ He was better than his father, they say. The crowd's gone quiet, and then somebody starts to clap. They're a fair people. A priest's holding out the dead man's sword to you across both hands.
+> Give it to the temple here | You hand it to the goddess of the people you've just beaten. They put up a small stone. It says what you did, and it's been spelt right. | lord kanthirava 20, renown 24, deed honour 4, realm madurai 10
+> Take it home, with the breeches | Kanthirava wears them to dinner. | lord kanthirava 24, renown 18, morale 8
+
+@ mysore 4 | go srirangapatna | The empty cradle
+: "I can bend an iron bar. I've put up walls, and struck my own coin, and I've ten wives and no son. The doctors tell me about next year. They don't look at me when they say it. There's my cousin, Devaraja. He counts things. Go and see what he's counting."
+~ He's counting wells. He's got a list of every dry one in Mysore, and what it'd cost, and who'd have to be shouted at. He hasn't told anyone. He thought that the king might take it as a criticism.
+> Bring the list to the king | Kanthirava reads it for a whole evening with his finger under the lines. "I've been building walls," he says. In the morning he sends for his cousin, and for all of the diggers in the kingdom. | lord kanthirava 24, samaj jats 10, garrison srirangapatna 30, deed learning 2, renown 10
+> Tell the king to choose somebody who can fight | "I'd thought about that," he says. He picks up the iron bar, and he looks at it, and he holds it out to you. | lord kanthirava 22, renown 20, deed battle 2
+
+@ madurai 1 | go alagar | The robber caste
+: "I need granite from Alagar, and the Kallars won't let the carts through unless they're paid for guarding them. I asked whom they guard them against. They said, 'Us.' I'm seventy-four. I haven't got time for this. Fix it."
+~ Kallar Virappa receives you under a tree, with a curved stick across his knees. He's quite open about it. His people were kings of this forest before there were kings. If they're thieves, whose fault is that, and since when?
+> Hire them as the king's own guard | By custom nothing guarded by a Kallar is ever stolen. The carts come through with flowers on them. The king's ministers count the spoons, and there are two more than before. | money -60, lord tirumala 18, samaj forest 12, deed justice 2, garrison madurai 25
+> Force the road | The carts come through. A week later the king wakes up, and his bed's in the garden. | lord tirumala 8, samaj forest -10, renown 6
+
+@ madurai 2 | go korkai | Under the sea
+: "The pearl season's short. I get a day's catch, the temple gets a day, the Dutch are asking for a week, and the Setupati says the sea's his. I need pearls for the goddess's wedding. She's getting married again. She does it every year."
+~ The divers go down on a stone with a rope round one ankle. A shark charmer sits in each boat, and he gets a share. They tell you that last year the Dutch paid less and shot a charmer for laughing. Nineteen men died afterwards. Nobody will say that it was the sharks.
+> The charmers and the divers get a day of their own | The Dutch captain says that it's unheard of. So was the nineteen. They bring the goddess one pearl, unasked, that's bigger than all the rest. | lord tirumala 16, samaj outside 6, samaj firangis 6, deed justice 3, goods pearls 1
+> Sell the Dutch their week | It pays for forty pillars. You see the pillars every time that you go in, and you count them. You get as far as nineteen. | lord tirumala 14, money 350, deed cruelty 1
+
+@ madurai 3 | fight karaikudi 22 1.9 southern | The merchants' road
+: "Mysore's come down through the hills while I was measuring a dome. They're burning Chettinad. The bankers' houses have teak doors, and they'll burn beautifully. Hold them there. I'd come, but they'd have to carry me, and it would slow you down."
+~ You've held them. On the last night the Setupati's men came up out of the dark with torches, uninvited. He's stopped his own feud for it. He wants to know if the old man will take off the shoe now. You don't know what that means. Everybody else does.
+> Ask what it means | Forty years ago Tirumala made him carry a shoe into court on his head. When you tell the old king, he's silent. Then he walks out to the gate, barefoot, on two sticks, and meets him there. | lord tirumala 18, lord setupati 26, deed peace 4, garrison madurai 40, renown 14
+> Thank him, and send him home | He goes. He's polite. He's counted your men. | lord tirumala 12, renown 14
+
+@ madurai 4 | go madurai | The last pillar
+: "They've told me it's finished. It isn't. There's one pillar left, in the inner hall, and it has my own face on it, and I won't let them carve it. I don't know who comes after me. My son's ill. My brothers are fools. Come and look at it with me, and tell me what goes there."
+~ It's the coolest place in the city. All of the other pillars have a Nayak on them, with his wives, larger than life and rather pleased. The last one's bare. The mason's sitting in front of it with his chisel in his lap. He's been working for the king for thirty years and he's never been asked his name.
+> Have him carve the mason | Tirumala laughs, and then he sits down on the step and laughs again until he's wiping his eyes. It takes the man a month to do the hands. | lord tirumala 26, samaj artisans 16, renown 16, deed honour 2
+> Have him carve the king as he is, at seventy-four | It's got the belly, and the stick, and the look. It's the only one in the hall that anybody stops at. | lord tirumala 22, renown 14, deed learning 1
+> Leave it bare, for whoever earns it | "Yes," he says at last. "Let them worry." He looks round at you, sideways, as if he were measuring you for a pillar. | lord tirumala 24, garrison madurai 30, renown 18
+
+@ calicut 1 | go beypore | The shipwright
+: "We don't use nails here. Our ships are sewn. The Portuguese laughed at that for a hundred years, and their ships broke up on our rocks, and ours bent. Odayi Koya at Beypore says he won't build me any more. He's sewn forty ships, and I've lost forty. Go and see him."
+~ He's stroking the ribs of a half-built hull. He says that he doesn't mind them being sunk. He minds them being sunk badly. The last captain had never been past the bar, and he was somebody's nephew.
+> Let him choose the captain | He chooses Kutti Ali, who was a fisherman, and isn't anyone's nephew. The ship's back in a month with a Portuguese anchor on it. | lord zamorin 16, lord kuttiali 20, deed justice 2, garrison calicut 25
+> Double his price | He builds it. It's beautiful. Somebody's nephew has already asked for it. | money -120, lord zamorin 12, garrison calicut 10
+
+@ calicut 2 | fight ponnani 20 1.9 firangi | Sails off Ponnani
+: "Every year since Vasco da Gama they've come, and every year I've written down what they did. In 1502 he burnt a pilgrim ship with the women holding up their babies. We haven't forgotten. They're landing men at Ponnani, by the great mosque. Go."
+~ They're back in the boats, or in the water. The old scholar Makhdum Zain has walked down to the beach. His family's written the history of this war for four generations. He's got a wounded Portuguese boy by the collar, and he's asking him, in Latin, how his mother is.
+> Let the scholar have him | The boy stays a year. He goes home with a book about Malabar, and he's the first of them who's ever asked a question. | lord zamorin 14, deed learning 3, samaj sayyids 10, renown 12
+> Send him back with a message | The message is the date, and the number of their dead, in very clear figures. The Zamorin has it entered in the book, and he smiles for the first time since you met him. | lord zamorin 20, renown 16, realm firangi -8
+
+@ calicut 3 | go ponnani | Twelve years come round
+: "Every twelfth year I stand on a platform by the river at Tirunavaya, for all Malabar to see, and any man who can cut his way to me may have my crown. The men of Valluvanad send their sons. They've done it for two hundred years. Not one's ever reached me. I want you to watch this time, and tell me what you see."
+~ Eighteen of them. They've eaten their own funeral feast. The youngest has come thirty yards through the spears, further than any grown man, and he's down on one knee now, looking up at the Zamorin as though there were nobody else on the river. He's perhaps nineteen.
+> Step over the rail and stop it | There's a noise from the crowd like the sea going out. The Zamorin doesn't move. Then he takes the flower out of his own hair and gives it to the boy. It's not in the ritual. It is now. | lord zamorin 14, renown 26, deed honour 5, deed peace 3
+> Keep still | It's over in a moment. The elephants push them all into one well, as they've always done. "What did you see?" asks the Zamorin. You tell him, and he doesn't sleep. | lord zamorin 16, deed battle 1
+
+@ calicut 4 | go goa | A hundred and sixty years
+: "My heir says that we should make peace with the Portuguese. The Dutch are eating them, and when they've finished they'll be hungry. I've 160 years of insults in a book. I could recite them. Go to Goa, see if there's anybody there worth forgiving, and come back and tell me if I should shut it."
+~ The Governor's eating alone at a table for sixty. He's sold the silver. He looks at the seal on your letter and tells you that his great-grandfather is in that book. "Page one, I should think," he says. "We've got a book too. It's shorter. We're not proud of it."
+> Swap the books | It takes both courts a year to read them. There are places in each where the clerks have cried on the paper. The guns stop. Pepper goes up, and nobody dies of it. | lord zamorin 24, peace calicut firangi, deed peace 5, deed learning 2, renown 22, realm firangi 20
+> "There's no one here worth it. Finish them." | The Zamorin writes the last line himself, and leaves the date blank for you. | lord zamorin 20, garrison goa -45, garrison calicut 30, renown 12
+
+@ firangi 1 | go ribandar | Letters from Lisbon
+: "I ask Lisbon for ships. Lisbon tells me about the weather. This time they've sent a great box with six seals, and I find that I'm afraid to open it. My men at Ribandar have it. Please go and open it, and if it's ships, run."
+~ It isn't ships. It's a portrait of the King, larger than life, and a request for eleven hundred pearls for the Queen's sister. The King's got a kind face. The frame's worth more than the garrison.
+> Sell the frame | It buys powder for a season. The King hangs in the hall on two nails, and he looks better for it. | lord govgoa 16, garrison goa 25, deed trade 1
+> Hang it up in the frame | The Governor stands in front of it for a long time. "He's younger than I thought," he says. Then he goes back to his accounts. | lord govgoa 10, deed honour 1, renown 4
+
+@ firangi 2 | go pulicat | The Dutch at breakfast
+: "The Dutch have taken Colombo. They've taken Malacca. They count things, you see, and we sing. They've a fort at Pulicat, and a man there who drinks. Find out where they're coming next, and, if you can, why they always win."
+~ Opperhoofd Speelman talks for four hours. It's going to be Cochin, after the rains. As for why, he shows you. It's a ledger. Every nail's in it. "You people send a saint," he says. "We send nails."
+> Bring home the news | Cochin digs in. The Governor reads the part about the nails out loud in council, and there's a long quiet, and somebody goes and counts the nails. There are nine. | lord govgoa 18, garrison goa 25, renown 8, skill trade 1
+> Stay another day, and swap the ledger | For a week the Dutch fleet thinks that it's got no rope. | needs talk 4 | lord govgoa 24, garrison goa 30, deed lies 2, renown 12
+
+@ firangi 3 | go goa | The house on the square
+: "The Inquisition's arrested a doctor. An old one, a convert. They say he lights a lamp on Fridays. He set my arm when I was a boy, and he's the last man in Goa who can treat the fever. I'm the Governor of India, and I can't open that door. You're not even a Catholic, are you? No. Good."
+~ The door's opened for you by a friar who's got the fever himself. Father Inacio lies on a plank bed, shaking. He knows who's in the cell below, and he knows what he's got. "I can burn him," he says, "or I can live. I've been praying about it, and nobody's answered."
+> "Perhaps somebody's just answered" | He looks at you with hatred, and then not. The doctor treats him for nine days in his cell. On the tenth he's found to be a very good Christian who's fond of lamps. | lord govgoa 20, lord inquisitor 14, deed peace 3, renown 12
+> Take the keys and carry the old man out | He weighs nothing at all. There's a boat, and by morning he's setting bones in Bijapur. The friar dies on Friday. You think about that, sometimes. | lord govgoa 20, lord inquisitor -40, deed justice 4, deed honour 2, renown 16
+> Leave it to the Church | There's a procession. You don't go. The Governor's arm aches in the rains. | lord govgoa -6, lord inquisitor 16, deed cruelty 3
+
+@ firangi 4 | fight calicut 20 1.9 southern | The last gate
+: "The Zamorin's coming down the coast with everything that floats. If I lose the outer forts, there's nothing between him and the cathedral except a customs house. I've got sixty soldiers over sixty, and the choir. Will you take them out? They've asked for you."
+~ The choir held the left. You'll never hear that hymn again without looking for cover. Out on the sand an old Nair captain is leaning on his sword. He says that his grandfather fought here, against somebody else's grandfather. He asks if this is the last time. He'd just like to know, for planning.
+> "Yes, if he'll sign it" | You go in his boat, with no weapon. It takes nine days, and the Governor gives back a bell that they took in 1510. | lord govgoa 24, peace firangi calicut, realm calicut 20, deed peace 4, renown 20
+> "No. Go home and tell them that." | He nods. He's not surprised. The Governor has a Mass said, and the choir sleeps through it. | lord govgoa 22, renown 22, garrison calicut -35, deed battle 2
+
+@ english 1 | go kanchi | Forty bales of blue
+: "It's perfectly simple. London wants blue. The weavers at Kanchipuram have been paid for blue, and they've sent white. I've written them four letters. I don't think that they can read English. I don't think that it's occurred to London. Would you mind?"
+~ They got the letters. They've papered a wall with them. The dyers and the weavers are different people, and no Englishman's ever asked the dyers. They want half in advance, and an apology for the last agent, who hit somebody.
+> Pay the dyers and say sorry | You're the first who has. The blue's so deep that it comes off on your hands for a week. In London a duchess faints. | money -70, lord agent 16, samaj weavers 12, deed trade 2
+> Take the white, and call it fashionable | You write to London yourself. By the spring they're all wearing white. | needs talk 4 | lord agent 20, deed lies 1, money 180
+> Take the looms until they deliver | They deliver. They also move four villages inland, and you can't get a napkin on the coast for a year. | lord agent 8, samaj weavers -14, deed cruelty 2
+
+@ english 2 | bring iron 4 | It isn't a fort
+: "The Company has forbidden me to build a fort. It's very strict about that. So what I'm building is a wall, with some corners. If four loads of iron happened to arrive, I shouldn't ask what they were for, and I'd be grateful if you didn't."
+~ The corners have guns on them. Mr Greenhill's delighted, and he's terrified. "If London finds out, I'm ruined," he says. "If the Golconda people find out, I'm dead. Which would you do first?"
+> Invite Golconda to dinner on the wall | They count the guns between the soup and the fish. They're so impressed that they raise the rent by a tenth, and nobody mentions pulling it down. | lord agent 16, realm golconda 6, garrison madras 40, money -40
+> Paint the guns to look like chimneys | London gets a drawing of a house with eleven chimneys. They write back to ask if it's really so cold. | lord agent 18, garrison madras 35, deed lies 1, morale 5
+
+@ english 3 | go mylapore | A ship with the wrong cargo
+: "There's a vessel off San Thome. Private trade, a Captain Hale's friend. I'm told that it's grain. I'm told it very loudly. If it's what I think it is, half of my council own a share in it. I'd rather like not to know. I'd rather like you to know."
+~ It's what he thinks. A hundred and ten people from the last famine, sold for a bag of rice each, going to Batavia. The captain shows you his licence. It's quite in order. That's the thing you can't stop looking at, afterwards: how neat it is.
+> Take the ship | You take her with a rowing boat and a bad temper. The council doesn't speak to you. Beri Timmanna, who's never given away a rupee in his life, feeds them all for a month, and won't discuss it. | lord agent 10, lord timmanna 24, lord captain -14, deed justice 5, samaj outside 10, renown 18
+> Make Greenhill come and look | He's sick over the side. Then he writes an order that nobody in Madras shall ship a slave, in his best hand, and he signs it so hard that the pen breaks. It holds, too, mostly. | needs charm 4 | lord agent 24, deed justice 5, renown 14
+> Count it as grain | You've got a very neat piece of paper, and a share. | money 450, lord agent 4, deed cruelty 6, deed lies 2
+
+@ english 4 | go golconda | The rent
+: "They want it all back. The beach, the fort, the lot. They say that it was only ever lent to us. It was. I've got forty clerks, and thirteen of them have the flux. Go up to Golconda with the rent, and find out if we're a kingdom or a tenant. I honestly don't know. Nobody's told me."
+~ Madanna Pant looks at the money, then he looks at you. "Tell me," he says. "In a hundred years, which of us will be paying the other?" He isn't joking. He's the only man in India who's asked.
+> "You'll be paying us, unless you build ships" | He writes that down, and he underlines it. The rent's settled for ninety years. In the summer you hear that there's a dockyard going up at Machilipatnam, and you think that you may just have done something enormous. | lord agent 20, lord madanna 24, realm golconda 15, garrison golconda 25, renown 18, deed honour 2
+> "We're only here for the cloth" | He smiles. "That's what I told them that you'd say." You get your ninety years. | lord agent 24, realm golconda 8, garrison madras 25, deed lies 1
+> "Neither. Let the weavers have it." | It's the sort of thing that people say. But Timmanna's got the money, and the weavers have the numbers, and Greenhill's always wanted to go home. For one odd year Madras has a council with looms in it. | needs talk 6 | lord agent 14, samaj weavers 20, lord timmanna 16, renown 24, deed justice 4
+
+@ ahom 1 | go majuli | The holy island
+: "There are monks on Majuli who say that before God all men are the same height. My nobles don't care for it. My father chased the monks. I've been wondering whether he was right. Go over there, and stand next to one, and tell me."
+~ The island's losing a field a year to the river. The monks are acting a play, in masks. The demon's played by a king's officer, the god's played by a fisherman, and the abbot's holding the lamp. The abbot asks if the king would like a part.
+> Tell the king to come | He comes in a plain boat, with no umbrella. They give him a tree to be. He's still talking about it a year later. The monks come home, and so do ten thousand people with them. | lord jayadhwaj 20, samaj brahmins 6, samaj outside 10, deed peace 3, garrison garhgaon 25
+> Tell him that they're harmless | "That's a pity," says the king. | lord jayadhwaj 8
+
+@ ahom 2 | beat shuja 2 | The river sends them back
+: "The Mughals come up my river every ten years or so, with a great many horses. Horses can't swim in armour. Their princes are fighting one another now, so I'd like Kamrup back. Break two of their columns, and let the river do the washing up."
+~ You bring the king a Mughal general's umbrella, and he has it tied to the end of a fishing boat. Then a clerk opens a big bark book, dips his pen, and asks you what happened. He means exactly. He wants to know who ran.
+> Tell him exactly | Including the part where you fell in. He writes it down without a smile. In four hundred years they've never changed a line for anyone, and somebody will read that you fell in for as long as there's an Assam. | lord jayadhwaj 18, deed honour 3, renown 14
+> Improve it a little | He listens. He writes: "Here the captain improved it a little." | lord jayadhwaj 10, deed lies 1, renown 10, morale 4
+
+@ ahom 3 | go charaideo | Under the hill
+: "We bury our kings in hills, with their boats and their cooks. The cooks are alive when they go in. They've always gone gladly. I'm told that they've always gone gladly. My own cook made me an excellent fish last night, and I couldn't eat it. Go to Charaideo, and ask the hill people how it's really done."
+~ The old keeper shows you a door that's lower than your knee. He says that they don't go gladly. He says that he's had to tell four kings that they do. He's eighty-one, and he's been waiting for one of them to ask.
+> Take the keeper to the king | He tells it all, in a small dry voice, to the whole hall. It's written in the book that day that no living person shall go under the hill again. The cook drops a whole pot. | lord jayadhwaj 24, deed justice 5, renown 16, samaj forest 4
+> Bring the king a kinder story | He listens. He eats his fish. "Thank you," he says. "You're a kind person. I'd hoped you'd be another sort." | lord jayadhwaj 4, deed lies 3
+
+@ ahom 4 | go garhgaon | Three nobles and a pillow
+: "In my country three great nobles choose the king. If they don't care for him later, there's a pillow. It's all quite legal. They dined together last night, and they didn't invite me. You did well with the river and with the hill. Now do it with three old men."
+~ They're sitting on the floor of the long hall with one lamp. They aren't angry. They're frightened. The Mughals will be back, bigger than before, and the king's been thinking about plays, and cooks. On the mat between them there's a very plain white pillow.
+> Sit down, and put your head on it | "Try it on me first," you say. There's a silence, and then the oldest starts to shake, and you see that he's laughing. By morning there's a plan for the river, forts and booms and all, and they've signed it, and you've had a nap. | needs charm 5 | lord jayadhwaj 28, garrison garhgaon 60, renown 24, deed peace 3
+> Give them the war plan they're missing | You draw it in the ash: chains at the narrows, mud forts, no open field, ever. They lean in. Somebody uses the pillow to kneel on. | lord jayadhwaj 24, garrison garhgaon 50, lord borphukan 16, renown 16
+> Put out the lamp and draw your sword | Two of them live. The king thanks you, and he never sits with his back to you again. | lord jayadhwaj 12, deed cruelty 5, garrison garhgaon -20, renown 10

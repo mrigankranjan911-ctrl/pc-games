@@ -320,6 +320,8 @@ func city(id: String) -> void:
 	w.s.at = id
 	_check_quests(id)
 	_digest_quiet()
+	if CrownPages.arrive(self, id):
+		return
 	if w.hostile(st.realm):
 		if w.s.camp_at.get("city", "") == id:
 			_siege(id)
@@ -482,6 +484,9 @@ func _city_menu(id: String) -> void:
 		w.s.hp = w.full_hp()
 		_city_home(id))
 	if home:
+		var seat := CrownPages.realm_at(id)
+		if seat not in ["", "dara"]:
+			_act(box, Crowns.thrones[seat].name, CrownPages.throne.bind(self, seat), "You're its %s" % Crowns.title(w, seat) if seat in Crowns.worn(w) else "What it takes to be crowned here")
 		var k := _flow(box)
 		_act(k, "Hold court: %d waiting" % w.s.reign.waiting, ReignPages.court.bind(self))
 		_act(k, "Rule", ReignPages.rule.bind(self), "Laws, governors and other kings")
@@ -734,13 +739,14 @@ func _answered(id: String, k: Array, back: Callable) -> void:
 
 func _court(id: String) -> void:
 	var st: Dictionary = w.s.cities[id]
-	var box := _page("The court of %s" % World.data.cities[id].name, _scene("darbar" if id != "delhi" else "throne", 260), "The hall smells of rosewater and wet umbrellas. Everyone's standing in order of importance, and everyone thinks that there's been a mistake.")
-	var v := _scroll(box, 340)
+	var hall := CrownPages.hall(w, id)
+	var box := _page("The court of %s" % World.data.cities[id].name, _scene(hall[0], 200), hall[1])
+	var v := _scroll(box, 290)
 	for l in World.data.lords.values():
 		var ls: Dictionary = w.s.lords[l.id]
 		var away: bool = ls.party >= 0
 		if l.city == id and ls.realm == st.realm and ls.held == "":
-			_person_row(v, l, "%s, %s%s" % [l.name, {ruler = "ruler", great = "great noble", zamindar = "zamindar"}[l.rank], " (away with his men)" if away else ""], lord.bind(l.id, _court.bind(id)))
+			_person_row(v, l, "%s, %s%s" % [l.name, "once the ruler here" if ls.get("retired", false) else {ruler = "ruler", great = "great noble", zamindar = "zamindar"}[l.rank], " (away with his men)" if away else ""], lord.bind(l.id, _court.bind(id)))
 			for k in World.data.kin.values():
 				if k.house == l.id and w.s.kin[k.id].state in ["", "promised"]:
 					_person_row(v, k, "%s, %d. %s of %s" % [k.name, int(k.age), World.cap(k.tie), l.name], kin.bind(k.id, _court.bind(id)))
@@ -780,8 +786,10 @@ func lord(id: String, back: Callable) -> void:
 			var ok := Reign.turn(w, id)
 			_digest_quiet()
 			_tell(l.name, _face(l), "He looks at the door, and then he shuts it. \"I've been waiting for somebody to ask,\" he says." if ok else "\"I didn't hear that,\" he says, loudly, for the benefit of the curtain.", back), "Better if he likes you and people think you'll last", free and Reign.turn_odds(w, id) > 0)
-	if l.rank == "ruler":
+	if l.rank == "ruler" and st.realm != "mine" and st.held == "":
 		var realm: String = st.realm
+		if w.s.serve == realm:
+			CrownPages.offer(self, box, realm, back)
 		if w.s.own == "" and w.s.serve != realm:
 			_act(box, "I'll fight for you, for pay", func():
 				w.join(realm, 1)
@@ -961,6 +969,9 @@ func _ask_lover(id: String, back: Callable) -> void:
 # --- Villages --------------------------------------------------------------
 
 func village(id: String) -> void:
+	w.s.at = id
+	if CrownPages.arrive(self, id):
+		return
 	if street and w.s.at == id:
 		close()
 	else:
@@ -1195,12 +1206,12 @@ func storm(id: String, how := "tree") -> void:
 
 # --- Battle ----------------------------------------------------------------
 
-func _battle(foes: Array, place: String, title: String) -> void:
+func _battle(foes: Array, place: String, title: String, alone := false) -> void:
 	var cul := {}
 	for t in w.s.troops:
 		cul = t
 	var spec := {
-		mine = w.my_line(120), theirs = foes, title = title, land = World.land_at(w.s.pos), place = place, seed = int(w.s.pos.x * 7 + w.s.pos.y * 13),
+		mine = [] if alone else w.my_line(120), theirs = foes, title = title, land = World.land_at(w.s.pos), place = place, seed = int(w.s.pos.x * 7 + w.s.pos.y * 13),
 		colours = [Color("c8262c") if w.my_realm() == "" else w.realm_colour(w.my_realm()), _foe_colour()],
 		hero = {sex = w.s.me.sex, gear = _my_gear(), hp = w.s.hp, full = w.full_hp(), sword = w.s.skill.sword, turban = World.data.samaj[w.s.me.samaj].colour, name = w.s.me.name},
 	}
@@ -1281,6 +1292,13 @@ func _settle(r: Dictionary) -> void:
 				w.s.camp_at = {}
 				next = _taken.bind(f.city)
 				lines.append("The gate's open.")
+			"task":
+				next = CrownPages.outcome.bind(self, f.realm, CrownPages.after_task.bind(self, f.place))
+				lines.append("That's what you were sent for.")
+			"duel":
+				w.s.get_or_add("duels", []).append(f.realm)
+				next = CrownPages.throne.bind(self, f.realm)
+				lines.append("There's a silence, and then the whole city's shouting. You're not sure what. You think it's your name.")
 			"ambush": lines.append("You're over the wall before the drums start.")
 	else:
 		app.sound("bad")
@@ -1297,8 +1315,13 @@ func _settle(r: Dictionary) -> void:
 			lines.append("You got away with what could run.")
 			w.s.morale = maxf(0, w.s.morale - 5)
 		else:
-			w.robbed()
-			lines.append("They took your purse and most of your stores, and left you for dead. It's becoming a habit of yours not to be.")
+			if f.why in ["duel", "task"] and f.men == 1:
+				w.s.hp = 25.0
+				next = close if f.why == "task" else CrownPages.throne.bind(self, f.realm)
+				lines.append("He helps you up himself. \"Come back when that's healed,\" he says. He means it kindly, and that's worse.")
+			else:
+				w.robbed()
+				lines.append("They took your purse and most of your stores, and left you for dead. It's becoming a habit of yours not to be.")
 	fight = {}
 	_digest_quiet()
 	_tell("Victory" if r.won else ("You ran" if r.get("fled", false) else "Beaten"), _scene("c_return" if r.won else "ravines", 260), "\n\n".join(lines), next)
@@ -1715,7 +1738,8 @@ func _journal() -> void:
 		_note(box, "None. Lords at court usually need something.")
 	for q in w.s.quests:
 		_note(box, "%s. %d days left.%s" % [q.text, int(q.until - w.s.day), " Done. Go and collect." if q.get("done", false) else ""], Kit.CREAM)
-	box.add_child(Kit.title("The road to the throne", 20))
+	CrownPages.journal(self, box)
+	box.add_child(Kit.title("The road to the Peacock Throne", 20))
 	for n in w.throne_needs():
 		_note(box, ("Done: " if n[1] else "Still to do: ") + n[0], Kit.GREEN if n[1] else Kit.DIM)
 	box.add_child(Kit.title("News", 20))

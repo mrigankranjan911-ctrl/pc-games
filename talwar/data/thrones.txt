@@ -1,0 +1,124 @@
+# The throne of every kingdom.
+# @ id | the throne | what you're called: man | woman | court picture | crowning picture | what it takes | what its custom does for you as king
+#   what it takes: city x, cities n (of its old lands), renown n, samaj x n, money n, lord x n, lords n (of the old court, 30 or better), deed x n, duel
+#   custom: income (times), garrison, standing, lords, low, traders, villages (each week)
+# : the hall    = the custom in words    ^ the ruler chooses you    ! the palace coup    ~ the crowning
+
+@ dara | The Peacock Throne | Emperor | Empress | throne | crowning | - | -
+: The hall's as long as a bazaar, and it's all marble. Dara's in the middle of it, arguing with a Jesuit, a yogi and two mullahs. He's winning, and the generals are looking out of the window.
+= The Emperor hears anyone, of any faith. It takes a long time, and the soldiers don't care for it.
+^ "Sulaiman's my son, and he's a better man than I am," says Dara. "But he's in the hills, and you're here, and it was you who held the rope. I'd like to finish my book. Will you hold this for me?" He says it as if it were a cup of tea. It's Hindustan.
+! The generals have wanted this since the first Upanishad. The guards at the inner gate are looking the other way. He's in his library, and he won't even hear you until you've got to the door.
+~ -
+
+@ aurangzeb | The Throne of the Deccan | Lord of the Deccan | Lady of the Deccan | darbar | crowning | city aurangabad, city burhanpur, renown 260, samaj turks 55, money 1500 | income 1.06, standing 0.3, lords -0.15
+: There's no music. There's a plain white cloth, a book, and a man sewing a cap. He knew that you'd be here at this hour. He knows what you had for breakfast.
+= Everything's written down and everything's counted. It pays, and the lords can't stand it.
+^ "I've four sons, and I trust them in the order of their distance from me," he says. "I'm going north, and I shan't be back. The Deccan needs a person who doesn't sleep." He pushes the book of accounts across the carpet. From him, it's practically an embrace.
+! He's expecting it, of course. The only question is whether he was expecting it tonight. You go in at the hour of the last prayer, and it's the one hour he won't look round.
+~ You take it at dawn, without drums. The qazi reads a list of what a ruler mustn't do, and it's a long one. When it's over the clerks hand you the first ledger, and one of them tells you, very quietly, that you've got a line in the wrong column.
+
+@ shuja | The Masnad of Bengal | Nawab of Bengal | Nawab Begum of Bengal | rajmahal | crowning | city rajmahal, city dhaka, renown 260, samaj weavers 55, money 1800 | income 1.10, traders 0.3, garrison -0.12
+: Somebody hands you a drink before they ask your name. Everything's marble and mango wood, and the river comes in under the floor. Prince Shuja waves at you with a chess piece.
+= Bengal's rich, and it's comfortable, and it feels that one oughtn't to make a fuss. The money's splendid. The drill isn't.
+^ "I've thought about it, and I'd make a dreadful emperor," says Shuja. "I'd be a very good uncle. You take the throne, and I'll have the garden house, and I'll come to dinner and disagree with you." He looks ten years younger. His wife kisses you on both cheeks.
+! It's the third night of a party. Half of the guards are in the river. You walk through nineteen rooms, and in every one of them somebody offers you a mango.
+~ You come in by water, with nine hundred boats behind you and every one of them lit. The weavers have made a carpet that's so fine they have to weigh it down with lamps. The boatmen sing the whole way, and it isn't respectful at all.
+
+@ murad | The Throne of Gujarat | Sultan of Gujarat | Sultana of Gujarat | darbar | crowning | city ahmedabad, city surat, renown 260, samaj khatris 55, money 2500 | income 1.08, traders 0.5, standing -0.2
+: The Prince is arm-wrestling a captain on the steps of the throne. The bankers are standing at the back, very neatly, like people waiting for a wall to come down.
+= The bankers' guild hangs the city on three threads. While you leave the threads alone the money comes, and nobody loves you for it.
+^ "Me? Rule?" says Murad. "I've tried it. There's reading." He takes the crown off, looks inside it, and puts it on your head, sideways. "You be king and I'll be the army. If anyone's rude to you, point." He means it with his whole heart. He's never meant anything any other way.
+! He doesn't call the guards. He's too surprised. "But I like you," he says. He'd have beaten you easily if he'd thought of it in time.
+~ The head of the bankers puts a cotton thread round your left wrist, a silk one round your right, and a gold one round your neck. "They're not tight," he says. It's an old joke. Nobody laughs.
+
+@ mewar | The Seat of Mewar | Rana | Rani | darbar | crowning | city udaipur, cities 1, renown 320, samaj forest 55, samaj rajputs 60, deed honour 12 | standing 0.5, villages 0.3, income 0.92
+: It's a white hall on the water. There's an old shield on the wall with a hole through it, and every man who comes in touches it. Nobody looks at the Mughal envoy, and they do it so politely.
+= The Rana doesn't own Mewar. Shiva at Eklingji does, and the Rana's his minister. It keeps him honest, and it keeps him poor.
+^ "My sons are good boys," says Raj Singh. "They'll be good men, for you. I've seen what you do when nobody's going to sing about it." He takes the old shield down off the wall. The whole hall breathes in. "It's heavy," he says. "That's what it's for."
+! You go in past the shield with the hole in it. You don't touch it. An old doorkeeper sees that, and it's his face that you remember afterwards, a good deal more than the fight.
+~ It's a Bhil who makes a king here. The chief of Panarwa cuts his thumb, and he puts the mark on your forehead with his own blood. Another holds the plate of rice. A great many lords in very good coats stand and watch two barefoot men do it, and it isn't done until they've done it.
+
+@ marwar | The Seat of Marwar | Maharaja | Maharani | darbar | crowning | city jodhpur, renown 300, samaj rajputs 60, deed battle 14, lords 2 | garrison 0.30, lords 0.15, villages -0.3
+: The hall's cut out of the rock, a hundred and twenty steps up. The Rathores are sitting along both walls with their swords across their knees. They stop talking when you come in, and you can hear the kites outside.
+= Every Rathore's a brother of the king, and he may tell him so. They'll die for you, and they won't get out of bed for you.
+^ "I've written a book about how a king ought to be," says Jaswant Singh. "I've looked at it again, and it isn't about me. I thought it was somebody I'd made up." He turns the page round so you can see. "I'm tired, and I read well. Let me do what I do well."
+! There's one road up and it's got seven gates, and you've paid for six. At the seventh the Rani's standing with a lamp. She looks at you for a while. "Well," she says. "At least it's somebody who fights."
+~ The bard gives you a sword, and then he recites the name of every king of Marwar, and how each one died. It takes three hours. Only four of them died in bed. He leaves a pause at the end, about as long as a name.
+
+@ amber | The Seat of Amber | Raja | Rani | darbar | crowning | city amber, renown 280, samaj rajputs 55, deed learning 8, money 1500 | income 1.05, lords 0.25, low -0.15
+: There are little mirrors all over the walls, and so everyone in the hall can see everyone else, from several sides. It was built that way on purpose. Mirza Raja Jai Singh's at the end of it. He's seen you nine times already.
+= The Kachhwahas remember every favour, for four generations, in writing. It's a wonderful way to keep lords, and nobody else gets a look in.
+^ "I've two sons," says Jai Singh. "One's honest and one's clever. I needed one of each in the same skin." He gives you a small plain key. It opens the box with the second set of letters in it. "Burn those," he says. "Or don't. That'll be the first thing I learn about you."
+! He's awake. He's got two cups out. "I'd have come on Tuesday," he says. "The Tuesday guard's cheaper." He gets up, and he goes with your men, and you spend a week looking for what you've missed.
+~ The Minas held this valley before the Kachhwahas did, and one of them keeps the treasure. Nobody but he knows where it is. You're blindfolded, and led about for an hour, and allowed to choose one thing. Then a Mina puts the mark on your head, and gives you a look that says he'd have chosen the other one.
+
+@ gond | The Mahua Seat | Raja | Rani | hillfort | title | city deogarh, renown 220, samaj forest 65, deed peace 6 | villages 0.6, low 0.3, income 0.85
+: The court's under a tree. There's a chair, but the king's given it to somebody's grandmother. There's a goat. If you want to speak, you hold the stick, and the goat's had it for some time.
+= The land's the forest's, and the king only looks after it. The villages love him. There isn't any money, because nobody's sure what it's for.
+^ "I'm sixty-odd, and I'm fat, and I've enjoyed it," says Kok Singh. He pulls up a mahua seedling, roots and all, and he puts it in your two hands. "There. Now you'll have to stay, or it'll die." It's the entire ceremony. The goat eats the speech.
+! You've got the clearing surrounded. The old king looks at your swords, and at the goat, and at the forest behind you. "Did you count the trees when you came in?" he says. "There are more now." You'd better be quick.
+~ Seven old men and seven old women sit in a ring, and each of them has a complaint. You have to answer them all before you may drink. It takes until the moon's up. Then they give you the cup, and it's extremely strong, and you're told in the morning that you danced.
+
+@ maratha | The Throne of Swarajya | Chhatrapati | Chhatrapati | hillfort | crowning | city rajgad, cities 1, renown 340, samaj marathas 65, samaj brahmins 50, money 3000 | garrison 0.25, villages 0.5, lords -0.25
+: There's a mat, a sword and a map. The map's drawn on a wall, and people keep on getting up to correct it. A man at the back is asleep in his boots. When the young man on the mat talks, though, nobody coughs.
+= No land for captains, only wages. No crop's to be touched, down to a chilli, not for any army. The villages would die for it. The captains would rather have the land.
+^ "It isn't mine," says Shivaji. "That's the whole of it. If it were mine it'd only be another kingdom." He's looking at the wall with the map. "My mother says I'll want it back in the morning. I expect I shall. Take it quickly." Behind the door, Jijabai's crying, and she's furious about it.
+! It's a fort full of men who climb walls for a living, and you're trying to come in by the door. Whatever happens now, they'll be telling it to children for three hundred years, and you won't be the hero of it.
+~ The priests here say there hasn't been a true king since the age of the gods, so nobody can be crowned. It takes a scholar from Benares to say otherwise, eleven days, water from seven rivers, and your own weight in gold for the poor. Then the umbrella goes up. In the crowd there's a farmer holding his son on his shoulders and telling him to look. "Look," he says. "One of ours."
+
+@ bijapur | The Throne of Bijapur | Sultan | Sultana | b_deccan | crowning | city bijapur, renown 320, samaj sayyids 55, lords 3, money 1800 | income 1.04, garrison 0.15, standing -0.15
+: The hall's got an arch so wide that nobody believes it'll stay up, and so everyone stands a little to one side. There's a boy on the throne and a curtain behind it. The curtain's the one that you bow to.
+= Afghans on the left, Africans on the right, Brahmins on the books and Marathas on the horses. It's the best army in the south, as long as nobody turns round.
+^ "I didn't ask to be found and crowned," says the Sultan. "I've been told that I was lucky. I'd like to find out what else I'd have been." The curtain opens. His mother looks at you for a long time. "He'll live," she says. It isn't a question. "In that case, sit down. You're letting in a draught."
+! You go straight past the throne. You go to the curtain. She's sitting behind it with a pen in her hand and no guards at all. "At last," she says, "somebody who knows where the kingdom's kept."
+~ They crown you under the big dome. You say your oath in a normal voice, and it comes back to you out of the roof seven times, a little quieter each time, till it's only a sort of breath. "Everything you say'll do that," says the old architect.
+
+@ golconda | The Throne of Golconda | Sultan | Sultana | mehfil | crowning | city golconda, renown 300, samaj weavers 50, money 3500, skill talk 4 | income 1.14, low 0.15, garrison -0.15
+: There's music. There's nearly always music. There are poets in two languages, and a man asleep on a cushion worth more than your army. Someone's explaining the interest to the Sultan, and he's nodding in time.
+= The Sultan writes Telugu verse, his ministers are Brahmins, and his saint's got a leaky roof. It's the richest court in India, and it's never quite got round to the walls.
+^ "Can you sing?" says the Sultan. You can't. "Never mind. Nobody'll tell you." He takes off his ring, and he has to use soap. "The saint said somebody would come who'd be kinder than was sensible. I'd been hoping it'd be a relation." He's humming before you've got it on.
+! Clap at the gate and they hear you at the top. So nobody claps, nobody speaks, and you go up three hundred and eighty steps in your socks. The Sultan looks up from his cushion. "Oh," he says. "And it was such a good verse."
+~ They weigh you against diamonds, for luck. It's only a small scale, so it takes the whole morning, in handfuls. Then every stone goes back into its bag, and a clerk counts them. He counts twice, and he looks at your sleeves.
+
+@ mysore | The Lion Throne of Mysore | Wodeyar | Wodeyar | darbar | title | city srirangapatna, renown 280, duel, samaj brahmins 50, deed battle 10 | garrison 0.25, standing 0.3, income 0.95
+: The king's in the middle of the floor, oiled to the elbows, with a wrestler under each arm. "One moment," he says. The ministers are holding their papers up out of the splashes.
+= The king fights at Dasara, in front of everybody. It's good for the army, and it's good for the crowd. It's not so good for the sums.
+^ Kanthirava bends the iron bar into a ring. He's sweating, and it's a near thing. He puts it on your arm. "That's never coming off," he says, delighted. "I've no son. I've got a kingdom and a good arm, and I'm giving you both. Devaraja will do the wells. Listen to him about the wells."
+! He's a wrestler, and you've come into his bedroom. It takes eleven men. He gets up twice. When they've got him down at last he's grinning. "Better," he says. "The last lot only sent four."
+~ You climb the seven steps at Dasara with the whole island shouting. There's a goddess on every step, and you put a flower at each of them. A curse was put on this family by a queen who jumped in the river: no king of Mysore shall have a son. They tell you that when you've sat down.
+
+@ madurai | The Sceptre of Madurai | Nayak | Nayaki | monument | crowning | city madurai, renown 300, samaj artisans 60, money 3000, deed honour 8 | standing 0.4, low 0.2, income 0.93
+: You walk under pillars that you couldn't get your arms round, down a hall you could sail a ship through. At the far end there's a very old, very large man on a great many cushions. He's telling off a sculptor about an elephant's knee.
+= The kingdom belongs to the goddess, and she lends the king her sceptre. You've got to go in and give it back each night. It keeps the builders in work, and the treasury empty.
+^ "I've built for thirty-six years so that I shouldn't have to think about this," says Tirumala. "Help me up." He leans on you all the way to the temple. It takes an hour. He gives the sceptre back to the goddess, and he stands there with his hands empty. Then the priest turns round, and he holds it out to you.
+! The palace has got two hundred and forty-eight pillars, and there's a guard behind each. The Kallars open the back gate for you. "We guard it," says one of them, "so nobody steals it but us."
+~ Meenakshi's the queen here. It's her city, and you're her steward. They put the sceptre in your hand in front of her, and you carry it round the four streets, and the flower sellers throw things. An old woman hits you with a garland, quite hard. "Don't build," she shouts. "Eat something!"
+
+@ calicut | The Platform of the Zamorin | Zamorin | Zamorin | darbar | boatrace | city calicut, renown 300, duel, deed honour 10, samaj sayyids 55 | traders 0.7, income 1.05, garrison -0.1
+: There's a swinging lamp, a low wooden seat, and a book that's as thick as a door. The Zamorin sits so still that a gecko's crossing him. It's cool, and it smells of pepper, and nobody hurries.
+= The port's open to every ship, and the king won't take a wreck. There's a story that a merchant left his gold in the open here and came back for it. The merchants believe it, and they come. The spears are a bit thin.
+^ "It goes to the sister's son, here," says the Zamorin. "It always has. I've asked my sister." He turns to the back of the thick book, where there's one clean page. "She's adopted you. She'd like you to come to lunch." He blows on the ink for a long time.
+! There's a lawful way to kill a Zamorin, once in twelve years, on the platform, in the sun. This isn't it. This is a back stair, and it's Tuesday. The old man hears you, and he turns the page over so the ink won't smudge.
+~ The nambudiri asks you three questions, and you're not told if you got them right. You step across the threshold with your left foot. Somebody gives you a sword that's been broken and mended so many times that it's mostly mend. "Reign until the uncle who went to Mecca comes back," they say. He went eight hundred years ago. They keep his chair dusted.
+
+@ firangi | The Viceroy's Chair | Viceroy of India | Vicereine of India | b_firangi | embassy | city goa, renown 260, samaj firangis 60, money 2500, lords 2 | traders 0.4, garrison 0.15, other_faiths -0.4, standing -0.1
+: Sixty portraits of dead governors are looking at you, and four live clerks. The carpet's been turned so that the hole's under the table. Somewhere outside a bell's ringing, and it's got a crack in it.
+= It's Lisbon that appoints the Viceroy. Lisbon's eight months away, and it's asleep. You can do just as you like, with old guns, a good harbour, and a Church that has views.
+^ "Lisbon's sent a blank," says the Governor. "It's signed and sealed. 'To whomever the Governor thinks fit.' I think that they'd run out of names." He dips a pen, and he writes yours, and he spells it wrong, and then he laughs until he has to hold on to the table. "I'm going home," he says. "I'm going to have a pear."
+! The guard's sixty men over sixty. They've not been paid since Easter. You've brought the pay. It's hardly a coup at all, really; it's more like settling a bill.
+~ They walk you down through the city to the arch, where every new Viceroy's given the keys. You go in under Saint Catherine, who's got her foot on somebody in a turban. The archbishop gives you the keys. A choirboy of seventy sings. Someone at the back is singing something else, in Konkani, a little louder.
+
+@ english | The Company's Seat at Madras | Governor of Madras | Governor of Madras | surat | embassy | city madras, renown 200, samaj weavers 60, money 5000, skill trade 4 | income 1.16, traders 0.5, standing -0.4
+: It's a room with a table, forty ledgers and a bad smell from the drain. Three men in wool are melting quietly. They've got a portrait of a king they're no longer sure about, and it's turned to the wall.
+= Everything's got a price here, and it's written on it. The money's remarkable. Nobody's ever died for a ledger.
+^ "London wants to sell," says Greenhill. "The whole thing. They say the East's a disappointment." He slides a paper over. It's a bill of sale for a fort, forty clerks, a beach and one drum. "I put in a word for you. You'd better sign it before they find out what it's worth." You've got a feeling, as you sign, as if a very large door had closed somewhere.
+! You go in at four, when they're all asleep with their wigs on the table. Captain Hale's holding the door. "I'd have done it for half," he says.
+~ There's no crown, so they swear you in on a Bible, a ledger and a coconut, to be on the safe side. The gun's fired. It goes off the second time. Then the weavers come in at the gate, four hundred of them, each with a length of cloth, and lay it down till you can't see the floor.
+
+@ ahom | The Lion Seat of the Ahoms | Swargadeo | Swargadeo | b_ahom | title | city garhgaon, renown 280, samaj forest 60, lords 2, deed peace 8, money 1200 | garrison 0.30, low 0.25, traders -0.4
+: The hall's all timber, as long as a street, and it's on stilts. There's no iron in it. The king sits high up and says very little. A clerk writes down what he says, and then he writes down what you say, and your cough as well.
+= Every man works one year in four for the king, and he's got his field in return. There's no tax, no money and no beggars. The merchants can't make head or tail of it.
+^ "Three nobles choose a king here," says Jayadhwaj. "I've asked them. The first one said yes. The second one said yes. The third one said, 'Does this one snore?'" He nods to the clerk. The clerk turns to a new page, and writes one line, and everyone in the room bows to the book before they bow to you.
+! There's a pillow. It's tradition. The king looks at it, and then at you. "You were supposed to ask the other three first," he says, quite kindly. The clerk's writing.
+~ You plant a tree at Charaideo, where the first king planted his. You go up to the lion seat with a sword in one hand and a small god in the other, and you aren't allowed to say what's in the box. The clerk reads out the first line of the book, from four hundred years ago, and the last line, which is you.

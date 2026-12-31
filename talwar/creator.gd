@@ -135,12 +135,28 @@ func _you(v: Control) -> void:
 		_changed_people(), sm.map(func(k): return World.data.samaj[k].text))
 	var says := Kit.label(World.data.samaj[hero.samaj].text, 14, Kit.DIM, null, true)
 	v.add_child(says)
-	var homes: Array = World.data.cities.keys().filter(func(c): return World.data.cities[c].realm == "dara")
+	var lands: Array = LANDS.keys()
+	var land := 0
+	for i in lands.size():
+		if World.data.cities[hero.home].realm in LANDS[lands[i]]:
+			land = i
+	app._pick(v, "Country", lands, land, func(i):
+		var first: String = World.data.realms[LANDS[lands[i]][0]].capital
+		if World.data.cities[hero.home].realm not in LANDS[lands[i]]:
+			hero.home = first
+			_portrait()
+			show_page(0))
+	var homes: Array = World.data.cities.keys().filter(func(c): return World.data.cities[c].realm in LANDS[lands[land]])
 	app._pick(v, "Home", homes.map(func(c): return World.data.cities[c].name), homes.find(hero.home), func(i):
 		hero.home = homes[i]
-		_portrait())
+		_portrait()
+		show_page(0))
+	var ruled := World.data.realms[World.data.cities[hero.home].realm] as Dictionary
+	v.add_child(Kit.label("The ruler here is %s. %s" % [World.data.lords.values().filter(func(l): return l.realm == ruled.id and l.rank == "ruler")[0].name, ruled.text], 14, Kit.DIM, null, true))
 	app._pick(v, "The world is", ["Calm", "Normal", "Wild"], hero.wild, func(i): hero.wild = i, ["Fewer shocks, gentler blows", "", "More trouble, harder fights"])
 
+
+const LANDS := {"The north" = ["dara"], "Bengal and Assam" = ["shuja", "ahom"], "Rajputana" = ["mewar", "marwar", "amber"], "Gujarat" = ["murad"], "The Deccan" = ["aurangzeb", "maratha", "bijapur", "golconda", "gond"], "The far south" = ["mysore", "madurai", "calicut"], "The foreign ports" = ["firangi", "english"]}
 
 var paint_of := ""          ## whose paintings are on show; "" means your own people's
 

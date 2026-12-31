@@ -206,6 +206,11 @@ func _paint() -> void:
 	for q in w.s.quests:
 		if q.has("pos"):
 			_text(scr(q.pos) + Vector2(0, -12), "?", 22, Kit.GOLD, Kit.head)
+	var mine := Crowns.active(w)
+	if mine != "":
+		var f := scr(Crowns.where(w, mine)) + Vector2(12, -16)
+		over.draw_line(f, f + Vector2(0, -24), Color("3a2412"), 3.0, true)
+		over.draw_colored_polygon(PackedVector2Array([f + Vector2(0, -25), f + Vector2(20, -19), f + Vector2(0, -12)]), Kit.GOLD)
 	for p in w.s.parties:
 		if not seen(p):
 			continue

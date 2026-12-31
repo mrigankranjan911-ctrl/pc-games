@@ -1,0 +1,99 @@
+# What people say in one country and no other: land|who|line. Mixed in with street.txt.
+rajput|seller|This turban's nine yards. You can wear it, sleep on it, pull water up with it, or be buried in it. I had an uncle who did all four in a week.
+rajput|seller|It's red for a wedding and white for a funeral. You've got the look of someone who ought to buy both.
+rajput|guard|Eight kings died at this gate. I'm only supposed to tell you about seven. The eighth fell off it.
+rajput|guard|You may pass. If anyone asks, I made it difficult.
+rajput|child|My grandfather had his head cut off and he fought on for a mile! My mother says it was half a mile.
+rajput|farmer|It rained in the year that my son was born. He's asking me what it was like.
+rajput|farmer|The Rana's horse ate my millet. I'm not complaining. I've told everyone that it was that horse.
+rajput|priest|The god here's the king, and the king's his minister. It saves a good deal of arguing.
+rajput|widow|He died at Dharmat. They sent his turban. I've washed it twice, and it still smells of him, so I've stopped washing it.
+rajput|singer|I know forty generations of your family. I only need to know which family.
+rajput|soldier|We don't retreat. We've got a word for going backwards bravely.
+gujarat|seller|Seven threads this way and nine that way, and it'll see out your grandchildren. I shan't sell you a second one, and I regret that.
+gujarat|seller|A discount? Of course. First I'll put the price up, so that you'll enjoy it.
+gujarat|clerk|This note's good in Hormuz, Mocha and Batavia. It isn't good next door. He's my brother-in-law.
+gujarat|child|I've got three ants and I'm lending them to Mitul. He's got to give me four.
+gujarat|guard|The Prince took the treasury and left us the door. We guard it very carefully.
+gujarat|priest|Mind where you put your foot, please. That's somebody.
+gujarat|farmer|It's cotton this year. You can't eat it, and it's what they pay for. I've thought about that a lot.
+gujarat|widow|He went to Mocha for a year with eleven bales. That was four years ago. The letters keep coming. They're all about the bales.
+gujarat|foreigner|I came for the pepper, and I stayed for the pickle. I can't explain it to my wife.
+deccani|seller|Black metal with silver in it. The silver's from the mines, and the black's from the mud under the fort. The mud's the expensive part.
+deccani|seller|Take a melon! If it's not sweet, bring it back, and I'll be surprised at you.
+deccani|guard|Don't whisper under the dome. I've learnt four secrets this week, and I didn't want any of them.
+deccani|guard|I was born over the sea, sold in Mocha, freed in Ahmadnagar, and I've got a pension coming. Who are you?
+deccani|child|If you clap here they hear you up there! They've asked me to stop.
+deccani|farmer|Three armies have come through. The first one paid. The second one said it would. The third one burnt the second one's receipt.
+deccani|soldier|I've fought for two Sultans and a Mughal. It's the same porridge.
+deccani|priest|My saint's a Muslim and his doorkeeper's a Brahmin. They've been arguing for two hundred years, and one of them's dead.
+deccani|mulla|The boy's got a good hand. He could've been a scribe. Now he's got to be the Sultan, poor child.
+deccani|widow|My husband could tell you where the water was with a stick. They took him to dig a mine. There wasn't any water in it, and he'd told them so.
+deccani|singer|It's the Sultan's own song. He's rhymed 'moon' with 'elephant'. In Dakhni it works.
+maratha|seller|It's a blanket. It's a coat, a tent and a table too. It scratches, so you'll know that it's working.
+maratha|seller|Take what you like, and pay what it says. He hanged a man last month over a cabbage. It was his own captain.
+maratha|guard|There's a password. I'm not allowed to tell you there's a password.
+maratha|guard|The gate shuts at sunset, whoever you are. A milkwoman went home down the cliff once. He gave her a sari, and he built a wall there.
+maratha|child|I can climb that! And that! I'm not allowed to climb that since Tuesday.
+maratha|farmer|The Sultan took half, and the headman took half of what was left. This one takes two parts in five and he asks after the bullock. I named the bullock after him. He laughed.
+maratha|farmer|They ride through at night, and nobody treads on a single thing. It's unnatural. I love it.
+maratha|soldier|I've got a horse, a spear, a bag of gram and a blanket. The Mughals have got a tent for their tent.
+maratha|priest|Tukaram said God would come for him, and God did, or he fell in the river. Either way he was singing.
+maratha|widow|My son's at Torna. He says it's a fort. From here it looks like a cloud with a lamp in it.
+forest|seller|Honey, lac, a leopard's tooth. The tooth's for courage. The leopard didn't find it helped.
+forest|seller|I'll take salt for it. Don't show me money. I had some once, and it was no good at all in the soup.
+forest|guard|We knew you were coming on Monday. You've got a horse with a loose shoe and a man who sings flat.
+forest|child|My sister's a tiger. She isn't really. But you came a bit closer, didn't you?
+forest|farmer|We burn it, plant it, and leave it for ten years. The clerk said that it was lazy. The clerk's never burnt anything.
+forest|priest|The tree was here before the god, and the god was here before the king. You've got to say hello in the right order.
+forest|widow|I drank the mahua at his wedding and I'll drink it at his funeral. It's the same tree. It's had a good year.
+forest|soldier|They came with elephants. We've got elephants. Ours know the way.
+southern|seller|Jasmine! It's got till noon, and so have I.
+southern|seller|This one's coloured with a root, and that one's with a flower, and I'm not going to say what this one's coloured with. It's lovely, though.
+southern|guard|Two hundred and forty-eight pillars, and I'm behind the ninety-first. My father was behind the ninety-first.
+southern|child|There are thirty-three thousand gods on that tower! I've counted up to two hundred, and I've found a man picking his nose.
+southern|farmer|The king's grandfather dug the tank and the king's father cleaned it. The king's built a pillar.
+southern|priest|She's the queen here. He's only her husband. He's God, but he's her husband.
+southern|widow|I string flowers for the goddess, and she's married every April. I tell her that it's not all flowers.
+southern|singer|The song's got seven parts, and you've come in at the fourth. Sit down. It's only till morning.
+southern|soldier|The Wodeyar broke a man's arm at Trichy and then he set it for him. That's a king.
+southern|beggar|I had a field under where that hall is. It's a beautiful hall. I go in sometimes, and I stand where the well was.
+malabar|seller|Pepper, by the sack. Smell your fingers tomorrow, and you'll come back.
+malabar|seller|You left your purse here last year. It's behind the cardamom. We've dusted it.
+malabar|guard|The king won't take a wrecked ship. It's written down. So they all come here to be wrecked.
+malabar|child|When I'm big I'm going to fight in front of the king. My mother says that I'm going to be a boatman. She's hidden the stick.
+malabar|farmer|It's rained for forty days. It's stopped now. That's only so it can listen.
+malabar|priest|I can't come any closer. It's a rule. I don't know whose. We could shout?
+malabar|mulla|My great-grandfather wrote the book about the Portuguese. We've had to add to it every year since.
+malabar|widow|The house is mine. It was my mother's. He used to visit. It's a good way to do it, and you should tell people.
+malabar|foreigner|The first word I learnt was 'pepper'. The second was 'sorry'. I should've had them the other way about.
+malabar|soldier|I've got a sword that bends like a belt. I've also got a scar shaped like a belt.
+eastern|seller|It's hilsa, from this morning, with eleven hundred bones in it. If you can eat it and talk, you're one of us.
+eastern|seller|That's muslin. No, there. No, you're standing on it.
+eastern|guard|The river moved the gate last year. We've put it back twice.
+eastern|child|I can swim, and I can row, and I can't walk very far, because where would you go?
+eastern|farmer|Three crops a year, and a flood, and a tax man. You get used to four of them.
+eastern|priest|The potter makes the goddess, and we love her for five days, and then we put her in the river. It's the best cry of the year.
+eastern|widow|They came up the tide at night. I hid in the reeds. I still count the boats, every evening. It's all right tonight.
+eastern|singer|There's a bird in it called the soul, and a cage called the body, and a boatman who's God. Everybody's in a boat, here.
+eastern|foreigner|I'm Portuguese! No, the nice kind. I sell chillies.
+eastern|beggar|My eyes went at the loom. I can still feel the count of a cloth. That's a bad shirt you've got on.
+ahom|seller|Gold silk. It gets brighter each time it's washed. My mother-in-law's in hers. She's blinding.
+ahom|seller|I'll have rice for it, or salt, or a day's work on my roof. What's that? Money? What does it do?
+ahom|guard|Say your name slowly. It's going in the book. Do you want the hiccup left in?
+ahom|child|The king's got a rhinoceros! I've got a duck. The duck comes when you call it.
+ahom|farmer|I dig for the king one year and I dig for me for three. In my father's day I'm told that the king dug as well.
+ahom|priest|On the island we act the story, with masks. I've been the monkey for thirty years. I'm hoping to be the bridge.
+ahom|widow|He's on the chain across the river. They say that the Mughals will come. They come, you know, and they go. It's the chain that stays.
+ahom|soldier|Never fight them in a field. Let them have the field. It'll be a lake by June.
+firangi|seller|Bebinca! It's got sixteen layers. The Viceroy counted. He's got the time.
+firangi|seller|There's a rosary, a mango and a map of Brazil. The map's upside down. It makes no odds, here.
+firangi|guard|Halt, in the name of the King! He's a long way off. Go on, then.
+firangi|guard|I've not been paid since Easter. If you're going to steal something, could you steal something of theirs?
+firangi|child|I'm Antonio at school, and I'm Vithoba at Grandma's. The dog's just called Dog.
+firangi|priest|There are ninety churches, my child, and eleven people at Mass. We give them a good deal of attention.
+firangi|farmer|My field's got a saint now. It used to have a snake. I leave milk out, and I don't ask who drinks it.
+firangi|widow|They took my neighbour for lighting a lamp. I light mine at the back now. I've put a saint in front of it.
+firangi|clerk|The Company would like it in triplicate. One for London, one for the fire and one for the white ants.
+firangi|foreigner|It's hot. It was hot yesterday. I've written to my sister that it's hot. She's written to ask if it's hot.
+firangi|drunk|To the King of Portugal! And if he's dead, to the next one! Has anybody heard?

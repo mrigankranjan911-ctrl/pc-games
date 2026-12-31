@@ -29,7 +29,7 @@ func _init() -> void:
 			for p in World.route(from, World.data.cities[b].at):
 				check((p as Vector2).is_finite(), "routes are finite")
 	var only := OS.get_cmdline_user_args()
-	for part: String in ["years", "trade", "marriage", "saving", "talking", "sieges", "ruling", "past"]:
+	for part: String in ["years", "trade", "marriage", "saving", "talking", "sieges", "ruling", "past", "kingdoms"]:
 		if only.is_empty() or part in only:
 			call(part)
 	print("WORLD TESTS FAILED: %d" % failures if failures else "ALL WORLD TESTS PASSED")
@@ -321,3 +321,101 @@ func past() -> void:
 		for o in e.options:
 			w.effects(o.does)
 	print("  past: %d picks, %d reactions, 8 vows" % [Story.origins.size(), Story.talks.size()])
+
+
+## Every kingdom's story from start to crown, by every road.
+func kingdoms() -> void:
+	check(Crowns.tasks.size() == 17 and Crowns.thrones.size() == 17, "a story and a throne for all 17 kingdoms")
+	var words := ["money", "renown", "morale", "food", "men", "samaj", "deed", "standing", "skill", "lord", "realm", "comp", "kin", "give", "health", "wage", "heal", "wait", "goods", "garrison", "war", "peace"]
+	var lines: Array = []
+	for r in Crowns.tasks:
+		check(Crowns.tasks[r].size() == 4, r + " has four tasks")
+		for t in Crowns.tasks[r]:
+			check(t.says != "" and t.done != "" and t.picks.size() >= 2 and t.picks.any(func(p): return p.needs == ""), "%s %d is whole" % [r, t.step])
+			for p in t.picks:
+				lines.append(p.does)
+	for e in World.data.events:
+		if e.lands[0].begins_with("in:"):
+			for o in e.options:
+				lines.append(o.does)
+	for l: String in lines:
+		for part in l.split(","):
+			var a := part.strip_edges().split(" ")
+			check(a[0] in words, "known effect: " + part)
+			match a[0]:
+				"samaj": check(World.data.samaj.has(a[1]), part)
+				"deed": check(a[1] in World.DEEDS, part)
+				"lord": check(World.data.lords.has(a[1]), part)
+				"realm": check(World.data.realms.has(a[1]), part)
+				"goods": check(World.data.goods.has(a[1]), part)
+				"garrison": check(World.data.cities.has(a[1]), part)
+				"war", "peace": check(World.data.realms.has(a[1]) and World.data.realms.has(a[2]), part)
+				"skill": check(a[1] in ["sword", "command", "trade", "talk", "scout", "charm"], part)
+	for r: String in World.data.realms:
+		var capital: String = World.data.realms[r].capital
+		for way in 3:
+			var w := World.new()
+			w.begin(hero({home = capital}), 40 + way)
+			var ruler := w.ruler_of(r)
+			w.s.renown = 500
+			w.s.money = 9000
+			w.add_men("rajput", 2, 30)
+			w.join(r, 1)
+			for i in 4:
+				if i == 2:
+					check(Crowns.bar(w, r) != "", "the third task needs an oath")
+					w.join(r, 2)
+				w.s.day += 6
+				check(Crowns.bar(w, r) == "", "%s gives task %d" % [r, i + 1])
+				Crowns.take(w, r)
+				check(Crowns.todo(w, r) != "" and Crowns.where(w, r).is_finite(), "the task can be read and found")
+				var t := Crowns.next_task(w, r)
+				match t.what[0]:
+					"go": check(Crowns.here(w, t.what[1]) == "done", "arriving finishes it")
+					"fight": check(Crowns.here(w, t.what[1]) == "fight", "arriving starts the fight")
+					"bring":
+						check(not Crowns.can_hand_in(w, r), "nothing to hand in yet")
+						w.s.goods[t.what[1]] = 20
+						check(Crowns.can_hand_in(w, r), "goods can be handed in")
+						Crowns.hand_in(w, r)
+					"beat":
+						for k in int(t.what[2]):
+							var mine: Array = w.s.parties.filter(func(p): return p.get("task", "") == r and p.men > 0)
+							check(not mine.is_empty(), "%s task %d has somebody to beat" % [r, i + 1])
+							if not mine.is_empty():
+								w.beaten_party(mine[0])
+						check(Crowns.can_hand_in(w, r), "%s task %d can be handed in" % [r, i + 1])
+				var picks: Array = t.picks
+				Crowns.choose(w, r, picks[mini(way, picks.size() - 1)])
+			check(Crowns.next_task(w, r).is_empty(), "the story ends")
+			var before: int = w.s.cities.values().filter(func(c): return c.realm == r).size()
+			if way == 0:
+				w.s.lords[ruler].rel = 80
+				check(Crowns.heir_needs(w, r).all(func(n): return n[1]), "ready to be heir")
+				Crowns.heir(w, r)
+			elif way == 1:
+				for id in World.data.lords:
+					if World.data.lords[id].realm == r and id != ruler:
+						w.s.lords[id].rel = 60
+				var tries := 0
+				while w.s.own == "" and tries < 60:
+					w.s.serve = r
+					w.s.rank = 2
+					Crowns.coup(w, r)
+					tries += 1
+				check(w.s.own == "mine", r + ": a coup can work")
+			else:
+				w.found("Test", capital)
+			if way < 2:
+				check(Reign.mine(w).size() == before and not w.s.realms[r].alive, r + ": the whole kingdom comes with the throne")
+			if r != "dara":
+				check(Crowns.needs(w, r).size() >= 4, r + ": the crown asks for something")
+				check(not Crowns.ready(w, r) or way == 0, r + ": it isn't free")
+				w.s.duels = [r]
+				Crowns.crown(w, r)
+				check(r in Crowns.worn(w) and Crowns.title(w, r) != "", r + " is crowned")
+			for i in 60 * 4:
+				w.step(0.25)
+				w.s.money = maxi(w.s.money, 500)
+			check(is_finite(w.s.reign.get("standing", 50.0)), "ruling goes on")
+	print("  17 kingdoms, three roads each: done")

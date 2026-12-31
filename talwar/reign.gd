@@ -36,7 +36,7 @@ static func sum(w: World, key: String) -> float:
 	var n := 0.0
 	for id in LAWS:
 		n += law(w, id).get(key, 0.0)
-	return n
+	return n + Crowns.custom(w, key)
 
 
 static func mine(w: World) -> Array:
@@ -69,7 +69,7 @@ static func income(w: World) -> int:
 		elif g == "":
 			v *= 0.8       # it sticks to somebody's fingers
 		n += v
-	n = n * k * (0.75 + w.s.reign.standing / 200.0)
+	n = n * k * Crowns.custom_income(w) * (0.75 + w.s.reign.standing / 200.0)
 	n += w.s.reign.vassals.size() * 150
 	n -= mine(w).size() * sum(w, "pay") * 2.0
 	return int(n)

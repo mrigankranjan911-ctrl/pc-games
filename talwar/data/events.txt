@@ -178,3 +178,179 @@
 > Count it in front of him | You count it aloud, the way you used to. He's gone grey by six. | money 12, renown 3, deed justice 2
 > Pay double | He looks at it, and at you, and at your men. He resigns on the spot. | money -10, morale 6, deed fame 1
 > Ride on | You do it with your chin up. Then you go back and count it. | money 6
+
+# --- Things that only happen in one kingdom. in: names the kingdom ---
+
+@ k_dara1 in:dara
+: Two men are fighting outside a library. One's a mullah and one's a pandit, and it's about a comma. Prince Dara's clerk is holding both their coats.
+> Read the line out to them | It makes sense both ways. They're so put out that they go off for a sherbet, together, to complain about you. | deed learning 2, renown 2
+> Take bets | The pandit's got a very good left. | money 25, morale 4, deed learning -1
+> Hold a third coat | You learn a good deal, from the pockets. | money 8
+
+@ k_dara2 in:dara
+: The fort's cannon are being polished for the war. There's a gunner asleep in the biggest one. It's the only shade in the yard, he says.
+> Wake him up quietly | He shows you which three guns are cracked. It's more than he's told the generals. They never asked. | garrison agra 8, renown 2
+> Light a match near by | He comes out like a cork. He'll be deaf and grateful for a week. | morale 6
+
+@ k_aur1 in:aurangzeb
+: A man's selling plain white prayer caps at a shocking price. "The Prince sews them himself," he says. "He won't take a penny over the proper rate. I'm not a prince."
+> Buy one | It's very well made. There's a hair in it. You decide not to sell that. | money -14, samaj turks 3, realm aurangzeb 1
+> Tell the Prince's clerk | He writes it down. "Eleven caps this year," he says. "He's sold forty." The man's gone by noon. | realm aurangzeb 4, deed justice 1
+
+@ k_aur2 in:aurangzeb
+: They're cutting a temple out of a cliff here. They started at the top nine hundred years ago, and somebody forgot to stop. An old mason's touching the elephant's foot as though it might wake.
+> Leave a lamp | You're one of about a hundred thousand people who've left one. It's still a dark place. It's a bit less so. | money -4, morale 6, samaj artisans 3
+> Ask how they knew when to stop | "They ran out of mountain," he says. | deed learning 2
+
+@ k_shuja1 in:shuja
+: The river's moved again. Last week this village was on the left bank. The tax man's standing in the water with his book, and he's got nobody to tax.
+> Row him over | He's so grateful that he forgets to ask what's in your carts. | money 20, morale 3
+> Leave him to it | The village is watching from the other side. They've brought chairs. | samaj jats 4, renown 2
+
+@ k_shuja2 in:shuja
+: A weaver's asked if you'll hold the end of something. You hold it. She walks away with the other end, for forty yards, and you still can't see that there's anything there.
+> Buy it | It folds up small enough to go in a ring. Someone at court's going to be very happy. | money -230, goods muslin 1, samaj weavers 6
+> Ask what it does to her eyes | "I'm thirty," she says. "I'll have them till thirty-five." She says it like the price of rice. | samaj weavers 4, deed justice 1
+
+@ k_murad1 in:murad
+: The bankers' street in the evening. A sign's been turned round on every door. A small boy tells you that it means the Prince is in town and might want to borrow something.
+> Knock and ask for a loan yourself | You're refused eleven times, very nicely, and given tea at each. | food 6, morale 3
+> Turn the signs back | They do a day's business before they notice. Someone sends you a tenth. | money 45, samaj khatris 3
+
+@ k_murad2 in:murad
+: There's a stepwell going down seven storeys into the cool. The women at the bottom stop talking when your shadow falls down the shaft.
+> Draw back, and wait your turn | After a while a pot comes up on a rope, full, with a mint leaf in it. | morale 7, deed honour 1
+> Send one of your women down to ask | They'll take ten jars of oil for the use of it, and they give you all the news from Surat. It's better than the prince's. | money -10, renown 3, samaj artisans 3
+
+@ k_mewar1 in:mewar
+: There's a blacksmith's family living in a cart by the road. They won't sleep under a roof. Their people swore they wouldn't until Chittor was free again. That was ninety years ago.
+> Get your blades sharpened | They won't hurry. It's the best edge that you've ever had on anything. | money -12, morale 5, samaj artisans 5
+> Offer them a house | The old woman laughs, and pats your face. "You're young," she says. "It's a very good cart." | samaj rajputs 4, deed honour 1
+
+@ k_mewar2 in:mewar
+: Drums, up on a hill, and then another set further off, and then another. It's the Bhils. They know where you are, how many you've got, and that one of your horses is lame.
+> Drum back | Your man isn't good. There's a pause, and then all of the hills laugh at once. In the morning there's a deer by the fire. | food 14, samaj forest 5
+> Leave a gift at the next cairn | It's gone when you look round. Nobody's stolen anything by the time you're through the hills. | goods salt -1, samaj forest 6, morale 3
+
+@ k_marwar1 in:marwar
+: Two villages are sharing one well, and there's a line drawn across the bottom of it. There are guards on both ropes.
+> Wait, and buy from both | Each of them tells you that the other half's bitter. It's the same water. | money -16, morale 3
+> Dig with them for a day | It's forty feet deeper, and it's wet. They name it after your horse, because he found the shade. | samaj herders 6, renown 5, morale -2
+
+@ k_marwar2 in:marwar
+: A bard's walking next to your horse. He's reciting your ancestors to you. You haven't heard of any of them.
+> Pay for a better set | You're descended from the sun now, on your mother's side. | money -30, renown 9, deed lies 1
+> Tell him who your grandfather really was | He listens all the way to the next halt. He says that it's a much better song, and nobody'll buy it. | deed honour 2, morale 4
+
+@ k_amber1 in:amber
+: You've come to a parrot in a cage at a crossroads. It says, "Halt. Name. Business," and then it says, "Thank you, Mirza Raja Jai Singh is grateful." There isn't anyone else there.
+> Give it a false name | "Halt," it says. "Name." It's heard that one. | morale 4, deed lies 1
+> Give it a nut | It's your friend for life. Somebody steps out from behind a tree and waves you on, looking hurt. | realm amber 2, morale 3
+
+@ k_amber2 in:amber
+: They're dyeing cloth by the river, and the whole bank's gone blue, and so have the dogs.
+> Buy some | It's good, and it's fast. So are your hands, by the evening. | money -85, goods indigo 1, samaj artisans 3
+> Have your colours done | The men look splendid. It rains. Now everybody's splendid, all over. | money -10, morale 7
+
+@ k_gond1 in:gond
+: A tiger's sitting in the road. It isn't doing anything. An old Gond's sitting on a stone opposite, and he isn't doing anything either. "He was here first," he says.
+> Sit down as well | It takes two hours. Then the tiger yawns, gets up and goes. "He likes you," says the old man. You don't ask how he knows. | samaj forest 6, morale 4
+> Go round | It's nine miles. The old man waves. | morale -3, samaj forest 3
+> Shoot | You miss. You're not asked to stop in any village until you're out of the trees. | samaj forest -10, renown 2
+
+@ k_gond2 in:gond
+: The mahua's in flower, and so the bears are drunk. There's one lying in the stream with its feet in the air. It's singing, more or less.
+> Let the men have a day here | It's hard to tell afterwards which was the men and which was the bears. | morale 12, food -5
+> March on, upwind | It follows you for a mile. It seems to think that you're leaving a party early. | renown 1
+
+@ k_maratha1 in:maratha
+: An iguana's going up a wall with a rope tied to it, and a very serious young man's holding the other end. "We're practising," he says.
+> Hold his boots | He gets to the top. He's so happy that he forgets how to get down. | morale 5, samaj marathas 5
+> Ask if it works | "No," he says. "But they've heard that it does. So they look at the walls, and we use the door." | deed learning 1, realm maratha 3
+
+@ k_maratha2 in:maratha
+: Somebody's left a basket of onions by the road with a price chalked on it. Next to it there's a clay pot full of coins. There's no one about.
+> Pay | There's a rustle in the millet, and a good many people breathe out. | money -6, food 10, samaj marathas 5, deed honour 1
+> Take the pot | You get about a hundred yards. | money 22, men -2, samaj marathas -9
+
+@ k_bija1 in:bijapur
+: They're moving a cannon. It weighs as much as fifty bullocks, and it's being pulled by four hundred, and there's an elephant pushing. It fires once a year. The gunner jumps into a tank of water first.
+> Ask to be there when it's fired | You're a mile off, and in the tank. You're deaf till Thursday. It's wonderful. | morale 8, health -2
+> Lend them your bullocks | They're a day late, and they pay you in powder and compliments. | money 35, realm bijapur 4
+
+@ k_bija2 in:bijapur
+: An African captain and a Maratha captain are arguing about a horse, in Persian, which neither of them speaks at home. The horse is a Turk. It's bored.
+> Judge between them | You give the horse an apple each from the two of them. It goes with the bigger apple. Everybody agrees that it's fair. | renown 5, deed justice 1
+> Buy the horse | They both turn on you, at once, as one kingdom. It's rather moving. | morale 3, realm bijapur 2
+
+@ k_golc1 in:golconda
+: A digger from the mines is sitting by the road, trying to be sick. He's swallowed something. He'd rather not say what.
+> Give him oil, and look the other way | He's gone in the morning. There's a very small, very bright stone on your saddle. It's been washed. | money 160, samaj outside 6, deed lies 1
+> Take him back to the overseer | They thank you. You hear it from the road. | money 60, samaj outside -9, deed cruelty 3
+> Give him oil, and a horse | He doesn't stop to thank you. You wouldn't either. | samaj outside 9, deed peace 1, money -30
+
+@ k_golc2 in:golconda
+: A court singer's lost her voice, and she's got to sing for the Sultan tonight. She's writing it all down for you on a slate, very fast. She's got a good many swear words.
+> Send her ginger, honey and a day's peace | The Sultan's told that she's in mourning for a sparrow. He cries. He gives her a village. | money -15, realm golconda 5, morale 4
+> Offer to sing for her | There's a silence. Then the Sultan asks if you do it often. | realm golconda 3, renown -2, morale 8
+
+@ k_mys1 in:mysore
+: There's a wrestling pit by the road, freshly dug, with turmeric in it. A very large man bows to you, and points at it, and smiles.
+> Get in | He throws you eleven times. He's careful about it. After the eleventh he gives you a bowl of milk and tells you what you're doing with your left foot. | morale 7, renown 4, health 2
+> Put your biggest man in | He lasts for a minute. They still talk about it, in your camp, as a very long minute. | morale 5, samaj jats 3
+
+@ k_mys2 in:mysore
+: They're smoking the elephants out of the sugar cane, with drums. One of them's come out on your side, with a whole field in its mouth.
+> Stand still | It looks at you with one eye, and it passes so close that you smell the sugar. The farmers come and touch your arm to see if you're real. | renown 6, morale 4
+> Shout | It drops the cane and leaves. The cane's yours, they say. You've earned it. | goods sugar 1, samaj jats 4
+
+@ k_madu1 in:madurai
+: A temple car's stuck. It's as tall as a tower, with a god on top, and it needs three thousand people on the ropes. They've got about two thousand nine hundred and seventy.
+> Put your men on the ropes | It groans, and it moves, and it doesn't stop until it's gone through somebody's kitchen. Everyone's delighted, including the kitchen. | morale 9, samaj brahmins 4, samaj weavers 4
+> Watch from a roof | You've got the best seat in the south. An old lady gives you a banana, and her opinion of people who watch. | food 2, renown -1
+
+@ k_madu2 in:madurai
+: There's a drum hung on a post outside the village. A sign says that if anybody's been wronged they're to beat it, and the king'll come. It hasn't been beaten since his grandfather's day. The skin's gone.
+> Mend the skin | By morning somebody's beating it. By noon there's a queue. The Nayak's officer turns up, red in the face, and he has to listen to all of them. | money -20, deed justice 3, samaj outside 6, realm madurai -2
+> Ride on | You can hear how quiet it is, all the way to the next village. | morale -2
+
+@ k_cali1 in:calicut
+: The pepper's drying along the road, on mats, for a mile. You've got to ride through it in single file, and everybody sneezes.
+> Buy a sack, green | You'll have to dry it yourselves. The tents smell of it till spring. | money -100, goods pepper 1
+> Lead your horse on foot | An old woman nods to you, and turns back a mat to make you a path. Nobody's done that since the Dutchman, she says. He was nice. He died of it. | samaj sayyids 3, samaj jats 3, morale 3
+
+@ k_cali2 in:calicut
+: Two men with swords are going to settle a lawsuit, properly, on behalf of two families who've gone home for lunch. They've been trained for it for twelve years. They look about even. They look about twenty-five.
+> Buy the lawsuit | It's about a jackfruit tree. It costs you more than the tree. The two of them stand there, in the sun, wondering what to do with the afternoon. | money -70, deed peace 4, renown 5, men 1
+> Watch | It's beautiful, and it's quick. The tree goes to the family on the left. | morale -5, deed battle 1
+
+@ k_goa1 in:firangi
+: There's a procession. There are candles, a saint and some people in yellow gowns with flames painted on them. The flames are pointing down. A priest says that it's the good sort.
+> Take your hat off and wait | It takes an hour. One of the women in yellow looks at you as though you were a window. | morale -4, samaj firangis 2
+> Ask what they did | "She changed her sheets on a Friday," he says. He seems a bit surprised to hear it out loud. | deed justice 1, morale -3, deed learning 1
+> Leave a boat untied at the ferry | In the morning it's gone, and so's a yellow gown, or at least it's empty. | samaj outside 5, deed peace 2, realm firangi -3, renown 3
+
+@ k_goa2 in:firangi
+: A captain's selling a map of the way to Japan. There's a sea serpent on it, and a coffee stain that he says is China.
+> Buy it | It's quite a good map of Portugal. | money -18, deed learning 1, morale 3
+> Play him cards for it | You win the map, the table and his cousin. You give back the cousin. | money 25, morale 5
+
+@ k_eng1 in:english
+: Two Englishmen are fighting a duel about cheese. They've been out for eleven years, and there hasn't been any since the spring.
+> Tell them how paneer's made | They put the pistols down slowly. One of them's crying. You've done more for the Company than the last three ships. | realm english 6, samaj firangis 4, morale 3
+> Hold the coats | They both miss. They say that honour's satisfied, and they go on hating one another. | morale 4
+
+@ k_eng2 in:english
+: A clerk wants to know the right word for "taxes" in Tamil, Telugu, Persian and Portuguese. He's only the junior clerk, he says. It's just in case.
+> Tell him | He writes it very neatly. You get a queer feeling in the back of your neck, as if you'd left a gate open. | money 10, realm english 3
+> Tell him four words for "goodbye" | It's thirty years before anyone notices. | morale 5, deed lies 1, samaj weavers 3
+
+@ k_ahom1 in:ahom
+: They're building a road, and it goes dead straight, through a swamp, on a bank as high as your head. Every man here owes the king one year in four. They're singing. They've got two months to go.
+> Work a day with them | You get blisters and a gourd of rice beer. A clerk writes down your name and "one day", and you find out that it counts. | morale 4, samaj forest 5, realm ahom 4
+> Ask what happens if you say no | They think about it. No one's ever asked. It puts everyone off the song. | deed learning 1, samaj forest -2
+
+@ k_ahom2 in:ahom
+: A rhinoceros is standing in the only dry bit of the road. A boatman tells you not to worry, it can't see very well. "It can't see trees either," he says. "It just goes through them."
+> Climb something | You spend the night up a silk-cotton tree with nine men and a cook. It's the closest that you've ever been as a company. | morale 7, food -2
+> Go by water | The boatman charges double for the rhinoceros. It's his, more or less. | money -24
