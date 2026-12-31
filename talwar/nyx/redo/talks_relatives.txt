@@ -1,0 +1,144 @@
+# Relatives speak in their own voices; each scene is a separate block.
+@ rupmati stranger
+: If you ask me for the song, I will give you the song about the empty well. If you ask for the one you heard, I will give you a different one.
+> [tease] I will ask for the empty well. | Sensible. The well has better manners than the singer. | like 4
+> [honest] I would rather hear what you want to sing. | Then listen carefully. I do not repeat the good parts. | like 6
+> [coin] I will pay for a private song. | I am not a dancing girl. Pay the musicians if you need an audience. | like -3
+
+@ rupmati court1
+: My uncle says you bring fame. I have brought forty songs and still have not been given the floor.
+> [honest] I will make room for you to speak. | Do that once, in front of him. I do not need a promise made in a quiet room. | like 6
+> [kind] Your songs matter to me. | Then ask me what they are about, not who they are for. | like 5
+> [boast] My name will bring you a wider audience. | I do not want to borrow your name to be heard. | like -2
+
+@ rupmati court2 needs love 20
+: I sang the wrong verse at supper. The singer I love laughed so hard he dropped his cup. He cannot carry a tune, but he listens.
+> [honest] I will not make you choose between us. | Good. I am not asking for that. I am asking what you hear when I sing. | love 6
+> [tease] Perhaps the cup had better pitch. | It did. I have been trying to teach it the chorus. | love 4
+> [hard] If you loved him, why court me? | I am deciding whether I can love you too. I will not call one feeling a crime. | love 3
+
+@ rupmati family
+: My house wants a match that brings a court audience and stops the singer being discussed. I want them to stop choosing my verses.
+> [honest] I will tell your uncle that. | Tell him in the hall, where he can hear it without pretending not to. | like 5
+> [coin] I can give the singer a stipend. | He would hate that. Ask whether he wants a job before you buy him a life. | like 2
+> [kind] What would help you most? | One evening where I finish a song before anyone tells me who it is about. | like 7
+
+@ rupmati secret needs love 40
+: I have not told my uncle the singer is the one I love. He cannot sing, and my uncle thinks that makes him harmless.
+> [kind] You can tell him when you choose. | I know. I am tired of my choices arriving as family news. | like 7, learn secret
+> [honest] I will not repeat it. | Thank you. If I tell him, it will be my voice he hears. | like 6, learn secret
+> [tease] Perhaps he can learn the song. | He can. He has not learned the tune, the words, or the lesson. | like 4
+
+@ rupmati answer needs love 55
+: My uncle asked for an answer. I have one, but it is not a verdict on the singer or on me.
+> [honest] Say it in your own words. | I care for you. I will marry you if my songs stay mine and you stop asking me to hide the person I loved first. | love 7, quest rupmati_terms
+> [kind] Take another season. | I will. Do not let my uncle answer for me while I wait. | love 5, quest rupmati_wait
+> [hard] I need an answer today. | Then it is no. I will not marry under a deadline someone else made. | love -4
+
+@ rupmati married needs love 60
+: The room is finally quiet. I brought the songbook, not the wedding necklace. I want to finish the verse before the visitors arrive.
+> [kind] I will listen until it is done. | She sits beside you and sings through the last line twice. "Now it belongs to me again." | love 7
+> [tease] I thought you would sing a wedding song. | This is one. It just has a better ending than the old ones. | love 5
+> [honest] I am glad you kept your voice. | So am I. I was afraid marriage would make it a household instrument. | love 6
+
+@ rupmati lover needs love 60
+: My uncle has called me a disgrace twice this week. The singer's family has stopped inviting me to their house. I am not asking you to fix either.
+> [honest] Tell me what you need from me. | Do not answer for me in public. Walk beside me when I answer for myself. | love 6
+> [kind] I can make a place for you. | I know. A place is not the same as permission to live there as myself. | love 5
+> [leave] We can stop if this costs too much. | We can. Today I want to stay. Tomorrow I will tell you if that changes. | love 4
+
+@ charumati stranger
+: Your Persian is too careful. It sounds like a man asking the words for permission before he uses them.
+> [learned] Correct me when I am wrong. | I already have. You thanked me and repeated the mistake. | like 5
+> [tease] I was trying to be respectful. | Respect is useful. Grammar is still wrong. | like 4
+> [honest] I will learn it properly. | Good. Bring a page tomorrow, not a compliment. | like 6
+
+@ charumati court1
+: I wrote my refusal myself. The prince's clerk copied it badly, so I sent it back with corrections.
+> [honest] He deserved the clear answer. | He deserved the answer. The clear one was for his clerk. | like 6
+> [boast] I would have sent a sharper refusal. | That would make you a better writer, not a better match. | like 3
+> [kind] Was it hard to send? | No. It was hard to wait for the reply without writing a second letter. | like 5
+
+@ charumati court2 needs love 20
+: I have been told you are patient. I am going to ask you one question and answer it tomorrow.
+> [tease] What is the question? | Whether you can be quiet for a day. I will report my findings tomorrow. | love 4
+> [honest] I can wait. | That is the beginning of an answer. Do not make it the whole answer. | love 5
+> [hard] I do not like tests. | It is not a test if you may refuse to take it. | love 3
+
+@ charumati family
+: My brother wants a match that makes his house safer. I want a match where I can disagree without a messenger carrying it back to him.
+> [honest] I will not carry your words for your brother. | Then speak to me directly when we disagree. That is all I can ask today. | like 6
+> [coin] I can give your brother a guarantee. | He wants a guarantee about your future. I am not a document he can sign. | like 2
+> [kind] What should I tell him? | Tell him I will answer when I have decided. Do not improve the sentence. | like 5
+
+@ charumati secret needs love 40
+: I keep the prince's refusal letter beside the corrected copy. I want to remember that I can write a no and still be safe.
+> [kind] You should not have to prove it twice. | I know. I keep it because some days I need evidence. | like 7, learn secret
+> [honest] May I read it? | Yes, when I choose to show it. Not because it is a court paper. | like 5, learn secret
+> [tease] Did you correct the spelling too? | Three errors. His clerk was not prepared for the margin notes. | like 4
+
+@ charumati answer needs love 55
+: I have decided. I will answer you, and I need to know you will not treat my yes as a permanent surrender of my voice.
+> [honest] Yes. You can change your mind about anything. | I say yes to marrying you. I will still answer for myself, and I expect you to listen. | love 7, quest charumati_yes
+> [kind] Take more time. | I do not need more time. I need the space to remain myself. | love 5, quest charumati_terms
+> [hard] A wife should obey her house. | Then my answer is no. I will not enter a house that has already decided I am silent. | love -4
+
+@ charumati married needs love 60
+: The ceremony is over. I have a corrected copy of the vows, because the scribe misspelled my name.
+> [tease] Did you correct the whole page? | Only the parts that matter. The rest can remain a record of his confidence. | love 4
+> [kind] I will ask him to fix it. | No need. I fixed it before he dried the ink. | love 5
+> [honest] I am glad you made the vows yours. | So am I. A promise should be legible to the person making it. | love 7
+
+@ charumati lover needs love 60
+: Your steward asked whether I would sign your household papers. I told him I am not a seal you can move from one document to another.
+> [honest] I should have stopped him. | You should. I will tell him myself, but I want to know you agree. | love 6
+> [kind] I agree. Keep your name and accounts. | I will. I also want us to speak before the steward hears any decision. | love 7
+> [leave] This arrangement is too public. | Then we can end it. I will not stay because leaving embarrasses you. | love 3
+
+@ indumati stranger
+: The land record says my grandfather's boundary moved three fields east. The stones did not move. The clerk says stones do not testify.
+> [learned] What does the old map show? | A mango tree, a dry well, and a clerk who did not draw straight lines. | like 6
+> [hard] Take the fields back. | I intend to. I want a case that survives the first angry afternoon. | like 5
+> [coin] I can buy the clerk. | Then I would own his lie. I am trying to recover land, not rent a conscience. | like -4
+
+@ indumati court1
+: My people built Khajuraho. That does not mean the land record will return itself to us.
+> [honest] What evidence do you need? | Witnesses who remember the old boundary and someone willing to copy the register. | like 6
+> [boast] I can take it by force. | And lose the case, the village, and the people who live there. No. | like -2
+> [learned] Let me read the record. | Read the margins too. That is where the clerk forgot to be careful. | like 5
+
+@ indumati court2 needs love 20
+: The first witness is my mother's cousin. She can name every tree but is afraid the landlord will stop her son's lease.
+> [kind] We can protect the lease. | I will ask her what would make her feel safe. Do not promise for her. | love 5
+> [hard] She must testify. | No. A witness who is cornered is only another person paying for my case. | love 2
+> [honest] We can find another witness. | We can. I do not want to force her to choose between me and her son. | love 6
+
+@ indumati family
+: My guardian wants a settlement before the next revenue visit. I want the boundary written down before anyone offers me a marriage to quiet the dispute.
+> [honest] I will not use marriage as a settlement. | Good. Then we can discuss the fields without a dowry list beside us. | like 7
+> [coin] I can pay for the claim. | The case needs witnesses and a copyist. Coin helps, but it cannot remember the old mango tree. | like 4
+> [hard] Accept the offer and move on. | It is my family's land. I will decide what moving on costs. | like -3
+
+@ indumati secret needs love 40
+: My father left one copy of the boundary map with a mason. I have not told my guardian because he would send it to the court without checking the ink.
+> [learned] Let us compare the marks. | The mason's copy has a water stain over the date. I need you to look at the seal first. | like 7, learn secret
+> [honest] Why trust me with this? | You asked for the record, not for the land. That is a useful distinction. | like 6, learn secret
+> [hard] Give it to the court now. | No. A hurried truth can become an easy lie. | like 3
+
+@ indumati answer needs love 55
+: I have considered you beside my work, not in place of it. I have not decided whether I want a marriage.
+> [honest] You can say no. | I am not saying no. I am saying not yet, and I want you to accept that without asking again tomorrow. | love 5, quest indumati_wait
+> [kind] I will wait while you finish the case. | I would like that. Wait beside me, not as the price of helping. | love 6, quest indumati_case
+> [hard] I need a yes or no. | Then no. I will not let urgency answer for me. | love -4
+
+@ indumati married needs love 60
+: We won the boundary case. I brought the map to the wedding because I wanted one thing in the room that was not a promise about me.
+> [kind] Put it beside our names. | She lays it there. "The map can be a record of what we share, not what I owe." | love 7
+> [tease] The clerk will want to correct it. | He may try. The witness knows the trees and can correct him back. | love 4
+> [honest] You kept your work. | I did. I am glad you did not ask me to trade it for a ring. | love 6
+
+@ indumati lover needs love 60
+: My guardian says living with you makes the land case look like a private bargain. The witnesses have begun asking whether I am still leading it.
+> [honest] I will stand beside you in court. | Stand beside me, and let me answer first. I need the witnesses to hear my voice. | love 6
+> [kind] We can make the arrangement public. | Public does not make it fair. I want my case judged on the map and testimony. | love 5
+> [leave] I can leave if it harms your claim. | I will decide that. Today I want you here, and tomorrow I will speak to the witnesses. | love 4
