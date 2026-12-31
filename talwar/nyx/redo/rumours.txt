@@ -1,0 +1,161 @@
+# city id or any|rumour
+delhi|A clerk near the gate says the rice weighers have changed their stones. He says this after every harvest.
+delhi|The old armourer will repair a matchlock if you bring the spring yourself.
+delhi|Someone has put a lantern in the pigeon loft. The pigeons are said to be negotiating.
+delhi|A messenger from Agra paid three times for one cup of water and still complained about the cup.
+delhi|The qazi's nephew is selling a copy of a petition he has not yet received.
+delhi|A stable boy swears Dara's horse dislikes Persian poetry. The boy has only tested one poem.
+delhi|The grain price fell this morning. No one knows whether the carts will arrive before it rises again.
+delhi|A woman at the cloth market can identify a courtier by the stitching on his cuff.
+delhi|The watch captain wants two more lamps at the north gate, and one less singer below it.
+delhi|A cook says the prince's kitchen has run out of onions. The kitchen denies this very loudly.
+delhi|One of the city wells tastes of iron after the rain. The keeper says to use the eastern one.
+delhi|A clerk has a list of men who have been paid. It has no names, only shoe sizes.
+delhi|The old bookseller will buy a damaged manuscript if its last page is still legible.
+delhi|Three soldiers arrived with one horse and four versions of who owns it.
+delhi|A tax runner is sleeping under the bridge because both offices claim he works for the other.
+delhi|The market barber knows which guards are leaving town before the guards do.
+delhi|A court poet has stopped writing about the moon. He says it has become politically difficult.
+delhi|The boatmen are charging extra after dusk. They say the river has started asking for a share.
+delhi|A new notice says the north road is open. A second notice says the first notice is old.
+delhi|Someone has been buying broken spearheads in bulk. The smiths are asking questions.
+agra|The flower sellers beside Sikandra know the names of every official who pays late.
+agra|A potter says the new kiln bricks were stolen from his old kiln. Both kilns are still standing.
+agra|A boy claims he saw a white elephant at the river. The elephant was a flour cart in fog.
+agra|The river ferry is sound, but the rope needs replacing before the next heavy load.
+agra|A court servant has been buying plain shoes. He says the embroidered ones attract flies.
+agra|One room in the record office smells of saffron. The clerks blame the papers.
+agra|The sweet seller has begun weighing his sugar twice. The customers have begun watching him do it.
+agra|A gardener at the tomb is looking for a missing pruning knife. He suspects a poet.
+agra|The horse fair will open early if the road stays dry through the night.
+agra|A woman is paying children to collect discarded paper near the workshops.
+agra|A mason says a crack in the east wall is old. The gate guard says it appeared yesterday.
+agra|The best indigo dye in the market is being sold by a man with blue elbows and no shop sign.
+agra|The flower carts reach the tomb before dawn. The city guards know which wheel squeaks.
+agra|An accountant will lend you a ledger but not his pen. The pen has a better reputation.
+agra|Someone has planted melons in the old parade ground. The soldiers are pretending not to notice.
+agra|The grain merchants have agreed on a price, then disagreed about what grain means.
+agra|A stable outside the south gate has a mare that refuses to cross a bridge.
+agra|The river has taken one ghat step and returned another. The boatmen say it is still owed a third.
+agra|A clerk can get you a copy of a court record, but he will ask why you need it.
+agra|A tailor is making a wedding coat with one sleeve longer. He says the groom rides left-handed.
+lahore|A shawl buyer says the fringe takes longer than the cloth. The weaver says the buyer does.
+lahore|The old fort gate is being repaired with stones from a house nobody can find.
+lahore|A caravan from Kabul is selling dates at yesterday's price and today's weight.
+lahore|The bridge watch has hired a boy to count carts. He counts the horses too.
+lahore|A singer can get you into a wedding courtyard if you carry his drum for one street.
+lahore|A paper seller will exchange clean sheets for a book with a missing cover.
+lahore|The river ferry is waiting for a new pole. The old pole has been promoted to firewood.
+lahore|A physician says the fever is easing upstream. He asks that you stop drinking from the roadside ditch.
+lahore|Someone is buying empty spice jars. The grocers think a new shop is opening.
+lahore|The armourer on the west lane can make a helmet fit without cutting the wearer's hair.
+lahore|The tax clerk has copied the same household twice. The family has brought two lunches to prove it.
+lahore|A watchman says the pass will close after the first snow. The mountain has not confirmed.
+lahore|A mule train arrived with its bells tied in cloth. The drivers say the mules are tired of gossip.
+lahore|The court baker has started marking loaves with a small crescent. No one agrees what it means.
+lahore|A child has found a coin under the millstone and will not spend it until the mill is repaired.
+lahore|A wool merchant will pay extra for bundles tied with clean rope.
+lahore|One neighbourhood has gone quiet because the singer has lost his voice. The tea shop is taking bets.
+lahore|A road guide claims the eastern route is shorter. The western route has the better wells.
+lahore|A clerk's copy of the toll schedule has a thumbprint where the new fee should be.
+lahore|A horse trader is looking for the owner of a chestnut with one white sock.
+kabul|A pass guide says the weather changed at noon. He is charging by the hour until it changes back.
+kabul|A seller has walnuts from a valley that is not on his map.
+kabul|The armourers have run low on good leather for straps, not on iron.
+kabul|A courier says the snow is deeper near the upper track than the lower one.
+kabul|A horse has learned to open the stable latch. Its owner is calling it clever and charging more.
+kabul|The cook at the caravanserai will make a second pot if someone supplies clean water.
+kabul|A boy is selling old nails as new. The smith says they are old but still useful.
+kabul|One family has moved its winter bedding into the grain room. The grain is not pleased.
+kabul|A guard says the ridge path is clear; his boots say otherwise.
+kabul|The best felt in the market was made by a woman who will not give the merchant her name.
+kabul|The post station has two fresh horses and one rider who refuses both.
+kabul|A flock crossed the road and left a very precise map of the gorge.
+kabul|A man is buying cracked bowls to use as roof tiles. He says they already know how to shed water.
+kabul|The eastern gate opens late because the key keeper has a new baby.
+kabul|A falconer has lost a glove. The hawk has not been asked.
+kabul|The water seller has raised his price, then lowered it after the first customer laughed.
+kabul|A traveller says he saw the pass open in winter. He was describing a painting.
+kabul|The leather market is out of small buckles. The saddlers are making do with cord.
+kabul|The snowmelt has begun above the gorge. The lower road may flood by evening.
+kabul|A camp has left one cookpot behind. Three villages claim it.
+multan|A cotton buyer says the bales are damp. The seller says they are merely well travelled.
+multan|The canal reaches the governor's orchard before the village fields. The farmers have started measuring the distance.
+multan|A date seller will trade for a clean water jar but not for a promise.
+multan|The bridge guard says the toll is for repairs. The bridge looks very well repaired.
+multan|Someone has borrowed the sugar press handle and returned it polished.
+multan|A camel driver says the road is safe if you ignore the men standing beside it.
+multan|The ferry watchman has been paid by two sides and is now charging both for silence.
+multan|A woman at the market can tell which cotton came from a field watered by hand.
+multan|The grain scale has a loose foot. The buyer says this is why he is standing on it.
+multan|A caravan is selling pepper by the handful because its weights went missing.
+multan|The river is low near the old crossing. The boatmen say the sandbar has moved again.
+multan|A physician wants boiled water for a child with fever. The family has brought a brass pot.
+multan|The leather sellers have agreed not to undercut each other until noon.
+multan|A clerk says the caravan tax is new. A camel says it has paid it before.
+multan|The road north is dry, but the wells are lower than last month.
+multan|A sugar cart is late. The driver blames the ox; the ox blames the road.
+multan|The oldest date palm has been marked for cutting. Nobody can agree who owns it.
+multan|A trader is hiring guards for one night only and paying in grain.
+multan|The market has a new seller of cheap rope. The ferry men refuse to touch it.
+multan|A grain merchant has started using a smaller scoop and calling it a new measure.
+srinagar|The saffron field is purple for a fortnight. The rest of the year it is mostly a conversation.
+srinagar|A shawl weaver has put a paper label on each unfinished piece so nobody can claim another hand's work.
+srinagar|The upper path is clear, but the lower bridge has a plank missing.
+srinagar|A fruit seller is keeping apples in straw because the storehouse has a damp corner.
+srinagar|A boatman says the river is quiet. He has not asked the river yet.
+srinagar|The healer wants clean cloth and boiled water at the next village.
+srinagar|A clerk is copying a family history and keeps asking the oldest woman for spellings.
+srinagar|The horse market has one good mare and six men claiming they saw her first.
+srinagar|A temple storekeeper has moved the oil jars away from the wall after last week's rain.
+srinagar|A merchant says the shawl is finished. The fringe worker says it needs three more days.
+srinagar|The pass guide has marked a safe route with stones. A goat has moved the first one.
+srinagar|Someone has paid the bridge crew in dried fruit. They have asked for a second payment in coin.
+srinagar|A family is selling a cart to buy winter grain. The cart has a cracked axle.
+srinagar|The best tea in the lane is served in a cup that leaks.
+srinagar|A watch captain has asked the village to ring a bell if the snow starts moving.
+srinagar|A young clerk has listed every book in a wet room. He has not listed the leak.
+srinagar|A fruit cart from the valley is carrying more leaves than apples.
+srinagar|A weaver's apprentice has started a second shawl before finishing the first. The master knows.
+srinagar|A farmer says the fever is gone. The healer says the well is not.
+srinagar|The winter road will close early if the wind keeps coming from the north.
+any|A soldier has been looking for the cook who can make lentils without a speech.
+any|A horse refuses one particular bridge. The bridge has made no comment.
+any|Someone is paying for lost buttons. The tailor asks whether they are gold.
+any|A traveller is carrying a letter for a man who has changed his name twice.
+any|The cheapest map is accurate except for the roads.
+any|A goat has eaten a tax notice. The village is considering it an appeal.
+any|A caravan guard says the safest road is the one with fewer guards.
+any|The innkeeper has put a second lock on the pantry. The cook is offended.
+any|Three brothers have agreed on the price of a cart and not on who owns it.
+any|A clerk is selling ink by the drop because the bottle cracked.
+any|The rain has stopped. The road has not received the news.
+any|A boatman will carry one more passenger if nobody asks who.
+any|A man says the king's men took his donkey. The donkey has returned without the men.
+any|A widow is hiring a scribe to make a receipt for a debt she has already paid.
+any|The night watch has started counting stars because the bell rope broke.
+any|A sweet seller says his scale is exact. His customers have begun bringing their own weights.
+any|A courier has delivered the same message to two rival houses. Both say it was meant for them.
+any|Someone has planted onions beside the road and marked them as military property.
+any|A potter says the kiln is cold. His neighbour says the kiln is only pretending.
+any|A man has asked for directions to a village that moved after the flood.
+any|A cart wheel has rolled into the river and is now part of a ferry.
+any|The new bridge is finished except for the part where the road meets it.
+any|A soldier has traded his helmet for a pot of pickles and regrets nothing.
+any|A merchant says the cloth is silk. The moths have not yet confirmed.
+any|A village child has named the local bullock after the tax collector.
+any|The old inn cat sleeps on the warmest account book.
+any|A caravan has left a cooking pot at every stop and claims it is a route marker.
+any|A man is selling a map of the road he has not travelled.
+any|The grain buyer has brought a new measure. The farmers are testing it with a shoe.
+any|A watchman has heard singing from an empty tent. The singer has heard about it.
+any|The best guide in the district is unavailable until he finishes his wedding meal.
+any|A boy has found a coin and refuses to tell the elders where.
+any|A ferry rope is fraying. The boatman has tied a second knot and called it insurance.
+any|A clerk's ink froze overnight. He is now writing with charcoal.
+any|A horse trader has promised a quiet animal. The animal has taken offence.
+any|The road is shorter if you do not stop to ask whether it is shorter.
+any|A cook has hidden the salt. The soldiers are pretending not to notice.
+any|A village meeting has been postponed because the chair is missing.
+any|A buyer has paid with coins from three different mints and one very good story.
+any|A lantern has been left burning in the empty watchtower.
