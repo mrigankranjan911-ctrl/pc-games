@@ -14,6 +14,7 @@ var look := 0.0
 var tilt := -0.12
 var vel := Vector3.ZERO
 var near: Person
+var close: Array[Person] = []     ## within talking distance or so
 var hud := Control.new()
 var layer := CanvasLayer.new()
 var asked := false
@@ -38,6 +39,8 @@ func _ready() -> void:
 	bubble.set_border_width_all(2)
 	bubble.set_corner_radius_all(8)
 	rng.seed = hash(id) + int(w.s.day)
+	Crowd.clear()
+	get_viewport().use_occlusion_culling = true
 	town.id = id
 	town.seed_ = absi(hash(id)) % 99991
 	if World.data.cities.has(id):
@@ -87,6 +90,7 @@ func grab() -> void:
 
 
 func _exit_tree() -> void:
+	get_viewport().use_occlusion_culling = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
@@ -159,7 +163,10 @@ func land() -> String:
 func _add(at: Vector3, yaw: float, look_: Dictionary, idle := "idle-a", sword := false) -> Person:
 	var p := Person.new()
 	add_child(p)
-	p.setup(look_, sword)
+	if look_.has("own") or not Crowd.knows(idle):
+		p.setup(look_, sword)
+	else:
+		p.join(look_, sword)
 	p.position = at
 	p.rotation.y = yaw
 	p.start(idle)
@@ -394,11 +401,16 @@ func _process(dt: float) -> void:
 	if not stop:
 		wish = Vector2(float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A)), float(Input.is_physical_key_pressed(KEY_W)) - float(Input.is_physical_key_pressed(KEY_S)))
 	walk(wish, Input.is_physical_key_pressed(KEY_SHIFT), dt)
+	Crowd.tick(dt)
 	near = null
+	close.clear()
 	var best := 3.4
 	for p in crowd:
 		p.live(dt, me.position)
 		var d := p.position.distance_to(me.position)
+		if d > 13.0:
+			continue
+		close.append(p)
 		if p.has_meta("left"):
 			p.set_meta("left", p.get_meta("left") - dt)
 		if p.has_meta("kind"):
@@ -461,7 +473,7 @@ func _draw_hud() -> void:
 		hud.draw_string_outline(font, at, text, al, wide, px, 6, Color(0, 0, 0, 0.7))
 		hud.draw_string(font, at, text, al, wide, px, colour)
 	var names: Array = []        # where names already stand, nearest first, so that they never print over one another
-	var order := crowd.duplicate()
+	var order := close
 	order.sort_custom(func(a, b): return a.position.distance_squared_to(me.position) < b.position.distance_squared_to(me.position))
 	for p: Person in order:
 		if p.get_meta("left", 0.0) > 0.0 and p.position.distance_to(me.position) < 13.0 and not cam.is_position_behind(p.position + Vector3(0, 2.0, 0)):

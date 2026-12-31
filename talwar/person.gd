@@ -18,6 +18,35 @@ var home_yaw := 0.0
 var turn_to := NAN
 var path_side := 0.0
 var fighting: AnimationLibrary
+var bits: Array = []         ## a passer-by's meshes; the graphics card moves them
+var sex := "m"
+var doing := Vector4()
+var rate := 1.0
+
+
+## One of the crowd: no bones, no animation player.
+func join(look: Dictionary, sword := false) -> void:
+	var n := Crowd.make(look, sword)
+	add_child(n)
+	bits = n.get_children()
+	sex = "f" if str(look.body).begins_with("f_") else "m"
+
+
+func _do(c: String, speed: float, fresh: bool) -> void:
+	var k: Array = Crowd.clips[sex][c]
+	var was := doing
+	var row := fposmod(Crowd.now * was.z + was.w, maxf(was.y, 1.0))
+	rate = speed
+	if clip == c and not fresh:       # the same steps, quicker or slower
+		doing = Vector4(k[0], k[1], k[2] * speed, row - Crowd.now * k[2] * speed)
+	else:
+		doing = Vector4(k[0], k[1], k[2] * speed, -Crowd.now * k[2] * speed + (randf() * k[1] if fresh else 0.0))
+	for b: MeshInstance3D in bits:
+		b.set_instance_shader_parameter("clip_a", doing)
+		if clip != c or fresh:
+			b.set_instance_shader_parameter("clip_b", was)
+			b.set_instance_shader_parameter("since", Crowd.now if not fresh else Crowd.now - 9.0)
+	clip = c
 
 
 ## look: what People.make takes
@@ -46,6 +75,10 @@ func setup(look: Dictionary, sword := false) -> void:
 
 
 func play(c: String, speed := 1.0) -> void:
+	if not bits.is_empty():
+		if clip != c or absf(speed - rate) > 0.03:
+			_do(c, speed, false)
+		return
 	if clip != c:
 		clip = c
 		if not c.begins_with("f/"):
@@ -58,6 +91,9 @@ func start(c := "") -> void:
 	if c != "":
 		idle_clip = c
 	home_yaw = rotation.y
+	if not bits.is_empty():
+		_do(idle_clip, 1.0, true)
+		return
 	play(idle_clip)
 	player.seek(randf() * player.current_animation_length)
 
@@ -66,7 +102,8 @@ func start(c := "") -> void:
 func live(dt: float, me: Vector3) -> void:
 	var away := position.distance_squared_to(me)
 	visible = away < 9000.0
-	player.active = away < 2800.0
+	if player:
+		player.active = away < 2800.0
 	if line.is_empty():
 		if talk.is_valid() and idle_clip.begins_with("idle"):
 			var want := home_yaw

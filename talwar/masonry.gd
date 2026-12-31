@@ -7,6 +7,7 @@ const CHUNK := 34.0
 static var shader: Shader
 static var mat: ShaderMaterial
 var fine := false    ## small things that needn't be drawn from far off
+var trim := 0        ## 2 = carving that needs no shadow, 3 = the same, and gone from far off
 var v := {}          ## chunk -> [verts, normals, colours, uvs, order]
 var solids: Array = []   ## {at: Vector2, half: Vector2, turn, top}
 var turn := 0.0      ## everything is turned and moved by these
@@ -15,7 +16,7 @@ var flip := 1.0      ## -1 builds everything the other way round
 
 
 func _bin(p: Vector3) -> Array:
-	var k := Vector3i(floori(p.x / CHUNK), 1 if fine else 0, floori(p.z / CHUNK))
+	var k := Vector3i(floori(p.x / CHUNK), 1 if fine else trim, floori(p.z / CHUNK))
 	if not v.has(k):
 		v[k] = [PackedVector3Array(), PackedVector3Array(), PackedColorArray(), PackedVector2Array(), PackedInt32Array()]
 	return v[k]
@@ -209,23 +210,27 @@ func eave(o: Vector3, r: Vector3, n: Vector3, w: float, y: float, out: float, co
 	if every <= 0.0:
 		return
 	var k := maxi(1, roundi(w / every))
-	var was := fine
+	var was := trim
+	trim = 3
 	for i in k:          # brackets, each a curved step
 		var c := a + r * (w * (i + 0.5) / k) - u * 0.07
 		for s: float in [-0.055, 0.055]:
 			quad(c + r * s - u * out * 0.95, c + r * s + n * out * 0.18 - u * out * 0.80, c + r * s + n * out * 0.80 - u * out * 0.36, c + r * s, r * signf(s), col.darkened(0.06), code)
 		quad(c - r * 0.055 - u * out * 0.95, c + r * 0.055 - u * out * 0.95, c + r * 0.055 + n * out * 0.18 - u * out * 0.80, c - r * 0.055 + n * out * 0.18 - u * out * 0.80, n - u, col.darkened(0.12), code)
 		quad(c - r * 0.055 + n * out * 0.18 - u * out * 0.80, c + r * 0.055 + n * out * 0.18 - u * out * 0.80, c + r * 0.055 + n * out * 0.80 - u * out * 0.36, c - r * 0.055 + n * out * 0.80 - u * out * 0.36, n - u, col.darkened(0.05), code)
-	fine = was
+	trim = was
 
 
 ## A strip along a wall that stands out a little: carving, a cornice, a painted line.
 func strip(o: Vector3, r: Vector3, n: Vector3, w: float, y: float, h: float, out: float, col: Color, code := CARVED) -> void:
 	var u := Vector3.UP
+	var was := trim
+	trim = 2
 	var a := o + u * y + n * out
 	quad(a, a + r * w, a + r * w + u * h, a + u * h, n, col, code, Vector2(0, 0), Vector2(w * (1.0 / h if code == CARVED else 1.0), 1.0 if code == CARVED else h))
 	quad(a + u * h, a + r * w + u * h, a + r * w + u * h - n * out, a + u * h - n * out, u, col, ASHLAR)
 	quad(a, a + r * w, a + r * w - n * out, a - n * out, -u, col.darkened(0.35), ASHLAR)
+	trim = was
 
 
 ## A wheel standing up. axis is the way the axle points.
@@ -342,6 +347,8 @@ func arch(o: Vector3, r: Vector3, n: Vector3, w: float, h: float, open_w: float,
 			quad(o + r * a.x - n * depth, o + r * b.x - n * depth, o + r * b.x + u * b.y - n * depth, o + r * a.x + u * a.y - n * depth, n, inside, fill, Vector2.ZERO, Vector2.ONE, [Vector2(a.x, 0), Vector2(b.x, 0), Vector2(b.x, b.y), Vector2(a.x, a.y)])
 	for x: Array in [[x0, 1.0], [x1, -1.0]]:
 		quad(o + r * x[0], o + r * x[0] - n * depth, o + r * x[0] - n * depth + u * spring, o + r * x[0] + u * spring, r * x[1], col.darkened(0.12), code)
+	var was := trim
+	trim = 3
 	if frame.a > 0.0:      # a moulding that stands out round the opening, and a panel round that
 		var wide := open_w > 1.4
 		var e := 0.13 if wide else 0.07
@@ -368,17 +375,21 @@ func arch(o: Vector3, r: Vector3, n: Vector3, w: float, h: float, open_w: float,
 			quad(o + r * fx0 + out, o + r * (fx0 + f) + out, o + r * (fx0 + f) + u * top + out, o + r * fx0 + u * top + out, n, frame, ASHLAR)
 			quad(o + r * (fx1 - f) + out, o + r * fx1 + out, o + r * fx1 + u * top + out, o + r * (fx1 - f) + u * top + out, n, frame, ASHLAR)
 			quad(o + r * fx0 + u * (top - f) + out, o + r * fx1 + u * (top - f) + out, o + r * fx1 + u * top + out, o + r * fx0 + u * top + out, n, frame, ASHLAR)
+	trim = was
 
 
 ## The same arch as a shallow niche or a shut window on a wall that's already there.
 func niche(o: Vector3, r: Vector3, n: Vector3, w: float, h: float, open_w: float, spring: float, rise: float, col: Color, code: int, ink: Color, frame := Color.TRANSPARENT, cusps := 0, fill := PLASTER, out := 0.11) -> void:
 	var u := Vector3.UP
 	var a := o + n * out
+	var was := trim
+	trim = 2
 	arch(a, r, n, w, h, open_w, spring, rise, out - 0.012, col, code, ink, frame, cusps, fill)
 	quad(a, a + u * h, a + u * h - n * out, a - n * out, -r, col.darkened(0.1), code)
 	quad(a + r * w, a + r * w + u * h, a + r * w + u * h - n * out, a + r * w - n * out, r, col.darkened(0.1), code)
 	quad(a + u * h, a + r * w + u * h, a + r * w + u * h - n * out, a + u * h - n * out, u, col, code)
 	quad(a, a + r * w, a + r * w - n * out, a - n * out, -u, col.darkened(0.3), code)
+	trim = was
 
 
 ## Pointed battlements along a line.
@@ -443,8 +454,9 @@ func meshes(into: Node3D) -> void:
 		var n := MeshInstance3D.new()
 		n.mesh = am
 		n.material_override = m
-		if k.y == 1:
-			n.visibility_range_end = 62.0
+		if k.y > 0:
+			if k.y != 2:
+				n.visibility_range_end = 62.0 if k.y == 1 else 84.0
 			n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		into.add_child(n)
 	v.clear()
@@ -455,8 +467,38 @@ func meshes(into: Node3D) -> void:
 		n.material_override = prop_mat
 		n.visibility_range_end = 46.0
 		n.visibility_range_end_margin = 4.0
+		n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		into.add_child(n)
 	tools.clear()
+	hide_behind(into)
+
+
+## Tells the engine what can't be seen through, so that nothing behind a house is drawn.
+func hide_behind(into: Node3D) -> void:
+	var pts := PackedVector3Array()
+	var idx := PackedInt32Array()
+	for s: Dictionary in solids:
+		if s.top < 3.2 or s.half.x < 0.8 or s.half.y < 0.8:
+			continue
+		var first := pts.size()
+		var h: Vector2 = s.half - Vector2(0.25, 0.25)
+		for y: float in [0.0, s.top - 0.3]:
+			for q: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
+				var p := Basis(Vector3.UP, s.turn) * Vector3(q.x * h.x, 0, q.y * h.y)
+				pts.append(Vector3(s.at.x + p.x, y, s.at.y + p.z))
+		for i in 4:
+			var j := (i + 1) % 4
+			for q: int in [i, j, j + 4, i, j + 4, i + 4]:
+				idx.append(first + q)
+		for q: int in [4, 5, 6, 4, 6, 7]:
+			idx.append(first + q)
+	if idx.is_empty():
+		return
+	var o := ArrayOccluder3D.new()
+	o.set_arrays(pts, idx)
+	var n := OccluderInstance3D.new()
+	n.occluder = o
+	into.add_child(n)
 
 
 ## Photographed materials laid over the painted colours. Each has its own size in metres; the sheet holds them in the enum's order.

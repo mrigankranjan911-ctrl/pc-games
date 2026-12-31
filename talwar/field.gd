@@ -92,8 +92,8 @@ func _ready() -> void:
 	_ground(mask)
 	if place != "town":
 		_grass(mask)
-	for t in L.trees:
-		_plant(t[0], t[1], rng)
+	for t in L.trees:       # from inside the walls you only see their tops
+		_plant(t[0], t[1] if place != "town" else ceili(t[1] * 0.35), rng)
 	_rocks(rng)
 	Look.apply(get_viewport())
 	Look.opened()
@@ -228,7 +228,7 @@ func _spread(meshes: Array, n: int, from: float, to: float, small: float, big: f
 	for mm in mms:
 		var node := MultiMeshInstance3D.new()
 		node.multimesh = mm
-		if not shadow:
+		if not shadow or place == "town":
 			node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(node)
 
