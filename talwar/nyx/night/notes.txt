@@ -5,4 +5,5 @@ Batch notes
 - Parts 1–17 are committed on nyx/night. Part 14 has 36 lord portraits, eight female player portraits, and 20 wide paintings.
 - Part 15 contains 110 unique origin choices across the eight requested steps. Part 16 has eight reactions per tag plus the four vow-specific moments for each vow.
 - Part 17 has 120 face portraits and a 120-row index. Forty faces have a memorable feature.
-- Optional follow-up files include trouble2 scenes, 40 overheard pairs, and 60 extra city and camp events.
+- Optional follow-up files include trouble2 scenes, 40 overheard pairs, 60 extra city and camp events, and a readback rewrite of 100 rumours.
+- nyx/night is based on the current claude/project-thread-10qd5t and changes only files under talwar/nyx/night/.
