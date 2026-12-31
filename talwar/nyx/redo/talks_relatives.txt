@@ -1301,3 +1301,149 @@
 > [honest] I'll walk with you and let you speak. | Good. She may be angry; I need to answer that with my own mouth. | love 6
 > [kind] I can smooth things over first. | Please don't. She knows my voice, and I need to use it. | love 5
 > [leave] We can stop living together. | I know. I want to visit her before I decide what to change. | love 4
+
+@ kamakshi stranger
+: Your map has north at the top. Mine has the south at the top. It is a map, not a confession.
+> [learned] Why turn it? | The roads make more sense this way. Try finding Madurai now without turning the page. | like 5
+> [tease] I may be lost already. | Good. Then you have noticed where the map begins. | like 4
+> [boast] I know the south well. | Then name three ports without looking at the coast. | like 3
+
+@ kamakshi court1
+: The northern envoy called Madurai a distant province. I asked him how many days he had spent here.
+> [honest] What did he say? | Three. He has been here four months. I told him that was not a distance problem. | like 6
+> [kind] I'll explain our importance. | Explain the trade and the courts. Do not ask me to make myself small so he feels welcome. | like 5
+> [tease] Perhaps he was tired. | He can be tired and still learn a map. | like 4
+
+@ kamakshi court2 needs love 20
+: My grandfather has stopped turning the map upside down when he asks me to read it. He says the habit is improving.
+> [tease] Is the map improving too? | No. It was right before he started. | love 4
+> [honest] He listens to you now. | Some days. I will take the days I get and keep teaching him. | love 5
+> [boast] He should listen to me. | He may. First learn which river runs beside the city. | love 2
+
+@ kamakshi family
+: My house wants a northern match to bring influence. I want a partner who does not speak of Madurai as the end of the road.
+> [honest] It is the start of yours. | Better. My family can negotiate with that sentence. | like 6
+> [coin] I can build a road. | We have roads. We need people to use them and remember who lives along them. | like 3
+> [kind] What should I learn first? | The route south, the language in the market, and why the fish seller closes early. | like 5
+
+@ kamakshi secret needs love 40
+: I fear the south will be remembered only when someone wants its ships or its taxes. I want it taken seriously before either.
+> [honest] I will learn the place before I ask from it. | Then I can speak with you. My home is not a purse to be opened. | like 7, learn secret
+> [kind] I will say that in court. | Say it when the court is bored. That is when we learn what people actually remember. | like 6, learn secret
+> [hard] Every province pays its share. | Share means something different when the order travels six weeks. | like 2
+
+@ kamakshi answer needs love 55
+: I would marry you if I can keep my place in Madurai and help decide how the south is represented at court.
+> [honest] Yes. Your place and voice stay yours. | Then yes. I will marry you, and I will keep the map turned the right way. | love 7
+> [kind] Wait until you have seen my court. | I will. I want to know what the room feels like before I answer. | love 5
+> [hard] You can represent me instead. | No. I have my own country to speak for. | love -5
+
+@ kamakshi married needs love 60
+: The guests have gone. I have brought the map and set it south-up on the low table.
+> [tease] Shall we find home? | First find the coast. Then we can decide where home is tonight. | love 4
+> [kind] I will learn the route. | Start with the river. The ports make sense after the river. | love 6
+> [honest] I like seeing it your way. | I like that you are willing to turn the page before telling me it is wrong. | love 7
+
+@ kamakshi lover needs love 60
+: My family says I have been away too long. I want to go home for a month and return here by my own choice.
+> [honest] I will travel with you if invited. | Come if you like. I want to arrive before your banner does. | love 6
+> [kind] I'll send for your family. | Do not send for them. I want to walk into their courtyard myself. | love 5
+> [leave] You can go alone. | I will. I also want you to meet them after I have had a day at home. | love 4
+
+
+@ tara_k stranger
+: In my house, the line runs through daughters. Northerners keep asking where the men went. They are at the market.
+> [tease] Is that where decisions are made? | Sometimes. The women make them at home and the men fetch the fish. | like 4
+> [honest] How does inheritance work? | The house passes through my mother's line. Ask before assuming it is strange. | like 5
+> [boast] My family does things differently. | Then tell me what your family does. I can learn a new custom. | like 3
+
+@ tara_k court1
+: My aunt's brother has sent a proposal and asked for my house. He has no claim to it, but he has excellent handwriting.
+> [honest] What did you answer? | That the ink was good and the proposal was not. | like 6
+> [kind] I'll send a refusal for you. | I wrote one. He can receive it in my hand. | like 5
+> [hard] Take his lands instead. | I want to keep my house, not start a quarrel over his. | like 2
+
+@ tara_k court2 needs love 20
+: The cook has asked whether you will be staying. I told her I was still deciding, and she sent extra fish anyway.
+> [tease] The fish has an opinion? | It does. It thinks you should wash your hands before touching the rice. | love 4
+> [honest] What do you think? | I think you are easier to live with when you listen to the cook. | love 5
+> [kind] I'll help with supper. | Good. Carry the basket, not the pot. You have not earned the pot yet. | love 6
+
+@ tara_k family
+: My house wants to keep its inheritance and its autonomy. I want marriage to add a person, not transfer the house.
+> [honest] I will not claim your house. | Then we can talk. My family will want to hear that from you themselves. | like 6
+> [coin] I can provide another estate. | This house is not a shortfall to be filled. | like 2
+> [kind] What should I tell them? | Tell them I will answer for myself, and do not call the answer a family gift. | like 5
+
+@ tara_k secret needs love 40
+: I once let a northern visitor believe the house belonged to my uncle. He was less likely to argue with a man.
+> [honest] Did he learn the truth? | Yes. After the contract was signed. The terms were already fair. | like 6, learn secret
+> [kind] You had to protect the bargain. | I wanted a fair price and no quarrel. I dislike that the lie helped. | like 7, learn secret
+> [hard] You should have told him. | I should. I also know what he would have done with the information. | like 3
+
+@ tara_k answer needs love 55
+: I will marry you if you understand that my house remains under my family's inheritance, and I can return whenever needed.
+> [honest] Yes. I will learn your customs and ask before acting. | Then yes. I want to bring you home and see whether you can survive the market fish. | love 7
+> [kind] Let us wait through a visit. | Good. Come as a guest first. My mother will decide whether you know how to listen. | love 5
+> [hard] Your house becomes mine after marriage. | No. You have confused a marriage with a purchase. | love -5
+
+@ tara_k married needs love 60
+: My mother has given you the room by the courtyard. She has also given you a list of things not to do with the fish.
+> [tease] Is the list long? | Four items. You have already failed the first by asking. | love 4
+> [kind] I will follow the list. | Good. The house is ours to visit, and the fish is still my mother's to judge. | love 6
+> [honest] Thank her for the room. | I will. She likes you better when you are grateful and quiet. | love 5
+
+@ tara_k lover needs love 60
+: My uncle says I have embarrassed the house. My mother says I can come home tonight. I want to go, but not as a surrender.
+> [honest] Go as yourself. I'll come if invited. | I will. Tell them I am not being sent back; I am visiting. | love 6
+> [kind] I'll speak to your uncle. | Don't. My mother can handle him, and I can handle my own decision. | love 5
+> [leave] We can end this. | We can. I want to visit first, then decide what I want next. | love 4
+
+
+@ gayatri_o stranger
+: Once a year my father sweeps the road before the chariot. He is a ruler; the broom does not know that.
+> [honest] Does he do it himself? | Yes. The road is long and the dust is honest about how much work remains. | like 5
+> [tease] Does he sweep well? | Better than the stable boy. Worse than my aunt, who has a frightening eye for corners. | like 4
+> [boast] I could clear the road with soldiers. | That is not the same work. Ask the people who mend the road what they need. | like 3
+
+@ gayatri_o court1
+: The chariot route has a broken culvert. The priests want the procession kept, and the potters need the same road for their carts.
+> [learned] How long to mend it? | Two days if the stone arrives. Three if the bullock cart gets stuck. | like 6
+> [kind] Pay the stone workers first. | Yes. They should not wait for the court to finish its arguments. | like 5
+> [hard] The procession comes first. | A procession cannot roll through a culvert. The potters need the road too. | like 2
+
+@ gayatri_o court2 needs love 20
+: I asked the temple steward to record who repaired the road. He wrote 'the court' and left out the workers' names.
+> [honest] Add their names. | I did. He says the page is now too crowded. It can bear the inconvenience. | love 6
+> [kind] I will find the names. | Ask the workers themselves. They know how they want to be recorded. | love 5
+> [tease] Write the chariot's name too. | It has no hands. I will leave a space for the bullocks. | love 4
+
+@ gayatri_o family
+: My family wants the annual road kept clear. I want the workers paid before a priest or a courtier takes credit for it.
+> [honest] Their names and wages will be recorded. | Good. The road belongs to everyone who walks it, but the work belongs to those who did it. | like 6
+> [coin] I'll pay the full cost. | Pay the people who lifted stone. The court can manage its own banners. | like 5
+> [hard] The ritual must come first. | The ritual needs a road. That is why we are speaking about the road. | like 3
+
+@ gayatri_o secret needs love 40
+: I fear the chariot will stop one year because the road is unsafe. I also fear people will blame the workers instead of the court that delayed payment.
+> [kind] We will pay them on time. | Promise that where they can hear it. I need them to know who made the promise. | like 7, learn secret
+> [honest] The court made the delay. | Yes. Saying it plainly is a small start. Paying them is the larger one. | like 6, learn secret
+> [hard] The ritual will happen whatever the cost. | A ritual built on unpaid labour is already costing people. | like 2
+
+@ gayatri_o answer needs love 55
+: I would marry you if the road work stays public, the workers get credit, and you do not make the chariot a private emblem.
+> [honest] Yes. Those terms are fair. | Then yes. I will marry you, and I will keep asking who paid for the road. | love 7
+> [kind] Let us see one festival first. | Good. Watch what happens before the procession, not only when it passes. | love 5
+> [hard] The court decides what is public. | Then no. I will not be married into a house where public means only the ruler. | love -5
+
+@ gayatri_o married needs love 60
+: The road is mended. The workers' names are on the record, though the steward has complained about the handwriting.
+> [tease] Is it better than his? | Yes. They wrote their own names. He will recover. | love 4
+> [kind] Will they be paid today? | They were. I saw the coin counted out before the banners were hung. | love 6
+> [honest] You got the record right. | We did. You asked who worked; I asked who paid. That is how it should be. | love 7
+
+@ gayatri_o lover needs love 60
+: My father says the court is talking about me. I want to go home and hear it myself, with you beside me but not speaking for me.
+> [honest] I will stand with you. | Good. Let him tell me what he thinks, then I will tell him what I think. | love 6
+> [kind] I can ask what they want. | Please don't. I want to hear it in the room, not through another letter. | love 5
+> [leave] We can stop if it hurts your family. | I know. I want to go home first and decide with the facts in front of me. | love 4
