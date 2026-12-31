@@ -229,3 +229,129 @@
 > [justice] Keep the key with a shared roster. | The brothers sign the schedule. The neighbours keep a copy beside the millstone. | deed justice 2
 > [trade] Let the miller rent the water rights. | The grain moves quickly. The brothers receive coin and keep arguing at supper. | money 20, deed trade 1
 > [kind] Give the key to the village meeting. | No brother owns the water now. The meeting must meet every month to manage it. | deed peace 2, morale 1
+
+@ kehror 1
+: Mehr Allah Yar's cotton field is dusty before the bolls open. The canal reaches the governor's melons and stops before the village.
+> [justice] Send a petition for the canal share. | Allah Yar gathers the field owners and asks them to sign before the clerk arrives. | deed justice 2, wait 3, path a
+> [trade] Buy water from the governor's ditch. | The melons are watered first. The village gets a short turn at a high price. | money -25, path b
+> [kind] Dig a shallow well together. | The soil is hard, but every household brings one tool. | men -1, morale 2, path a
+@ kehror 2 a
+: The petition reaches the district office. The clerk says the canal share is not written down, and Allah Yar asks who has been paying for it.
+> [learned] Find the old water accounts. | A faded receipt lists the village's payment from three years ago. The clerk makes a copy. | deed learning 2, path a
+> [coin] Offer to pay for a new channel. | The governor's men accept the coin but will not promise a date. | money -30, path b
+> [hard] Cut the bank and take water at night. | The field gets water, but the guards mark the breach before morning. | food 1, deed lies -1, path b
+@ kehror 2 b
+: The village well is half finished and the cotton is thirsty. One household wants to stop digging and sell its tools.
+> [kind] Let the household leave the work. | Allah Yar returns their tools. The rest agree to finish the well more slowly. | morale 2, wait 4, path a
+> [trade] Pay the household to stay. | They accept wages for the week. The well is finished before the cotton opens. | money -20, path b
+> [honest] Decide together whether to continue. | The villagers vote to finish the well and reduce the next cotton planting. | food 1, deed honour 1, path a
+@ kehror 3
+: The bolls have opened. Mehr Allah Yar can sell the cotton, keep seed for another season, or send a share to the households that dug.
+> [trade] Sell enough to fund a proper channel claim. | The harvest brings coin. Allah Yar hires a copyist for the next petition. | money 30, deed trade 1
+> [justice] Share the cotton with the diggers. | The households receive their portion. The field will be smaller next year. | goods cotton -1, deed justice 2
+> [learned] Keep seed and record the water use. | The next crop is protected, and the account has dates the clerk can no longer ignore. | goods cotton 1, deed learning 2
+
+@ uch 1
+: Makhdum Hamid says the blue tiles need repair, while the cotton growers say their press beam is splitting. Both repairs use the same timber.
+> [trade] Buy timber from the next market. | The price is high, but neither repair has to wait for the other. | money -35, path a
+> [justice] Ask the growers and tile setters to share one beam. | The craftspeople say it will not work. They agree to show why before the meeting ends. | deed learning 1, path b
+> [kind] Repair the press first. | Cotton can be processed again. The tiles will face another rainy season. | goods cotton 1, morale 1, path b
+@ uch 2 a
+: The timber arrives. Makhdum Hamid asks whether to mend the tiles first or let the growers use the best beam for the press.
+> [learned] Ask both crews to test the wood. | The beam is too narrow for the press. The tiles can be repaired with the shorter pieces. | deed learning 2, path a
+> [trade] Sell the extra timber to cover its cost. | The bill is smaller, but the tile crew has to wait for another cart. | money 15, wait 2, path b
+> [kind] Let the crews decide the order. | They agree to finish the press before the rain, then return for the tiles. | morale 2, path a
+@ uch 2 b
+: The growers have shown the split beam to the tile setters. It is older than either crew and was patched after the last flood.
+> [honest] Record the repair history. | Makhdum Hamid brings the old account book. The patch was charged to the growers twice. | deed justice 2, path a
+> [trade] Replace the beam and split the bill. | The press works. The growers accept half the cost and ask to see the account. | money -20, path b
+> [hard] Tell each crew to pay for its own work. | The press stays idle. The tile crew returns to the roof and leaves the meeting. | goods cotton -1, path b
+@ uch 3
+: The press is running and the tiles are patched. Makhdum Hamid asks how the shared timber should be accounted for next season.
+> [justice] Write a shared repair fund into the book. | Both crews sign. The next repair will not begin with a quarrel about ownership. | deed justice 2
+> [trade] Charge each workshop by timber used. | The account is clear. The growers pay more because their beam is larger. | money 20, deed trade 1
+> [kind] Let each crew contribute what it can. | The fund is smaller, but no household is turned away for lack of coin. | morale 2, deed peace 1
+
+@ jalalpur 1
+: Bakhsh Ali's sugar carts are being stopped by a watchman who is paid by both the traders and the men taking the toll.
+> [justice] Put the watchman's wages in writing. | Ali asks both sides to sign the same page. The watchman says he was promised more. | deed justice 2, path a
+> [hard] Remove the watchman tonight. | The carts pass once. The toll gang learns the road is unguarded. | men -1, path b
+> [trade] Hire a new guard for the sugar road. | The new guard wants payment in advance and refuses to work beside the old one. | money -20, path b
+@ jalalpur 2 a
+: The toll gang's leader says the watchman collected money for both sides. Bakhsh Ali has the receipts but no witness from the carts.
+> [honest] Ask the drivers to testify. | Two drivers return with their tallies. The watchman admits he kept a share. | deed justice 2, path a
+> [coin] Pay the toll gang to leave. | They take the coin and ask for the same amount next market day. | money -25, path b
+> [kind] Let the watchman repay from future wages. | He agrees, if the gang leaves the drivers alone while he pays. | money 10, deed peace 1, path b
+@ jalalpur 2 b
+: The new guard has arrived, but the sugar carts are late. The old watchman says he can point out the toll gang's hiding place.
+> [honest] Hear him before deciding. | He gives the location and asks for a chance to repay the double wages. | deed justice 1, path a
+> [hard] Keep him off the road. | The new guard takes the post. The toll gang moves to the next bend. | men -1, path b
+> [brave] Send both guards together. | They disagree over the route but reach the bend before the next cart. | men -2, deed battle 1, path a
+@ jalalpur 3
+: The next sugar shipment leaves Jalalpur with the toll written on the cart board and the guard's wage named in the account.
+> [trade] Keep the published toll and share the fee. | The carts move. The drivers know what they pay and who receives it. | money 20, deed trade 2
+> [justice] End the toll and pay the watch directly. | The road costs more to maintain, but no one can pretend the payment is a surprise. | money -15, deed justice 2
+> [kind] Let the traders choose the guard. | They select the old watchman after he repays part of the wages. | deed peace 2, morale 1
+
+@ pampore 1
+: Zoon Dar has a saffron field ready for autumn, but the storehouse roof leaks over the dry flowers. The repair crew is already booked.
+> [trade] Hire a second crew at the market rate. | The roof is covered in time. Zoon Dar will have to sell less saffron to pay them. | money -30, path a
+> [kind] Ask the neighbours to lend reeds and hands. | The neighbours bring materials, then ask for a share of the harvest. | goods saffron -1, path b
+> [learned] Move the flowers to the old store. | The old store is dry but too small. Dar must choose which baskets travel first. | wait 1, path a
+@ pampore 2 a
+: The new roof holds, but the repair crew says the timber bill is still unpaid. The saffron has been weighed and buyers are waiting.
+> [honest] Pay the crew from this harvest. | Dar shows the buyers the bill. The price is lower, but the roof is secure. | money -20, deed honour 2, path a
+> [trade] Sell the saffron at the first offer. | The crew is paid quickly. Dar wonders whether the buyers knew the harvest was sound. | money 25, deed trade 1, path b
+> [kind] Let the crew take saffron instead of coin. | They accept some baskets and ask how to keep them dry on the road. | goods saffron -1, deed peace 1, path b
+@ pampore 2 b
+: The neighbours want their share, and the old store has room for only half the flowers. Zoon Dar asks who should choose what stays dry.
+> [honest] Weigh every basket and split the space. | The neighbours take their share first. Dar stores the rest on shelves above the floor. | deed honour 2, path a
+> [trade] Rent a dry room by the river. | The flowers fit, but the room owner wants payment before the buyers arrive. | money -20, path b
+> [hard] Keep the best saffron for yourself. | Dar does. The neighbours take their reeds home and will not lend them next year. | goods saffron 1, morale -2, path b
+@ pampore 3
+: The autumn buyers return to Pampore. Zoon Dar has less saffron than expected and a repaired store that can last for years.
+> [trade] Sell the saffron by weight with the roof bill shown. | The buyers pay a fair rate. Dar's neighbours ask to join next season's repair plan. | money 20, deed trade 2
+> [kind] Give each helper a small share. | The baskets are lighter. The field workers say they will help again next year. | goods saffron -1, morale 2
+> [learned] Keep the old roof record with the harvest account. | The next repair can be planned before the flowers are dry. | deed learning 2
+
+@ bijbehara 1
+: Pandit Lasa says fever has come up the river. The fruit trees are ready, and the market wants the harvest before it spoils.
+> [kind] Boil water and set up a clean rest room. | Lasa moves the sick households to a dry hall. The fruit can wait a day. | food -1, deed peace 2, path a
+> [trade] Send the fruit to market with fewer hands. | The crates leave. The workers ask whether the buyers know the village has fever. | money 20, path b
+> [learned] Ask the healer to inspect the river and wells. | The healer finds one bad well. Lasa closes it while the fruit stays on the trees. | wait 2, deed learning 2, path a
+@ bijbehara 2 a
+: The healer marked a contaminated well. A family says their youngest child is thirsty and the clean water is far from their house.
+> [kind] Carry water to the sick households. | Lasa sends two carts each morning. The fruit harvest needs fewer hands but the well stays closed. | food -2, morale 2, path a
+> [trade] Pay a cart to bring water from upstream. | The water arrives daily, and the cart driver asks for a longer contract. | money -20, path b
+> [hard] Reopen the well after boiling. | The healer objects. The family drinks, but no one knows whether the danger is gone. | deed justice -1, path b
+@ bijbehara 2 b
+: The fruit is at market and the healer has returned with a warning. Pandit Lasa must decide whether to recall the crates or keep them moving.
+> [honest] Tell the buyers the fever and well are separate. | Some buyers stay away. The healer confirms the fruit was not touched by the water. | renown 2, deed honour 1, path a
+> [coin] Recall the crates and refund the buyers. | Lasa pays the cartmen. The fruit is safe, but half will spoil before the next market. | money -25, path b
+> [hard] Say nothing until the healer proves it. | The story reaches the market first. Buyers blame the fruit and the village. | renown -3, path b
+@ bijbehara 3
+: The fever eases. Pandit Lasa has closed the bad well and must decide how to protect the next fruit harvest.
+> [justice] Mark the well and pay for a new channel. | Families have a closer clean source. The repair account is posted in the temple courtyard. | money -20, deed justice 2
+> [trade] Reopen the well after testing. | The water is usable, but the healer asks for another test after the rains. | money -10, deed learning 1
+> [kind] Keep carts for water and fruit. | The village shares the carts. The harvest is smaller, and the sick households are safer. | food -1, morale 2
+
+@ sopur 1
+: Rahim Lone has two shawl orders and a debt due. A buyer wants to pay today for cloth that took eighteen months to weave.
+> [trade] Take the advance and finish the orders. | Lone takes the coin and writes the buyer's name beside both shawls. | money 35, path a
+> [honest] Ask for a fair price before accepting. | The buyer lowers his offer. Lone keeps the cloth until the full account is clear. | wait 2, path b
+> [kind] Pay the weavers first. | Lone uses his own coin for wages and delays the buyer. The workers keep their share. | money -25, deed honour 1, path a
+@ sopur 2 a
+: The advance is spent on thread and wages. The buyer now wants the shawls before the agreed date, and one weaver has a sick child.
+> [kind] Give the weaver time and pay the buyer back later. | Lone asks the buyer for a new date. The weaver stays home with the child. | money -20, deed peace 2, path a
+> [trade] Finish the first shawl with extra hands. | The order moves, but the new workers need lessons and the fringe is uneven. | goods shawls 1, path b
+> [honest] Tell the buyer exactly what is delayed. | The buyer agrees to wait one week and asks to see the unfinished work. | deed honour 2, path a
+@ sopur 2 b
+: Lone has not taken the advance. The buyer's agent returns with a lower offer and says the debt collector will visit at week's end.
+> [coin] Pay part of the debt and refuse the sale. | The collector waits. Lone keeps the shawls, but the household has less food money. | money -25, path a
+> [trade] Sell one shawl at the lower price. | The debt shrinks. Lone writes the buyer's payment beside the weaver's wages. | goods shawls -1, money 20, path b
+> [kind] Ask the weavers to choose. | They decide to sell one shawl and keep the second for the agreed buyer. | deed peace 2, path a
+@ sopur 3
+: The next order arrives at Sopur. Rahim Lone can ask for an advance, wait for payment, or pool the weavers' work.
+> [trade] Set a price that includes eighteen months of labour. | The buyer complains, then pays. Lone shares the sum by the work recorded. | money 30, deed trade 2
+> [justice] Make a shared wage ledger. | Each weaver signs their own line. The debt collector has less room to change the totals. | deed justice 2
+> [kind] Keep one shawl for the sick household. | The family receives cloth and the order is smaller. Lone says no one should freeze for an invoice. | goods shawls -1, morale 2
