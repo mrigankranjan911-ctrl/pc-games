@@ -1,9 +1,12 @@
-"""Mughal clothes, armour, headgear, weapons and shields, all shaped in code. Only the hands come from the Quaternius outfits (CC0).
+"""Mughal clothes, armour, headgear, weapons and shields, all shaped in code. The body under them is the MakeHuman base person (CC0, see mh.py); the skeleton is the one the
+Quaternius outfits use (CC0).
 python build_people.py <outfits folder> <out folder> [preview.png heads_folder]
 Vertex colour alpha says what a face is: 0 as painted, .2 skin, .4 first dye, .6 second dye, .8 mail, 1 steel."""
 import bpy, sys, os, math
 import numpy as np
 from mathutils import Vector
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mh
 SRC, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True)
 PAINT, SKIN, DYE, DYE2, MAIL, STEEL = 0., .2, .4, .6, .8, 1.
 GOLD = (.62, .38, .10); LEATHER = (.13, .055, .025); WOOD = (.16, .08, .035); DARK = (.03, .02, .018)
@@ -61,152 +64,232 @@ WHITE = (1., 1., 1.)
 dye = lambda k=1., code=DYE: (k, k, k, code)
 
 def body(name, sex, coat, legs=True, sash=True, armour='', flare=1.):
-    """coat: 'kurta', 'jama', 'padded', 'ghagra'."""
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    fem = sex == 'f'
-    if fem:      # the women's outfit has gloves, so borrow the men's hands and make them smaller
-        bpy.ops.import_scene.gltf(filepath=os.path.join(SRC, 'Male_Peasant.gltf')); mh = next(o for o in bpy.data.objects if o.type == 'MESH' and o.name.endswith('_Arms')); ma = mh.find_armature(); HB = ma.matrix_world @ ma.data.bones['hand_l'].head_local
-        mh.parent = None; mh.name = 'Borrowed'; [mh.modifiers.remove(m) for m in list(mh.modifiers)]; [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o != mh]
-    bpy.ops.import_scene.gltf(filepath=os.path.join(SRC, ('Female_Ranger' if fem else 'Male_Peasant') + '.gltf'))
-    arm = next(o for o in bpy.data.objects if o.type == 'ARMATURE'); B = {b.name: arm.matrix_world @ b.head_local for b in arm.data.bones}
-    if fem:
-        hands = mh; hl = B['hand_l']; mh.matrix_world.identity()
-        for v in mh.data.vertices: q = 1 if v.co.x > 0 else -1; v.co = Vector((q * (hl.x + (abs(v.co.x) - HB.x) * .88), hl.y + (v.co.y - HB.y) * .84, hl.z + (v.co.z - HB.z) * .84))
-        mh.parent = arm; mh.modifiers.new('a', 'ARMATURE').object = arm
-    else: hands = next(o for o in bpy.data.objects if o.type == 'MESH' and o.name.endswith('_Arms'))
-    for o in list(bpy.data.objects):
-        if o.type == 'MESH' and o != hands: bpy.data.objects.remove(o)
-    import bmesh
-    skin_i = [i for i, m in enumerate(hands.data.materials) if 'Regular' in m.name][0]; wx = B['hand_l'].x - .05
-    bm = bmesh.new(); bm.from_mesh(hands.data); mw = hands.matrix_world
-    bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.material_index != skin_i or min(abs((mw @ v.co).x) for v in f.verts) < wx], context='FACES'); bm.to_mesh(hands.data); bm.free()
-    bpy.context.view_layer.objects.active = hands; d = hands.modifiers.new('d', 'DECIMATE'); d.ratio = min(1, 1500 / max(1, sum(len(p.vertices) - 2 for p in hands.data.polygons)))
-    while hands.modifiers[0] != d: bpy.ops.object.modifier_move_up(modifier='d')
-    bpy.ops.object.modifier_apply(modifier='d')
-    for c in list(hands.data.color_attributes): hands.data.color_attributes.remove(c)
-    ca = hands.data.color_attributes.new('Col', 'FLOAT_COLOR', 'CORNER'); ca.data.foreach_set('color', np.tile(np.array([1, 1, 1, SKIN], np.float32), len(hands.data.loops)))
-    while len(hands.data.uv_layers) > 1: hands.data.uv_layers.remove(hands.data.uv_layers[-1])
-    hands.data.uv_layers[0].name = 'UV'; hands.data.materials.clear(); hands.data.materials.append(bpy.data.materials.new('People'))
-    M = Mesh(); H = B['Head'].z / 1.6; pz = [(B[b].z, b) for b in ('pelvis', 'spine_01', 'spine_02', 'spine_03')]; hip = B['pelvis'].z; knee = B['calf_l'].z; tx = B['thigh_l'].x
+    """coat: 'kurta', 'jama', 'padded', 'ghagra'. The clothes are the person's own surface, smoothed, let out and cut."""
+    from mathutils.bvhtree import BVHTree
+    arm, B = mh.skeleton(sex, SRC); fem = sex == 'f'; fr = mh.FRAME[sex]; P = mh.shape(fr['sex'], mh.MIX, muscle=fr['muscle'], extra=fr['extra']); fit = mh.Fit(P, B, mh.HEAD[sex]); Q = fit(P); M = Mesh(); S = np.interp
+    TF = mh.F['helper-tights']; ti = np.unique(np.concatenate([np.array(f) for f in TF])); at = {int(v): i for i, v in enumerate(ti)}; TF = [[at[v] for v in f] for f in TF]; T0 = Q[ti]; n_ = len(ti)
+    nb = [set() for _ in range(n_)]
+    for f in TF:
+        for a, b in zip(f, f[1:] + f[:1]): nb[a].add(b); nb[b].add(a)
+    ed = {}
+    for f in TF:
+        for a, b in zip(f, f[1:] + f[:1]): k = (min(a, b), max(a, b)); ed[k] = ed.get(k, 0) + 1
+    rim = np.zeros(n_, bool)
+    for (a, b), c in ed.items():
+        if c == 1: rim[[a, b]] = True
+    A = np.zeros((n_, n_), np.float32)
+    for i, q in enumerate(nb): A[i, list(q)] = 1 / max(1, len(q))
+    A[rim] = 0; A[rim, rim] = 1
+    def normals(X):
+        N = np.zeros_like(X)
+        for f in TF:
+            c = np.cross(X[f[2]] - X[f[0]], X[f[-1]] - X[f[1]]) if len(f) > 3 else np.cross(X[f[1]] - X[f[0]], X[f[2]] - X[f[0]]); N[f] += c
+        return N / np.maximum(np.linalg.norm(N, axis=1), 1e-12)[:, None]
+    H = B['Head'][2] / 1.6; ua, la, hd = B['upperarm_l'], B['lowerarm_l'], B['hand_l']; hip, knee = B['pelvis'][2], B['calf_l'][2]; ax = np.abs(T0[:, 0]); z0 = T0[:, 2]; armw = mh.sm(ax, ua[0] - .02, ua[0] + .06) * (z0 > ua[2] - .16)
+    N0 = normals(T0); N0 = np.where(np.sum(N0 * (T0 - np.stack([T0[:, 0] * .5, 0 * z0 + .03, z0], 1)), 1).mean() > 0, 1, -1) * N0
+    # cloth lies on the chest and back rather than in every hollow
+    X = T0.copy(); soft = np.where(armw > .5, 2, 14 if not fem else 16)
+    for k in range(18): X = np.where((soft > k)[:, None], X * .45 + (A @ X) * .55, X)
+    N1 = normals(X); N1 *= np.sign(np.sum(N1 * N0, 1))[:, None]; gap = np.sum((X - T0) * N0, 1); X = X + N0 * np.maximum(0, .003 - gap)[:, None]
+    loose = {'kurta': .013, 'jama': .006, 'padded': .020, 'ghagra': .003}[coat]; sl = {'kurta': .012, 'jama': .008, 'padded': .017, 'ghagra': .004}[coat]
+    u = (ax - ua[0]) / (hd[0] - ua[0]); th = np.arctan2(T0[:, 2] - ua[2], T0[:, 1] - ua[1])
+    ruck = armw * ((.0045 * np.sin(ax * 150 + 1.6 * np.sin(th)) * mh.sm(u, .62, .95) + .004 * np.sin(ax * 95 + 2 * np.sin(th + 1)) * np.exp(-((u - .5) / .12) ** 2)) + .0035 * np.sin(ax * 70 + th * 2) * np.exp(-((u - .08) / .10) ** 2)) * (1 if coat != 'padded' else .3)
+    hang = armw * np.maximum(0, -np.sin(th)) * {'kurta': .016, 'jama': .006, 'padded': .006, 'ghagra': 0}[coat]       # spare cloth under the arm
+    cuff = armw * (mh.sm(u, .80, .97) * (-.004 if coat != 'kurta' else .004)); C = X + N0 * (loose * (1 - armw) + sl * armw + ruck + cuff)[:, None]; C[:, 2] -= hang
+    waist = (1.055 if fem else 1.035) * H; C = np.where(((z0 < waist + .25 * H) & (armw < .1))[:, None], C, C)
+    bv = BVHTree.FromPolygons([tuple(p) for p in C], TF); cy = lambda z: float(S(z / H, [.4, .97, 1.1, 1.3, 1.5], [.045, .045, .025, .02, .03]))
+    def out(t, z, up=0.):
+        """The coat's surface in direction t at height z."""
+        o_ = Vector((0, cy(z), z)); d = Vector((math.cos(t), math.sin(t), 0)); h = bv.ray_cast(o_, d); r = (h[3] if h[0] else .15); r = min(r, .25); return np.array(o_ + d * (r + up))
+    def on(x, z, up=.004, back=False):
+        h = bv.ray_cast(Vector((x, 1 if back else -1, z)), Vector((0, -1 if back else 1, 0))); y = h[0][1] if h[0] else cy(z); return (x, y + (up if back else -up), z)
+    tw = lambda idx, X_: fit.weights(ti[idx], X_)
+    def cloth(idx_faces, X_, col, code_uv='body', keep=()):
+        """keep: functions of a point; the cloth is cut cleanly where one falls below nought. Returns the points along the cuts."""
+        use = sorted({v for f in idx_faces for v in f}); im = {v: i for i, v in enumerate(use)}; X_ = [np.array(p) for p in X_[use]]; ww = tw(np.array(use), X_); idx_faces = [[im[v] for v in f] for f in idx_faces]; cuts = []
+        for fn in keep:
+            val = [fn(p) for p in X_]; new, out_, cut = {}, [], []
+            for f in idx_faces:
+                g_ = []
+                for a, b in zip(f, f[1:] + f[:1]):
+                    if val[a] >= 0: g_.append(a)
+                    if (val[a] >= 0) != (val[b] >= 0):
+                        k = (min(a, b), max(a, b))
+                        if k not in new:
+                            t = val[k[0]] / (val[k[0]] - val[k[1]]); new[k] = len(X_); X_.append(X_[k[0]] * (1 - t) + X_[k[1]] * t); q = {n: w * (1 - t) for n, w in ww[k[0]].items()}
+                            for n, w in ww[k[1]].items(): q[n] = q.get(n, 0) + w * t
+                            ww.append(q); val.append(0.)
+                        g_.append(new[k]); cut.append(new[k])
+                if len(g_) > 2: out_.append(g_)
+            idx_faces = out_; cuts.append([X_[i] for i in sorted(set(cut))])
+        use = sorted({v for f in idx_faces for v in f}); im = {v: i for i, v in enumerate(use)}; o = len(M.v); M.v += [tuple(X_[i]) for i in use]; M.w += [ww[i] for i in use]
+        for f in idx_faces:
+            c = np.mean([X_[v] for v in f], 0); sleeve = abs(c[0]) > ua[0] - .015 and c[2] > ua[2] - .16; uv = []
+            for v in f:
+                p = X_[v]
+                if sleeve: t = math.atan2(p[2] - ua[2], p[1] - ua[1]); t0 = math.atan2(c[2] - ua[2], c[1] - ua[1]); t += TAU * round((t0 - t) / TAU); uv.append((t * .055, abs(p[0]) + .3))
+                elif c[2] < .95 * H and code_uv == 'leg': t = math.atan2(p[1] - .04, abs(p[0]) - .09); t0 = math.atan2(c[1] - .04, abs(c[0]) - .09); t += TAU * round((t0 - t) / TAU); uv.append((t * .07, p[2]))
+                else: t = math.atan2(p[1] - .02, p[0]); t0 = math.atan2(c[1] - .02, c[0]); t += TAU * round((t0 - t) / TAU); uv.append((t * .16, p[2]))
+            M.f.append([o + im[v] for v in f]); M.uv.append(uv); k = col(c, sleeve); M.c.append([k] * len(f))
+        return cuts
+    ny, nz = (.022, 1.512) if fem else (.022, 1.532)
+    def neckline(p):      # a slanting cut round the neck, lower in front
+        return max((nz * H + (.42 if not (fem and coat == 'ghagra') else .75) * (p[1] - ny)) - p[2], math.hypot(p[0] * (1.15 if fem else 1), p[1] - ny) - .115)
+    short = fem and coat == 'ghagra'
+    def coatc(c, sleeve):
+        if short: return dye(1., DYE2)
+        if sleeve and abs(c[0]) > hd[0] - .055 and coat != 'kurta': return dye(1., DYE2)
+        return dye(1.)
+    cf = [f for f in TF if max(z0[f]) > waist - .03]; end_x = .30 if short else hd[0] - .012
+    edge = cloth(cf, C, coatc, keep=[neckline, lambda p: p[2] - (waist - .02), lambda p: end_x - abs(p[0])])[0]
+    # --- a collar band, following the cut
+    def around(pts, c0):
+        ang = np.array([math.atan2(p[1] - c0[1], p[0] - c0[0]) for p in pts]); o_ = np.argsort(ang); ang = ang[o_]; pts = np.array(pts)[o_]; a3 = np.concatenate([ang - TAU, ang, ang + TAU]); p3 = np.concatenate([pts] * 3); return lambda t: np.array([S(t, a3, p3[:, i]) for i in range(3)])
+    nw = lambda p: {'neck_01': .55, 'spine_03': .45}
+    if edge:
+        g_ = around(edge, (0, ny)); cr = []
+        for dz, dr in ((-.012, .0045), (.002, .004), (.014, -.001), (.015, -.006), (-.004, -.007)):
+            cr.append([tuple(g_(TAU * j / 28 - math.pi) + np.array([math.cos(TAU * j / 28 - math.pi) * dr, math.sin(TAU * j / 28 - math.pi) * dr, dz * (1.6 if coat == 'padded' else .55 if fem else 1)])) for j in range(28)])
+        M.grid(cr, lambda i, j: dye(.95, DYE2), nw, uvs=(.4, .05))
+    # --- the skirt: from the waist, over the hips, then hanging in folds
+    end = {'kurta': .60, 'jama': .40, 'padded': .60, 'ghagra': .045}[coat] * H; wide = {'kurta': .215, 'jama': .285, 'padded': .235, 'ghagra': .37}[coat] * flare; n = 84 if coat != 'ghagra' else 96
+    rng = np.random.default_rng(len(name) * 7 + ord(name[-1])); A_ = [TAU * j / n for j in range(n)]; m_ = 13 if coat != 'kurta' else 9; ph = rng.random(6) * TAU; nf = {'jama': 15, 'ghagra': 19, 'kurta': 6, 'padded': 4}[coat]
+    def wave(t):
+        q = nf * t + 1.3 * math.sin(2 * t + ph[0]) + .9 * math.sin(3 * t + ph[1]); return (1 - abs(math.sin(q / 2)) ** .8 * 2) * .62 + .38 * math.sin(nf * .5 * t + ph[2] + 1.2 * math.sin(t + ph[3]))
+    top = [out(t, waist + .02) for t in A_]; hz = .93 * H; hipr = [max(np.linalg.norm(out(t, z)[:2] - [0, cy(z)]) for z in (hz, hz + .05, hz + .09)) + .008 for t in A_]; hipr = [np.mean([hipr[(j + k) % n] for k in range(-3, 4)]) for j in range(n)]; sk, fo = [], np.zeros((m_ + 1, n))
+    deep = {'jama': .105, 'ghagra': .10, 'kurta': .06, 'padded': .02}[coat]
+    for i in range(m_ + 1):
+        t = i / m_; z = waist + .02 + (end - waist - .02) * t; R = []
+        for j, a in enumerate(A_):
+            r0 = np.linalg.norm(top[j][:2] - [0, cy(waist + .02)]); h_ = sm(waist + .02 - z, 0, waist - hz); r = r0 + (hipr[j] - r0) * h_; dn = sm(hz + .04 - z, 0, hz + .04 - end) ** .75 if z < hz + .04 else 0; el = wide * (1 - .10 * math.sin(a) ** 2); r += (max(el, r) - r) * dn; w = wave(a); s_ = sm(waist - z, 0, .35); fo[i, j] = w * s_
+            r *= 1 + deep * w * s_; R.append((r * math.cos(a), cy(z) + r * math.sin(a), z + .010 * w * dn))
+        sk.append(R)
+    pz = [B[b][2] for b in ('pelvis', 'spine_01', 'spine_02', 'spine_03')]
     def wt(p):
-        x, y, z = p; w = {}
+        x, y, z = p
         if z < hip:
-            d = sm(hip - z, -.02, .42); k = .18 + .72 * d; s = sm(x, -.10, .10); c = .45 * sm(knee + .06 - z, 0, .35); w['pelvis'] = 1 - k
-            for side, q in (('l', s), ('r', 1 - s)): w['thigh_' + side] = k * q * (1 - c); w['calf_' + side] = k * q * c
+            d = sm(hip - z, -.02, .42); k = .18 + .72 * d; q_ = sm(x, -.10, .10); c = .45 * sm(knee + .06 - z, 0, .35); w = {'pelvis': 1 - k}
+            for side, q in (('l', q_), ('r', 1 - q_)): w['thigh_' + side] = k * q * (1 - c); w['calf_' + side] = k * q * c
             return w
-        for (z0, a), (z1, b) in zip(pz, pz[1:]):
-            if z <= z1: t = (z - z0) / (z1 - z0); return {a: 1 - t, b: t}
-        k = .45 * sm(abs(x), .08, .17) * sm(z, B['spine_03'].z + .04, B['upperarm_l'].z); return {'spine_03': 1 - k, 'clavicle_l' if x > 0 else 'clavicle_r': k}
-    ua, la, hd = B['upperarm_l'], B['lowerarm_l'], B['hand_l']
-    def wa(p):
-        x = abs(p[0]); s = 'l' if p[0] > 0 else 'r'; a = sm(x, ua.x - .07, ua.x + .085); e = sm(x, la.x - .05, la.x + .05); return {'spine_03': (1 - a) * .55, 'clavicle_' + s: (1 - a) * .45, 'upperarm_' + s: a * (1 - e), 'lowerarm_' + s: a * e}
-    def wl(p):
-        s = 'l' if p[0] > 0 else 'r'; k = sm(knee - p[2], -.05, .05); t = sm(p[2], hip - .04, hip + .06); return {'pelvis': t, 'thigh_' + s: (1 - t) * (1 - k), 'calf_' + s: (1 - t) * k}
-    # --- body of the coat
-    if fem: prof = [(1.53, .062, .058), (1.505, .085, .072), (1.475, .135, .088), (1.44, .158, .10), (1.37, .162, .128), (1.30, .152, .132), (1.22, .132, .104), (1.12, .118, .092), (1.05, .128, .10), (.97, .165, .125)]
-    else: prof = [(1.535, .072, .07), (1.51, .098, .083), (1.485, .150, .096), (1.45, .178, .112), (1.36, .192, .135), (1.25, .178, .130), (1.14, .162, .118), (1.06, .160, .12), (.97, .180, .135)]
-    fat = {'padded': .02}.get(coat, 0.)
-    end = {'kurta': .62, 'jama': .40, 'padded': .56, 'ghagra': .05}[coat]; wide = {'kurta': .245, 'jama': .37, 'padded': .27, 'ghagra': .46}[coat] * flare
-    n = 44; rows, zs = [], []
-    base = [(z * H, a + fat, b + fat) for z, a, b in prof]
-    steps = 11 if coat != 'kurta' else 7
-    for i in range(1, steps + 1):
-        t = i / steps; z = prof[-1][0] + (end - prof[-1][0]) * t; g = t ** .85; a0, b0 = base[-1][1:] if i == 1 else (A0, B0)
-        if i == 1: A0, B0 = base[-1][1:]
-        base.append((z * H, A0 + (wide - A0) * g, B0 + (wide * .88 - B0) * g))
-    fold = np.zeros((len(base), n)); waves = {'jama': 13, 'ghagra': 17, 'kurta': 7, 'padded': 5}[coat]
-    cy = lambda z: float(np.interp(z / H, [.4, .97, 1.1, 1.3, 1.5], [.035, .038, .012, .004, .03]))
-    for i, (z, a, b) in enumerate(base):
-        s = sm(prof[-1][0] * H - z, 0, .3); R = []
-        for j in range(n):
-            f = TAU * j / n; w = math.sin(waves * f + 1.7 * math.sin(f * 2)) * .6 + math.sin((waves // 2) * f + 2) * .4; fold[i, j] = w * s; c, q = math.cos(f), math.sin(f)
-            sup = (abs(c) ** 2.3 + abs(q) ** 2.3) ** (-1 / 2.3) if z > .95 * H else 1; k = 1 + (.115 if coat != 'padded' else .02) * w * s
-            bust = .022 * (math.exp(-((c * a - .062) / .045) ** 2) + math.exp(-((c * a + .062) / .045) ** 2)) * math.exp(-((z / H - 1.345) / .05) ** 2) * (q < 0) if fem else 0
-            crease = .004 * math.sin(z * 95 + 3 * math.sin(f * 3)) * (1 - s) * (z < 1.44 * H)
-            R.append((c * a * sup * k + crease * c, cy(z) + (b * sup * k + crease) * q - bust, z))
-        rows.append(R); zs.append(z)
-    top = len(prof); last = len(base) - 1; quilt = coat == 'padded'
-    def cc(i, j):
-        i = min(i, last); ao = .80 + .20 * fold[i, j]; z = zs[i] / H; ao *= 1 - .22 * math.exp(-((z - 1.04) / .05) ** 2); ao *= .86 + .14 * sm(abs(math.cos(TAU * j / n)), 1.0, .75) if z > 1.1 else 1
-        if quilt: ao *= .72 + .28 * abs(math.sin(j * math.pi / 2 + i * math.pi / 2) if (i + j) % 2 else 1)
-        if coat in ('jama', 'ghagra') and i >= last - (1 if coat == 'jama' else 2): return dye(ao, DYE2)
-        if fem and coat == 'ghagra' and z > 1.0: return dye(ao, DYE2)
-        return dye(ao)
-    M.grid(rows, cc, wt, flip=True)
-    M.grid([rows[-1], [((x * .93), y * .93, z + .012) for x, y, z in rows[-1]], [(x * .55, y * .55 + .01, z + .22) for x, y, z in rows[-1]]], lambda i, j: dye(.35), wt, flip=True)      # inside of the hem
-    nk = B['neck_01']; M.tube([(0, nk.y - .012, nk.z - .06), (0, nk.y - .012, nk.z + .0), (0, nk.y - .010, nk.z + .045)], [.066, .055, .050] if not fem else [.056, .047, .043], (1, 1, 1, SKIN), lambda p: {'neck_01': 1}, 12)
+        k = .45 * sm(abs(x), .08, .17) * sm(z, B['spine_03'][2] + .04, ua[2]); w = mh.spine(pz, z, 1 - k); w['clavicle_l' if x > 0 else 'clavicle_r'] = k; return w
+    quilt = coat == 'padded'; hem = {'jama': 1, 'ghagra': 2}.get(coat, 0)
+    def skc(i, j):
+        i = min(i, m_); k = .84 + .16 * fo[i, j % n]
+        return dye(k, DYE2) if i > m_ - hem else dye(k)
+    M.grid(sk, skc, wt, flip=True, uvs=(1.3, 1.0 * (waist - end)))
+    M.grid([sk[-1], [(x * .985, cy(z) + (y - cy(z)) * .985, z + .004) for x, y, z in sk[-1]], [(x * .93, cy(z) + (y - cy(z)) * .93, z + .16) for x, y, z in sk[-1]]], lambda i, j: dye(.32), wt, flip=True)
     # --- the crossed front with its ties
-    def on(x, z, up=.007):
-        i = int(np.argmin([abs(q - z) for q in zs])); a, b = np.interp(z, zs[::-1], [q[1] for q in base][::-1]), np.interp(z, zs[::-1], [q[2] for q in base][::-1]); u = min(.98, abs(x) / a); y = -b * (1 - u ** 2.3) ** (1 / 2.3)
-        if fem: y -= .022 * (math.exp(-((x - .062) / .045) ** 2) + math.exp(-((x + .062) / .045) ** 2)) * math.exp(-((z / H - 1.345) / .05) ** 2)
-        return (x, cy(z) + y - up, z)
-    if coat in ('jama', 'kurta', 'padded') and not armour:
-        L = []; m_ = 14
-        for i in range(m_ + 1):
-            t = i / m_; z = (1.515 - .43 * t) * H; x = (.045 - .175 * t ** .8) * (.85 if fem else 1); L.append([on(x - .013, z), on(x, z, .011), on(x + .013, z)])
-        M.grid(L, lambda i, j: dye(.9, DYE2), wt, closed=False)
-        for z, x in ((1.36, -.05), (1.12, -.13)):
-            p = on(x * (.85 if fem else 1), z * H, .012)
-            for q in (-1, 1): M.tube([p, (p[0] + q * .012, p[1] - .012, p[2] - .05), (p[0] + q * .018, p[1] - .010, p[2] - .11)], [.006, .005, .007], dye(1., DYE2), wt, 5)
-    # --- sash with hanging ends
+    if not armour and not short:
+        L, m2 = [], 16
+        for i in range(m2 + 1):
+            t = i / m2
+            if coat == 'kurta': z = (1.475 - .20 * t) * H; x = -.004; hw = .012
+            else: z = (1.485 - .42 * t) * H; x = (.035 - .165 * t ** .85) * (.86 if fem else 1); hw = .009
+            L.append([on(x - hw, z, .002), on(x - hw * .4, z, .006), on(x + hw * .4, z, .006), on(x + hw, z, .002)])
+        M.grid(L, lambda i, j: dye(1., DYE2), wt, closed=False, uvs=(.03, .4))
+        if coat != 'kurta':
+            for z, x in ((1.37, -.055), (1.13, -.125)):
+                p = on(x * (.86 if fem else 1), z * H, .008)
+                for q in (-1, 1): M.tube([p, (p[0] + q * .010, p[1] - .010, p[2] - .04), (p[0] + q * .016, p[1] - .006, p[2] - .09)], [.005, .004, .006], dye(1., DYE2), wt, 5)
+        else:
+            for i in range(4): p = on(-.004, (1.455 - .05 * i) * H, .008); M.ball(p, (.005, .004, .005), (*GOLD, PAINT), wt, 6, 4)
+    # --- sash: three turns of cloth, a knot, hanging ends
     if sash:
-        i0 = 1.06 * H; a, b = np.interp(i0, zs[::-1], [q[1] for q in base][::-1]) + (.012 if armour else 0), np.interp(i0, zs[::-1], [q[2] for q in base][::-1]) + (.012 if armour else 0); S = []
-        for i in range(9):
-            t = i / 8; u = math.sin(t * math.pi) * .022; z = i0 - .055 + .105 * t; S.append([((a + u + .004 * math.sin(3 * f_ + t * 14)) * math.cos(f_), cy(i0) + (b + u + .004 * math.sin(3 * f_ + t * 14)) * math.sin(f_), z) for f_ in [TAU * j / 28 for j in range(28)]])
-        M.grid(S, lambda i, j: dye(.72 + .28 * abs(math.sin(i * 1.25 + j * .22)), DYE2), wt)
-        for q, ln in ((-.028, .43), (.022, .36)):
+        ex = .014 if armour else .001; Rn = []; zc = waist + .015; m3 = 14
+        for i in range(m3 + 1):
+            t = i / m3; z = zc - .038 + .076 * t; fat = .012 * math.sin(math.pi * t) ** .5; row = []
+            for j in range(40):
+                a = TAU * j / 40; p = out(a, zc, 0); r = np.linalg.norm(p[:2] - [0, cy(zc)]) + ex + fat + .0045 * abs(math.sin(t * math.pi * 4.5 + .8 * math.sin(a * 2 + 1) + .5 * a)); row.append((r * math.cos(a), cy(zc) + r * math.sin(a), z + .010 * math.sin(a * 1. + 2)))
+            Rn.append(row)
+        M.grid(Rn, lambda i, j: dye(.70 + .30 * abs(math.sin(min(i, m3) / m3 * math.pi * 4.5 + .8 * math.sin(TAU * j / 40 * 2 + 1) + .5 * TAU * j / 40)), DYE2), wt, uvs=(1., .1))
+        kx = -.055 if not fem else -.045; k0 = np.array(on(kx, zc, .016 + ex)); M.ball(k0, (.024, .013, .026), dye(.9, DYE2), wt, 10, 7)
+        def skr(x, z):
+            i = min(range(m_), key=lambda i: abs(sk[i][0][2] - z)); ys = [p[1] for p in sk[i] if abs(p[0] - x) < .03 and p[1] < cy(z)] + [p[1] for p in sk[min(m_, i + 1)] if abs(p[0] - x) < .03 and p[1] < cy(z)]; return min(ys) if ys else -.15
+        for q, ln in ((-.022, .40), (.020, .31)):
             R = []
-            for i in range(9):
-                t = i / 8; z = i0 - .02 - ln * t; rr = np.interp(z, zs[::-1], [k[2] for k in base][::-1]); y = cy(z) - rr - .018 - .03 * t; w_ = .022 + .02 * t; R.append([(q * (1 + t) - w_, y + .006, z), (q * (1 + t) - w_ * .3, y - .008, z), (q * (1 + t) + w_ * .4, y + .004, z), (q * (1 + t) + w_, y - .004, z)])
-            M.grid(R, lambda i, j: (*GOLD, PAINT) if i in (7, 8) else dye(.95 - .2 * (j % 2), DYE2), wt, closed=False); M.grid([[(x, y + .004, z) for x, y, z in r] for r in R], lambda i, j: dye(.5, DYE2), wt, closed=False, flip=True)
-    # --- sleeves, trousers, slippers
-    loose = coat == 'kurta'; short = armour != '' and False
-    for s in (-1, 1):
-        R = []; m_ = 20; x0, x1 = ua.x - .055, hd.x - .012
-        for i in range(m_ + 1):
-            t = i / m_; x = x0 + (x1 - x0) * t; r = np.interp(t, [0, .08, .15, .3, .55, .8, 1], [.026, .054, .063, .060, .054, .047, .037] if not loose else [.026, .056, .066, .065, .062, .060, .056]) * (.80 if fem else 1) + fat * .7
-            r += (.0045 * math.sin(i * 2.6) * sm(t, .45, .8) if not loose else .002 * math.sin(i * 1.9)); y = np.interp(x, [ua.x, la.x, hd.x], [ua.y, la.y, hd.y]); z = ua.z - .034 * max(0, 1 - t / .18) - .004
-            if fem and coat == 'ghagra' and t > .45: r = .034 - .012 * (t - .45)
-            R.append([(s * x, y + r * math.cos(TAU * j / 14), z + r * (1.12 if t < .15 else 1) * math.sin(TAU * j / 14)) for j in range(14)])
-        def cs(i, j, s=s):
-            t = i / 20; k = (.86 + .14 * math.sin(TAU * j / 14)) * (.90 + .10 * math.sin(i * 2.6))
-            if fem and coat == 'ghagra': return (k, k, k, SKIN) if t > .46 else dye(k, DYE2)
-            return dye(k, DYE2) if t > .93 and not loose else dye(k)
-        M.grid(R, cs, wa, flip=s < 0)
-        if legs:
-            R = []; m_ = 20
-            for i in range(m_ + 1):
-                t = i / m_; z = hip - .03 + (.085 - hip + .03) * t; r = np.interp(z / H, [.08, .2, .35, .54, .75, .97], [.036, .043, .055, .064, .078, .082]) * (.95 if fem else 1); r += .0025 * math.sin(i * 2.4) * sm(t, .6, .8); fy = np.interp(z, [B['foot_l'].z, knee, hip], [B['foot_l'].y - .012, B['calf_l'].y, B['thigh_l'].y])
-                R.append([(s * tx + r * math.cos(TAU * j / 12), fy + r * 1.05 * math.sin(TAU * j / 12), z) for j in range(12)])
-            M.grid(R, lambda i, j: (.50 * (.92 + .08 * math.sin(i * 2.4)), .47 * (.92 + .08 * math.sin(i * 2.4)), .40 * (.92 + .08 * math.sin(i * 2.4)), PAINT) if coat != 'padded' else (.20, .09, .05, PAINT), wl, flip=True)
-        wf = lambda p, s=s: {'foot_' + ('l' if s > 0 else 'r'): 1 - sm(-p[1], .0, .06), 'ball_' + ('l' if s > 0 else 'r'): sm(-p[1], .0, .06)}
-        fx = s * B['foot_l'].x; M.ball((fx, B['foot_l'].y - .075, .042), (.043, .135, .046), (.22, .07, .03, PAINT), wf, 12, 8); M.tube([(fx, B['foot_l'].y - .19, .035), (fx, B['foot_l'].y - .225, .05), (fx, B['foot_l'].y - .222, .078)], [.018, .011, .004], (*GOLD, PAINT), wf, 6)
-        if armour == 'plate' or armour == 'mail':          # arm guards
-            R = [[(s * x, np.interp(x, [la.x, hd.x], [la.y, hd.y]) + r * math.cos(TAU * j / 14), ua.z + r * math.sin(TAU * j / 14)) for j in range(14)] for x, r in ((la.x + .02, .045 if fem else .056), (la.x + .03, .052 if fem else .062), (la.x + .12, .047 if fem else .056), (hd.x - .03, .040 if fem else .047), (hd.x - .02, .044 if fem else .05))]
-            M.grid(R, lambda i, j: (*GOLD, PAINT) if i in (0, 4) else (.85, .85, .88, STEEL), wa, flip=s < 0)
-    if armour in ('mail', 'plate'):
-        zz = [z for z in zs if z > .74 * H]; R = []
-        for i, z in enumerate(zz): R.append([(x * (1 + .016 / max(.05, math.hypot(x, y - cy(z)))), (y - cy(z)) * (1 + .016 / max(.05, math.hypot(x, y - cy(z)))) + cy(z), z) for x, y, _ in rows[i]])
-        R = R[1:]; M.grid(R, lambda i, j: (*GOLD, PAINT) if i == len(R) - 1 else (*[.62 * (.8 + .2 * math.cos(j * .6))] * 3, MAIL), wt, flip=True, uvs=(1.25, .75))
-        for s in (-1, 1):
-            Q = []
-            for i in range(9): t = i / 8; x = ua.x - .05 + .25 * t; r = np.interp(t, [0, .25, .45, 1], [.040, .074, .080, .073]) * (.82 if fem else 1); Q.append([(s * x, ua.y + r * math.cos(TAU * j / 14), ua.z - .008 - .045 * max(0, 1 - t / .3) + r * 1.06 * math.sin(TAU * j / 14)) for j in range(14)])
-            M.grid(Q, lambda i, j: (*GOLD, PAINT) if i == 8 else (.6, .6, .62, MAIL), wa, flip=s < 0, uvs=(.5, .25))
+            for i in range(11):
+                t = i / 10; z = zc - .01 - ln * t; x = kx + q * (1 + .9 * t); y = skr(x, z) - .014 - ex * .5; hw = .016 + .020 * t; R.append([(x + hw * k, y - .006 * math.cos(k * 7 + t * 2), z) for k in (-1, -.6, -.2, .2, .6, 1)])
+            fl = lambda i, j: (*GOLD, PAINT) if i in (8, 9) else dye(1 - .25 * (j % 2), DYE2)
+            M.grid(R, fl, wt, closed=False, uvs=(.07, ln)); M.grid([[(x, y + .003, z) for x, y, z in r] for r in R], lambda i, j: dye(.5, DYE2), wt, closed=False, flip=True)
+    # --- trousers and slippers, from the same surface
+    if legs:
+        shin = mh.sm(.50 * H - z0, 0, .25); lw = (.007 + .0035 * np.sin(z0 * 170 + 1.5 * np.sin(np.arctan2(T0[:, 1] - .04, ax - .09))) * shin) if coat != 'kurta' else .012 + .0018 * np.sin(z0 * 75 + 2 * np.sin(np.arctan2(T0[:, 1] - .04, ax - .09))) * shin; Y = T0.copy()
+        for k in range(4): Y = Y * .6 + (A @ Y) * .4
+        Y = np.where((np.sum((Y - T0) * N0, 1) < 0)[:, None], T0, Y) + N0 * np.broadcast_to(lw, n_)[:, None]; dark = coat == 'padded'
+        cloth([f for f in TF if min(z0[f]) > .04 and max(z0[f]) < {'kurta': .69, 'jama': .54, 'padded': .69, 'ghagra': .34}[coat] * H and max(ax[f]) < .3], Y, lambda c, s: ((.20, .095, .05, PAINT) if dark else (.56, .52, .44, PAINT)), 'leg', keep=[lambda p: p[2] - .088])
+        G_ = T0.copy()
+        for k in range(8): G_ = np.where((z0 < .13)[:, None], G_ * .5 + (A @ G_) * .5, G_)
+        G_ = np.where((np.sum((G_ - T0) * N0, 1) < 0)[:, None], T0, G_) + N0 * (.008 + .006 * mh.sm(z0, .06, .12))[:, None]; G_[:, 2] = np.maximum(G_[:, 2], .001); lea = (.21, .065, .028) if not fem else (.36, .05, .06)
+        shoe = lambda c, s: (*GOLD, PAINT) if topz(c) < .009 else ((*[k * .4 for k in lea], PAINT) if c[2] < .010 else (*lea, PAINT)); high = .10 if not dark else .15; topz = lambda p: high - .30 * max(0, -(p[1] - .06)) * (0 if dark else 1) - p[2]
+        cloth([f for f in TF if max(z0[f]) < .24], G_, shoe, 'leg', keep=[topz])
+        for s, d in ((1, 'l'), (-1, 'r')):
+            fv = G_[(z0 < .10) & (T0[:, 0] * s > 0)]; tip = fv[np.argmin(fv[:, 1])]; M.tube([(tip[0], tip[1] + .045, .024), (tip[0], tip[1] + .010, .022), (tip[0], tip[1] - .012, .034), (tip[0], tip[1] - .014, .050)], [.026, .018, .009, .003], (*lea, PAINT), lambda p, d=d: {'ball_' + d: 1}, 10)
+    # --- armour goes over the coat
+    if armour:
+        up = C + N0 * .010; el = ua[0] + .20
+        cloth(cf, up, lambda c, s: (.80, .80, .84, MAIL), keep=[neckline, lambda p: p[2] - waist + .02, lambda p: el - abs(p[0])]); wa = lambda p: {('upperarm_' if abs(p[0]) < la[0] - .02 else 'lowerarm_') + ('l' if p[0] > 0 else 'r'): 1}
+        def tube_round(x0, x1, rows, colf):
+            for s in (-1, 1):
+                R = []
+                for i in range(rows + 1):
+                    x = x0 + (x1 - x0) * i / rows; m = (np.abs(ax - x) < .03) & (T0[:, 0] * s > 0) & (z0 > ua[2] - .16); c0 = C[m].mean(0); r = np.linalg.norm(C[m][:, 1:] - c0[1:], axis=1).mean(); fl_ = .010 + (.004 if i in (0, rows) else 0); R.append([(s * x, c0[1] + (r + fl_) * math.cos(TAU * j / 16), c0[2] + (r + fl_) * 1.02 * math.sin(TAU * j / 16)) for j in range(16)])
+                M.grid(R, colf, wa, flip=s < 0, uvs=(.35, abs(x1 - x0)))
+        tube_round(el - .035, el - .012, 1, lambda i, j: (*GOLD, PAINT)); tube_round(la[0] + .035, hd[0] - .025, 6, lambda i, j: (*GOLD, PAINT) if i in (0, 5, 6) else (.88, .88, .92, STEEL))
+        q = [r for r in sk if r[0][2] > .70 * H]; R = [[(x * (1 + .011 / .16), cy(z) + (y - cy(z)) * (1 + .011 / .13), z) for x, y, z in r] for r in q]; k = len(R) - 1; M.grid(R, lambda i, j: (*[.80 * (.8 + .2 * fo[min(i, k), j % n])] * 3, MAIL) if i < k - 0 else (*GOLD, PAINT), wt, flip=True, uvs=(1.3, .34))
+        M.grid([R[-1], [(x * 1.012, cy(z) + (y - cy(z)) * 1.012, z - .014) for x, y, z in R[-1]], [(x * .98, cy(z) + (y - cy(z)) * .98, z - .014) for x, y, z in R[-1]]], lambda i, j: (*GOLD, PAINT), wt, flip=True)
     if armour == 'plate':
-        def plate(ang, half, z0, z1, up):
-            R = []; N = 8
+        def plate(a0, half, z1, z2):
+            R, N = [], 8
             for i in range(N + 1):
-                z = (z0 + (z1 - z0) * i / N) * H; a, b = np.interp(z, zs[::-1], [q[1] for q in base][::-1]) + .03, np.interp(z, zs[::-1], [q[2] for q in base][::-1]) + .03; ed = 1 if i in (0, N) else 0
-                R.append([(a * math.cos(ang + half * (k / 4 - 1)) * (1 + (.03 if 0 < i < N and 0 < k < 8 else -.03)), cy(z) + b * math.sin(ang + half * (k / 4 - 1)) * (1 + (.05 if 0 < i < N and 0 < k < 8 else -.05)), z) for k in range(9)])
-            M.grid(R, lambda i, j: (*GOLD, PAINT) if i in (0, 8) or j in (0, 8) else (.9, .9, .94, STEEL), wt, closed=False, flip=True)
-        plate(-math.pi / 2, .62, 1.40, 1.12, 0); plate(math.pi / 2, .62, 1.42, 1.12, 0); plate(0, .38, 1.31, 1.12, 0); plate(math.pi, .38, 1.31, 1.12, 0)
+                z = (z1 + (z2 - z1) * i / N) * H; row = []
+                for k in range(11):
+                    a = a0 + half * (k / 5 - 1); r = np.mean([np.linalg.norm(out(a + d_, zq)[:2] - [0, cy(zq)]) for d_ in (-.25, 0, .25) for zq in (z - .04, z, z + .04)]); edge_ = i in (0, N) or k in (0, 10); r = max(r, np.linalg.norm(out(a, z)[:2] - [0, cy(z)])) + (.016 if edge_ else .030); row.append((r * math.cos(a), cy(z) + r * math.sin(a), z))
+                R.append(row)
+            M.grid(R, lambda i, j: (*GOLD, PAINT) if i in (0, 8) or j in (0, 9, 10) else (.9, .9, .94, STEEL), wt, closed=False, flip=True, uvs=(.3, .3))
+            c = R[4][5]; d_ = np.array([math.cos(a0), math.sin(a0), 0]); M.ball(np.array(c) + d_ * .002, (.020, .020, .020), (*GOLD, PAINT), wt, 10, 6)
+        plate(-math.pi / 2, .60, 1.40, 1.13); plate(math.pi / 2, .60, 1.42, 1.13); plate(0, .36, 1.30, 1.13); plate(math.pi, .36, 1.30, 1.13)
+    # --- a long scarf over one shoulder, bangles
+    if short:
+        R = []
+        for i in range(5):
+            t = i / 4; z = waist - .012 + .045 * t; R.append([tuple(out(TAU * j / 48, waist + .012, .006 + .005 * math.sin(math.pi * t))[:2]) + (z,) for j in range(48)])
+        M.grid(R, lambda i, j: (*GOLD, PAINT) if i in (1, 2) else dye(.9, DYE2), wt, uvs=(1., .05)); R = []
+        for i in range(15):
+            t = i / 14; z = (1.455 - .40 * t) * H; x = .115 - .235 * t; hw = .050 + .012 * t; R.append([on(x + hw * k * .86, z - hw * k * .51, .008 + .004 * math.cos(k * 9)) for k in (-1, -.66, -.33, 0, .33, .66, 1)])
+        M.grid(R, lambda i, j: (*GOLD, PAINT) if j in (0, 5) else dye(1 - .18 * (j % 2)), wt, closed=False, uvs=(.12, .5))
+        R = []
+        for i in range(12): t = i / 11; z = (1.455 - .52 * t) * H; x = .118 - .05 * t; R.append([on(x + .055 * k, z, .010 + .004 * math.cos(k * 9), True) for k in (-1, -.66, -.33, 0, .33, .66, 1)])
+        M.grid(R, lambda i, j: (*GOLD, PAINT) if j in (0, 5) else dye(1 - .18 * (j % 2)), wt, closed=False, flip=True, uvs=(.12, .5))
+        for s, d in ((1, 'l'), (-1, 'r')):
+            for k in range(4): x = hd[0] - .022 - .011 * k; M.grid([[(s * (x + .004 * math.cos(b)), hd[1] + (.0325 + .003 * math.sin(b)) * math.cos(TAU * j / 14), hd[2] + (.0265 + .003 * math.sin(b)) * math.sin(TAU * j / 14)) for j in range(14)] for b in (0, 1.6, 3.1, 4.7, 6.28)], lambda i, j, k=k: (*GOLD, PAINT) if k % 2 else (.5, .03, .05, PAINT), lambda p, d=d: {'lowerarm_' + d: .6, 'hand_' + d: .4}, flip=s < 0)
     o = M.finish('Coat', arm)
-    bpy.ops.object.select_all(action='DESELECT'); hands.select_set(True); o.select_set(True); bpy.context.view_layer.objects.active = o; bpy.ops.object.join()
-    o.name = 'Body'; pm = o.data.materials[0]
+    # --- hands (and bare forearms) are the person's own skin
+    x1 = .285 if short else hd[0] - .035; bf = [f for f in mh.F['body'] if min(abs(Q[v][0]) for v in f) > x1 and Q[f[0]][2] > 1.2]; use = np.unique(np.concatenate([np.array(f) for f in bf])); im = {int(v): i for i, v in enumerate(use)}
+    H_ = Mesh(); H_.v = [tuple(p) for p in Q[use]]; H_.w = fit.weights(use, Q[use]); H_.f = [[im[v] for v in f] for f in bf]; H_.uv = [[(0, 0)] * len(f) for f in bf]; ph_ = photo('young_asian_' + fr['sex']); uvm = dict(zip(map(tuple, mh.F['body']), mh.FT['body']))
+    H_.c = [[(*ph_(mh.VT[k]), SKIN) for k in uvm[tuple(f)]] for f in bf]; h = H_.finish('Hands', arm); bpy.context.view_layer.objects.active = h; d = h.modifiers.new('d', 'DECIMATE'); d.ratio = min(1, (2000 if short else 1500) / sum(len(f) - 2 for f in bf)); bpy.ops.object.modifier_move_to_index(modifier='d', index=0); bpy.ops.object.modifier_apply(modifier='d')
+    bpy.ops.object.select_all(action='DESELECT'); h.select_set(True); o.select_set(True); bpy.context.view_layer.objects.active = o; bpy.ops.object.join(); o.name = 'Body'
     for p in o.data.polygons: p.material_index = 0
     while len(o.data.materials) > 1: o.data.materials.pop(index=1)
-    print(name, 'tris', sum(len(p.vertices) - 2 for p in o.data.polygons))
+    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.normals_make_consistent(inside=False) if False else None; bpy.ops.object.mode_set(mode='OBJECT')
+    shadow(o); print(name, 'tris', sum(len(p.vertices) - 2 for p in o.data.polygons), 'verts', len(o.data.vertices))
     save(name)
+
+def photo(skin):
+    """How light the skin photo is at a point of the map, against its own average."""
+    from PIL import Image; im = np.asarray(Image.open(f'{mh.A3}/textures/skin_{skin}.jpg').convert('RGB'), float) / 255; im = im ** 2.2; n = im.shape[0]
+    m = im[int(n * .05):int(n * .4), int(n * .05):int(n * .6)].reshape(-1, 3); m = np.median(m, 0); return lambda uv: tuple(np.clip(im[int((1 - uv[1]) * (n - 1)) % n, int(uv[0] * (n - 1)) % n] / m, .3, 1.15))
+
+def shadow(o, far=.16, rays=40, floor=.42):
+    """Darkens creases and covered places: how much of the sky each point sees up close."""
+    from mathutils.bvhtree import BVHTree
+    me = o.data; bv = BVHTree.FromPolygons([v.co[:] for v in me.vertices], [p.vertices[:] for p in me.polygons]); rng = np.random.default_rng(3); D_ = rng.normal(size=(rays, 3)); D_ /= np.linalg.norm(D_, axis=1)[:, None]; ao = np.ones(len(me.vertices)); me.calc_loop_triangles()
+    for v in me.vertices:
+        n = np.array(v.normal); d = D_ * np.sign(D_ @ n)[:, None] + n * .3; p = v.co + v.normal * .004; k = 0.
+        for q in d:
+            h = bv.ray_cast(p, Vector(q), far)
+            if h[0]: k += 1 - h[3] / far
+        ao[v.index] = 1 - k / rays
+    a = np.empty(len(me.loops) * 4, np.float32); ca = me.color_attributes['Col']; ca.data.foreach_get('color', a); a = a.reshape(-1, 4); li = np.empty(len(me.loops), int); me.loops.foreach_get('vertex_index', li); a[:, :3] *= np.clip(floor + (1 - floor) * (ao[li] / .92) ** 1.3, floor, 1)[:, None]; ca.data.foreach_set('color', a.ravel())
 
 def save(name):
     bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, name + '.glb'), export_format='GLB', export_animations=False, export_yup=True, export_vertex_color='ACTIVE', export_all_vertex_colors=False)
@@ -244,12 +327,14 @@ def h_hat(M):
     M.tube([(0, -.012, -.05), (0, -.012, .02), (0, -.012, .05)], [.098, .088, .07], (.07, .05, .04, PAINT), None, 18); M.grid([[((.09 + .11 * t) * math.cos(TAU * j / 24), -.012 + (.11 + .11 * t) * math.sin(TAU * j / 24), -.05 + .02 * t * math.cos(2 * TAU * j / 24)) for j in range(24)] for t in (0, .5, 1, 1.0, .5, 0)], lambda i, j: (.07, .05, .04, PAINT))
     M.tube([(.09, .0, -.02), (.12, .06, .04), (.10, .14, .05), (.06, .2, .0)], [.004, .02, .022, .003], (.7, .66, .6, PAINT), None, 6)
 def h_veil(M):
-    A = [math.radians(-38 + 256 * j / 26) for j in range(27)]; R = []
-    for i in range(15):
-        t = i / 14; ph = min(1, t / .45) * math.pi / 2; dn = max(0, t - .45) / .55; r = math.sin(ph); R.append([((.094 * r + .075 * dn ** .8 + .012 * dn * math.sin(j * 1.3)) * math.cos(a), .004 + (.115 * r + .055 * dn + .012 * dn * math.cos(j * 1.7)) * math.sin(a) + .03 * dn, -.055 + .076 * math.cos(ph) - .44 * dn + (.05 * dn * math.sin(a))) for j, a in enumerate(A)])
-    for r in R[:7]:
-        for j in range(len(r)): pass
-    M.grid(R, lambda i, j: (*GOLD, PAINT) if j in (0, 26) or i == 14 else dye(.8 + .2 * math.sin(j * 1.3), DYE2), closed=False, flip=True); M.grid([[(x * .975, y * .975, z - .003) for x, y, z in r] for r in R], lambda i, j: dye(.5, DYE2), closed=False)
+    """Lies on the hair from just behind the brow, over a bun, and falls on the shoulders."""
+    A = [math.radians(-28 + 236 * j / 34) for j in range(35)]; R = []
+    for i in range(19):
+        t = i / 18; ph = min(1, t / .42) * math.pi / 2; dn = max(0, t - .42) / .58; r = math.sin(ph); row = []
+        for j, a in enumerate(A):
+            bk = max(0, math.sin(a)); fo = dn * (.010 * math.sin(j * 1.25) + .006 * math.sin(j * 2.1 + 1)); x = (.093 * r + .050 * dn ** .7 + fo) * math.cos(a) * (1 + .10 * bk * dn); y = .012 + (.100 * r + .040 * dn ** .8 + fo) * math.sin(a) * (1 + .62 * bk * r * (1 - .35 * dn)); row.append((x, y, -.066 + .083 * math.cos(ph) + .012 * bk * r - .40 * dn + .02 * dn * math.sin(a)))
+        R.append(row)
+    M.grid(R, lambda i, j: (*GOLD, PAINT) if j in (0, 33, 34) or i >= 18 else dye(.84 + .16 * math.sin(j * 1.25), DYE2), closed=False, flip=True, uvs=(.5, .5)); M.grid([[(x * .985, (y - .012) * .985 + .012, z - .003) for x, y, z in r] for r in R], lambda i, j: dye(.5, DYE2), closed=False, uvs=(.5, .5))
 
 # --- Weapons: grip at the origin, blade along +Z, edge towards -Y ------------------
 ST = (.95, .95, 1., STEEL); BR = (*GOLD, PAINT)
@@ -295,7 +380,8 @@ if __name__ == '__main__':
     only = os.environ.get('ONLY', '')
     J = dict(m_kurta=('m', 'kurta'), m_jama=('m', 'jama'), m_padded=('m', 'padded'), m_mail=('m', 'jama', True, True, 'mail', .82), m_plate=('m', 'jama', True, True, 'plate', .85), f_jama=('f', 'jama'), f_mail=('f', 'jama', True, True, 'mail', .85), f_ghagra=('f', 'ghagra', True, False))
     if only != 'things':
-        for k, a in J.items(): body(k, *a)
+        for k, a in J.items():
+            if not os.environ.get('JUST') or k in os.environ['JUST'].split(','): body(k, *a)
     if only != 'bodies':
         for k, fn in list(globals().items()):
             if k[:2] in ('h_', 'w_', 's_') and callable(fn): thing({'h': 'hat_', 'w': 'arm_', 's': 'shield_'}[k[0]] + k[2:], fn)

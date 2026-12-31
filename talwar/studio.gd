@@ -4,8 +4,10 @@ extends Control
 
 var view := SubViewport.new()
 var who: Person
-var head: Node3D
+var face := {}
+var hat := ""
 var live := false
+var look_sex := "m"
 var turn := 0.0
 var left := 8          ## pictures still to take before it rests
 var pic := TextureRect.new()
@@ -14,6 +16,7 @@ var pic := TextureRect.new()
 ## look: as for People.make, with own in it. live: keep moving, and let the mouse turn the head.
 func setup(look: Dictionary, wide: float, live_ := false) -> Studio:
 	live = live_
+	look_sex = look.own.sex
 	custom_minimum_size = Vector2(wide, wide * 1.2)
 	view.size = Vector2i(480, 576)
 	view.own_world_3d = true
@@ -23,7 +26,8 @@ func setup(look: Dictionary, wide: float, live_ := false) -> Studio:
 	view.add_child(who)
 	who.setup(look)
 	who.play("idle-a")
-	head = who.find_child("own_head", true, false)
+	face = who.face
+	hat = look.get("hat", "")
 	_room()
 	pic.texture = view.get_texture()
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -51,14 +55,14 @@ func _room() -> void:
 	env.background_color = Color(0.05, 0.035, 0.03)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(0.62, 0.50, 0.44)
-	env.ambient_light_energy = 0.6
+	env.ambient_light_energy = 0.5
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES if good else Environment.TONE_MAPPER_FILMIC
 	env.ssao_enabled = good
 	env.ssao_radius = 0.12
 	var we := WorldEnvironment.new()
 	we.environment = env
 	view.add_child(we)
-	for l in [[Vector3(-22, -38, 0), Color(1.0, 0.89, 0.76), 1.35, true], [Vector3(-12, 158, 0), Color(0.62, 0.74, 1.0), 0.8, false], [Vector3(-5, 50, 0), Color(1.0, 0.62, 0.40), 0.35, false]]:
+	for l in [[Vector3(-22, -38, 0), Color(1.0, 0.90, 0.80), 0.90, true], [Vector3(-12, 158, 0), Color(0.62, 0.74, 1.0), 0.8, false], [Vector3(-5, 50, 0), Color(1.0, 0.62, 0.40), 0.35, false]]:
 		var s := DirectionalLight3D.new()
 		s.rotation_degrees = l[0]
 		s.light_color = l[1]
@@ -79,9 +83,9 @@ func _room() -> void:
 	back.position = Vector3(0, 1.75, -2.2)
 	view.add_child(back)
 	var cam := Camera3D.new()
-	cam.fov = 17
+	cam.fov = 14.5
 	view.add_child(cam)
-	var y := 1.60 if who.scale.y > 0.0 else 1.6
+	var y := 1.645 if look_sex == "m" else 1.62
 	cam.position = Vector3(0, y + 0.01, 2.05)
 	cam.look_at(Vector3(0, y - 0.035, 0))
 	who.rotation.y = -0.22

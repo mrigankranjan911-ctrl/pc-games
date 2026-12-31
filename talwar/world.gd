@@ -1705,7 +1705,7 @@ func comp_men(ids: Array) -> Array:
 		var cul: String = realm_culture(data.cities[c.city].realm) if c.samaj != "firangis" else "firangi"
 		var g := Gear.outfit(cul, 3 if f > 0.75 else (2 if f > 0.55 else 1), fmod(absf(hash(id)) * 0.00001, 1.0))
 		if c.sex == "f":
-			g.merge({hat = "veil" if f < 0.6 else "afghan", head = ["f1", "f2", "f3"][hash(id) % 3]}, true)
+			g.merge({hat = "veil" if f < 0.6 else "afghan", head = People.WOMEN[hash(id) % People.WOMEN.size()]}, true)
 		if int(c.age) >= 50 and c.sex == "m":
 			g.head = "m4"
 		out.append({name = c.name, comp = id, sex = c.sex, skill = f * 0.95, turban = data.samaj[c.samaj].colour, gear = g, roll = fmod(absf(hash(id)) * 0.00013, 1.0)})

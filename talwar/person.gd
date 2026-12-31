@@ -3,6 +3,7 @@ extends Node3D
 ## Somebody in the street: stands, works, or walks up and down a line. The player in town is one too.
 
 var skeleton: Skeleton3D
+var face := {}               ## the parts of the face, for changing it on the spot
 var player: AnimationPlayer
 var clip := ""
 var line: Array = []         ## two points to walk between
@@ -24,6 +25,7 @@ func setup(look: Dictionary, sword := false) -> void:
 	var made := People.make(look)
 	add_child(made.node)
 	skeleton = made.skeleton
+	face = made.face
 	player = AnimationPlayer.new()
 	made.node.add_child(player)
 	player.root_node = NodePath("..")

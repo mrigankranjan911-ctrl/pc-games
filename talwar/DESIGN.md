@@ -2,11 +2,12 @@
 
 Mount & Blade: Warband, but richer, in the India of March 1658. Asked for by Mrigank on 30 Dec 2026. Free hand on design.
 
-## Where it stands: 0.6.0
+## Where it stands: 0.7.0
 
 One kingdom, Dara Shukoh's, from first steps to the throne. The other kingdoms are alive on the map (they trade, fight, take cities and send armies) and are visited through menus.
 
 - Agreed: sword fighting approved at 0.1.0. Straight through to 0.5 without stopping for approval. One kingdom end to end, then the rest.
+- 0.7.0: the people were redone after Mrigank called their looks a problem ("necks are too long, and they just don't look human"). Bodies, hands and faces now come from one real human model with photo skin, in the game and in the character editor. Cities were left alone: "fine for now".
 - Riding and bows: at most 3 rounds of fixes after Mrigank plays them. Used: 0. Fallback: horses for travel and charges only, and fights on foot.
 
 ## What the player does, by stage
@@ -61,6 +62,10 @@ Nyx's second try at companions, relatives and village stories (`nyx/REDO.md`; th
 ## Still missing in the art
 
 About 38 lords have a painted shield instead of a portrait until Nyx's arrive.
+
+## People
+
+Everyone is the same MakeHuman person, posed into the game's skeleton (`tools/mh.py`), so necks, shoulders and hands keep human proportions. Clothes are cut from the body's own surface. 17 ready-made faces, and one man and one woman you can shape. Lashes, beards and eyes stop being drawn at a distance. A 25 v 25 fight draws about 1.69 million triangles, against 1.52 million in 0.6.0 (`tests/weight_test.gd`).
 
 ## Pictures
 

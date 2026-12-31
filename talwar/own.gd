@@ -7,8 +7,8 @@ const HAIRS := [Color(.012, .010, .009), Color(.035, .018, .010), Color(.085, .0
 const HAIR_NAMES := ["Black", "Dark brown", "Brown", "Henna", "Grey"]
 const EYES := [Color(.030, .014, .007), Color(.075, .034, .013), Color(.12, .075, .030), Color(.075, .095, .050), Color(.10, .13, .15)]
 const EYE_NAMES := ["Black", "Brown", "Hazel", "Green", "Grey"]
-## moustache, turned-up ends, beard, chin beard, stubble, then how far each stands off the face
-const BEARDS := [["Clean", 0, 0, 0, 0, 0], ["Stubble", .35, 0, 0, 0, 1], ["Moustache", 1, 0, 0, 0, .35], ["Curled moustache", 1, 1, 0, 0, .25], ["Chin beard", 1, 0, 0, 1, .3], ["Short beard", 1, 0, 1, 0, 0], ["Full beard", 1, 0, 1, 0, 0], ["Long beard", 1, 1, 1, 0, 0]]
+## moustache, turned-up ends, beard, chin beard, stubble, how far it hangs in metres
+const BEARDS := [["Clean", 0, 0, 0, 0, 0, 0], ["Stubble", 0, 0, 0, 0, 1, 0], ["Moustache", 1, 0, 0, 0, .5, .01], ["Curled moustache", 1, 1, 0, 0, .3, .02], ["Chin beard", 1, 0, 0, 1, .4, .03], ["Short beard", 1, 0, 1, 0, .3, 0], ["Full beard", 1, 0, 1, 0, .3, .035], ["Long beard", 1, 1, 1, 0, .3, .085]]
 const MARKS := [["scar", "Scar"], ["tilak", "Tilak"], ["bindi", "Bindi"], ["kajal", "Kajal"], ["mole", "Mole"]]
 const SHAPES := [
 	["Face", [["long", "Round to long"], ["full", "Thin to full"], ["jaw", "Jaw"], ["bones", "Cheekbones"], ["hollow", "Hollow cheeks"], ["chin", "Chin"], ["chinlong", "Chin length"], ["ears", "Ears"]]],
@@ -20,7 +20,7 @@ const SHAPES := [
 const FROM := {turks = [.7, .3, 0, 0, 2], afghans = [.9, 0, 0, 0, 2], sayyids = [.6, 0, 0, 1, 3], firangis = [1, 0, 0, 0, 0], rajputs = [.4, 0, 0, 2, 4], jats = [.4, 0, .1, 2, 4], khatris = [.4, 0, 0, 1, 3], brahmins = [.3, 0, .1, 1, 5], marathas = [0, 0, .35, 3, 5], forest = [0, .2, .5, 4, 6]}
 
 static var mats := {}
-static var shader: Shader
+static var shaders := {}
 
 
 static func roll(sex: String, samaj: String, rng: RandomNumberGenerator) -> Dictionary:
@@ -33,115 +33,210 @@ static func roll(sex: String, samaj: String, rng: RandomNumberGenerator) -> Dict
 	shape.east = snappedf(clampf(f[1] + rng.randfn() * 0.08, 0, 1), 0.05)
 	shape.south = snappedf(clampf(f[2] + rng.randfn() * 0.12, 0, 1), 0.05)
 	shape.age = snappedf(rng.randf() * 0.15, 0.05)
-	return {sex = sex, tone = rng.randi_range(f[3], f[4]), hair = 0 if samaj != "firangis" else rng.randi_range(1, 3), eye = rng.randi_range(0, 1) if rng.randf() < 0.85 else 2, beard = 0 if sex == "f" else rng.randi_range(1, 7), mark = ["kajal"] if sex == "f" else [], shape = shape}
+	return {sex = sex, tone = rng.randi_range(f[3], f[4]), hair = 0 if samaj != "firangis" else rng.randi_range(1, 3), eye = rng.randi_range(0, 1) if rng.randf() < 0.85 else 2, beard = 0 if sex == "f" else rng.randi_range(1, 7), locks = rng.randi() % 2, mark = ["kajal"] if sex == "f" else [], shape = shape}
 
 
 static func hands(own: Dictionary) -> Color:
 	return TONES[int(own.tone)]
 
 
-## The head, with its own skin. Put it where any other head goes.
-static func head(own: Dictionary) -> Node3D:
-	var n := People.scene("own_" + own.sex)
-	dress(n, own)
-	return n
-
-
-## Makes a head already on screen match the numbers.
-static func dress(n: Node3D, own: Dictionary) -> void:
-	var mi: MeshInstance3D = n.find_children("*", "MeshInstance3D", true, false)[0]
-	for i in mi.get_blend_shape_count():
-		mi.set_blend_shape_value(i, 0.0)
+## Makes the parts of a face match the numbers. The parts are the meshes People.make hung on the skeleton.
+static func dress(parts: Dictionary, own: Dictionary, hat := "") -> void:
 	var b: Array = BEARDS[int(own.get("beard", 0))]
-	var look: Dictionary = own.shape.duplicate()
-	if own.sex == "m":
-		look.moustache = minf(b[1], 1.0) if b[1] > 0.5 else 0.0
-		look.beard = 1.0 if int(own.beard) == 6 else (0.45 if int(own.beard) in [4, 5] else 0.0)
-		look.beardlong = 1.0 if int(own.beard) == 7 else 0.0
-	for k: String in look:
-		var i := mi.find_blend_shape_by_name(k)
-		if i >= 0:
-			mi.set_blend_shape_value(i, float(look[k]) * (0.75 if k in ["north", "east", "south"] else 1.0))
-	var m: ShaderMaterial = mi.material_override
-	if m == null:
-		if shader == null:
-			shader = Shader.new()
-			shader.code = CODE.replace("%s", Look.COLOUR)
-		m = ShaderMaterial.new()
-		m.shader = shader
-		for t in ["tint", "hair", "more", "mark", "last", "curl"]:
-			var p := "res://assets/people/own_%s_%s.%s" % [own.sex, t, "jpg" if t == "tint" else "png"]
-			if ResourceLoader.exists(p):
-				m.set_shader_parameter(t, load(p))
-		mi.material_override = m
-	var set_ := func(k: String, c: Color): m.set_shader_parameter(k, Vector3(c.r, c.g, c.b))
-	set_.call("tone", TONES[int(own.tone)])
-	set_.call("hair_c", HAIRS[int(own.hair)])
-	set_.call("eye_c", EYES[int(own.eye)])
-	m.set_shader_parameter("beard", Vector4(b[1], b[2], b[3], b[4]) if own.sex == "m" else Vector4.ZERO)
-	m.set_shader_parameter("stubble", b[5] if own.sex == "m" else 0.0)
-	m.set_shader_parameter("old", float(own.shape.get("age", 0.0)))
-	m.set_shader_parameter("lady", 1.0 if own.sex == "f" else 0.0)
+	var lady: bool = own.sex == "f"
+	var shape: Dictionary = own.get("shape", {})
+	for id: String in parts:
+		var mi: MeshInstance3D = parts[id]
+		if mi.get_blend_shape_count() > 0:
+			for i in mi.get_blend_shape_count():
+				mi.set_blend_shape_value(i, 0.0)
+			for k: String in shape:
+				var i := mi.find_blend_shape_by_name(k)
+				if i >= 0:
+					mi.set_blend_shape_value(i, float(shape[k]) * (0.75 if k in ["north", "east", "south"] else 1.0))
+		mi.material_override = material(id, own, b, lady, hat)
+	if parts.has("Beard"):
+		parts.Beard.visible = int(own.get("beard", 0)) > 0
+	if parts.has("Hair"):
+		parts.Hair.visible = lady or hat == ""
+	if parts.has("HairLong"):
+		parts.HairLong.visible = int(own.get("locks", 0)) == 1 and hat != "veil"
+		parts.Hair.visible = not parts.HairLong.visible
+
+
+static func material(id: String, own: Dictionary, b: Array, lady: bool, hat: String) -> ShaderMaterial:
+	var tone: Color = own.skin if own.has("skin") else TONES[int(own.tone)]
+	var age := float(own.get("shape", {}).get("age", own.get("age", 0.0)))
+	var key := "%s%s%s%s%s%s%s%.2f%s" % [id, own.sex, tone.to_html(false), own.hair, own.eye, own.get("beard", 0), own.get("mark", []), age, hat != ""]
+	if mats.has(key):
+		return mats[key]
+	if mats.size() > 400:
+		mats.clear()
+	if shaders.is_empty():
+		for k in CODE:
+			var s := Shader.new()
+			s.code = "shader_type spatial;\n" + CODE[k].replace("%s", Look.COLOUR).replace("%k", KEEP)
+			shaders[k] = s
+	var m := ShaderMaterial.new()
+	m.shader = shaders["Hair" if id == "HairLong" else id]
+	mats[key] = m
+	var tex := func(k: String, file: String):
+		if ResourceLoader.exists("res://assets/people/" + file):
+			m.set_shader_parameter(k, load("res://assets/people/" + file))
+	var col := func(k: String, c: Color): m.set_shader_parameter(k, Vector3(c.r, c.g, c.b))
+	col.call("tone", tone)
+	col.call("hair_c", HAIRS[int(own.hair)])
+	col.call("eye_c", EYES[int(own.eye)])
+	m.set_shader_parameter("beard", Vector4(b[1], b[2], b[3], b[4]) if not lady else Vector4.ZERO)
+	m.set_shader_parameter("stubble", b[5] if not lady else 0.0)
+	m.set_shader_parameter("reach", b[6])
+	m.set_shader_parameter("old", clampf(age, 0.0, 1.0))
+	m.set_shader_parameter("lady", 1.0 if lady else 0.0)
 	for k in MARKS:
 		m.set_shader_parameter(k[0], 1.0 if k[0] in own.get("mark", []) else 0.0)
+	match id:
+		"Face", "Beard":
+			for k in ["skin.jpg", "old.jpg", "skin_n.jpg", "old_n.jpg", "hair.png", "more.png", "mark.png", "last.png", "curl.png"]:
+				tex.call("t_" + k.get_basename(), "own_%s_%s" % [own.sex, k])
+		"Eyes":
+			tex.call("t_eye", "eye.png")
+		"Lash":
+			tex.call("t_lash", "lash.png")
+		"Hair":
+			tex.call("t_strand", "hair_%s.png" % own.sex)
+		"HairLong":
+			tex.call("t_strand", "hair_l.png")
+	return m
 
 
-const CODE := "
-shader_type spatial;
-render_mode diffuse_burley, specular_schlick_ggx, cull_back;
-uniform sampler2D tint : filter_linear_mipmap_anisotropic;
-uniform sampler2D hair : filter_linear_mipmap_anisotropic, hint_default_black;
-uniform sampler2D more : filter_linear_mipmap_anisotropic, hint_default_black;
-uniform sampler2D mark : filter_linear_mipmap_anisotropic, hint_default_black;
-uniform sampler2D last : filter_linear_mipmap_anisotropic, hint_default_black;
-uniform sampler2D curl : filter_linear_mipmap_anisotropic, hint_default_black;
+## Which hair grows where, for the skin and for the beard that stands on it.
+const KEEP := "
+uniform sampler2D t_hair : filter_linear_mipmap_anisotropic, hint_default_black;
+uniform sampler2D t_mark : filter_linear_mipmap_anisotropic, hint_default_black;
+uniform sampler2D t_curl : filter_linear_mipmap_anisotropic, hint_default_black;
 uniform vec3 tone;
 uniform vec3 hair_c;
-uniform vec3 eye_c;
 uniform vec4 beard;
 uniform float stubble;
+uniform float scar;
+float hash(vec2 p) { return fract(sin(dot(p, vec2(12.99, 78.23))) * 43758.5); }
+float strand(vec2 u) { vec2 p = u * vec2(420.0, 900.0); p.y += hash(vec2(floor(p.x * 0.05), 3.0)) * 0.7; vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
+float grows(vec3 h, vec3 a, float c) { return max(h.g * max(beard.z, a.r * beard.w), max(h.b * beard.x, c * beard.y)); }
+"
+
+const CODE := {
+	Face = "
+render_mode diffuse_burley, specular_schlick_ggx, cull_back;
+uniform sampler2D t_skin : filter_linear_mipmap_anisotropic;
+uniform sampler2D t_old : filter_linear_mipmap_anisotropic;
+uniform sampler2D t_skin_n : filter_linear_mipmap_anisotropic, hint_normal;
+uniform sampler2D t_old_n : filter_linear_mipmap_anisotropic, hint_normal;
+uniform sampler2D t_more : filter_linear_mipmap_anisotropic, hint_default_black;
+uniform sampler2D t_last : filter_linear_mipmap_anisotropic, hint_default_black;
 uniform float old;
 uniform float lady;
-uniform float scar;
 uniform float tilak;
 uniform float bindi;
 uniform float kajal;
 uniform float mole;
+%k
 %s
 void fragment() {
-	vec3 c;
-	ROUGHNESS = 0.5; SPECULAR = 0.42;
-	vec2 at = vec2(UV.x, 1.0 - UV.y) * 1024.0;
-	float strand = texture(last, UV).b;
-	if (UV.y < 0.086 && UV.x < 0.52) {
-		int k = int(floor(UV.x * 1024.0 / 90.0));
-		c = k == 0 ? vec3(0.50, 0.46, 0.42) : k == 1 ? eye_c : k == 2 ? eye_c * 0.45 : k == 3 ? vec3(0.004) : k == 4 ? hair_c * (0.6 + 0.9 * strand) : vec3(0.75, 0.45, 0.12);
-		ROUGHNESS = k < 4 ? 0.10 : 0.45; SPECULAR = 0.6; METALLIC = k == 5 ? 0.8 : 0.0;
-	} else {
-		vec3 h = texture(hair, UV).rgb;
-		vec3 m = texture(more, UV).rgb;
-		vec3 a = texture(mark, UV).rgb;
-		vec3 l = texture(last, UV).rgb;
-		c = pow(texture(tint, UV).rgb, vec3(1.15)) * tone;
-		vec3 lip = mix(vec3(0.80, 0.50, 0.46), vec3(0.86, 0.30, 0.28), lady) * mix(tone, vec3(0.45, 0.24, 0.16), 0.35);
-		c = mix(c, lip, m.b * 0.85);
-		c *= 1.0 - l.g * (0.10 + 0.50 * old);
-		float spots = l.r > 0.75 ? 1.0 : 0.0;
-		c = mix(c, vec3(0.55, 0.02, 0.02), spots * bindi);
-		c = mix(c, tone * 0.18, smoothstep(0.3, 0.5, l.r) * (1.0 - spots) * mole);
-		c = mix(c, vec3(0.62, 0.07, 0.03), smoothstep(0.3, 0.7, a.b) * tilak);
-		c = mix(c, min(tone * vec3(1.45, 1.05, 0.95), vec3(0.8)), a.g * scar * 0.8);
-		c *= 1.0 - m.g * kajal * 0.85;
-		float k = h.r * (1.0 - a.g * scar);
-		float full = h.g * max(beard.z, a.r * beard.w);
-		float rough = max(h.g, h.b) * stubble * 0.55;
-		float mous = max(h.b * beard.x, texture(curl, UV).r * beard.y);
-		k = max(k, max(m.r, max(rough * (0.35 + 0.8 * strand), max(full, mous) * (0.85 + 0.35 * strand))));
-		k = clamp(k * (1.0 - a.g * scar * 0.8), 0.0, 1.0);
-		c = mix(c, hair_c * (0.65 + 0.7 * strand), k);
-		ROUGHNESS = mix(0.48 + 0.10 * strand, 0.62, k);
-		BACKLIGHT = c * vec3(0.30, 0.10, 0.06) * (1.0 - k);
-	}
-	ALBEDO = lit(pow(c, vec3(0.4545)) * 0.90);
+	vec3 h = texture(t_hair, UV).rgb;
+	vec3 m = texture(t_more, UV).rgb;
+	vec3 a = texture(t_mark, UV).rgb;
+	vec3 l = texture(t_last, UV).rgb;
+	float s = strand(UV);
+	float aged = smoothstep(0.05, 0.85, old);
+	vec3 rel = mix(pow(texture(t_skin, UV).rgb, vec3(2.2)), pow(texture(t_old, UV).rgb, vec3(2.2)), aged) * 2.0;
+	// darker skin shows less red in the light places and keeps deeper creases
+	float deep = 1.0 - smoothstep(0.10, 0.45, tone.g);
+	rel = mix(rel, pow(rel, vec3(1.25)), deep);
+	vec3 c = rel * tone * 0.74;
+	vec3 lip = mix(vec3(0.95, 0.72, 0.70), vec3(1.0, 0.50, 0.48), lady) * mix(tone, vec3(0.45, 0.24, 0.16), 0.30) * clamp(dot(rel, vec3(0.45)), 0.35, 1.3);
+	c = mix(c, lip, m.b * 0.6);
+	float ao = COLOR.r;
+	c *= mix(vec3(0.62, 0.38, 0.32), vec3(1.0), ao);
+	float spots = l.r > 0.75 ? 1.0 : 0.0;
+	c = mix(c, vec3(0.55, 0.02, 0.02), spots * bindi);
+	c = mix(c, tone * 0.18, smoothstep(0.3, 0.5, l.r) * (1.0 - spots) * mole);
+	c = mix(c, vec3(0.62, 0.07, 0.03), smoothstep(0.3, 0.7, a.b) * tilak);
+	c = mix(c, min(tone * vec3(1.45, 1.05, 0.95), vec3(0.8)), a.g * scar * 0.8);
+	c *= 1.0 - m.g * kajal * 0.80;
+	float rough = max(h.g, h.b) * stubble;
+	float k = max(h.r * 0.92, max(rough * (0.16 + 0.30 * s), grows(h, a, texture(t_curl, UV).r) * (0.45 + 0.45 * s)));
+	k = max(k, m.r * mix(0.74 + 0.22 * s, 0.90 + 0.10 * s, lady));
+	k = clamp(k * (1.0 - a.g * scar * 0.8), 0.0, 1.0);
+	c = mix(c, hair_c * (0.65 + 0.7 * s), k);
+	ALBEDO = lit(pow(c, vec3(0.4545)));
+	NORMAL_MAP = mix(texture(t_skin_n, UV).rgb, texture(t_old_n, UV).rgb, aged);
+	NORMAL_MAP_DEPTH = 0.9 + 0.5 * aged;
+	ROUGHNESS = mix(mix(0.50, 0.36, m.b), 0.75, k);
+	SPECULAR = mix(0.38, 0.15, k) * mix(0.3, 1.0, ao);
+	BACKLIGHT = ALBEDO * vec3(0.55, 0.16, 0.08) * (1.0 - k);
 }
-"
+",
+	Eyes = "
+render_mode diffuse_burley, specular_schlick_ggx, cull_back;
+uniform sampler2D t_eye : filter_linear_mipmap_anisotropic;
+uniform vec3 eye_c;
+%s
+void fragment() {
+	vec3 t = texture(t_eye, UV).rgb;
+	vec3 white = vec3(0.60, 0.60 * mix(0.80, 1.0, t.g), 0.60 * mix(0.72, 0.96, t.g)) * t.r;
+	vec3 iris = eye_c * (0.25 + 2.6 * t.r * t.r);
+	vec3 c = mix(white, iris, t.b);
+	// the lids throw a shadow on the ball
+	vec2 d = UV - 0.5;
+	c *= 1.0 - 0.55 * smoothstep(0.10, 0.34, abs(d.y) + 0.35 * max(abs(d.x) - 0.2, 0.0)) - 0.25 * smoothstep(0.0, 0.2, d.y);
+	ALBEDO = lit(pow(c, vec3(0.4545)));
+	ROUGHNESS = 0.07;
+	SPECULAR = 0.65;
+}
+",
+	Lash = "
+render_mode cull_disabled, specular_disabled;
+uniform sampler2D t_lash : filter_linear_mipmap_anisotropic;
+void fragment() { ALBEDO = vec3(0.012, 0.009, 0.008); ALPHA = texture(t_lash, UV).a; ALPHA_SCISSOR_THRESHOLD = 0.35; }
+",
+	Hair = "
+render_mode diffuse_burley, specular_schlick_ggx, cull_disabled;
+uniform sampler2D t_strand : filter_linear_mipmap_anisotropic;
+uniform vec3 hair_c;
+uniform float lady;
+%s
+void fragment() {
+	vec4 t = texture(t_strand, UV);
+	float s = t.r;
+	vec3 c = hair_c * (0.30 + 1.5 * s * s) + vec3(0.05, 0.045, 0.04) * s * s * s;
+	ALBEDO = lit(pow(c, vec3(0.4545)));
+	ALPHA = t.a;
+	ALPHA_SCISSOR_THRESHOLD = 0.4;
+	ROUGHNESS = 0.42 + 0.3 * (1.0 - s);
+	SPECULAR = 0.35;
+	if (!FRONT_FACING) NORMAL = -NORMAL;
+}
+",
+	Beard = "
+render_mode diffuse_burley, specular_schlick_ggx, cull_disabled;
+uniform float reach;
+%k
+%s
+varying float layer;
+void vertex() {
+	layer = COLOR.r;
+	VERTEX += vec3(0.0, -0.75, 0.22) * COLOR.g * reach * layer * layer;
+	VERTEX -= NORMAL * layer * (1.0 - clamp(0.35 + reach * 12.0, 0.0, 1.0)) * 0.008;
+}
+void fragment() {
+	vec3 h = texture(t_hair, UV).rgb;
+	vec3 a = texture(t_mark, UV).rgb;
+	float g = grows(h, a, texture(t_curl, UV).r) * (1.0 - a.g * scar);
+	float s = strand(UV + vec2(0.0, layer * 0.002));
+	if (g * (0.40 + 0.85 * s) < 0.26 + 0.62 * layer) discard;
+	vec3 c = hair_c * (0.35 + 1.3 * s) * (0.55 + 0.75 * layer) + vec3(0.020, 0.016, 0.013) * s * layer;
+	ALBEDO = lit(pow(c, vec3(0.4545)));
+	ROUGHNESS = 0.62; SPECULAR = 0.25;
+}
+"}

@@ -49,7 +49,7 @@ const TABLES := {weapon = WEAPONS, side = WEAPONS, shield = SHIELDS, coat = COAT
 const SLOTS := [["weapon", "Weapon"], ["side", "Second weapon"], ["shield", "Shield"], ["coat", "Coat"], ["hat", "Headgear"], ["horse", "Horse"]]
 
 const HAT_OF := {turk = "mughal", afghan = "afghan", rajput = "rajput", hindustani = "plain", deccani = "deccan", southern = "plain", eastern = "cap", forest = "plain", firangi = "hat"}
-const FACES_OF := {turk = ["m3", "m3", "m1", "m8"], afghan = ["m3", "m2", "m3"], rajput = ["m1", "m2", "m7", "m1"], hindustani = ["m1", "m7", "m8", "m2"], deccani = ["m7", "m5", "m1", "m2"], southern = ["m7", "m7", "m5"], eastern = ["m8", "m7", "m1"], forest = ["m7", "m5", "m7"], firangi = ["m6"]}
+const FACES_OF := {turk = ["m3", "m9", "m11", "m8"], afghan = ["m3", "m11", "m9", "m2"], rajput = ["m1", "m2", "m10", "m11", "m8"], hindustani = ["m1", "m7", "m8", "m2", "m10", "m12"], deccani = ["m7", "m5", "m10", "m2", "m12"], southern = ["m7", "m12", "m10", "m5"], eastern = ["m8", "m7", "m9", "m12"], forest = ["m7", "m12", "m5"], firangi = ["m6"]}
 
 
 static func find(slot: String, id: String) -> Dictionary:

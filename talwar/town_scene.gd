@@ -103,7 +103,7 @@ func _look(sex: String, coat := "", rich := false) -> Dictionary:
 		cul = "firangi"
 	var roll := rng.randf()
 	if sex == "f":
-		return {body = "f_ghagra" if rng.randf() < 0.7 else "f_jama", head = ["f1", "f2", "f3"][rng.randi() % 3], hat = "veil", dye = Color(town.pick(Town.CLOTHS)).lightened(rng.randf() * 0.2).to_html(false), dye2 = town.pick(Town.CLOTHS), print = 0.8 if rng.randf() < 0.5 else 0.0}
+		return {body = "f_ghagra" if rng.randf() < 0.7 else "f_jama", head = People.WOMEN[rng.randi() % People.WOMEN.size()], hat = "veil", dye = Color(town.pick(Town.CLOTHS)).lightened(rng.randf() * 0.2).to_html(false), dye2 = town.pick(Town.CLOTHS), print = 0.8 if rng.randf() < 0.5 else 0.0}
 	var heads: Array = Gear.FACES_OF[cul]
 	return {body = {jama = "m_jama", kurta = "m_kurta", padded = "m_padded", mail = "m_mail"}[coat if coat != "" else ("jama" if rich or rng.randf() < 0.3 else "kurta")], head = "m4" if rng.randf() < 0.16 else heads[int(roll * 97) % heads.size()],
 		hat = Gear.HATS[Gear.HAT_OF[cul]].model, dye = People.CLOTH[rng.randi() % People.CLOTH.size()], dye2 = town.pick(Town.CLOTHS), print = 0.9 if rich else 0.0}

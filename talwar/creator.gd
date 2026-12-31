@@ -180,7 +180,7 @@ func _face(v: Control) -> void:
 	v.add_child(top)
 	app._but(top, "Surprise me", func():
 		hero.own = Own.roll(hero.sex, hero.samaj, rng)
-		Own.dress(studio.head, hero.own)
+		Own.dress(studio.face, hero.own, studio.hat)
 		show_page(1))
 	app._but(top, "Plain face", func():
 		for k in o.shape:
@@ -198,6 +198,14 @@ func _face(v: Control) -> void:
 		app._pick(v, "Beard", Own.BEARDS.map(func(b): return b[0]), int(o.beard), func(i):
 			o.beard = i
 			_redraw())
+	else:
+		app._pick(v, "Wear it", ["Tied up", "Loose"], int(o.get("locks", 0)), func(i):
+			o.locks = i
+			if i == 1 and _hat() == "veil":      # a veil goes over tied hair
+				hero.hat = "none"
+				_portrait()
+			else:
+				_redraw())
 	var mr := Kit.row(8)
 	v.add_child(mr)
 	var ml := Kit.label("Marks", 15, Kit.DIM)
@@ -247,7 +255,7 @@ func _face(v: Control) -> void:
 
 func _redraw() -> void:
 	hero.touched = true
-	Own.dress(studio.head, hero.own)
+	Own.dress(studio.face, hero.own, studio.hat)
 
 
 func _swatches(v: Control, head: String, cols: Array, names: Array, key: String) -> void:
