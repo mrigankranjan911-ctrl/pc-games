@@ -1911,16 +1911,25 @@ func _wear_from_bag(i: int, slot: String, garb_ := "war") -> void:
 ## One set of clothes: your picture in it, a square for each thing, and what it adds up to.
 func _garb_panel(row: Control, which: String) -> void:
 	var set_ := w.garb(which)
-	var p := Kit.panel(Kit.box("card", 24, Vector4(14, 10, 14, 10)))
+	var back := StyleBoxFlat.new()
+	back.bg_color = Color(1, 0.9, 0.75, 0.05) if which == "war" else Color(0.75, 0.25, 0.35, 0.13)
+	back.border_color = Color(Kit.GOLD, 0.45)
+	back.set_border_width_all(1)
+	back.set_corner_radius_all(6)
+	back.content_margin_left = 12
+	back.content_margin_right = 12
+	back.content_margin_top = 6
+	back.content_margin_bottom = 8
+	var p := Kit.panel(back)
 	p.size_flags_horizontal = SIZE_EXPAND_FILL
 	row.add_child(p)
-	var c := Kit.col(6)
+	var c := Kit.col(5)
 	p.add_child(c)
 	c.add_child(Kit.title({war = "The warrior's garb", court = "The courtier's garb"}[which], 20))
 	var top := Kit.row(12)
 	c.add_child(top)
 	var me: Dictionary = w.s.me
-	top.add_child(Studio.new().setup(Gear.look_of(_dressed(which), me.sex, _my_colour(), 0.3), 150) if not me.get("own", {}).is_empty() else _face({name = me.name, pic = me.face, sex = me.sex}, 150))
+	top.add_child(Studio.new().setup(Gear.look_of(_dressed(which), me.sex, _my_colour(), 0.3), 140) if not me.get("own", {}).is_empty() else _face({name = me.name, pic = me.face, sex = me.sex}, 140))
 	var grid := GridContainer.new()
 	grid.columns = 5 if which == "war" else 4
 	grid.add_theme_constant_override("h_separation", 6)
@@ -1933,12 +1942,12 @@ func _garb_panel(row: Control, which: String) -> void:
 		grid.add_child(cell)
 		var base: bool = has and id in {coat = ["kurta"], weapon = ["stick"]}.get(k[0], []) or which == "court" and id in World.FREE_COURT
 		var b := Button.new()
-		b.custom_minimum_size = Vector2(66, 66)
+		b.custom_minimum_size = Vector2(60, 60)
 		b.flat = true
 		b.size_flags_horizontal = SIZE_SHRINK_CENTER
 		cell.add_child(b)
 		if has:
-			var ic := Icons.of(k[0], id, 66, me.sex)
+			var ic := Icons.of(k[0], id, 60, me.sex)
 			b.add_child(ic)
 			b.tooltip_text = "%s\n%s.%s" % [Gear.find(k[0], id).name, _facts(k[0], id), "" if base else "\nClick to take it off."]
 			if not base:
@@ -1947,9 +1956,9 @@ func _garb_panel(row: Control, which: String) -> void:
 					w.wear(k[0], _bare(which, k[0]), which)
 					_bag())
 		else:
-			b.add_child(Icons.empty(66))
+			b.add_child(Icons.empty(60))
 			b.tooltip_text = "%s: nothing" % k[1]
-		var l := Kit.label(k[1], 11, Kit.DIM)
+		var l := Kit.label(k[1], 12, Kit.DIM)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		cell.add_child(l)
 	if which == "war":

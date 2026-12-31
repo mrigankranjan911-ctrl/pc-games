@@ -114,6 +114,7 @@ func _take() -> void:
 	held = f.weapon.model
 	both = f.weapon.has("pole") or f.weapon.has("two")
 	arm.punch = f.weapon.has("punch")
+	arm.sleeve = held == "pata"
 	for m: String in arms:
 		var n: Node3D = arms[m]
 		if m == held:

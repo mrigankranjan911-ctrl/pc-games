@@ -191,20 +191,20 @@ def g_boots(x): tall(x, .40, shade(LEA, 1.7), shade(LEA, 2.8))
 def g_mailboots(x): tall(x, .44, ML, BR, .018)
 def g_jutti(x): [x.shoe(s, .015, lambda i, j: BR if i % 3 == 0 or j == 6 else (.40, .03, .05, PAINT), .085, shade(LEA, .8), 1, BR) for s, d in SIDES]
 def g_mojari(x):
-    for s, d in SIDES: st = x.shoe(s, .016, lambda i, j: BR if i == 0 else IVORY, .085, BR, 1, BR); M = x.part('foot_' + d); [M.ball((cx + (hw + .002) * C(a), y, (ht + .002) * S_(a) ** .7), (.004,) * 3, PEARL if j % 2 else RED, None, 5, 3) for cx, hw, y, ht in st[1:6] for j, a in enumerate([math.pi * k / 8 for k in range(1, 8)])]
+    for s, d in SIDES: st = x.shoe(s, .016, lambda i, j: BR if i == 0 or j == 6 else (.30, .03, .07, PAINT), .085, BR, 1, BR); M = x.part('foot_' + d); [M.ball((cx + (hw + .002) * C(a), y, (ht + .002) * S_(a) ** .7), (.004,) * 3, PEARL if j % 2 else RED, None, 5, 3) for cx, hw, y, ht in st[1:6] for j, a in enumerate([math.pi * k / 8 for k in range(1, 8)])]
 def g_paduka(x):
     for s, d in SIDES: st = x.shoe(s, .010, None, sole=SILVER); M = x.part('foot_' + d); cx, hw, y, ht = st[2]; M.tube([(cx - s * .012, y, .01), (cx - s * .012, y, ht + .02)], [.005, .006], SILVER, None, 7); nut(M, (cx - s * .012, y, ht + .030), .012, BR)
 def g_greaves(x):
     for s, d in SIDES:
-        x.shin('calf_' + d, s, [(.13, .018), (.14, .026), (.24, .026), (.36, .028), (.44, .034), (.45, .026)], lambda i, j: BR if i in (0, 1, 4, 5) or j in (0, 13) else STL, 14, math.pi * 1.02, math.pi * 1.98); [x.shin('calf_' + d, s, [(z, .018), (z, .024), (z + .02, .024), (z + .02, .018)], lambda i, j: LEA) for z in (.18, .38)]; c, r = x.leg(s, .455, .012); x.part('calf_' + d).ball((c[0], c[1] - r[1] * .80, .462), (.052, .034, .044), STL, None, 12, 7)
+        x.shin('calf_' + d, s, [(.13, .018), (.14, .026), (.24, .026), (.36, .028), (.44, .034), (.45, .026)], lambda i, j: BR if i in (0, 1, 4, 5) or j in (0, 13) else STL, 14, math.pi * 1.02, math.pi * 1.98); [x.shin('calf_' + d, s, [(z, .018), (z, .024), (z + .02, .024), (z + .02, .018)], lambda i, j: LEA) for z in (.18, .38)]; c, r = x.leg(s, .455, .012); x.part('calf_' + d).ball((c[0], c[1] - r[1] * .62, .452), (.056, .030, .034), shade(STL, .9), None, 14, 7)
 def cord(x, dip, col, r=.0022, n=60): return x.chain(1.505, dip, n, r, col, .011)
 def pendant(x, p, r, col, set_=BR): M = x.part('spine_03'); M.ball(p + [0, -.004, -r[2]], (r[0] * 1.3, r[1], r[2] * 1.25), set_, None, 12, 7); M.ball(p + [0, -.004 - r[1] * .7, -r[2]], r, col, None, 10, 6)
-def g_taviz(x): p = cord(x, .10, BLACK); x.part('spine_03').box(tuple(p + [0, -.004, -.014]), (.017, .005, .012), SILVER); [nut(x.part('spine_03'), tuple(p + [q * .018, -.004, -.014]), .005, SILVER, 6) for q in (-1, 1)]
+def g_taviz(x): p = cord(x, .10, (.16, .10, .06, PAINT), .003); x.part('spine_03').box(tuple(p + [0, -.004, -.014]), (.017, .005, .012), SILVER); [nut(x.part('spine_03'), tuple(p + [q * .018, -.004, -.014]), .005, SILVER, 6) for q in (-1, 1)]
 def g_rudraksha(x): p = x.chain(1.505, .20, 60, .0065, lambda j: shade((.20, .07, .03, PAINT), .8 + .4 * (j % 2)), .013); nut(x.part('spine_03'), tuple(p + [0, -.002, -.020]), (.009, .008, .012), BR); x.part('spine_03').tube([p + [0, -.002, -.03], p + [0, -.004, -.075]], [.003, .008], RED, None, 6)
 def g_crucifix(x): p = x.chain(1.505, .15, 70, .0025, BR); M = x.part('spine_03'); M.box(tuple(p + [0, -.005, -.030]), (.0055, .004, .030), BR); M.box(tuple(p + [0, -.005, -.020]), (.019, .004, .0055), BR); nut(M, tuple(p + [0, -.009, -.020]), .004, RED, 6)
 def g_mala(x): [x.chain(1.505, q, n, .0052, PEARL, .013) for q, n in ((.07, 46), (.13, 56), (.19, 66))]; p = x.chain(1.505, .19, 1, .004, PEARL, .013); pendant(x, p, (.010, .007, .013), RED)
 def g_tigerclaw(x):
-    p = cord(x, .11, BLACK, .0028); M = x.part('spine_03'); [M.tube([p + [q * .004, -.004, -.006], p + [q * .024, -.006, -.016], p + [q * .030, -.007, -.036], p + [q * .018, -.007, -.052]], [.008, .008, .006, .001], IVORY, None, 7) for q in (-1, 1)]; nut(M, tuple(p + [0, -.006, -.008]), (.013, .008, .010), BR)
+    p = cord(x, .11, (.20, .11, .06, PAINT), .0032); M = x.part('spine_03'); [M.tube([p + [q * .004, -.004, -.006], p + [q * .024, -.006, -.016], p + [q * .030, -.007, -.036], p + [q * .018, -.007, -.052]], [.008, .008, .006, .001], IVORY, None, 7) for q in (-1, 1)]; nut(M, tuple(p + [0, -.006, -.008]), (.013, .008, .010), BR)
 def g_emerald(x): p = x.chain(1.505, .13, 60, .004, lambda j: PEARL if j % 4 else GREEN, .012); pendant(x, p, (.017, .007, .021), GREEN); [nut(x.part('spine_03'), tuple(p + [q * .012, -.003, -.054 + .006 * abs(q)]), .0045, PEARL, 6) for q in (-1, 0, 1)]
 def g_pendant(x): p = x.chain(1.505, .12, 60, .0038, BR, .012); pendant(x, p, (.018, .009, .022), (.50, .02, .04, PAINT)); [nut(x.part('spine_03'), tuple(p + [.027 * C(a), -.003, -.022 + .033 * S_(a)]), .004, PEARL, 6) for a in [TAU * k / 10 for k in range(10)]]
 def g_diamond(x):
@@ -222,6 +222,7 @@ def g_sarpech(x):
     M.ball(at(0, -.150, .012), (.018, .006, .030), BR, None, 10, 7); M.ball(at(0, -.156, .008), (.010, .004, .014), GREEN, None, 8, 5); M.tube([at(0, -.150, .035), at(0, -.146, .062), at(.010, -.138, .085), at(.024, -.132, .088)], [.010, .010, .006, .003], BR, None, 6); nut(M, at(.027, -.132, .080), (.004, .004, .008), PEARL, 6)
     for q in (-1, 1): [M.ball(at(q * (.024 + .020 * k), -.148 + .007 * k + .004 * k * k, .004 - .004 * k), (.009, .005, .012), BR, None, 7, 5) or M.ball(at(q * (.024 + .020 * k), -.154 + .007 * k + .004 * k * k, .004 - .004 * k), (.005, .003, .006), RED if k % 2 else GREEN, None, 6, 4) for k in range(3)]
 def g_ring(x): c = finger(x, 'r', 'ring'); torus(x.part('ring_01_r'), c, .0105, .0028, BR, 0, 10); nut(x.part('ring_01_r'), tuple(c + [0, 0, .013]), (.006, .006, .004), RED, 7)
+def g_lampring(x): c = finger(x, 'r', 'ring'); torus(x.part('ring_01_r'), c, .0105, .0028, BR, 0, 10); nut(x.part('ring_01_r'), tuple(c + [0, 0, .013]), (.006, .006, .004), (.95, .42, .05, PAINT), 7)
 def g_nath(x):
     face = x.Q[13380 * 0:]; m = (np.abs(x.Q[:13380, 0]) < .02) & (x.Q[:13380, 2] > x.B['Head'][2]); tip = x.Q[:13380][m][np.argmin(x.Q[:13380][m][:, 1])]; M = x.part('Head'); c = tip + [.016, .004, -.018]; torus(M, c, .015, .0014, BR, 1, 14); [nut(M, tuple(c + [.015 * C(a), -.001, .015 * S_(a)]), .0026, PEARL, 6) for a in (-2.2, -1.57, -.9)]; nut(M, tuple(c + [.015 * C(-1.57), -.001, -.021]), .0032, RED, 6)
 def g_fur(x):

@@ -2,7 +2,7 @@
 
 Mount & Blade: Warband, but richer, in the India of March 1658. Asked for by Mrigank on 30 Dec 2026. Free hand on design.
 
-## Where it stands: 1.2.0
+## Where it stands: 1.3.0
 
 All 17 kingdoms, from first steps to their thrones. You can start in any of the 27 cities, and every city and village can be walked in.
 
@@ -29,6 +29,13 @@ All 17 kingdoms, from first steps to their thrones. You can start in any of the 
   - Pictures (`icons.gd`): 55, photographed from the game's own models.
   - Loading (`depot.gd`, `pace.gd`, `warm.gd`): the town you're riding to is built a few milliseconds at a time, and the last three are kept. Models load behind the title.
   - Shields were built inside out, so their painted fronts never showed. Fixed.
+- 1.3.0: Mrigank, 31 Dec 2026: more than 100 items with some legends, quality as in Warband, and a warrior's garb and a courtier's garb.
+  - Things (`data/gear.txt`, `gear.gd`): 148, of which 19 are legends. 45 weapons, 10 shields, 27 coats and robes, 23 kinds of headgear, 7 for the hands, 8 shoes, 16 jewels and 12 horses (32 things before). Each belongs to the countries that made it, and soldiers now carry their own country's arms. Shapes are made in code (`tools/build_gear.py`).
+  - Quality (`Gear.QUALITY`): each kind has its own words, from rusty or torn up to royal. It changes damage or armour, price, the colour of the name, and rust on the blade. Shops, loot and old saves all use it: a thing is "id" or "id:quality".
+  - Two garbs (`world.gd`, garb): you change by yourself, armour for fights and silk for talk. Charm: 4 points make 1 Charisma, at most 6. Three things in one style, or dress in the style of the country, add 2. Awe: each point makes your men 0.5% better, at most 8%, and brings recruits when you go about in armour.
+  - Legends (`legends.gd`, `data/legends.txt`): storytellers in sarais tell you of the nearest one. Each has one or two ways to win it: a duel, money, a skill with its odds shown, a friendship, a city or the crown. They're never sold.
+  - Pace is unchanged: the beginner's stand-in still wins 65% of duels with a Soldier.
+  - Not in: matchlocks. They change how battles play, so they get their own round and their own test.
 - 0.8.0: asked for by Mrigank, who found beards and hair "still looking painted on" and hands "not gripping any of the weapons". Fingers now close round whatever is held (`grip.gd`), spears are held in both hands, bowstrings and shield cords run to the fist. Hair and beards are strands grown on the skin (`tools/strands.py`); women wear a knot or a long plait. Clothes have quilting, sword belts, buckles, daggers, purses and gold thread, and women have necklaces, earrings, bangles, anklets and a brow jewel. No free Mughal hair, beards or soldiers were found, so all of it is made here. Cost: 50 men are 713 thousand triangles (627 in 0.7.0).
 - 0.9.0: Mrigank's first fights, on a company i5 laptop: too fast and too deadly, hard to tell what a blow did, and lag at 10 v 10.
   - Pace: wind-up 0.34 to 0.46 s, swing 0.36 to 0.42 s, running 4.4 to 4.0 m/s. A blow gives itself away for longer. One man at a time swings at you (two on Veteran and Wild), and after a wound they leave you a breather. You take 45, 60 or 85% of the harm by level. A beginner's stand-in (`tests/pace_test.gd`) lives 13.9 s after his first wound in a duel with a Soldier (8.1 before) and wins 70% (33% before). Settings has Fights: Slower, Normal, Faster.

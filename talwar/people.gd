@@ -148,7 +148,20 @@ void fragment() {
 		else if (print_ < 0.0) { layer = 3.0; size = 2.985; bite = 3.6; }
 		else if (print_ > 1.5) { layer = kind == 2 ? 2.0 : 7.0; size = 2.985; bite = 1.0; }
 		vec4 t = texture(weave, vec3(UV * size, layer));
-		if (layer == 2.0) c = mix(c, mix(dye2, vec3(0.86, 0.66, 0.30), 0.55), smoothstep(0.44, 0.52, t.r) * 0.75);
+		float zari = 0.0;
+		if (layer == 2.0) {      // gold flowers in a net of gold stems, drawn small enough to read as cloth
+			vec2 q = UV * vec2(18.905, 12.0);
+			q.x += 0.5 * mod(floor(q.y), 2.0);
+			vec2 e = fract(q) - 0.5;
+			float a = atan(e.y, e.x);
+			float r = length(e);
+			float flower = smoothstep(0.025, -0.025, r - 0.165 - 0.065 * cos(a * 6.0)) * smoothstep(0.03, 0.06, abs(r - 0.10));
+			float net = smoothstep(0.055, 0.020, abs(abs(e.x) + 0.055 * sin(e.y * 6.2832) - 0.44 + 0.30 * abs(e.y)));
+			float bud = smoothstep(0.06, 0.035, length(vec2(abs(e.x) - 0.24, abs(e.y) - 0.32)));
+			zari = max(max(flower, bud), net * 0.75);
+			c = mix(c, mix(dye2, vec3(0.86, 0.66, 0.30), 0.55), zari * 0.88);
+			t = texture(weave, vec3(UV * 4.0, 7.0));
+		}
 		c *= (0.45 + 1.1 * f.r) * (0.25 + 1.5 * t.r);
 		float glint = 0.0;
 		if (kind == 2 && print_ > 0.0 && print_ < 1.5) {
@@ -161,7 +174,8 @@ void fragment() {
 			c = mix(c, mix(dye2, vec3(0.80, 0.66, 0.36), 0.45), max(leaf, dot_) * print_ * 0.85);
 		}
 		tilt = slope(f) * (print_ < 0.0 ? 0.35 : 0.62) + slope(t) * bite;
-		ROUGHNESS = print_ > 1.5 ? 0.62 : 0.90;
+		ROUGHNESS = print_ > 1.5 ? 0.62 - 0.18 * zari : 0.90;
+		METALLIC = 0.35 * zari;
 		SPECULAR = print_ > 1.5 ? 0.45 : 0.22;
 		if (kind == 2 && print_ < -1.5 && print_ > -2.5) {      // gilt nails through velvet
 			vec2 q = UV * vec2(37.81, 30.0); q.x += 0.5 * mod(floor(q.y), 2.0);

@@ -43,6 +43,10 @@ Men eat every day and are paid every week. They like more than one kind of food,
 
 A king passes laws, picks governors and hears petitions. Rule badly and lords plot, and cities go. With Delhi, Agra, ten more cities and enough friends, you can be crowned Emperor.
 
+Things come in qualities, from rusty and torn to royal: the colour of the name tells you, and so do the numbers. You keep two sets of clothes under You, What you carry. The warrior's garb stops blows, and awe makes your men fight better. The courtier's garb gives charm, which adds to Charisma when you talk to people.
+
+Nineteen things in the land have names of their own. Buy a storyteller a drink in any sarai, and he'll tell you where one is.
+
 Camp (the button at the top) puts up your tents. Everybody who rides with you is by the fire, and so are the cook and a barber. There's a barber in every sarai too.
 
 Companions, lovers and lords all remember what you do. Every one of them can say no.

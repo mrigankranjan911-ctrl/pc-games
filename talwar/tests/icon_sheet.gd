@@ -134,7 +134,11 @@ func _weapon(w: String) -> void:
 		mi.set_instance_shader_parameter("wear", Gear.WEAPONS[w].get("wear", 0.0))
 	if Gear.WEAPONS[w].get("bow", false):
 		var q := _part("arm_quiver", Color("a3301f"))
-		q.position = Vector3(0.0, 0.0, 0.0)
+		q.position = Vector3(0.26, -0.05, 0.26)
+	if Gear.WEAPONS[w].has("punch"):      # its blade runs out of the knuckles
+		for n in stage.get_children():
+			if n is Node3D and not n is MultiMeshInstance3D:
+				n.transform = Transform3D(Basis(Vector3.RIGHT, -PI / 2.0), Vector3.ZERO) * n.transform
 	# lie it corner to corner, broad side on
 	var box := AABB()
 	var first := true

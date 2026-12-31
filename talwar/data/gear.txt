@@ -20,7 +20,7 @@ khanjar|Jade khanjar|khanjar|21 21 24 29|0.43|0.80|0.10|380|court, charm 2|turk 
 khukuri|Khukuri|kukri|31 31 38 14|0.50|0.88|0.10|70||eastern hindustani|From the hills above Patna. It bends the wrong way, and that's the right way.
 sosun|Sosun pata|sosun|34 34 36 21|0.84|1.0|0.06|210||rajput deccani|The lily leaf. It leans forward, as if it can't wait.
 tegha|Tegha|tegha|37 37 45 10|0.88|1.20|0.18|240|awe 1, breaks 1.5|rajput hindustani|As broad as a hand and as heavy as a grudge.
-pata|Pata|pata|30 30 34 39|1.05|1.05|0.16|310|awe 1|deccani|A sword that starts at the elbow. Your whole arm is the handle. Maratha riders swear by it, and at it.
+pata|Pata|pata|30 30 34 39|1.05|1.05|0.16|310|punch, awe 1|deccani|A sword that starts at the elbow. Your whole arm is the handle. Maratha riders swear by it, and at it.
 firangi|Firangi sword|firangi|28 28 34 34|0.98|1.0|0.10|280||deccani firangi rajput|A blade from Toledo with a grip from Pune. The best of both, and it knows.
 rapier|Rapier|rapier|17 17 18 38|1.10|0.90|0.24|340|court, charm 1|firangi|All point. The Portuguese stand sideways to use it, like men in a narrow passage.
 dhup|Dhup|dhup|28 28 36 32|1.0|1.05|0.10|230||deccani southern|The long straight sword of the Deccan. Officers carry it upright, so that you can see them coming.
@@ -142,7 +142,7 @@ sarpech|Sarpech|sarpech|760|charm 3|turk rajput hindustani deccani|A jewel for t
 signet|Signet ring|ring|240|charm 2|*|Your name in reverse. It's surprising how many doors that opens.
 nath|Pearl nath|nath|130|charm 2|deccani hindustani rajput southern|A nose ring the size of a bangle. Half of flirting is moving it aside to drink.
 spinel|Badakhshan spinel|pendant|1100|charm 3, awe 1|afghan turk|Red as a pomegranate seed and as big as a date. Everybody will call it a ruby. Let them.
-tansenring|Tansen's ring|ring|3200|legend, charm 5|hindustani turk|He sang the lamps alight, and Akbar took this off his own hand. Hum near it and it hums back.
+tansenring|Tansen's ring|lampring|3200|legend, charm 5|hindustani turk|He sang the lamps alight, and Akbar took this off his own hand. Hum near it and it hums back.
 nurpearls|Nur Jahan's pearls|mala|4400|legend, charm 6|turk hindustani|She ran an empire from behind a curtain with these round her neck. They're still warm.
 timurruby|The Timur ruby|pendant|6500|legend, charm 4, awe 4|turk|Six emperors have had their names cut into it. There's room for one more, if you write small.
 kohinoor|Koh-i-Noor|diamond|9000|legend, charm 8, awe 3|turk|The Mountain of Light. They say that it's bad luck for any man who wears it. They say it quietly, and from further back each time.

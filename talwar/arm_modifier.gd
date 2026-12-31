@@ -21,6 +21,7 @@ var grip_l := 0.015
 var fist_r := Vector3.ZERO        ## the middle of each closed hand
 var fist_l := Vector3.ZERO
 var shaft := 0.0                  ## how far along the spear the left hand holds it; 0 if it doesn't
+var sleeve := false               ## and the handle is a gauntlet, in line with the arm
 var punch := false                ## the blade comes out of the knuckles, not the thumb side
 var string: Array[Node3D] = []    ## the two halves of a bowstring
 var drawn := false
@@ -73,7 +74,7 @@ func _apply(sk: Skeleton3D) -> void:
 	_spin(sk, "neck_01", Basis(Vector3.UP, -turn * 0.85))
 
 	if punch:
-		_limb(sk, "_r", flip(pose[0]), flip(pose[2]).normalized(), flip(pose[1]), weight, -1.0, 0.35, 0.95)
+		_limb(sk, "_r", flip(pose[0]), flip(pose[2]).normalized(), flip(pose[1]), weight, -1.0, 0.5 if sleeve else 0.35, 0.25 if sleeve else 0.95)
 	else:
 		_limb(sk, "_r", flip(pose[0]), flip(pose[1]).normalized(), flip(pose[2]), weight, -1.0)
 
@@ -170,6 +171,13 @@ func _hold(sk: Skeleton3D) -> void:
 func _on_shaft(sk: Skeleton3D) -> void:
 	var t := sword.transform
 	var spot := t.origin + t.basis.y * shaft
+	# where the arm is too short for that, the hand slides back along the shaft
+	var root: Vector3 = sk.get_bone_global_pose(ids["upperarm_l"]).origin
+	var most: float = root.distance_to(sk.get_bone_global_pose(ids["lowerarm_l"]).origin) + sk.get_bone_global_pose(ids["lowerarm_l"]).origin.distance_to(sk.get_bone_global_pose(ids["hand_l"]).origin) + 0.05
+	for i in 8:
+		if spot.distance_to(root) <= most:
+			break
+		spot -= t.basis.y * 0.05 * signf(shaft)
 	var to := flip(left)
 	for i in 3:
 		_limb(sk, "_l", to, t.basis.y, flip(left_front), left_weight, 1.0)

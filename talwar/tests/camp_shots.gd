@@ -42,7 +42,24 @@ func _init() -> void:
 		w.s.comps[id].state = "with"
 	w.s.kin.gulchehra.merge({state = "wed", rides = true, love = 70.0}, true)
 	c._go_out()
-	if "pages" in a:
+	if "gear" in a:      # the things, two garbs and the legends
+		w.s.bag = [["weapon", "katar:fine"], ["weapon", "khanda:rusty"], ["coat", "kimkhwab"], ["coat", "mail:battered"], ["hat", "kalgi"], ["jewel", "mala"], ["boots", "mojari"], ["hands", "bangles"], ["weapon", "raktapaan"], ["shield", "steel:royal"]]
+		c._bag()
+		await shot("g_bag")
+		c._armoury("delhi", "weapon")
+		await shot("g_weapons")
+		c._armoury("delhi", "coat")
+		await shot("g_coats")
+		Legends.state(w, "prithvibow").heard = true
+		Legends.state(w, "raktapaan").heard = true
+		Legends.page(c, c._bag)
+		await shot("g_legends")
+		Legends.visit(c, "prithvibow")
+		await shot("g_visit")
+		w.s.at = "delhi"
+		Legends.ask(c, "delhi", c._bag)
+		await shot("g_teller")
+	elif "pages" in a:
 		c._market("delhi")
 		await shot("p_market")
 		c._armoury("delhi", "weapon")

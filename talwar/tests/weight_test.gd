@@ -20,6 +20,9 @@ func _init() -> void:
 	for n in 120:
 		var o := Gear.outfit(["rajput", "turk", "hindustani", "deccani"][n % 4], n % 4, fmod(n * 0.37, 1.0))
 		o.horse = ""
+		if "bare" in OS.get_cmdline_user_args():      # what the gloves, boots and jewels cost
+			for k in ["hands", "boots", "jewel"]:
+				o.erase(k)
 		var f := b._recruit(n % 2, {gear = o, skill = 0.5}, Vector3((n / 2 % 25 - 12) * 1.2, 0, (3.0 if n % 2 else -9.0) - (n / 50) * 2.0))
 		var v := FighterView.new()
 		world.add_child(v)
