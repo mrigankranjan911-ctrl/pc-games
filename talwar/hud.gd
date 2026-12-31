@@ -135,8 +135,11 @@ func _cross(me: Fighter, mid: Vector2) -> void:
 func _ring(b: Battle, me: Fighter, mid: Vector2) -> void:
 	if me.state == Fighter.State.BLOCK:
 		var k := clampf(1.0 - me.t / Combat.GUARD_TIME, 0.0, 1.0)
-		draw_arc(mid, 26.0, -PI / 2.0, -PI / 2.0 + TAU * k, 40, Color(BLUE, 0.95), 4.0, true)
-		if k <= 0.0:
+		if me.has_shield():      # up for as long as you hold it: a solid ring, open where the shield doesn't reach
+			draw_arc(mid, 26.0, -PI / 2.0 - me.shield.arc, -PI / 2.0 + me.shield.arc, 40, Color(BLUE, 0.95), 4.0, true)
+		elif k > 0.0:
+			draw_arc(mid, 26.0, -PI / 2.0, -PI / 2.0 + TAU * k, 40, Color(BLUE, 0.95), 4.0, true)
+		else:
 			draw_arc(mid, 26.0, 0, TAU, 40, Color(0.6, 0.6, 0.6, 0.5), 2.0, true)
 	elif me.guard_rest > 0.0:
 		draw_arc(mid, 26.0, 0, TAU, 40, Color(0.6, 0.6, 0.6, 0.4), 2.0, true)

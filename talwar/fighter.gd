@@ -41,6 +41,7 @@ var guard := Combat.Dir.LEFT ## block direction, seen by this fighter
 var let_go := false
 var tell := 0.0              ## the give-away moment between deciding to strike and striking
 var tell_full := 0.0
+var fresh := true      ## this guard went up on a click, so it can parry
 var guard_rest := 0.0
 var parried := false         ## thrown back by a perfect parry, so it takes longer to recover
 var name := ""
@@ -120,12 +121,16 @@ func lands_in() -> float:
 	return 99.0
 
 
-func block(d: int) -> bool:
+## `held`: a shield that comes back up because the button is still down. It stops blows, but only a fresh click can parry.
+func block(d: int, held := false) -> bool:
 	if state == State.BLOCK:
 		guard = d
 		return true
-	if guard_rest > 0.0:
+	if guard_rest > 0.0 and not held:
 		return false
+	if held and state == State.DRAW:
+		return false
+	fresh = not held
 	# Raising a block also cancels a drawn blow, which is how you feint.
 	if state == State.READY or state == State.DRAW or (state == State.RECOVER and t > Combat.RECOVER * 0.4):
 		guard = d

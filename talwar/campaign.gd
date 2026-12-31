@@ -1813,7 +1813,7 @@ func _facts(slot: String, g: String) -> String:
 				if d.through > 0.4: out.append("beats armour")
 				if d.get("breaks", 1.0) > 2.0: out.append("breaks shields")
 				if d.has("two"): out.append("takes both hands, so no shield")
-		"shield": out = ["Takes %d before it breaks" % d.hp]
+		"shield": out = ["Stops about %d sword cuts before it breaks" % roundi(d.hp / (27.0 * Battle.SHIELD_WEAR))]
 		"horse": out = ["%d km an hour" % int(d.top * 3.6), "health %d" % d.hp, "turns well" if d.turn > 1.12 else ("turns slowly" if d.turn < 0.98 else "steady")]
 		_:
 			if d.armour > 0.0 and not (d.armour < 0.05 and d.charm > 1): out.append("Stops %d%% of a blow%s" % [roundi(d.armour * 100), {coat = " to the body", hat = " to the head"}.get(slot, " more")])

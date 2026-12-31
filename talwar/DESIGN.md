@@ -2,7 +2,7 @@
 
 Mount & Blade: Warband, but richer, in the India of March 1658. Asked for by Mrigank on 30 Dec 2026. Free hand on design.
 
-## Where it stands: 1.3.0
+## Where it stands: 1.3.1
 
 All 17 kingdoms, from first steps to their thrones. You can start in any of the 27 cities, and every city and village can be walked in.
 
@@ -37,6 +37,11 @@ All 17 kingdoms, from first steps to their thrones. You can start in any of the 
   - Pace is unchanged: the beginner's stand-in still wins 65% of duels with a Soldier.
   - Nyx's rewrite: conversations for all 50 companions and 42 of the 60 relatives, 25 more promises, 60 events, 200 rumours in the sarais, ten lines each for 20 lords, and stories in three meetings for 18 villages, where the second depends on what you did in the first (`data/tales.txt`, `campaign.gd` `_tale`). Whether a companion can be courted now follows her character sheet, so Cornelia can be. Still waiting: her 110 origins.
   - Not in: matchlocks. They change how battles play, so they get their own round and their own test.
+- 1.3.1: Mrigank: "Do the shields work? I keep getting hit on spite of raising my shield." They didn't, properly.
+  - With the button held, the shield dropped after every wound, parry and swing and never came back up. Now it does, and you can strike from behind it.
+  - A horse went straight through a raised shield, and the rider's sword landed right after. Now the shield takes it: a bruise and a shove. Without one, a pass costs you the horse or the sword, not both.
+  - Shields last about two thirds longer. The ring stays blue while the shield is up, open where it doesn't reach, and the log says when a blow came from outside it.
+  - `tests/shield_test.gd` holds the button down through real fights. Pace is unchanged (65% against a Soldier).
 - 0.8.0: asked for by Mrigank, who found beards and hair "still looking painted on" and hands "not gripping any of the weapons". Fingers now close round whatever is held (`grip.gd`), spears are held in both hands, bowstrings and shield cords run to the fist. Hair and beards are strands grown on the skin (`tools/strands.py`); women wear a knot or a long plait. Clothes have quilting, sword belts, buckles, daggers, purses and gold thread, and women have necklaces, earrings, bangles, anklets and a brow jewel. No free Mughal hair, beards or soldiers were found, so all of it is made here. Cost: 50 men are 713 thousand triangles (627 in 0.7.0).
 - 0.9.0: Mrigank's first fights, on a company i5 laptop: too fast and too deadly, hard to tell what a blow did, and lag at 10 v 10.
   - Pace: wind-up 0.34 to 0.46 s, swing 0.36 to 0.42 s, running 4.4 to 4.0 m/s. A blow gives itself away for longer. One man at a time swings at you (two on Veteran and Wild), and after a wound they leave you a breather. You take 45, 60 or 85% of the harm by level. A beginner's stand-in (`tests/pace_test.gd`) lives 13.9 s after his first wound in a duel with a Soldier (8.1 before) and wins 70% (33% before). Settings has Fights: Slower, Normal, Faster.
@@ -55,7 +60,7 @@ All 17 kingdoms, from first steps to their thrones. You can start in any of the 
 
 ## The rules that matter
 
-- **Blocking is by timing.** Click just before the blow lands. Any side will do. Too early tires the arm; at the last moment the attacker reels.
+- **Blocking is by timing.** Click just before the blow lands. Any side will do. Too early tires the arm; at the last moment the attacker reels. A shield is the exception: it stays up, and comes back up, for as long as the button's held, but only a fresh click makes him reel.
 - **Weapons:** sword, spear, axe, mace, bow; shields and armour in several weights. Weight slows you.
 - **Horses** have a mind of their own about stopping and turning. A gallop needs room.
 - **Sieges:** surround, starve, parley, or prepare a ram, a felled tree, guns, a mine or a friend inside. The way in is always the gate, then the streets. No ladders and nobody rides.

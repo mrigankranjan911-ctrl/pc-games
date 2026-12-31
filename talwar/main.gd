@@ -21,6 +21,8 @@ const WILD := [[0.33, 0.60, -0.12, 1, 1.3], [0.42, 0.50, -0.05, 1, 1.4], [0.90, 
 const CONTROLS := "Move: W A S D, and the mouse to look.
 Attack: move the mouse to a side, hold the left button to draw back, let go to strike. Up chops down, and down thrusts.
 Block: click the right button just before the blow lands. Any side will do, because only the timing counts. If you click too early your arm tires and the blow gets through. If you click at the last moment, he reels and you've a free cut.
+
+With a shield: keep the right button held and it stays up, stopping blows, arrows and even a horse, until it breaks. It covers your front, not your back, so keep turning to face them. You can strike while you hold it, and it comes back up after. A two-handed weapon or a bow leaves no hand for a shield.
 Ring: when somebody swings at you a ring closes. Block as it shuts.
 Hits: a white cross means you cut him, grey that his armour took most of it, red a head or a kill, and a blue bar that he blocked. A red arc shows where a blow on you came from.
 Feint: press block while your sword is drawn back.

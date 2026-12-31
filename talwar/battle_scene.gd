@@ -282,7 +282,8 @@ func _point(n: Node3D, at: Vector3, way: Vector3) -> void:
 var stuck: Array[Node3D] = []
 
 func _exit_tree() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if app.scene == null or app.scene == self:      # the next fight may already have the mouse
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 func _finish() -> void:
@@ -436,15 +437,20 @@ func _sword(me: Fighter) -> void:
 	_want_block -= get_physics_process_delta_time()
 	if easy_block and right:
 		var threat := battle.threat_to(me)
-		if threat and threat.lands_in() < 0.15 and me.state != Fighter.State.BLOCK:
+		if threat and threat.lands_in() < 0.15 and (me.state != Fighter.State.BLOCK or me.t > 0.3 and me.has_shield()):
+			if me.state == Fighter.State.BLOCK:
+				me.enter(Fighter.State.READY)
 			me.guard_rest = 0.0
 			_want_block = 0.05
-		elif me.state == Fighter.State.BLOCK and me.t > 0.3 and threat == null:
+		elif me.state == Fighter.State.BLOCK and me.t > 0.3 and threat == null and not me.has_shield():
 			me.lower()
 	if _want_block > 0.0:
 		var threat := battle.threat_to(me)
 		if me.block(Combat.block_for(threat.dir) if threat else Combat.Dir.LEFT):
 			_want_block = 0.0
+	# A shield stays up for as long as the button's down, and comes back by itself after a blow, a wound or a parry.
+	if right and _want_block <= 0.0 and not left and _want_attack <= 0.0 and me.has_shield() and me.state != Fighter.State.BLOCK:
+		me.block(Combat.Dir.LEFT, true)
 	if not right and me.state == Fighter.State.BLOCK and me.t > Combat.GUARD_TIME:
 		me.lower()
 	if me.weapon.has("bow"):
@@ -462,7 +468,7 @@ func _sword(me: Fighter) -> void:
 	if left and not _left:
 		last_dir = Combat.direction_from_mouse(flick, last_dir)
 		_want_attack = 0.25   # a click slightly too early still counts
-	if _want_attack > 0.0 and not right and me.attack(last_dir):
+	if _want_attack > 0.0 and (not right or me.has_shield()) and me.attack(last_dir):
 		_want_attack = 0.0
 	if not left and me.state == Fighter.State.DRAW:
 		me.release()
@@ -520,7 +526,7 @@ func _show_events() -> void:
 				_sound("clang", e.at, 2.0 if mine else -5.0)
 				hits.burst("flash" if e.perfect and mine else "sparks", _lift(e.at), Vector3.UP)
 				if who.is_player:
-					hud.mark("block", "Shield" if e.on.has_shield() and not e.perfect else "Blocked")
+					hud.mark("block", "Horse stopped" if e.has("horse") else "Shield" if e.on.has_shield() and not e.perfect else "Blocked")
 				if mine:
 					shake = maxf(shake, 0.35)
 				if e.on.is_player and e.perfect:
@@ -533,7 +539,7 @@ func _show_events() -> void:
 					hud.hurt = 1.0
 					shake = maxf(shake, 0.7)
 					hud.struck_from(wrapf(e.on.angle_to(who.pos), -PI, PI))
-					hud.add_log("You took %d%s%s" % [roundi(e.amount), " from an arrow" if e.arrow else "", ", to the head" if e.head else ""], Hud.RED.lightened(0.25))
+					hud.add_log("You took %d%s%s" % [roundi(e.amount), " from an arrow" if e.arrow else "", (", ridden down" if e.has("rode") else (", to the head" if e.head else "")) + (", from outside your shield" if e.past else "")], Hud.RED.lightened(0.25))
 				elif who.is_player:
 					shake = maxf(shake, 0.3)
 					var kind: String = "kill" if e.dead else ("head" if e.head else ("armour" if e.stopped >= 0.3 else "flesh"))

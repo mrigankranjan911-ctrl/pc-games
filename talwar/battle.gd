@@ -439,6 +439,8 @@ func _touch(o: Fighter, a: Vector3, b: Vector3, fat: float) -> String:
 	return ""
 
 
+const SHIELD_WEAR := 0.6      ## how much of a blow's strength the shield itself suffers
+
 func _hurt_shield(o: Fighter, n: float) -> void:
 	o.shield_hp -= n
 	if o.shield_hp <= 0.0 and not o.shield.is_empty():
@@ -454,6 +456,7 @@ func _wound(f: Fighter, o: Fighter, amount: float, through: float, where: String
 			_unhorse(o)
 		return
 	var cover := o.helmet if where == "head" else o.armour
+	var past := o.has_shield() and o.state == Fighter.State.BLOCK      # the shield was up, but he came round it
 	var stopped := cover * (1.0 - through)
 	amount *= 1.0 - stopped
 	if arrow and where == "head":
@@ -475,7 +478,7 @@ func _wound(f: Fighter, o: Fighter, amount: float, through: float, where: String
 			o.horse = null
 	elif not (arrow and o.state == Fighter.State.SWING):
 		o.enter(Fighter.State.STAGGER)
-	events.append({what = "hit", who = f, on = o, at = at, head = where == "head", amount = amount, dead = not o.alive(), way = push, arrow = arrow, cover = cover, stopped = stopped})
+	events.append({what = "hit", who = f, on = o, at = at, head = where == "head", amount = amount, dead = not o.alive(), way = push, arrow = arrow, past = past, cover = cover, stopped = stopped})
 
 
 func _unhorse(o: Fighter) -> void:
@@ -505,7 +508,23 @@ func _trample(f: Fighter) -> void:
 				_unhorse(f)
 				return
 			continue
+		# A raised shield takes the horse's shoulder: you're shoved back, bruised, and still covered.
+		if o.has_shield() and o.state == Fighter.State.BLOCK and absf(o.angle_to(f.pos)) < o.shield.arc:
+			_hurt_shield(o, h.v * 3.0)
+			o.hp = maxf(o.hp - h.v * (damage_to_player if o.is_player else 1.0) * (1.0 - o.armour), 1.0)
+			o.vel += h.forward() * h.v * 0.4
+			h.v *= 0.55
+			o.blocks_made += 1
+			events.append({what = "block", who = f, on = o, at = o.pos + Vector3(0, 1.2, 0), perfect = false, horse = true})
+			continue
+		if o.is_player:      # the horse or the sword, not both in one pass
+			if f.state == Fighter.State.SWING:
+				f.struck = true
+			elif f.state == Fighter.State.DRAW:
+				f.enter(Fighter.State.READY)
 		_wound(f, o, h.v * 3.0, 0.4, "body", o.pos + Vector3(0, 1.1, 0), h.forward() * h.v * 0.55)
+		if not events.is_empty() and events[-1].what == "hit":
+			events[-1].rode = true
 		h.v *= 0.80
 
 
@@ -552,6 +571,8 @@ func _meet(f: Fighter, o: Fighter, part: float, where: String, blade: Array) -> 
 	var kept := Combat.guard_result(o.t, angle) if o.state == Fighter.State.BLOCK and where != "horse" else Combat.Guard.OPEN
 	if kept in [Combat.Guard.OPEN, Combat.Guard.STALE] and o.state == Fighter.State.BLOCK and where != "horse" and o.has_shield() and o.t >= Combat.BLOCK_RAISE and angle < o.shield.arc:
 		kept = Combat.Guard.BLOCKED
+	if kept == Combat.Guard.PARRIED and o.has_shield() and not o.fresh:
+		kept = Combat.Guard.BLOCKED
 	if kept >= Combat.Guard.BLOCKED:
 		o.guard = Combat.block_for(f.dir)
 		f.parried = kept == Combat.Guard.PARRIED
@@ -563,7 +584,7 @@ func _meet(f: Fighter, o: Fighter, part: float, where: String, blade: Array) -> 
 			o.parries += 1
 			o.enter(Fighter.State.READY)
 		elif o.has_shield():
-			_hurt_shield(o, base * f.weapon.get("breaks", 1.0))
+			_hurt_shield(o, base * f.weapon.get("breaks", 1.0) * SHIELD_WEAR)
 		if not f.horse:
 			f.vel -= f.forward() * (2.4 if f.parried else 1.4)
 		events.append({what = "block", who = f, on = o, at = at, perfect = f.parried})
