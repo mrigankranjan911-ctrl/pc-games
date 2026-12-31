@@ -525,13 +525,13 @@ func _show_events() -> void:
 					hud.hurt = 1.0
 					shake = maxf(shake, 0.7)
 					hud.struck_from(wrapf(e.on.angle_to(who.pos), -PI, PI))
-					hud.add_log("You took %d%s%s" % [int(e.amount), " from an arrow" if e.arrow else "", ", to the head" if e.head else ""], Hud.RED.lightened(0.25))
+					hud.add_log("You took %d%s%s" % [roundi(e.amount), " from an arrow" if e.arrow else "", ", to the head" if e.head else ""], Hud.RED.lightened(0.25))
 				elif who.is_player:
 					shake = maxf(shake, 0.3)
 					var kind: String = "kill" if e.dead else ("head" if e.head else ("armour" if e.stopped >= 0.3 else "flesh"))
 					hud.mark(kind, "%d" % roundi(e.amount), e.on)
 					_knock(1 if e.dead else 0, 0.0 if e.dead else -2.0)
-					hud.add_log("%d damage, %s%s" % [int(e.amount), "arrow" if e.get("arrow", false) else Combat.DIR_NAMES[who.dir], (", to the head" if e.head else "") + (". His armour took the rest" if e.stopped >= 0.3 and not e.dead else "")], Hud.GOLD)
+					hud.add_log("%d damage, %s%s" % [roundi(e.amount), "arrow" if e.get("arrow", false) else Combat.DIR_NAMES[who.dir], (", to the head" if e.head else "") + (". His armour took the rest" if e.stopped >= 0.3 and not e.dead else "")], Hud.GOLD)
 				if e.dead:
 					_sound("fall", e.on.pos, -3.0)
 					if who.is_player:

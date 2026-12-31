@@ -24,6 +24,7 @@ func _init() -> void:
 		b.views[1].queue_free()
 		foe.equip(k)
 		foe.horse = null
+		foe.pitch = 0.0      # he may have been riding
 		foe.look = foe.look.duplicate()
 		foe.look.gear = k
 		var v := FighterView.new()
@@ -43,7 +44,7 @@ func _init() -> void:
 			while me.hits_landed + foe.hits_landed == n and waited < 90:
 				await physics_frame
 				waited += 1
-			if waited >= 90: print("no hit: ", s[0])
+			print("%s: hit after %d steps, blows %d, my hp %.1f, blocks %d, gap %.2f, off by %.2f" % [s[0], waited, foe.hits_landed, me.hp, me.blocks_made, me.pos.distance_to(foe.pos), foe.angle_to(me.pos)], " state ", foe.state, " t ", foe.t, " tell ", foe.tell, " let_go ", foe.let_go, " weapon ", foe.weapon.name, " stop ", foe.stop_time, " part ", foe.swing_part(), " pitch ", foe.pitch, " struck ", foe.struck, " my state ", me.state, " horse ", me.horse)
 			if blow < 2 and s[0] == "flesh":
 				await frames(50)
 				foe.hp = maxf(foe.hp, 40)
