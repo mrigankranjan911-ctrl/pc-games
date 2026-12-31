@@ -99,6 +99,7 @@ func _ready() -> void:
 	randomize()
 	World.load_data()
 	_load_settings()
+	Guard.begin()
 	if _right_renderer():
 		return
 	Look.level = quality
@@ -245,7 +246,7 @@ func title() -> void:
 	sub.add_theme_color_override("font_outline_color", Color(0.12, 0.03, 0.02, 0.8))
 	side.add_child(sub)
 	side.add_child(Kit.gap(0, 10))
-	if FileAccess.file_exists(SAVE):
+	if FileAccess.file_exists(Guard.newest(SAVE)):
 		_but(side, "Carry on", _load_game)
 	_but(side, "New campaign", _new_hero)
 	_but(side, "Practice fight", _practice)
@@ -257,6 +258,34 @@ func title() -> void:
 	v.offset_left = -130
 	v.offset_top = -34
 	sc.add_child(v)
+	Guard.doing("the title")
+	if Guard.fell != "":
+		_fell(sc)
+
+
+## The last game stopped by itself. Say so, and say what's been done about it.
+func _fell(on: Control) -> void:
+	var box := Kit.panel(Kit.box("panel", 24, Vector4(32, 26, 32, 26), true))
+	box.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	box.offset_left = 90
+	box.offset_top = -176
+	box.offset_bottom = -24
+	box.offset_right = 760
+	var c := Kit.col(8)
+	box.add_child(c)
+	var said := "The last game stopped by itself during %s." % Guard.fell
+	if Guard.bad > 0 and quality == 1 and not Look.rich():
+		said += " I've switched to a simpler way of drawing that's easier on graphics drivers."
+	if FileAccess.file_exists(Guard.AUTO):
+		said += " Your campaign was saved along the way, so \"Carry on\" picks it up."
+	c.add_child(Kit.label(said, 15, Kit.CREAM, null, true))
+	var row := HBoxContainer.new()
+	c.add_child(row)
+	_but(row, "Open the log folder", func(): OS.shell_open(ProjectSettings.globalize_path("user://logs")))
+	_but(row, "Never mind", func():
+		Guard.fell = ""
+		box.queue_free())
+	on.add_child(box)
 
 
 func _help(back: Callable) -> void:
@@ -288,25 +317,30 @@ func _settings(back: Callable) -> void:
 ## The renderer is chosen when the game starts, so the game starts itself again when it's the wrong one.
 func _right_renderer() -> bool:
 	var args := OS.get_cmdline_args()
-	if OS.has_feature("editor") or "--rendering-method" in args or DisplayServer.get_name() == "headless":
+	if not Guard.on or "--rendering-method" in args or DisplayServer.get_name() == "headless":
 		return false
-	if quality == 0 and Look.rich():
-		OS.set_restart_on_exit(true, PackedStringArray(["--rendering-method", "gl_compatibility"]))
-		get_tree().quit()
-		return true
-	return false
+	if Guard.wants_rich(quality) == Look.rich():
+		return false
+	_again("gl_compatibility" if Look.rich() else "forward_plus")
+	return true
+
+
+func _again(how: String) -> void:
+	Guard.done()
+	OS.set_restart_on_exit(true, PackedStringArray(["--rendering-method", how]))
+	get_tree().quit()
 
 
 func _set_quality(i: int) -> void:
-	var was := quality
 	quality = i
+	if i > 0:          # you've asked for it, so it gets another chance
+		Guard.forgive()
 	_save_settings()
 	Look.level = i
-	if (i == 0) != (was == 0) and not OS.has_feature("editor"):
+	if Guard.on and Guard.wants_rich(i) != Look.rich():
 		if campaign:
 			campaign.w.save(SAVE)
-		OS.set_restart_on_exit(true, PackedStringArray(["--rendering-method", "gl_compatibility" if i == 0 else "forward_plus"]))
-		get_tree().quit()
+		_again("forward_plus" if i else "gl_compatibility")
 		return
 	Look.apply(get_viewport())
 
@@ -405,12 +439,13 @@ func _open(w: World) -> void:
 
 func _load_game() -> void:
 	var w := World.new()
-	if not w.restore(SAVE):
+	if not w.restore(Guard.newest(SAVE)) and not w.restore(SAVE):
 		_screen("title", 0.5)
 		var v := _box("That save won't open", 560)
 		v.add_child(Kit.label("It comes from another version of the game, or the file's damaged. Your old file hasn't been touched.", 16, Kit.CREAM, null, true))
 		_but(v, "Back", title)
 		return
+	Guard.fell = ""
 	_open(w)
 	if w.s.at != "":
 		campaign._back_home()
@@ -448,6 +483,9 @@ func fight(spec: Dictionary, then: Callable) -> void:
 	spec.breather = spec.get("breather", wild[4])
 	spec.skill = wild[2] if campaign else 0.0
 	after = then
+	if campaign:
+		Guard.save(campaign.w)
+	Guard.doing("a battle")
 	scene = BattleScene.new()
 	scene.app = self
 	scene.spec = spec
@@ -460,7 +498,10 @@ func fight(spec: Dictionary, then: Callable) -> void:
 
 func _fought(r: Dictionary) -> void:
 	_end_battle()
+	Guard.doing("the end of a battle")
 	after.call(r)
+	if campaign:
+		Guard.save(campaign.w)
 
 
 func _end_battle() -> void:
@@ -499,6 +540,8 @@ func _unhandled_key_input(e: InputEvent) -> void:
 
 
 func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_EXIT_TREE:
+		Guard.done()
 	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT and scene and scene.playing and not scene.paused and not bot:
 		pause_battle()
 

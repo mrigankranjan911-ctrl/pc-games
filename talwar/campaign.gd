@@ -125,6 +125,8 @@ func _process(dt: float) -> void:
 		return
 	var met := w.step(minf(dt, 0.1) / DAY_SECS * fast)
 	_digest()
+	if not open and met < 0 and Time.get_ticks_msec() - Guard.saved_at > 45000:
+		Guard.save(w)
 	if met >= 0 and not open:
 		meet(met)
 
@@ -439,6 +441,8 @@ var street: TownScene
 
 func _enter(id: String) -> void:
 	close()
+	Guard.save(w)
+	Guard.doing("a walk in " + (World.data.cities[id].name if World.data.cities.has(id) else World.data.villages[id].name))
 	app.streets(true)
 	street = TownScene.new()
 	street.app = app
@@ -460,6 +464,8 @@ func _leave_street() -> void:
 		street = null
 		map.show()
 		app.streets(false)
+		Guard.save(w)
+		Guard.doing("the map")
 
 
 func _city_menu(id: String) -> void:
