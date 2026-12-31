@@ -1554,3 +1554,266 @@
 > [kind] Make it into a key ring. | He cuts it and punches a hole. At the flap he says, "Now we both have a key." | love 5
 > [tease] Can it hold a horse? | No. It can hold a promise, if you do not leave it in the rain. | love 4
 > [leave] Keep it for the next repair. | He nods and puts the leather away. In the morning he leaves a small strip beside your cup. | love 3
+@ meghna stranger
+: I keep medical notes in Bengali and Persian. If you need a diagnosis, bring the patient, not the rumor.
+> [learned] What do you record? | The symptoms, what was tried, and whether the person ate before the fever. | like 6
+> [honest] I have a patient with a cough. | Then bring them to the tent and tell me how long it has lasted. | like 5
+> [tease] Can you record my complaints? | I can. You will not like the margin notes. | like 4
+
+@ meghna road1
+: This child is hot and has not eaten. The mother says the fever began after the river crossing.
+> [kind] Find clean water and let her rest. | I will. The crossing may be a clue, but first she needs a drink. | like 6
+> [learned] Ask what she drank. | I will ask gently. A frightened mother cannot give me a clear account. | like 5
+> [hard] Give her medicine now. | Not until I know what medicine and how much. | like 4
+
+@ meghna road2
+: The clerk wants me to translate a court letter. The child still needs her dressing changed.
+> [honest] Treat the child first. | Thank you. The letter will still be there after I wash my hands. | like 6
+> [learned] Let me read the letter aloud. | Read it slowly. I will write the meaning, not just the words. | like 5
+> [tease] Ask the clerk to wait. | I did. He has decided the child's bandage is more urgent than his seal. | like 4
+
+@ meghna trouble
+: The physician's notes say one dose. The family says the patient received two from another healer.
+> [learned] Check the medicine before giving more. | I will. The family is frightened, but another dose may harm him. | like 6, deed learning 1
+> [kind] Explain the risk to the family. | I will. They deserve to know why I am waiting. | like 5
+> [hard] Follow the written note exactly. | I will follow what I can verify. The note is not a substitute for the patient. | like 4
+
+@ meghna secret needs like 40
+: I corrected a physician's dosage before he gave it to a child. He thanked me after the child recovered, but not in front of the court.
+> [honest] You saved the child. | We did. He knew the dose was wrong. He did not want his name questioned. | like 7, learn secret
+> [kind] You should be credited. | I want the child well. Credit can come later, if it comes. | like 6, learn secret
+> [hard] Why not challenge him publicly? | I may. First I wanted to be certain the family was safe. | like 5
+
+@ meghna quarrel
+: Taqarrub says I treat the story before the patient. I say he asks the patient to tell the story after the fever has already started.
+> [honest] You both need the story and the patient. | Yes. We disagree about which one can wait five minutes. | like 5
+> [learned] Ask him to share his notes. | I have. He writes the symptom. I write who noticed it first. | like 6
+> [tease] Let the fever decide. | The fever is not a very good judge. | like 4
+
+@ meghna parting
+: You asked me to keep a dangerous treatment quiet so your men would not lose confidence. I am going where the patient can speak freely.
+> [honest] I should have told the truth. | Yes. The patient mattered more than your men's confidence. | like 2
+> [kind] Take your notes and leave. | I will. I am not leaving the patients behind. | like 5
+> [leave] I will not stop you. | Good. Do not make a story out of my departure. | like 3
+
+@ meghna love1
+: I brought the clean cloth you asked for and wrote your name on the packet so the quartermaster would not misplace it.
+> [kind] You remembered. | I did. You are easier to remember than your requests. | love 5
+> [tease] Is that a medical note? | No. It is a supply label. Do not make it into a diagnosis. | love 4
+> [honest] I like how careful you are. | I like that you notice care when it is small. | love 6
+
+@ meghna love2 needs love 24
+: I want a life with you, but I will keep treating people who come to me. I will not be your physician only.
+> [honest] I want you to keep your work. | Good. Ask me for help when you need it; do not assume I have stopped working. | love 6
+> [kind] I can help with the medicine tent. | You may. Start by learning where the clean cloth is kept. | love 5
+> [hard] I want you to serve my household only. | Then I cannot say yes. I will not abandon patients for a private post. | love -3
+
+@ meghna love3 needs love 42
+: I say yes, if we make a home where my notes and patients have a place, and where your name does not replace mine.
+> [honest] Yes. Your work and name stay yours. | She gives you a clean page. "Then write the first household expense, and I will check it." | love 7
+> [kind] Let us build the room together. | Good. I want a window, a dry shelf, and room for a patient to sit. | love 5
+> [hard] I need you to stop treating strangers. | Then my answer is no. They are not strangers when they are sick. | love -4
+
+@ meghna camp needs love 50
+: She washes her hands, sets the notes away and places a cup near your bedroll.
+> [kind] Sit with me before sleep. | She rests beside you. At the flap she says, "The patient is stable. I can stay for a while." | love 5
+> [tease] Are you writing down the conversation? | No. Some things can remain between us. She smiles and closes the book. | love 4
+> [leave] Finish your notes. | She nods and writes by the lantern. In the morning she brings you tea and the clean page. | love 3
+
+@ juliana stranger
+: Juliana Dias. I translate what people say, not what they wish they had said after the bargain.
+> [honest] That sounds difficult. | It is. The words are easy; the silences need a better ear. | like 6
+> [trade] Can you translate a contract? | I can. You should still read it before you sign. | like 5
+> [tease] Can you translate my face? | I can translate your impatience. It is widely understood. | like 4
+
+@ juliana road1
+: The sailor says "soon" and the merchant says "tomorrow." They are speaking the same language and disagreeing in two ports.
+> [learned] Ask what time they mean. | I will. The ship leaves when the tide says, not when the men do. | like 6
+> [trade] Put a date in the contract. | Yes. Then everyone can argue with the same word. | like 5
+> [tease] Translate "soon" as "never." | I could. The sailor might agree. | like 4
+
+@ juliana road2
+: I keep my letters in a tin box. It rattles when I ride. I have not yet found a way to make a letter quiet.
+> [honest] You could tie the box down. | I have. The letters still speak when the road is rough. | like 5
+> [kind] I can carry it for you. | Thank you. Keep it upright; the ink is not as brave as I am. | like 6
+> [tease] Leave the letters behind. | No. They are the only people who know what I meant. | like 4
+
+@ juliana trouble
+: A captain wants me to say a sailor agreed to a wage. The sailor says he did not understand the amount.
+> [honest] Translate the disagreement exactly. | I will. The captain may dislike the words, but he will know what was said. | like 6, deed justice 1
+> [trade] Ask them to make a new agreement. | I will. Both can hear the terms this time. | like 5
+> [hard] Sign as witness and move on. | No. I was not asked to witness; I was asked to change the record. | like 4
+
+@ juliana secret needs like 40
+: I paid for a sailor's burial after his captain sailed away. The captain later said the man had no family.
+> [kind] You did not leave him alone. | I did not. Someone should know his name before the port forgets it. | like 7, learn secret
+> [honest] Did he have family? | He had a sister. She received my letter and wrote back with his full name. | like 6, learn secret
+> [hard] The captain should have paid. | He should. I could not make him, and the sailor could not wait. | like 5
+
+@ juliana quarrel
+: Cornelia says I soften the words when the captain is in the room. I say she makes the captain listen to the words he meant.
+> [honest] Is she right? | Sometimes. I do not always notice when I am being polite instead of accurate. | like 5
+> [tease] Translate her complaint. | She says I should be braver. I agree with her less than I should. | like 4
+> [kind] Ask her to sit with you. | I will. I would rather argue with a friend than agree with a client. | like 6
+
+@ juliana parting
+: You asked me to translate a false cargo list because the ship was leaving. I am going to find work with people who want the words kept.
+> [honest] I wanted the ship to sail. | It did. The cargo still belongs to someone else. | like 2
+> [kind] Take the letters and go. | I will. The letters are mine; the false list is yours. | like 4
+> [leave] I will correct the manifest. | Correct it before it sails. I cannot be your second copy. | like 5
+
+@ juliana love1
+: I left the tin box with you while I helped the sailors. You kept it upright.
+> [honest] I did not want the ink to run. | You remembered the letters mattered. That is why I trusted you with them. | love 6
+> [tease] The box rattled less than you do. | It is a very small box. It has no reason to be nervous. | love 4
+> [kind] I can carry it again. | I may let you. I will still keep the key. | love 5
+
+@ juliana love2 needs love 24
+: I want to share a road with you, but I do not want to be asked which flag I serve every time we reach a port.
+> [honest] I will ask what you want, not what flag you wear. | Then I can keep travelling beside you. | love 6
+> [kind] I will make a home with you wherever we stop. | That is a lovely idea. We should still choose the harbour ourselves. | love 5
+> [hard] You must serve my side. | Then I cannot say yes. You want a translator for your banner. | love -4
+
+@ juliana love3 needs love 42
+: I say yes, if you will not make me a symbol of one port or one people. I want to keep my work and my letters.
+> [honest] Yes. I want you, not a flag. | She gives you the tin box key. "Then keep it safe, and I will write to you." | love 7
+> [kind] We can build a home near the water. | We can look. I will choose the harbour after I hear the boatmen. | love 5
+> [hard] I want you to belong to my house. | Then I say no. I belong to myself first. | love -3
+
+@ juliana camp needs love 50
+: She opens the tin box and reads the last letter one more time before folding it away.
+> [kind] Tell me what it says. | She tells you only the part she wants to share, then closes the box. At the flap she says, "Thank you for asking." | love 5
+> [tease] Is it a secret letter? | It is a family letter. I will tell you when I am ready. | love 4
+> [leave] Keep the letter private. | She nods and puts it away. In the morning she asks whether you can carry the box. | love 6
+
+@ jamuna stranger
+: Jamuna Jadhav. I keep my own horse and my own answer. You can ask for either, but not assume.
+> [brave] I want to ride beside you. | Then stay beside me. I will not slow down to make it look polite. | like 6
+> [honest] I would like to know what you want. | Good. Start with the road and see whether I answer. | like 5
+> [tease] Can I borrow your horse? | You can ask. The answer will depend on the horse. | like 4
+
+@ jamuna road1
+: This track is shorter, but it crosses a field that is not ours. The farmer has left a new fence.
+> [honest] Ask permission before crossing. | I will. The farmer knows the path better than the map. | like 6
+> [brave] Cut the fence and ride. | No. We can be fast without making a neighbour into an enemy. | like 4
+> [trade] Pay the farmer for passage. | I will. A path is worth more when both sides know the price. | like 5
+
+@ jamuna road2
+: The mare is breathing hard. I can ride ahead alone or let her rest with the packhorses.
+> [kind] Let her rest. | Good. She carried me here; I can walk the next mile. | like 6
+> [brave] I will ride with you. | Then take the map. I will walk beside her. | like 5
+> [hard] We need to keep pace. | We do. We also need the mare tomorrow. | like 4
+
+@ jamuna trouble
+: A cousin has asked me to join his troop and says the command will be mine after the first battle. The contract says otherwise.
+> [honest] Show him the contract and decline. | I will. If he wants my command, he can write it down first. | like 6, deed honour 1
+> [brave] Take command now. | I could. I will not risk the riders on a promise that has no ink. | like 5
+> [coin] Negotiate a larger share. | I will ask for the terms to be changed, not just the fee. | like 4
+
+@ jamuna secret needs like 40
+: I returned a captured horse after I learned the rider had been forced to sell it. The buyer said I was giving away money.
+> [honest] You returned what was not freely sold. | I did. The rider needed the horse more than the buyer needed another one. | like 7, learn secret
+> [kind] The owner must have been relieved. | He was. He offered me a place in his troop. I said no. | like 6, learn secret
+> [hard] You lost a good bargain. | Yes. Some bargains should not be kept. | like 5
+
+@ jamuna quarrel
+: Uday says a rider should follow the family command. I said the family command should come with a written order.
+> [honest] You both want trust. | I want trust and a record. He wants trust first. We can discuss it. | like 5
+> [brave] Take your own troop. | I am trying. That is why the answer matters. | like 6
+> [tease] Ask the horse to decide. | The horse chose the path already. It is taking us away from the argument. | like 4
+
+@ jamuna parting
+: You gave my horse to another rider and told me it was necessary. I am leaving before you decide the rest of my life.
+> [honest] I took your choice away. | Yes. I will not follow an order from you again. | like 1
+> [kind] Take the horse back. | I will. You should have asked before you gave it away. | like 3
+> [leave] I will not stop you. | Good. I will ride out on my own horse. | like 4
+
+@ jamuna love1
+: I asked whether you wanted to ride the ridge. You did not ask whether I needed company.
+> [honest] I wanted to let you choose. | I did. I wanted you beside me, and you asked. | love 6
+> [tease] The horse chose the ridge. | The horse has better instincts than either of us today. | love 4
+> [kind] I can ride at your pace. | Ride your own pace. I will meet you at the tree. | love 5
+
+@ jamuna love2 needs love 24
+: I will not give up command of my riders to marry. I want a partner who can stand beside me after I give an order.
+> [honest] I can. I will also tell you when I disagree. | Good. I want that more than a silent banner. | love 6
+> [brave] I will ride under your command. | Ride beside me first. We can decide the formation later. | love 5
+> [kind] I want you to come home safe. | I want that too. I cannot promise no danger, only that I will not hide it. | love 4
+
+@ jamuna love3 needs love 42
+: I say yes, if I keep my horse, my command and the right to leave a council when the decision is made without me.
+> [honest] Yes. Those choices remain yours. | She grips your hand. "Then I choose you, and I keep the reins." | love 7
+> [kind] We will make the council hear you. | I will make them hear me. You can stand beside me. | love 5
+> [hard] A wife should follow her husband. | Then I say no. I am not marrying a command. | love -4
+
+@ jamuna camp needs love 50
+: She checks the mare's girth, ties the reins and comes back to sit by the fire.
+> [kind] Stay until the coals settle. | She rests her shoulder against yours. At the tent flap she says, "The mare is ready for morning." | love 5
+> [tease] The horse gets the last word. | The horse gets the first and last word. She smiles and stays beside you. | love 4
+> [leave] Take the first watch. | She nods and steps outside. In the morning she leaves you the map and a warm cup. | love 3
+
+@ gulnaz stranger
+: Gulnaz Bakhtiari. I sing in the evening and shoot in the morning. Neither is a promise to make a patron comfortable.
+> [fame] Sing me something new. | Pay the musicians first. Then I will sing what I wrote, not what you expect. | like 6
+> [brave] Show me your aim. | Bring a target and keep the audience behind it. | like 5
+> [tease] Can you do both at once? | Yes. I prefer not to. | like 4
+
+@ gulnaz road1
+: The patron is asking for a song about his generosity. He has not paid the drummer yet.
+> [honest] Tell him the song comes after payment. | I will. He may leave before the chorus. | like 6, deed honour 1
+> [fame] Write the song with his name missing. | I can. The audience will know who it is about. | like 5
+> [coin] Pay the drummer yourself. | I will. The performance should not depend on one man's vanity. | like 4, money -10
+
+@ gulnaz road2
+: I shot a cup from a fence post yesterday. Today the same cup is on a different fence post.
+> [tease] It survived? | The cup did. The man who moved it is less confident now. | like 4
+> [brave] Let me try. | Only after you check the road behind it. | like 6
+> [honest] Why keep shooting at cups? | They are easy to replace. People are not. | like 5
+
+@ gulnaz trouble
+: The patron asks me to perform for a guest who insulted my musicians. The company needs the fee for tomorrow's road.
+> [honest] Refuse and ask for the fee anyway. | I will. The musicians worked. The insult does not cancel their pay. | like 6, deed honour 1
+> [fame] Sing a sharper song. | I can. Then I want the words printed with my name on them. | like 5, renown 2
+> [hard] Leave the stage empty. | I will. The patron can explain why there is no music. | like 4
+
+@ gulnaz secret needs like 40
+: I stopped a performance once to ask a patron to pay the musicians. He paid after the crowd began leaving.
+> [honest] They deserved their wages. | They did. I was glad the crowd saw who had made the music. | like 7, learn secret
+> [kind] You risked your work. | I did. The next patron paid before asking for a song. | like 6, learn secret
+> [tease] Did you sing after? | I did. The patron had finally learned the rhythm. | like 4
+
+@ gulnaz quarrel
+: Lal Khan says my new verse has no proper ending. I say the ending is that the song stops when I want it to.
+> [honest] He may want a different ending. | He can. I am still the one singing it. | like 6
+> [tease] Did he offer a better one? | He offered three. I kept one word from each. | like 5
+> [fame] Sing the ending anyway. | I will. He can complain after the applause. | like 4
+
+@ gulnaz parting
+: You promised the musicians a fee and then asked them to perform for nothing. I will not keep singing in a house that counts applause as coin.
+> [honest] I broke the promise. | You did. Pay them before asking me to return. | like 2
+> [kind] Take the songbook. | I will. The songs belong to the people who sang them too. | like 5
+> [leave] I will pay them. | Pay them because they worked, not because you want a singer back. | like 4
+
+@ gulnaz love1
+: You listened to the whole song before asking who it was about. Most people ask while I am still tuning.
+> [honest] I wanted to hear it first. | I noticed. That is why I am telling you this. | love 6
+> [tease] Was the ending good? | It is still changing. You may hear it again next week. | love 4
+> [kind] I liked the quiet part. | So did I. It is the part people usually talk through. | love 5
+
+@ gulnaz love2 needs love 24
+: I want to know if you can love a person who performs without making every song about you.
+> [honest] Yes. Your work can belong to you. | Then I can keep singing without explaining every line. | love 6
+> [kind] I will listen when you want me to. | Good. Some days I will want silence after the song. | love 5
+> [tease] I could be in the chorus. | You can hold the lantern. That is an important part. | love 4
+
+@ gulnaz love3 needs love 42
+: I say yes, if I keep my work, my name and the right to refuse a patron, even when the fee is large.
+> [honest] Yes. I want you to choose the work. | Gulnaz puts the songbook in your hand. "Then keep this dry, not quiet." | love 7
+> [kind] I will stand with you if they object. | Stand with me after I have answered. I may not need you to speak. | love 5
+> [hard] I want you to sing only for me. | Then I say no. I am not a private instrument. | love -4
+
+@ gulnaz camp needs love 50
+: She hums the new verse while checking the bowstring. The two sounds do not quite fit, but she keeps both.
+> [tease] Is the song about the bow? | It is about a man who thinks a bow is easier to understand than a woman. | love 4
+> [kind] Let me hear the whole verse. | She sings it once, then asks what you heard. At the flap she says, "I will keep the part you noticed." | love 5
+> [leave] Finish tuning the string. | She nods and stays with the bow. In the morning, the songbook is beside your cup. | love 3
