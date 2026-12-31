@@ -97,3 +97,304 @@ firangi|widow|They took my neighbour for lighting a lamp. I light mine at the ba
 firangi|clerk|The Company would like it in triplicate. One for London, one for the fire and one for the white ants.
 firangi|foreigner|It's hot. It was hot yesterday. I've written to my sister that it's hot. She's written to ask if it's hot.
 firangi|drunk|To the King of Portugal! And if he's dead, to the next one! Has anybody heard?
+# From here on written by Nyx.
+rajput|seller|Lake fish cost more when the palace wants them before sunrise.
+rajput|seller|Blue pottery chips in winter; the buyer still blames my cart.
+rajput|seller|Saffron thread, glass bangles, and a little patience. The patience is extra.
+rajput|seller|The fort buys grain by the sack and pays after the festival.
+rajput|seller|My camel eats better than my youngest boy. He has begun bargaining.
+rajput|guard|Keep the gate clear; the mahout says the elephant has a headache.
+rajput|guard|That blue house is a dye shop. The red stain on your sleeve is evidence.
+rajput|guard|The lake steps close at dusk. The fish do not respect the rule.
+rajput|guard|Count the horses twice. Yesterday one was a mule with ambition.
+rajput|guard|No blades past the inner court. The prince's barber is nervous enough.
+rajput|child|The palace has more pigeons than my uncle has excuses.
+rajput|child|I can name every tower. I cannot name the man who owes my mother money.
+rajput|child|The lake swallowed my wooden horse. It was a fine horse.
+rajput|child|If I carry the water jar, I get one sweet. My brother gets two for spilling it.
+rajput|child|That camel is staring at me. I think it knows I took the dates.
+rajput|farmer|The well is low, but the tax collector's ink is not.
+rajput|farmer|We brought millet to the market. The road took a wheel and half the day.
+rajput|farmer|The grazing order says one herd; my cousin says his goats are a family.
+rajput|farmer|The canal reaches the upper fields first. We have filed the same complaint twice.
+rajput|farmer|A good monsoon fills the tank. A bad one fills the clerk's ledger.
+rajput|priest|The shrine roof leaks onto the donation box. It has improved collections.
+rajput|priest|The festival lamps need oil; the temple steward says the treasury needs it more.
+rajput|priest|I bless the horses at dawn. One bit me, so that one pays double.
+rajput|priest|The lake procession starts after the heat falls. Even the gods prefer shade.
+rajput|priest|A pilgrim asked for a quiet path. I sent him past the wrestling ground.
+rajput|widow|My late husband's shop is mine until a cousin remembers a law.
+rajput|widow|The grain measure is short. I brought my own weights and two witnesses.
+rajput|widow|They offer me protection for a fee. I already have a stick.
+rajput|widow|My daughter keeps the accounts better than the men who dispute them.
+rajput|widow|The palace takes a levy for the road. I still walk through the mud.
+deccani|seller|Bidri cups here; the black inlay survives better than most promises.
+deccani|seller|A bag of pepper from the coast, and a story about the ship that carried it.
+deccani|seller|Cotton cloth is cheap until the cavalry needs uniforms.
+deccani|seller|My dates came from the west. The customs man says they came from his uncle.
+deccani|seller|I sell lime, betel, and the one thing the guard forgot to confiscate.
+deccani|guard|Mind the archway; a cannon team cannot turn on a coin.
+deccani|guard|No one enters the citadel with a covered basket. Especially the cook.
+deccani|guard|The water carrier has precedence today. The horses drank first yesterday.
+deccani|guard|The gate captain wants names. The scribes want spellings. We may sleep here.
+deccani|guard|Keep the market lane open. The palanquin is late and believes it is royal.
+deccani|child|The call from the mosque woke the parrots. They are still arguing.
+deccani|child|I found a bright stone by the road. My aunt says it is glass. I say it is a palace.
+deccani|child|The horse in the yard has eaten my mango. We are now enemies.
+deccani|child|The drummer knows three rhythms and one story. He tells the story loudly.
+deccani|child|I can climb the fort wall halfway. The guard says that is not a measurement.
+deccani|farmer|The black soil holds water. The landlord's men hold the grain.
+deccani|farmer|We sowed jowar before the first good rain and prayed over the second.
+deccani|farmer|The tank bund broke above our field. The repair party arrived below it.
+deccani|farmer|My ox is lame, so the rent is late. The rent clerk has no ox.
+deccani|farmer|The village paid for the road in grain. The road took the grain to town.
+deccani|priest|The shrine drum is cracked; it still sounds better than the tax bell.
+deccani|priest|The dargah kitchen feeds strangers on Friday. Our pot has never asked a name.
+deccani|priest|A pilgrim left a coin and a very detailed complaint about the stairs.
+deccani|priest|The procession must pass the market before the afternoon heat empties it.
+deccani|priest|I asked the patron for roof tiles. He sent a poet and one tile.
+deccani|widow|The grain broker says the price rose. His scales say otherwise.
+deccani|widow|My son joined a horse troop. His wages are punctual; his letters are not.
+deccani|widow|The water share is written on a palm leaf. The canal has not read it.
+deccani|widow|I keep the house accounts because the men keep losing them.
+deccani|widow|The landlord's steward wants my field. He may bring a better argument.
+maratha|seller|Hill cheese, dry bhakri, and a blanket that has survived three forts.
+maratha|seller|The horse market is busy; every buyer claims his animal is brave.
+maratha|seller|I sell rope by the length. The fort engineer measures by the argument.
+maratha|seller|A little jaggery for the march. Keep it wrapped unless you enjoy ants.
+maratha|seller|The road toll is new. The toll keeper says the old road was also new.
+maratha|guard|No campfires on the ridge; the enemy can count them from below.
+maratha|guard|The pass is narrow. Bring one cart, not your whole family.
+maratha|guard|If the horse refuses the path, trust it before you trust the map.
+maratha|guard|We change the watch at moonrise. The owls have learned the schedule.
+maratha|guard|The fort needs water more than speeches. Carry both if you can.
+maratha|child|The fort bell means dinner. My mother says it means trouble.
+maratha|child|I can run up the hill faster than the messenger. He has a horse.
+maratha|child|My uncle sharpened his sword all morning and cut the onions with it.
+maratha|child|The goat escaped again. It knows which gate the guard forgets.
+maratha|child|I sleep on the warm stone by the kitchen. The cat has filed a claim.
+maratha|farmer|The upper terrace gets rain first and the lower terrace gets blamed.
+maratha|farmer|We hid grain from the raiders. Then the tax men asked where we hid it.
+maratha|farmer|The bullock cart cannot climb the pass with a full load. Neither can I.
+maratha|farmer|We grew millet on the slope and patched the bund with our own hands.
+maratha|farmer|A troop took two sacks for the fort. They left a receipt in the rain.
+maratha|priest|The hill shrine bell is loud enough to count as a warning.
+maratha|priest|The deity gets the first coconut. The mule gets the second if it behaves.
+maratha|priest|Pilgrims ask for an easy climb. I point them toward the stairs.
+maratha|priest|The festival flag caught in the wind and tried to join the cavalry.
+maratha|priest|Our lamp oil is low; the fort's signal lamps are not.
+maratha|widow|My brother says the land is his because my husband is gone. I have the deed.
+maratha|widow|The village watch wants grain. I want the watch to come before the thieves.
+maratha|widow|I sell curds at the pass and hear every army before it arrives.
+maratha|widow|The rent collector brought a clerk. I brought three neighbours.
+maratha|widow|My sons ride with the fort troop. I keep their harvest alive.
+forest|seller|Honey from the ridge, resin from the sal trees, and no map to my hollow.
+forest|seller|The iron tools cost more after the bridge washed away.
+forest|seller|I trade salt for wax. The cartman says salt is heavier this month.
+forest|seller|These baskets are cane, not the cheap reed from the river plain.
+forest|seller|A hunter brought hides; I asked if the tiger had signed the receipt.
+forest|guard|Stay on the cleared path. The forest has opinions about shortcuts.
+forest|guard|The watchtower fire is smoke, not supper. Keep walking.
+forest|guard|We heard drums beyond the ravine. The goats heard them earlier.
+forest|guard|No axes past this marker. The headman and the trees both object.
+forest|guard|The ford is rising. Count the children before you count the carts.
+forest|child|The river took my sandal. It can keep the left one too.
+forest|child|A langur stole the rice cake and left me its opinion.
+forest|child|I know which trees drip after rain. My mother calls that a useless education.
+forest|child|My grandmother says the hill has a name. The clerk keeps asking for a number.
+forest|child|The honey jar is tied shut. The ants have found the knot.
+forest|farmer|We clear one patch, plant millet, and leave the old trees standing.
+forest|farmer|The forest levy is counted in bundles. The official never carries one.
+forest|farmer|Wild pigs crossed the stream last night. The fence did not detain them.
+forest|farmer|Our rice field drinks from the spring; the new road crew drinks from it too.
+forest|farmer|The headman says the boundary moved. The stump remembers where it stood.
+forest|priest|The grove is shared; even the loudest landholder lowers his voice there.
+forest|priest|We set rice at the shrine after harvest. The monkeys have excellent timing.
+forest|priest|The drum calls the village together. It also calls every dog within a mile.
+forest|priest|A traveller asked if the hill spirit accepts copper. I said it accepts quiet.
+forest|priest|The sacred tree fell in the storm. We will not call the storm a carpenter.
+forest|widow|The forest path brings buyers, and sometimes men who are not buyers.
+forest|widow|I gather lac with my sister. The trader weighs it as if it were a secret.
+forest|widow|My field is small, but the tax demand has learned to grow.
+forest|widow|They want my son to guide soldiers through the ravine. He knows the way home.
+forest|widow|I keep the seed in a clay pot above the flood mark.
+southern|seller|Banana leaves, tamarind, and salt fish. The rain has priced the salt fish.
+southern|seller|My cloth is from the loom by the tank, not the one the tax man owns.
+southern|seller|The palace buys sandalwood. The rest of us buy firewood.
+southern|seller|I sell jasmine by the string; the temple procession bought the whole basket.
+southern|seller|The rice boats are late, so the market has become a place for bargaining.
+southern|guard|The palace gate opens after the drum. The drum is still eating breakfast.
+southern|guard|Do not touch the carved horse. It has outlasted three captains.
+southern|guard|The tank sluice is closed until the fields below have their share.
+southern|guard|The elephant turns left at the banyan. The road has been warned.
+southern|guard|The captain wants the new levy written down. The clerk wants better light.
+southern|child|The temple elephant took my plantain and blessed the empty hand.
+southern|child|I know the palace kitchens by smell. My mother says that is enough.
+southern|child|The drummer says the king is coming. The king's cook came first.
+southern|child|I counted the pillars and lost count when the parrot insulted me.
+southern|child|The tank is full. My brother says he can swim. He cannot.
+southern|farmer|The tank gate decides our harvest; the steward decides when to open it.
+southern|farmer|We transplant rice in the mud and keep our best seed dry.
+southern|farmer|The bund needs repair before the next rain. The revenue man came after it.
+southern|farmer|The temple land is exempt on paper. The plough still pays for oxen.
+southern|farmer|My cart carries paddy to town and returns with a wheel-shaped debt.
+southern|priest|The temple lamps are bright tonight; tomorrow we will ask who paid for oil.
+southern|priest|The festival chariot needs six teams and one road that is not flooded.
+southern|priest|I read the almanac. The cooks read the rice pot.
+southern|priest|The shrine's well is for all who draw water carefully.
+southern|priest|The procession pauses beneath the neem tree; even the idol needs shade.
+southern|widow|I sell flowers at the gate. The guards know me, so they check my basket twice.
+southern|widow|The irrigation share went to the landlord's field first again.
+southern|widow|My husband's loom is mine. The tax register has not heard.
+southern|widow|I mend fishing nets for rice. The fish do not object to my terms.
+southern|widow|My daughter reads the accounts aloud. The village clerk has stopped laughing.
+malabar|seller|Pepper is weighed twice here: once for the buyer, once for the monsoon.
+malabar|seller|Coconut oil, dried fish, and a roof that leaks only at the edges.
+malabar|seller|A foreign ship wants pepper. It brought cloth and three bad promises.
+malabar|seller|I have areca nut, coir rope, and news from the next backwater.
+malabar|seller|The market stalls move when the tide does. My rent does not.
+malabar|guard|Mind the wet laterite; the path falls away without warning.
+malabar|guard|The harbor chain is raised at dusk. The boats are not all ours.
+malabar|guard|No torch near the powder shed. The sea breeze carries sparks beautifully.
+malabar|guard|The ferry leaves when the tide agrees, not when the captain shouts.
+malabar|guard|The palace runner has right of way. So does the elephant.
+malabar|child|The monsoon has filled the lane. My boat is a coconut shell.
+malabar|child|My aunt says the sea brings strangers. It also brings my uncle's fish.
+malabar|child|I can hear the rain coming before the priest hears the bell.
+malabar|child|The boatmen let me count their oars. They do not let me touch them.
+malabar|child|The pepper vine climbed the wall and now owns the window.
+malabar|farmer|Pepper climbs the areca palm; the land deed climbs the landlord's shelf.
+malabar|farmer|The paddy field is water now. The rice will come later if the bund holds.
+malabar|farmer|We pay the produce share after harvest. The steward came before planting.
+malabar|farmer|The river brings silt and takes the footpath. We call it a fair exchange.
+malabar|farmer|My coconut grove survived the storm. The roof tiles did not.
+malabar|priest|The lamps burn low in this wind. We shield them with both hands.
+malabar|priest|The temple procession waits for the tide to turn.
+malabar|priest|The shrine grants no receipt, but the donor still asks for one.
+malabar|priest|The mosque kitchen has rice ready for travellers. The pot is larger than the argument.
+malabar|priest|The old grove is not a market stall. Please tell the spice buyers.
+malabar|widow|I keep my own boat share and my brother's unwanted advice.
+malabar|widow|The pepper buyer calls the crop light. His sack is already heavy.
+malabar|widow|My sister's house is matrilineal; the tax clerk still asks for one man.
+malabar|widow|I sell coir rope at the jetty. Sailors return when it snaps.
+malabar|widow|The backwater flooded my kitchen, not my ledger.
+eastern|seller|Fine muslin tears if you glare at it. The buyer has been warned.
+eastern|seller|River fish, mustard oil, and rice wrapped in yesterday's tax notice.
+eastern|seller|The boat brought silk and a leak. The silk is easier to mend.
+eastern|seller|I sell clay lamps by the hundred; the rains buy them by the thousand.
+eastern|seller|The ferry charge is one coin per person, two per argumentative goat.
+eastern|guard|The river gate is shut until the water drops below the mark.
+eastern|guard|The customs shed weighs every bale. The clerk weighs every excuse.
+eastern|guard|Keep the embankment clear; a cart stuck there becomes public architecture.
+eastern|guard|The night watch has lanterns, but the fog has more.
+eastern|guard|No boat leaves after dark without a pilot who knows the current.
+eastern|child|The river moved our school again. I still know where the mango tree was.
+eastern|child|I can fold a paper boat that lasts almost to the next bend.
+eastern|child|The fishmonger says I am too small to bargain. I asked for a smaller fish.
+eastern|child|The rain has taken my chalk. My slate is now a boat.
+eastern|child|I know three songs and all the names of the ferrymen's dogs.
+eastern|farmer|The flood left silt on my field and a boat in my courtyard.
+eastern|farmer|We planted aus rice; the river planted something else.
+eastern|farmer|The embankment is everyone’s work until the tax is due.
+eastern|farmer|The jute is ready to cut. The cart track is ready to drown.
+eastern|farmer|A boat carries more grain than the road and fewer complaints.
+eastern|priest|The temple steps are under water; we moved the lamp to the loft.
+eastern|priest|The shrine's rice pot is open to anyone who comes in from the rain.
+eastern|priest|The festival date is set by the almanac. The ferry sets the attendance.
+eastern|priest|Our bell rope is damp, so the boy has taken to shouting the hour.
+eastern|priest|A pilgrim left wet sandals and dry advice.
+eastern|widow|My boat brings rice to market; the toll keeper calls it a luxury.
+eastern|widow|The landlord wants rent in coin after a flood. I have fish and witnesses.
+eastern|widow|I dry the seed on the roof and sleep below it when the river rises.
+eastern|widow|The ferry men know my husband is gone. They charge the same anyway.
+eastern|widow|My daughters mend nets faster than the boys who tear them.
+ahom|seller|Rice beer jars are sealed for the feast; the river has not been invited.
+ahom|seller|Silk thread and smoked fish, both packed against the damp.
+ahom|seller|My boat has room for two baskets and one more cousin.
+ahom|seller|The market is moving upriver this week. Ask the water where.
+ahom|seller|A good spear haft is worth more than a loud claim about one.
+ahom|guard|The river watch changes with the current. The current has no punctuality.
+ahom|guard|The embankment path is narrow; leave the elephants on the far bank.
+ahom|guard|The scouts saw smoke across the water. We are counting boats now.
+ahom|guard|No stranger crosses the stockade without a local guide.
+ahom|guard|Keep the war boats tied upstream. The flood can untie them better than we can.
+ahom|child|The river boat has a carved bird. It points where it wants.
+ahom|child|I learned to count by counting oars. My sums are wet.
+ahom|child|The rain drum sounds like the cooking pot when my aunt is angry.
+ahom|child|The fish jumped into the basket. My uncle says that is fishing.
+ahom|child|My grandmother remembers a flood higher than the watchtower.
+ahom|farmer|We raise rice on the low ground and keep seed on the high platform.
+ahom|farmer|The river silt is rich. The river's mood is richer.
+ahom|farmer|The paiks owe labor this month; the fields still need hands.
+ahom|farmer|We patched the embankment with bamboo before the water found the gap.
+ahom|farmer|The king's boat took grain upriver. The village kept the broken paddle.
+ahom|priest|The shrine stands above the flood line because someone listened to an old woman.
+ahom|priest|The feast needs rice, fish, and a dry place for the drums.
+ahom|priest|The river offering is small. The river has never complained about the amount.
+ahom|priest|The bell is lost in the rain; the conch reaches the far bank.
+ahom|priest|I asked the sky for a clear day. It sent a clear night instead.
+ahom|widow|I keep a boat, two paddles, and no patience for men who can't row.
+ahom|widow|The labor roster lists my household. The clerk will learn who can actually work.
+ahom|widow|My rice is stored high. The tax demand is stored higher.
+ahom|widow|The fish trap held. The official's basket arrived first.
+ahom|widow|I repair the river net with my sister. Our sons are still learning knots.
+firangi|seller|A Portuguese ship brought oranges, wine, and a bill in three currencies.
+firangi|seller|English cloth is dear; the fort clerk says it is excellent.
+firangi|seller|I sell cloves by the pinch because the customs man watches the scale.
+firangi|seller|The Goa market takes coin, credit, and the occasional argument.
+firangi|seller|A sailor bought a compass and asked me which way was home.
+firangi|guard|The fort gate is open to Company men, not to their cousins.
+firangi|guard|Keep the powder dry. The sea does not care whose flag is painted on the barrel.
+firangi|guard|The church procession has right of way until the bell stops.
+firangi|guard|The harbor officer wants the cargo list before the tide changes.
+firangi|guard|The Governor's coach is coming. The street has become a corridor.
+firangi|child|The cannon makes the windows shake. I tell my little brother it is thunder.
+firangi|child|The ship has more ropes than our street has doors.
+firangi|child|I speak three market words: fish, sugar, and move.
+firangi|child|The church bell and the temple bell disagree about noon.
+firangi|child|The sailors say the sea is calm. They say this while holding the rail.
+firangi|farmer|The cashew trees grow well; the land tax grows better.
+firangi|farmer|The rice field owes rent in coin now. My harvest has not learned to mint.
+firangi|farmer|The estate line crosses my well. The surveyor has never been thirsty.
+firangi|farmer|I sell coconuts at the fort gate and pay a toll to enter my own road.
+firangi|farmer|The soldiers need firewood. They have cut the grove they don't own.
+firangi|priest|The church roof needs repair; the parish account says the roof is devout.
+firangi|priest|The procession passes the market slowly. The fish seller is not impressed.
+firangi|priest|The chapel bell calls the faithful and startles the Governor's dog.
+firangi|priest|I keep the burial register. Names survive even when the ink does not.
+firangi|priest|The friar says the road is short. He has never carried the altar.
+firangi|widow|My husband sailed with the fleet. The Company has sent a form, not a letter.
+firangi|widow|I sew shirts for sailors and know which ones will return for them.
+firangi|widow|The customs fee is due on my husband's tools. He is not here to argue.
+firangi|widow|I keep the shop open because the fort pays late.
+firangi|widow|The land deed is in Portuguese. The field is still in my name.
+gujarat|seller|Indigo cakes, cotton bales, and a buyer who swears he brought exact coin.
+gujarat|seller|The port has pepper from Malabar and a clerk from three desks away.
+gujarat|seller|I sell dyed cloth by the cubit. The wind keeps changing my measure.
+gujarat|seller|Salt, dates, and a little gossip from the caravanserai.
+gujarat|seller|My account book is cleaner than the wharf and twice as crowded.
+gujarat|guard|The caravan gate closes at sunset, even if your camel has one more story.
+gujarat|guard|No bales on the quay until the customs seal is dry.
+gujarat|guard|The well is for people first; the camels have their trough.
+gujarat|guard|The port watch wants the manifest. The captain wants another day.
+gujarat|guard|Keep the alley clear. The spice cart is wider than its owner's manners.
+gujarat|child|My kite crossed the caravan road and came back with a customs stamp.
+gujarat|child|The camel drinks faster than my father counts.
+gujarat|child|I can tell cotton from silk by touch. My sister says I can also tell lies.
+gujarat|child|The port gull stole my lunch. It has never paid the market tax.
+gujarat|child|The ship's bell sounds like a pot falling down the stairs.
+gujarat|farmer|The well gives water by turns. The moneylender takes interest by the day.
+gujarat|farmer|We planted millet beyond the salt flats. The dust came before the rain.
+gujarat|farmer|The caravan bought our grain, then complained about the road.
+gujarat|farmer|My cotton crop is good. The middleman has already counted it as his.
+gujarat|farmer|The village repaired the stepwell; the collector called it a private improvement.
+gujarat|priest|The temple lamps burn ghee; the shopkeeper keeps the better account.
+gujarat|priest|The Jain merchant gave grain without asking which priest would bless it.
+gujarat|priest|The pilgrimage road is crowded. Even the oxen are observing a fast.
+gujarat|priest|The shrine's water pot is full; please return the brass cup.
+gujarat|priest|I rang the bell for dawn. The port answered with a ship's horn.
+gujarat|widow|The caravan account still lists my late husband. I collect what it owes.
+gujarat|widow|My shop sells indigo and pays rent in coin. Both stain the fingers.
+gujarat|widow|The well keeper says my turn is tomorrow. My field disagrees today.
+gujarat|widow|I bought a cart with my own savings. The road has not asked permission.
+gujarat|widow|The broker says widows do not haggle. I have made him repeat that twice.

@@ -1396,7 +1396,7 @@ func captive(id: String) -> void:
 
 
 func event(e: Dictionary) -> void:
-	var pics := {comet = "comet", holyman = "saint", wedding = "wedding", tigress = "tiger", flood = "flood", singers = "mushaira", exiles = "famine", clerk = "accounts", sutra = "schoolroom", smith = "bazaar", shrine = "bhangarh", sick = "hakim", horse = "horsefair"}
+	var pics := {k_goa1 = "inquisition", k_cali3 = "sea_fight", k_ahom3 = "river_war", k_maratha3 = "hill_ambush", comet = "comet", holyman = "saint", wedding = "wedding", tigress = "tiger", flood = "flood", singers = "mushaira", exiles = "famine", clerk = "accounts", sutra = "schoolroom", smith = "bazaar", shrine = "bhangarh", sick = "hakim", horse = "horsefair"}
 	var p: String = pics.get(e.id, "road")
 	if not ResourceLoader.exists("res://assets/scenes/%s.jpg" % p):
 		p = "road"

@@ -1,3 +1,9 @@
+@ k_ahom3 in:ahom
+: War boats, forty of them, are coming down the river in the mist with a drum in the first. Nobody's rowing out of time. Your ferryman's put his pole down, and he's trying to look like a log.
+> Wave | The man in the first boat thinks about it. Then he lifts one finger. Your ferryman tells everyone he meets for the rest of his life. | morale 6, realm ahom 3
+> Count them | You get to forty-one, and find out that the last one's come to ask why you're counting. | money -20, deed learning 1, realm ahom -3
+> Look like a log | You're quite good at it. | morale 2
+
 @ holyman any
 : A fakir's sitting in the middle of the road. He won't move for you, or for the bullocks.
 > Sit down with him | You share a mango and some silence. The men look better rested than they have in weeks. | morale 8, deed learning 1
@@ -273,6 +279,12 @@
 > Pay | There's a rustle in the millet, and a good many people breathe out. | money -6, food 10, samaj marathas 5, deed honour 1
 > Take the pot | You get about a hundred yards. | money 22, men -2, samaj marathas -9
 
+@ k_maratha3 in:maratha
+: It's raining sideways. A tax caravan's going up the gorge below you, and there's a man lying in the ferns next to your horse. There are about forty more men in the ferns. "You're standing on my hand," he says.
+> Lie down in the ferns | You all get very wet. Then somebody whistles, and it's over in the time that it takes to be frightened. He counts out your share twice. | money 60, men -1, realm maratha 6, deed battle 1
+> Get off his hand and ride on | "Thank you," he says. You don't look round, and you're glad that you didn't. | morale -2, samaj marathas 3
+> Shout to the caravan | They get their shields up in time. The clerk writes you a receipt for having been useful. | money 35, realm maratha -8, renown 4
+
 @ k_bija1 in:bijapur
 : They're moving a cannon. It weighs as much as fifty bullocks, and it's being pulled by four hundred, and there's an elephant pushing. It fires once a year. The gunner jumps into a tank of water first.
 > Ask to be there when it's fired | You're a mile off, and in the tank. You're deaf till Thursday. It's wonderful. | morale 8, health -2
@@ -323,6 +335,12 @@
 : Two men with swords are going to settle a lawsuit, properly, on behalf of two families who've gone home for lunch. They've been trained for it for twelve years. They look about even. They look about twenty-five.
 > Buy the lawsuit | It's about a jackfruit tree. It costs you more than the tree. The two of them stand there, in the sun, wondering what to do with the afternoon. | money -70, deed peace 4, renown 5, men 1
 > Watch | It's beautiful, and it's quick. The tree goes to the family on the left. | morale -5, deed battle 1
+
+@ k_cali3 in:calicut
+: There's gunfire off the beach. Six long boats have got round a Portuguese ship like dogs round a cow. The whole village has come down to watch, and somebody's selling fried bananas.
+> Row out and help the boats | It's fast, wet and very loud. You get a share of the pepper, and a hole in your hat. | men -2, goods pepper 2, realm calicut 6, realm firangi -6, renown 5
+> Buy a banana | The ship gets away, with fewer sails than it came with. They're very good bananas. | money -1, morale 5
+> Pull the sailors out of the surf, whoever they are | There are eleven of them. One gives you his cross, and one bites you. | deed peace 2, samaj firangis 4, morale 2
 
 @ k_goa1 in:firangi
 : There's a procession. There are candles, a saint and some people in yellow gowns with flames painted on them. The flames are pointing down. A priest says that it's the good sort.
