@@ -495,6 +495,7 @@ func begin(hero: Dictionary, sd := 0) -> void:
 		s.skill.charm += 2
 		s.renown += 25
 		s.money -= 200
+	Estate.catch_up(self)
 	for i in 16:
 		spawn_bandits()
 	for i in 20:
@@ -555,7 +556,7 @@ func realm_name(id: String) -> String:
 
 
 func realm_colour(id: String) -> Color:
-	return Color("d23b2e") if id == "mine" else Color(data.realms[id].colour)
+	return Color("d23b2e") if id in ["mine", ""] else Color(data.realms[id].colour)
 
 
 func realm_culture(id: String) -> String:
@@ -815,13 +816,16 @@ func spawn_bandits() -> void:
 func spawn_caravan() -> void:
 	var ids: Array = data.cities.keys()
 	var from: String = ids[rng.randi() % ids.size()]
+	for i in 3:      # rich cities, and those with a good caravanserai, send more
+		if s.cities[from].wealth + Estate.extra(s.cities[from], "draw") * 20.0 < rng.randf_range(10, 80):
+			from = ids[rng.randi() % ids.size()]
 	var best_to := ""
 	var best_good := ""
 	var top := 0.0
 	for i in 6:
 		var to: String = ids[rng.randi() % ids.size()]
 		var gap: float = data.cities[from].at.distance_to(data.cities[to].at)
-		if to == from or gap > 700.0:
+		if to == from or gap > 700.0 or at_war(s.cities[from].realm, s.cities[to].realm):
 			continue
 		for g in data.goods:
 			var gain: float = (s.cities[to].mult[g] - s.cities[from].mult[g]) * sqrt(float(data.goods[g].price)) / (gap + 150.0)
@@ -839,6 +843,7 @@ func spawn_caravan() -> void:
 	p.from = from
 	p.name = "%s caravan for %s" % [data.goods[best_good].name, data.cities[best_to].name]
 	p.path = route(p.pos, data.cities[best_to].at)
+	p.legs = 0
 	s.cities[from].mult[best_good] *= 1.04
 
 
@@ -889,7 +894,7 @@ func _move_parties(days: float) -> int:
 				var off: Vector2 = p.pos + (p.pos - s.pos).normalized() * pace * 0.85
 				if land_code(off) != 0:
 					p.pos = off
-		if not chase:
+		if not chase and not (p.kind == "caravan" and p.wait > 0.0):
 			var left := pace
 			while left > 0.0 and not p.path.is_empty():
 				var to: Vector2 = p.path[0]
@@ -921,9 +926,7 @@ func _move_parties(days: float) -> int:
 
 func _arrived(p: Dictionary) -> void:
 	if p.kind == "caravan":
-		var m: Dictionary = s.cities[p.goal].mult
-		m[p.good] = maxf(m[p.good] * 0.90, 0.4)
-		p.men = 0
+		Estate.arrived(self, p)
 	elif p.kind == "lord" and p.goal == "home":
 		s.lords[p.lord].men = p.men
 		s.lords[p.lord].party = -1
@@ -936,8 +939,10 @@ func _new_day() -> void:
 	_eat()
 	Mood.day(self)
 	_heal()
+	Estate.day(self)
 	if int(s.day) % 7 == 0:
 		_pay_day()
+		Estate.week(self)
 	_markets()
 	_lords()
 	_clashes()
@@ -947,10 +952,14 @@ func _new_day() -> void:
 	_household()
 	for id in s.villages:
 		var v: Dictionary = s.villages[id]
-		if rng.randf() < 0.10 and v.men < 10 + v.rel / 10:
+		if rng.randf() < 0.10 and v.men < 6 + v.rel / 10 + v.wealth / 10:
 			v.men += 1
 		if v.trouble == "none" and rng.randf() < 0.0012 * (1 + s.wild):
-			v.trouble = TROUBLE.keys()[rng.randi() % 9]
+			var bad: String = TROUBLE.keys()[rng.randi() % 9]
+			if not v.built.any(func(b): return bad in Estate.VILLAGE[b][5].get("safe", [])):
+				v.trouble = bad
+				if id in s.fiefs or s.leases.has(id):
+					tell("Trouble in %s. %s" % [data.villages[id].name, TROUBLE[bad]], true)
 	var gangs := 0
 	var carts := 0
 	for p in s.parties:
@@ -976,7 +985,7 @@ func _new_day() -> void:
 		s.next_event = s.day + rng.randf_range(7, 13) - s.wild * 2
 		var here := land_at(s.pos)
 		var near := near_city()
-		var pool: Array = data.events.filter(func(e): return (e.lands[0] == "any" or here in e.lands or "city" in e.lands and data.cities[near].at.distance_to(s.pos) < 45.0 or e.lands[0].begins_with("in:") and data.cities[near].realm in e.lands[0].substr(3).split("+") or e.lands[0].begins_with("tag:") and has_past(e.lands[0].substr(4))) and not (e.id == "hearts" and has_past("hearts")) and s.day - s.seen.get(e.id, -999.0) > 90)
+		var pool: Array = data.events.filter(func(e): return (e.lands[0] == "any" or here in e.lands or "city" in e.lands and data.cities[near].at.distance_to(s.pos) < 45.0 or e.lands[0].begins_with("in:") and data.cities[near].realm in e.lands[0].substr(3).split("+") or e.lands[0].begins_with("tag:") and has_past(e.lands[0].substr(4)) or e.lands[0].begins_with("own:") and Estate.owns(self, e.lands[0].substr(4))) and not (e.id == "hearts" and has_past("hearts")) and s.day - s.seen.get(e.id, -999.0) > 90)
 		if not pool.is_empty():
 			var e: Dictionary = pool[rng.randi() % pool.size()]
 			var mine := pool.filter(func(x): return x.lands[0].begins_with("tag:"))
@@ -1030,6 +1039,7 @@ func _eat() -> void:
 
 func _heal() -> void:
 	var rate: float = 0.10 + best("heal") * 0.022
+	rate *= 1.0 + minf(0.5, s.get("mend", 0.0) * 0.02)      # healers' houses and hospitals
 	rate *= 2.0 if good("outside") else (0.7 if bitter("outside") else 1.0)
 	for t in s.troops:
 		if t.hurt > 0:
@@ -1041,20 +1051,21 @@ func _heal() -> void:
 
 
 func _pay_day() -> void:
-	var due := wages()
-	var earned := 0
-	for v in s.fiefs:
-		var pay := 34 + int(s.villages[v].rel / 2.0)
-		if s.day - s.villages[v].burnt < 60:
-			pay = 0
-		pay = roundi(pay * (1.17 if good("kayasths") else (0.83 if bitter("kayasths") else 1.0)))
-		earned += pay
 	if s.own != "":
 		Reign.week(self)
-		if s.own != "":
-			earned += Reign.income(self)
-	elif s.serve != "":
-		earned += 40 + men() * 2 if s.rank == 1 else 60
+	var due := 0
+	var earned := 0
+	var lines := Estate.weekly(self)
+	for l in lines:
+		if l[1] < 0: due -= l[1]
+		else: earned += l[1]
+	for k in s.till:
+		lines.append([k, int(s.till[k])])      # it's in your purse already
+	s.till = {}
+	s.ledger = lines
+	for v in s.villages:
+		if Estate.has(s.villages[v], "granary") and Estate.village_yours(self, v) and not Estate.burnt(self, v):
+			s.villages[v].kept = mini(6, s.villages[v].get("kept", 0) + 2)
 	s.money += earned - due
 	if s.money < 0:
 		s.money = 0
@@ -1075,9 +1086,9 @@ func _markets() -> void:
 			m[g] = clampf(lerpf(m[g], base_mult(c, g), 0.035) * rng.randf_range(0.975, 1.026), 0.35, 3.2)
 		var st: Dictionary = s.cities[id]
 		if st.garrison < st.full and st.siege <= 0.0 and rng.randf() < 0.6:
-			st.garrison += 1 + st.full / 90
+			st.garrison = mini(st.full, st.garrison + roundi((1 + st.full / 90) * (1.0 + Estate.extra(st, "fill"))))
 		if int(s.day) % 7 == 0:
-			st.hire = rng.randi_range(2, 7)
+			st.hire = rng.randi_range(1, 4) + int(st.wealth / 16.0)
 
 
 # --- Trade -----------------------------------------------------------------
@@ -1216,11 +1227,13 @@ func _clashes() -> void:
 			continue
 		for c in s.parties:
 			if c.kind == "caravan" and c.men > 0 and c.pos.distance_squared_to(b.pos) < 500.0 and rng.randf() < 0.25:
-				if party_power(b) > party_power(c) * rng.randf_range(0.6, 1.3):
-					s.cities[c.goal].mult[c.good] = minf(s.cities[c.goal].mult[c.good] * 1.12, 3.2)
+				if party_power(b) > party_power(c) * rng.randf_range(0.8, 1.4):
+					if c.good != "":
+						s.cities[c.goal].mult[c.good] = minf(s.cities[c.goal].mult[c.good] * 1.12, 3.2)
 					c.men = 0
+					Estate.robbed(self, c)
 				else:
-					b.men = int(b.men * 0.5)
+					b.men = int(b.men * 0.7)
 				break
 		if b.path.is_empty() and rng.randf() < 0.4 and b.men > 0:
 			var to: Vector2 = b.home + Vector2.from_angle(rng.randf() * TAU) * 40.0
@@ -1390,6 +1403,8 @@ func take_city(c: String, by: String) -> void:
 	s.cities[c].realm = by
 	s.cities[c].siege = 0.0
 	s.cities[c].garrison = int(s.cities[c].full * 0.45)
+	s.cities[c].wealth = maxf(8.0, s.cities[c].wealth - 14.0)
+	s.cities[c].work = {}
 	tell("%s has fallen to %s." % [data.cities[c].name, realm_name(by)], true)
 	for v in s.fiefs.duplicate():
 		if data.villages[v].city == c and by != my_realm():
@@ -1793,7 +1808,7 @@ func armoury(id: String) -> Array:
 				continue
 			if d.price >= 60 and d.price > top * r.randf_range(0.5, 1.6):
 				continue
-			out.append([slot, Gear.graded(slot, g, -0.25 + big * 0.5, r)])
+			out.append([slot, Gear.graded(slot, g, -0.25 + big * 0.5 + Estate.extra(s.cities[id], "craft"), r)])
 			if big > 0.6 and r.randf() < 0.22:      # and the good one, from under the counter
 				var better := Gear.graded(slot, g, 1.6, r)
 				if Gear.find(slot, better).rank > 0 and better != out[-1][1]:
@@ -2054,6 +2069,12 @@ func effects(text: String) -> void:
 				effects(Story.find(tag).does)
 				tell("Something new about you: %s. It's on your page, under Your past." % Story.find(tag).title.to_lower(), true)
 			"health": s.body = clampf(s.get("body", 0.0) + float(w[1]), -40, 40)
+			"wealth":      # wealth 5, or wealth delhi 5: a town, a village, or wherever you are
+				var place: String = w[1] if w.size() > 2 else (s.at if s.at != "" else near_city())
+				if place in ["land", "city"]: place = Estate.first(self, place)
+				if place == "": continue
+				var st: Dictionary = s.cities[place] if s.cities.has(place) else s.villages[place]
+				st.wealth = clampf(st.wealth + float(w[-1]), 0, 100)
 			"garrison": s.cities[w[1]].garrison = clampi(s.cities[w[1]].garrison + int(w[2]), 15, 900)
 			"war":
 				if s.realms[w[1]].alive and s.realms[w[2]].alive:
@@ -2113,6 +2134,7 @@ func save(path: String) -> bool:
 
 ## Saves from before a lord or a relative was written don't know them yet.
 func _catch_up() -> void:
+	Estate.catch_up(self)
 	for id in data.lords:
 		if not s.lords.has(id):
 			var l: Dictionary = data.lords[id]

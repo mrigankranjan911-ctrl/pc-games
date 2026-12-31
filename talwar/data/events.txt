@@ -705,3 +705,81 @@
 > Search the nearby tents | He is helping a sick child. The watch is reset and the child is warm. | wait 1, deed peace 1
 > Ring the alarm | The camp wakes; the guard returns with a healer. | morale -2, deed honour 1
 > Leave the post empty | No trouble comes before dawn. The captain will still ask for an account. | deed justice -1
+
+@ e_goat own:van
+: A letter's come from your caravan. The goat that nobody owns has eaten a bill of exchange for sixty rupees. The driver wants to know if he should wait.
+> Wait | He waits. You don't ask what for. The bill's paid, though the banker wore gloves. | money 40, morale 4
+> Sell the goat | It fetches three rupees. The drivers don't write to you for a month. | money 3, morale -2
+> Promote the goat | It gets a bell and a red collar. It's the only one of them who's never lost any money on purpose. | money -2, morale 7, renown 1
+
+@ e_toll own:van
+: A customs man has stopped your bullocks, and found that your cotton's a kind of horse. Horses pay ten times as much.
+> Pay what cotton pays, and wait | It takes four days and a poem in praise of his handwriting. | money -15, deed trade 1
+> Pay him, not the king | He looks at the cotton again. It's cotton. He's never seen better. | money -45, deed honour -1
+> Bring him to the governor | The governor's very shocked. It's his cousin. But the road's clear all season. | money -20, deed justice 2, samaj banjaras 5
+
+@ e_short own:van
+: Your clerk's accounts are perfect. It worries you, because nobody's are. You find that he's been skimming two rupees a week for his mother's eyes.
+> Pay for the eyes | She can see. She comes to look at you. She's not impressed, but he never takes another rupee. | money -60, deed honour 2, samaj kayasths 4
+> Take it out of his wages | He says that's fair, and draws a very small line under it. | money 20, deed justice 1
+> Look the other way | You've known kings with worse clerks. | deed trade 1
+
+@ e_banjara own:van
+: The Banjaras want your road for their salt. They're two thousand bullocks. You're ten. They've come to ask, which is more than they need to do.
+> Travel together | It's slow and loud, and there isn't a bandit alive who'd try it. | samaj banjaras 8, money 40
+> Sell them the road for a season | They pay in salt, and in a song about how you drove a hard bargain. | money 90, samaj banjaras -2
+> Tell them to find their own | They do. It's yours, a day later, in the dust they've left. | samaj banjaras -8, money -20
+
+@ e_canal own:land
+: Two brothers in your village have stopped speaking, over which side of the ditch the water belongs to. They're standing on both sides of it, holding hoes.
+> Dig a second ditch | It costs a good deal less than a funeral. | money -50, wealth land 5, deed justice 2
+> Let the old women decide | They decide in an hour. Neither brother likes it, so it must be right. | wealth land 3, morale 3
+> Fine them both | They're united at last. Against you. | money 30, wealth land -3
+
+@ e_seed own:land
+: The seed grain's gone from your village's store. It was eaten. Everybody knows, and nobody will say it, because of whose children they were.
+> Buy them new seed | Nobody thanks you. Then in the evening there's a pot of something outside your tent, still hot. | money -70, wealth land 8, deed justice 2
+> Lend it, and be paid back at harvest | They pay to the last handful. They count it out in front of you, twice. | money -10, wealth land 3, deed trade 1
+> It's their lookout | It is. It'll be yours, too, when the rent's due. | wealth land -10, deed cruelty 1
+
+@ e_indigo own:land
+: A Dutchman with a sunburnt neck wants your village to grow nothing but indigo. He's got a paper. He's got a great many papers.
+> A third of the land, no more | He says it's impossible, and signs. | money 80, wealth land 5, deed trade 2
+> All of it | It's a fine blue year. Then somebody asks what they're going to eat. | money 220, wealth land -9
+> Show him the road | He asks if you'd like to buy the paper. | samaj jats 4
+
+@ e_strike own:shop
+: Your weavers have stopped. Their looms are upside down in the lane, and they're playing cards on them.
+> Ask what they want | An extra anna, and a roof that isn't a rumour. | money -55, samaj artisans 6, deed justice 1
+> Pay the anna, forget the roof | They go back. It rains on Thursday. | money -25, samaj artisans 1
+> Hire others | There aren't any others. They're all cousins. | money -80, samaj artisans -7
+
+@ e_copy own:shop
+: Somebody's selling cloth with your workshop's mark on it. It's very good. It's better than yours.
+> Hire whoever made it | She's seventy, and she wants a chair by the window. By spring, yours is the best in the city. | money -40, wealth 2, samaj artisans 5, deed trade 2
+> Take it to the kotwal | He burns the cloth. You keep a piece back, to see how it was done. | money 30, deed justice 1
+> Change your mark | They change theirs too. You begin to feel flattered. | money -15
+
+@ e_fire own:shop
+: There's smoke over the dyers' lane. It's your roof, and next to it, everybody else's.
+> Save the neighbours' first | Yours burns to the walls. On Friday, forty people turn up with mud and poles, and don't mention money. | money -90, renown 5, samaj artisans 10
+> Save your own | You save it. It stands there by itself, looking pleased. | samaj artisans -8, money -10
+> Everybody makes a line to the river | It takes all night, and every roof loses something. | money -40, morale 4, samaj artisans 4
+
+@ e_bank own:debt
+: The moneylender's come in person. He's brought his own cushion. He asks after your health with a great deal of feeling.
+> Pay him a little on account | He finds that you look better already. | money -60, samaj khatris 4
+> Give him dinner and no money | He eats well, and he writes that down as well. | samaj khatris -2, food -4
+> Tell him kings die in debt | He agrees. It's why he's come to see how you are. | morale 4, samaj khatris -4
+
+@ e_scales own:city
+: The grain merchants in your bazaar have two sets of weights. One's for buying. An old woman has brought you both, tied up in her shawl.
+> Set up one stone, in the square, for everybody | They grumble, and trade doubles, because people have started coming back. | standing 4, wealth city 5, samaj khatris -4, deed justice 3
+> Fine them, quietly | It's paid by evening. By the morning there are three sets. | money 250, standing -2
+> Give her the weights to keep | Nobody in the market's ever been so polite to an old woman. | standing 3, renown 3
+
+@ e_flood_trade own:city
+: Refugees have come in from up the river: weavers, mostly, with their looms on their backs and nothing else on them at all.
+> Give them land by the wall, and no tax for three years | In a year there's a new quarter, and you can hear it from the palace. | money -300, wealth city 8, standing 3, samaj artisans 8
+> Let them in, at the usual tax | Half go on to the next city, and are weaving there by the new moon. | wealth city 3
+> Shut the gate | It's a quiet night. You'd thought it would be louder. | standing -6, deed cruelty 2

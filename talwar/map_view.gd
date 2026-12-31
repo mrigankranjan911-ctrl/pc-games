@@ -212,11 +212,13 @@ func _paint() -> void:
 		over.draw_line(f, f + Vector2(0, -24), Color("3a2412"), 3.0, true)
 		over.draw_colored_polygon(PackedVector2Array([f + Vector2(0, -25), f + Vector2(20, -19), f + Vector2(0, -12)]), Kit.GOLD)
 	for p in w.s.parties:
-		if not seen(p):
+		if not seen(p) and not p.has("van"):      # your own men write to you
 			continue
 		var at := scr(p.pos)
 		var c: Color = Color(0.25, 0.22, 0.2) if p.kind == "bandits" else w.realm_colour(p.realm)
-		_rider(at, 1.0, c.lightened(0.1), {bandits = Color(0.35, 0.18, 0.14), caravan = Color(0.86, 0.78, 0.6)}.get(p.kind, c.darkened(0.2)), not p.path.is_empty())
+		_rider(at, 1.0, c.lightened(0.1), {bandits = Color(0.35, 0.18, 0.14), caravan = Color("ffcf3f") if p.has("van") else Color(0.86, 0.78, 0.6)}.get(p.kind, c.darkened(0.2)), not p.path.is_empty())
+		if p.has("van"):
+			over.draw_arc(at + Vector2(0, 5), 9, 0, TAU, 20, Color(Kit.GOLD, 0.9), 1.6, true)
 		var foe: bool = p.kind == "bandits" or w.hostile(p.realm)
 		if zoom > 1.2 or hover.get("band", -1) == p.id:
 			_text(at + Vector2(0, -20), ("%s, %d" % [p.name, p.men]) if hover.get("band", -1) == p.id else str(p.men), 12, Kit.ROSE if foe else Kit.CREAM, Kit.body)

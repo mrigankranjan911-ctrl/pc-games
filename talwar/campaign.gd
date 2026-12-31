@@ -77,16 +77,16 @@ func _build_top() -> void:
 	bar.offset_top = 6
 	bar.add_child(top)
 	add_child(bar)
-	top.add_theme_constant_override("separation", 8)
+	top.add_theme_constant_override("separation", 6)
 	for k in [["date", "play"], ["money", "gold"], ["men", "men"], ["food", "health"], ["renown", "iqbal"], ["morale", "people"]]:
 		top.add_child(Kit.icon(k[1], 17))
 		var l := Kit.label("", 14, Kit.CREAM, Kit.semi)
 		stat_labels[k[0]] = l
 		top.add_child(l)
 	top.add_child(Kit.gap())
-	for b in [["You", _you], ["Warband", _warband], ["Kingdoms", _kingdoms], ["Hearts", _hearts], ["Journal", _journal], ["Camp", _camp], ["Menu", func(): app.pause_campaign()]]:
+	for b in [["You", _you], ["Warband", _warband], ["Estate", _estate], ["Realms", _kingdoms], ["Hearts", _hearts], ["Journal", _journal], ["Camp", _camp], ["Menu", func(): app.pause_campaign()]]:
 		var bt := Kit.button(b[0], b[1])
-		bt.add_theme_font_size_override("font_size", 14)
+		bt.add_theme_font_size_override("font_size", 13)
 		top.add_child(bt)
 
 
@@ -95,7 +95,7 @@ func refresh() -> void:
 	stat_labels.money.text = "%d rupees" % w.s.money
 	stat_labels.men.text = "%d of %d" % [w.men(), w.max_men()] + (" (%d hurt)" % (w.men() - w.fit_men()) if w.fit_men() < w.men() else "")
 	var fd := w.food_days()
-	stat_labels.food.text = "%d days' food" % int(fd)
+	stat_labels.food.text = "%d days" % int(fd)
 	stat_labels.food.add_theme_color_override("font_color", Kit.ROSE if fd < 4 else Kit.CREAM)
 	stat_labels.renown.text = "%d renown" % int(w.s.renown)
 	stat_labels.morale.text = "spirits %d" % int(w.s.morale)
@@ -495,6 +495,7 @@ func _city_menu(id: String) -> void:
 		_act(box, "Walk the streets", _walk_in.bind(id), "Go in on foot. Everything below is also somewhere in the city")
 	var h := _flow(box)
 	_act(h, "Market", _market.bind(id))
+	_act(h, "Business", EstatePages.business.bind(self, id, _city_home.bind(id)), "Workshops, caravans of your own, loans, and improving the city if it's yours")
 	_act(h, "Armourers, tailors, jewellers and horse dealers", _armoury.bind(id, "weapon"), "Weapons, armour, court clothes, jewels and horses")
 	_act(h, "Hire soldiers", _hire.bind(id))
 	for l in Legends.here(w, id):
@@ -1043,6 +1044,7 @@ func village_menu(id: String) -> void:
 		return
 	if street == null:
 		_act(box, "Walk into the village", _walk_in.bind(id))
+	EstatePages.village_buttons(self, box, id)
 	if st.trouble != "none":
 		_note(box, World.TROUBLE[st.trouble], Kit.ROSE)
 		_act(box, "Help them", _trouble.bind(id))
@@ -1215,12 +1217,15 @@ func meet(pid: int) -> void:
 	var text := ""
 	match p.kind:
 		"bandits": text = "\"Your money, your bullocks and that nice coat. We'll leave you the boots.\""
-		"caravan": text = "The guards have closed up round the bullocks. A fat man on a thin horse is smiling at you very hard."
+		"caravan": text = "Your own drivers. Somebody's holding the goat. \"All well, huzoor. Mostly.\"" if p.has("van") else "The guards have closed up round the bullocks. A fat man on a thin horse is smiling at you very hard."
 		"lord": text = "\"You're a long way from anywhere that likes you,\" says %s." % p.name if foe else "%s lifts a hand, and his column stops." % p.name
 	var box := _page(p.name, pic, text)
-	_note(box, "%d men against your %d. %s" % [p.men, w.fit_men(), _odds_text(w.power(), w.party_power(p))])
+	if not p.has("van"):
+		_note(box, "%d men against your %d. %s" % [p.men, w.fit_men(), _odds_text(w.power(), w.party_power(p))])
+	if p.kind == "caravan":
+		EstatePages.on_road(self, box, p)
 	var spec := {why = "party", party = pid, men = p.men, q = p.q}
-	if foe or p.kind == "caravan":
+	if foe or p.kind == "caravan" and not p.has("van"):
 		_act(box, "Lead the attack" if foe else "Rob them", func():
 			fight = spec
 			_battle(w.their_line(w.realm_culture(p.realm) if p.realm != "" else "hindustani", p.men, p.q, p.name if p.lord != "" else ""), "", "Charge!"), "Fight it yourself")
@@ -2112,6 +2117,11 @@ func _kingdoms() -> void:
 	if w.s.own != "":
 		_act(box, "Rule your kingdom", ReignPages.rule.bind(self))
 	_act(box, "Close", _back_home)
+
+
+func _estate() -> void:
+	if app.busy() or not fight.is_empty(): return
+	EstatePages.home(self, _back_home)
 
 
 func _hearts() -> void:

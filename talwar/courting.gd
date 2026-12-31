@@ -154,7 +154,7 @@ static func hopes(w: World) -> Array:
 
 static func where(w: World, id: String) -> String:
 	if w.s.comps.has(id):
-		return "rides with you" if w.s.comps[id].state == "with" else "at the sarai in %s" % World.data.cities[w.s.comps[id].city].name
+		return "rides with you" if w.s.comps[id].state == "with" else "is out with your caravan" if w.s.comps[id].state == "van" else "at the sarai in %s" % World.data.cities[w.s.comps[id].city].name
 	if w.s.kin[id].get("rides", false):
 		return "rides with you"
 	return "at court in %s" % World.data.cities[World.data.lords[World.data.kin[id].house].city].name

@@ -62,7 +62,7 @@ static func income(w: World) -> int:
 		k *= law(w, id).get("income", 1.0)
 	var n := 0.0
 	for c in mine(w):
-		var v: float = 60 + sqrt(float(World.data.cities[c].people)) * 9
+		var v: float = (60 + sqrt(float(World.data.cities[c].people)) * 9) * Estate.city_times(w, c)
 		var g: String = w.s.reign.gov.get(c, "")
 		if g != "" and World.data.comps.has(g):
 			v *= 1.10 + World.data.comps[g].skills.get("trade", 0) * 0.03
@@ -70,7 +70,7 @@ static func income(w: World) -> int:
 			v *= 0.8       # it sticks to somebody's fingers
 		n += v
 	n = n * k * Crowns.custom_income(w) * (0.75 + w.s.reign.standing / 200.0)
-	n += w.s.reign.vassals.size() * 150
+	n += w.s.reign.vassals.size() * 150 + Estate.cities_weekly(w)
 	n -= mine(w).size() * sum(w, "pay") * 2.0
 	return int(n)
 

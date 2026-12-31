@@ -54,6 +54,10 @@ Camp (the button at the top) puts up your tents. Everybody who rides with you is
 
 Hearts (the button at the top) lists everybody you might win: where they are, how they feel, what they like to hear, and what to do next. Answers they'd love carry two hearts. At 8 they'll meet you alone, for a walk, a boat or a ride. Singers in the sarais teach poems, and each person has a kind they love. At 40 you can ask a family for a marriage. At 60 you can stay the night.
 
+Estate (the button at the top) is what you own and owe. You needn't be a lord to start: "Business" in any friendly city sells you a workshop, lends you money, or loads a caravan of your own, which goes back and forth by itself and shows in gold on the map. More guards mean fewer robberies. Any village will let you farm its taxes for a year.
+
+Every village and city has a wealth. Yours grow with what you build there, light rents, trade and peace, and shrink with heavy rents, trouble and war. Rich places pay more, send more men and stock better things.
+
 Companions, lovers and lords all remember what you do. Every one of them can say no.
 
 People have heard about your past too. How your vow stands is under You, Your past."

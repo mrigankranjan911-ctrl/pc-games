@@ -2,7 +2,7 @@
 
 Mount & Blade: Warband, but richer, in the India of March 1658. Asked for by Mrigank on 30 Dec 2026. Free hand on design.
 
-## Where it stands: 1.3.1
+## Where it stands: 1.4.0
 
 All 17 kingdoms, from first steps to their thrones. You can start in any of the 27 cities, and every city and village can be walked in.
 
@@ -43,6 +43,13 @@ All 17 kingdoms, from first steps to their thrones. You can start in any of the 
   - Shields last about two thirds longer. The ring stays blue while the shield is up, open where it doesn't reach, and the log says when a blow came from outside it.
   - `tests/shield_test.gd` holds the button down through real fights. Pace is unchanged (65% against a Soldier).
   - Cheats, asked for by Mrigank: Ctrl+X gives 10,000 rupees, Ctrl+H full health for you and your horse. Listed in Help.
+- 1.4.0: Mrigank after playing 1.3.1 ("the game is magnificent!"). Five points: the player's head, more hairstyles, courtship that can be understood (and dates, poems, nights), names that don't match their community, and the economy as the priority.
+  - Heads: the skull was too deep at the back. Everybody's was reshaped to fit under every hat. 13 hairstyles for men and 12 for women.
+  - Names: about 40 people renamed or moved, and two new communities, the southern Nayaks and the eastern hills. Old saves get them.
+  - Courtship (`courting.gd`, `data/meets.txt`, `data/poems.txt`): each person's tastes come from their likes and traits. Two hearts on an answer they'd love (Settings can hide them). Meetings alone at 8, marriage talks at 40, the night at 60. A player who reads the hearts gets somebody to 60 in about 10 days together; one who answers at random, in 14 to 39.
+  - Economy (`estate.gd` rules, `estate_pages.gd` pages): wealth 0 to 100 in every village and city, moving a fourteenth of the way to its target each week. 8 things to build in villages (120 to 520 rupees), 10 in cities (600 to 6000). Three rents. Taxes farmed for a year without being a lord. 8 kinds of workshop, one in each city, which pay for themselves in 10 weeks or so in the right city, 30 in the wrong one. Your own caravans (700 rupees, about 55 to 75 a week clear). Loans at 2 in 100 a week. A ledger.
+  - Other people's caravans now go back and forth with a load each way, and avoid enemies. Bandits count heads before they attack. Rulers build in rich cities. Goods still cost 2.7 times as much in the dearest city as in the cheapest, after three years.
+  - A village pays about 41 rupees a week as it comes, 188 with everything built. A city pays about 170 at first, 550 with six things built.
 - 0.8.0: asked for by Mrigank, who found beards and hair "still looking painted on" and hands "not gripping any of the weapons". Fingers now close round whatever is held (`grip.gd`), spears are held in both hands, bowstrings and shield cords run to the fist. Hair and beards are strands grown on the skin (`tools/strands.py`); women wear a knot or a long plait. Clothes have quilting, sword belts, buckles, daggers, purses and gold thread, and women have necklaces, earrings, bangles, anklets and a brow jewel. No free Mughal hair, beards or soldiers were found, so all of it is made here. Cost: 50 men are 713 thousand triangles (627 in 0.7.0).
 - 0.9.0: Mrigank's first fights, on a company i5 laptop: too fast and too deadly, hard to tell what a blow did, and lag at 10 v 10.
   - Pace: wind-up 0.34 to 0.46 s, swing 0.36 to 0.42 s, running 4.4 to 4.0 m/s. A blow gives itself away for longer. One man at a time swings at you (two on Veteran and Wild), and after a wound they leave you a breather. You take 45, 60 or 85% of the harm by level. A beginner's stand-in (`tests/pace_test.gd`) lives 13.9 s after his first wound in a duel with a Soldier (8.1 before) and wins 70% (33% before). Settings has Fights: Slower, Normal, Faster.
@@ -98,7 +105,7 @@ Claude owns the code and checks everything. Nyx (ChatGPT) writes people, talk, e
 
 ## Next
 
-Companions, relatives and village stories written one at a time (`nyx/REDO.md`; what's on `nyx/night` so far is still mostly repeated, so it isn't in); children in the streets; muskets and elephants; tournaments; building in villages.
+Nyx's land and love batch (`nyx/ESTATES.md`); what you build showing in the streets; matchlocks and elephants; tournaments; her 110 origins.
 
 ## Still missing in the art
 
