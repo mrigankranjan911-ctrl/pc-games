@@ -41,8 +41,8 @@ teacher|scribe|Persian clerk|A clerk taught you a clean hand, then made you copy
 teacher|horsewoman|Riding aunt|An aunt taught you to ride astride in a field. Her brothers complained; she kept the reins.|sex f|skill scout 1, money 200, wage -25|horsewoman
 teacher|sikh|Traveller's lesson|A Sikh trader taught you to read a bill and asked you to carry one to the next town.|faith S|skill sword 1, money 200, wage -25|sikh
 teacher|company|Company gunner|A foreign gunner taught you to measure powder and never trust a dry-looking sack.|faith X|skill command 1, money 200, wage -25|company
-teacher|river|Boatman's knots|A boatman taught you to tie fast before asking where the current went.|home dhaka|skill trade 1, money 200, wage -25|river
-teacher|court|House tutor|A household tutor taught you letters, but your cousins got the books with the gold edges.|home agra|skill talk 1, money 200, wage -25|court
+teacher|knots|Boatman's knots|A boatman taught you to tie fast before asking where the current went.|home dhaka|skill trade 1, money 200, wage -25|knots
+teacher|housebook|House tutor|A household tutor taught you letters, but your cousins got the books with the gold edges.|home agra|skill talk 1, money 200, wage -25|housebook
 youth|wedding|Wedding quarrel|At seventeen you stopped a wedding fight over a borrowed mare. The bride left before the men agreed.|any|skill talk 1, money 200, wage -25|wedding
 youth|tax|Tax stand|You stood between a collector and a tenant who had already paid. The collector remembered your face.|any|skill charm 1, money 200, wage -25|tax
 youth|matchlock|Powder day|You fired a matchlock at a mango and hit the cook's water jar. The gunner made you pay for the jar.|any|skill scout 1, money 200, wage -25|matchlock
@@ -51,9 +51,9 @@ youth|flight|Night escape|You led a cousin out of a locked house and left your o
 youth|council|Market argument|You talked three shopkeepers into sharing a cart. They still argue over the wheel.|any|skill trade 1, money 200, wage -25|council
 youth|charge|First charge|You rode with a troop at Dharmat's rumour, then turned back to carry a wounded man.|any|skill talk 1, money 200, wage -25|charge
 youth|letter|Wrong letter|You delivered a sealed letter to the wrong gate. Its owner paid you to forget the route.|any|skill charm 1, money 200, wage -25|letter
-youth|horse|Horse sale|You spotted a false brand at the fair and embarrassed a man with better clothes.|samaj herders|skill scout 1, money 200, wage -25|horse
+youth|brand|Horse sale|You spotted a false brand at the fair and embarrassed a man with better clothes.|samaj herders|skill scout 1, money 200, wage -25|brand
 youth|poem|Court verse|You corrected a court poet's rhyme. He praised your ear and took your place at supper.|home delhi|skill sword 1, money 200, wage -25|poem
-youth|ferry|Ferry strike|You refused to row until the owner paid the boat crew their share.|home patna|skill command 1, money 200, wage -25|ferry
+youth|oars|Ferry strike|You refused to row until the owner paid the boat crew their share.|home patna|skill command 1, money 200, wage -25|oars
 youth|temple|Temple dispute|You carried a water pot through a quarrel and got both sides to move for it.|faith H|skill trade 1, money 200, wage -25|temple
 youth|market|Market witness|You testified that a merchant's scale was false. His cousins stopped buying from your family.|samaj khatris|skill talk 1, money 200, wage -25|market
 youth|saddle|Saddle race|You raced a prince's groom and won by taking the safer road.|sex f|skill charm 1, money 200, wage -25|saddle
@@ -68,7 +68,7 @@ loss|hand|Injury|A cart crushed two fingers on your right hand. The healer set t
 loss|name|Name denied|A clerk entered your father's name under another household. The correction was never made.|any|skill charm 1, money 200, wage -25|name
 loss|landloss|Land taken|A boundary stone moved after a flood. The new owner had armed cousins.|any|skill scout 1, money 200, wage -25|landloss
 loss|faithloss|Shrine broken|A local officer broke the small shrine beside your lane during a tax quarrel.|faith H|skill sword 1, money 200, wage -25|faithloss
-loss|flight|Brother fled|Your brother left with a caravan after a fight over debt. No letter has reached you.|sex f|skill command 1, money 200, wage -25|flight
+loss|exile|Brother fled|Your brother left with a caravan after a fight over debt. No letter has reached you.|sex f|skill command 1, money 200, wage -25|exile
 loss|job|Post lost|A new court favourite took the post your teacher promised you.|home agra|skill trade 1, money 200, wage -25|job
 loss|boat|Boat sunk|A storm took the family boat and the year's nets. The lender kept the anchor.|home dhaka|skill talk 1, money 200, wage -25|boat
 road|debtroad|Debt road|You left after a lender came for the roof beams. You took a blanket, a chipped cup and the account copy.|any|skill scout 1, money 200, wage -25|debtroad
@@ -101,11 +101,11 @@ vow|justice|Justice vow|You swore no one in your company would take a village's 
 vow|homeward|Home vow|You swore to return with enough money to repair the roof. Your mother marked the date on the door.|any|skill trade 1, money 200, wage -25|homeward
 vow|revenge|Revenge vow|You swore to find the officer who took your sister's land. You remember his ring.|any|skill talk 1, money 200, wage -25|revenge
 vow|peace|Peace vow|You swore to stop a feud before it buried another child. Both houses know the promise.|any|skill charm 1, money 200, wage -25|peace
-vow|letter|Letter vow|You swore to deliver one sealed letter unopened. It has survived two monsoons.|any|skill scout 1, money 200, wage -25|letter
+vow|seal|Letter vow|You swore to deliver one sealed letter unopened. It has survived two monsoons.|any|skill scout 1, money 200, wage -25|seal
 vow|wage|Wage vow|You swore to pay your riders before buying yourself a new coat.|any|skill sword 1, money 200, wage -25|wage
-vow|horse|Horse vow|You swore never to sell a horse you had named. The stable has become crowded.|any|skill command 1, money 200, wage -25|horse
+vow|namedhorse|Horse vow|You swore never to sell a horse you had named. The stable has become crowded.|any|skill command 1, money 200, wage -25|namedhorse
 vow|teacher|Teacher vow|You swore to teach one poor child to read. Your old teacher keeps asking when.|any|skill trade 1, money 200, wage -25|teacher
 vow|widow|Widow vow|You swore to return a widow's field after the boundary dispute. The new owner has cousins.|sex f|skill talk 1, money 200, wage -25|widow
 vow|grain|Grain vow|You swore to keep seed grain out of the army stores. The cooks know your rule.|samaj jats|skill charm 1, money 200, wage -25|grain
-vow|temple|Shrine vow|You swore to rebuild a roadside shrine your troop damaged. The mason's bill is still open.|faith H|skill scout 1, money 200, wage -25|temple
+vow|shrine|Shrine vow|You swore to rebuild a roadside shrine your troop damaged. The mason's bill is still open.|faith H|skill scout 1, money 200, wage -25|shrine
 vow|sailor|Sea vow|You swore to bring your shipmates home, even the one who sold your share.|faith X|skill sword 1, money 200, wage -25|sailor
