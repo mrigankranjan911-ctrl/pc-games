@@ -33,6 +33,7 @@ def shapes(sex):
         brow=p('forehead/forehead-nubian-decr', 'forehead/forehead-nubian-incr', .9) + p('eyebrows/eyebrows-trans-down', 'eyebrows/eyebrows-trans-up', .9), ears=p('ears/%s-ear-scale-incr', 'ears/%s-ear-scale-decr', .9) + p('ears/%s-ear-wing-incr', 'ears/%s-ear-wing-decr', .7))
     return base + mid, S
 IRIS = math.radians(29)
+SKULL = target('head/head-back-scale-depth-decr') * .62      # the base person's skull runs far back; hats and turbans need a rounder one
 def blur(a, r):
     n = int(3 * r) + 1; k = np.exp(-.5 * (np.arange(-n, n + 1) / r) ** 2); k /= k.sum()
     for ax in (0, 1): a = sum(np.roll(a, i - n, ax) * w for i, w in enumerate(k))
@@ -54,7 +55,7 @@ class Sheet:
         print(sex, 'faces', len(s.F), 'map', [(r[0].round(3), r[1].round(3), round(r[2], 2)) for r in s.rect]); s.marks()
     def points(s, b):
         """The head on the shared neck: every face starts from the same joint and is nearly the same height."""
-        P = V + b; j, j0 = joint(P, 'head'), joint(s.frame, 'head'); hi = lambda q: q[:13380, 1].max(); k = np.clip((hi(s.frame) - j0[1]) / (hi(P) - j[1]), .85, 1.15); return s.frame + (j0 + (P - j) * k - s.frame) * s.up
+        P = V + b + SKULL; j, j0 = joint(P, 'head'), joint(s.frame, 'head'); hi = lambda q: q[:13380, 1].max(); k = np.clip((hi(s.frame) - j0[1]) / (hi(P) - j[1]), .85, 1.15); return s.frame + (j0 + (P - j) * k - s.frame) * s.up
     def marks(s):
         fem = s.k == 'f'; P = s.points(s.b0); EH = np.unique(np.concatenate([np.array(f) for f in F['helper-l-eye']])); ec = P[EH].mean(0); s.EH = EH
         lips = size('mouth/mouth-upperlip-volume-incr', 'mouth/mouth-lowerlip-volume-incr'); lips = np.clip(lips / lips.max() * 1.7 - .25, 0, 1); s.lips = lips
@@ -92,9 +93,12 @@ class Sheet:
         if getattr(s, 'grown', None): return s.grown
         rng = np.random.default_rng(5); skin = strands.Skin(s.P0, s.faces); fem = s.k == 'f'; sc = lambda p: s.paint(p, np.zeros(len(p)), np.full(len(p), .5))[:, 6]
         body = strands.Skin(s.P0, [f for f in F['body'] if abs(s.P0[f][:, 0]).max() < (1.5 if fem else 2.4) and s.P0[f][:, 1].max() < s.eye[1] - .9])
-        if fem: G = dict(Hair=strands.tied(skin, sc, s.eye, rng), HairLong=strands.plait(skin, body, sc, s.eye, rng), HairLoose=strands.loose(skin, body, sc, s.eye, rng, 4.3), HairTwo=strands.plaits(skin, body, sc, s.eye, rng), HairShort=strands.crop(skin, sc, s.eye, rng), Gajra=jasmine(s.eye))
+        if fem: G = dict(Hair=strands.tied(skin, sc, s.eye, rng), HairLong=strands.plait(skin, body, sc, s.eye, rng), HairLoose=strands.loose(skin, body, sc, s.eye, rng, 4.3), HairTwo=strands.plaits(skin, body, sc, s.eye, rng), HairShort=strands.crop(skin, sc, s.eye, rng), Gajra=jasmine(s.eye),
+            HairHigh=strands.tied(skin, sc, s.eye, rng, strands.top(skin, s.eye), (.33, .33, .30), (0, .13, -.12)), HairCrown=strands.crown(skin, sc, s.eye, rng), HairSide=strands.side(skin, body, sc, s.eye, rng), HairWave=strands.loose(skin, body, sc, s.eye, rng, 3.7, 430, 14, wave=.85, flat=.6),
+            HairBun=strands.ball(np.array([0, s.eye[1] + .72, -.42]), (.25, .22, .17), (0, 0, -.05), rng, 70), GajraLow=strung(strands.hang(body, np.array([0, s.eye[1] - .28, -.40]))))
         else: G = dict(Hair=strands.crop(skin, sc, s.eye, rng), HairShort=strands.short(skin, sc, s.eye, rng), HairLoose=strands.loose(skin, body, sc, s.eye, rng, 2.5, 400, 9), HairCurl=strands.curls(skin, sc, s.eye, rng), HairLock=strands.lock(skin, sc, s.eye, rng),
-            HairTop=strands.tied(skin, sc, s.eye, rng, np.array([0, s.eye[1] + 1.28, -.22]), (.25, .27, .25), (0, .10, 0), 480), Nape=strands.nape(skin, sc, s.eye, rng), NapeLong=strands.under(skin, body, sc, s.eye, rng), **strands.beards(skin, s.paint, s.eye, s.mouth, s.chin, rng))
+            HairSwept=strands.crop(skin, sc, s.eye, rng, 600, .42, .95), HairTail=strands.tail(skin, body, sc, s.eye, rng), HairWave=strands.loose(skin, body, sc, s.eye, rng, 2.5, 400, 11, wave=.85, flat=.6), HairMat=strands.matted(skin, body, sc, s.eye, rng), NapeZulf=strands.zulf(skin, s.eye, rng), HairBun=strands.ball(np.array([0, s.eye[1] + .78, -.42]), (.23, .21, .17), (0, 0, -.05), rng, 70),
+            HairTop=strands.tied(skin, sc, s.eye, rng, strands.top(skin, s.eye, -.50), (.24, .24, .23), (0, .13, -.08), 480), Nape=strands.nape(skin, sc, s.eye, rng), NapeLong=strands.under(skin, body, sc, s.eye, rng), **strands.beards(skin, s.paint, s.eye, s.mouth, s.chin, rng))
         if fem: G.update(jewels(skin, s.P0, s.eye, s.nose))
         for g in G.values(): q, n, h, t, bw = skin.near(g.pop('at', g['p'])); g['tie'] = (t, bw, g['p'] - (s.P0[t] * bw[..., None]).sum(1))
         s.crown = s.fit.of_head(s.P0)[np.unique(np.concatenate([np.array(f) for f in s.faces]))][:, 2].max(); s.grown = G; return G
@@ -153,11 +157,18 @@ def jewels(skin, P, eye, nose):
     a, b = q[0], n[0]; J += [(a + b * .03, (.062, .062, .022), GOLD, a), (a + b * .05, (.034, .036, .018), RUBY, a), (a + b * .03 + [0, -.085, 0], (.018, .024, .018), PEARL, a)]
     return dict(Jewel=beads(I), Tikka=beads(J))
 
-def jasmine(eye):
+def jasmine(eye, c=None, k=1.):
     """A string of flowers round the knot."""
-    c = np.array([0, eye[1] + .12, -.60]); rng = np.random.default_rng(4); I = []
-    for ring, z, m in ((.40, -.02, 30), (.35, -.12, 26)):
+    c = np.array([0, eye[1] + .12, -.46]) if c is None else c; rng = np.random.default_rng(4); I = []
+    for ring, z, m in ((.40 * k, -.02, int(30 * k ** .7)), (.35 * k, -.12, int(26 * k ** .7))):
         for a in np.linspace(0, 2 * math.pi, m, endpoint=False): p = c + [math.cos(a) * ring * 1.04, math.sin(a) * ring * .97, z + rng.normal() * .015]; I.append((p, (.040, .040, .046), (.95, .93, .84) if rng.random() < .85 else (.62, .70, .40), c))
+    return dict(beads(I))
+
+def strung(P):
+    """Jasmine wound down the first hand's breadth of a plait, in two turns."""
+    rng = np.random.default_rng(4); I = []
+    for i in range(150):
+        t = i / 150; p = P[4 + int(t * 30)]; a = t * 2 * math.pi * 4.5; r = .165 - .02 * t; I.append((p + [math.cos(a) * r, .02 * math.sin(a * 3), math.sin(a) * r], (.034, .034, .034), (.95, .93, .84) if rng.random() < .88 else (.62, .70, .40), p))
     return dict(beads(I))
 
 def pictures():
@@ -248,7 +259,7 @@ def person(s, name, b, own=False):
         if not own and nm not in WEARS(name): continue
         t, bw, off = g['tie']; near_ = [k for k, d in S.items() if np.abs((d[t] * bw[..., None]).sum(1)).max() > .02]
         pts = lambda q, t=t, bw=bw, off=off: (q[t] * bw[..., None]).sum(1) + off; co = fit.of_head(pts(P))
-        cards(nm, co, g, plait(co, s.crown) if nm in ('HairLong', 'HairLoose', 'HairTwo', 'NapeLong') else head(len(co)), {k: fit.of_head(pts(P + S[k])) for k in near_})
+        cards(nm, co, g, plait(co, s.crown) if nm in ('HairLong', 'HairLoose', 'HairTwo', 'NapeLong', 'HairWave', 'HairTail', 'HairMat', 'HairSide', 'NapeZulf', 'GajraLow') else head(len(co)), {k: fit.of_head(pts(P + S[k])) for k in near_})
     bpy.ops.object.select_all(action='SELECT'); bpy.ops.export_scene.gltf(filepath=f'{OUT}/{name}.glb', export_format='GLB', export_animations=False, export_yup=True, export_vertex_color='ACTIVE', export_all_vertex_colors=False, export_morph=True, export_morph_normal=True); tidy(f'{OUT}/{name}.glb')
     q = fit.of_head(P)[use]; print(name, {o.name: len(o.data.polygons) for o in made}, 'top', q[np.argmax(q[:, 2])].round(4), 'half width', q[:, 0].max().round(3), 'back', q[:, 1].max().round(3), 'brow', fit.of_head(P[[s.EH[0]]]).round(3))
 def plait(co, top):

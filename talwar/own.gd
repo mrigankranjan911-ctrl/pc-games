@@ -13,8 +13,8 @@ const BEARDS := [["Clean", 0, 0, 0, 0, 0, 0], ["Stubble", 0, 0, 0, 0, 1, 0], ["M
 const PIECES := [[], [], ["BeardLip"], ["BeardLip", "BeardCurl"], ["BeardLip", "BeardChin"], ["BeardLip", "BeardShort"], ["BeardLip", "BeardFull"], ["BeardLip", "BeardCurl", "BeardLong"]]
 ## How the hair's worn, and the pieces of it. A veil goes over a knot; a turban covers all but what hangs at the neck.
 const LOCKS := {
-	m = [["Combed back", ["Hair"]], ["Cropped", ["HairShort"]], ["To the shoulders", ["HairLoose"]], ["Topknot", ["HairTop"]], ["Curls", ["HairCurl"]], ["Shaved, one lock", ["HairLock"]], ["Shaved", []]],
-	f = [["In a knot", ["Hair"]], ["In a plait", ["HairLong"]], ["Loose", ["HairLoose"]], ["Knot and jasmine", ["Hair", "Gajra"]], ["Two plaits", ["HairTwo"]], ["Cut short", ["HairShort"]]]}
+	m = [["Combed back", ["Hair"]], ["Cropped", ["HairShort"]], ["To the shoulders", ["HairLoose"]], ["Topknot", ["HairTop"]], ["Curls", ["HairCurl"]], ["Shaved, one lock", ["HairLock"]], ["Shaved", []], ["Swept aside", ["HairSwept"]], ["Side locks", ["HairShort", "NapeZulf"]], ["Tied at the neck", ["HairTail"]], ["Half tied up", ["HairLoose", "HairBun"]], ["Long waves", ["HairWave"]], ["Matted locks", ["HairMat"]]],
+	f = [["In a knot", ["Hair"]], ["In a plait", ["HairLong"]], ["Loose", ["HairLoose"]], ["Knot and jasmine", ["Hair", "Gajra"]], ["Two plaits", ["HairTwo"]], ["Cut short", ["HairShort"]], ["High knot", ["HairHigh"]], ["Crown plait", ["HairCrown"]], ["Plait over the shoulder", ["HairSide"]], ["Loose waves", ["HairWave"]], ["Half tied up", ["HairLoose", "HairBun"]], ["Plait and jasmine", ["HairLong", "GajraLow"]]]}
 const MARKS := [["scar", "Scar"], ["tilak", "Tilak"], ["bindi", "Bindi"], ["kajal", "Kajal"], ["mole", "Mole"], ["tikka", "Brow jewel"]]
 const SHAPES := [
 	["Face", [["long", "Round to long"], ["full", "Thin to full"], ["jaw", "Jaw"], ["bones", "Cheekbones"], ["hollow", "Hollow cheeks"], ["chin", "Chin"], ["chinlong", "Chin length"], ["ears", "Ears"]]],
@@ -39,7 +39,7 @@ static func roll(sex: String, samaj: String, rng: RandomNumberGenerator) -> Dict
 	shape.east = snappedf(clampf(f[1] + rng.randfn() * 0.08, 0, 1), 0.05)
 	shape.south = snappedf(clampf(f[2] + rng.randfn() * 0.12, 0, 1), 0.05)
 	shape.age = snappedf(rng.randf() * 0.15, 0.05)
-	return {sex = sex, tone = rng.randi_range(f[3], f[4]), hair = 0 if samaj != "firangis" else rng.randi_range(1, 3), eye = rng.randi_range(0, 1) if rng.randf() < 0.85 else 2, beard = 0 if sex == "f" else rng.randi_range(1, 7), locks = rng.randi() % (6 if sex == "f" else 5), mark = ["kajal"] if sex == "f" else [], shape = shape}
+	return {sex = sex, tone = rng.randi_range(f[3], f[4]), hair = 0 if samaj != "firangis" else rng.randi_range(1, 3), eye = rng.randi_range(0, 1) if rng.randf() < 0.85 else 2, beard = 0 if sex == "f" else rng.randi_range(1, 7), locks = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11][rng.randi() % 12] if sex == "f" else [0, 1, 2, 3, 4, 7, 8, 9, 10, 11][rng.randi() % 10], mark = ["kajal"] if sex == "f" else [], shape = shape}
 
 
 static func hands(own: Dictionary) -> Color:
@@ -67,11 +67,13 @@ static func dress(parts: Dictionary, own: Dictionary, hat := "") -> void:
 	var how := clampi(int(own.get("locks", 0)), 0, LOCKS[own.sex].size() - 1)
 	var worn: Array = LOCKS[own.sex][how][1]
 	if hat != "" and not lady:
-		worn = {0: ["Nape"], 1: ["Nape"], 2: ["NapeLong"], 3: ["Nape"], 4: ["Nape"]}.get(how, []) if hat != "helmet" or how == 2 else []
-	elif hat != "" and how in ([1, 2, 4, 5] if hat == "veil" else [2, 5]):
+		worn = [[], [], ["NapeLong"], [], [], [], [], [], ["NapeZulf"], ["NapeLong"], ["NapeLong"], ["NapeLong"], ["NapeLong"]][how]
+		if not hat in ["helmet", "padcap", "coif", "plumed"] and how not in [5, 6] and not "NapeLong" in worn:
+			worn = worn + ["Nape"]
+	elif hat != "" and how in ([1, 2, 4, 5, 6, 7, 8, 9, 10, 11] if hat == "veil" else [2, 5, 6, 7, 9, 10]):
 		worn = ["Hair"]
 	for id: String in parts:
-		if id.begins_with("Hair") or id.begins_with("Nape") or id == "Gajra":
+		if id.begins_with("Hair") or id.begins_with("Nape") or id.begins_with("Gajra"):
 			parts[id].visible = id in worn
 	if parts.has("Tikka"):
 		parts.Tikka.visible = "tikka" in own.get("mark", [])
@@ -80,7 +82,7 @@ static func dress(parts: Dictionary, own: Dictionary, hat := "") -> void:
 static func material(id: String, own: Dictionary, b: Array, lady: bool, hat: String) -> ShaderMaterial:
 	var tone: Color = own.skin if own.has("skin") else TONES[int(own.tone)]
 	var age := float(own.get("shape", {}).get("age", own.get("age", 0.0)))
-	var key := "%s%s%s%s%s%s%s%.2f%s" % [id, own.sex, tone.to_html(false), own.hair, own.eye, own.get("beard", 0), own.get("mark", []), age, "s" if not lady and int(own.get("locks", 0)) >= 5 else ""]
+	var key := "%s%s%s%s%s%s%s%.2f%s" % [id, own.sex, tone.to_html(false), own.hair, own.eye, own.get("beard", 0), own.get("mark", []), age, "s" if not lady and int(own.get("locks", 0)) in [5, 6] else ""]
 	if mats.has(key):
 		return mats[key]
 	if mats.size() > 400:
@@ -92,7 +94,7 @@ static func material(id: String, own: Dictionary, b: Array, lady: bool, hat: Str
 			shaders[k] = s
 	var strands := id.begins_with("Hair") or id.begins_with("Beard") or id.begins_with("Nape")
 	var m := ShaderMaterial.new()
-	m.shader = shaders["Hair" if strands else ("Jewel" if id in ["Tikka", "Gajra"] else id)]
+	m.shader = shaders["Hair" if strands else ("Jewel" if id == "Tikka" or id.begins_with("Gajra") else id)]
 	mats[key] = m
 	var tex := func(k: String, file: String):
 		if ResourceLoader.exists("res://assets/people/" + file):
@@ -105,7 +107,7 @@ static func material(id: String, own: Dictionary, b: Array, lady: bool, hat: Str
 	m.set_shader_parameter("stubble", b[5] if not lady else 0.0)
 	m.set_shader_parameter("reach", b[6])
 	m.set_shader_parameter("old", clampf(age, 0.0, 1.0))
-	m.set_shader_parameter("scalp", 0.30 if not lady and int(own.get("locks", 0)) >= 5 else 1.0)
+	m.set_shader_parameter("scalp", 0.30 if not lady and int(own.get("locks", 0)) in [5, 6] else 1.0)
 	m.set_shader_parameter("lady", 1.0 if lady else 0.0)
 	for k in MARKS:
 		m.set_shader_parameter(k[0], 1.0 if k[0] in own.get("mark", []) else 0.0)

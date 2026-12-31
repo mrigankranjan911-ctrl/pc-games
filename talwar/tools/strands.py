@@ -82,12 +82,12 @@ def nape(skin, scalp, eye, rng, n=260):
     def way(p, t): b = 1 - sm(p[:, 2], .0, .45); return np.stack([np.sign(p[:, 0]) * .06, np.full(len(p), -1.), .05 - .35 * b * t], 1)
     return grow(skin, r, way, L, .12, 4, rng, lift=.25, pull=.2, out=.02 + .03 * rng.random(n), wave=.2, taper=.35)
 
-def crop(skin, scalp, eye, rng, n=560):
+def crop(skin, scalp, eye, rng, n=560, at=-.20, over=.42):
     """A bare-headed man: thick hair combed back off the brow, longer at the neck."""
     r = skin.scatter(scalp, n, rng); top = sm(r[:, 1], eye[1] + .45, eye[1] + .95); back = 1 - sm(r[:, 2], -.1, .5); front = sm(r[:, 2], .7, 1.2) * top; L = (.42 + .55 * top + .18 * back) * (.75 + .4 * rng.random(n))
     def way(p, t):
-        fr = sm(p[:, 2], .45, 1.05); up_ = sm(p[:, 1], eye[1] + .45, eye[1] + .95); rear = 1 - sm(p[:, 2], -.35, .25); side = 1 - up_; part = np.where(p[:, 0] > -.20, 1., -1.) * sm(np.abs(p[:, 0] + .20), 0, .1)
-        return np.stack([part * .42 * up_ * (1 - rear), .55 * fr * side + .1 * fr - 1.15 * rear - .75 * side * (1 - fr), -1. * (1 - .75 * rear) * (.45 + .55 * np.maximum(up_, fr))], 1)
+        fr = sm(p[:, 2], .45, 1.05); up_ = sm(p[:, 1], eye[1] + .45, eye[1] + .95); rear = 1 - sm(p[:, 2], -.35, .25); side = 1 - up_; part = np.where(p[:, 0] > at, 1., -1.) * sm(np.abs(p[:, 0] - at), 0, .1)
+        return np.stack([part * over * up_ * (1 - rear), .55 * fr * side + .1 * fr - 1.15 * rear - .75 * side * (1 - fr), -1. * (1 - 1.2 * rear) * (.45 + .55 * np.maximum(up_, fr))], 1)
     return grow(skin, r, way, L, .20 + .05 * top, 7, rng, lift=.14 + .30 * front, pull=.35, out=.035 + .09 * rng.random(n) * (.4 + .6 * top), wave=.28, taper=.6, root=.3)
 
 def drawn(skin, scalp, eye, rng, knot, n=460):
@@ -97,14 +97,16 @@ def drawn(skin, scalp, eye, rng, knot, n=460):
     return grow(skin, r, way, np.minimum(d * 1.05, 1.5) * (.8 + .25 * rng.random(n)), .19 * (.30 + .70 * sm(soft(scalp, r, .16), .55, 1.)), 8, rng, lift=.10, out=.03 + .05 * rng.random(n), wave=.05, taper=.8, flat=.95, root=.03 + .65 * sm(r[:, 1], eye[1] + .70, eye[1] + .92) * (1 - sm(r[:, 2], .60, .90)))
 def tied(skin, scalp, eye, rng, knot=None, R=(.40, .37, .27), way=(0, 0, -.10), n=460):
     """Wound into a knot: low at the back, unless knot says where."""
-    knot = np.array([0, eye[1] + .12, -.60]) if knot is None else knot; g = [drawn(skin, scalp, eye, rng, knot, n)]
-    # the knot: cards wound round a flattened ball
-    m = 110; a = rng.random(m) * 6.283; z = rng.uniform(-.9, .9, m); R = np.array(R); c = knot + np.array(way); seg = 6; V, UV, C, NN, Fs = [], [], [], [], []; tile = rng.integers(0, TILES, m); sh = rng.random(m); tilt = rng.normal(size=m) * .5
+    knot = np.array([0, eye[1] + .12, -.46]) if knot is None else knot; g = [drawn(skin, scalp, eye, rng, knot, n)]
+    g += [ball(knot, R, way, rng), wisps(skin, scalp, eye, rng)]; return join(*g)
+def ball(knot, R, way, rng, m=110):
+    """A knot: cards wound round a flattened ball."""
+    a = rng.random(m) * 6.283; z = rng.uniform(-.9, .9, m); R = np.array(R); c = knot + np.array(way); seg = 6; V, UV, C, NN, Fs = [], [], [], [], []; tile = rng.integers(0, TILES, m); sh = rng.random(m); tilt = rng.normal(size=m) * .5
     for i in range(seg + 1):
         t = i / seg; th = a + t * 1.9; e = np.clip(z + tilt * (t - .5) * .5, -.96, .96); r_ = np.sqrt(1 - e * e); x = np.stack([np.cos(th) * r_, np.sin(th) * r_, -e], 1); nn = unit(x / R); w = np.stack([-np.cos(th) * e, -np.sin(th) * e, -r_], 1)
         for sd in (0, 1): V.append(c + (x + unit(w) * (sd * 2 - 1) * .17) * R * (1 + .07 * sh[:, None])); UV.append(np.stack([(tile + .02 + .96 * sd) / TILES, np.full(m, 1 - .1 - t * .5)], 1)); C.append(np.stack([.45 + .55 * sm(np.abs(e), 1., .4) * 1. + 0 * e, sh, np.full(m, .5), np.ones(m)], 1)); NN.append(nn)
     for i in range(seg): q = np.arange(m); Fs.append(np.stack([q + 2 * i * m, q + (2 * i + 1) * m, q + (2 * i + 3) * m, q + (2 * i + 2) * m], 1))
-    g.append(dict(p=np.concatenate(V), uv=np.concatenate(UV), c=np.clip(np.concatenate(C), 0, 1), n=np.concatenate(NN), f=np.concatenate(Fs))); g.append(wisps(skin, scalp, eye, rng)); return join(*g)
+    return dict(p=np.concatenate(V), uv=np.concatenate(UV), c=np.clip(np.concatenate(C), 0, 1), n=np.concatenate(NN), f=np.concatenate(Fs))
 def wisps(skin, scalp, eye, rng, n=9):
     """A few loose hairs at the temples."""
     r = skin.scatter(lambda p: scalp(p) * (np.abs(p[:, 0]) > .5) * (p[:, 2] > .45) * (p[:, 1] < eye[1] + .75), n, rng); way = lambda p, t: np.stack([np.sign(p[:, 0]) * (.25 - .3 * t), np.full(len(p), -1.), np.full(len(p), .25 - .5 * t)], 1); G = grow(skin, r, way, .35 + .5 * rng.random(n), .035, 7, rng, lift=.35, out=.05, wave=.5, taper=.4)
@@ -122,16 +124,21 @@ def tube(path, R, rng, sides=7, turns=1., dark=1., inner=False):
 def plaits(skin, body, scalp, eye, rng):
     """Two thinner plaits, one behind each ear."""
     at = lambda r: np.stack([np.where(r[:, 0] >= 0, .52, -.52), np.full(len(r), eye[1] - .30), np.full(len(r), -.22)], 1)
-    return join(drawn(skin, scalp, eye, rng, at, 520), wisps(skin, scalp, eye, rng), *[rope(body, np.array([x, eye[1] - .28, -.24]), rng, 4.0, .72, np.array([x * .4, -.8, -.45])) for x in (.52, -.52)])
+    return join(drawn(skin, scalp, eye, rng, at, 520), wisps(skin, scalp, eye, rng), *[rope(body, None, rng, 4.0, .72, front(body, np.array([x, eye[1] - .30, -.20]), 4.0, np.array([x * .5, -.8, .35]))) for x in (.52, -.52)])
+front = lambda body, knot, L, d: hang(body, knot, L, d, np.array([0, -1., .42]), .20)
 def plait(skin, body, scalp, eye, rng):
     """One long plait down the back, as thick as two fingers and thinner to the end."""
-    knot = np.array([0, eye[1] - .28, -.50]); return join(drawn(skin, scalp, eye, rng, knot, 500), wisps(skin, scalp, eye, rng), rope(body, knot, rng))
-def rope(body, knot, rng, L=5.0, fat=1., d=np.array([0, -.7, -.7])):
-    G = []; n = 90; P = [knot + np.array([0, .18, .06])]
-    for i in range(n):      # it hangs clear of the back
-        d = unit(d * .8 + np.array([0, -1., .10]) * .2); p = P[-1] + d * L / n
-        q, m, h, _, _ = body.near(p[None]); p = q[0] + m[0] * .46 if h[0] < .46 and np.linalg.norm(p - q[0]) < 1. else p; P.append(p)
-    P = np.array(P); K = np.ones(9) / 9; P = np.stack([np.convolve(np.pad(P[:, c], 4, 'edge'), K, 'valid') for c in range(3)], 1); t = np.linspace(0, 1, n + 1); R = fat * (.155 - .085 * t) * (.75 + .25 * sm(t, 0, .06)); ph = np.cumsum(np.concatenate([[0], np.full(n, L / n)]) / (R * 5.2)) * 2 * math.pi * .5
+    knot = np.array([0, eye[1] - .28, -.40]); return join(drawn(skin, scalp, eye, rng, knot, 500), wisps(skin, scalp, eye, rng), rope(body, knot, rng))
+def hang(body, knot, L=5.0, d=np.array([0, -.7, -.7]), down=np.array([0, -1., .10]), gap=.46, n=90):
+    """The line a plait falls along: it slides over the neck and shoulders and hangs clear of the body."""
+    P = [knot + np.array([0, .18, .06])]
+    for i in range(n):
+        d = unit(d * .8 + unit(down) * .2); p = P[-1] + d * L / n; g = .13 + (gap - .13) * sm(i / n, 0, .22); q, m, h, _, _ = body.near(p[None])
+        if h[0] < g and np.linalg.norm(p - q[0]) < 1.: d = unit(d - m[0] * min(0, d @ m[0]) + m[0] * .05); s_ = P[-1] + d * L / n; q, m, h, _, _ = body.near(s_[None]); p = s_ + m[0] * min(max(g - h[0], 0), .04)
+        P.append(p)
+    P = np.array(P); K = np.ones(9) / 9; return np.stack([np.convolve(np.pad(P[:, c], 4, 'edge'), K, 'valid') for c in range(3)], 1)
+def rope(body, knot, rng, L=5.0, fat=1., path=None):
+    G = []; P = hang(body, knot, L) if path is None else path; n = len(P) - 1; t = np.linspace(0, 1, n + 1); R = fat * (.155 - .085 * t) * (.75 + .25 * sm(t, 0, .06)); ph = np.cumsum(np.concatenate([[0], np.full(n, L / n)]) / (R * 5.2)) * 2 * math.pi * .5
     end = t < .93
     for k in range(3): a = ph + k * 2 * math.pi / 3; G.append(tube((P + np.stack([np.sin(a) * R * .95, 0 * a, np.sin(2 * a) * R * .50], 1))[end], (R * .80)[end], rng, dark=.95))
     m = 26; r = P[int(n * .92)] + rng.normal(size=(m, 3)) * .02; seg = 3; w = .10; V, UV, C, N, F = [], [], [], [], []      # the loose tuft at the end
@@ -153,14 +160,14 @@ def curls(skin, scalp, eye, rng, n=820):
     def way(p, t): a = unit(p - crown); u = unit(np.cross(a, np.array([.3, 1., .2]))); v = np.cross(a, u); w = (ph + spin * t)[:, None]; return a * (.55 - .8 * t) + (u * np.cos(w) + v * np.sin(w)) * 1.1 + np.array([0, -.35, -.05])
     return grow(skin, r, way, (.38 + .22 * top) * (.7 + .5 * rng.random(n)), .13, 6, rng, lift=.7, out=.05 + .13 * rng.random(n), taper=.7, flat=.45, root=.5)
 
-def loose(skin, body, scalp, eye, rng, L, n=430, seg=12, gap=.10):
+def loose(skin, body, scalp, eye, rng, L, n=430, seg=12, gap=.10, wave=.16, flat=.85):
     """Parted, over the ears and down behind the shoulders."""
     r = skin.scatter(lambda p: scalp(p) * (.35 + .65 * np.exp(-(p[:, 0] / .18) ** 2) * (p[:, 1] > eye[1] + .5)), n, rng); r[:, 0] += np.where(r[:, 0] >= 0, .012, -.012); top = sm(r[:, 1], eye[1] + .2, eye[1] + .95)
     def way(p, t):
         s_ = np.where(p[:, 0] >= 0, 1., -1.); up = sm(p[:, 1], eye[1] + .45, eye[1] + .95); fr = sm(p[:, 2], .15, .9); face = sm(p[:, 2], .05, .35) * (1 - sm(np.abs(p[:, 0]), .60, .80)) * sm(p[:, 1], eye[1] - 1.2, eye[1] - .9); low = 1 - sm(p[:, 1], eye[1] - 1.1, eye[1] - .3)
         way_ = np.stack([s_ * (.95 * up * sm(.75 - np.abs(p[:, 0]), 0, .3) - .10 * low), -.35 - .9 * (1 - up), -.75 * fr - .28 * (1 - fr) - .25 * low], 1)
         return way_ * (1 - face)[:, None] + np.stack([s_ * 1.0, np.full(len(p), -.12), np.full(len(p), -.75)], 1) * face[:, None]
-    g = grow(skin, r, way, (L * (.62 + .38 * top)) * (.82 + .22 * rng.random(n)), .25 * (.35 + .65 * sm(soft(scalp, r, .16), .55, 1.)), seg, rng, lift=.12 * (1 - .8 * top), pull=.25, out=(.04 + .09 * rng.random(n)) * (1 - .65 * top), body=(body, gap), wave=.16, taper=.62, flat=.85, root=.03 + .65 * sm(r[:, 1], eye[1] + .70, eye[1] + .92) * (1 - sm(r[:, 2], .60, .90)))
+    g = grow(skin, r, way, (L * (.62 + .38 * top)) * (.82 + .22 * rng.random(n)), .25 * (.35 + .65 * sm(soft(scalp, r, .16), .55, 1.)), seg, rng, lift=.12 * (1 - .8 * top), pull=.25, out=(.04 + .09 * rng.random(n)) * (1 - .65 * top), body=(body, gap), wave=wave, taper=.62, flat=flat, root=.03 + .65 * sm(r[:, 1], eye[1] + .70, eye[1] + .92) * (1 - sm(r[:, 2], .60, .90)))
     # what still crosses the face is cut out, whole locks at a time
     k = len(g['p']) // ((seg + 1) * 2); P = g['p'].reshape((seg + 1) * 2, k, 3); bad = ((np.abs(P[..., 0]) < .60) & (P[..., 2] > .30) & (P[..., 1] < eye[1] + .62)).any(0)
     g['f'] = g['f'][~bad[g['f'][:, 0] % k]]; return join(clean(g), wisps(skin, scalp, eye, rng))
@@ -179,6 +186,52 @@ def lock(skin, scalp, eye, rng, n=46):
     q, nn, *_ = skin.near(np.array([[0, eye[1] + 1.05, -.75]])); r, *_ = skin.near(q + rng.normal(size=(n, 3)) * .055)
     way = lambda p, t: np.stack([-p[:, 0] * 1.5, np.full(len(p), -1.), np.full(len(p), -.35 + .2 * t)], 1)
     return grow(skin, r, way, .95 * (.8 + .3 * rng.random(n)), .09, 8, rng, lift=.9, pull=.3, out=.05 + .05 * rng.random(n), wave=.15, taper=.3, flat=.5)
+
+def tail(skin, body, scalp, eye, rng, n=130):
+    """Drawn back and tied at the neck, the rest hanging loose."""
+    knot = np.array([0, eye[1] - .30, -.40]); q, nn, *_ = skin.near(knot[None]); r, *_ = skin.near(q + rng.normal(size=(n, 3)) * .06)
+    way = lambda p, t: np.stack([-p[:, 0] * (1.2 - 1.4 * t), np.full(len(p), -1.), np.full(len(p), -.30 + .2 * t)], 1)
+    hang = grow(skin, r, way, 1.9 * (.75 + .3 * rng.random(n)), .13, 9, rng, lift=1.1, pull=.25, out=.05 + .10 * rng.random(n), body=(body, .09), wave=.14, taper=.4, flat=.5)
+    band = tube(np.array([[.115 * math.cos(a), knot[1] + .02 + .03 * math.sin(a), q[0, 2] - .07 + .115 * math.sin(a)] for a in np.linspace(0, 6.3, 14)]), np.full(14, .028), rng, 5, dark=.35)
+    return join(drawn(skin, scalp, eye, rng, knot, 480), hang, band)
+
+def middles(g, n, seg):
+    P = g['p'].reshape((seg + 1), 2, n, 3); return P.mean(1).transpose(1, 0, 2)
+def matted(skin, body, scalp, eye, rng, n=84, seg=11):
+    """The ropes of a jogi, down to the shoulder blades."""
+    r = skin.scatter(scalp, n, rng); top = sm(r[:, 1], eye[1] + .2, eye[1] + .95)
+    def way(p, t):
+        s_ = np.where(p[:, 0] >= 0, 1., -1.); up = sm(p[:, 1], eye[1] + .45, eye[1] + .95); fr = sm(p[:, 2], .1, .8); return np.stack([s_ * (.55 * up + .75 * fr * (1 - up)), -.35 - .75 * (1 - up), -.85 * fr - .25 * (1 - fr)], 1)
+    g = grow(skin, r, way, (1.3 + 1.3 * top) * (.75 + .4 * rng.random(n)), .1, seg, rng, lift=.25, pull=.3, out=.07 + .10 * rng.random(n), body=(body, .14), wave=.30, flat=1.)
+    out = [grow(skin, *(lambda q: (q, lambda p, t: way(p, t)))(skin.scatter(scalp, 420, rng)), .34, .19, 3, rng, lift=.1, out=.02, wave=.2)]
+    for path in middles(g, n, seg):
+        if ((np.abs(path[:, 0]) < .60) & (path[:, 2] > .30) & (path[:, 1] < eye[1] + .55)).any(): continue
+        k = len(path); out.append(tube(path, .068 * (.8 + .4 * rng.random()) * (1 - .35 * np.linspace(0, 1, k)) * (1 + .18 * rng.normal(size=k)), rng, 5, dark=.8))
+    return join(*out)
+
+def zulf(skin, eye, rng):
+    """A long lock before each ear, its end turned up. It shows below a turban."""
+    G = []
+    for s_ in (1, -1):
+        for k in range(5):
+            y = np.linspace(eye[1] + .10, eye[1] - .78, 12); P = np.stack([np.full(12, s_ * .74), y, .34 + .035 * k + .03 * np.sin(np.arange(12) * .6 + k)], 1); q, n, h, *_ = skin.near(P); P = q + n * (.045 + .012 * k)
+            c = P[-1] + [0, .02, .13]; a = np.linspace(-2.9, .6, 9); P = np.concatenate([P[:-1], np.stack([np.full(9, P[-1, 0]) + s_ * .01 * np.arange(9), c[1] + (.13 - .012 * k) * np.sin(a) * .9, c[2] + (.13 - .012 * k) * np.cos(a)], 1)])
+            K = np.ones(3) / 3; P = np.stack([np.convolve(np.pad(P[:, i], 1, 'edge'), K, 'valid') for i in range(3)], 1); m = len(P); G.append(tube(P, .034 * (1 - .75 * np.linspace(0, 1, m) ** 2), rng, 5, dark=.85))
+    return join(*G)
+
+def crown(skin, scalp, eye, rng):
+    """A plait laid round the head like a wreath."""
+    n = 96; a = np.linspace(0, 2 * math.pi, n + 1); P = np.stack([np.sin(a) * .9, eye[1] + .80 + .16 * np.cos(a), .22 + np.cos(a) * .95], 1); q, m, *_ = skin.near(P); P = q + m * .12; K = np.ones(7) / 7
+    P = np.stack([np.convolve(np.concatenate([P[-4:-1, i], P[:, i], P[1:4, i]]), K, 'valid') for i in range(3)], 1); T = unit(np.gradient(P, axis=0)); m = unit(m - T * (m * T).sum(1, keepdims=True)); S = np.cross(T, m); ph = np.linspace(0, 2 * math.pi * 9, n + 1); R = .115
+    G = [tube(P + S * (np.sin(ph + k * 2.0944) * R * .95)[:, None] + m * (np.sin(2 * (ph + k * 2.0944)) * R * .5)[:, None], np.full(n + 1, R * .78), rng, dark=.95) for k in range(3)]
+    return join(drawn(skin, scalp, eye, rng, np.array([0, eye[1] + .20, -.42]), 480), wisps(skin, scalp, eye, rng), ball(np.array([0, eye[1] + .22, -.42]), (.24, .22, .12), (0, 0, -.02), rng, 60), *G)
+
+def side(skin, body, scalp, eye, rng):
+    """One plait brought forward over the shoulder."""
+    knot = np.array([.20, eye[1] - .34, -.40]); return join(drawn(skin, scalp, eye, rng, knot, 520), wisps(skin, scalp, eye, rng), rope(body, None, rng, 4.6, .92, front(body, knot, 4.6, np.array([.95, -.25, .10]))))
+def top(skin, eye, z=-.62):
+    """Where a high knot sits: on the back of the crown, close to the skull."""
+    q, n, *_ = skin.near(np.array([[0, eye[1] + 1.15, z]])); return q[0] + n[0] * .06
 
 def pictures(out):
     """Eight locks side by side, roots at the top: short wiry ones for beards, long ones for hair."""
