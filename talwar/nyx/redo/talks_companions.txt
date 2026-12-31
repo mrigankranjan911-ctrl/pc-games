@@ -406,3 +406,69 @@
 > [honest] I should not have pressed you. | No. But you did. That is how people learn what a boundary costs. | like 3
 > [kind] Give your son my regards. | I will. He will ask whether you ate. I will tell him you did not. | like 5
 > [leave] I will not ask again. | Thank you. A physician's silence should not have to be defended like a fort. | like 4
+
+@ ayla stranger
+: I am looking for a chestnut mare with a white sock. If you have seen her, describe the left shoe. If not, move aside.
+> [honest] I have not seen her. | Then keep your eyes open. I have been asking that of every road since Multan. | like 5
+> [brave] I can help you search. | Can you read a horse track before the rain? We can test that. | like 4
+> [coin] I can buy you another horse. | I do not need another horse. I need the one someone stole. | like 2
+
+@ ayla road1
+: The mare was shod in Multan. The smith's mark is a fish with one eye. Somebody has seen it.
+> [learned] How do you know the mark? | I paid the smith to teach me. He thought I was buying a horse. | like 6
+> [tease] Maybe the fish lost its eye. | Then the smith has changed his mark. I will ask him why. | like 4
+> [kind] Let me ask the traders. | Ask who has a chestnut with a white sock. Leave the rest to me. | like 5
+
+@ ayla road2
+: This gelding is better than the last. I will not call him good until he stops biting the reins.
+> [tease] He may dislike your singing. | He dislikes the saddle. I do too. We agree on something. | like 4
+> [honest] How many horses have you tried? | Eleven. This one is the first who has not tried to put me in a ditch. | like 5
+> [brave] Ride ahead. | I will. If he bolts, follow the hoofbeats and not my language. | like 3
+
+@ ayla trouble
+: A trader at the well has a chestnut mare with a white sock. The left shoe is wrong, but the scar above the hoof is right.
+> [honest] Ask him where he got her. | I will. If he bought her honestly, he can show the receipt. | like 6
+> [hard] Take her and leave. | No. I have been looking for her, not for a reason to become a thief. | like -4
+> [coin] Offer the price he paid. | I can do that. If he refuses, then we know what kind of bargain this is. | like 5, money -30
+
+@ ayla secret needs like 40
+: I know the mare's shoe was made in Multan because I carried her there after she cut her foot. I have not said it aloud because the trail is all I have.
+> [kind] You do not have to carry it alone. | I know. I am still deciding whether that makes it easier. | like 7, learn secret
+> [honest] The trail is not the mare. | No. But it is a way to keep moving when I cannot ride her. | like 5, learn secret
+> [brave] We will find her. | I will believe you when we see the scar. Until then, keep watching the roads. | like 4
+
+@ ayla quarrel
+: Rampyari says I ask after one mare so long that the other horses think I do not want them.
+> [tease] Do they send complaints? | They bite the reins. I think that is a complaint. | like 3
+> [honest] You can want them too. | I do. I just do not want to forget the one who carried me here. | like 6
+> [hard] Tell Rampyari to mind her own horse. | She does. That is why she noticed mine. | like 4
+
+@ ayla parting
+: We found no mare, and you spent the last of the search money on men who did not know a shoe mark. I am riding on alone.
+> [honest] I should have asked before spending it. | Yes. The search was mine to choose. | like 2
+> [kind] Keep the map and the coin. | I will keep the map. Spend the coin on your own riders next time. | like 4
+> [leave] I hope you find her. | So do I. I will ask the next innkeeper before the tea cools. | like 3
+
+@ ayla love1
+: You cleaned the grit from my horse's shoe while I slept. He tried to bite you. That is nearly an endorsement.
+> [tease] I thought the horse liked me. | He likes the food. We have not established the rest. | love 3
+> [kind] I wanted you to ride without pain. | I noticed. I will remember that when you ask to borrow him. | love 5
+> [honest] I was worried about you. | Then say that. I would rather hear it than guess from a shoe. | love 4
+
+@ ayla love2 needs love 24
+: I can keep searching for the mare and still want you beside me. I am not asking you to make the search your life.
+> [honest] I want to ride beside you. | Then keep your own horse. I will not ask you to give up your road. | love 6
+> [brave] I want to help find her. | Help if you want. But I will not measure your care by how many miles you ride. | love 5
+> [tease] I will ask the next horse. | Ask the smith. Horses are terrible at describing a shoe. | love 3
+
+@ ayla love3 needs love 42
+: If we share a road, I will still turn aside when I hear of the mare. Will you come with me without making that a test?
+> [honest] Yes. I will come when I can, and trust you when I cannot. | Ayla takes your hand and says, "That is enough. I choose this road with you." | love 7
+> [kind] I need time to learn the road. | Take it. I will leave a mark where I turn, so you can catch up if you choose. | love 4
+> [hard] I need you to stop searching. | Then I cannot say yes. That mare is part of my life, and I will not pretend otherwise. | love -3
+
+@ ayla camp needs love 50
+: She checks both saddles, then sits outside the tent where she can see the horses and the fire.
+> [kind] Sit inside with me until the fire settles. | She comes in and leaves the flap open toward the horses. At dawn, she says, "They stayed. So did I." | love 5
+> [tease] The mare can watch the tent. | She smiles. "Only if you keep watch on the gelding." She closes the flap when you are both ready. | love 4
+> [leave] Take first watch outside. | She nods and takes the outer side. In the morning, she brings hot tea and checks the hoof marks. | love 2
