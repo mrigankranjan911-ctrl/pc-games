@@ -24,10 +24,10 @@
 > [learned] Ask the captains to draw lots. | A fair method. They will still accuse me of loading the lots. | like 3, wait 1
 
 @ barha secret needs like 40
-: At Samugarh I held a second line back until the foot soldiers cleared the road. The first charge still gets the songs.
-> [honest] You saved men by waiting. | I saved a road. The men made their own luck. | like 7, learn secret
-> [boast] Tell the singers to mention it. | Let them sing the first charge. My mother knows where I stood. | like -2
-> [kind] I will remember it. | Then remember the foot soldiers too. They did the hard part. | like 6, learn secret
+: I put my name on a widow's pay receipt so the clerk would stop asking her to prove her husband had served. She never knew.
+> [honest] You made sure she got the wages. | I made sure the clerk entered it before he noticed the name. | like 7, learn secret
+> [hard] That was fraud. | It was my name. The pay was owed to her. | like 5, learn secret
+> [boast] Tell the charge singers. | No. They already have enough of me. | like -2
 
 @ barha quarrel
 : Farid says the stars settle every argument. My men have had enough of being sent to bed by a cloud.
