@@ -124,3 +124,108 @@
 > [justice] Post the fee and the watch roster. | Sellers can see who is paid and when. The groom is named as a witness, not a scapegoat. | deed justice 2, morale 1
 > [trade] Let each trader hire their own guard. | The costs vary by stall. Small sellers pay more and complain to Gopal. | money 10, deed trade 1
 > [kind] Keep a shared watch and cap the fee. | The fair opens on time. Gopal takes the first shift and misses the morning prayer bell. | food -2, deed peace 2
+
+@ sheikhupura 1
+: Chaudhuri Bagga has found that grain is missing from the store. The tower's old deer had a larger pension than the village, and someone has been using its empty stable.
+> [honest] Count the grain with the villagers. | Bagga opens the store and calls the farmers by name. The gap is real, and so is the argument. | deed justice 1, wait 1, path a
+> [trade] Sell the remaining grain before it spoils. | The market pays a poor price. Bagga keeps the receipt and the names of the buyers. | money 15, food -2, path b
+> [hard] Search the old stable. | A boy is hiding sacks there for his family. Bagga asks what drove him to steal. | deed justice 1, morale -1, path a
+@ sheikhupura 2 a
+: The farmers say the boy's family has paid its share. The store record says otherwise; Bagga wants the book checked before a punishment.
+> [learned] Compare the market receipts and store book. | One entry was written twice. Bagga strikes it out in front of the farmers. | deed learning 2, path a
+> [kind] Let the family repay in work. | They agree to repair the store roof. Bagga gives them grain to take home tonight. | food -1, deed peace 2, path b
+> [hard] Fine the family for the missing sacks. | The sacks are found in the stable. The fine is now a second dispute. | money 10, deed justice -1, path b
+@ sheikhupura 2 b
+: The grain has been sold. Buyers complain that the sacks were light, while Bagga says the scales were borrowed from the tower's old store.
+> [honest] Weigh a sample in public. | The sample is light. Bagga returns part of the payment and blames the scale, not the buyer. | money -15, deed honour 2, path a
+> [trade] Keep the money and replace the grain later. | The buyers accept the promise. Bagga's name is now attached to it. | money 10, deed trade 1, path b
+> [kind] Give the light sacks to the poor households. | The families accept them. The traders still want an explanation. | food 2, renown 1, path a
+@ sheikhupura 3
+: At the next store count, Chaudhuri Bagga asks whether grain should be kept for seed, sold for repairs, or shared before the books are closed.
+> [justice] Set aside seed and publish the rest. | The farmers can see the amount left. Bagga asks the old clerk to witness the count. | food 2, deed justice 2
+> [trade] Sell enough for the roof timber. | The store is safer and the seed reserve smaller. Bagga writes both facts in the margin. | money 20, deed trade 1
+> [kind] Share a little with each household. | No one gets much, but no family goes away empty. | food -2, morale 2
+
+@ kasur 1
+: Khan Husain has found a cotton bale pledged twice in the moneylender's long book. The debtor says he has paid; the lender says the page is clear.
+> [learned] Ask both men to read the entries aloud. | Their dates disagree. Husain orders the bale held until the witnesses arrive. | deed justice 2, wait 2, path a
+> [coin] Pay the debt and release the cotton. | The bale moves to market. The lender writes the payment down, but the debtor loses the profit. | money -30, goods cotton 1, path b
+> [hard] Seize the book. | Husain takes it from the desk. The lender calls the act theft and asks for the qazi. | renown -1, deed justice 1, path b
+@ kasur 2 a
+: The witnesses remember two payments, one in coin and one in hides. The ledger has space for the coin and no mark for the hides.
+> [honest] Enter both payments and settle the balance. | The lender accepts the hides as part payment. The debtor still owes a smaller sum. | deed honour 2, path a
+> [kind] Let the debtor keep the bale for now. | Husain allows it. The lender asks for a date and a guarantor. | goods cotton 1, deed peace 1, path b
+> [trade] Sell the cotton and split the proceeds. | Both men accept less than they wanted. The account closes without a winner. | money 20, deed trade 1, path b
+@ kasur 2 b
+: The cotton is gone and the book is at the qazi's desk. Husain must decide whether to defend the forced payment or admit the page is unclear.
+> [honest] Admit the account is unclear. | The qazi asks for the witnesses and orders the lender to wait. | deed justice 2, path a
+> [hard] Defend the seizure as necessary. | The qazi questions Husain's authority. The lender keeps the payment and the case remains open. | renown -2, path b
+> [learned] Find the old hide seller. | The seller brings a scrap with the date. It is not proof, but it starts a better account. | wait 2, deed learning 1, path a
+@ kasur 3
+: Khan Husain opens a new ledger with the lender and the debtor present. The cotton has gone, but the debt can still be written fairly.
+> [justice] Record the balance and due date publicly. | The two men sign. Husain keeps a copy for the village notice board. | deed justice 2
+> [trade] Settle the remaining sum in cotton next season. | The debt lasts longer, but the debtor can keep this year's food money. | goods cotton -1, deed trade 2
+> [kind] Forgive the disputed portion. | The lender accepts a smaller return and the debtor brings bread to the meeting. | money -20, deed peace 2
+
+@ eminabad 1
+: Lala Diwan Mal's cotton tax is due, but three spinning households say the clerk counted their yarn twice. They have brought the millstones as witnesses.
+> [learned] Compare the clerk's tally to each loom. | The yarn count is duplicated. Diwan Mal asks the clerk to correct it before collection. | deed justice 2, path a
+> [trade] Take the cotton now and refund the extra later. | The carts are loaded. The weavers will have to trust a promise with no date. | goods cotton 1, deed trade 1, path b
+> [honest] Hear the households one by one. | The queue is long. Diwan Mal gives up his afternoon and lets each family speak. | wait 2, morale 2, path a
+@ eminabad 2 a
+: The clerk says the mistake was an old mark copied from another village. Diwan Mal wants the corrected page witnessed by the people who were charged.
+> [honest] Have the weavers sign the correction. | They do, and one adds the name of the clerk who first found the error. | deed honour 2, path a
+> [kind] Return the extra cotton before the fair. | The households get their yarn back. The tax office must explain the shortfall. | goods cotton -1, deed justice 2, path b
+> [hard] Fine the clerk for the error. | He is fined, though the households ask that the money go toward their tax. | money 10, morale -1, path b
+@ eminabad 2 b
+: The cotton has gone to the carts. The mill workers ask for a written promise of refund before they spin another bale.
+> [honest] Write a date and amount on the receipt. | Diwan Mal signs it. The workers agree to resume after the next market day. | deed honour 2, path a
+> [coin] Pay the difference now. | The tax chest is short. Diwan Mal covers the sum from his own purse. | money -25, path b
+> [hard] Tell them the clerk will settle it. | They stop work. The next cotton order will miss its buyer. | renown -2, path b
+@ eminabad 3
+: The next tax day arrives. Diwan Mal puts the corrected tally beside the millstones and asks the households to check every line.
+> [justice] Keep the tally open for objections. | One household finds another error. It is corrected before the carts leave. | deed justice 2
+> [trade] Collect the proper tax and close the book. | The tax is paid on time. The clerk asks to keep the millstones out of the record. | money 20, deed trade 1
+> [kind] Use part of the tax for a shared loom roof. | The weavers contribute timber and the tax office contributes nails. | money -10, morale 2
+
+@ gandamak 1
+: Malik Zarin says bandits are taking horses in the gorge and leaving the saddles behind. The village lives on what falls off the road.
+> [brave] Send riders to watch the gorge mouth. | Zarin chooses two men who know each bend. The watch will be cold and visible. | men -2, morale 1, path a
+> [trade] Pay the bandits to leave the horses. | The offer buys one quiet day. The gang asks for payment again at dusk. | money -25, path b
+> [learned] Ask the drivers where they were stopped. | Zarin marks the bends where the carts slow. The bandits know the same ground. | deed learning 1, wait 2, path a
+@ gandamak 2 a
+: The riders find a horse tied below the road. Its owner is missing, and a boy at the gorge says he heard men arguing about the saddle.
+> [kind] Bring the horse back and search for its owner. | Zarin leaves a rider with the boy. The empty saddle is carried to the village as proof. | men -1, deed peace 1, path a
+> [hard] Use the horse to bait the gang. | The bandits come for it after dark. The riders are ready, but the boy is frightened. | men -2, deed battle 1, path b
+> [honest] Ask the boy to name what he heard. | He gives two names and asks not to be sent away from the gorge. | deed justice 1, path b
+@ gandamak 2 b
+: The payment has not stopped the thefts. Malik Zarin finds the gang's messenger at the village edge, asking for another purse.
+> [hard] Refuse and escort the next caravan. | Zarin rides with it. The bandits watch from the gorge and do not come down. | men -2, morale 2, path a
+> [coin] Pay once more for a week's peace. | The messenger leaves with coin. The villagers say the bandits will return before the week ends. | money -30, path b
+> [justice] Ask the messenger to bring the gang's leader. | He agrees to carry the request, but asks for food for the road. | food -1, wait 3, path b
+@ gandamak 3
+: The next caravan reaches Gandamak with its horses intact. Malik Zarin asks whether to keep a watch, negotiate a toll, or let the road rest.
+> [brave] Keep the riders on the gorge for a month. | The road is safer, though the village misses two hands in the orchards. | men -2, deed battle 2
+> [trade] Set a small posted toll for the watch. | Drivers pay when the amount is visible. Zarin is told to keep the receipts. | money 15, deed trade 2
+> [kind] Let the village rest before another patrol. | The horses recover and the road slows. The bandits may test it again. | morale 2, wait 5
+
+@ charikar 1
+: Arbab Daulat's brothers have stopped the grain mill. One holds the wheel, the other the stone, and neither will say who owns the water.
+> [justice] Ask both to show their mill rights. | Daulat gathers the old leases and the neighbours who remember the stream. | deed justice 2, path a
+> [trade] Rent another mill for the harvest. | Grain can be ground today, but the brothers still claim the water. | money -20, food 2, path b
+> [kind] Split the milling days between them. | Both agree for one week. Daulat marks the days on the mill door. | deed peace 2, path a
+@ charikar 2 a
+: The old leases name the stream but not the wheel. One brother wants the wheel at dawn; the other says his stone must be moved first.
+> [learned] Ask a mason to inspect both parts. | The mason finds the wheel is newer and the stone older. Neither brother likes the answer. | money -10, deed learning 1, path a
+> [kind] Give each brother a day at the mill. | The grain is ground in turns. The neighbours will watch the water gate. | food 2, deed peace 2, path b
+> [hard] Award the mill to the older brother. | Daulat rejects age as proof. The younger brother leaves with the water key. | renown -1, path b
+@ charikar 2 b
+: The rented mill is working. The brothers have started charging each other for water while the new miller charges everyone for grinding.
+> [trade] Set one public rate for water and milling. | Daulat posts it at both doors. The brothers dislike the number but cannot deny it. | money 10, deed trade 2, path a
+> [honest] Close the water gate until they agree. | The grain waits. The brothers come to the meeting before their neighbours do. | food -2, wait 2, path b
+> [kind] Ask the renters to mediate. | The miller knows the stream. He is not neutral, but he is tired of the argument. | deed peace 1, path a
+@ charikar 3
+: The harvest is ground at last. Arbab Daulat has to decide who keeps the water key through the next season.
+> [justice] Keep the key with a shared roster. | The brothers sign the schedule. The neighbours keep a copy beside the millstone. | deed justice 2
+> [trade] Let the miller rent the water rights. | The grain moves quickly. The brothers receive coin and keep arguing at supper. | money 20, deed trade 1
+> [kind] Give the key to the village meeting. | No brother owns the water now. The meeting must meet every month to manage it. | deed peace 2, morale 1
