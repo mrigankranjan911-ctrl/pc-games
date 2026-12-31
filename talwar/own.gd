@@ -9,6 +9,8 @@ const EYES := [Color(.030, .014, .007), Color(.075, .034, .013), Color(.12, .075
 const EYE_NAMES := ["Black", "Brown", "Hazel", "Green", "Grey"]
 ## moustache, turned-up ends, beard, chin beard, stubble, how far it hangs in metres
 const BEARDS := [["Clean", 0, 0, 0, 0, 0, 0], ["Stubble", 0, 0, 0, 0, 1, 0], ["Moustache", 1, 0, 0, 0, .5, .01], ["Curled moustache", 1, 1, 0, 0, .3, .02], ["Chin beard", 1, 0, 0, 1, .4, .03], ["Short beard", 1, 0, 1, 0, .3, 0], ["Full beard", 1, 0, 1, 0, .3, .035], ["Long beard", 1, 1, 1, 0, .3, .085]]
+## The pieces of strands that each beard is put together from
+const PIECES := [[], [], ["BeardLip"], ["BeardLip", "BeardCurl"], ["BeardLip", "BeardChin"], ["BeardLip", "BeardShort"], ["BeardLip", "BeardFull"], ["BeardLip", "BeardCurl", "BeardLong"]]
 const MARKS := [["scar", "Scar"], ["tilak", "Tilak"], ["bindi", "Bindi"], ["kajal", "Kajal"], ["mole", "Mole"]]
 const SHAPES := [
 	["Face", [["long", "Round to long"], ["full", "Thin to full"], ["jaw", "Jaw"], ["bones", "Cheekbones"], ["hollow", "Hollow cheeks"], ["chin", "Chin"], ["chinlong", "Chin length"], ["ears", "Ears"]]],
@@ -55,10 +57,13 @@ static func dress(parts: Dictionary, own: Dictionary, hat := "") -> void:
 				if i >= 0:
 					mi.set_blend_shape_value(i, float(shape[k]) * (0.75 if k in ["north", "east", "south"] else 1.0))
 		mi.material_override = material(id, own, b, lady, hat)
-	if parts.has("Beard"):
-		parts.Beard.visible = int(own.get("beard", 0)) > 0
+	for id: String in parts:
+		if id.begins_with("Beard"):
+			parts[id].visible = id in PIECES[int(own.get("beard", 0))]
 	if parts.has("Hair"):
 		parts.Hair.visible = lady or hat == ""
+	if parts.has("Nape"):
+		parts.Nape.visible = hat not in ["", "helmet"]
 	if parts.has("HairLong"):
 		parts.HairLong.visible = int(own.get("locks", 0)) == 1 and hat != "veil"
 		parts.Hair.visible = not parts.HairLong.visible
@@ -77,8 +82,9 @@ static func material(id: String, own: Dictionary, b: Array, lady: bool, hat: Str
 			var s := Shader.new()
 			s.code = "shader_type spatial;\n" + CODE[k].replace("%s", Look.COLOUR).replace("%k", KEEP)
 			shaders[k] = s
+	var strands := id.begins_with("Hair") or id.begins_with("Beard") or id == "Nape"
 	var m := ShaderMaterial.new()
-	m.shader = shaders["Hair" if id == "HairLong" else id]
+	m.shader = shaders["Hair" if strands else id]
 	mats[key] = m
 	var tex := func(k: String, file: String):
 		if ResourceLoader.exists("res://assets/people/" + file):
@@ -95,17 +101,15 @@ static func material(id: String, own: Dictionary, b: Array, lady: bool, hat: Str
 	for k in MARKS:
 		m.set_shader_parameter(k[0], 1.0 if k[0] in own.get("mark", []) else 0.0)
 	match id:
-		"Face", "Beard":
+		"Face":
 			for k in ["skin.jpg", "old.jpg", "skin_n.jpg", "old_n.jpg", "hair.png", "more.png", "mark.png", "last.png", "curl.png"]:
 				tex.call("t_" + k.get_basename(), "own_%s_%s" % [own.sex, k])
 		"Eyes":
 			tex.call("t_eye", "eye.png")
 		"Lash":
 			tex.call("t_lash", "lash.png")
-		"Hair":
-			tex.call("t_strand", "hair_%s.png" % own.sex)
-		"HairLong":
-			tex.call("t_strand", "hair_l.png")
+	if strands:
+		tex.call("t_strand", "strand_short.png" if id.begins_with("Beard") else "strand_long.png")
 	return m
 
 
@@ -153,7 +157,7 @@ void fragment() {
 	// darker skin shows less red in the light places and keeps deeper creases
 	float deep = 1.0 - smoothstep(0.10, 0.45, tone.g);
 	rel = mix(rel, pow(rel, vec3(1.25)), deep);
-	vec3 c = rel * tone * 0.74;
+	vec3 c = rel * tone * 0.70;
 	vec3 lip = mix(vec3(0.95, 0.72, 0.70), vec3(1.0, 0.50, 0.48), lady) * mix(tone, vec3(0.45, 0.24, 0.16), 0.30) * clamp(dot(rel, vec3(0.45)), 0.35, 1.3);
 	c = mix(c, lip, m.b * 0.6);
 	float ao = COLOR.r;
@@ -165,7 +169,7 @@ void fragment() {
 	c = mix(c, min(tone * vec3(1.45, 1.05, 0.95), vec3(0.8)), a.g * scar * 0.8);
 	c *= 1.0 - m.g * kajal * 0.80;
 	float rough = max(h.g, h.b) * stubble;
-	float k = max(h.r * 0.92, max(rough * (0.16 + 0.30 * s), grows(h, a, texture(t_curl, UV).r) * (0.45 + 0.45 * s)));
+	float k = max(h.r * 0.92, max(rough * (0.16 + 0.30 * s), grows(h, a, texture(t_curl, UV).r * smoothstep(14.0, 30.0, -VERTEX.z)) * mix(0.50 + 0.30 * s, 0.85, smoothstep(14.0, 30.0, -VERTEX.z))));
 	k = max(k, m.r * mix(0.74 + 0.22 * s, 0.90 + 0.10 * s, lady));
 	k = clamp(k * (1.0 - a.g * scar * 0.8), 0.0, 1.0);
 	c = mix(c, hair_c * (0.65 + 0.7 * s), k);
@@ -174,7 +178,7 @@ void fragment() {
 	NORMAL_MAP_DEPTH = 0.9 + 0.5 * aged;
 	ROUGHNESS = mix(mix(0.50, 0.36, m.b), 0.75, k);
 	SPECULAR = mix(0.38, 0.15, k) * mix(0.3, 1.0, ao);
-	BACKLIGHT = ALBEDO * vec3(0.55, 0.16, 0.08) * (1.0 - k);
+	BACKLIGHT = ALBEDO * vec3(0.30, 0.09, 0.05) * (1.0 - k);
 }
 ",
 	Eyes = "
@@ -201,42 +205,37 @@ uniform sampler2D t_lash : filter_linear_mipmap_anisotropic;
 void fragment() { ALBEDO = vec3(0.012, 0.009, 0.008); ALPHA = texture(t_lash, UV).a; ALPHA_SCISSOR_THRESHOLD = 0.35; }
 ",
 	Hair = "
-render_mode diffuse_burley, specular_schlick_ggx, cull_disabled;
+render_mode cull_disabled, alpha_to_coverage;
 uniform sampler2D t_strand : filter_linear_mipmap_anisotropic;
 uniform vec3 hair_c;
-uniform float lady;
 %s
+varying vec3 way;
+varying float root;
 void fragment() {
 	vec4 t = texture(t_strand, UV);
-	float s = t.r;
-	vec3 c = hair_c * (0.30 + 1.5 * s * s) + vec3(0.05, 0.045, 0.04) * s * s * s;
+	// strands thinner than a pixel mustn't vanish, so far away they count for more
+	vec2 px = fwidth(UV) * vec2(textureSize(t_strand, 0));
+	float far = max(0.0, 0.5 * log2(max(dot(px, px), 0.0001)));
+	float s = t.r * 0.75 + COLOR.g * 0.25;
+	vec3 c = hair_c * (0.25 + 1.7 * s * s) * mix(0.35, 1.0, COLOR.r) + vec3(0.026, 0.019, 0.014) * s * s * (0.4 + 0.6 * COLOR.b);
 	ALBEDO = lit(pow(c, vec3(0.4545)));
-	ALPHA = t.a;
-	ALPHA_SCISSOR_THRESHOLD = 0.4;
-	ROUGHNESS = 0.42 + 0.3 * (1.0 - s);
-	SPECULAR = 0.35;
-	if (!FRONT_FACING) NORMAL = -NORMAL;
+	ALPHA = clamp(t.a * (1.0 + far * 0.45), 0.0, 1.0);
+	ALPHA_SCISSOR_THRESHOLD = 0.42;
+	ALPHA_ANTIALIASING_EDGE = 0.30;
+	ALPHA_TEXTURE_COORDINATE = UV * vec2(textureSize(t_strand, 0));
+	ROUGHNESS = 0.6;
+	SPECULAR = 0.12 * COLOR.r;
+	way = normalize(BINORMAL + NORMAL * (t.r - 0.5) * 0.5);
+	root = COLOR.r;
+	AO = mix(0.45, 1.0, COLOR.r);
 }
-",
-	Beard = "
-render_mode diffuse_burley, specular_schlick_ggx, cull_disabled;
-uniform float reach;
-%k
-%s
-varying float layer;
-void vertex() {
-	layer = COLOR.r;
-	VERTEX += vec3(0.0, -0.75, 0.22) * COLOR.g * reach * layer * layer;
-	VERTEX -= NORMAL * layer * (1.0 - clamp(0.35 + reach * 12.0, 0.0, 1.0)) * 0.008;
-}
-void fragment() {
-	vec3 h = texture(t_hair, UV).rgb;
-	vec3 a = texture(t_mark, UV).rgb;
-	float g = grows(h, a, texture(t_curl, UV).r) * (1.0 - a.g * scar);
-	float s = strand(UV + vec2(0.0, layer * 0.002));
-	if (g * (0.40 + 0.85 * s) < 0.26 + 0.62 * layer) discard;
-	vec3 c = hair_c * (0.35 + 1.3 * s) * (0.55 + 0.75 * layer) + vec3(0.020, 0.016, 0.013) * s * layer;
-	ALBEDO = lit(pow(c, vec3(0.4545)));
-	ROUGHNESS = 0.62; SPECULAR = 0.25;
+void light() {
+	// light wraps round a lock, and shines in a band across the strands
+	float n = clamp((dot(NORMAL, LIGHT) + 0.30) / 1.30, 0.0, 1.0);
+	vec3 h = normalize(LIGHT + VIEW);
+	float a = dot(way, h);
+	float shine = sqrt(max(0.0, 1.0 - a * a));
+	DIFFUSE_LIGHT += LIGHT_COLOR * ATTENUATION * n / PI;
+	SPECULAR_LIGHT += LIGHT_COLOR * ATTENUATION * n * (vec3(pow(shine, 110.0) * 0.010) + (hair_c + 0.012) * pow(shine, 22.0) * 0.16) * root;
 }
 "}

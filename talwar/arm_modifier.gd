@@ -16,6 +16,15 @@ var is_shield := false
 var astride := 0.0                ## turn of the whole body against the horse
 var lean := 0.0
 
+var grip_r := 0.015               ## how thick the handles are (radius)
+var grip_l := 0.015
+var fist_r := Vector3.ZERO        ## the middle of each closed hand
+var fist_l := Vector3.ZERO
+var shaft := 0.0                  ## how far along the spear the left hand holds it; 0 if it doesn't
+var string: Array[Node3D] = []    ## the two halves of a bowstring
+var drawn := false
+var arrow: Node3D
+
 var ids := {}
 
 
@@ -32,10 +41,12 @@ func _process_modification_with_delta(_delta: float) -> void:
 		_bones(sk)
 	if weight > 0.01:
 		_apply(sk)
+	_hold(sk)
 	if left_weight > 0.01:
-		_left_arm(sk)
-	if sword:
-		_hold(sk)
+		if shaft > 0.0 and sword:
+			_on_shaft(sk)
+		else:
+			_left_arm(sk)
 	if off_hand:
 		_hold_left(sk)
 
@@ -100,18 +111,38 @@ func _limb(sk: Skeleton3D, s: String, to: Vector3, blade: Vector3, edge: Vector3
 	sk.set_bone_global_pose(ids["hand" + s], hand)
 
 
-## A shield rides on the outside of the forearm; a bow sits in the fist.
+## A dhal's cords are held in the fist, behind its middle; a bow sits in the fist.
 func _hold_left(sk: Skeleton3D) -> void:
-	var hand: Transform3D = sk.get_bone_global_pose(ids["hand_l"])
-	var b := hand.basis.orthonormalized()
+	var hand: Transform3D = sk.get_bone_global_pose(ids["hand_l"]).orthonormalized()
+	var b := hand.basis
+	fist_l = hand * Grip.centre("_l", grip_l)
 	if is_shield:
-		var fore: Transform3D = sk.get_bone_global_pose(ids["lowerarm_l"])
-		var out := flip(left_front).normalized() if left_weight > 0.5 else -b.x
-		var up := (fore.basis.y.normalized() * 0.2 + Vector3.UP)
+		var out := flip(left_front).normalized() if left_weight > 0.5 else b.x
+		var up := b.z.lerp(Vector3.UP, 0.4)
 		up = (up - out * up.dot(out)).normalized()
-		off_hand.transform = Transform3D(Basis(up.cross(out), up, out), hand.origin.lerp(fore.origin, 0.25) + out * 0.165)
+		off_hand.transform = Transform3D(Basis(up.cross(out), up, out), fist_l)
 	else:
-		off_hand.transform = Transform3D(Basis(b.y.cross(b.z) * -1.0, b.z, b.y).orthonormalized(), hand.origin + b.y * 0.085)
+		off_hand.transform = Transform3D(Basis(b.y.cross(b.z) * -1.0, b.z, b.y).orthonormalized(), fist_l)
+		_string(sk)
+
+
+## The bowstring runs from tip to tip, or to the fingers that pull it, with the arrow between.
+func _string(sk: Skeleton3D) -> void:
+	if string.is_empty():
+		return
+	var bow := off_hand.transform
+	var mid := bow * Vector3(0, 0, -0.030)
+	if drawn:
+		mid = fist_r
+	for i in 2:
+		var tip := bow * Vector3(0, 0.545 if i else -0.545, -0.030)
+		var y := mid - tip
+		var x := y.cross(Vector3(0.3, 0.1, 1.0)).normalized() * 0.0016
+		string[i].transform = Transform3D(Basis(x, y, x.cross(y.normalized())), (mid + tip) * 0.5)
+	if arrow and drawn:
+		var way := (bow * Vector3(0.022, 0.050, 0.0) - mid).normalized()
+		var side := way.cross(Vector3.UP).normalized()
+		arrow.transform = Transform3D(Basis(side, way, side.cross(way)), mid)
 
 
 func _aim(from: Basis, dir: Vector3) -> Basis:
@@ -119,7 +150,19 @@ func _aim(from: Basis, dir: Vector3) -> Basis:
 
 
 func _hold(sk: Skeleton3D) -> void:
-	var hand: Transform3D = sk.get_bone_global_pose(ids["hand_r"])
-	var b := hand.basis.orthonormalized()
-	# Sword model: blade +Y, cutting edge +Z.
-	sword.transform = Transform3D(Basis(b.y.cross(b.z) * -1.0, b.z, b.y).orthonormalized(), hand.origin + b.y * 0.085 + b.x * 0.03)
+	var hand: Transform3D = sk.get_bone_global_pose(ids["hand_r"]).orthonormalized()
+	var b := hand.basis
+	fist_r = hand * Grip.centre("_r", grip_r)
+	if sword:      # its blade is +Y and its cutting edge +Z
+		sword.transform = Transform3D(Basis(b.y.cross(b.z) * -1.0, b.z, b.y).orthonormalized(), fist_r)
+
+
+## Moves the left wrist until its fist is really round the shaft.
+func _on_shaft(sk: Skeleton3D) -> void:
+	var t := sword.transform
+	var spot := t.origin + t.basis.y * shaft
+	var to := flip(left)
+	for i in 3:
+		_limb(sk, "_l", to, t.basis.y, flip(left_front), left_weight, 1.0)
+		var hand: Transform3D = sk.get_bone_global_pose(ids["hand_l"]).orthonormalized()
+		to += (spot - hand * Grip.centre("_l", grip_l)) * left_weight

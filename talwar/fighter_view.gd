@@ -4,6 +4,9 @@ extends Node3D
 
 static var COLOURS := [Color(0.85, 0.42, 0.06), Color(0.10, 0.30, 0.22)]
 
+## Radius of each handle, in metres
+const GRIPS := {talwar = 0.0155, khanda = 0.0155, shamshir = 0.0155, spear = 0.013, axe = 0.014, mace = 0.013, bow = 0.013}
+
 var f: Fighter
 var player: AnimationPlayer
 var arm := ArmModifier.new()
@@ -116,6 +119,32 @@ func _take() -> void:
 	arm.sword = null if bow else arms[held]
 	arm.is_shield = not bow and shield_model != null
 	arm.off_hand = arms[held] if bow else shield_model
+	_close_hands()
+
+
+func _close_hands() -> void:
+	var thick: float = GRIPS.get(held, 0.015)
+	arm.grip_r = 0.004 if arm.sword == null else thick
+	arm.grip_l = thick if arm.sword == null or held == "spear" and shield_model == null else 0.011
+	Grip.close(skeleton, "_r", arm.grip_r)
+	Grip.close(skeleton, "_l", arm.grip_l if arm.off_hand or mount or held == "spear" else -1.0)
+	if arm.sword == null and arm.string.is_empty():
+		for i in 2:
+			var s := MeshInstance3D.new()
+			var c := CylinderMesh.new()
+			c.top_radius = 1.0
+			c.bottom_radius = 1.0
+			c.height = 1.0
+			c.radial_segments = 4
+			c.rings = 0
+			s.mesh = c
+			s.material_override = StandardMaterial3D.new()
+			s.material_override.albedo_color = Color("cdbb94")
+			s.visibility_range_end = 25.0
+			skeleton.add_child(s)
+			arm.string.append(s)
+	for s in arm.string:
+		s.visible = arm.sword == null
 
 
 func drop_shield() -> void:
@@ -124,12 +153,14 @@ func drop_shield() -> void:
 		shield_model = null
 		arm.off_hand = null
 		arm.is_shield = false
+		_close_hands()
 
 
 ## Falls out of the saddle.
 func unhorse() -> HorseView:
 	var m := mount
 	mount = null
+	_close_hands()
 	fall_from = Combat.SEAT
 	clip = ""
 	return m
@@ -257,6 +288,7 @@ func _arm(dt: float) -> void:
 		return
 	if arrow:
 		arrow.visible = false
+	arm.drawn = false
 	var goal: Array = Combat.GUARD
 	var rate := 12.0
 	match f.state:
@@ -326,6 +358,9 @@ func _other_hand(dt: float) -> void:
 		front = Vector3(0.6, -0.2, 0.6)
 	if cheer:
 		w = 0.0
+	arm.shaft = 0.0
+	if held == "spear" and not arm.is_shield and not mount and w > 0.0:
+		arm.shaft = 0.34 if f.dir != Combat.Dir.THRUST or f.state != Fighter.State.SWING else 0.16
 	_left(to, up, front, w, dt, 14.0)
 
 
@@ -368,9 +403,6 @@ func _bow(dt: float) -> void:
 	_left(by * to, by * up, by * Vector3(0, 0, 1), 1.0, dt, 14.0)
 	if arrow:
 		arrow.visible = drawing and f.arrows > 0
-		if arrow.visible:      # nocked: tail at the string hand, head past the bow
-			var a := ArmModifier.flip(arm.pose[0]) + Vector3(0, 0.0, 0.09)
-			var b := ArmModifier.flip(arm.left) + Vector3(0.0, 0.05, 0.08)
-			var way := (b - a).normalized()
-			var side := way.cross(Vector3.UP).normalized()
-			arrow.transform = Transform3D(Basis(side, way, side.cross(way)), a)
+	arm.arrow = arrow
+	arm.drawn = drawing
+	arm.shaft = 0.0

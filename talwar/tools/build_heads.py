@@ -1,11 +1,11 @@
 """Every face in the game, from the MakeHuman base person (CC0): the two you can sculpt, with a shape for every slider, and the
-ready-made ones. Real skin photos, eyes, lashes and hair (CC0, see mh.py); beards are thin layers of strands. All faces of one
+ready-made ones. Real skin photos, eyes, lashes and hair (CC0, see mh.py); hair and beards are grown strand by strand (strands.py). All faces of one
 sex share the same pictures, which say where brows, beard, lips, scars and paint go.
 python build_heads.py <outfits folder> <out folder>       (ONLY=own_m,m1 builds just those)"""
 import bpy, os, sys, math
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import mh
+import mh, strands, re
 from mh import V, F, FT, VT, target, joint, shape
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
@@ -84,9 +84,17 @@ class Sheet:
             wr = np.maximum(fold, np.maximum(sum(g(y - ec[1] - q - .02 * np.cos(ax * 7), .010) for q in (.34, .43, .52)) * (1 - smooth(ax, .30, .45)) * front, sum(g(np.arctan2(y - ec[1], ax - ec[0] - .12) - q, .07) for q in (-.5, -.1, .3)) * smooth(np.hypot(ax - ec[0], y - ec[1]), .16, .20) * (1 - smooth(np.hypot(ax - ec[0], y - ec[1]), .26, .32)) * (ax > ec[0]) * (z > .4)))
             z0 = np.zeros(n); return np.stack([col[:, 0], col[:, 1], col[:, 2], brow, z0 if fem else beard, z0 if fem else mous, scalp, lid, lips, z0 if fem else goat, scar, tilak, np.maximum(bindi, mole * .5), wr, z0 if fem else curl], 1).clip(0, 1)
 
-        s.paint = paint; s.k0 = paint(P, lips, np.full(len(P), .5)); s.P0 = P; N = np.zeros((len(P), 3))
+        s.eye, s.mouth, s.chin = ec, mouth[1], chin; s.paint = paint; s.k0 = paint(P, lips, np.full(len(P), .5)); s.P0 = P; N = np.zeros((len(P), 3))
         for f in s.faces: N[f] += np.cross(P[f[2]] - P[f[0]], P[f[-1]] - P[f[1]])
         s.N = N / np.maximum(np.linalg.norm(N, axis=1), 1e-9)[:, None]
+    def hair(s):
+        """Every piece of hair a face of this sex can wear."""
+        if getattr(s, 'grown', None): return s.grown
+        rng = np.random.default_rng(5); skin = strands.Skin(s.P0, s.faces); fem = s.k == 'f'; sc = lambda p: s.paint(p, np.zeros(len(p)), np.full(len(p), .5))[:, 6]
+        if fem: body = strands.Skin(s.P0, [f for f in F['body'] if abs(s.P0[f][:, 0]).max() < 1.5 and s.P0[f][:, 1].max() < s.eye[1] - .9]); G = dict(Hair=strands.tied(skin, sc, s.eye, rng), HairLong=strands.plait(skin, body, sc, s.eye, rng))
+        else: G = dict(Hair=strands.crop(skin, sc, s.eye, rng), Nape=strands.nape(skin, sc, s.eye, rng), **strands.beards(skin, s.paint, s.eye, s.mouth, s.chin, rng))
+        for g in G.values(): q, n, h, t, bw = skin.near(g['p']); g['tie'] = (t, bw, g['p'] - (s.P0[t] * bw[..., None]).sum(1))
+        s.crown = s.fit.of_head(s.P0)[np.unique(np.concatenate([np.array(f) for f in s.faces]))][:, 2].max(); s.grown = G; return G
     def pictures(s):
         fem = s.k == 'f'; n = 2048; tex = lambda k: np.asarray(Image.open(f'{mh.A3}/textures/skin_{k}.jpg').convert('RGB'), np.float32) / 255; PX, PP, PL = [], [], []
         for f, q in zip(s.faces, s.uv * n):
@@ -120,13 +128,26 @@ class Sheet:
             nx = (np.roll(hp, 1, 1) - np.roll(hp, -1, 1)) * 2.6; ny_ = (np.roll(hp, 1, 0) - np.roll(hp, -1, 0)) * 2.6; l = np.sqrt(nx ** 2 + ny_ ** 2 + 1); pil(np.stack([nx / l * .5 + .5, ny_ / l * .5 + .5, 1 / l * .5 + .5], -1)).save(f'{OUT}/own_{s.k}_{k}_n.jpg', quality=92)
 
 def pictures():
+    strands.pictures(OUT)
     e = Image.open(f'{mh.A3}/textures/eyes_brown.png').convert('RGB'); w = e.size[0]; c = (.7075 * w, .30 * w); r = .293 * w; a = np.asarray(e.crop([int(v) for v in (c[0] - r, c[1] - r, c[0] + r, c[1] + r)]).resize((256, 256), Image.LANCZOS), np.float32) / 255
     yy, xx = np.mgrid[0:256, 0:256]; d = np.hypot(xx - 127.5, yy - 127.5) / 127.5; iris = 1 - smooth(d, .385, .425); g = a.max(-1); m = np.where(iris > .5, np.clip(g * 1.9, 0, 1), g); Image.fromarray((np.stack([a.mean(-1) * (1 - iris) + m * iris, a[..., 2] / np.maximum(a[..., 0], .01) * (1 - iris), iris], -1).clip(0, 1) * 255).astype('uint8')).save(f'{OUT}/eye.png', optimize=True)
-    for k, f, n in (('lash', 'eyelashes_eyelashes01', 512), ('hair_m', 'hair_culturalibre_hair_02', 512), ('hair_f', 'hair_rehmanpolanski_hair_bun_brown', 512), ('hair_l', 'hair_culturalibre_hair_01', 512)):
+    for k, f, n in (('lash', 'eyelashes_eyelashes01', 512),):
         p = np.asarray(Image.open(f'{mh.A3}/textures/{f}.png').convert('RGBA').resize((n, n), Image.LANCZOS), np.float32) / 255; l = p[..., :3].mean(-1); on = p[..., 3] > .5; l = np.clip((l - np.percentile(l[on], 3)) / max(.01, np.percentile(l[on], 98) - np.percentile(l[on], 3)), 0, 1) ** 1; q = np.stack([l, l, l, p[..., 3]], -1); Image.fromarray((q * 255).astype('uint8')).save(f'{OUT}/{k}.png', optimize=True)
 
 HAIR = {}
-def person(s, name, b, own=False, beard=True, locks=''):
+# which pieces make up each beard in Own.BEARDS, and who among the ready-made faces wears what (from people.gd)
+STYLES = [[], [], ['BeardLip'], ['BeardLip', 'BeardCurl'], ['BeardLip', 'BeardChin'], ['BeardLip', 'BeardShort'], ['BeardLip', 'BeardFull'], ['BeardLip', 'BeardCurl', 'BeardLong']]
+LOOKS = {m[0]: (int((re.search(r'beard = (\d)', m[1]) or [0, 0])[1]), 'locks = 1' in m[1]) for m in re.findall(r'(\b[mf]\d+) = \{(.*?)\}', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'people.gd')).read())}
+def WEARS(name): k = name[5:]; return (['Hair', 'HairLong'] if LOOKS[k][1] else ['Hair']) if k[0] == 'f' else ['Hair', 'Nape'] + STYLES[LOOKS[k][0]]
+def tidy(path):
+    """Shapes of hair move it without relighting it."""
+    import json, struct
+    b = open(path, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + n]); rest = b[20 + n:]
+    for m in j['meshes']:
+        for p in m['primitives']:
+            if j['materials'][p['material']]['name'] == 'Hair': [t.pop('NORMAL', None) for t in p.get('targets', [])]
+    q = json.dumps(j, separators=(',', ':')).encode(); q += b' ' * (-len(q) % 4); open(path, 'wb').write(b[:8] + struct.pack('<I', 20 + len(q) + len(rest)) + struct.pack('<I', len(q)) + b'JSON' + q + rest)
+def person(s, name, b, own=False):
     """b: how this face differs from the base mesh. own: keep every slider as a shape."""
     arm, _ = mh.skeleton(s.k, SRC); fem = s.k == 'f'; P = s.points(b); fit = s.fit; S = s.S if own else {}; made = []
     use = np.unique(np.concatenate([np.array(f) for f in s.faces])); im = {int(u): i for i, u in enumerate(use)}
@@ -155,6 +176,16 @@ def person(s, name, b, own=False, beard=True, locks=''):
             r[v.index] = 1 - k / 48
         return np.stack([np.clip(r / .93, 0, 1) ** 1.5] * 3 + [np.ones(len(co))], 1)
     head = lambda n: [{'Head': 1.}] * n
+    def cards(nm, co, g, weights, moved):
+        me = bpy.data.meshes.new(nm); me.from_pydata([tuple(map(float, p)) for p in co], [], g['f'].tolist()); o = bpy.data.objects.new(nm, me); bpy.context.collection.objects.link(o); me.uv_layers.new(name='UV').data.foreach_set('uv', g['uv'][g['f'].ravel()].astype(np.float32).ravel()); me.polygons.foreach_set('use_smooth', [True] * len(me.polygons)); me.materials.append(bpy.data.materials.get('Hair') or bpy.data.materials.new('Hair'))
+        ca = me.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT'); ca.data.foreach_set('color', g['c'].astype(np.float32).ravel()); me.color_attributes.active_color = ca; me.normals_split_custom_set_from_vertices([tuple(map(float, x)) for x in mh.Z(g['n'])])
+        for i, w in enumerate(weights):
+            for bn, k in w.items(): (o.vertex_groups.get(bn) or o.vertex_groups.new(name=bn)).add([i], k, 'REPLACE')
+        o.parent = arm; o.modifiers.new('a', 'ARMATURE').object = arm
+        if moved:
+            o.shape_key_add(name='Basis')
+            for k, d in moved.items(): o.shape_key_add(name=k).data.foreach_set('co', d.astype(np.float32).ravel())
+        made.append(o)
     P1 = fit(P, None)[use]; Q0 = fit(s.frame)[use]; hh = s.B['Head'][2] / 1.6; under = smooth((1.512 if fem else 1.532) * hh + (.75 if fem else .42) * (Q0[:, 1] - .022) - .012 - Q0[:, 2], 0, .02) + smooth(np.hypot(Q0[:, 0], Q0[:, 1] - .022), .10, .13) * (Q0[:, 2] < 1.5 * hh); N1_ = mh.Z(s.N)[use]
     skin = lambda q: fit(q)[use] - N1_ * (np.clip(under, 0, 1) * .012)[:, None]
     put('Face', 'Skin', skin, [[im[i] for i in f] for f in s.faces], [[tuple(p) for p in u] for u in s.uv], fit.weights(use, P1), ao)
@@ -177,18 +208,14 @@ def person(s, name, b, own=False, beard=True, locks=''):
                 if i == 0: q = [(0, 0), (1, j), (1, k)]
                 fs.append([o_ + a * N2 + c for a, c in q]); us.append([uvp(a, c) for a, c in q])
     put('Eyes', 'Eye', balls, fs, us, head(2 * (N1 + 1) * N2))
-    for nm, mat, f in (('Lash', 'Lash', 'eyelashes_eyelashes01'), ('Hair', 'Hair', 'hair_rehmanpolanski_hair_bun_brown' if fem else 'hair_culturalibre_hair_02'), ('HairLong', 'Hair', 'hair_culturalibre_hair_01')):
-        if nm == 'HairLong' and not (fem and (own or locks)): continue
-        w = HAIR.setdefault(f, mh.Worn(f)); top = fit.of_head(P)[use][:, 2].max(); cf = (lambda co, me: np.stack([np.clip((top - co[:, 2]) / .5, 0, 1)] * 3 + [np.ones(len(co))], 1)) if nm[:4] == 'Hair' else None
-        put(nm, mat, lambda q, w=w: fit.of_head(w.on(q)), w.f, [[tuple(w.uv[k]) for k in t] for t in w.ft], head(len(w.ref)) if nm != 'HairLong' else plait(fit.of_head(w.on(P)), top), cf)
-    if not fem and beard:
-        m = np.maximum(s.k0[:, 4], np.maximum(s.k0[:, 5], s.k0[:, 14])); bf = [i for i, f in enumerate(s.faces) if m[f].max() > .12]; bu = np.unique(np.concatenate([np.array(s.faces[i]) for i in bf])); bi = {int(u): i for i, u in enumerate(bu)}; LY = 5; ln = np.maximum(s.k0[:, 4] * (.05 + .08 * smooth(s.P0[:, 2], .3, 1.1)), np.maximum(s.k0[:, 5], s.k0[:, 14]) * .075)[bu]; nn = s.N[bu]; low = s.k0[bu, 4] * smooth(s.P0[bu, 2], .5, 1.1) * smooth(6.75 - s.P0[bu, 1], 0, .35)
-        def shell(q):
-            r = []
-            for l in range(LY): t = (l + 1) / LY; x = q[bu] + nn * (ln * t)[:, None]; x[:, 1] -= ln * t * t * .55; r.append(fit.of_head(x))
-            return np.concatenate(r)
-        put('Beard', 'Beard', shell, [[l * len(bu) + bi[i] for i in s.faces[k]] for l in range(LY) for k in bf], [[tuple(p) for p in s.uv[k]] for l in range(LY) for k in bf], head(len(bu) * LY), lambda co, me: np.concatenate([np.stack([np.full(len(bu), (l + 1) / LY), low, np.zeros(len(bu)), np.ones(len(bu))], 1) for l in range(LY)]))
-    bpy.ops.object.select_all(action='SELECT'); bpy.ops.export_scene.gltf(filepath=f'{OUT}/{name}.glb', export_format='GLB', export_animations=False, export_yup=True, export_vertex_color='ACTIVE', export_all_vertex_colors=False, export_morph=True, export_morph_normal=True)
+    w = HAIR.setdefault('lash', mh.Worn('eyelashes_eyelashes01')); put('Lash', 'Lash', lambda q: fit.of_head(w.on(q)), w.f, [[tuple(w.uv[k]) for k in t] for t in w.ft], head(len(w.ref)))
+    # hair: grown once on the sheet's own face, tied to the skin it's nearest to, so it follows every other face
+    for nm, g in s.hair().items():
+        if not own and nm not in WEARS(name): continue
+        t, bw, off = g['tie']; near_ = [k for k, d in S.items() if np.abs((d[t] * bw[..., None]).sum(1)).max() > .02]
+        pts = lambda q, t=t, bw=bw, off=off: (q[t] * bw[..., None]).sum(1) + off; co = fit.of_head(pts(P))
+        cards(nm, co, g, plait(co, s.crown) if nm == 'HairLong' else head(len(co)), {k: fit.of_head(pts(P + S[k])) for k in near_})
+    bpy.ops.object.select_all(action='SELECT'); bpy.ops.export_scene.gltf(filepath=f'{OUT}/{name}.glb', export_format='GLB', export_animations=False, export_yup=True, export_vertex_color='ACTIVE', export_all_vertex_colors=False, export_morph=True, export_morph_normal=True); tidy(f'{OUT}/{name}.glb')
     q = fit.of_head(P)[use]; print(name, {o.name: len(o.data.polygons) for o in made}, 'top', q[np.argmax(q[:, 2])].round(4), 'half width', q[:, 0].max().round(3), 'back', q[:, 1].max().round(3), 'brow', fit.of_head(P[[s.EH[0]]]).round(3))
 def plait(co, top):
     """The long end of the plait swings with the back, not the head."""
@@ -211,4 +238,4 @@ for k, sex in (('m', 'male'), ('f', 'female')):
     if not ONLY or 'pictures' in ONLY: s.pictures(); pictures()
     for n in todo:
         if n[:3] == 'own': person(s, n, s.b0, own=True); continue
-        mix, ex, old = READY[n]; b = shape(sex, mix, old=old, muscle=0, extra={**ex, **{a: c for a, c in mh.FRAME[k]['extra'].items() if a[:4] == 'neck'}}) - V; b = b + T('eyes/%s-eye-scale-incr') * (.40 if k == 'f' else .2) + T('mouth/mouth-angles-up') * (.55 if k == 'f' else .3); person(s, 'head_' + n, b, locks='l' if n in ('f1', 'f3') else '')
+        mix, ex, old = READY[n]; b = shape(sex, mix, old=old, muscle=0, extra={**ex, **{a: c for a, c in mh.FRAME[k]['extra'].items() if a[:4] == 'neck'}}) - V; b = b + T('eyes/%s-eye-scale-incr') * (.40 if k == 'f' else .2) + T('mouth/mouth-angles-up') * (.55 if k == 'f' else .3); person(s, 'head_' + n, b)

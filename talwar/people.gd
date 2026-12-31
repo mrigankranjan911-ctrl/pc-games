@@ -73,7 +73,7 @@ static func make(look: Dictionary) -> Dictionary:
 		mi.skeleton = NodePath("..")
 		parts[str(mi.name)] = mi
 		if ready:
-			mi.visibility_range_end = {Lash = 9.0, Beard = 28.0, Eyes = 60.0}.get(str(mi.name), 0.0)
+			mi.visibility_range_end = {Lash = 9.0, Eyes = 60.0, Nape = 24.0}.get(str(mi.name), 28.0 if str(mi.name).begins_with("Beard") else 0.0)
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if str(mi.name) in ["Face", "Hair", "HairLong"] else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	h.free()
 	Own.dress(parts, own, hat)
@@ -122,7 +122,7 @@ void fragment() {
 	METALLIC = 0.0;
 	SPECULAR = 0.25;
 	float far = clamp(1.4 - length(VERTEX) * 0.12, 0.0, 1.0);
-	if (kind == 1) { c *= pow(pow(skin, vec3(2.2)) * 0.74, vec3(0.4545)); ROUGHNESS = 0.55; SPECULAR = 0.4; BACKLIGHT = lit(skin) * vec3(0.3, 0.1, 0.06); }
+	if (kind == 1) { c *= pow(pow(skin, vec3(2.2)) * 0.70, vec3(0.4545)); ROUGHNESS = 0.55; SPECULAR = 0.4; BACKLIGHT = lit(skin) * vec3(0.3, 0.1, 0.06); }
 	else if (kind == 2 || kind == 3) {
 		float ply = folds(UV);
 		c = mix(vec3(1.0), c, 0.8);

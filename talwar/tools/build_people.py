@@ -370,6 +370,8 @@ def dish(M, r, depth, col, rim, boss, star=False):
     R = []; n = 32
     for i in range(9): t = i / 8; R.append([(r * t * math.cos(TAU * j / n), -depth * (1 - t * t) + (.012 if i == 8 else 0), r * t * math.sin(TAU * j / n)) for j in range(n)])
     M.grid(R, lambda i, j: rim if i >= 7 else (BR if star and i in (3, 4) and j % 4 == 0 else shade(col, .8 + .2 * i / 8))); M.grid([[(x, y + .010, z) for x, y, z in q] for q in R], lambda i, j: (*LEATHER, PAINT), flip=True)
+    for s_ in (-1, 1): M.tube([(s_ * .055, -depth * .75, -.075), (s_ * .012, .0, -.055), (0, .002, 0), (s_ * .012, .0, .055), (s_ * .055, -depth * .75, .075)], .0085, (.30, .05, .03, PAINT), None, 6)
+    M.ball((0, -depth + .022, 0), (.06, .012, .06), (.34, .07, .04, PAINT), None, 12, 6)
     for k in range(4): a = math.pi / 4 + k * math.pi / 2; M.ball((r * .42 * math.cos(a), -depth * .85, r * .42 * math.sin(a)), (.03, .018, .03), boss, None, 10, 6)
 def s_hide(M): dish(M, .25, .07, (.055, .03, .02, PAINT), (.14, .06, .03, PAINT), BR)
 def s_steel(M): dish(M, .27, .08, (.85, .85, .9, STEEL), BR, BR, True)

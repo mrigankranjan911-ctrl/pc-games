@@ -13,7 +13,7 @@ static var horse: AnimationLibrary
 static var town: AnimationLibrary
 
 
-static func one(path: String, key: String, sk_path: String, hip: String) -> Animation:
+static func one(path: String, key: String, sk_path: String, hip: String, fingers := true) -> Animation:
 	var scene: Node = load(path).instantiate()
 	var ap: AnimationPlayer = scene.find_children("*", "AnimationPlayer", true, false)[0]
 	var a: Animation = ap.get_animation(ap.get_animation_list()[0]).duplicate(true)
@@ -22,7 +22,9 @@ static func one(path: String, key: String, sk_path: String, hip: String) -> Anim
 		var place := a.track_get_type(i) == Animation.TYPE_POSITION_3D
 		if bone == "head" and hip == "pelvis":
 			bone = "Head"
-		if (bone.contains("leaf") and hip == "pelvis") or a.track_get_type(i) == Animation.TYPE_SCALE_3D or (place and bone != hip):
+		if not fingers and bone.get_slice("_", 0) in ["thumb", "index", "middle", "ring", "pinky"]:      # Grip closes the hands
+			a.remove_track(i)
+		elif (bone.contains("leaf") and hip == "pelvis") or a.track_get_type(i) == Animation.TYPE_SCALE_3D or (place and bone != hip):
 			a.remove_track(i)
 		else:
 			a.track_set_path(i, NodePath(sk_path + ":" + bone))
@@ -35,7 +37,7 @@ static func fighting(sk_path: String) -> AnimationLibrary:
 	if fight == null:
 		fight = AnimationLibrary.new()
 		for key: String in FIGHT:
-			fight.add_animation(key, one("res://assets/anims/%s.glb" % FIGHT[key], key, sk_path, "pelvis"))
+			fight.add_animation(key, one("res://assets/anims/%s.glb" % FIGHT[key], key, sk_path, "pelvis", false))
 	return fight
 
 

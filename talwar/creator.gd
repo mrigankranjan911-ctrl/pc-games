@@ -208,7 +208,7 @@ func _face(v: Control) -> void:
 			o.beard = i
 			_redraw())
 	else:
-		app._pick(v, "Wear it", ["Tied up", "Loose"], int(o.get("locks", 0)), func(i):
+		app._pick(v, "Wear it", ["In a knot", "In a plait"], int(o.get("locks", 0)), func(i):
 			o.locks = i
 			if i == 1 and _hat() == "veil":      # a veil goes over tied hair
 				hero.hat = "none"
