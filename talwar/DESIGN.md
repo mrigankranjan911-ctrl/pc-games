@@ -2,7 +2,7 @@
 
 Mount & Blade: Warband, but richer, in the India of March 1658. Asked for by Mrigank on 30 Dec 2026. Free hand on design.
 
-## Where it stands: 1.1.0
+## Where it stands: 1.2.0
 
 All 17 kingdoms, from first steps to their thrones. You can start in any of the 27 cities, and every city and village can be walked in.
 
@@ -21,6 +21,14 @@ All 17 kingdoms, from first steps to their thrones. You can start in any of the 
   - Hair: seven styles for men, six for women. Long hair shows under a turban.
   - Arrows leave streaks (`trails.gd`): gold for yours, pale for your side's, red for theirs.
   - From Nyx: 44 portraits, 24 paintings, 300 street lines, and a fact check that changed eight lords.
+- 1.2.0: Mrigank after playing 1.1 ("Bad. Fucking. Ass."). Six points: long loading, pictures of food and gear, a morale calculator, hairstyles that don't work, women as a weakness, and a camp to visit people in.
+  - Hairstyles: only the first click redrew the face. Fixed, and `tests/camp_test.gd` now presses every button twice. A barber (`campaign.gd`) in every sarai and in camp changes hair, beard and colour mid-campaign, and you can go bareheaded outside fights.
+  - Camp (`tents.gd`, `camp_scene.gd`): a place to walk round at dusk, with everyone who rides with you, your men, a cook, a barber and the horses. It grows with the warband.
+  - Morale (`mood.gd`): a sum of named reasons, starting at 45. It moves a tenth of the way there each day. Eight men on rice alone settle at 36 (grumbling), on three kinds of food at 48 (steady), on six with salt, sugar and pepper at 65. Three goods more: lentils, dried meat, ghee. Under 18, men desert.
+  - Weakness: "Women are your weakness" among the flaws in Your past (for women heroes, handsome men). Better charm, dearer company, worse jealousy, four events of its own, and an event that can give it to a campaign that's running.
+  - Pictures (`icons.gd`): 55, photographed from the game's own models.
+  - Loading (`depot.gd`, `pace.gd`, `warm.gd`): the town you're riding to is built a few milliseconds at a time, and the last three are kept. Models load behind the title.
+  - Shields were built inside out, so their painted fronts never showed. Fixed.
 - 0.8.0: asked for by Mrigank, who found beards and hair "still looking painted on" and hands "not gripping any of the weapons". Fingers now close round whatever is held (`grip.gd`), spears are held in both hands, bowstrings and shield cords run to the fist. Hair and beards are strands grown on the skin (`tools/strands.py`); women wear a knot or a long plait. Clothes have quilting, sword belts, buckles, daggers, purses and gold thread, and women have necklaces, earrings, bangles, anklets and a brow jewel. No free Mughal hair, beards or soldiers were found, so all of it is made here. Cost: 50 men are 713 thousand triangles (627 in 0.7.0).
 - 0.9.0: Mrigank's first fights, on a company i5 laptop: too fast and too deadly, hard to tell what a blow did, and lag at 10 v 10.
   - Pace: wind-up 0.34 to 0.46 s, swing 0.36 to 0.42 s, running 4.4 to 4.0 m/s. A blow gives itself away for longer. One man at a time swings at you (two on Veteran and Wild), and after a wound they leave you a breather. You take 45, 60 or 85% of the harm by level. A beginner's stand-in (`tests/pace_test.gd`) lives 13.9 s after his first wound in a duel with a Soldier (8.1 before) and wins 70% (33% before). Settings has Fights: Slower, Normal, Faster.
@@ -92,4 +100,4 @@ Three settings. **Best** uses the newer renderer, with soft shadows, a moving sk
 
 ## Minimum computer assumed
 
-Windows 10, 64-bit, 4-core processor, 8 GB memory. For Automatic: a graphics chip from about 2018 onwards with Vulkan. For Fast: anything with OpenGL 3.3. 0.8.0 lagged on an i5 laptop at 10 v 10. 1.0 ran there, with jerky cities and one crash. 1.1 hasn't been tried there yet.
+Windows 10, 64-bit, 4-core processor, 8 GB memory. For Automatic: a graphics chip from about 2018 onwards with Vulkan. For Fast: anything with OpenGL 3.3. 0.8.0 lagged on an i5 laptop at 10 v 10. 1.0 ran there, with jerky cities and one crash. 1.1 was played there too, with slow loading and no crash reported.

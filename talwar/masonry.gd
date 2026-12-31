@@ -439,7 +439,7 @@ static func material() -> ShaderMaterial:
 	return mat
 
 
-func meshes(into: Node3D) -> void:
+func meshes(into: Node3D, pace := Pace.now()) -> void:
 	var m := material()
 	for k in v:
 		var a: Array = []
@@ -459,6 +459,7 @@ func meshes(into: Node3D) -> void:
 				n.visibility_range_end = 62.0 if k.y == 1 else 84.0
 			n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		into.add_child(n)
+		await pace.rest()
 	v.clear()
 	for k in tools:
 		var n := MeshInstance3D.new()
@@ -469,6 +470,7 @@ func meshes(into: Node3D) -> void:
 		n.visibility_range_end_margin = 4.0
 		n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		into.add_child(n)
+		await pace.rest()
 	tools.clear()
 	hide_behind(into)
 

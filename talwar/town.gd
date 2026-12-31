@@ -34,7 +34,20 @@ var flip := 1.0                ## some cities are laid out the other way round
 var siege := false             ## the gate's shut, with its leaves drawn separately
 
 
+var made := false
+var own_solids := 0            ## walls and carts; whatever's been added after them belongs to a visit
+var pace := Pace.now()
+
+
 func _ready() -> void:
+	if not made:
+		make(Pace.now())
+
+
+## Builds the whole place. With a pace that rests, it can be done in the background before anybody sees it.
+func make(p: Pace) -> void:
+	made = true
+	pace = p
 	rng.seed = seed_
 	S = Landmarks.style(id if is_city else of_city)
 	if S.is_empty():
@@ -44,12 +57,13 @@ func _ready() -> void:
 	field.land = land
 	field.seed_ = seed_
 	field.place = "town" if is_city else "hamlet"
+	await field.make(pace)
 	add_child(field)
 	if is_city:
 		if Landmarks.KIND_OF.has(id) and (Landmarks.KIND_OF.keys().find(id) % 2) == 1:
 			flip = -1.0
 			M.flip = -1.0
-		_city()
+		await _city()
 		if flip < 0.0:
 			for s: Dictionary in spots.values() + shops:
 				s.at.x = -s.at.x
@@ -60,8 +74,9 @@ func _ready() -> void:
 				for i in 2:
 					w[i].x = -w[i].x
 	else:
-		_village()
-	M.meshes(self)
+		await _village()
+	await M.meshes(self, pace)
+	own_solids = M.solids.size()
 
 
 func pick(a: Array) -> Variant:
@@ -77,6 +92,7 @@ func _city() -> void:
 	street = lerpf(5.0, 7.5, big)             # half the width of the main street
 	start = Vector3(0, 0, -hz + 9.0)
 	_walls(big)
+	await pace.rest()
 	# Trodden earth between the houses, and paving
 	_floor(Vector3(0, 0.012, 0), Vector2(half.x - 1.0, hz - 1.0), Masonry.EARTH, S.pave.lerp(Color(0.72, 0.58, 0.44), 0.5))
 	_floor(Vector3(0, 0.03, 0), Vector2(street + 1.0, hz - 1.0))
@@ -92,6 +108,7 @@ func _city() -> void:
 	# The square, with a fountain or a well
 	_cross = cross
 	Landmarks.square(self, S.square, Vector3(0, 0, cross))
+	await pace.rest()
 	# Shops along both sides
 	for side: float in [-1.0, 1.0]:
 		var z := -hz + 15.0
@@ -100,6 +117,7 @@ func _city() -> void:
 				z = cross + 5.4
 				continue
 			_shop(Vector3(side * street, 0, z), side, 4.6)
+			await pace.rest()
 			z += 4.6
 			if rng.randf() < 0.13:       # an alley
 				z += 2.6
@@ -119,14 +137,20 @@ func _city() -> void:
 					if side > 0.0 and z < cross - 6.0 and id in Landmarks.QUARTER:
 						Landmarks.factory(self, mid, Vector3(wide, 0, deep), Color(["d8d8d8", "c8501e", "2a4a8a"][rng.randi() % 3]))
 					else:
-						_haveli(mid, Vector3(wide, 0, deep), side)
+						await _haveli(mid, Vector3(wide, 0, deep), side)
+					await pace.rest()
 				z += deep + (3.4 if rng.randf() < 0.45 else 0.05)
 			x += wide + 3.6
-	_palace(Vector3(0, 0, hz - 13.0), big)
+	await _palace(Vector3(0, 0, hz - 13.0), big)
+	await pace.rest()
 	_dress(cross)
+	await pace.rest()
 	Landmarks.build(self, S.a, Vector3(-half.x + 17.0, 0, cross + 17.0), lerpf(0.75, 1.15, big))
+	await pace.rest()
 	Landmarks.build(self, S.b, Vector3(half.x - 14.0, 0, cross - 15.0), lerpf(0.8, 1.05, big))
+	await pace.rest()
 	_sarai(Vector3(half.x - 17.0, 0, cross + 17.0))
+	await pace.rest()
 	# The places that matter
 	spots.gate = {at = Vector3(0, 0, -hz + 4.0), face = 0.0}
 	spots.court = {at = Vector3(0, 0, hz - 25.0), face = PI}
@@ -542,6 +566,7 @@ func _haveli(at: Vector3, s: Vector3, side: float) -> void:
 		M.box(at + Vector3(0, h + 0.1, q * (s.z / 2.0 - 0.12)), Vector3(s.x, 0.8, 0.22), c, code)
 	# Fronts on the two long sides that face lanes
 	for q: float in [-1.0, 1.0]:
+		await pace.rest()
 		var n := Vector3(q, 0, 0)
 		var r := Vector3(0, 0, -q)
 		var o := at + n * (s.x / 2.0 + 0.02) - r * s.z / 2.0
@@ -562,6 +587,7 @@ func _haveli(at: Vector3, s: Vector3, side: float) -> void:
 			M.quad(e, e + r * s.z, top + r * s.z, top, n + Vector3.UP, Landmarks.TILE if S.roof == "tile" else Landmarks.THATCH, Masonry.TILES if S.roof == "tile" else Masonry.THATCH)
 		var floors := int(h / 3.1)
 		for f in floors:
+			await pace.rest()
 			for i in int(s.z / 2.6):
 				var x := 1.3 + i * 2.6
 				if f == 0 and absf(x - s.z / 2.0) < 2.7 or x > s.z - 1.0:
@@ -579,6 +605,7 @@ func _haveli(at: Vector3, s: Vector3, side: float) -> void:
 		var r := Vector3(q, 0, 0)
 		var o := at + n * (s.z / 2.0 + 0.02) - r * s.x / 2.0
 		for f in int(h / 3.1):
+			await pace.rest()
 			for i in int(s.x / 2.8):
 				_window(o + r * (0.9 + i * 2.8) + Vector3(0, f * 3.1 + 0.75, 0), r, n, c, code)
 		if S.roof == "flat":
@@ -693,8 +720,10 @@ func _palace(p: Vector3, big: float) -> void:
 		M.solid(at, Vector3(l, h, 2.6))
 		M.merlons(at + Vector3(-l / 2.0, h, 0), at + Vector3(l / 2.0, h, 0), S.wall, Masonry.ASHLAR, 1.1)
 		for i in int(l / 5.0):
+			await pace.rest()
 			M.niche(at + Vector3(l / 2.0 - i * 5.0 - 1.0, 1.0, -1.31), Vector3(-1, 0, 0), Vector3(0, 0, -1), 3.4, 5.4, 2.2, 2.8, 1.3, S.wall.lightened(0.06), Masonry.ASHLAR, S.wall.darkened(0.25), S.trim, S.cusps, Masonry.JALI if S.roof == "flat" else Masonry.PLASTER, 0.18)
 	# The hall of audience seen through the gate
+	await pace.rest()
 	var c := p + Vector3(0, 0, 4.5)
 	if S.palace != "hall":
 		Landmarks.palace(self, c)
@@ -828,8 +857,10 @@ func _village() -> void:
 				var z := -27.0 + i * 8.0
 				if rng.randf() < 0.9:
 					_hut(Vector3(side * 16.0, 0, z), -side * PI / 2.0, kind)
+					await pace.rest()
 				if i % 2 == 0 and rng.randf() < 0.8:
 					_hut(Vector3(side * (29.0 + rng.randf() * 3.0), 0, z + rng.randf_range(-1, 1)), -side * PI / 2.0 + rng.randf_range(-0.3, 0.3), kind)
+					await pace.rest()
 		for x: float in [-9.6, 9.6]:
 			ways.append([Vector3(x, 0, -28), Vector3(x, 0, 25)])
 			ways.append([Vector3(x, 0, 25), Vector3(x, 0, -28)])
@@ -849,6 +880,7 @@ func _village() -> void:
 			if at.distance_to(pond) < 12.5:
 				continue
 			_hut(at, -a - PI / 2.0 + rng.randf_range(-0.2, 0.2) * (2.5 if wild else 1.0), kind)
+			await pace.rest()
 		for r: float in [9.5, 21.0]:
 			for i in 6:
 				var a0 := TAU * i / 6.0
@@ -863,6 +895,7 @@ func _village() -> void:
 		_haystack(Vector3(cos(a) * 36.0, 0, sin(a) * 36.0))
 	for k in 6:
 		_crops(Vector3((k % 3 - 1) * 34.0 + 4.0, 0, 46.0 + (k / 3) * 17.0))
+		await pace.rest()
 	_shrine(shrine)
 	_cart(Vector3(9.5, 0, 6.0) if pond == Vector3.INF else Vector3(-9.0, 0, 11.5), 0.6)
 	if TREE_OF.has(S.kind):

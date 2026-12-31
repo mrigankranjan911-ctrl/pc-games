@@ -63,14 +63,25 @@ static func sky_material(top: Color, haze: Color, sun: Color, seed_: int, cover 
 	var im := n.get_seamless_image(512, 512)
 	im.generate_mipmaps()
 	var m := ShaderMaterial.new()
-	m.shader = Shader.new()
-	m.shader.code = SKY
+	m.shader = shader(SKY)
 	m.set_shader_parameter("top", top)
 	m.set_shader_parameter("haze", haze)
 	m.set_shader_parameter("sun_colour", sun)
 	m.set_shader_parameter("clouds", ImageTexture.create_from_image(im))
 	m.set_shader_parameter("cover", cover)
 	return m
+
+
+static var made: Dictionary = {}
+
+## One shader for each piece of code, however many times it's asked for. Otherwise the graphics card starts over in every town.
+static func shader(code: String) -> Shader:
+	var full := code.replace("%s", COLOUR)
+	if not made.has(full):
+		var s := Shader.new()
+		s.code = full
+		made[full] = s
+	return made[full]
 
 
 static func light(into: Node3D, L: Dictionary, seed_: int, turn := Vector3(-36, -128, 0), reach := 60.0) -> void:

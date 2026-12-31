@@ -372,3 +372,34 @@
 : A rhinoceros is standing in the only dry bit of the road. A boatman tells you not to worry, it can't see very well. "It can't see trees either," he says. "It just goes through them."
 > Climb something | You spend the night up a silk-cotton tree with nine men and a cook. It's the closest that you've ever been as a company. | morale 7, food -2
 > Go by water | The boatman charges double for the rhinoceros. It's his, more or less. | money -24
+
+# --- A weakness for a pretty face. [his|her] picks the word for a man's story or a woman's.
+@ p_hearts1 tag:hearts
+: There's a [woman|man] at the well who laughs at your jokes before you've finished them. [She|He] asks where you're riding, and how many you are, and whether the powder's kept dry. [She|He] has very fine eyes. [She|He] also has a very fine horse, for somebody who's fetching water.
+> Tell [her|him] everything | It's the best evening you've had in a year. In the morning the well's empty, the horse is gone, and so's the paymaster's box. [She|He]'s left you the ribbon off it. "For your drawer," says the note. | money -160, morale -5, skill charm 1
+> Tell [her|him] a great many things that aren't true | You've got four hundred men, you say, and a plague. [She|He] listens very carefully. Two days later a band of forty robbers is seen going the other way, fast. | renown 5, morale 6, deed lies 1
+> Ask who's paying [her|him] | [She|He] stops laughing. It's a better face without it. "A man who's got my brother," [she|he] says. You get the brother out through a window. Nobody laughs at your jokes, all the way home, and it's very peaceful. | renown 8, deed mercy 2, money -20
+
+@ p_hearts2 tag:hearts
+: A letter's come. It's eleven pages long, it smells of roses, and it's from somebody in the last town but two. [She|He]'d like to know what you meant by "for ever". So would [her|his] three brothers, who've brought it.
+> Read it out, and answer it properly | It takes you all night. You say you're sorry, and what for. The brothers read it over your shoulder, and one of them has to go for a walk. They stay for breakfast. | deed honour 3, money -30, morale 3
+> You meant it at the time | "That's what [she|he] said you'd say," says the eldest brother. He hits you once, quite politely, and they ride home. Your men thought that it was fair. | morale 5, deed honour -1, renown -2
+> Give the brothers rupees | They look at the money, and they look at you. They leave it on the ground. It's the not picking it up that you remember. | deed honour -3, renown -6, morale -5
+
+@ p_hearts3 tag:hearts
+: The best singer in the province is camped across the stream, and [she|he]'s sent her compliments to the one with the reputation. It'd be a pity to waste a reputation. The men are due to march in an hour.
+> The men can wait a day | They wait two. [She|He] sings like a door opening. [She|He] also takes you for a hundred and ten rupees at cards, and tells you exactly how, because [she|he] likes you. | money -110, morale -4, skill trade 1, wait 2
+> Send your compliments back, and march | You don't look round. Everybody else does, and they tell you about it for thirty miles. | morale 4, renown 3
+> Ask [her|him] to sing for the men | [She|He] looks you up and down, and changes [her|his] mind about something. Two hundred verses. The cook cries into the lentils, and it's an improvement. | morale 14, money -40
+
+@ p_hearts4 tag:hearts
+: The men have made up a song about you. It's got a verse for every town. It's a good tune, and the part about the ladder's nearly true.
+> Sing it with them | You add a verse. It's worse than any of theirs. There's a shocked silence, and then there's a noise that they can hear in Bijapur. | morale 12, renown 2, samaj brahmins -2
+> Ask them to leave out the names | It's the names that you mind, you say, because the names live there. They think about that. The song's shorter now, and it's better. | deed honour 3, morale 3
+> Forbid it | They hum it. You can't forbid humming. You've tried. | morale -6
+
+@ hearts any
+: For three evenings somebody's played the sarangi on the other side of the hill, and you've sat up for it. The cook's noticed. The horses have noticed. It'd take you ten minutes to walk over there.
+> Walk over there | It's an hour before you say anything sensible, and it isn't very. Something's come loose in you, and you can tell that it's going to go on being loose. You're late back. You're going to be late back a good deal. | become hearts, morale 3
+> Send a coin and a thank you | It comes back with the boy, with a mango. The next night there's no music. You think about the mango longer than you'd admit. | money -5, morale 2
+> Move the camp | Your captain says that the ground's better here anyway. It isn't. He's a good captain. | deed honour 1, morale -1

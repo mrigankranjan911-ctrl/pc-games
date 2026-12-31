@@ -238,6 +238,8 @@ func _face(v: Control) -> void:
 			if _hat() != "none":      # so that you can see it
 				hero.hat = "none"
 				_portrait()
+			else:
+				_redraw()
 			show_page(1))
 		b.toggle_mode = true
 		b.button_pressed = i == int(o.get("locks", 0))

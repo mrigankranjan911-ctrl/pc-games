@@ -6,7 +6,7 @@ var app
 var c: Campaign
 var w: World
 var id := ""
-var town := Town.new()
+var town: Town
 var me := Person.new()
 var crowd: Array[Person] = []
 var cam := Camera3D.new()
@@ -26,7 +26,7 @@ var rng := RandomNumberGenerator.new()
 var hut_folk := {}
 var bubble := StyleBoxFlat.new()
 
-const KINDS := {beggar = "a beggar", child = "a child", clerk = "a clerk", drunk = "a man who's leaning", farmer = "a farmer", foreigner = "a foreigner", guard = "a guard", mulla = "a mulla", porter = "a porter", priest = "a priest", seller = "a stallholder", singer = "a singer", soldier = "a soldier", widow = "a widow"}
+const KINDS := {camp = "one of your men", beggar = "a beggar", child = "a child", clerk = "a clerk", drunk = "a man who's leaning", farmer = "a farmer", foreigner = "a foreigner", guard = "a guard", mulla = "a mulla", porter = "a porter", priest = "a priest", seller = "a stallholder", singer = "a singer", soldier = "a soldier", widow = "a widow"}
 var horses: Array[HorseView] = []
 var inside := ""                  ## the room you're in
 var outside := {}                 ## the street, folded away while you're in one
@@ -45,30 +45,12 @@ func _ready() -> void:
 	rng.seed = hash(id) + int(w.s.day)
 	Crowd.clear()
 	get_viewport().use_occlusion_culling = true
-	town.id = id
-	town.seed_ = absi(hash(id)) % 99991
-	if World.data.cities.has(id):
-		var d: Dictionary = World.data.cities[id]
-		town.land = d.land
-		town.size = float(d.people)
-	else:
-		town.is_city = false
-		town.size = 12 + absi(hash(id)) % 7
-		town.of_city = World.data.villages[id].city
-		town.land = World.data.cities[town.of_city].land
+	town = _place()
 	add_child(town)
 	add_child(me)
-	var g := w.gear()
-	var o := g.duplicate()
-	o.head = w.s.me.get("head", "f1" if w.s.me.sex == "f" else "m1")
-	o.own = w.s.me.get("own", {})
-	var realm := Color("c8262c") if w.my_realm() == "" else w.realm_colour(w.my_realm())
-	me.setup(Gear.look_of(o, w.s.me.sex, realm.to_html(false), 0.3), true)
+	me.setup(_my_look(), true)
 	me.position = town.start
-	if town.is_city:
-		_city_folk()
-	else:
-		_village_folk()
+	_folk()
 	add_child(cam)
 	cam.fov = 64
 	cam.near = 0.1
@@ -87,6 +69,64 @@ func _ready() -> void:
 	ready_ = true
 	_camera(1.0)
 	grab()
+
+
+## You, in what you're wearing. The barber and the headgear button change it while you stand there.
+func _my_look() -> Dictionary:
+	var realm := Color("c8262c") if w.my_realm() == "" else w.realm_colour(w.my_realm())
+	return Gear.look_of(c._my_gear(), w.s.me.sex, realm.to_html(false), 0.3)
+
+
+func dress_me() -> void:
+	var at := me.position
+	var turn := me.rotation.y
+	me.queue_free()
+	me = Person.new()
+	add_child(me)
+	me.setup(_my_look(), true)
+	me.position = at
+	me.rotation.y = turn
+
+
+func _place() -> Town:
+	return Depot.up[id] if Depot.ready(id) and Depot.up[id].get_parent() == null else TownScene.plan(id)
+
+
+## Leaving for good: the town goes back to be used again.
+func give_back() -> void:
+	ready_ = false
+	if inside != "":
+		for n in [outside.town] + outside.crowd + outside.horses:
+			if n != outside.town:
+				n.free()
+		Depot.back(id, outside.town)
+		outside = {}
+	else:
+		Depot.back("" if town is Tents else id, town)
+
+
+## A city or a village, laid out but not built. Adding it to the world builds it.
+static func plan(id: String) -> Town:
+	var town := Town.new()
+	town.id = id
+	town.seed_ = absi(hash(id)) % 99991
+	if World.data.cities.has(id):
+		var d: Dictionary = World.data.cities[id]
+		town.land = d.land
+		town.size = float(d.people)
+	else:
+		town.is_city = false
+		town.size = 12 + absi(hash(id)) % 7
+		town.of_city = World.data.villages[id].city
+		town.land = World.data.cities[town.of_city].land
+	return town
+
+
+func _folk() -> void:
+	if town.is_city:
+		_city_folk()
+	else:
+		_village_folk()
 
 
 func grab() -> void:
@@ -466,6 +506,19 @@ func _inn_folk() -> void:
 	_give_words(_add(at + Vector3(-0.9, 0, 0.3), PI - 0.3, _look("m"), "sit-ground-idle"), "singer")
 	_give_words(_add(at + Vector3(-0.1, 0, -0.9), PI, _look("f"), "dance-reach-hip"), "singer")
 	_add(Vector3(-3.3, 0, r.half.y - 1.75), 0.0, _look("m"), "idle-talking")       # the cook
+	var chair := _free_spot(r)
+	_key(chair, atan2(-chair.x, -chair.z), "The barber", _look("m", "kurta"), c._barber, "idle-talking")
+
+
+## Somewhere to stand that nobody's using, near the way in.
+func _free_spot(r: Room) -> Vector3:
+	for z in 8:
+		for q: float in [1.0, -1.0]:
+			var at := Vector3(q * 1.9, 0, -r.half.y + 2.2 + z * 0.8)
+			var moved: Vector3 = r.keep_out(at, 0.45)
+			if moved.distance_to(at) < 0.05 and crowd.all(func(p): return p.position.distance_to(at) > 1.1):
+				return at
+	return Vector3(1.6, 0, -r.half.y + 2.4)
 
 
 ## Dice for money. The house odds are on the button.
@@ -564,12 +617,20 @@ func _unhandled_input(e: InputEvent) -> void:
 					app.click()
 					door.go.call()
 			KEY_TAB:
-				c._city_menu(id) if town.is_city else c.village_menu(id)
+				_list()
 			KEY_L:
-				if inside != "":
-					go_out()
-				else:
-					c._go_out()
+				_leave()
+
+
+func _list() -> void:
+	c._city_menu(id) if town.is_city else c.village_menu(id)
+
+
+func _leave() -> void:
+	if inside != "":
+		go_out()
+	else:
+		c._go_out()
 
 
 ## What this passer-by has to say. Nobody says the same thing twice in one visit.
@@ -704,6 +765,10 @@ func _camera(dt: float) -> void:
 	me.visible = cam.position.distance_to(head) > 0.7
 
 
+func _way_out() -> String:
+	return "L back outside" if inside != "" else "L leave"
+
+
 func _draw_hud() -> void:
 	if busy():
 		return
@@ -744,4 +809,4 @@ func _draw_hud() -> void:
 	if near:
 		var who: String = near.get_meta("kind", "")
 		line.call(Vector2(0, s.y * 0.80), "E   Talk to %s" % (KINDS[who] if who != "" else near.called[0].to_lower() + near.called.substr(1) if near.called.begins_with("The ") or near.called.begins_with("A ") or near.called.begins_with("Young") or near.called.begins_with("Men ") else near.called.split(",")[0]), 21, Color(1, 0.95, 0.85), s.x)
-	line.call(Vector2(24, s.y - 24), "WASD walk    Shift run    E talk    Tab everything in one list    %s    Esc pause" % ("L back outside" if inside != "" else "L leave"), 14, Color(1, 0.95, 0.85, 0.85))
+	line.call(Vector2(24, s.y - 24), "WASD walk    Shift run    E talk    Tab everything in one list    %s    Esc pause" % _way_out(), 14, Color(1, 0.95, 0.85, 0.85))

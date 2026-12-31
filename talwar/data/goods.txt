@@ -1,7 +1,10 @@
 # id|name|price of one bullock load|food (days for one man)
 grain|Grain|12|30
 rice|Rice|16|30
+lentils|Lentils|20|28
 fruit|Dried fruit|45|24
+meat|Dried meat|58|24
+ghee|Ghee|72|12
 salt|Salt|22|0
 sugar|Sugar|40|0
 cotton|Cotton cloth|60|0

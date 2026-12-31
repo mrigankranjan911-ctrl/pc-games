@@ -39,9 +39,11 @@ Your first six battles are the gentlest. After that they mean it. Settings has a
 
 There are three ways to a throne. Finish his tasks and be named his heir, take it at night with his own lords, or take a city by storm and call it yours. Every old throne has its own way of making a king.
 
-Men eat every day and are paid every week. Buy where a thing's made (green) and sell where it's wanted (gold).
+Men eat every day and are paid every week. They like more than one kind of food, and salt. Warband shows what lifts their spirits and what sinks them. Buy where a thing's made (green) and sell where it's wanted (gold).
 
 A king passes laws, picks governors and hears petitions. Rule badly and lords plot, and cities go. With Delhi, Agra, ten more cities and enough friends, you can be crowned Emperor.
+
+Camp (the button at the top) puts up your tents. Everybody who rides with you is by the fire, and so are the cook and a barber. There's a barber in every sarai too.
 
 Companions, lovers and lords all remember what you do. Every one of them can say no.
 
@@ -477,7 +479,7 @@ func pause_campaign() -> void:
 ## A dark page with a line on it, while something big is made ready. False if one's up already.
 var covered: CanvasLayer
 
-func cover(words: String) -> bool:
+func cover(words: String, picture := "road") -> bool:
 	if covered:
 		return false
 	covered = CanvasLayer.new()
@@ -485,7 +487,17 @@ func cover(words: String) -> bool:
 	var dark := ColorRect.new()
 	dark.color = Color("1c1114")
 	dark.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var l := Kit.label(words + "...", 26, Kit.CREAM)
+	if ResourceLoader.exists("res://assets/scenes/%s.jpg" % picture):
+		var t := TextureRect.new()
+		t.texture = load("res://assets/scenes/%s.jpg" % picture)
+		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		t.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		t.modulate = Color(0.62, 0.58, 0.58)
+		dark.add_child(t)
+	var l := Kit.title(words, 36)
+	l.add_theme_constant_override("outline_size", 10)
+	l.add_theme_color_override("font_outline_color", Color(0.08, 0.04, 0.03, 0.9))
 	l.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -502,16 +514,32 @@ func uncover() -> void:
 
 
 ## The big things that every street needs are fetched while the title's up.
+const FIRST := ["assets/people/own_m.glb", "assets/people/own_f.glb", "assets/people/m_padded.glb", "assets/people/f_jama.glb", "assets/people/hat_plain.glb", "assets/people/hat_veil.glb", "assets/anims/idle-a.glb"]
 const EARLY := ["assets/town/walls_a.webp", "assets/town/walls_n.webp", "assets/town/props_a.webp", "assets/town/props_n.webp", "assets/town/props.glb", "assets/people/cloth.webp", "assets/people/crowd_m.res", "assets/people/crowd_f.res"]
 var kept: Array = []
+var fetched := false
 
 func _fetch() -> void:
-	for p in EARLY:
-		ResourceLoader.load_threaded_request("res://" + p)
-	for p in EARLY:
-		while ResourceLoader.load_threaded_get_status("res://" + p) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-			await get_tree().process_frame
-		kept.append(ResourceLoader.load_threaded_get("res://" + p))
+	if DisplayServer.get_name() == "headless" and not "--fetch" in OS.get_cmdline_user_args():
+		return
+	# Your own face first, for the page where you make it. Then the towns, then everybody and everything in them.
+	var all: Array = FIRST + EARLY
+	for d in ["people", "anims", "horse", "field"]:
+		for f in ResourceLoader.list_directory("res://assets/" + d):
+			if not "assets/%s/%s" % [d, f] in all and not f.ends_with("/"):
+				all.append("assets/%s/%s" % [d, f])
+	for i in range(0, all.size(), 6):
+		var few: Array = all.slice(i, i + 6)
+		for p in few:
+			ResourceLoader.load_threaded_request("res://" + p)
+		for p in few:
+			while ResourceLoader.load_threaded_get_status("res://" + p) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+				await get_tree().process_frame
+			if ResourceLoader.load_threaded_get_status("res://" + p) == ResourceLoader.THREAD_LOAD_LOADED:
+				kept.append(ResourceLoader.load_threaded_get("res://" + p))
+	fetched = true
+	if scene == null and (campaign == null or campaign.street == null):
+		add_child(Warm.new())
 
 
 func streets(on: bool) -> void:
@@ -588,6 +616,10 @@ func _unhandled_key_input(e: InputEvent) -> void:
 		else:
 			_clear()
 		get_viewport().set_input_as_handled()
+
+
+func _exit_tree() -> void:
+	Depot.clear()
 
 
 func _notification(what: int) -> void:

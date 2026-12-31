@@ -110,6 +110,9 @@ func _process(dt: float) -> void:
 		f.label.queue_free()
 		feed.erase(f)
 	foot.visible = street == null
+	if street == null:      # the next town goes up while you're on your way, or while you're reading
+		Depot.effort(open and Input.get_last_mouse_velocity().length() < 40.0)
+		Depot.start(w.s.at if w.s.at != "" else str(w.s.get("goal", "")))
 	if open or app.busy() or street:
 		return
 	var moving: bool = not w.s.path.is_empty() or w.s.get("hunt", -1) >= 0
@@ -441,9 +444,10 @@ var street: TownScene
 
 ## Building a city takes a few seconds, so say what's happening first.
 func _walk_in(id: String) -> void:
-	if app.cover("You ride in to %s" % (World.data.cities[id].name if World.data.cities.has(id) else World.data.villages[id].name)):
+	if app.cover("You ride in to %s" % (World.data.cities[id].name if World.data.cities.has(id) else World.data.villages[id].name), World.data.cities[id].pic if World.data.cities.has(id) else "road"):
 		await get_tree().process_frame
 		await get_tree().process_frame
+		await Depot.take(id)
 		_enter(id)
 		await get_tree().process_frame
 		await get_tree().process_frame
@@ -471,6 +475,7 @@ func _exit_tree() -> void:
 
 func _leave_street() -> void:
 	if street:
+		street.give_back()
 		street.queue_free()
 		street = null
 		map.show()
@@ -541,15 +546,16 @@ func _market(id: String) -> void:
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 26)
-	grid.add_theme_constant_override("v_separation", 4)
-	box.add_child(grid)
+	grid.add_theme_constant_override("v_separation", 0)
+	_scroll(box, 440).add_child(grid)
 	for g in World.data.goods:
 		var row := Kit.row(8)
 		grid.add_child(row)
 		var made: bool = c.makes.has(g)
 		var want: bool = c.wants.has(g)
-		var n := Kit.label(World.data.goods[g].name, 15, Kit.GREEN if made else (Kit.GOLD if want else Kit.CREAM))
-		n.custom_minimum_size.x = 158
+		row.add_child(Icons.of("goods", g, 40))
+		var n := Kit.label(World.data.goods[g].name + (" (food)" if int(World.data.goods[g].food) > 0 else ""), 15, Kit.GREEN if made else (Kit.GOLD if want else Kit.CREAM))
+		n.custom_minimum_size.x = 150
 		n.tooltip_text = "Made here, so it's cheap." if made else ("Wanted here, so it sells well." if want else "")
 		n.mouse_filter = MOUSE_FILTER_PASS
 		row.add_child(n)
@@ -1230,7 +1236,7 @@ func _battle(foes: Array, place: String, title: String, alone := false) -> void:
 	var spec := {
 		mine = [] if alone else w.my_line(120), theirs = foes, title = title, land = World.land_at(w.s.pos), place = place, seed = int(w.s.pos.x * 7 + w.s.pos.y * 13),
 		colours = [Color("c8262c") if w.my_realm() == "" else w.realm_colour(w.my_realm()), _foe_colour()],
-		hero = {sex = w.s.me.sex, gear = _my_gear(), hp = w.s.hp, full = w.full_hp(), sword = w.s.skill.sword, turban = World.data.samaj[w.s.me.samaj].colour, name = w.s.me.name},
+		hero = {sex = w.s.me.sex, gear = _my_gear(true), hp = w.s.hp, full = w.full_hp(), sword = w.s.skill.sword, turban = World.data.samaj[w.s.me.samaj].colour, name = w.s.me.name},
 	}
 	if fight.why == "storm":
 		spec.siege = {city = fight.city, prep = fight.how, size = float(World.data.cities[fight.city].people)}
@@ -1240,10 +1246,12 @@ func _battle(foes: Array, place: String, title: String, alone := false) -> void:
 	app.fight(spec, _settle)
 
 
-func _my_gear() -> Dictionary:
+func _my_gear(armed := false) -> Dictionary:
 	var g: Dictionary = w.gear().duplicate()
 	g.head = w.s.me.get("head", "f1" if w.s.me.sex == "f" else "m1")
 	g.own = w.s.me.get("own", {})
+	if w.s.me.get("bare", false) and not armed:      # in company; it goes back on for a fight
+		g.hat = "none"
 	return g
 
 
@@ -1411,25 +1419,25 @@ func event(e: Dictionary) -> void:
 	var p: String = pics.get(e.id, "road")
 	if not ResourceLoader.exists("res://assets/scenes/%s.jpg" % p):
 		p = "road"
-	var box := _page("On the road", _scene(p, 300), e.text)
+	var box := _page("On the road", _scene(p, 300), w.sexed(e.text))
 	for o in e.options:
-		_act(box, o.text, func():
+		_act(box, w.sexed(o.text), func():
 			w.effects(o.does)
 			_digest_quiet()
 			if o.after == "":
 				close()
 			else:
-				_tell("On the road", _scene(p, 300), o.after, close))
+				_tell("On the road", _scene(p, 300), w.sexed(o.after), close))
 
 
 # --- Lists -----------------------------------------------------------------
 
 func _warband() -> void:
 	if app.busy() or not fight.is_empty(): return
-	var box := _page("Your warband", null, "%d men, %d a week in pay. They're %s." % [w.men(), w.wages(), "singing" if w.s.morale > 70 else ("steady" if w.s.morale > 40 else ("grumbling" if w.s.morale > 20 else "counting the exits"))])
-	var row := Kit.row(24)
+	var box := _page("Your warband", null, "%d men, %d a week in pay. They're %s." % [w.men(), w.wages(), Mood.word(w.s.morale)], 1190)
+	var row := Kit.row(22)
 	box.add_child(row)
-	var left := _scroll(row, 400)
+	var left := _scroll(row, 420)
 	left.add_child(Kit.title("Soldiers", 20))
 	for t in w.s.troops:
 		var r := Kit.row(8)
@@ -1449,18 +1457,107 @@ func _warband() -> void:
 			_warband()))
 	if w.s.troops.is_empty():
 		_note(left, "Nobody. Villages have young men, and cities have old soldiers.")
-	var right := _scroll(row, 400)
-	right.add_child(Kit.title("Companions", 20))
+	var mid := _scroll(row, 420)
+	mid.add_child(Kit.title("Companions", 20))
 	for id in w.with_me():
 		var c: Dictionary = World.data.comps[id]
 		var st: Dictionary = w.s.comps[id]
-		_person_row(right, c, "%s, %s%s" % [c.name, c.job.to_lower(), " (hurt, %d days)" % ceili(st.hurt) if st.hurt > 0 else ""], _my_companion.bind(id))
+		_person_row(mid, c, "%s, %s%s" % [c.name, c.job.to_lower(), " (hurt, %d days)" % ceili(st.hurt) if st.hurt > 0 else ""], _my_companion.bind(id))
 	for id in w.s.kin:
 		if w.s.kin[id].state in ["wed", "lover"]:
-			_person_row(right, World.data.kin[id], "%s, your %s" % [World.data.kin[id].name, _tie(id)], _my_love.bind(id))
+			_person_row(mid, World.data.kin[id], "%s, your %s" % [World.data.kin[id].name, _tie(id)], _my_love.bind(id))
 	if w.with_me().is_empty():
-		_note(right, "Look for companions at the sarai in each city.")
-	_act(box, "Close", _back_home)
+		_note(mid, "Look for companions at the sarai in each city.")
+	var right := Kit.col(4)
+	right.custom_minimum_size.x = 340
+	row.add_child(right)
+	_mood_sum(right, 262)
+	_act(right, "What does all that mean?", _mood.bind(_warband))
+	var f := _flow(box)
+	if not camping():
+		_act(f, "Make camp and walk round", _camp)
+	_act(f, "Close", _back_home)
+
+
+## The spirits of the men, added up like a bill.
+func _mood_sum(box: Control, tall: float, why := false) -> void:
+	var now: float = w.s.morale
+	var to := Mood.aim(w)
+	var head := Kit.row(10)
+	box.add_child(head)
+	head.add_child(Kit.title("Spirits %d" % roundi(now), 20))
+	var b := Kit.bar(now, 130, Kit.feel(now), 9)
+	b.size_flags_vertical = SIZE_SHRINK_CENTER
+	head.add_child(b)
+	var list := _scroll(box, tall)
+	list.add_theme_constant_override("separation", 5 if why else 1)
+	for r in Mood.reasons(w):
+		var line := Kit.row(8)
+		list.add_child(line)
+		var n := Kit.label("%+d" % r[1] if r[1] != Mood.START else str(int(r[1])), 15, Kit.CREAM if r[1] == Mood.START else (Kit.GREEN if r[1] > 0 else Kit.ROSE), Kit.semi)
+		n.custom_minimum_size.x = 36
+		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		line.add_child(n)
+		if why:
+			var c := Kit.col(0)
+			c.size_flags_horizontal = SIZE_EXPAND_FILL
+			line.add_child(c)
+			c.add_child(Kit.label(r[0], 15, Kit.CREAM, Kit.semi))
+			c.add_child(Kit.label(r[2], 13, Kit.DIM, null, true))
+		else:
+			var l := Kit.label(r[0], 14)
+			l.tooltip_text = r[2]
+			l.mouse_filter = MOUSE_FILTER_PASS
+			line.add_child(l)
+	var way := "They'll stay there." if absf(to - now) < 1.5 else ("Rising to %d over the next days." % roundi(to) if to > now else "Falling to %d over the next days." % roundi(to))
+	box.add_child(Kit.label("= %d.  %s" % [roundi(to), way], 15, Kit.GREEN if to > now + 1.5 else (Kit.ROSE if to < now - 1.5 else Kit.GOLD), Kit.semi, true))
+
+
+## The whole sum, with reasons, and what'd help most.
+func _mood(back: Callable) -> void:
+	var box := _page("How the men feel", null, "They're %s. %s" % [Mood.word(w.s.morale), Mood.effects(w)], 1100)
+	var row := Kit.row(28)
+	box.add_child(row)
+	var a := Kit.col(4)
+	a.size_flags_horizontal = SIZE_EXPAND_FILL
+	row.add_child(a)
+	_mood_sum(a, 360, true)
+	var b := Kit.col(7)
+	b.custom_minimum_size.x = 430
+	row.add_child(b)
+	b.add_child(Kit.title("What would help", 20))
+	var tips := Mood.advice(w)
+	for t in tips.slice(0, 6):
+		b.add_child(Kit.label("+%d   %s" % [roundi(t[1]), t[0]], 15, Kit.GREEN, null, true))
+	if tips.is_empty():
+		_note(b, "Nothing you're not doing already.")
+	b.add_child(Kit.title("What passes", 20))
+	_note(b, "A won battle lifts them by 8, a lost one costs 14, supper at an inn gives 8, and a wedding 15. Those wear off, about a tenth of the way back each day.")
+	b.add_child(Kit.title("The pot", 20))
+	_pot_row(b)
+	_act(_flow(box), "Back", back)
+
+
+## What there is to eat, in pictures.
+func _pot_row(box: Control) -> void:
+	var f := _flow(box)
+	for g in Mood.foods(w) + Mood.TASTES.keys().filter(func(g): return w.s.goods.get(g, 0) > 0):
+		var c := Kit.col(0)
+		f.add_child(c)
+		c.add_child(Icons.of("goods", g, 56))
+		var l := Kit.label("%s ×%d" % [World.data.goods[g].name, w.s.goods[g]], 12, Kit.DIM)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		c.add_child(l)
+	_note(box, "Enough for %d days." % int(w.food_days()))
+
+
+func _pot(back: Callable) -> void:
+	var had: Array = Mood.foods(w)
+	var line: String = "He doesn't look up. \"%s\"" % ("There's a pot, there's water, and there's a philosophy. I'm working on the philosophy." if had.is_empty() else ("It's %s. Yesterday it was %s. I've been calling it different names, and they've noticed." % [World.data.goods[had[0]].name.to_lower(), World.data.goods[had[0]].name.to_lower()] if had.size() == 1 else ("Bring me salt and something that used to have legs, and I'll bring you an army." if had.size() < 4 else "Taste that. Go on. There's men in Delhi with four cooks who won't eat this tonight.")))
+	var box := _page("The cook", null, line)
+	_pot_row(box)
+	_act(box, "How are the men?", _mood.bind(_pot.bind(back)))
+	_act(box, "Carry on", back)
 
 
 func _tie(id: String) -> String:
@@ -1470,12 +1567,35 @@ func _tie(id: String) -> String:
 
 
 func _back_home() -> void:
-	if World.data.cities.has(w.s.at):
+	if camping():
+		close()
+	elif World.data.cities.has(w.s.at):
 		city(w.s.at)
 	elif World.data.villages.has(w.s.at):
 		village(w.s.at)
 	else:
 		close()
+
+
+func _warband_or_camp() -> void:
+	if camping():
+		close()
+	else:
+		_warband()
+
+
+## A proper talk if there's one to be had. If you've only just had one, a word in passing, and when there'll be more.
+func _sit(box: Control, id: String, left: float, back: Callable) -> void:
+	var p := w.person(id)
+	if left < 0.0:
+		_act(box, "Sit and talk", _talk.bind(id, back))
+		return
+	_act(box, "Say good evening", func():
+		var said: Array = ["hello", "road1", "road2", "pleased"].map(func(k): return w.voice(id, k)).filter(func(l): return l != "")
+		var last: int = w.s.get_or_add("said", {}).get(id, -1) + 1
+		w.s.said[id] = last
+		_tell(p.name, _face(p), "\"%s\"" % said[last % said.size()] if not said.is_empty() else "%s smiles, and moves over to make room by the fire. You both watch it for a while. It's enough." % p.name.split(" ")[0], back))
+	_note(box, "You've talked lately. There'll be something new to say in %s." % ("a day" if left <= 1.0 else "%d days" % ceili(left)))
 
 
 func _my_companion(id: String) -> void:
@@ -1489,7 +1609,7 @@ func _my_companion(id: String) -> void:
 		_note(box, "%s. %s" % [World.cap(deep.traits), deep.past])
 	if w.may_court(id):
 		box.add_child(_heart(st.love))
-	_act(box, "Sit and talk", _talk.bind(id, _my_companion.bind(id)), "Every two days", w.s.day - st.talk > 2)
+	_sit(box, id, 2.0 - (w.s.day - st.talk), _my_companion.bind(id))
 	if w.may_court(id) and st.love >= 35 and w.bond(id) == "" and not app.janta and World.data.people.get(id, {}).get("wed", "") != "wife":
 		_act(box, "Share my tent", _ask_lover.bind(id, _my_companion.bind(id)))
 	if w.may_court(id) and st.love >= 55 and w.bond(id) != "wed":
@@ -1510,8 +1630,8 @@ func _my_companion(id: String) -> void:
 		st.state = ""
 		st.city = w.near_city()
 		st.bond = ""
-		_warband())
-	_act(box, "Back", _warband)
+		_warband_or_camp())
+	_act(box, "Back", _warband_or_camp)
 
 
 func _my_love(id: String) -> void:
@@ -1520,7 +1640,7 @@ func _my_love(id: String) -> void:
 	var box := _page(k.name, _face(k), k.text)
 	_note(box, "Your %s, of the house of %s. Wants %s, and is afraid of %s." % [_tie(id), World.data.lords[k.house].name, k.want, k.fear])
 	box.add_child(_heart(st.love))
-	_act(box, "Sit and talk", _talk.bind(id, _my_love.bind(id)), "Every five days", w.s.day - st.visit > 5)
+	_sit(box, id, 5.0 - (w.s.day - st.visit), _my_love.bind(id))
 	if st.get("rides", false):
 		if not app.janta:
 			_act(box, "Spend the evening together", func(): _tell(k.name, _face(k), w.evening(id), _my_love.bind(id)))
@@ -1533,7 +1653,7 @@ func _my_love(id: String) -> void:
 		_act(box, "Ride with me again", func():
 			st.rides = true
 			_my_love(id))
-	_act(box, "Back", _warband)
+	_act(box, "Back", _warband_or_camp)
 
 
 func _you() -> void:
@@ -1669,8 +1789,10 @@ func _gear_row(list: Control, slot: String, g: String, label: String, f: Callabl
 	var d := Gear.find(slot, g)
 	var r := Kit.row(12)
 	list.add_child(r)
+	r.add_child(Icons.of(slot, g, 72, w.s.me.sex))
 	var c := Kit.col(0)
 	c.size_flags_horizontal = SIZE_EXPAND_FILL
+	c.size_flags_vertical = SIZE_SHRINK_CENTER
 	r.add_child(c)
 	var worn: bool = w.gear().get(slot, "") == g or (slot == "weapon" and w.s.gear.side == g)
 	c.add_child(Kit.label(d.name + ("   (you have this on)" if worn else ""), 16, Kit.GOLD, Kit.semi))
@@ -1766,27 +1888,193 @@ func _journal() -> void:
 	_act(box, "Close", _back_home)
 
 
+# --- Camp ------------------------------------------------------------------------
+
+func camping() -> bool:
+	return street is CampScene
+
+
+## Everybody by the fire: wives, husbands and lovers who ride with you, then companions.
+func camp_people() -> Array:
+	var loves: Array = (w.spouses() + w.lovers()).filter(func(id): return w.s.comps[id].state == "with" if w.s.comps.has(id) else w.s.kin[id].get("rides", false))
+	return loves + w.with_me().filter(func(id): return not id in loves)
+
+
+## The button at the top. It pitches the camp, or if you're standing in it, lists everything there.
 func _camp() -> void:
 	if app.busy() or not fight.is_empty(): return
-	if w.s.at != "":
-		say("You're in a town. There are beds.")
+	if camping():
+		_camp_list()
 		return
+	if w.s.get("sneaking", false):
+		say("You're supposed to be a cloth merchant tonight. Cloth merchants don't pitch forty tents.", true)
+		return
+	if street and street.inside != "":
+		say("Finish indoors first. L takes you back to the street.", true)
+		return
+	_pitch()
+
+
+func _pitch() -> void:
+	if app.cover("The tents go up" if w.s.at == "" else "You go back out to the camp by the gate", "camp_snow" if World.land_at(w.s.pos) == "mountain" else "camp_night"):
+		await get_tree().process_frame
+		await get_tree().process_frame
+		_make_camp()
+		await get_tree().process_frame
+		await get_tree().process_frame
+		app.uncover()
+
+
+func _make_camp() -> void:
+	close()
+	_leave_street()
+	waiting = false
+	Guard.save(w)
+	Guard.doing("the camp")
+	app.streets(true)
+	street = CampScene.new()
+	street.app = app
+	street.c = self
+	street.w = w
+	street.id = "camp"
+	map.hide()
+	app.add_child(street)
+
+
+## Back to the road, or to the town that you camped outside.
+func break_camp() -> void:
+	if not camping():
+		return
+	close()
+	_leave_street()
+	if World.data.cities.has(w.s.at):
+		city(w.s.at)
+	elif World.data.villages.has(w.s.at):
+		village(w.s.at)
+
+
+func _camp_list() -> void:
 	var box := _page("Camp", _scene("camp_snow" if World.land_at(w.s.pos) == "mountain" else "camp_night", 280), "Fires, tents, somebody tuning something. The men are arguing about which of the four princes snores.")
-	_act(box, "Drill the men for three days", func():
+	var who := camp_people()
+	if not who.is_empty():
+		box.add_child(Kit.title("By the fire", 20))
+		var v := _scroll(box, minf(210.0, 68.0 * ceili(who.size() / 2.0)))
+		var grid := GridContainer.new()
+		grid.columns = 2
+		grid.add_theme_constant_override("h_separation", 12)
+		grid.size_flags_horizontal = SIZE_EXPAND_FILL
+		v.add_child(grid)
+		for id in who:
+			var hold := Kit.col(0)
+			hold.size_flags_horizontal = SIZE_EXPAND_FILL
+			grid.add_child(hold)
+			var is_comp: bool = w.s.comps.has(id)
+			var new_talk: bool = w.s.day - (w.s.comps[id].talk if is_comp else w.s.kin[id].visit) > (2 if is_comp else 5)
+			_person_row(hold, w.person(id), "%s%s" % [w.person(id).name, "  •" if new_talk else ""], _my_companion.bind(id) if is_comp else _my_love.bind(id))
+		_note(box, "A dot means that they've got something to talk about.")
+	else:
+		_note(box, "Nobody you'd call a friend rides with you yet. The sarai in each city is the place to look.")
+	var f := _flow(box)
+	_act(f, "Rest until morning", _rest_in_camp)
+	_act(f, "Drill the men for three days", func():
+		w.s.path = []
 		for i in 3:
 			w.step(1.0)
 		for t in w.s.troops:
 			t.xp += t.n * (1.2 + w.best("train") * 0.5)
 		_digest_quiet()
-		_camp())
-	var loves := (w.spouses() + w.lovers()).filter(func(id): return w.s.comps[id].state == "with" if w.s.comps.has(id) else w.s.kin[id].get("rides", false))
-	for id in loves:
-		_act(box, "Go and find %s" % w.person(id).name.split(" ")[0], _my_companion.bind(id) if w.s.comps.has(id) else _my_love.bind(id))
-	var pals := w.with_me().filter(func(id): return w.s.day - w.s.comps[id].talk > 2)
-	if not pals.is_empty():
-		var pal: String = pals[w.rng.randi() % pals.size()]
-		_act(box, "Sit by the fire with %s" % World.data.comps[pal].name, _talk.bind(pal, _camp))
-	_act(box, "Strike camp", close)
+		_tell("Three days' drill", null, "Left foot, other left foot. By the third morning they can turn round without anybody being hurt, and the sergeant's voice has gone.", _camp_list), "They learn faster with a companion who trains")
+	_act(f, "The cook's pot", _pot.bind(_camp_list))
+	_act(f, "The barber", _barber)
+	_act(f, "How are the men?", _mood.bind(_camp_list))
+	_act(f, "Your bag", _bag)
+	var g := _flow(box)
+	_act(g, "Walk round the camp", close)
+	_act(g, "Strike camp", break_camp)
+
+
+func _rest_in_camp() -> void:
+	w.s.path = []
+	w.step(1.0)
+	w.s.rested = w.s.day
+	w.s.hp = w.full_hp()
+	_digest_quiet()
+	_tell("Morning", null, ["Somebody's burnt the porridge, and somebody else is singing about it. You feel better than you did.", "Mist on the horses. The watch says that nothing came near but a fox, and that it seemed disappointed.", "You slept through the drum. Nobody's going to mention it."][int(w.s.day) % 3], close)
+
+
+func _tent() -> void:
+	var box := _page("Your tent", null, "A lamp, a carpet and a box with a lock. It's the only place in the camp where nobody asks you anything.")
+	_act(box, "Rest until morning", _rest_in_camp, "Heals you, and lets the men get over the road")
+	for id in w.spouses() + w.lovers():
+		if id in camp_people():
+			_act(box, "Send for %s" % w.person(id).name.split(" ")[0], _my_companion.bind(id) if w.s.comps.has(id) else _my_love.bind(id))
+	_act(box, "What you carry and wear", _bag)
+	_act(box, "Your past", _your_past) if not w.s.me.get("story", []).is_empty() else null
+	_act(box, "Out", close)
+
+
+## Hair, beard and marks, in the campaign that you're already playing.
+func _barber() -> void:
+	var me: Dictionary = w.s.me
+	var done := func():
+		if street:
+			street.dress_me()
+		close()
+	if me.get("own", {}).is_empty():
+		var p := _page("The barber", _my_face(), "He walks right round you, twice. \"I can't cut a painting,\" he says.")
+		_note(p, "Your portrait's a painting, so he can't change it. You can have a face of your own instead, the one that you fight and walk about with, and then he can. The painting's kept, and you can go back to it here.")
+		_act(p, "Show me my own face", func():
+			me.own = me.get("own_kept", {})
+			if me.own.is_empty():
+				me.own = Own.roll(me.sex, me.samaj, w.rng)
+			_barber())
+		_act(p, "Another day", close)
+		return
+	var o: Dictionary = me.own
+	var bare: bool = me.get("bare", false)
+	var look_ := Gear.look_of(_my_gear(), me.sex, "c8262c", 0.3)
+	look_.hat = ""      # it comes off in the chair
+	var face_ := Studio.new().setup(look_, 270, true)
+	var box := _page("The barber", face_, "\"Sit, sit. Who did this to you last time? No, don't tell me. I'd have to go and find him.\"")
+	var again := func():
+		Own.dress(face_.face, o, "")
+	var choose := func(head: String, names: Array, key: String, now: int):
+		var r := Kit.row(8)
+		box.add_child(r)
+		var l := Kit.label(head, 15, Kit.DIM)
+		l.custom_minimum_size.x = 70
+		r.add_child(l)
+		var f := _flow(r)
+		f.size_flags_horizontal = SIZE_EXPAND_FILL
+		var all: Array = []
+		for i in names.size():
+			var b := _act(f, names[i], func():
+				o[key] = i
+				for k in all.size():
+					all[k].button_pressed = k == i
+				again.call())
+			b.toggle_mode = true
+			b.button_pressed = i == now
+			all.append(b)
+	choose.call("Hair", Own.LOCKS[o.sex].map(func(x): return x[0]), "locks", int(o.get("locks", 0)))
+	if me.sex == "m":
+		choose.call("Beard", Own.BEARDS.map(func(x): return x[0]), "beard", int(o.get("beard", 0)))
+	choose.call("Colour", Own.HAIR_NAMES, "hair", int(o.get("hair", 0)))
+	if me.has("face") and me.get("painted", false):
+		_act(box, "That isn't me. Try another face", func():
+			me.own = Own.roll(me.sex, me.samaj, w.rng)
+			_barber())
+		_act(box, "Go back to my painting", func():
+			me.own_kept = me.own
+			me.own = {}
+			done.call())
+	if w.gear().get("hat", "none") != "none":
+		var hb := _act(box, "Go bareheaded in towns and in camp: %s" % ("yes" if bare else "no"), func():
+			me.bare = not bare
+			_barber(), "Otherwise a turban or a veil covers most of it. It goes back on for a fight")
+		hb.toggle_mode = true
+		hb.button_pressed = bare
+	_act(box, "Hold up the mirror", done)
 
 
 func _throne() -> void:

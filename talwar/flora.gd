@@ -92,8 +92,7 @@ static func bark() -> StandardMaterial3D:
 
 static func leaf_material(pic: String, dye: Color, dye2: Color, sway := 0.12) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
-	m.shader = Shader.new()
-	m.shader.code = LEAF_SHADER.replace("%s", Look.COLOUR)
+	m.shader = Look.shader(LEAF_SHADER)
 	m.set_shader_parameter("leaves", load("res://assets/field/%s.png" % pic))
 	m.set_shader_parameter("dye", Vector3(dye.r, dye.g, dye.b))
 	m.set_shader_parameter("dye2", Vector3(dye2.r, dye2.g, dye2.b))

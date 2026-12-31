@@ -450,7 +450,7 @@ def w_quiver(M): M.tube([(0, 0, -.28), (0, 0, 0), (0, 0, .22)], [.035, .045, .05
 def dish(M, r, depth, col, rim, boss, star=False):
     R = []; n = 32
     for i in range(9): t = i / 8; R.append([(r * t * math.cos(TAU * j / n), -depth * (1 - t * t) + (.012 if i == 8 else 0), r * t * math.sin(TAU * j / n)) for j in range(n)])
-    M.grid(R, lambda i, j: rim if i >= 7 else (BR if star and i in (3, 4) and j % 4 == 0 else shade(col, .8 + .2 * i / 8))); M.grid([[(x, y + .010, z) for x, y, z in q] for q in R], lambda i, j: (*LEATHER, PAINT), flip=True)
+    M.grid(R, lambda i, j: rim if i >= 7 else (BR if star and i in (3, 4) and j % 4 == 0 else shade(col, .8 + .2 * i / 8)), flip=True); M.grid([[(x, y + .010, z) for x, y, z in q] for q in R], lambda i, j: (*LEATHER, PAINT))
     for s_ in (-1, 1): M.tube([(s_ * .055, -depth * .75, -.075), (s_ * .012, .0, -.055), (0, .002, 0), (s_ * .012, .0, .055), (s_ * .055, -depth * .75, .075)], .0085, (.30, .05, .03, PAINT), None, 6)
     M.ball((0, -depth + .022, 0), (.06, .012, .06), (.34, .07, .04, PAINT), None, 12, 6)
     for k in range(4): a = math.pi / 4 + k * math.pi / 2; M.ball((r * .42 * math.cos(a), -depth * .85, r * .42 * math.sin(a)), (.03, .018, .03), boss, None, 10, 6)
@@ -467,7 +467,7 @@ if __name__ == '__main__':
             if not os.environ.get('JUST') or k in os.environ['JUST'].split(','): body(k, *a)
     if only != 'bodies':
         for k, fn in list(globals().items()):
-            if k[:2] in ('h_', 'w_', 's_') and callable(fn): thing({'h': 'hat_', 'w': 'arm_', 's': 'shield_'}[k[0]] + k[2:], fn)
+            if k[:2] in ('h_', 'w_', 's_') and callable(fn) and (not os.environ.get('JUST') or k in os.environ['JUST'].split(',')): thing({'h': 'hat_', 'w': 'arm_', 's': 'shield_'}[k[0]] + k[2:], fn)
     if len(sys.argv) > 3:
         bpy.ops.wm.read_factory_settings(use_empty=True); HP = sys.argv[4]; ims = {}
         C = {'dye': [(.72, .62, .46), (.30, .07, .05), (.62, .30, .06), (.14, .20, .32), (.55, .50, .42), (.35, .05, .10), (.10, .22, .16), (.62, .12, .16)], 'dye2': [(.55, .06, .05), (.75, .45, .08), (.45, .04, .03), (.70, .55, .3), (.05, .25, .15), (.75, .5, .1), (.6, .1, .05), (.75, .42, .06)]}

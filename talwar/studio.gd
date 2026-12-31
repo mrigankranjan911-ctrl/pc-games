@@ -34,8 +34,7 @@ func setup(look: Dictionary, wide: float, live_ := false) -> Studio:
 	pic.position = Vector2(wide * .035, wide * 1.2 * .035)
 	pic.size = Vector2(wide * .93, wide * 1.2 * .95)
 	var m := ShaderMaterial.new()
-	m.shader = Shader.new()
-	m.shader.code = PAINT
+	m.shader = Look.shader(PAINT)
 	pic.material = m
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(pic)
@@ -86,8 +85,8 @@ func _room() -> void:
 	cam.fov = 14.5
 	view.add_child(cam)
 	var y := 1.645 if look_sex == "m" else 1.62
-	cam.position = Vector3(0, y + 0.01, 2.05)
-	cam.look_at(Vector3(0, y - 0.035, 0))
+
+	cam.look_at_from_position(Vector3(0, y + 0.01, 2.05), Vector3(0, y - 0.035, 0))
 	who.rotation.y = -0.22
 
 

@@ -64,6 +64,7 @@ var place := ""                 ## "village" or "city" puts buildings behind the
 var level := 0.0                ## flat out to here, for a town
 var colours := [Color(0.85, 0.42, 0.06), Color(0.10, 0.30, 0.22)]
 var L: Dictionary
+var dusk: Array = []           ## the colours of the sky and the haze, if the sun's going down
 var grass: ShaderMaterial
 var noise := FastNoiseLite.new()
 static var grass_level := 2     ## 0 off, 1 light, 2 full
@@ -78,8 +79,47 @@ func height(x: float, z: float) -> float:
 	return h
 
 
+var made := false
+var sun: DirectionalLight3D
+var sky: Environment
+var stalks: MultiMesh
+
+
 func _ready() -> void:
+	if not made:
+		make(Pace.now())
+	Look.apply(get_viewport())
+	Look.opened()
+
+
+## There's one lamp and one sky that the drawing settings look after: those of the field you're standing in.
+func _enter_tree() -> void:
+	if sun == null:
+		_colours()
+		_light()
+		sun = Look.lamp
+		sky = Look.air
+		Look.blades = stalks if stalks else Look.blades
+		return
+	Look.lamp = sun
+	Look.air = sky
+	Look.blades = stalks
+	if is_node_ready():
+		Look.apply(get_viewport())
+		Look.opened()
+
+
+func _colours() -> void:
 	L = LANDS[land]
+	if not dusk.is_empty():
+		L = L.duplicate()
+		L.merge({sky = dusk[0], haze = dusk[1], sun = Color(1.0, 0.76, 0.56), fog = L.fog * 1.2}, true)
+
+
+## Builds the ground and what grows on it. It can be done before the field's shown, a bit at a time.
+func make(pace: Pace) -> void:
+	made = true
+	_colours()
 	if place in ["town", "hamlet"]:
 		level = 104.0 if place == "town" else 42.0
 	noise.seed = seed_
@@ -87,16 +127,18 @@ func _ready() -> void:
 	noise.fractal_octaves = 4
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_
-	_light()
 	var mask := _mask()
+	await pace.rest()
 	_ground(mask)
+	await pace.rest()
 	if place != "town":
 		_grass(mask)
+		await pace.rest()
 	for t in L.trees:       # from inside the walls you only see their tops
-		_plant(t[0], t[1] if place != "town" else ceili(t[1] * 0.35), rng)
+		await _plant(pace, t[0], t[1] if place != "town" else ceili(t[1] * 0.35), rng)
+		await pace.rest()
 	_rocks(rng)
-	Look.apply(get_viewport())
-	Look.opened()
+	await pace.rest()
 	if level > 0.0:
 		return
 	for team in 2:
@@ -109,7 +151,12 @@ func _ready() -> void:
 
 
 func _light() -> void:
-	Look.light(self, L, seed_)
+	if dusk.is_empty():
+		Look.light(self, L, seed_)
+	else:
+		Look.light(self, L, seed_, Vector3(-11, -150, 0), 34.0)
+		Look.lamp.light_energy *= 0.72
+		Look.air.ambient_light_energy *= 0.85
 
 
 ## Where grass grows and where it doesn't. Shared by the ground and the grass, so they agree.
@@ -142,8 +189,7 @@ func _ground(mask: Texture2D) -> void:
 	var mi := MeshInstance3D.new()
 	mi.mesh = st.commit()
 	var m := ShaderMaterial.new()
-	m.shader = Shader.new()
-	m.shader.code = GROUND_SHADER
+	m.shader = Look.shader(GROUND_SHADER)
 	m.set_shader_parameter("grassy", load("res://assets/field/ground_grass.jpg"))
 	m.set_shader_parameter("dirt", load("res://assets/field/ground_dirt.jpg"))
 	m.set_shader_parameter("ground_mask", mask)
@@ -166,8 +212,7 @@ func _grass(mask: Texture2D) -> void:
 		for x in CELLS:
 			im.set_pixel(x, y, Color(height(((x + 0.5) / CELLS - 0.5) * SPAN, ((y + 0.5) / CELLS - 0.5) * SPAN), 0, 0))
 	grass = ShaderMaterial.new()
-	grass.shader = Shader.new()
-	grass.shader.code = Flora.GRASS_SHADER.replace("%s", Look.COLOUR)
+	grass.shader = Look.shader(Flora.GRASS_SHADER)
 	grass.set_shader_parameter("ground_h", ImageTexture.create_from_image(im))
 	grass.set_shader_parameter("ground_mask", mask)
 	grass.set_shader_parameter("h_span", SPAN)
@@ -186,7 +231,9 @@ func _grass(mask: Texture2D) -> void:
 		mm.set_instance_transform(i, Transform3D(Basis(Vector3.UP, rng.randf() * TAU), Vector3(rng.randf() * span, 0, rng.randf() * span)))
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = mm
-	Look.blades = mm
+	stalks = mm
+	if is_inside_tree():
+		Look.blades = mm
 	node.material_override = grass
 	node.custom_aabb = AABB(Vector3(-300, -20, -300), Vector3(600, 80, 600))
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -233,7 +280,7 @@ func _spread(meshes: Array, n: int, from: float, to: float, small: float, big: f
 		add_child(node)
 
 
-func _plant(kind: String, n: int, rng: RandomNumberGenerator) -> void:
+func _plant(pace: Pace, kind: String, n: int, rng: RandomNumberGenerator) -> void:
 	var pic: String = {broad = "leaf_broad", sal = "leaf_broad", bush = "leaf_fine", neem = "leaf_fine", babul = "leaf_fine", palm = "frond", deodar = "needles"}[kind]
 	var mat := Flora.leaf_material(pic, L.leaf, L.leaf2, 0.05 if kind == "bush" else 0.13)
 	var meshes: Array = []
@@ -241,6 +288,7 @@ func _plant(kind: String, n: int, rng: RandomNumberGenerator) -> void:
 		var m := Flora.tree(kind, seed_ + i * 17 + kind.length())
 		m.surface_set_material(1, mat)
 		meshes.append(m)
+		await pace.rest()
 	if kind == "bush":
 		_spread(meshes, n, 24.0, 120.0, 0.7, 1.7, rng, false, 5.0)
 	else:
@@ -369,8 +417,7 @@ func _banner(at: Vector3, colour: Color) -> void:
 	p.orientation = PlaneMesh.FACE_Z
 	flag.mesh = p
 	var m := ShaderMaterial.new()
-	m.shader = Shader.new()
-	m.shader.code = "shader_type spatial; render_mode cull_disabled; uniform vec3 c : source_color; void vertex() { float k = VERTEX.x + 0.95; VERTEX.z += sin(TIME * 5.0 - k * 3.2 + MODEL_MATRIX[3].x) * 0.16 * k; VERTEX.y *= 1.0 - k * 0.42; } void fragment() { ALBEDO = c; ROUGHNESS = 0.9; }"
+	m.shader = Look.shader("shader_type spatial; render_mode cull_disabled; uniform vec3 c : source_color; void vertex() { float k = VERTEX.x + 0.95; VERTEX.z += sin(TIME * 5.0 - k * 3.2 + MODEL_MATRIX[3].x) * 0.16 * k; VERTEX.y *= 1.0 - k * 0.42; } void fragment() { ALBEDO = c; ROUGHNESS = 0.9; }")
 	m.set_shader_parameter("c", colour)
 	flag.material_override = m
 	flag.position = at + Vector3(0.97, 4.6, 0)

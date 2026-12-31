@@ -344,8 +344,21 @@ static func _read_events(from := "events") -> Array:
 		elif line.begins_with(":"):
 			e.text = line.substr(1).strip_edges()
 		elif line.begins_with(">"):
-			var p := line.substr(1).split("|")
+			var p := _bars(line.substr(1))
 			e.options.append({text = p[0].strip_edges(), after = p[1].strip_edges(), does = p[2].strip_edges()})
+	return out
+
+
+## Splits at the bars, except the ones inside [square brackets].
+static func _bars(line: String) -> Array:
+	var out: Array = [""]
+	var deep := 0
+	for ch in line:
+		deep += int(ch == "[") - int(ch == "]")
+		if ch == "|" and deep == 0:
+			out.append("")
+		else:
+			out[-1] += ch
 	return out
 
 
@@ -899,6 +912,7 @@ func _arrived(p: Dictionary) -> void:
 func _new_day() -> void:
 	s.parties = s.parties.filter(func(p): return p.men > 0)
 	_eat()
+	Mood.day(self)
 	_heal()
 	if int(s.day) % 7 == 0:
 		_pay_day()
@@ -937,7 +951,7 @@ func _new_day() -> void:
 		s.next_event = s.day + rng.randf_range(7, 13) - s.wild * 2
 		var here := land_at(s.pos)
 		var near := near_city()
-		var pool: Array = data.events.filter(func(e): return (e.lands[0] == "any" or here in e.lands or e.lands[0].begins_with("in:") and data.cities[near].realm in e.lands[0].substr(3).split("+") or e.lands[0].begins_with("tag:") and e.lands[0].substr(4) in s.me.get("story", [])) and s.day - s.seen.get(e.id, -999.0) > 90)
+		var pool: Array = data.events.filter(func(e): return (e.lands[0] == "any" or here in e.lands or e.lands[0].begins_with("in:") and data.cities[near].realm in e.lands[0].substr(3).split("+") or e.lands[0].begins_with("tag:") and has_past(e.lands[0].substr(4))) and not (e.id == "hearts" and has_past("hearts")) and s.day - s.seen.get(e.id, -999.0) > 90)
 		if not pool.is_empty():
 			var e: Dictionary = pool[rng.randi() % pool.size()]
 			var mine := pool.filter(func(x): return x.lands[0].begins_with("tag:"))
@@ -958,8 +972,12 @@ func _eat() -> void:
 	var larder: float = s.get("larder", 0.0)
 	while larder < need:
 		var ate := false
-		for g in ["grain", "rice", "fruit"]:
+		var kinds: Array = data.goods.keys().filter(func(g): return int(data.goods[g].food) > 0)
+		var last := kinds.find(s.get("ate", ""))      # a different sack each time, so that every kind gets used
+		for i in kinds.size():
+			var g: String = kinds[(last + 1 + i) % kinds.size()]
 			if s.goods.get(g, 0) > 0:
+				s.ate = g
 				s.goods[g] -= 1
 				if s.goods[g] == 0:
 					s.goods.erase(g)
@@ -971,7 +989,6 @@ func _eat() -> void:
 	if larder >= need:
 		s.larder = larder - need
 		s.hungry = 0
-		s.morale = move_toward(s.morale, 60.0, 1.0)
 	else:
 		s.larder = 0.0
 		if s.at != "" and data.cities.has(s.at):     # in a city the men can buy their own supper
@@ -1016,6 +1033,7 @@ func _pay_day() -> void:
 	s.money += earned - due
 	if s.money < 0:
 		s.money = 0
+		s.unpaid = s.day
 		s.morale = maxf(0.0, s.morale - 18.0)
 		tell("You can't pay the men. They're being polite about it, which is worse.", true)
 		if s.morale < 25.0:
@@ -1569,7 +1587,7 @@ func evening(id: String) -> String:
 	st.love = minf(100, st.love + 4)
 	s.morale = minf(100, s.morale + 2)
 	for o in spouses() + lovers():
-		if o != id and heart(o) > 30 and rng.randf() < 0.35:
+		if o != id and heart(o) > 30 and rng.randf() < (0.6 if has_past("hearts") else 0.35):
 			var ot: Dictionary = s.kin[o] if s.kin.has(o) else s.comps[o]
 			ot.love -= 3
 	return ["The lamp goes out. In the morning somebody's left your boots outside the tent, side by side, to be tactful.", "You talk until the watch changes, and then you don't talk.", "The flap's tied. Your captain finds something to do on the other side of camp.", "There's laughing for a while, then the lamp's out. You're late to the march, and nobody says a word."][rng.randi() % 4]
@@ -1672,6 +1690,25 @@ func wear(slot: String, g: String) -> void:
 	if old != "" and Gear.find(slot, old).get("price", 0) > 0:
 		s.bag.append([("weapon" if slot == "side" else slot), old])
 	s.gear[slot] = g
+
+
+## Was that in your past, or has it become true since? "hearts" is a weakness for a pretty face, whichever kind you like.
+func has_past(tag: String) -> bool:
+	var mine: Array = s.me.get("story", [])
+	return "ladies" in mine or "gallants" in mine if tag == "hearts" else tag in mine
+
+
+## Some stories are told of a man and of a woman: [hers|his] takes the first word for a man's story, the second for a woman's.
+func sexed(text: String) -> String:
+	var out := ""
+	for i in text.split("[").size():
+		var part := text.split("[")[i]
+		var end := part.find("]")
+		if i == 0 or end < 0 or not "|" in part.substr(0, end):
+			out += ("[" if i else "") + part
+			continue
+		out += part.substr(0, end).split("|")[int(s.me.sex == "f")] + part.substr(end + 1)
+	return out
 
 
 ## What the fallen leave. Better enemies leave better things.
@@ -1871,6 +1908,11 @@ func effects(text: String) -> void:
 			"comp": s.comps[w[1]].like = clampf(s.comps[w[1]].like + float(w[2]), -100, 100)
 			"kin": s.kin[w[1]].love = clampf(s.kin[w[1]].love + float(w[2]), -50, 100)
 			"give": Story.give(self, w[1])
+			"become" when not has_past(w[1]):
+				var tag: String = {hearts = "gallants" if s.me.sex == "f" else "ladies"}.get(w[1], w[1])
+				s.me.get_or_add("story", []).append(tag)
+				effects(Story.find(tag).does)
+				tell("Something new about you: %s. It's on your page, under Your past." % Story.find(tag).title.to_lower(), true)
 			"health": s.body = clampf(s.get("body", 0.0) + float(w[1]), -40, 40)
 			"garrison": s.cities[w[1]].garrison = clampi(s.cities[w[1]].garrison + int(w[2]), 15, 900)
 			"war":
@@ -1915,6 +1957,10 @@ func _catch_up() -> void:
 		if not s.lords.has(id):
 			var l: Dictionary = data.lords[id]
 			s.lords[id] = {rel = 0, realm = l.realm if s.realms[l.realm].alive else s.cities[l.city].realm, men = int(l.men), held = "", met = false, party = -1, wait = 6.0, visit = -99.0}
+	for g in data.goods:
+		for c in s.cities:
+			if not s.cities[c].mult.has(g):
+				s.cities[c].mult[g] = base_mult(data.cities[c], g)
 	for id in data.kin:
 		if not s.kin.has(id):
 			s.kin[id] = {love = 0, met = false, state = "", visit = -99.0, secret = false}

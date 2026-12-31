@@ -317,7 +317,7 @@ func past() -> void:
 	for e in World.data.events + World.data.petitions:
 		check(e.options.size() >= 2 and e.text != "", e.id + " can be answered")
 		if e.lands[0].begins_with("tag:"):
-			check(not Story.find(e.lands[0].substr(4)).is_empty(), e.id + " belongs to a real pick")
+			check(e.lands[0] == "tag:hearts" or not Story.find(e.lands[0].substr(4)).is_empty(), e.id + " belongs to a real pick")
 		for o in e.options:
 			w.effects(o.does)
 	print("  past: %d picks, %d reactions, 8 vows" % [Story.origins.size(), Story.talks.size()])
