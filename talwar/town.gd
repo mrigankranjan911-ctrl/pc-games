@@ -13,6 +13,7 @@ const CLOTHS := ["b5382c", "d9a441", "3f7d6e", "e8dcc0", "4a6a9c", "c96a3a", "7a
 
 var id := ""
 var is_city := true
+var of_city := ""             ## a village builds the way its city does
 var land := "plains"
 var size := 100.0              ## thousands of people
 var makes: Array = []
@@ -29,19 +30,35 @@ var start := Vector3(0, 0, -60)
 var lamps: Array = []
 var wall_h := 8.0
 var street := 6.0
+var flip := 1.0                ## some cities are laid out the other way round
 var siege := false             ## the gate's shut, with its leaves drawn separately
 
 
 func _ready() -> void:
 	rng.seed = seed_
-	S = STYLES[STYLE_OF.get(land, "mughal")]
+	S = Landmarks.style(id if is_city else of_city)
+	if S.is_empty():
+		S = STYLES[STYLE_OF.get(land, "mughal")].duplicate()
+		S.merge({kind = "mughal", rise = 1.0, cusps = 5, roof = "flat", kiosks = 0.22, balcony = 0.45, up = [0.0, 3.0, 3.0, 3.4, 5.8], palace = "hall", a = "mosque", b = "temple", square = "fountain"})
 	field = Field.new()
 	field.land = land
 	field.seed_ = seed_
 	field.place = "town" if is_city else "hamlet"
 	add_child(field)
 	if is_city:
+		if Landmarks.KIND_OF.has(id) and (Landmarks.KIND_OF.keys().find(id) % 2) == 1:
+			flip = -1.0
+			M.flip = -1.0
 		_city()
+		if flip < 0.0:
+			for s: Dictionary in spots.values() + shops:
+				s.at.x = -s.at.x
+				s.face = -s.face
+				if s.has("seat"):
+					s.seat.x = -s.seat.x
+			for w in ways:
+				for i in 2:
+					w[i].x = -w[i].x
 	else:
 		_village()
 	M.meshes(self)
@@ -72,7 +89,8 @@ func _city() -> void:
 			M.quad(Vector3(-0.95, 0.34, part[0] + 0.3), Vector3(0.95, 0.34, part[0] + 0.3), Vector3(0.95, 0.34, part[1] - 0.3), Vector3(-0.95, 0.34, part[1] - 0.3), Vector3.UP, Color(0.28, 0.48, 0.52), Masonry.WATER)
 			M.solid(Vector3(0, 0, c), Vector3(2.6, 0.4, l))
 	# The square, with a fountain or a well
-	_fountain(Vector3(0, 0, cross))
+	_cross = cross
+	Landmarks.square(self, S.square, Vector3(0, 0, cross))
 	# Shops along both sides
 	for side: float in [-1.0, 1.0]:
 		var z := -hz + 15.0
@@ -97,12 +115,15 @@ func _city() -> void:
 					continue
 				var mid := Vector3(side * (x + wide / 2.0), 0, z + deep / 2.0)
 				if not _near_big(mid):
-					_haveli(mid, Vector3(wide, 0, deep), side)
+					if side > 0.0 and z < cross - 6.0 and id in Landmarks.QUARTER:
+						Landmarks.factory(self, mid, Vector3(wide, 0, deep), Color(["d8d8d8", "c8501e", "2a4a8a"][rng.randi() % 3]))
+					else:
+						_haveli(mid, Vector3(wide, 0, deep), side)
 				z += deep + (3.4 if rng.randf() < 0.45 else 0.05)
 			x += wide + 3.6
 	_palace(Vector3(0, 0, hz - 13.0), big)
-	_mosque(Vector3(-half.x + 17.0, 0, cross + 17.0), lerpf(0.75, 1.15, big))
-	_temple(Vector3(half.x - 14.0, 0, cross - 15.0), lerpf(0.8, 1.05, big))
+	Landmarks.build(self, S.a, Vector3(-half.x + 17.0, 0, cross + 17.0), lerpf(0.75, 1.15, big))
+	Landmarks.build(self, S.b, Vector3(half.x - 14.0, 0, cross - 15.0), lerpf(0.8, 1.05, big))
 	_sarai(Vector3(half.x - 17.0, 0, cross + 17.0))
 	# The places that matter
 	spots.gate = {at = Vector3(0, 0, -hz + 4.0), face = 0.0}
@@ -116,8 +137,10 @@ func _city() -> void:
 	# Trees in the square and by the walls
 	var trees: Array = []
 	for p: Vector3 in [Vector3(-6.4, 0, cross - 3.6), Vector3(6.4, 0, cross + 3.6), Vector3(-half.x + 6.0, 0, cross - 3.8), Vector3(half.x - 6.0, 0, cross + 3.8), Vector3(-9.5, 0, hz - 27.0), Vector3(9.5, 0, hz - 27.0)]:
+		if S.square == "four_towers" and absf(p.x) < 7.0:
+			continue
 		trees.append(p)
-	_trees(trees, "neem")
+	_trees(trees, "palm" if S.kind in ["southern", "malabar", "firangi", "eastern"] else "neem")
 
 
 ## Is this on the ground of the mosque, the temple or the sarai?
@@ -157,18 +180,26 @@ func _walls(big: float) -> void:
 	_gate(Vector3(0, 0, -Z), 1.0, h + 4.5, 14.4)
 
 
-func _long_box(at: Vector3, s: Vector3, c: Color) -> void:
+func _long_box(at: Vector3, s: Vector3, c: Color, code := -1) -> void:
 	var along := s.z > s.x
 	var l := s.z if along else s.x
 	var n := maxi(1, int(l / 16.0))
 	for i in n:
 		var o := (float(i) + 0.5) / n - 0.5
-		M.box(at + (Vector3(0, 0, o * l) if along else Vector3(o * l, 0, 0)), Vector3(s.x if along else l / n, s.y, l / n if along else s.z), c, S.wall_code)
+		M.box(at + (Vector3(0, 0, o * l) if along else Vector3(o * l, 0, 0)), Vector3(s.x if along else l / n, s.y, l / n if along else s.z), c, S.wall_code if code < 0 else code)
 
 
 func _tower(p: Vector3, r: float, h: float) -> void:
-	M.lathe(p, [Vector2(r * 1.15, 0), Vector2(r, h), Vector2(r * 1.12, h + 0.3), Vector2(r * 1.12, h + 0.7), Vector2(0.0, h + 0.7)], 12, S.wall, Masonry.STONE)
-	M.chhatri(p + Vector3(0, h + 0.8, 0), r * 0.52, 2.0, S.trim, S.dome)
+	M.lathe(p, [Vector2(r * 1.15, 0), Vector2(r, h), Vector2(r * 1.12, h + 0.3), Vector2(r * 1.12, h + 0.7), Vector2(0.0, h + 0.7)], 12, S.wall, S.wall_code)
+	if S.kiosks > 0.0:
+		M.chhatri(p + Vector3(0, h + 0.8, 0), r * 0.52, 2.0, S.trim, S.dome)
+	elif S.roof in ["tile", "thatch"] and S.kind != "firangi":
+		M.gable(p + Vector3(0, h + 2.2, 0), Vector2(r * 1.5, r * 1.5), 1.7, Landmarks.TILE if S.roof == "tile" else Landmarks.THATCH, Masonry.TILES if S.roof == "tile" else Masonry.THATCH, 0.6, 0.2)
+		for x: float in [-1.0, 1.0]:
+			for z: float in [-1.0, 1.0]:
+				M.box(p + Vector3(x * r * 0.66, h + 0.7, z * r * 0.66), Vector3(0.2, 1.6, 0.2), S.wood, Masonry.WOOD)
+	else:
+		M.lathe(p + Vector3(0, h + 0.7, 0), [Vector2(r * 1.12, 0), Vector2(r * 1.12, 1.0), Vector2(r * 0.8, 1.0), Vector2(r * 0.8, 0)], 12, S.wall, Masonry.STONE)
 	M.solid(p, Vector3(r * 2.0, h, r * 2.0))
 
 
@@ -191,13 +222,34 @@ func _gate(p: Vector3, turn_sign: float, h: float, w: float) -> void:
 		M.quad(p + Vector3(q * w / 2.0, 0, -d / 2.0), p + Vector3(q * w / 2.0, 0, d / 2.0), p + Vector3(q * w / 2.0, h, d / 2.0), p + Vector3(q * w / 2.0, h, -d / 2.0), Vector3(q, 0, 0), c, Masonry.STONE)
 		M.solid(p + Vector3(q * (w / 4.0 + open / 4.0), 0, 0), Vector3((w - open) / 2.0, h, d))
 		M.lathe(p + Vector3(q * w / 2.0, 0, 0), [Vector2(2.6, 0), Vector2(2.2, h + 1.0), Vector2(2.6, h + 1.3), Vector2(2.6, h + 1.7), Vector2(0, h + 1.7)], 12, c, Masonry.STONE)
-		M.chhatri(p + Vector3(q * w / 2.0, h + 1.8, 0), 1.35, 1.9, S.trim, S.dome)
+		if S.kiosks > 0.0:
+			M.chhatri(p + Vector3(q * w / 2.0, h + 1.8, 0), 1.35, 1.9, S.trim, S.dome)
+		elif S.kind == "deccani":
+			Landmarks._bulb(M, p + Vector3(q * w / 2.0, h + 1.7, 0), 1.7, S.dome)
 		# leaves of the door, standing open
 		if siege and p.z < 0.0:
 			continue
 		M.box(p + Vector3(q * (open / 2.0 - 0.15), 0, turn_sign * 3.4), Vector3(0.25, 4.6, 2.4), S.wood, Masonry.WOOD)
-	for i in 5:
-		M.chhatri(p + Vector3((i - 2) * 2.0, h + 0.1, 0), 0.62, 1.2, S.trim, S.dome)
+	if S.kiosks > 0.0:
+		for i in 5:
+			M.chhatri(p + Vector3((i - 2) * 2.0, h + 0.1, 0), 0.62, 1.2, S.trim, S.dome)
+	elif S.kind == "southern":        # a tower of gods on top
+		var tint: Color = S.get("gopura", Color(0.90, 0.72, 0.56))
+		for i in 4:
+			M.box(p + Vector3(0, h + i * 1.5, 0), Vector3(w * (0.72 - i * 0.12), 1.3, d * (0.9 - i * 0.14)), tint, Masonry.FIGURES)
+			M.box(p + Vector3(0, h + i * 1.5 + 1.3, 0), Vector3(w * (0.72 - i * 0.12) + 0.4, 0.2, d * (0.9 - i * 0.14) + 0.4), tint.darkened(0.2))
+		for i in 3:
+			M.lathe(p + Vector3((i - 1) * 1.1, h + 6.0, 0), [Vector2(0.1, 0), Vector2(0.34, 0.4), Vector2(0.1, 0.8), Vector2(0.0, 1.6)], 8, Color(0.88, 0.70, 0.32))
+	elif S.kind == "firangi":
+		M.box(p + Vector3(0, h, 0), Vector3(5.0, 2.4, d * 0.6), S.wall, Masonry.STONE)
+		M.gable(p + Vector3(0, h + 2.4, 0), Vector2(5.0, d * 0.6), 1.2, S.trim, Masonry.STONE, 0.2, 1.0)
+		M.box(p + Vector3(0, h + 3.4, 0), Vector3(0.18, 1.7, 0.18), S.trim)
+		M.box(p + Vector3(0, h + 4.4, 0), Vector3(0.9, 0.18, 0.18), S.trim)
+	elif S.roof in ["tile", "thatch"]:
+		for q: float in [-1.0, 0.0, 1.0]:
+			for z: float in [-1.0, 1.0]:
+				M.box(p + Vector3(q * w * 0.34, h, z * d * 0.36), Vector3(0.3, 2.0, 0.3), S.wood, Masonry.WOOD)
+		Landmarks.roof(M, S, p + Vector3(0, h + 2.0, 0), Vector2(w * 0.8, d))
 
 
 func _fountain(p: Vector3) -> void:
@@ -214,10 +266,13 @@ func _shop(o: Vector3, side: float, w: float) -> void:
 	var r := Vector3(0, 0, 1)
 	var c: Color = pick(S.house)
 	var h := 4.0
-	var up: float = pick([0.0, 3.0, 3.0, 3.4, 5.8])
+	var up: float = pick(S.up)
 	var good := ""
 	var trade := shops.size()
-	M.arch(o, r, n, w, h, 3.2, 1.9, 1.0, 2.0, c, Masonry.PLASTER, Color(0.20, 0.13, 0.10), S.trim, 5)
+	M.arch(o, r, n, w, h, 3.2, 1.9 if S.rise > 0.0 else 2.7, maxf(S.rise, 0.01), 2.0, c, Masonry.PLASTER, Color(0.20, 0.13, 0.10), S.trim, S.cusps)
+	if S.rise == 0.0:
+		for q: float in [0.16, 0.5, 0.84]:
+			M.box(o + r * w * q + n * 0.12, Vector3(0.24, 2.75, 0.24), S.wood, Masonry.WOOD)
 	M.box(o + n * 0.45 + r * w / 2.0, Vector3(0.9, 0.5, w), S.wall, Masonry.STONE)            # the step where the shopkeeper sits
 	M.box(o - n * 4.6 + r * w / 2.0, Vector3(5.0, h, w), c)
 	M.quad(o + Vector3(0, h, 0), o + r * w + Vector3(0, h, 0), o + r * w - n * 2.2 + Vector3(0, h, 0), o - n * 2.2 + Vector3(0, h, 0), Vector3.UP, S.trim)
@@ -226,6 +281,8 @@ func _shop(o: Vector3, side: float, w: float) -> void:
 	if rng.randf() < 0.75:
 		var a := Color(pick(CLOTHS))
 		M.awning(o + r * 0.25, r, n, w - 0.5, 3.35, 2.1, a, a.lightened(0.55) if rng.randf() < 0.5 else a.darkened(0.12))
+	if up <= 0.0 and S.roof != "flat":
+		Landmarks.roof(M, S, o - n * 1.7 + r * w / 2.0 + Vector3(0, h + 0.15, 0), Vector2(4.6, w) if absf(n.x) > 0.5 else Vector2(w, 4.6))
 	if up > 0.0:
 		_upper(o - n * 0.9, r, n, w, h + 0.2, up, c)
 	_goods(o + n * 0.45, r, n, w, trade)
@@ -238,20 +295,23 @@ func _upper(o: Vector3, r: Vector3, n: Vector3, w: float, y: float, h: float, c:
 	var floors := maxi(1, int(h / 2.8))
 	for f in floors:
 		var by := y + f * 2.8
-		if rng.randf() < 0.45 and w > 4.0:
+		if rng.randf() < S.balcony and w > 4.0:
 			_jharokha(o + r * w / 2.0 + Vector3(0, by + 0.5, 0), r, n, c)
 		else:
 			for i in 2:
-				M.arch(o + r * (w * (0.28 + 0.44 * i) - 0.55) + n * 0.02 + Vector3(0, by + 0.7, 0), r, n, 1.1, 1.75, 0.62, 0.95, 0.35, 0.22, c.lightened(0.10), Masonry.PLASTER, Color(0.17, 0.12, 0.10), S.trim)
+				M.arch(o + r * (w * (0.28 + 0.44 * i) - 0.55) + n * 0.02 + Vector3(0, by + 0.7, 0), r, n, 1.1, 1.75, 0.62, 0.95, 0.35 * S.rise + 0.01, 0.22, c.lightened(0.10), Masonry.PLASTER, Color(0.17, 0.12, 0.10), S.trim)
+	if S.roof != "flat":
+		Landmarks.roof(M, S, o - n * 2.6 + r * w / 2.0 + Vector3(0, y + h, 0), Vector2(5.2, w) if absf(n.x) > 0.5 else Vector2(w, 5.2))
+		return
 	M.box(o - n * 2.6 + r * w / 2.0 + Vector3(0, y + h, 0), Vector3(absf(r.x) * (w + 0.2) + absf(n.x) * 5.5, 0.18, absf(r.z) * (w + 0.2) + absf(n.z) * 5.5), S.trim)
 	M.box(o - n * 0.08 + r * w / 2.0 + Vector3(0, y + h, 0), Vector3(absf(r.x) * w + absf(n.x) * 0.2, 0.75, absf(r.z) * w + absf(n.z) * 0.2), c)
-	if rng.randf() < 0.22:
+	if rng.randf() < S.kiosks:
 		M.chhatri(o - n * 2.4 + r * w / 2.0 + Vector3(0, y + h + 0.3, 0), 0.95, 1.6, S.trim, S.dome)
 
 
 func _jharokha(o: Vector3, r: Vector3, n: Vector3, c: Color) -> void:
 	var t: Color = S.trim if S.wood != S.trim else c
-	var wood: bool = land in ["mountain", "hills"]
+	var wood: bool = land in ["mountain", "hills"] and S.kind in ["mughal", "maratha"] or S.roof != "flat"
 	if wood:
 		t = S.wood
 	var code := Masonry.WOOD if wood else Masonry.PLASTER
@@ -264,7 +324,8 @@ func _jharokha(o: Vector3, r: Vector3, n: Vector3, c: Color) -> void:
 		M.box(o + r * x + n * 0.84 + Vector3(0, 0.7, 0), Vector3(0.11, 1.1, 0.11), t, code)
 	M.quad(o - r * 0.8 + n * 0.03 + Vector3(0, 0.14, 0), o + r * 0.8 + n * 0.03 + Vector3(0, 0.14, 0), o + r * 0.8 + n * 0.03 + Vector3(0, 1.8, 0), o - r * 0.8 + n * 0.03 + Vector3(0, 1.8, 0), n, Color(0.17, 0.12, 0.10))
 	M.box(o + n * 0.5 + Vector3(0, 1.8, 0), s + Vector3(0.35, 0.0, 0.35), t, code)
-	M.dome(o + n * 0.45 + Vector3(0, 1.92, 0), 0.62, S.dome, 8, 0.8)
+	if S.roof == "flat" and S.kind != "deccani":
+		M.dome(o + n * 0.45 + Vector3(0, 1.92, 0), 0.62, S.dome, 8, 0.8)
 
 
 ## Sacks, pots, baskets, bolts of cloth or fruit on the step and the ground.
@@ -296,11 +357,14 @@ func _goods(o: Vector3, r: Vector3, n: Vector3, w: float, i: int) -> void:
 
 func _haveli(at: Vector3, s: Vector3, side: float) -> void:
 	var c: Color = pick(S.house)
-	var h: float = pick([4.2, 6.8, 7.4, 9.6])
+	var h: float = pick([4.2, 6.8, 7.4, 9.6] if S.roof == "flat" else ([3.4, 3.8, 6.4] if S.kind != "firangi" else [6.2, 6.6, 9.2]))
 	M.box(at, Vector3(s.x, h, s.z), c)
 	M.solid(at, Vector3(s.x, h, s.z))
-	M.box(at + Vector3(0, h, 0), Vector3(s.x + 0.4, 0.2, s.z + 0.4), S.trim)
-	for q: float in [-1.0, 1.0]:
+	if S.roof == "flat":
+		M.box(at + Vector3(0, h, 0), Vector3(s.x + 0.4, 0.2, s.z + 0.4), S.trim)
+	else:
+		Landmarks.roof(M, S, at + Vector3(0, h, 0), Vector2(s.x, s.z), rng.randf() < 0.5)
+	for q: float in ([-1.0, 1.0] if S.roof == "flat" else []):
 		M.box(at + Vector3(q * (s.x / 2.0 - 0.12), h + 0.2, 0), Vector3(0.22, 0.8, s.z), c)
 		M.box(at + Vector3(0, h + 0.2, q * (s.z / 2.0 - 0.12)), Vector3(s.x, 0.8, 0.22), c)
 	# Fronts on the two long sides that face lanes
@@ -308,18 +372,26 @@ func _haveli(at: Vector3, s: Vector3, side: float) -> void:
 		var n := Vector3(q, 0, 0)
 		var r := Vector3(0, 0, -q)
 		var o := at + n * (s.x / 2.0 + 0.02) - r * s.z / 2.0
-		M.arch(o + r * (s.z / 2.0 - 1.6), r, n, 3.2, 3.6, 1.7, 1.8, 0.8, 0.4, S.trim, Masonry.PLASTER, S.wood.darkened(0.2), S.wall, 5)
+		M.arch(o + r * (s.z / 2.0 - 1.6), r, n, 3.2, 3.6 if S.roof == "flat" else 3.2, 1.7, 1.8, 0.8 * S.rise + 0.01, 0.4, S.trim, Masonry.PLASTER, S.wood.darkened(0.2), S.wall, S.cusps)
+		if S.roof != "flat":          # a porch on posts
+			for i in int(s.z / 2.4):
+				M.box(o + r * (1.2 + i * 2.4) + n * 1.15, Vector3(0.2, 2.5, 0.2), S.wood, Masonry.WOOD)
+			var e := o + n * 1.45 + Vector3(0, 2.45, 0)
+			var top := o + Vector3(0, 3.15, 0)
+			M.quad(e, e + r * s.z, top + r * s.z, top, n + Vector3.UP, Landmarks.TILE if S.roof == "tile" else Landmarks.THATCH, Masonry.TILES if S.roof == "tile" else Masonry.THATCH)
 		var floors := int(h / 3.1)
 		for f in floors:
 			for i in int(s.z / 2.6):
 				var x := 1.3 + i * 2.6
 				if f == 0 and absf(x - s.z / 2.0) < 2.6 or x > s.z - 0.9:
 					continue
-				if f > 0 and i == int(s.z / 2.6) / 2 and rng.randf() < 0.7:
+				if f > 0 and i == int(s.z / 2.6) / 2 and rng.randf() < S.balcony + 0.25:
 					_jharokha(o + r * x + Vector3(0, f * 3.1 + 0.6, 0), r, n, c)
 				else:
-					M.arch(o + r * (x - 0.55) + Vector3(0, f * 3.1 + 0.9, 0), r, n, 1.1, 1.7, 0.62, 0.9, 0.35, 0.2, c.lightened(0.10), Masonry.PLASTER, Color(0.17, 0.12, 0.10), S.trim)
-	if rng.randf() < 0.4:
+					M.arch(o + r * (x - 0.55) + Vector3(0, f * 3.1 + 0.9, 0), r, n, 1.1, 1.7, 0.62, 0.9, 0.35 * S.rise + 0.01, 0.2, c.lightened(0.10), Masonry.PLASTER, Color(0.17, 0.12, 0.10), S.trim)
+	if S.roof != "flat":
+		return
+	if rng.randf() < S.kiosks * 1.8:
 		M.chhatri(at + Vector3(s.x / 2.0 - 1.6, h + 0.3, s.z / 2.0 - 1.6), 1.0, 1.7, S.trim, S.dome)
 	elif rng.randf() < 0.5:         # a room and washing on the roof
 		M.box(at + Vector3(-s.x / 4.0, h + 0.2, 0), Vector3(s.x / 2.6, 2.4, s.z / 2.6), c)
@@ -342,6 +414,9 @@ func _palace(p: Vector3, big: float) -> void:
 			M.arch(at + Vector3(l / 2.0 - i * 5.0 - 1.0, 1.0, -1.33), Vector3(-1, 0, 0), Vector3(0, 0, -1), 3.4, 5.4, 2.2, 2.8, 1.3, 0.4, S.wall.lightened(0.06), Masonry.STONE, S.wall.darkened(0.45), S.trim)
 	# The hall of audience seen through the gate
 	var c := p + Vector3(0, 0, 4.5)
+	if S.palace != "hall":
+		Landmarks.palace(self, c)
+		return
 	M.box(c, Vector3(26, 0.7, 9.0), S.trim, Masonry.STONE)
 	M.box(c + Vector3(0, 5.2, 0), Vector3(27, 0.7, 10.0), S.trim)
 	for i in 9:
@@ -384,8 +459,9 @@ func _mosque(p: Vector3, k: float) -> void:
 	M.lathe(p + Vector3(3.0, 1.0, 0), [Vector2(1.9, 0.3), Vector2(0, 0.3)], 8, Color(0.28, 0.48, 0.52), Masonry.WATER)
 
 
-func _temple(p: Vector3, k: float) -> void:
-	var c := Color(0.86, 0.68, 0.50) if land != "mountain" else Color(0.62, 0.60, 0.56)
+func _temple(p: Vector3, k: float, c := Color(0.86, 0.68, 0.50)) -> void:
+	if land == "mountain":
+		c = Color(0.62, 0.60, 0.56)
 	M.box(p, Vector3(15 * k, 1.2, 17 * k), c.darkened(0.12), Masonry.STONE)
 	M.solid(p, Vector3(15 * k, 1.2, 17 * k))
 	# Tower: a curved shikhara with ribs
@@ -440,9 +516,14 @@ func _sarai(p: Vector3) -> void:
 
 # --- The village -------------------------------------------------------------
 
+const HUTS := {mughal = "mud", hill = "mud", rajput = "round", deccani = "flat", maratha = "tile", forest = "painted", southern = "tile", malabar = "tile", eastern = "curved", ahom = "stilts", firangi = "tile"}
+const TREE_OF := {southern = "palm", malabar = "palm", firangi = "palm", eastern = "palm", rajput = "babul", forest = "sal", ahom = "palm"}
+
+
 func _village() -> void:
 	half = Vector2(46, 46)
 	start = Vector3(rng.randf_range(-3, 3), 0, -34)
+	var kind: String = "round" if land == "desert" else HUTS[S.kind]
 	_well(Vector3(5.5, 0, 1.5))
 	# The big tree with a platform round it
 	var tree := Vector3(-5.0, 0, 5.0)
@@ -451,50 +532,155 @@ func _village() -> void:
 	_trees([tree], "broad", 1.5)
 	spots.headman = {at = tree + Vector3(0.6, 0, -4.3), face = PI}
 	spots.square = {at = Vector3(1, 0, 0), face = 0.0}
-	var n := int(clampf(size, 12, 18))
-	for i in n:
-		var a := TAU * (i + 0.5) / n + rng.randf_range(-0.08, 0.08) - PI / 2.0
-		if absf(wrapf(a + PI / 2.0, -PI, PI)) < 0.26:       # the way in
-			continue
-		var d := (17.0 if i % 2 else 26.0) + rng.randf_range(-1.5, 1.5)
-		_hut(Vector3(cos(a) * d, 0, sin(a) * d), -a - PI / 2.0 + rng.randf_range(-0.2, 0.2))
+	var shrine := Vector3(-15.0, 0, -13.0)
+	var pond := Vector3.INF
+	if S.kind in ["southern", "malabar", "firangi"]:
+		# Two rows of houses facing each other down a street, with the temple at the end
+		shrine = Vector3(0, 0, 33.0)
+		for side: float in [-1.0, 1.0]:
+			for i in 7:
+				var z := -27.0 + i * 8.0
+				if rng.randf() < 0.9:
+					_hut(Vector3(side * 16.0, 0, z), -side * PI / 2.0, kind)
+				if i % 2 == 0 and rng.randf() < 0.8:
+					_hut(Vector3(side * (29.0 + rng.randf() * 3.0), 0, z + rng.randf_range(-1, 1)), -side * PI / 2.0 + rng.randf_range(-0.3, 0.3), kind)
+		for x: float in [-9.6, 9.6]:
+			ways.append([Vector3(x, 0, -28), Vector3(x, 0, 25)])
+			ways.append([Vector3(x, 0, 25), Vector3(x, 0, -28)])
+		ways.append([Vector3(-9, 0, -9), Vector3(9, 0, -9)])
+	else:
+		if S.kind in ["eastern", "ahom", "forest"]:
+			pond = Vector3(19.0, 0, 13.0)
+			_pond(pond)
+		var n := int(clampf(size, 12, 18)) + (3 if pond != Vector3.INF else 0)
+		var wild: bool = S.kind in ["forest", "maratha"]
+		for i in n:
+			var a := TAU * (i + 0.5) / n + rng.randf_range(-0.08, 0.08) - PI / 2.0
+			if absf(wrapf(a + PI / 2.0, -PI, PI)) < 0.26:       # the way in
+				continue
+			var d := (17.0 if i % 2 else 26.0) + rng.randf_range(-1.5, 1.5)
+			var at := Vector3(cos(a) * d, 0, sin(a) * d)
+			if at.distance_to(pond) < 12.5:
+				continue
+			_hut(at, -a - PI / 2.0 + rng.randf_range(-0.2, 0.2) * (2.5 if wild else 1.0), kind)
+		for r: float in [9.5, 21.0]:
+			for i in 6:
+				var a0 := TAU * i / 6.0
+				var a1 := TAU * (i + 1) / 6.0
+				if pond != Vector3.INF and r > 10.0 and i in [0, 5]:
+					continue
+				ways.append([Vector3(cos(a0) * r, 0, sin(a0) * r), Vector3(cos(a1) * r, 0, sin(a1) * r)])
 	for k in 5:
 		var a := rng.randf() * TAU
-		_haystack(Vector3(cos(a) * 33.0, 0, sin(a) * 33.0))
+		if S.kind in ["malabar", "firangi", "southern"]:
+			a = [0.6, 0.9, 2.2, 2.5, 5.5][k]
+		_haystack(Vector3(cos(a) * 36.0, 0, sin(a) * 36.0))
 	for k in 6:
 		_crops(Vector3((k % 3 - 1) * 34.0 + 4.0, 0, 46.0 + (k / 3) * 17.0))
-	_shrine(Vector3(-15.0, 0, -13.0))
-	for r: float in [9.5, 21.0]:
-		for i in 6:
-			var a0 := TAU * i / 6.0
-			var a1 := TAU * (i + 1) / 6.0
-			ways.append([Vector3(cos(a0) * r, 0, sin(a0) * r), Vector3(cos(a1) * r, 0, sin(a1) * r)])
+	_shrine(shrine)
+	if TREE_OF.has(S.kind):
+		var ts: Array = []
+		for i in 9:
+			var a := TAU * i / 9.0 + 0.3
+			ts.append(Vector3(cos(a) * 40.0, 0, sin(a) * 39.0))
+		for p: Vector3 in [Vector3(-22.5, 0, -20.0), Vector3(22.5, 0, -12.0), Vector3(-22.5, 0, 14.0)]:
+			ts.append(p)
+		_trees(ts, TREE_OF[S.kind])
 	spots.gate = {at = start, face = 0.0}
 	spots.store = {at = Vector3(9.0, 0, -7.0), face = -2.2}
 	spots.young = {at = Vector3(-3.0, 0, -11.0), face = 0.5}
 
 
-func _hut(at: Vector3, angle: float) -> void:
+func _pond(p: Vector3) -> void:
+	M.lathe(p, [Vector2(8.6, 0.0), Vector2(7.6, 0.32), Vector2(6.8, 0.10)], 16, Color(0.52, 0.42, 0.30), Masonry.MUD)
+	M.lathe(p, [Vector2(6.9, 0.14), Vector2(0.0, 0.14)], 16, Color(0.26, 0.40, 0.34), Masonry.WATER)
+	for i in 14:
+		var a := i * 2.4
+		var d := 1.5 + (i * 37 % 50) / 10.0
+		M.lathe(p + Vector3(cos(a) * d, 0.15, sin(a) * d), [Vector2(0.42, 0), Vector2(0.0, 0.03)], 7, Color(0.28, 0.48, 0.22))
+		if i % 3 == 0:
+			M.lathe(p + Vector3(cos(a) * d, 0.18, sin(a) * d), [Vector2(0.05, 0), Vector2(0.18, 0.15), Vector2(0.05, 0.22)], 6, Color(0.94, 0.70, 0.78))
+	M.solid(p, Vector3(12.4, 0.5, 12.4))
+
+
+## kind: mud (a hipped thatch or flat roof), round, flat (stone), tile, painted (mud, with white figures), curved, stilts
+func _hut(at: Vector3, angle: float, kind := "mud") -> void:
 	M.place(at, angle)
 	var c: Color = [Color(0.76, 0.58, 0.42), Color(0.72, 0.54, 0.40), Color(0.82, 0.70, 0.56), Color(0.70, 0.50, 0.38)][rng.randi() % 4]
 	if land == "mountain":
 		c = Color(0.56, 0.42, 0.32)
+	var Z := Vector3(0, 0, 1)
+	if kind == "round" and rng.randf() < 0.7:
+		var n := 1 + rng.randi() % 2
+		for i in n:
+			var q := Vector3((i - (n - 1) / 2.0) * 5.0, 0, 0)
+			var r := rng.randf_range(1.9, 2.3)
+			M.lathe(q, [Vector2(r, 0), Vector2(r * 0.97, 2.0)], 14, c, Masonry.MUD)
+			M.lathe(q + Vector3(0, 0.15, 0), [Vector2(r * 1.012, 0), Vector2(r * 1.012, 0.4)], 14, Color(0.93, 0.88, 0.78), Masonry.MUD)
+			M.lathe(q + Vector3(0, 1.65, 0), [Vector2(r * 1.40, 0), Vector2(r * 0.85, r * 0.55), Vector2(r * 0.35, r * 1.1), Vector2(0.04, r * 1.4)], 14, Color(0.72, 0.60, 0.40), Masonry.THATCH)
+			M.lathe(q + Vector3(0, 1.64, 0), [Vector2(r * 1.40, 0), Vector2(r * 0.9, 0.2)], 14, Color(0.34, 0.27, 0.18), Masonry.THATCH)
+			M.box(q + Vector3(0, 0, r * 0.94), Vector3(0.95, 1.6, 0.3), Color(0.14, 0.10, 0.08))
+			M.solid(q, Vector3(r * 1.8, 2.2, r * 1.8))
+		M.lathe(Vector3(0, 0, 3.4), [Vector2(3.4, 0), Vector2(3.3, 0.12), Vector2(0, 0.12)], 14, c.lightened(0.08), Masonry.MUD)
+		M.place(Vector3.ZERO)
+		return
+	if kind == "stilts":
+		var w := rng.randf_range(6.0, 8.5)
+		var wood := Color(0.46, 0.32, 0.20)
+		for x in 4:
+			for z in 3:
+				M.box(Vector3((x - 1.5) * w / 3.3, 0, (z - 1) * 2.1), Vector3(0.2, 3.4, 0.2), wood, Masonry.WOOD)
+		M.box(Vector3(0, 1.3, 0.4), Vector3(w, 0.16, 5.6), wood.lightened(0.12), Masonry.WOOD)
+		M.box(Vector3(0, 1.46, -0.5), Vector3(w - 0.4, 2.0, 3.6), Color(0.74, 0.62, 0.42), Masonry.THATCH)
+		M.box(Vector3(w * 0.16, 1.46, 1.32), Vector3(0.95, 1.7, 0.1), Color(0.14, 0.10, 0.08))
+		M.gable(Vector3(0, 3.3, 0.2), Vector2(w, 5.4), 2.5, Color(0.70, 0.58, 0.36), Masonry.THATCH, 0.7, 0.88)
+		for i in 5:          # the ladder
+			M.box(Vector3(w * 0.16, 0.22 + i * 0.26, 3.5 - i * 0.12), Vector3(0.9, 0.06, 0.08), wood, Masonry.WOOD)
+		for i in 3:
+			M.lathe(Vector3(-w * 0.3 + i * 0.6, 0, 0.3), [Vector2(0.10, 0), Vector2(0.26, 0.2), Vector2(0.12, 0.45)], 8, Color(0.62, 0.36, 0.23))
+		M.solid(Vector3(0, 0, -0.1), Vector3(w, 3.4, 4.6))
+		M.place(Vector3.ZERO)
+		return
 	var w := rng.randf_range(5.5, 7.5)
 	var d := rng.randf_range(4.2, 5.2)
 	var h := 2.5
-	var Z := Vector3(0, 0, 1)
+	var code := Masonry.MUD
+	if kind == "tile":
+		c = pick(S.house)
+		code = Masonry.PLASTER
+		w += 0.8
+	elif kind == "flat":
+		c = [Color(0.60, 0.54, 0.47), Color(0.54, 0.48, 0.43), Color(0.70, 0.62, 0.52)][rng.randi() % 3]
+		code = Masonry.STONE
 	# Front with a door, towards +z
-	M.box(Vector3(0, 0, 0), Vector3(w, h, d), c, Masonry.MUD)
+	M.box(Vector3(0, 0, 0), Vector3(w, h, d), c, code)
 	M.solid(Vector3.ZERO, Vector3(w, h, d))
-	M.box(Vector3(0, 0, d / 2.0 + 0.8), Vector3(w, 0.35, 1.6), c.darkened(0.08), Masonry.MUD)
-	M.arch(Vector3(-0.8, 0.35, d / 2.0 + 0.03), Vector3(1, 0, 0), Z, 1.6, 2.1, 0.95, 1.4, 0.3, 0.3, Color(0.90, 0.84, 0.74), Masonry.MUD, Color(0.14, 0.10, 0.08))
+	M.box(Vector3(0, 0, d / 2.0 + 0.8), Vector3(w, 0.35, 1.6), c.darkened(0.08) if kind != "tile" else Color(0.66, 0.40, 0.30), Masonry.MUD)
+	M.arch(Vector3(-0.8, 0.35, d / 2.0 + 0.03), Vector3(1, 0, 0), Z, 1.6, 2.1, 0.95, 1.4, 0.3 if kind != "tile" else 0.02, 0.3, Color(0.90, 0.84, 0.74), code, Color(0.14, 0.10, 0.08))
 	for q: float in [-1.0, 1.0]:
 		M.quad(Vector3(q * w * 0.33 - 0.3, 1.1, d / 2.0 + 0.03), Vector3(q * w * 0.33 + 0.3, 1.1, d / 2.0 + 0.03), Vector3(q * w * 0.33 + 0.3, 1.6, d / 2.0 + 0.03), Vector3(q * w * 0.33 - 0.3, 1.6, d / 2.0 + 0.03), Z, Color(0.14, 0.10, 0.08))
-		M.box(Vector3(q * (w / 2.0 - 0.3), 0.35, d / 2.0 + 1.45), Vector3(0.14, 1.9, 0.14), Color(0.42, 0.28, 0.17), Masonry.WOOD)
+		if kind != "flat":
+			M.box(Vector3(q * (w / 2.0 - 0.3), 0.35, d / 2.0 + 1.45), Vector3(0.14, 1.9, 0.14), Color(0.42, 0.28, 0.17), Masonry.WOOD)
 	# A painted band, different for each house
-	var band := Color(pick(CLOTHS)).lerp(c, 0.45)
-	M.quad(Vector3(-w / 2.0, 0.36, d / 2.0 + 0.02), Vector3(w / 2.0, 0.36, d / 2.0 + 0.02), Vector3(w / 2.0, 0.8, d / 2.0 + 0.02), Vector3(-w / 2.0, 0.8, d / 2.0 + 0.02), Z, band, Masonry.MUD)
-	if land in ["desert", "hills"] or rng.randf() < 0.3:        # a flat roof
+	var F := d / 2.0 + 0.02
+	if kind == "painted":        # white figures on red mud
+		M.quad(Vector3(-w / 2.0, 0.36, F), Vector3(w / 2.0, 0.36, F), Vector3(w / 2.0, 2.2, F), Vector3(-w / 2.0, 2.2, F), Z, Color(0.62, 0.36, 0.25), Masonry.MUD)
+		for i in int(w / 0.8):
+			var x := -w / 2.0 + 0.5 + i * 0.8
+			if absf(x) < 0.95:
+				continue
+			var y := 0.65 + (i % 2) * 0.1
+			for t: Array in [[0.0, 0.34, 0.22], [0.36, 0.62, -0.20]]:
+				M.quad(Vector3(x - absf(t[2]) * (1.0 if t[2] > 0.0 else 0.1), y + t[0], F + 0.01), Vector3(x + absf(t[2]) * (1.0 if t[2] > 0.0 else 0.1), y + t[0], F + 0.01), Vector3(x + absf(t[2]) * (0.1 if t[2] > 0.0 else 1.0), y + t[1], F + 0.01), Vector3(x - absf(t[2]) * (0.1 if t[2] > 0.0 else 1.0), y + t[1], F + 0.01), Z, Color(0.94, 0.90, 0.82))
+			M.box(Vector3(x, y + 0.66, F), Vector3(0.14, 0.14, 0.03), Color(0.94, 0.90, 0.82))
+	elif kind != "flat":
+		var band: Color = Color(pick(CLOTHS)).lerp(c, 0.45) if kind != "tile" else S.trim
+		M.quad(Vector3(-w / 2.0, 0.36, F), Vector3(w / 2.0, 0.36, F), Vector3(w / 2.0, 0.8, F), Vector3(-w / 2.0, 0.8, F), Z, band, Masonry.MUD)
+	if kind == "tile":
+		M.gable(Vector3(0, h - 0.05, 0.5), Vector2(w, d + 1.6), 2.0 * S.get("steep", 1.0), Landmarks.TILE, Masonry.TILES, 0.5, 0.72)
+	elif kind == "curved":
+		M.bangla(Vector3(0, h + 0.25, 0.4), Vector2(w, d + 1.4), 1.9, Color(0.72, 0.60, 0.38), Masonry.THATCH)
+	elif kind in ["flat", "round"] or land in ["desert", "hills"] and kind == "mud" or kind == "mud" and rng.randf() < 0.3:        # a flat roof
 		M.box(Vector3(0, h, 0.2), Vector3(w + 0.5, 0.3, d + 0.7), c.darkened(0.12), Masonry.MUD)
 		M.box(Vector3(0, h - 0.1, d / 2.0 + 0.9), Vector3(w, 0.16, 1.8), Color(0.66, 0.54, 0.34), Masonry.THATCH)
 	else:
@@ -553,6 +739,7 @@ func _shrine(p: Vector3) -> void:
 	M.solid(p, Vector3(3.6, 3.0, 3.6))
 
 
+
 func _crops(at: Vector3) -> void:
 	for i in 14:
 		var z := at.z + i * 1.05
@@ -572,7 +759,7 @@ func _trees(at: Array, kind: String, k := 1.0) -> void:
 		m.surface_set_material(1, mat)
 		var n := MeshInstance3D.new()
 		n.mesh = m
-		n.position = at[i]
+		n.position = Vector3(at[i].x * flip, at[i].y, at[i].z)
 		n.rotation.y = i * 1.7
 		n.scale = Vector3.ONE * k * rng.randf_range(0.65, 0.85)
 		add_child(n)

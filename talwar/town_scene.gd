@@ -47,7 +47,8 @@ func _ready() -> void:
 	else:
 		town.is_city = false
 		town.size = 12 + absi(hash(id)) % 7
-		town.land = World.data.cities[World.data.villages[id].city].land
+		town.of_city = World.data.villages[id].city
+		town.land = World.data.cities[town.of_city].land
 	add_child(town)
 	add_child(me)
 	var g := w.gear()
@@ -89,6 +90,48 @@ func _exit_tree() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
+## Clothes by country: what women and men wear (more often = listed twice), what's on their heads, faces and dyes.
+const WEAR := {
+	mughal = {f = ["f_ghagra", "f_ghagra", "f_jama"], m = ["m_kurta", "m_kurta", "m_jama"], hats = ["plain", "plain", "mughal", "cap"], veil = 1.0, heads = ["m1", "m7", "m8", "m2", "m10", "m12"], women = ["f1", "f2", "f3", "f4"], cloth = ["d8cdb4", "c9b78f", "b8a888", "a5794a", "7d8a86", "5e6f86", "9a4a38", "cfc4b2"], dyes = ["b5382c", "d9a441", "3f7d6e", "e8dcc0", "4a6a9c", "c96a3a", "7a3b5e", "8fa65a"]},
+	afghan = {f = ["f_jama", "f_jama", "f_ghagra"], m = ["m_kurta"], hats = ["afghan", "afghan", "cap"], veil = 1.0, heads = ["m3", "m11", "m9", "m2"], women = ["f1", "f3"], cloth = ["8c7a5e", "a89878", "5e5a4e", "7a4a36", "c9b78f"], dyes = ["7a2a2a", "2f4a5e", "3a5a3e", "5a3a5e"]},
+	rajput = {f = ["f_ghagra"], m = ["m_kurta", "m_jama"], hats = ["rajput", "rajput", "rajput", "plain"], veil = 0.95, heads = ["m1", "m2", "m10", "m11", "m8"], women = ["f1", "f2", "f4"], cloth = ["f0e8d6", "e8dcc0", "e4d3a8", "d8cdb4"], dyes = ["c8262c", "e08a1e", "e0a820", "d0407a", "2f8f6a", "8a2a6a"]},
+	gujarat = {f = ["f_ghagra", "f_ghagra", "f_sari"], m = ["m_jama", "m_kurta"], hats = ["plain", "deccan", "cap"], veil = 0.8, heads = ["m1", "m8", "m7", "m10"], women = ["f1", "f2", "f4"], cloth = ["f0e8d6", "e8dcc0", "cfc4b2", "d9b878"], dyes = ["a3301f", "2a5a8a", "d9a441", "6a2a4a", "2f7a5a"]},
+	deccani = {f = ["f_sari", "f_sari", "f_jama"], m = ["m_jama", "m_kurta", "m_dhoti"], hats = ["deccan", "deccan", "plain", "cap"], veil = 0.4, heads = ["m7", "m5", "m10", "m2", "m12"], women = ["f2", "f4"], cloth = ["e8dcc0", "c9b78f", "a5794a", "6a7a5e", "8a3a3a"], dyes = ["6a2a4a", "2f5a4a", "b5382c", "c98a2a", "3a3a6a"]},
+	maratha = {f = ["f_sari"], m = ["m_kurta", "m_dhoti", "m_dhoti"], hats = ["deccan", "deccan", "plain"], veil = 0.1, heads = ["m7", "m12", "m10", "m2"], women = ["f2", "f4"], cloth = ["f0e8d6", "e8dcc0", "d8cdb4", "c96a3a"], dyes = ["2f6a3a", "7a1f3a", "c8641e", "3a2a5a", "a3301f"]},
+	forest = {f = ["f_sari"], m = ["m_dhoti", "m_dhoti", "m_dhoti", "m_kurta"], hats = ["plain", "", "", "plain"], veil = 0.0, heads = ["m5", "m7", "m12"], women = ["f2"], cloth = ["d8cdb4", "a5794a", "b8a888", "8c5a3c"], dyes = ["a3301f", "e8dcc0", "c96a3a", "8c5a3c"]},
+	southern = {f = ["f_sari"], m = ["m_dhoti", "m_dhoti", "m_dhoti", "m_jama"], hats = ["", "", "plain", ""], veil = 0.0, heads = ["m5", "m7", "m12", "m10"], women = ["f2", "f2", "f4"], cloth = ["f4ecd8", "f0e8d6", "e8dcc0", "e4c98a"], dyes = ["8a1f2a", "c88a1e", "1f6a4a", "5a1f4a", "d8541e", "2a4a7a"]},
+	malabar = {f = ["f_sari"], m = ["m_dhoti", "m_dhoti", "m_dhoti", "m_dhoti", "m_kurta"], hats = ["", "", "", "cap"], veil = 0.05, heads = ["m5", "m7", "m12", "m10"], women = ["f2", "f4"], cloth = ["f6f0e0", "f4ecd8", "f0e8d6"], dyes = ["f4ecd8", "f0e8d6", "c8a24a", "8a1f2a", "e8dcc0"]},
+	eastern = {f = ["f_sari"], m = ["m_dhoti", "m_kurta", "m_jama"], hats = ["cap", "plain", "", "cap"], veil = 0.45, heads = ["m7", "m5", "m1", "m12"], women = ["f2", "f4"], cloth = ["f4ecd8", "e8dcc0", "b8c0b0", "8a9a9a"], dyes = ["f0e8d6", "c8262c", "2a5a7a", "d9a441", "3f7d6e"]},
+	ahom = {f = ["f_sari", "f_sari", "f_jama"], m = ["m_dhoti", "m_dhoti", "m_kurta"], hats = ["plain", "plain", ""], veil = 0.0, heads = ["m1", "m8", "m7"], women = ["f1", "f4"], cloth = ["d8b86a", "e8dcc0", "c9a45a", "f0e8d6"], dyes = ["d8b04a", "c89a3a", "8a1f2a", "2a2a3a", "e8dcc0"]},
+	firangi = {f = ["f_sari", "f_sari", "f_jama"], m = ["m_dhoti", "m_kurta", "m_jama"], hats = ["hat", "", "plain", "cap"], veil = 0.35, heads = ["m5", "m7", "m12", "m6"], women = ["f2", "f4", "f3"], cloth = ["f0e8d6", "2a2a30", "5a3a2a", "d8cdb4"], dyes = ["2a4a7a", "8a1f2a", "f0e8d6", "2f6a4a", "c98a2a"]},
+}
+const WEAR_OF := {kabul = "afghan", ahmedabad = "gujarat", surat = "gujarat", burhanpur = "deccani", aurangabad = "deccani"}
+
+
+## The country a city belongs to, in clothes, talk and building.
+static func land_of(city: String) -> String:
+	return WEAR_OF.get(city, Landmarks.KIND_OF.get(city, "mughal"))
+
+
+static func folk(land_: String, sex: String, r: RandomNumberGenerator, rich := false) -> Dictionary:
+	var k: Dictionary = WEAR[land_]
+	var any := func(a: Array) -> Variant: return a[r.randi() % a.size()]
+	if sex == "f":
+		var d: String = any.call(k.dyes)
+		var d2: String = any.call(k.dyes)
+		return {body = any.call(k.f), head = any.call(k.women), hat = "veil" if r.randf() < k.veil else "", dye = Color(d).lightened(r.randf() * 0.12).to_html(false), dye2 = d2 if d2 != d else "e0c080", print = 0.8 if r.randf() < (0.6 if land_ in ["rajput", "gujarat"] else 0.35) else 0.0}
+	var body: String = any.call(k.m)
+	if rich and body != "m_dhoti":
+		body = "m_jama"
+	var hat: String = any.call(k.hats)
+	var white := body == "m_dhoti" and (r.randf() < 0.75 or land_ == "firangi")
+	var head: String = "m4" if r.randf() < 0.14 else any.call(k.heads)
+	if body == "m_dhoti" and (hat == "hat" or head == "m6"):
+		hat = ""
+		head = "m7"
+	return {body = body, head = head, hat = hat, dye = ["f4ecd8", "ece2cc", "e4d8bc"][r.randi() % 3] if white else any.call(k.cloth), dye2 = any.call(k.dyes), print = 0.9 if rich else 0.0}
+
+
 # --- Who's about ---------------------------------------------------------------
 
 func _culture() -> String:
@@ -96,17 +139,21 @@ func _culture() -> String:
 
 
 func _look(sex: String, coat := "", rich := false) -> Dictionary:
-	var cul := _culture()
-	if rng.randf() < 0.5:
-		cul = "hindustani"
-	if town.is_city and rng.randf() < 0.05:
-		cul = "firangi"
-	var roll := rng.randf()
-	if sex == "f":
-		return {body = "f_ghagra" if rng.randf() < 0.7 else "f_jama", head = People.WOMEN[rng.randi() % People.WOMEN.size()], hat = "veil", dye = Color(town.pick(Town.CLOTHS)).lightened(rng.randf() * 0.2).to_html(false), dye2 = town.pick(Town.CLOTHS), print = 0.8 if rng.randf() < 0.5 else 0.0}
-	var heads: Array = Gear.FACES_OF[cul]
-	return {body = {jama = "m_jama", kurta = "m_kurta", padded = "m_padded", mail = "m_mail"}[coat if coat != "" else ("jama" if rich or rng.randf() < 0.3 else "kurta")], head = "m4" if rng.randf() < 0.16 else heads[int(roll * 97) % heads.size()],
-		hat = Gear.HATS[Gear.HAT_OF[cul]].model, dye = People.CLOTH[rng.randi() % People.CLOTH.size()], dye2 = town.pick(Town.CLOTHS), print = 0.9 if rich else 0.0}
+	var coated := coat in ["padded", "mail"]
+	if not coated and town.is_city and rng.randf() < (0.16 if town.S.kind == "firangi" or id in Landmarks.QUARTER else 0.03):
+		if sex == "m":
+			return {body = "m_jama", head = "m6", hat = "hat", dye = ["2a2a30", "4a3a2a", "3a4a5a"][rng.randi() % 3], dye2 = "f0e8d6"}
+	var l := TownScene.folk(land(), sex, rng, rich)
+	if sex == "m" and coat != "" and not (coat != "mail" and l.body == "m_dhoti"):
+		l.body = "m_" + coat
+	if coated:
+		l.dye = People.CLOTH[rng.randi() % People.CLOTH.size()]
+		l.hat = Gear.HATS[Gear.HAT_OF[_culture()]].model
+	return l
+
+
+func land() -> String:
+	return TownScene.land_of(id if town.is_city else World.data.villages[id].city)
 
 
 func _add(at: Vector3, yaw: float, look_: Dictionary, idle := "idle-a", sword := false) -> Person:
@@ -128,6 +175,11 @@ func _key(at: Vector3, yaw: float, called: String, look_: Dictionary, talk: Call
 	return p
 
 
+## Steps to the right and forward of a place, whichever way round the town was built.
+func _off(x: float, z: float) -> Vector3:
+	return Vector3(x * town.flip, 0, z)
+
+
 func _city_folk() -> void:
 	var st: Dictionary = w.s.cities[id]
 	var shops := town.shops
@@ -140,13 +192,13 @@ func _city_folk() -> void:
 		var s: Dictionary = by[i * 2 % by.size()]
 		_key(s.at - Vector3(sin(s.face), 0, cos(s.face)) * 0.2, s.face, trades[i][0], _look("m", "jama", true), trades[i][1], trades[i][2])
 	var sarai: Vector3 = town.spots.sarai.at
-	_key(sarai + Vector3(-3.0, 0, 3.0), PI, "The horse dealer", _look("m", "jama", true), func(): c._armoury(id, "horse"), "idle-foldarms")
+	_key(sarai + _off(-3.0, 3.0), PI, "The horse dealer", _look("m", "jama", true), func(): c._armoury(id, "horse"), "idle-foldarms")
 	for i in 3:
 		var h := HorseView.new()
 		var hk: Dictionary = Gear.HORSES.values()[(i + absi(hash(id))) % 4]
 		h.setup(Horse.new(hk, -0.4 + i * 0.5), realm)
 		add_child(h)
-		h.position = sarai + Vector3(-7.0 - i * 2.6 + (0 if i < 2 else 1.0), 0.02, 5.0 + i * 1.3)
+		h.position = sarai + _off(-7.0 - i * 2.6 + (0 if i < 2 else 1.0), 5.0 + i * 1.3) + Vector3(0, 0.02, 0)
 		town.M.solids.append({at = Vector2(h.position.x, h.position.z), half = Vector2(0.7, 1.0), turn = 0.0, top = 1.8})
 		horses.append(h)
 	_key(Vector3(4.6, 0, -town.half.y + 13.0), -0.6 + PI, "The recruiting officer", _look("m", "mail"), func(): c._hire(id), "idle-foldarms", true)
@@ -154,12 +206,12 @@ func _city_folk() -> void:
 	_key(court + Vector3(-3.4, 0, 2.0), PI, "The doorkeeper of the court", _look("m", "jama", true), func(): c._court(id), "idle-a", true)
 	if id == "delhi":
 		_key(court + Vector3(3.4, 0, 2.0), PI, "The keeper of the throne", _look("m", "jama", true), c._throne, "idle-a")
-	_key(sarai + Vector3(3.5, 0, 1.0), PI, "The innkeeper", _look("m", "kurta"), _inn, "idle-talking")
+	_key(sarai + _off(3.5, 1.0), PI, "The innkeeper", _look("m", "kurta"), _inn, "idle-talking")
 	_key(town.spots.gate.at + Vector3(-3.6, 0, 2.0), 0.4, "The gatekeeper", _look("m", "mail"), _gate_talk, "idle-foldarms", true)
 	var here: Array = w.s.comps.keys().filter(func(k): return w.s.comps[k].city == id and w.s.comps[k].state == "")
 	for i in here.size():
 		var k: Dictionary = World.data.comps[here[i]]
-		_key(sarai + Vector3(-4.0 + i * 2.4, 0, 6.2 + (i % 2) * 1.4), PI + (i - 1) * 0.3, k.name, comp_look(k), c.companion.bind(here[i], id), ["idle-a", "idle-foldarms", "idle-listening"][i % 3], float(k.fight) > 45)
+		_key(sarai + _off(-4.0 + i * 2.4, 6.2 + (i % 2) * 1.4), PI + (i - 1) * 0.3, k.name, comp_look(k), c.companion.bind(here[i], id), ["idle-a", "idle-foldarms", "idle-listening"][i % 3], float(k.fight) > 45)
 	for i in 4:       # guards at the gates
 		var at: Vector3 = (town.spots.gate.at if i < 2 else court + Vector3(0, 0, 5.0)) + Vector3(2.9 if i % 2 else -2.9, 0, 0.0)
 		var l := _look("m", "mail")
@@ -176,10 +228,11 @@ func _city_folk() -> void:
 			var p := _add(s.at + Vector3(0, 0, rng.randf_range(-0.8, 0.8)), s.face + PI + rng.randf_range(-0.4, 0.4), _look("f" if rng.randf() < 0.45 else "m"), ["idle-talking", "idle-listening", "idle-a"][i % 3])
 			p.called = ""
 	_walkers(22 if town.size > 200 else 15)
-	_add(Vector3(3.8, 0, town._cross + 3.8), 2.4, _look("m"), "drumming")
-	_give_words(_add(Vector3(5.2, 0, town._cross + 2.6), 2.9, _look("f"), "dance-reach-hip"), "singer")
+	var by_side := 2.6 if town.S.square == "four_towers" else 0.0        # out from under the arches
+	_add(Vector3(3.8 + by_side, 0, town._cross + 3.8 - by_side), 2.4, _look("m"), "drumming")
+	_give_words(_add(Vector3(5.2 + by_side, 0, town._cross + 2.6 - by_side), 2.9, _look("f"), "dance-reach-hip"), "singer")
 	for i in 3:
-		_add(Vector3(6.8 + i * 0.8, 0, town._cross + 0.2 - i * 0.9), -0.7 - i * 0.2, _look("f" if i == 1 else "m"), "idle-listening")
+		_add(Vector3(6.8 + by_side + i * 0.8, 0, town._cross + 0.2 - i * 0.9), -0.7 - i * 0.2, _look("f" if i == 1 else "m"), "idle-listening")
 
 
 func _walkers(n: int) -> void:

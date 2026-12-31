@@ -64,7 +64,7 @@ WHITE = (1., 1., 1.)
 dye = lambda k=1., code=DYE: (k, k, k, code)
 
 def body(name, sex, coat, legs=True, sash=True, armour='', flare=1.):
-    """coat: 'kurta', 'jama', 'padded', 'ghagra'. The clothes are the person's own surface, smoothed, let out and cut."""
+    """coat: 'kurta', 'jama', 'padded', 'ghagra', 'sari', 'dhoti' (a wrapped cloth and a bare chest). The clothes are the person's own surface, smoothed, let out and cut."""
     from mathutils.bvhtree import BVHTree
     arm, B = mh.skeleton(sex, SRC); fem = sex == 'f'; fr = mh.FRAME[sex]; P = mh.shape(fr['sex'], mh.MIX, muscle=fr['muscle'], extra=fr['extra']); fit = mh.Fit(P, B, mh.HEAD[sex]); Q = fit(P); M = Mesh(); S = np.interp
     TF = mh.F['helper-tights']; ti = np.unique(np.concatenate([np.array(f) for f in TF])); at = {int(v): i for i, v in enumerate(ti)}; TF = [[at[v] for v in f] for f in TF]; T0 = Q[ti]; n_ = len(ti)
@@ -91,10 +91,10 @@ def body(name, sex, coat, legs=True, sash=True, armour='', flare=1.):
     X = T0.copy(); soft = np.where(armw > .5, 2, 14 if not fem else 16)
     for k in range(18): X = np.where((soft > k)[:, None], X * .45 + (A @ X) * .55, X)
     N1 = normals(X); N1 *= np.sign(np.sum(N1 * N0, 1))[:, None]; gap = np.sum((X - T0) * N0, 1); X = X + N0 * np.maximum(0, .003 - gap)[:, None]
-    loose = {'kurta': .013, 'jama': .006, 'padded': .020, 'ghagra': .003}[coat]; sl = {'kurta': .012, 'jama': .008, 'padded': .017, 'ghagra': .004}[coat]
+    loose = {'kurta': .013, 'jama': .006, 'padded': .020, 'ghagra': .003, 'sari': .003, 'dhoti': .004}[coat]; sl = {'kurta': .012, 'jama': .008, 'padded': .017, 'ghagra': .004, 'sari': .004, 'dhoti': .004}[coat]; bare = coat == 'dhoti'
     u = (ax - ua[0]) / (hd[0] - ua[0]); th = np.arctan2(T0[:, 2] - ua[2], T0[:, 1] - ua[1])
     ruck = armw * ((.0045 * np.sin(ax * 150 + 1.6 * np.sin(th)) * mh.sm(u, .62, .95) + .004 * np.sin(ax * 95 + 2 * np.sin(th + 1)) * np.exp(-((u - .5) / .12) ** 2)) + .0035 * np.sin(ax * 70 + th * 2) * np.exp(-((u - .08) / .10) ** 2)) * (1 if coat != 'padded' else .3)
-    hang = armw * np.maximum(0, -np.sin(th)) * {'kurta': .016, 'jama': .006, 'padded': .006, 'ghagra': 0}[coat]       # spare cloth under the arm
+    hang = armw * np.maximum(0, -np.sin(th)) * {'kurta': .016, 'jama': .006, 'padded': .006}.get(coat, 0)       # spare cloth under the arm
     cuff = armw * (mh.sm(u, .80, .97) * (-.004 if coat != 'kurta' else .004)); C = X + N0 * (loose * (1 - armw) + sl * armw + ruck + cuff)[:, None]; C[:, 2] -= hang
     waist = (1.055 if fem else 1.035) * H; C = np.where(((z0 < waist + .25 * H) & (armw < .1))[:, None], C, C)
     bv = BVHTree.FromPolygons([tuple(p) for p in C], TF); cy = lambda z: float(S(z / H, [.4, .97, 1.1, 1.3, 1.5], [.045, .045, .025, .02, .03]))
@@ -134,14 +134,14 @@ def body(name, sex, coat, legs=True, sash=True, armour='', flare=1.):
         return cuts
     ny, nz = (.022, 1.512) if fem else (.022, 1.532)
     def neckline(p):      # a slanting cut round the neck, lower in front
-        return max((nz * H + (.42 if not (fem and coat == 'ghagra') else .75) * (p[1] - ny)) - p[2], math.hypot(p[0] * (1.15 if fem else 1), p[1] - ny) - .115)
-    short = fem and coat == 'ghagra'
+        return max((nz * H + (.42 if not (fem and coat in ('ghagra', 'sari')) else .75) * (p[1] - ny)) - p[2], math.hypot(p[0] * (1.15 if fem else 1), p[1] - ny) - .115)
+    short = fem and coat in ('ghagra', 'sari')
     def coatc(c, sleeve):
         if short: return dye(1., DYE2)
         if sleeve and abs(c[0]) > hd[0] - .055 and coat != 'kurta': return dye(1., DYE2)
         return dye(1.)
     cf = [f for f in TF if max(z0[f]) > waist - .03]; end_x = .30 if short else hd[0] - .012
-    edge = cloth(cf, C, coatc, keep=[neckline, lambda p: p[2] - (waist - .02), lambda p: end_x - abs(p[0])])[0]
+    edge = None if bare else cloth(cf, C, coatc, keep=[neckline, lambda p: p[2] - (waist - .02), lambda p: end_x - abs(p[0])])[0]
     # --- a collar band, following the cut
     def around(pts, c0):
         ang = np.array([math.atan2(p[1] - c0[1], p[0] - c0[0]) for p in pts]); o_ = np.argsort(ang); ang = ang[o_]; pts = np.array(pts)[o_]; a3 = np.concatenate([ang - TAU, ang, ang + TAU]); p3 = np.concatenate([pts] * 3); return lambda t: np.array([S(t, a3, p3[:, i]) for i in range(3)])
@@ -152,16 +152,16 @@ def body(name, sex, coat, legs=True, sash=True, armour='', flare=1.):
             cr.append([tuple(g_(TAU * j / 28 - math.pi) + np.array([math.cos(TAU * j / 28 - math.pi) * dr, math.sin(TAU * j / 28 - math.pi) * dr, dz * (1.6 if coat == 'padded' else .55 if fem else 1)])) for j in range(28)])
         M.grid(cr, lambda i, j: dye(.95, DYE2), nw, uvs=(.4, .05))
     # --- the skirt: from the waist, over the hips, then hanging in folds
-    end = {'kurta': .60, 'jama': .40, 'padded': .60, 'ghagra': .045}[coat] * H; wide = {'kurta': .215, 'jama': .285, 'padded': .235, 'ghagra': .37}[coat] * flare; n = 84 if coat != 'ghagra' else 96
-    rng = np.random.default_rng(len(name) * 7 + ord(name[-1])); A_ = [TAU * j / n for j in range(n)]; m_ = 13 if coat != 'kurta' else 9; ph = rng.random(6) * TAU; nf = {'jama': 15, 'ghagra': 19, 'kurta': 6, 'padded': 4}[coat]
+    end = {'kurta': .60, 'jama': .40, 'padded': .60, 'ghagra': .045, 'sari': .045, 'dhoti': .20}[coat] * H; wide = {'kurta': .215, 'jama': .285, 'padded': .235, 'ghagra': .37, 'sari': .235, 'dhoti': .212}[coat] * flare; n = 84 if not short else 96
+    rng = np.random.default_rng(len(name) * 7 + ord(name[-1])); A_ = [TAU * j / n for j in range(n)]; m_ = 13 if coat != 'kurta' else 9; ph = rng.random(6) * TAU; nf = {'jama': 15, 'ghagra': 19, 'kurta': 6, 'padded': 4, 'sari': 17, 'dhoti': 13}[coat]
     def wave(t):
         q = nf * t + 1.3 * math.sin(2 * t + ph[0]) + .9 * math.sin(3 * t + ph[1]); return (1 - abs(math.sin(q / 2)) ** .8 * 2) * .62 + .38 * math.sin(nf * .5 * t + ph[2] + 1.2 * math.sin(t + ph[3]))
     top = [out(t, waist + .02) for t in A_]; hz = .93 * H; hipr = [max(np.linalg.norm(out(t, z)[:2] - [0, cy(z)]) for z in (hz, hz + .05, hz + .09)) + .008 for t in A_]; hipr = [np.mean([hipr[(j + k) % n] for k in range(-3, 4)]) for j in range(n)]; sk, fo = [], np.zeros((m_ + 1, n))
-    deep = {'jama': .105, 'ghagra': .10, 'kurta': .06, 'padded': .02}[coat]
+    deep = {'jama': .105, 'ghagra': .10, 'kurta': .06, 'padded': .02, 'sari': .09, 'dhoti': .10}[coat]; front = lambda a: .22 + .78 * math.exp(-(wrap(a + math.pi / 2) / .55) ** 2) if coat in ('sari', 'dhoti') else 1.; wrap = lambda a: (a + math.pi) % TAU - math.pi
     for i in range(m_ + 1):
         t = i / m_; z = waist + .02 + (end - waist - .02) * t; R = []
         for j, a in enumerate(A_):
-            r0 = np.linalg.norm(top[j][:2] - [0, cy(waist + .02)]); h_ = sm(waist + .02 - z, 0, waist - hz); r = r0 + (hipr[j] - r0) * h_; dn = sm(hz + .04 - z, 0, hz + .04 - end) ** .75 if z < hz + .04 else 0; el = wide * (1 - .10 * math.sin(a) ** 2); r += (max(el, r) - r) * dn; w = wave(a); s_ = sm(waist - z, 0, .35); fo[i, j] = w * s_
+            r0 = np.linalg.norm(top[j][:2] - [0, cy(waist + .02)]); h_ = sm(waist + .02 - z, 0, waist - hz); r = r0 + (hipr[j] - r0) * h_; dn = sm(hz + .04 - z, 0, hz + .04 - end) ** .75 if z < hz + .04 else 0; el = wide * (1 - .10 * math.sin(a) ** 2); r += (max(el, r) - r) * dn; w = wave(a) * front(a); s_ = sm(waist - z, 0, .35); fo[i, j] = w * s_
             r *= 1 + deep * w * s_; R.append((r * math.cos(a), cy(z) + r * math.sin(a), z + .010 * w * dn))
         sk.append(R)
     pz = [B[b][2] for b in ('pelvis', 'spine_01', 'spine_02', 'spine_03')]
@@ -172,14 +172,14 @@ def body(name, sex, coat, legs=True, sash=True, armour='', flare=1.):
             for side, q in (('l', q_), ('r', 1 - q_)): w['thigh_' + side] = k * q * (1 - c); w['calf_' + side] = k * q * c
             return w
         k = .45 * sm(abs(x), .08, .17) * sm(z, B['spine_03'][2] + .04, ua[2]); w = mh.spine(pz, z, 1 - k); w['clavicle_l' if x > 0 else 'clavicle_r'] = k; return w
-    quilt = coat == 'padded'; hem = {'jama': 1, 'ghagra': 2}.get(coat, 0)
+    quilt = coat == 'padded'; hem = {'jama': 1, 'ghagra': 2, 'sari': 1, 'dhoti': 1}.get(coat, 0)
     def skc(i, j):
         i = min(i, m_); k = .84 + .16 * fo[i, j % n]
         return dye(k, DYE2) if i > m_ - hem else dye(k)
     M.grid(sk, skc, wt, flip=True, uvs=(1.3, 1.0 * (waist - end)))
     M.grid([sk[-1], [(x * .985, cy(z) + (y - cy(z)) * .985, z + .004) for x, y, z in sk[-1]], [(x * .93, cy(z) + (y - cy(z)) * .93, z + .16) for x, y, z in sk[-1]]], lambda i, j: dye(.32), wt, flip=True)
     # --- the crossed front with its ties
-    if not armour and not short:
+    if not armour and not short and not bare:
         L, m2 = [], 16
         for i in range(m2 + 1):
             t = i / m2
@@ -221,8 +221,8 @@ def body(name, sex, coat, legs=True, sash=True, armour='', flare=1.):
         if np.dot(np.cross(s_[1], t[1]), nn[1]) < 0: s_ = -s_
         M.grid([[tuple(q + n_ * (up + h) + d * w * k) for k, h in ((-1, -.004), (-.92, th), (0, th * 1.2), (.92, th), (1, -.004))] for q, n_, d in zip(p, nn, s_)], col, wt, closed=False, uvs=(w * 2, 1)); return p, nn
     gold = (*GOLD, PAINT); lea_ = (*LEATHER, PAINT); lay = .013 if armour else 0
-    if coat in ('jama', 'ghagra') and not armour:
-        for lo, hi in (((.55, .66), (.80, .84)) if coat == 'jama' else ((.10, .16), (.55, .75), (.88, .94))):
+    if coat in ('jama', 'ghagra', 'sari', 'dhoti') and not armour:
+        for lo, hi in (((.55, .66), (.80, .84)) if coat != 'ghagra' else ((.10, .16), (.55, .75), (.88, .94))):
             r2 = [[tuple(np.array([(x0 + (x1 - x0) * q) * 1.006, cy(z0_) + ((y0 + (y1 - y0) * q) - cy(z0_)) * 1.006, z0_ + (z1 - z0_) * q])) for (x0, y0, z0_), (x1, y1, z1) in zip(sk[-2], sk[-1])] for q in (lo, hi)]; M.grid(r2, lambda i, j: gold, wt, flip=True)
     if (armour or coat == 'padded') and not fem or armour:
         rad = lambda a: np.linalg.norm(out(a, waist + .015, 0)[:2] - [0, cy(waist + .015)]) + (.014 if armour else .001) + .016; zb = waist + .012
@@ -246,7 +246,7 @@ def body(name, sex, coat, legs=True, sash=True, armour='', flare=1.):
         for a0, half in ((-math.pi / 2, .60), (math.pi / 2, .60), (0, .36), (math.pi, .36)):
             for k in (-.86, 0, .86):
                 for z in (1.385, 1.145) if half > .4 else (1.285, 1.145): a = a0 + half * k; p = out(a, z * H, .031 if k == 0 else .027); M.ball(p, (.0045, .0045, .0045), gold, wt, 5, 3)
-    if sash and not fem:
+    if sash and not fem and not bare:
         kz = waist + .02; kx_ = .062; f0 = np.array(on(kx_, kz, .020 + lay)); g0 = f0 + [.004, -.004, .055]; dn_ = np.array(on(kx_ + .05, kz - .10, .030 + lay)); st = (.80, .80, .86, STEEL)
         M.tube([g0 - [0, 0, .020], f0, (f0 + dn_) / 2, dn_, dn_ + [.012, 0, -.03]], [.017, .019, .015, .009, .003], (*[c * 1.6 for c in LEATHER], PAINT), wt, 8); M.ball(dn_ + [.012, 0, -.03], (.006, .006, .008), gold, wt, 6, 4)
         for q in (-1, 1): M.tube([g0 + [q * .019, 0, -.022], g0 + [q * .021, -.002, .03], g0 + [q * .020, -.004, .075]], [.0045, .004, .003], st, wt, 5)
@@ -305,24 +305,49 @@ def body(name, sex, coat, legs=True, sash=True, armour='', flare=1.):
             c = R[4][5]; d_ = np.array([math.cos(a0), math.sin(a0), 0]); M.ball(np.array(c) + d_ * .002, (.020, .020, .020), (*GOLD, PAINT), wt, 10, 6)
         plate(-math.pi / 2, .60, 1.40, 1.13); plate(math.pi / 2, .60, 1.42, 1.13); plate(0, .36, 1.30, 1.13); plate(math.pi, .36, 1.30, 1.13)
     # --- a long scarf over one shoulder, bangles
+    if bare:      # a cloth round the neck, a thread, a string of gold beads
+        skin_ = BVHTree.FromPolygons([tuple(p) for p in Q], mh.F['body']); hs = lambda p, d: hit(p, d, skin_)
+        for s in (-1, 1):
+            F_ = [hs((s * (.105 - .012 * t), -1, (1.02 + .43 * t) * H), (0, 1, 0)) for t in np.linspace(0, 1, 10)]; T_ = [hs((s * .090, y, 3), (0, 0, -1)) for y in np.linspace(-.05, .10, 6)]; B_ = [hs((s * (.088 - .075 * t), 1, (1.475 - .015 * t) * H), (0, -1, 0)) for t in np.linspace(0, 1, 5)]
+            p, nn = strap(F_ + T_ + B_, .038, .007, lambda i, j: (*GOLD, PAINT) if i == 0 else dye(1 - .22 * (j % 2), DYE2), .006)
+        strap([hs((-.10 + .20 * t, -1, (1.06 + .37 * t) * H), (0, 1, 0)) for t in np.linspace(0, 1, 12)], .003, .001, lambda i, j: (.80, .74, .60, PAINT), .002)
+        for dip, nb_, r in ((.035, 34, .0052), (.105, 44, .0044)):
+            for j in range(nb_):
+                a = TAU * j / nb_ - math.pi / 2; z = (nz - .030) * H + .030 * math.sin(a) - dip * max(0, -math.sin(a)) ** 3; d = (math.cos(a), math.sin(a), 0); h_ = hs((0, ny, z), d)
+                if h_: M.ball(h_[0] + np.array(d) * r * .6, (r,) * 3, gold, lambda p: {'spine_03': .8, 'neck_01': .2}, 5, 3)
+    if short and coat == 'sari':      # wrapped round, over the breast and the left shoulder, and down the back
+        F_ = [hit((-.155 + .265 * t, -1, (waist - .015) * (1 - t) + 1.425 * H * t), (0, 1, 0)) for t in np.linspace(0, 1, 15)]; T_ = [hit((.112, y, 3), (0, 0, -1)) for y in np.linspace(-.05, .11, 7)]; B_ = [hit((.110 - .03 * t, 1, (1.43 - .43 * t) * H), (0, -1, 0)) for t in np.linspace(0, 1, 10)]
+        P_ = [q for q in F_ + T_ + B_ if q]; p = np.array([q[0] for q in P_]); nn = np.array([q[1] for q in P_]); K = np.array([.25, .5, .25])
+        for _ in range(3): nn = np.stack([np.convolve(np.pad(nn[:, c], 1, 'edge'), K, 'valid') for c in range(3)], 1); p = np.stack([np.convolve(np.pad(p[:, c], 1, 'edge'), K, 'valid') for c in range(3)], 1)
+        t_ = np.gradient(p, axis=0); s_ = np.cross(t_, nn); s_ /= np.linalg.norm(s_, axis=1)[:, None]
+        if np.dot(np.cross(s_[1], t_[1]), nn[1]) < 0: s_ = -s_
+        R = []
+        for i, (q, n_, d) in enumerate(zip(p, nn, s_)):
+            w = .100 - .038 * math.exp(-((i - 17) / 5) ** 2) + .02 * (i > 24); row = []
+            for k in np.linspace(-1, 1, 11):
+                b = q + d * w * k; h_ = hit(tuple(b + n_ * .25), tuple(-n_)); c_ = h_[0] if h_ and np.linalg.norm(h_[0] - b) < .11 else b; row.append(tuple(c_ + n_ * (.012 + .010 * (i > 11) + .004 * math.cos(k * 14))))
+            R.append(row)
+        q = np.array(R[-1]); 
+        for i in range(1, 8): R.append([tuple(x_ + np.array([.004 * math.sin(i + j), .012 + .013 * i - .0009 * i * i, -.055 * i])) for j, x_ in enumerate(q)])
+        gb = lambda i, j: gold if j in (0, 9) or i >= len(R) - 3 else dye(1 - .15 * (j % 2)); M.grid(R, gb, wt, closed=False, uvs=(.2, .9)); M.grid([[tuple(np.array(x_) - [0, 0, .001]) for x_ in r] for r in R[-9:]], lambda i, j: dye(.45), wt, closed=False, flip=True)
     if short:
         R = []
         for i in range(5):
             t = i / 4; z = waist - .012 + .045 * t; R.append([tuple(out(TAU * j / 48, waist + .012, .006 + .005 * math.sin(math.pi * t))[:2]) + (z,) for j in range(48)])
         M.grid(R, lambda i, j: (*GOLD, PAINT) if i in (1, 2) else dye(.9, DYE2), wt, uvs=(1., .05)); R = []
-        for i in range(15):
+        for i in range(15 if coat != 'sari' else 0):
             t = i / 14; z = (1.455 - .40 * t) * H; x = .115 - .235 * t; hw = .050 + .012 * t; R.append([on(x + hw * k * .86, z - hw * k * .51, .008 + .004 * math.cos(k * 9)) for k in (-1, -.66, -.33, 0, .33, .66, 1)])
-        M.grid(R, lambda i, j: (*GOLD, PAINT) if j in (0, 5) else dye(1 - .18 * (j % 2)), wt, closed=False, uvs=(.12, .5))
+        if R: M.grid(R, lambda i, j: (*GOLD, PAINT) if j in (0, 5) else dye(1 - .18 * (j % 2)), wt, closed=False, uvs=(.12, .5))
         R = []
-        for i in range(12): t = i / 11; z = (1.455 - .52 * t) * H; x = .118 - .05 * t; R.append([on(x + .055 * k, z, .010 + .004 * math.cos(k * 9), True) for k in (-1, -.66, -.33, 0, .33, .66, 1)])
-        M.grid(R, lambda i, j: (*GOLD, PAINT) if j in (0, 5) else dye(1 - .18 * (j % 2)), wt, closed=False, flip=True, uvs=(.12, .5))
+        for i in range(12 if coat != 'sari' else 0): t = i / 11; z = (1.455 - .52 * t) * H; x = .118 - .05 * t; R.append([on(x + .055 * k, z, .010 + .004 * math.cos(k * 9), True) for k in (-1, -.66, -.33, 0, .33, .66, 1)])
+        if R: M.grid(R, lambda i, j: (*GOLD, PAINT) if j in (0, 5) else dye(1 - .18 * (j % 2)), wt, closed=False, flip=True, uvs=(.12, .5))
         for s, d in ((1, 'l'), (-1, 'r')):
             for k in range(4): x = hd[0] - .022 - .011 * k; M.grid([[(s * (x + .004 * math.cos(b)), hd[1] + (.0325 + .003 * math.sin(b)) * math.cos(TAU * j / 14), hd[2] + (.0265 + .003 * math.sin(b)) * math.sin(TAU * j / 14)) for j in range(14)] for b in (0, 1.6, 3.1, 4.7, 6.28)], lambda i, j, k=k: (*GOLD, PAINT) if k % 2 else (.5, .03, .05, PAINT), lambda p, d=d: {'lowerarm_' + d: .6, 'hand_' + d: .4}, flip=s < 0)
     o = M.finish('Coat', arm)
     # --- hands (and bare forearms) are the person's own skin
-    x1 = .285 if short else hd[0] - .035; bf = [f for f in mh.F['body'] if min(abs(Q[v][0]) for v in f) > x1 and Q[f[0]][2] > 1.2]; use = np.unique(np.concatenate([np.array(f) for f in bf])); im = {int(v): i for i, v in enumerate(use)}
+    x1 = .285 if short else hd[0] - .035; bf = [f for f in mh.F['body'] if (min(abs(Q[v][0]) for v in f) > x1 and Q[f[0]][2] > 1.2) or (bare and (waist - .06 < Q[f[0]][2] < (nz - .005) * H + .5 * (Q[f[0]][1] - ny) or Q[f[0]][2] < .235 * H)) or (coat == 'sari' and Q[f[0]][2] < .14 * H)]; use = np.unique(np.concatenate([np.array(f) for f in bf])); im = {int(v): i for i, v in enumerate(use)}
     H_ = Mesh(); H_.v = [tuple(p) for p in Q[use]]; H_.w = fit.weights(use, Q[use]); H_.f = [[im[v] for v in f] for f in bf]; H_.uv = [[(0, 0)] * len(f) for f in bf]; ph_ = photo('young_asian_' + fr['sex']); uvm = dict(zip(map(tuple, mh.F['body']), mh.FT['body']))
-    H_.c = [[(*ph_(mh.VT[k]), SKIN) for k in uvm[tuple(f)]] for f in bf]; h = H_.finish('Hands', arm); bpy.context.view_layer.objects.active = h; d = h.modifiers.new('d', 'DECIMATE'); d.ratio = min(1, (2000 if short else 1500) / sum(len(f) - 2 for f in bf)); bpy.ops.object.modifier_move_to_index(modifier='d', index=0); bpy.ops.object.modifier_apply(modifier='d')
+    H_.c = [[(*ph_(mh.VT[k]), SKIN) for k in uvm[tuple(f)]] for f in bf]; h = H_.finish('Hands', arm); bpy.context.view_layer.objects.active = h; d = h.modifiers.new('d', 'DECIMATE'); d.ratio = min(1, (4600 if bare else 2900 if coat == 'sari' else 2000 if short else 1500) / sum(len(f) - 2 for f in bf)); bpy.ops.object.modifier_move_to_index(modifier='d', index=0); bpy.ops.object.modifier_apply(modifier='d')
     bpy.ops.object.select_all(action='DESELECT'); h.select_set(True); o.select_set(True); bpy.context.view_layer.objects.active = o; bpy.ops.object.join(); o.name = 'Body'
     for p in o.data.polygons: p.material_index = 0
     while len(o.data.materials) > 1: o.data.materials.pop(index=1)
@@ -436,7 +461,7 @@ def s_small(M): dish(M, .17, .05, (.8, .8, .85, STEEL), BR, BR)
 
 if __name__ == '__main__':
     only = os.environ.get('ONLY', '')
-    J = dict(m_kurta=('m', 'kurta'), m_jama=('m', 'jama'), m_padded=('m', 'padded'), m_mail=('m', 'jama', True, True, 'mail', .82), m_plate=('m', 'jama', True, True, 'plate', .85), f_jama=('f', 'jama'), f_mail=('f', 'jama', True, True, 'mail', .85), f_ghagra=('f', 'ghagra', True, False))
+    J = dict(m_kurta=('m', 'kurta'), m_jama=('m', 'jama'), m_padded=('m', 'padded'), m_mail=('m', 'jama', True, True, 'mail', .82), m_plate=('m', 'jama', True, True, 'plate', .85), f_jama=('f', 'jama'), f_mail=('f', 'jama', True, True, 'mail', .85), f_ghagra=('f', 'ghagra', True, False), f_sari=('f', 'sari', False, False), m_dhoti=('m', 'dhoti', False, True))
     if only != 'things':
         for k, a in J.items():
             if not os.environ.get('JUST') or k in os.environ['JUST'].split(','): body(k, *a)
