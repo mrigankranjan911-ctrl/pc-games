@@ -2031,3 +2031,149 @@
 > [honest] I'll come while you tell him. | Stay at the bottom. I need him to hear me without thinking you sent me. | love 6
 > [kind] I can speak for you. | No. You can hold the rope afterward. I will speak for myself. | love 5
 > [leave] We can stop if he is angry. | I know. I want to say it once, then decide what I owe him next. | love 4
+
+@ iftikhar stranger
+: I sold my sword. It was a sensible price. People keep asking what I bought, as if the answer should be noble.
+> [honest] What did you buy? | A good coat, two weeks of food, and a little time before the next question. | like 5
+> [tease] Was the coat worth it? | It has pockets. That is more than my old sword ever offered. | like 4
+> [boast] I would never sell my sword. | Then you may keep it. I am not offering advice on your belongings. | like 3
+
+@ iftikhar court1
+: The quartermaster has counted my money three times. The number is unchanged. I think he is hoping it will improve.
+> [honest] What does he say you owe? | Four rupees for a saddle, and a story about why the receipt is missing. | like 5
+> [kind] I'll cover the debt. | Pay the stable for the saddle, not the quartermaster for his story. | like 6
+> [hard] Make him produce the receipt. | I did. He says the paper has gone where papers go when they are inconvenient. | like 4
+
+@ iftikhar court2 needs love 20
+: I have been given a post because of my family. I would like to do the work well enough that no one has to mention my family.
+> [honest] What is the work? | Counting grain. It is simple until a man tries to make it complicated. | love 5
+> [kind] I will help you learn it. | Learn it with me, then. I want to know I can do it after you leave. | love 6
+> [tease] That sounds less glamorous. | Glamour does not fill a store room. Grain does. | love 4
+
+@ iftikhar family
+: My relatives want me rich without requiring me to be clever. I want one job where the numbers can be checked by anyone.
+> [honest] We can start with the stores. | Good. Let the keeper read the count aloud, and I will write it down. | like 6
+> [boast] I can make you rich. | That is a promise about your power, not about my work. | like 2
+> [kind] What would count as success? | A full store, a clear account, and no one asking if I was born to the post. | like 5
+
+@ iftikhar secret needs love 40
+: I have been given every advantage and resent the question of what I did with them. I am afraid the answer is very little.
+> [honest] You can still do something now. | I know. I would like to begin with the store count and stop looking for a grander task. | like 7, learn secret
+> [kind] You are more than your family. | I hope so. Let me earn the next part instead of being told it. | like 6, learn secret
+> [hard] Then stop complaining. | Fair. I will stop complaining after I finish the count. | like 3
+
+@ iftikhar answer needs love 55
+: I would marry you if my place in your house depends on what I do, not what my family can promise for me.
+> [honest] Yes. The work will speak for you. | Then yes. I will marry you, and I will bring the account book to the household. | love 7
+> [kind] Let us wait until you choose a post. | I will. I want to know what I am choosing before I ask you to share it. | love 5
+> [hard] Your family guarantees your place. | Then no. I would rather earn my place or have none. | love -5
+
+@ iftikhar married needs love 60
+: I finished the store count. It is right. I have put the book away and still feel as though I ought to check it again.
+> [tease] Shall I hide the book? | Please do. If I can find it, I will count it once more. | love 4
+> [kind] You can rest now. | I can. Sit here and tell me something that has no total. | love 6
+> [honest] You did the work well. | Thank you. I needed the words from someone who saw the work. | love 7
+
+@ iftikhar lover needs love 60
+: My family has stopped inviting me to supper. They say I have chosen a smaller life. I want to write back without asking you to rescue me.
+> [honest] Write what you chose. | I will. Stay here while I make the letter plain and not bitter. | love 6
+> [kind] I can invite them here. | Not yet. I want to ask them myself before you set another place at the table. | love 5
+> [leave] We can stop if this hurts. | I know. I want one more night to decide whether I miss the supper or the people. | love 4
+
+
+@ raghu stranger
+: Clay is under my nails. If you want a clean handshake, wait until I have washed and the clay has dried.
+> [tease] Will it ever wash off? | It does. Then I sit down to work and it returns. | like 4
+> [honest] What are you making? | A roof tile that will not crack in the first rain. The first six did. | like 5
+> [boast] I know good clay. | Then tell me why this batch split. I have asked three people and got four answers. | like 3
+
+@ raghu court1
+: The kiln is ready, but the temple steward wants the new tiles painted before they are fired.
+> [learned] Can the paint survive the kiln? | Not this paint. We can test another mix or let the tiles remain plain. | like 6
+> [kind] Ask the steward to wait. | I will. He can have the tiles sooner if he stops decorating wet clay. | like 5
+> [hard] Paint them now. | Then they crack. A beautiful order is still a bad order. | like 3
+
+@ raghu court2 needs love 20
+: Rain started while I was carrying the last tile. I put it down and stayed under the shed with the kiln boy.
+> [kind] Did he need help? | He was cold and trying to keep the fire covered. The tile can be carried later. | love 6
+> [tease] Did the tile survive? | Yes. It has a better shelter than I did. | love 4
+> [honest] You made the right choice. | I think so. The kiln boy is still warm, and the tile has stopped complaining. | love 5
+
+@ raghu family
+: My uncle wants me to finish the temple for his name. I want one perfect roof tile that lasts beyond the men who argue over the carving.
+> [honest] Put your mark on the work. | Put the makers' names where people can find them. The temple belongs to more than my uncle. | like 6
+> [boast] I will make the temple famous. | Make it sound in the rain first. Fame can come after the roof holds. | like 4
+> [kind] What do you want from marriage? | A table where clay is allowed, and someone who asks about the work without demanding a masterpiece. | like 5
+
+@ raghu secret needs love 40
+: I fear rain on wet clay. I also fear that one day I will make something perfect and have no one to show it to.
+> [kind] Show it to me. | I will. It may be a cup or a tile. I want you to see the work, not only the finished thing. | like 7, learn secret
+> [honest] It need not be perfect. | I know. I want to make something good enough to outlast the argument about who made it. | like 6, learn secret
+> [tease] I will admire the cracks too. | Do. They are where the piece tells me what happened. | like 4
+
+@ raghu answer needs love 55
+: I will marry you if I can keep working with clay and if you do not turn every meal into a court appearance.
+> [honest] Yes. Keep the clay and the quiet meals. | Then yes. I will marry you, and I will leave my hands unwashed until after supper. | love 7
+> [kind] Take another season. | I will. I want to see how you treat the work when the weather ruins it. | love 5
+> [hard] A court needs a perfect husband. | Then no. I am not a statue to be polished for visitors. | love -5
+
+@ raghu married needs love 60
+: The rain has stopped. I have put the damp clay under cover and brought you the least crooked cup.
+> [tease] Is this the finest one? | No. It is the one that holds tea without arguing. | love 4
+> [kind] I'll use it every morning. | Then I will make another one tomorrow. This one can belong to us. | love 6
+> [honest] It is beautiful as it is. | You noticed the good curve. I was hoping you would. | love 7
+
+@ raghu lover needs love 60
+: My uncle wants me back at the temple workshop. I want to go, but not if they make me sign every tile with his name.
+> [honest] Ask for your own mark. | I will. Come to the workshop, but let me speak with him first. | love 6
+> [kind] I can fund a kiln here. | That would help. I still want to make the choice without being bought away from my family. | love 5
+> [leave] We can end this if you return. | We can. I want to visit the workshop, then decide whether the work is still mine. | love 4
+
+
+@ martanda stranger
+: I swim out to ask ships where they have been. They tell more truth when they think you are only a boy in the water.
+> [tease] Do they answer? | Some do. The ones who do not are usually carrying something they should declare. | like 4
+> [honest] What did you learn today? | One ship came from Ceylon. The captain says it did not stop anywhere. I doubt him. | like 5
+> [boast] I can swim farther. | I believe you. Can you swim back with a wet letter and no escort? | like 3
+
+@ martanda court1
+: The captain says the cargo is pepper. The hold smells of iron and the manifest has been written twice.
+> [learned] Inspect it with the port clerk. | Yes. The clerk knows the usual weight. I will ask before opening the hold. | like 6
+> [honest] Ask the captain directly. | I will. He can explain why the ink changed. | like 5
+> [hard] Seize the ship. | Not until we know what is there. The captain's suspicion is not a verdict. | like 3
+
+@ martanda court2 needs love 20
+: I have been in the water all morning. The ship captain offered me a coat; I told him I would rather hear where the coat came from.
+> [tease] Did he tell you? | He said the ship was from Muscat. I asked about the coat again. He changed the subject. | love 4
+> [honest] You kept asking. | I wanted to know the route. A coat is easy to replace; a false log is not. | love 5
+> [kind] I'll bring you a dry one. | Bring a towel first. The coat can wait until I finish the report. | love 6
+
+@ martanda family
+: My father wants me to learn the land routes. I want to cross the sea and bring back a map that is more than a captain's boast.
+> [honest] You should make your own map. | I will. I need a ship that lets me ask questions and a crew willing to answer. | like 6
+> [boast] I'll give you a fleet. | Give me a small boat first. I want to learn the coast before I command a fleet. | like 5
+> [kind] What do you need from a match? | Someone who will not call the sea a wall just because it is hard to cross. | like 4
+
+@ martanda secret needs love 40
+: I fear land on every side. I have not said that to my father; he thinks the sea is only a road I can use.
+> [honest] The sea can be home too. | It can. I want to choose that, not be sent there because a court needs a messenger. | like 6, learn secret
+> [kind] You can come back whenever you want. | I know. I want you to understand that wanting to leave is not wanting to leave you. | like 7, learn secret
+> [hard] You have a duty to your family. | I do. I also have a life. Those are not enemies unless someone makes them so. | like 3
+
+@ martanda answer needs love 55
+: I will marry you if I can travel by sea when I choose, and if I can come home without proving I have been brave.
+> [honest] Yes. You do not owe me proof. | Then yes. I will marry you and take the first voyage when the weather is right. | love 7
+> [kind] Wait until the next ship. | I will. I want to know which ship and where it goes before I decide. | love 5
+> [hard] A wife should stay on land. | Then no. I will not promise to become someone who fears the water. | love -5
+
+@ martanda married needs love 60
+: I have brought a chart of the coast. The port is marked in charcoal, and the home is marked in ink.
+> [tease] Why the different marks? | The port can move in a storm. Home is wherever we agree to return. | love 4
+> [kind] Show me the route. | Start with the current. The ship goes where the water lets it, then where the captain dares. | love 6
+> [honest] I like being on your map. | You are not a mark. You are the person I ask where the map should go next. | love 7
+
+@ martanda lover needs love 60
+: My father says I have been absent from the coast too long. I want to visit home by sea and tell him I am still choosing my own course.
+> [honest] I'll sail with you if asked. | Come if you like. I want to reach the shore first, then decide what to say. | love 6
+> [kind] I'll write to him for you. | No. Let me send my own letter. He knows my hand and the way I spell home. | love 5
+> [leave] We can stop if you need to go. | I know. I want to visit, not vanish. I will tell you before I choose otherwise. | love 4
