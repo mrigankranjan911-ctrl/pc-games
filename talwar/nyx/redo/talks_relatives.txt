@@ -1155,3 +1155,149 @@
 > [honest] Tell them in your own words. | I will. Sit nearby, and let the silence be mine if they do not answer. | love 6
 > [kind] I can find patrons. | I have patrons. I need them to stop treating my work as a wedding gift. | love 5
 > [leave] We can end this if they press you. | I know. I want to stay and finish the drawing before I decide. | love 4
+
+@ salima_d stranger
+: My cousin has a throne. I have a list of what he does wrong with it. You may borrow the list, not the throne.
+> [tease] Is the list long? | Long enough that I needed a second sheet and a stronger pen. | like 4
+> [honest] What is the first mistake? | He thinks a quiet court means everyone agrees. It often means they are waiting. | like 5
+> [boast] I could rule better. | Many people say that. Fewer can tell me where the grain went. | like 3
+
+@ salima_d court1
+: My cousin has sent the same order twice. The first copy was ignored; the second has a new seal and no new reasoning.
+> [learned] Who ignored it? | The district officer. He has the grain figures and is waiting for an answer. | like 6
+> [kind] I'll carry the figures to him. | Carry them to my cousin first. He should see the cost of being ignored. | like 5
+> [hard] Enforce the order. | Then enforce the original too. Consistency is the least a ruler can afford. | like 2
+
+@ salima_d court2 needs love 20
+: I found my cousin's old tax roll under a cushion. He had been sitting on the answer for three days.
+> [tease] Was the answer comfortable? | Not for the cushion. It has a seal-shaped dent now. | love 4
+> [honest] Did he read it? | Eventually. He has agreed to reopen the toll question. | love 5
+> [kind] I'll bring it to him. | I already did. Keep me company while I wait for the reply. | love 6
+
+@ salima_d family
+: My house wants me to stop correcting the heir in public. I want him to stop making decisions that cost other people their harvest.
+> [honest] Keep correcting the decisions. | I will. I can be quiet about pride, not about a village's food. | like 6
+> [boast] I will take the throne myself. | That would make a fresh list. Start by fixing the first mistake. | like 3
+> [kind] What would help your cousin listen? | Bring the district accounts and ask him to read them aloud. | like 5
+
+@ salima_d secret needs love 40
+: I wrote Aurangzeb once. I told him which of my cousin's officers could be trusted with a dispatch. I have never sent a troop count.
+> [honest] Why write him? | A warning about a messenger seemed safer than letting a bad one carry a false order. | like 6, learn secret
+> [kind] You were protecting the court. | I was protecting the truth of one letter. Do not make it grander than it was. | like 5, learn secret
+> [hard] You should have told your cousin. | Perhaps. He would have blamed the messenger and missed the question of why I was worried. | like 2
+
+@ salima_d answer needs love 55
+: I will marry you if I can keep advising my cousin, even when his answer is to ignore me.
+> [honest] Yes. Your advice remains yours to give. | Then yes. I will marry you, and I will keep the list until it is no longer needed. | love 7
+> [kind] Wait until the succession is clear. | I will. I do not want a marriage tangled in a throne dispute. | love 5
+> [hard] You must choose one house. | Then no. My counsel is not a banner you can make me carry. | love -5
+
+@ salima_d married needs love 60
+: My cousin has accepted the revised toll. I have put the list away for one evening; the next page can wait.
+> [tease] Is there a next page? | Of course. I am not reckless enough to believe one good answer ends a reign. | love 4
+> [kind] Let us celebrate the small victory. | Bring the sweet lime. I will tell you which officer deserved the credit. | love 6
+> [honest] I am glad you got through to him. | So am I. I am glad you did not ask me to stop trying. | love 7
+
+@ salima_d lover needs love 60
+: My cousin says I have abandoned the court. I have not. I need to tell him what I still intend to do.
+> [honest] Write your plan plainly. | Help me list the matters I still own. Then I can write without sounding defensive. | love 6
+> [kind] I can carry your letter. | No. I will send it under my seal. I want him to know I am still speaking for myself. | love 5
+> [leave] We can stop this if needed. | We can. Tonight I choose to stay, then I will answer the letter in daylight. | love 4
+
+
+@ ahilya stranger
+: The fort held eleven months. The besiegers surrendered. If you want the story, bring a map and do not call it luck.
+> [learned] Show me where they failed. | Here. They cut the road, but they never held the stream. | like 6
+> [boast] I would have broken through. | Perhaps. First tell me how you planned to feed the men after you broke it. | like 3
+> [honest] What did it cost you? | One year of sleep and a store room full of grain. The store room is easier to replace. | like 5
+
+@ ahilya court1
+: A messenger brought terms with a seal that had already been used on another letter. I made him read the offer aloud.
+> [honest] Did he read it? | He did. The terms were worse aloud, which helped everyone understand them. | like 6
+> [kind] You could have sent him away. | He was a messenger, not the author. I wanted his commander to hear the answer. | like 5
+> [hard] You should have taken the seal. | It was not the seal I needed. It was time and a clear account of what surrender meant. | like 3
+
+@ ahilya court2 needs love 20
+: I watched a young guard polish his spear for an hour. He was afraid and thought shine would hide it.
+> [kind] Did you tell him? | I asked whether he had eaten. He had not. The spear could wait. | love 6
+> [tease] Was the spear shiny? | Bright enough to show the soup on his sleeve. | love 4
+> [boast] Fear makes a man careless. | Hunger made him careless. Fear was only what he called it. | love 5
+
+@ ahilya family
+: My family wants a match that returns the fort. I want a match that knows a fort is people, wells and store rooms before it is a wall.
+> [honest] I will ask who lives inside. | Ask who can leave safely too. A wall is not a home if people are trapped behind it. | like 6
+> [boast] I will retake it. | Then count the wells and the grain before you count the banners. | like 4
+> [kind] What do you want from me? | Let me decide what risk I take. My family has had enough of deciding for me. | like 5
+
+@ ahilya secret needs love 40
+: I negotiated the besiegers' surrender because I knew they were short of food. I did not tell my own men how close our stores were to empty.
+> [honest] You protected their nerve. | I protected the chance to end it without losing more people. I was afraid too. | like 7, learn secret
+> [kind] You carried that alone. | I did. Do not praise it. Next time I want someone to check the grain with me. | like 6, learn secret
+> [hard] That was a dangerous lie. | Yes. It was a risk I chose because the other risk was worse. | like 2
+
+@ ahilya answer needs love 55
+: I would marry you if I can keep command of my own household and never be praised for a surrender I had to negotiate.
+> [honest] Yes. You keep your command. | Then yes. I will marry you, and I will tell the story in my own words. | love 7
+> [kind] Take a season to decide. | I will. I want to see how you speak of the fort after the court stops listening. | love 5
+> [hard] A wife should be honoured, not command. | No. Honour that strips my work from me is only a finer insult. | love -5
+
+@ ahilya married needs love 60
+: I have asked the mason for an estimate to repair the well. The guests wanted a song; the well will matter longer.
+> [tease] Does the mason sing? | Poorly. He knows the price of stone, which is the more useful tune. | love 4
+> [kind] I'll pay for the work. | Pay the mason directly and ask him for the count. I want a sound well, not a grand gesture. | love 6
+> [honest] The well is the right first repair. | Yes. A household begins with water, then the rest of us can argue. | love 7
+
+@ ahilya lover needs love 60
+: My relatives say living here unmarried makes me look like a failed bargain. I want to tell them I am not merchandise.
+> [honest] I'll stand by while you tell them. | Stay beside me. Do not answer when they ask whether I am worth the trouble. | love 6
+> [kind] I'll send them a formal proposal. | Ask me first. A proposal is not an apology for my living arrangement. | love 5
+> [leave] We can marry if that eases it. | I may want marriage. I will not use it to silence people who should know better. | love 4
+
+
+@ jija_j stranger
+: My cousins have chosen opposite sides. I have made a seating plan that keeps their swords on separate walls.
+> [tease] Does the plan include me? | You are at the end of the table, near the door and far from the sharp relatives. | like 4
+> [honest] What do you want from this match? | A person who can sit with both families without demanding I choose one to love. | like 5
+> [boast] I can command the whole room. | Then command the servants to bring more chairs. The room is short six. | like 3
+
+@ jija_j court1
+: My aunt has moved the wedding gifts twice so neither half of the family can claim the best silver.
+> [kind] Let her keep them together. | I told her that. She says keeping peace is easier when the spoons are counted. | like 5
+> [learned] Which side sent more? | The Mughals sent more silver. Shivaji's cousins sent better mangoes. | like 4
+> [hard] Put the gifts in the treasury. | They are gifts, not taxes. Let the households decide what to share. | like 2
+
+@ jija_j court2 needs love 20
+: I changed the place cards. Two cousins who have not spoken in a year are now beside the same bowl of sweet rice.
+> [tease] Will that settle it? | No. It will make them pass the bowl. Some peace begins with reaching. | love 4
+> [honest] That is a kind risk. | It is a small one. I can move the cards again if someone takes it badly. | love 5
+> [kind] I'll help serve. | Good. They will behave better if you are carrying the bowl. | love 6
+
+@ jija_j family
+: Both sides want the marriage to prove their family is right. I want my two families at one table without counting the swords.
+> [honest] We can make room for both. | Then don't invite only the people who agree with you. I want the difficult cousins too. | like 6
+> [boast] I'll make them put the swords away. | Put them away before the meal. I do not want a grand gesture with blades nearby. | like 4
+> [kind] What should the invitation say? | That this is a wedding, not a treaty signing. Let them come as family. | like 5
+
+@ jija_j secret needs love 40
+: I keep two lists of relatives: one for each side. I know which cousins will speak to each other if nobody makes them perform it.
+> [kind] You are holding them together. | I am giving them chances. They must do the holding themselves. | like 7, learn secret
+> [honest] May I see the lists? | Yes. Names only. The notes are private and not yours to manage. | like 6, learn secret
+> [tease] Which cousin is hardest? | The one who says he is easy. He brings the sharpest sweetmeats. | like 4
+
+@ jija_j answer needs love 55
+: I will marry you if both families remain welcome and I can tell you when one visit is too much.
+> [honest] Yes. You decide when to host. | Then yes. I want a home where both sides can sit down without taking turns being insulted. | love 7
+> [kind] Wait until the next family visit. | I will. I want to see how you handle the first awkward meal. | love 5
+> [hard] My family comes first. | Then no. I am not asking you to love every cousin, only to make room for my whole life. | love -5
+
+@ jija_j married needs love 60
+: The wedding is over. Two cousins are still arguing about the mangoes, but they are arguing across the same table.
+> [tease] Should we separate them? | No. They have shared the bowl twice. Let the mangoes do their patient work. | love 4
+> [kind] I'll bring another plate. | Bring two. The first bowl is now a matter of honour. | love 5
+> [honest] You got them here together. | They came themselves. I only placed the chairs and kept the door open. | love 7
+
+@ jija_j lover needs love 60
+: My aunt says I have stopped visiting because I live here unmarried. I want to visit her, but I need you not to answer her for me.
+> [honest] I'll walk with you and let you speak. | Good. She may be angry; I need to answer that with my own mouth. | love 6
+> [kind] I can smooth things over first. | Please don't. She knows my voice, and I need to use it. | love 5
+> [leave] We can stop living together. | I know. I want to visit her before I decide what to change. | love 4
