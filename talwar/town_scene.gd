@@ -565,6 +565,8 @@ func _inn() -> void:
 	c._note(box, w.rumour(id))
 	c._note(box, "\"%s\"" % w.whisper(id))
 	c._act(box, "Buy the storyteller a drink (12 rupees)", func(): Legends.ask(c, id, _inn), "He knows about things that aren't for sale" if Legends.may_ask(w) else "One a night. He has to walk home", Legends.may_ask(w))
+	c._act(box, "Learn a poem from the singer (20 rupees)", Courting.learn.bind(c, id, _inn), "" if Courting.may_learn(w, id) else "One a day, and you have to be able to pay", Courting.may_learn(w, id))
+	c._act(box, "Who's here to court?", Courting.page.bind(c, _inn, id), "The innkeeper's wife knows everybody who isn't spoken for")
 	c._act(box, "Rest until morning", func():
 		w.s.path = []
 		w.step(1.0)

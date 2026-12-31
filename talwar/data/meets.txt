@@ -1,0 +1,75 @@
+# Meeting somebody alone. {n} their first name, {she} {her} {them} he/she, his/her, him/her; {She} {Her} with a capital.
+# @ id | what the button says | picture | who loves it (their likes) | where: city, camp, both
+# : how it starts      & where it belongs, or any | a moment
+# > [tone] what you say | the answer if it lands ! the answer if it doesn't
+@ garden | Walk in the garden | shalimar | peace learning | city
+: The water comes down the steps in sheets, with a lamp behind each one. {n}'s aunt is keeping an eye on you both from forty yards off, and she's brought a book.
+@ river | Take a boat out | river | peace trade | both
+: The boatman's deaf, or he's been well paid to be. {n} trails one hand in the water. The city gets smaller, and so does everything that you were worrying about.
+@ roof | Watch the stars from the roof | fireworks | fame learning | city
+: Somebody's wedding is letting off rockets across the city. {n} has brought a carpet, two pomegranates and no aunt.
+@ bazaar | Go round the bazaar together | minabazaar | trade fame | city
+: {n} walks half a step ahead, and gets a better price than you on everything. The sellers think that you're the porter.
+@ ride | Race out past the last village | hawking | battle honour | both
+: {n} doesn't wait for "go". There's dust in your teeth for the first mile, and {she}'s laughing for all of it.
+@ music | An evening of music | mehfil | fame justice | city
+: The singer's old, and he's in no hurry. {n} has shut {her} eyes. It isn't sleep. Somebody's told you not to clap until {she} does.
+@ hearth | Sit apart from the others, by a small fire | camp_night | justice honour battle | camp
+: You've built a fire of your own, on the far side of the horses. The men are singing so that they can say they heard nothing. {n} pokes the fire. It didn't need it.
+
+& garden | A gardener's boy has fallen into the long pool. It's a foot deep, and he's screaming as if it were the sea.
+> [kind] Wade in, boots and all | {n} holds your wet sleeve for the rest of the walk, so that it'll dry. That's what {she} says it's for. ! "He'd have stood up," says {n}. "In a minute." But {she}'s not displeased.
+> [hard] "Stand up," you tell him | He stands up. {n} laughs so suddenly that the aunt drops her book. ! {n} goes in to fetch him, and doesn't look at you while {she} does it.
+> [tease] "I'll save the next one" | "Hero," says {n}, and pushes you. You're wet now too. ! "He's six," says {n}.
+& garden | "My grandfather planted that one," says {n}, "for a girl who married somebody else."
+> [learned] "It's a cypress. He knew what he was saying." | "Nobody ever gets that," says {n}. "It's a tree that never gives fruit. I thought I'd have to explain." ! "It's just a tree, really," says {n}.
+> [honest] "I'd have planted something you can eat" | {n} thinks. "So would I. Poor Grandfather." ! "It's supposed to be sad," says {n}.
+> [flatter] "She can't have been anything like you" | {n} goes pink, and blames the lamps. ! "She was my great-aunt," says {n}.
+& river | The boat's stuck. The boatman looks at the mud, then at you, then at the sky, as if one of you'll have to go.
+> [brave] Jump in and push | You come up black to the waist. {n} wipes your nose with the end of {her} scarf, very seriously, and makes it worse. ! "He's got a pole," says {n}. "He was reaching for the pole."
+> [tease] "At last. We can't go home." | "I paid him," says {n}. You can't tell if that's a joke. You're both hoping that it isn't. ! {n} looks at the bank, and works out how far it is.
+> [coin] Offer him double to get you off | It turns out that he's not deaf at all. {n} laughs until the boat rocks itself free. ! "You think that fixes everything," says {n}. The boat, at least, it fixes.
+& river | A funeral goes by on the bank, with one drum. {n} stops talking until it's gone.
+> [honest] "I've put a lot of men on that bank" | "I know," says {n}. "I was waiting to see whether you did." {She} moves up beside you. ! "Not tonight," says {n}, and looks at the water.
+> [kind] Say nothing, and take {her} hand | {She} doesn't take it back. The drum gets smaller and smaller. ! {She} gives it a pat, and puts it back where it came from.
+> [learned] "The Persians say that the river's the only honest judge" | "They would," says {n}. "It never answers them back." But {she} says it over again, quietly, to keep it. ! "Do they," says {n}.
+& roof | "Pick one," says {n}. "A star. Quickly. Don't be clever."
+> [learned] "That one. It isn't a star, it's Jupiter." | "I said don't be clever," says {n}, delighted, and makes you show {them} all the others. ! "I said don't be clever," says {n}.
+> [flatter] "I've been looking at the wrong thing all night" | "That's dreadful," says {n}. "Say it again." ! "That's what they all say," says {n}. "On this very roof."
+> [boast] "The big one. I'll have it by spring." | "I believe you would, too," says {n}. "Where'd you put it?" ! "And what would it do then?" says {n}.
+& bazaar | A seller swears on his mother's head that the ring is from Isfahan. {n} raises one eyebrow at you. It's a test.
+> [coin] Beat him down to a fifth of the price | {n} pretends to look at melons until {she} can stop smiling. ! "You've taken his supper," says {n}, and gives him back the difference.
+> [honest] "It's brass. I'd still like to buy it for you." | {n} wears it all evening. {Her} finger's green by the end, and {she} shows everybody. ! "Then why would I want it?" says {n}, fairly.
+> [boast] Pay what he asks, and don't count it | Forty people see it. {n} knows exactly how many. {She} takes your arm. ! {n} shuts {her} eyes, as if something hurt.
+& ride | {n}'s horse shies at a snake and comes down hard. {n} is up again before you've stopped, but {she}'s holding {her} wrist.
+> [kind] Bind it with your own turban cloth | "Now everyone'll know," says {n}, looking at the knot. {She} doesn't take it off for a week. ! "I can do it," says {n}, and does.
+> [brave] Go back and kill the snake | {n} wants to see. You both lean over it. It's a very big snake. You're both very pleased. ! "It was more frightened than the horse," says {n}.
+> [tease] "So I win?" | "Double or nothing," says {n}, through {her} teeth, and {she} wins the next one with one hand. ! {She} doesn't answer. It's a long way home.
+& music | "What do you hear?" asks {n}. "Not what's he singing. What do you hear?"
+> [honest] "Horses. I always hear horses." | "That's the first true thing anybody's said to me in this room," says {n}. ! "How sad," says {n}, and shuts {her} eyes again.
+> [learned] "He's gone to the low note three times, and he's never landed on it" | {n} sits up. "He's been doing that to my family for thirty years." ! "Hush," says {n}.
+> [flatter] "I hear you, not breathing" | {n} starts breathing again. It takes a moment. ! "I'm listening to the music," says {n}.
+& hearth | "If you'd been born to a potter," says {n}, "what sort of pots would you have made?"
+> [tease] "Expensive ones, with one leg" | {n} laughs, and a sentry coughs. {She} laughs again, on purpose. ! "I was asking," says {n}.
+> [honest] "Bad ones. I'd have been the one who runs off." | "Me too," says {n}. "We'd have met on the road, and stolen each other's shoes." ! "I'd have been a good potter," says {n}, and looks at {her} hands.
+> [kind] "Yours. Whatever you wanted to keep things in." | {n} doesn't say anything for a while. {She} moves the blanket, so that it covers both of you. ! "That's sweet," says {n}, in the voice for things that are.
+& any | An old woman selling marigolds looks from one of you to the other. "How long have you two been married?"
+> [tease] "Forty years. {She} still won't say why." | "Yes, I will," says {n} to the old woman. "In front of a judge." You get the marigolds for nothing. ! "We aren't," says {n}, at once.
+> [honest] "Ask me again next year" | {n} looks at the marigolds for rather a long time. ! "Will you still be here next year?" asks {n}. {She} isn't joking.
+> [coin] Buy the whole basket | {n} carries it home on {her} head like a farmer's wife, and dares anybody to say a word. ! "Where am I supposed to put them?" says {n}.
+& any | "Tell me something that you've never told your men," says {n}.
+> [honest] "Before every fight, I'm sick behind the tent" | "So's my brother," says {n}. "He thinks nobody knows." {She} takes your hand, and looks at it as if there were a map on it. ! {n} nods, slowly. You can see {them} thinking about it.
+> [boast] "That I've never been afraid" | "Liar," says {n}, but {she}'s very close now. ! "I asked for something true," says {n}.
+> [tease] "That I can't tell the two cooks apart" | {n} laughs too loudly, and has to put a hand over {her} mouth. ! "I was asking properly," says {n}.
+& any | Three young men at the next lamp have seen {n}, and one of them has made a remark. It wasn't a poem.
+> [brave] Get up, and walk over there | They remember somewhere else that they ought to be. "I could have done that," says {n}. "But I liked it." ! "Now I'm a story," says {n}. "I was having such a nice evening."
+> [tease] Correct his grammar | The other two laugh at him, and that's the end of him. {n} has to hold on to your shoulder. ! {n} isn't laughing. {She}'d have liked it to be simpler than that.
+> [hard] "Leave him. He's nobody." | "He is, isn't he?" says {n}, loudly enough. ! {n} gets up and deals with it {herself}. You'll hear about it later.
+& any | It starts to rain, all at once, the way it does here. There's one doorway, and it's narrow.
+> [flatter] "I've never been so pleased with the weather" | {n} doesn't move away. The rain, very kindly, goes on for an hour. ! "You're standing on my foot," says {n}.
+> [brave] "Race you through it" | You both arrive soaked, and {n} beat you, and {she}'ll be telling people about it when {she}'s ninety. ! "These are silk," says {n}, meaning the shoes.
+> [kind] Give {them} the dry side | {n} watches the water running off your elbow. "Come in," {she} says. "Don't be a gutter." ! "You'll catch cold," says {n}, politely.
+& any | "Everybody wants something from my family," says {n}. "What is it that you want?"
+> [honest] "Your family's no use to me. You're the only one who makes me laugh." | {n} opens {her} mouth, and shuts it. It's the first time you've seen that happen. ! "That's very neat," says {n}. "Did you practise it?"
+> [boast] "I want the lot, and you to tell me what to do with it" | "First," says {n}, without even thinking, "you'd sack the treasurer." {She} goes on for an hour. ! "Well, at least you've said so," says {n}, and moves {her} cup.
+> [coin] "A fair price, both ways, and nothing hidden" | "Finally," says {n}. "Somebody who's read the contract." ! "I'm not a horse," says {n}.

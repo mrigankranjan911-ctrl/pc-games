@@ -1,0 +1,16 @@
+# id|about (love, jest, valour, wisdom, rain)|title|the poem, lines split by /
+lamp|love|The lamp|I told the lamp about you, and it stayed up all night to listen. / This morning it was out of oil, and I was out of words.
+banks|love|Two banks|A river has two banks, and never lets them meet. / I've been a bank for years. Be kind. Be a bridge.
+letter|love|Wet ink|I wrote your name, and the ink wouldn't dry. / I've carried it wet through three kingdoms.
+moneylender|jest|The moneylender|I asked her for one night, on credit. / I've been paying it off for years, and I'd borrow it again.
+mule|jest|The blind mule|They say that love is blind. My mule's blind too. / He's walked me off two cliffs, and he's never once been sorry.
+sage|jest|The sage|A sage sat forty years to learn that wanting is the trouble. / Then you walked by, and he's asked for his forty years back.
+gate|valour|The gate|They asked the gate why it stood when the wall was gone. / "Somebody," it said, "has to be where the trouble comes in."
+saffron|valour|Saffron|We put on saffron, and the morning looked away. / Don't tell them that we were brave. Tell them that we were there.
+pyre|valour|The horse that came home|My horse came home without me once, and they lit the pyre. / I walked in at midnight, and warmed my hands at it.
+potter|wisdom|The potter|The clay asked the potter, "What will I be?" / "Empty," said the potter. "That's the useful part."
+salt|wisdom|A thousand books|I read a thousand books to find one line. / You said it last night, reaching for the salt.
+well|wisdom|The frog's sky|The frog in the well knows the whole sky by heart: it's round, and it's small. / I was a scholar too, before I climbed.
+firstrain|rain|First rain|The first rain came, and asked the dust its name. / The whole country answered at once.
+mango|rain|The mango|Nobody ever taught the mango when to fall. / Stand under the tree with me, and be nobody's lesson.
+geese|rain|Geese|The geese go over with all they own, which is each other. / I've eleven mules, and I'm lonelier than a goose.

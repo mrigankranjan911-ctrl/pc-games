@@ -1366,6 +1366,11 @@ func declare(a: String, b: String) -> void:
 	tell("%s has gone to war with %s." % [cap(realm_name(a)), realm_name(b)], my_realm() in [a, b])
 
 
+## "a, b and c"
+static func list(a: Array) -> String:
+	return "".join(a) if a.size() < 2 else ", ".join(a.slice(0, -1)) + " and " + str(a[-1])
+
+
 static func cap(t: String) -> String:
 	return t.left(1).to_upper() + t.substr(1)
 
@@ -1610,7 +1615,7 @@ func _household() -> void:
 
 
 ## An evening together. The game looks away.
-func evening(id: String) -> String:
+func evening(id: String, camp := true) -> String:
 	var st: Dictionary = s.kin[id] if s.kin.has(id) else s.comps[id]
 	if s.day - st.get("night", -99.0) < 3:
 		return "%s is asleep already. It's been a long march." % person(id).name
@@ -1621,6 +1626,8 @@ func evening(id: String) -> String:
 		if o != id and heart(o) > 30 and rng.randf() < (0.6 if has_past("hearts") else 0.35):
 			var ot: Dictionary = s.kin[o] if s.kin.has(o) else s.comps[o]
 			ot.love -= 3
+	if not camp:
+		return ["The lamp goes out. Much later a watchman calls the hour, and gets it wrong.", "You talk until the birds start, and then you don't talk.", "Somebody has locked the door, and neither of you remembers which of you it was.", "There's one candle, and then there isn't. In the morning the whole house is very careful to be looking at something else."][rng.randi() % 4]
 	return ["The lamp goes out. In the morning somebody's left your boots outside the tent, side by side, to be tactful.", "You talk until the watch changes, and then you don't talk.", "The flap's tied. Your captain finds something to do on the other side of camp.", "There's laughing for a while, then the lamp's out. You're late to the march, and nobody says a word."][rng.randi() % 4]
 
 

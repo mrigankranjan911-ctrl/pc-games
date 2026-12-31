@@ -84,7 +84,7 @@ func _build_top() -> void:
 		stat_labels[k[0]] = l
 		top.add_child(l)
 	top.add_child(Kit.gap())
-	for b in [["You", _you], ["Warband", _warband], ["Kingdoms", _kingdoms], ["Journal", _journal], ["Camp", _camp], ["Menu", func(): app.pause_campaign()]]:
+	for b in [["You", _you], ["Warband", _warband], ["Kingdoms", _kingdoms], ["Hearts", _hearts], ["Journal", _journal], ["Camp", _camp], ["Menu", func(): app.pause_campaign()]]:
 		var bt := Kit.button(b[0], b[1])
 		bt.add_theme_font_size_override("font_size", 14)
 		top.add_child(bt)
@@ -501,6 +501,7 @@ func _city_menu(id: String) -> void:
 		_act(box, "Ask about %s" % Legends.item(l).name, func(): Legends.visit(self, l)).add_theme_color_override("font_color", Color(Gear.RANK_COLOURS[9]))
 	_act(h, "Sarai: who's in town?", _people.bind(id))
 	_act(h, "Court", _court.bind(id))
+	_act(h, "Who's here to court?", Courting.page.bind(self, _city_home.bind(id), id), "Everybody in the city who isn't spoken for, and is near your age")
 	_act(h, "Rest until morning", func():
 		w.s.path = []
 		w.step(1.0)
@@ -621,6 +622,7 @@ func _people(id: String) -> void:
 	if none:
 		_note(v, "Nobody you'd want to share a tent with. Other cities have other people.")
 	_act(box, "Buy the storyteller a drink (12 rupees)", func(): Legends.ask(self, id, _people.bind(id)), "He knows about things that aren't for sale" if Legends.may_ask(w) else "One a night. He has to walk home", Legends.may_ask(w))
+	_act(box, "Learn a poem from the singer (20 rupees)", Courting.learn.bind(self, id, _people.bind(id)), "" if Courting.may_learn(w, id) else "One a day, and you have to be able to pay", Courting.may_learn(w, id))
 	_act(box, "Back", _city_home.bind(id))
 
 
@@ -663,7 +665,11 @@ func companion(cid: String, at: String) -> void:
 			w.tell("%s rides with you." % c.name, true)
 			_digest_quiet()
 			_people(at), "", w.s.money >= price)
+	if w.may_court(cid):
+		Courting.summary(self, box, cid)
 	_act(box, "Sit and talk", _talk.bind(cid, companion.bind(cid, at)), "", w.s.day - st.talk > 2)
+	if w.may_court(cid):
+		Courting.buttons(self, box, cid, companion.bind(cid, at))
 	_act(box, "Back", _people.bind(at))
 
 
@@ -693,7 +699,7 @@ func _talk(id: String, back: Callable) -> void:
 	var picks: Array = bit.picks.duplicate()
 	picks.shuffle()
 	for k in picks:
-		_act(box, k[0], _answered.bind(id, k, back))
+		Courting.mark(self, _act(box, k[0], _answered.bind(id, k, back)), 9.0 if k[1] == p.likes else (-8.0 if k[1] == p.hates or k[1] in ["lies", "cruelty"] else 2.0))
 
 
 ## A written conversation: what you say decides what changes, and it's only had once.
@@ -702,8 +708,9 @@ func _converse(id: String, t: Dictionary, back: Callable) -> void:
 	w.s.talked.append(id + "/" + t.moment)
 	var box := _page(p.name, _face(p), "\"%s\"" % t.says if not t.says.contains("\"") else t.says)
 	for k in t.picks:
-		_act(box, k[1], func():
+		Courting.mark(self, _act(box, k[1], func():
 			var st: Dictionary = w.s.kin[id] if w.s.kin.has(id) else w.s.comps[id]
+			var was: float = st.get("love", 0.0)
 			var more := ""
 			var next := back
 			for c: String in k[3].split(",", false):
@@ -730,7 +737,9 @@ func _converse(id: String, t: Dictionary, back: Callable) -> void:
 								next = _converse.bind(id, o, back)
 					_: w.effects(c)
 			_digest_quiet()
-			_tell(p.name, _face(p), (k[2] if k[2] != "" else "Nothing more is said.") + more, next))
+			if w.may_court(id):
+				more += Courting.moved(w, id, roundi(st.love - was))
+			_tell(p.name, _face(p), (k[2] if k[2] != "" else "Nothing more is said.") + more, next)), Courting.in_words(k[3]))
 
 
 func _answered(id: String, k: Array, back: Callable) -> void:
@@ -749,6 +758,7 @@ func _answered(id: String, k: Array, back: Callable) -> void:
 		n = 4.0
 		says = "\"Hm,\" says %s. It's a better sort of hm than last time."
 	n = w.warmth(n)
+	var was: float = st.get("love", 0.0)
 	st[key] = clampf(st[key] + n, -50, 100)
 	if key == "like" and w.may_court(id) and n > 0:
 		st.love = minf(100, st.love + n * 0.7)
@@ -759,6 +769,8 @@ func _answered(id: String, k: Array, back: Callable) -> void:
 			text += "\n\nLater, when the lamp's low, you're told something. %s." % p.secret
 		elif p.has("fear"):
 			text += "\n\nLater, when the lamp's low: \"What I'm most afraid of? %s.\"" % World.cap(p.fear)
+	if w.may_court(id):
+		text += Courting.moved(w, id, roundi(st.love - was))
 	_tell(p.name, _face(p), text, back)
 
 
@@ -936,10 +948,15 @@ func kin(id: String, back: Callable) -> void:
 	var box := _page(k.name, _face(k), k.text)
 	_note(box, "%s, %s, aged %d, %s of %s. Wants %s. Admires %s." % [World.data.samaj[k.samaj].name, World.FAITHS[k.faith], int(k.age), k.tie, l.name, k.want, _deed_name(k.likes)])
 	var her := "She" if k.sex == "f" else "He"
-	if w.may_court(id):
-		box.add_child(_heart(st.love))
-	_act(box, "Sit and talk", _talk.bind(id, kin.bind(id, back)), "Once every five days", w.s.day - st.visit > 5 and w.s.lords[k.house].rel > -50)
-	if w.may_court(id) and st.state in ["", "promised"]:
+	var courting: bool = w.may_court(id) and st.state in ["", "promised"]
+	if courting:
+		Courting.summary(self, box, id)
+	_act(box, "Sit and talk", _talk.bind(id, kin.bind(id, back)), "Once every three days", w.s.day - st.visit >= Courting.TALK_EVERY and w.s.lords[k.house].rel > -50)
+	if courting:
+		if w.s.lords[k.house].rel > -50:
+			Courting.buttons(self, box, id, kin.bind(id, back))
+		else:
+			_note(box, "%s has told the guards about you. You'd have to make peace with him first." % l.name, Kit.ROSE)
 		var bar := w.marriage_bar(id)
 		var view := w.family_view(id)
 		var cost := w.dowry(id)
@@ -1668,8 +1685,10 @@ func _my_companion(id: String) -> void:
 		var deep: Dictionary = World.data.people[id]
 		_note(box, "%s. %s" % [World.cap(deep.traits), deep.past])
 	if w.may_court(id):
-		box.add_child(_heart(st.love))
+		Courting.summary(self, box, id)
 	_sit(box, id, 2.0 - (w.s.day - st.talk), _my_companion.bind(id))
+	if w.may_court(id):
+		Courting.buttons(self, box, id, _my_companion.bind(id))
 	if w.may_court(id) and st.love >= 35 and w.bond(id) == "" and not app.janta and World.data.people.get(id, {}).get("wed", "") != "wife":
 		_act(box, "Share my tent", _ask_lover.bind(id, _my_companion.bind(id)))
 	if w.may_court(id) and st.love >= 55 and w.bond(id) != "wed":
@@ -1679,11 +1698,6 @@ func _my_companion(id: String) -> void:
 			app.sound("love")
 			_digest_quiet()
 			_tell("A wedding in camp", _scene("wedding", 280), "The cook does the garlands. The drummer does the speech. Somebody's horse eats part of the garlands, and part of the speech.", _my_companion.bind(id)), bar, bar == "")
-	if w.bond(id) != "" and not app.janta:
-		_act(box, "Spend the evening together", func():
-			var t := w.camp_talk(id)
-			var after := _converse.bind(id, t, _my_companion.bind(id)) if not t.is_empty() else _my_companion.bind(id)
-			_tell(c.name, _face(c), w.evening(id), after))
 	_act(box, "It's time we parted", func():
 		if w.voice(id, "farewell") != "":
 			w.tell("%s: \"%s\"" % [c.name.split(" ")[0], w.voice(id, "farewell")])
@@ -1699,13 +1713,10 @@ func _my_love(id: String) -> void:
 	var st: Dictionary = w.s.kin[id]
 	var box := _page(k.name, _face(k), k.text)
 	_note(box, "Your %s, of the house of %s. Wants %s, and is afraid of %s." % [_tie(id), World.data.lords[k.house].name, k.want, k.fear])
-	box.add_child(_heart(st.love))
-	_sit(box, id, 5.0 - (w.s.day - st.visit), _my_love.bind(id))
+	Courting.summary(self, box, id)
+	_sit(box, id, Courting.TALK_EVERY - (w.s.day - st.visit), _my_love.bind(id))
 	if st.get("rides", false):
-		if not app.janta:
-			_act(box, "Spend the evening together", func():
-				var t := w.camp_talk(id)
-				_tell(k.name, _face(k), w.evening(id), _converse.bind(id, t, _my_love.bind(id)) if not t.is_empty() else _my_love.bind(id)))
+		Courting.buttons(self, box, id, _my_love.bind(id))
 		if not w.s.fiefs.is_empty() or w.s.own != "":
 			_act(box, "Stay at home and run the estate", func():
 				st.rides = false
@@ -1760,6 +1771,7 @@ func _you() -> void:
 		r.add_child(Kit.bar(w.s.samaj[id], 90, Kit.feel(w.s.samaj[id])))
 	var foot := _flow(box)
 	_act(foot, "What you carry and wear", _bag)
+	_act(foot, "Affairs of the heart", Courting.page.bind(self, _you), "Who likes you, where they are, and what to do about it")
 	if not me.get("story", []).is_empty():
 		_act(foot, "Your past", _your_past)
 	_act(foot, "Close", _back_home)
@@ -2100,6 +2112,11 @@ func _kingdoms() -> void:
 	if w.s.own != "":
 		_act(box, "Rule your kingdom", ReignPages.rule.bind(self))
 	_act(box, "Close", _back_home)
+
+
+func _hearts() -> void:
+	if app.busy() or not fight.is_empty(): return
+	Courting.page(self, _back_home)
 
 
 func _journal() -> void:

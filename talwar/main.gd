@@ -2,7 +2,7 @@ extends Node
 ## Title, character creator, settings, saves, music, and the switch between the campaign and a battle.
 
 const SAVE := "user://campaign.sav"
-const SETTINGS := ["easy_block", "warnings", "sensitivity", "volume", "music", "grass", "quality", "janta", "pace", "speedo"]
+const SETTINGS := ["easy_block", "warnings", "sensitivity", "volume", "music", "grass", "quality", "janta", "pace", "speedo", "hints"]
 const PRACTICE_KIT := [
 	["Sword and shield", {weapon = "talwar", side = "mace", shield = "steel", coat = "mail", hat = "rajput", head = "m1"}],
 	["Sword only", {weapon = "talwar", coat = "jama", hat = "rajput", head = "m1"}],
@@ -52,6 +52,8 @@ Nineteen things in the land have names of their own. Buy a storyteller a drink i
 
 Camp (the button at the top) puts up your tents. Everybody who rides with you is by the fire, and so are the cook and a barber. There's a barber in every sarai too.
 
+Hearts (the button at the top) lists everybody you might win: where they are, how they feel, what they like to hear, and what to do next. Answers they'd love carry two hearts. At 8 they'll meet you alone, for a walk, a boat or a ride. Singers in the sarais teach poems, and each person has a kind they love. At 40 you can ask a family for a marriage. At 60 you can stay the night.
+
 Companions, lovers and lords all remember what you do. Every one of them can say no.
 
 People have heard about your past too. How your vow stands is under You, Your past."
@@ -83,6 +85,7 @@ static func battle_head(face: String, sex: String) -> String:
 
 
 var easy_block := false
+var hints := true         ## hearts on answers
 var warnings := true
 var sensitivity := 1.0
 var volume := 0.8
@@ -318,6 +321,7 @@ func _settings(back: Callable) -> void:
 	_pick(v, "Timing ring", ["Off", "On"], int(warnings), func(i): warnings = i == 1; _save_settings())
 	_pick(v, "Fights", ["Slower", "Normal", "Faster"], pace, func(i): pace = i; _save_settings())
 	_pick(v, "Picture", ["Fast", "Automatic", "Best"], quality, _set_quality, ["For old computers. The game starts again to change to this", "Watches its own speed and gives up fine detail before it lags", "Needs a proper graphics card"])
+	_pick(v, "Hearts on answers", ["Hidden", "Shown"], int(hints), func(i): hints = i == 1; _save_settings(), ["You'll have to read people yourself", "Two hearts on what somebody would love to hear, a cross on what they'd hate"])
 	_pick(v, "Show speed", ["Off", "On"], int(speedo), func(i): speedo = i == 1; _save_settings(), ["", "Pictures a second, in the corner of a fight"])
 	_pick(v, "Grass", ["None", "Some", "Plenty"], grass, func(i): grass = i; _save_settings(), ["Fastest", "", "Needs a graphics card"])
 	_pick(v, "Version", ["Full", "Janta (U/A)"], int(janta), func(i): janta = i == 1; _save_settings(), ["Nights in camp fade to black", "Leaves out lovers and nights in camp"])
