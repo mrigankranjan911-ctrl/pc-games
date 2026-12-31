@@ -2032,3 +2032,177 @@
 > [honest] I made the wrong choice. | You did. The patient needed you more than the noble needed a greeting. | like 2
 > [kind] Take the clean cloth. | I will. There is another family waiting at the next village. | like 5
 > [leave] I will not ask you back. | Good. Ask the next healer to come when the mother calls. | like 4
+
+@ rampyari stranger
+: I count the cattle before I count the coin. If your men have taken a beast, tell me which one.
+> [honest] I have taken none. | Good. Then we can talk without naming a price for a lie. | like 5
+> [coin] I can pay for your guidance. | Pay the herdsman who lost a day finding my stray calf. I need no fee. | like 3
+> [tease] Can you count my horses too? | If they stand still. Your riders appear to have taught them otherwise. | like 2
+
+@ rampyari road1
+: The black clouds are still beyond the ridge. We have one day to move the cattle before the wash cuts the track.
+> [brave] We move now. | I'll take the young ones. They follow the old cow better than a trumpet. | like 6
+> [learned] Which ford stays shallow? | The western one, unless the hill rain has already reached it. I'll go look. | like 4
+> [hard] Leave the herd here. | I won't leave them tied where the water will rise. Find me a safer patch. | like -3
+
+@ rampyari road2
+: A drover says the Godara herd owes him two calves. He has no mark or witness, only a loud voice.
+> [honest] Ask the neighbours who saw the bargain. | I'll ask the women at the well. They remember every animal and every promise. | like 5
+> [hard] Take his claim to the headman. | I will. He can hear both sides before anyone reaches for a rope. | like 4
+> [coin] Pay him to leave. | That would buy one quiet morning and a larger lie tomorrow. | like -2
+
+@ rampyari trouble
+: A dry well has split the herd. The old cow knows the route to water, but two riders want to take her for the march.
+> [kind] Keep her with the cattle. | Then the herd finds water. I'll tell the riders to choose another horse. | like 6, morale 1
+> [hard] Take the cow; leave a payment. | Payment won't teach the calves where the next well is. Let me find a guide. | like -3
+> [learned] Send a boy ahead with a skin. | He knows the track. I'll send him with a skin and a grown drover beside him. | like 4, wait 1
+
+@ rampyari secret needs like 40
+: My neighbour's cart broke in the sand. I gave him my strongest bullock for the day, though my own debt is still due.
+> [kind] You helped him anyway. | His grain would have spoiled. I can answer the lender after harvest. | like 6, learn secret
+> [coin] I can clear the debt. | Keep your money for the road. I chose the risk, and I will speak to the lender myself. | like 3, learn secret
+> [hard] That was careless. | Perhaps. He got his grain home; I got another night counting what I owe. | like -2
+
+@ rampyari quarrel
+: Ayla wants my mare to search for her stolen horse. She has already ridden through two villages asking the same question.
+> [honest] Let her borrow the mare until dusk. | Until dusk, then. A borrowed horse comes back fed and with its tack. | like 5
+> [hard] Tell her to stop asking. | She can ask. She cannot take the mare because her trouble is urgent. | like 3
+> [tease] Send her after the cow instead. | The cow knows the wells. Ayla would only ask it where her horse went. | like 4
+
+@ rampyari parting
+: Four months and you have ordered my herd moved twice without asking. I will go home before the next order.
+> [honest] I stopped treating your animals as yours. | Yes. You saw the herd, not the family waiting on it. | like 3
+> [kind] Take a mule and grain. | I'll take the grain. The mule belongs to your quartermaster, and I won't start another argument. | like 4
+> [leave] I won't hold you here. | Good. I have a dry-season route to plan before the clouds return. | like 5
+
+@ rampyari love1
+: You keep the remounts away from the cattle and leave water where my cousins can reach it. I noticed.
+> [kind] I wanted your people safe. | Then help me mend the broken gate tomorrow. I want your hands there, not your promise. | love 5
+> [flatter] You are the best drover here. | I know my work. Tell me what you think when no one is watching. | love 2
+> [leave] I only did what was fair. | Fair is a start. I am asking what you do when the camp is asleep. | love 3
+
+@ rampyari love2 needs love 24
+: I have brought the lender's account. The old bullock is listed twice, so I made him read both entries aloud.
+> [honest] You caught him cleanly. | I caught a mistake. The debt remains, but it is now the right debt. | love 5
+> [boast] I'll make him fear you. | No. I want him to respect a clear account, and I want to settle it myself. | love 2
+> [kind] Let me help with the payment. | Bring the grain cart with me. We'll bargain together and carry the answer home. | love 6
+
+@ rampyari love3 needs love 42
+: My household asks whether you will keep the herd safe when I am away. I want to know if you will ask before moving it.
+> [honest] I will ask, even in a hurry. | Then yes. I can build a life beside a person who understands that a question is part of the work. | love 7
+> [hard] A commander cannot ask every time. | Then the answer is no. I won't marry a command and call it care. | love -5
+> [kind] Let us try one season first. | Yes. One season, with both our households knowing what we agreed. | love 4
+
+@ rampyari camp needs love 50
+: I set the herd tally beside the lamp. You mend a torn strap while I read out the last four animals.
+> [tease] You count even at night. | Especially at night. Tomorrow the numbers will be somebody else's problem. | love 3
+> [kind] I'll finish the strap. | Thank you. Leave the awl there; we can finish the work in the morning. | love 5
+> [honest] This is a good quiet. | It is. She folds the tally and leaves it by the lamp. At dawn, the kettle is already warm. | love 6
+
+@ revati stranger
+: My name is Revati. The path below Deogarh is shared by village walkers, wood carts and the elephants; none owns all of it.
+> [honest] Show me where the path narrows. | Here, where last night's rain pulled the bank down. Step wide of the roots. | like 5
+> [coin] I can hire you to guide us. | Hire the people who know each turn, not only me. I can lead the first stretch. | like 4
+> [boast] My men can clear it. | They can. Ask the families who use it before you cut their shade trees. | like 1
+
+@ revati road1
+: A timber cart has slid against a tree. The driver is safe, but the road is blocked and the village needs the grain cart through.
+> [kind] Unload the timber first. | I'll ask the carriers to move the wood. The driver can rest while we clear the wheel. | like 6
+> [learned] Find a second path. | There is one above the stream. It takes longer, but the grain will pass today. | like 4, wait 1
+> [hard] Pull it free with horses. | Not until we check the axle. A snapped chain could take a leg with it. | like 2
+
+@ revati road2
+: Three soldiers want to shorten the march through a grove. A family is gathering fallen branches there for cooking.
+> [honest] Ask the family where we may pass. | I will. The grove has more than one path, if we take time to listen. | like 5
+> [brave] Keep the soldiers on the track. | I'll tell them. A march can lose an hour; a village loses that shade for years. | like 6
+> [hard] Let them cut through. | The family will move. Their cooking fire cannot. I won't call that a small cost. | like -3
+
+@ revati trouble
+: The river path is closed after rain. A trader offers money to make the village carry his sacks over the ridge.
+> [coin] Pay the carriers fairly. | I'll ask who is free to work and agree on the rate before a sack moves. | like 5, deed trade 1
+> [kind] Let the trader wait. | He can wait. The village has its own loads to carry before night. | like 4, wait 1
+> [hard] Make the village help. | No. They can refuse a job, even if a trader has money and you have soldiers. | like -4
+
+@ revati secret needs like 40
+: A child was lost near the trees while I had a paid delivery to finish. I left the bundles with a woodcutter and walked the child home.
+> [kind] The family needed you. | The father had been calling from the path. I heard him before I saw the child. | like 6, learn secret
+> [coin] Did you lose your fee? | Half. The woodcutter brought the bundles in. I owe him a meal. | like 4, learn secret
+> [hard] Finish the delivery first. | That is what the merchant said. He can wait; a child cannot find the path alone. | like -2
+
+@ revati quarrel
+: Mubarak wants the forest trail cleared for his carts. He counted the trees as obstacles and missed the houses behind them.
+> [honest] Show him the houses. | I will. He may still disagree, but then he'll know whose cooking smoke he is looking at. | like 5
+> [learned] Find a route around them. | There is an old ridge path. It needs two days of work and no tree cutting. | like 6
+> [boast] Tell him your people will stop him. | They can stop a cart. I would rather keep the path open and the argument small. | like 2
+
+@ revati parting
+: You allowed men to burn a grove used by three settlements. I have no reason to guide a force that closes our paths.
+> [honest] I should have stopped them. | Yes. The ash is still on the ridge, and the families will remember who watched. | like 2
+> [kind] I'll pay for saplings. | Pay the families who lost their shade first. Saplings take years to do that work. | like 4
+> [leave] Go home safely. | I will. There are children who still need the trail to school. | like 5
+
+@ revati love1
+: You went to the woodcutters before marking the new road. My brother says he got to speak without being shouted down.
+> [kind] I wanted them heard. | Come back with me tomorrow. We can measure a path that leaves their houses alone. | love 5
+> [flatter] Your family speaks well of you. | They speak well when I bring the salt home. They will judge you by what you do next. | love 3
+> [tease] So I passed the inspection? | No. The inspection is tomorrow, and you must carry the measuring rope. | love 4
+
+@ revati love2 needs love 24
+: My brother has marked the ridge with white stones. He left room for carts and for the people who walk to the shrine.
+> [learned] A careful line. | He knows the hill. I only helped him argue for his own route. | love 4
+> [boast] Tell him I approved it. | He will ask what you measured. Come see it before you claim it. | love 2
+> [kind] I'll carry the rope again. | Good. He has another slope to check, and the tea is already packed. | love 6
+
+@ revati love3 needs love 42
+: My cousins ask what marriage to a war leader would mean for their path and their home. I need to answer them plainly.
+> [honest] Your home remains yours. | Then yes. I will marry you, and my cousins keep their land and their path by our word. | love 7
+> [hard] They can move if they dislike it. | Then no. A husband who treats my family as baggage will not be my husband. | love -5
+> [kind] Give them time to meet me. | Yes. Let them meet you first. Their answer matters because they live with the consequences. | love 4
+
+@ revati camp needs love 50
+: You oil the hinges on the map case while I mend a split strap. Neither job needs a speech.
+> [tease] Mine is nearly done. | Mine too. We might be dangerous if we finish this early. | love 3
+> [kind] Take my better needle. | Keep yours. I have a spare, and your hands are steadier with it. | love 5
+> [honest] I like working beside you. | So do I. She sets the strap down and carries the lamp to the tent flap; at dawn, the map case is dry. | love 6
+
+@ ketaki stranger
+: Moti is a tusker, not a road sign. If you want to know the crossing, ask me before you ask him to kneel.
+> [honest] Is he hurt? | No. He is tired of strangers pointing at him. So am I. | like 5
+> [tease] Does he know the way? | Better than most officers. He simply has the good sense not to explain it. | like 4
+> [coin] I'll pay for a guide. | A boatman knows the crossing. I can find one if your people wait their turn. | like 3
+
+@ ketaki road1
+: The seed tin fell from my pack near the ferry. I want to search the bank before your scouts tramp over it.
+> [kind] We'll hold the line. | Thank you. The seeds are for my garden, and the river mud hides a small tin very well. | like 6
+> [learned] Which bank did you use? | The lower one, where the reeds bend toward the ferry rope. I'll start there. | like 4
+> [hard] Buy another tin. | These seeds came from my aunt. Coin cannot tell me which plant each one grows into. | like -3
+
+@ ketaki road2
+: A boat crew has a fever. They want medicine carried over, but the crossing is rough and the boatman refuses to sail.
+> [brave] I'll take it across. | Wait for the current to slacken. We can carry it in a skin and keep the medicine dry. | like 5
+> [learned] Ask the boatman for another crossing. | He says the upstream landing is sheltered. I will ask if he can take one small boat there. | like 4
+> [hard] Order him into the river. | No. He knows this water, and fear is not proof that he is wrong. | like -4
+
+@ ketaki trouble
+: A court clerk says the medicine run should become a permanent duty. I was promised one trip, not a post.
+> [honest] I'll correct the order. | Put it in writing. Then I can go home after this run without another clerk calling me back. | like 6, deed honour 1
+> [coin] Ask for a wage first. | A wage is fair if I accept the work. I did not accept it every week. | like 4
+> [hard] It is an honour to serve. | My aunt is waiting on the garden. Honour will not water it. | like -3
+
+@ ketaki secret needs like 40
+: The crew offered me a silver ring after I carried their medicine. I refused it and asked them to pay the boatman instead.
+> [kind] He took the fare? | He did. He had refused to cross until the medicine was wrapped properly. He earned it. | like 6, learn secret
+> [coin] You could have kept the ring. | I could. The boatman had a family to feed and did the harder part. | like 5, learn secret
+> [tease] Was it an ugly ring? | Very shiny. I have enough shiny things to polish already. | like 4
+
+@ ketaki quarrel
+: The Siamese elephant keeper says Moti should lead his tusker through the marsh. Moti has already put one foot in the boat.
+> [honest] Ask each keeper what their elephant will do. | I will. They know their animals; the rest of us know only the mud. | like 5
+> [tease] Let the elephants decide. | They are deciding. Moti has chosen the boat, and the other one is eating a reed. | like 4
+> [hard] Put both in the marsh. | No. One bad step can break a leg. We will take the longer route. | like -2
+
+@ ketaki parting
+: You kept giving me errands after I finished the medicine run. My garden has gone dry, and I am going home.
+> [honest] I made the work endless. | You did. I agreed to one journey, not to have my home taken by small requests. | like 3
+> [kind] Take the seed tin and go. | I will. My aunt saved a dry patch for it. | like 5
+> [leave] I won't ask you to stay. | Good. Tell the clerk that a promise ends when its work is done. | like 4
