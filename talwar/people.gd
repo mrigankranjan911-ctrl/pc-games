@@ -3,9 +3,9 @@ class_name People
 
 ## The ready-made faces, in the same numbers as a face you sculpt
 const FACES := {
-	m1 = {tone = 3, hair = 0, eye = 1, beard = 2}, m2 = {tone = 4, hair = 0, eye = 0, beard = 6}, m3 = {tone = 1, hair = 1, eye = 2, beard = 6}, m4 = {tone = 3, hair = 4, eye = 1, beard = 7, age = 0.9}, m5 = {tone = 7, hair = 0, eye = 0, beard = 1}, m6 = {tone = 0, hair = 2, eye = 4, beard = 2},
-	m7 = {tone = 5, hair = 0, eye = 0, beard = 3}, m8 = {tone = 2, hair = 0, eye = 1, beard = 1}, m9 = {tone = 1, hair = 1, eye = 1, beard = 4, age = 0.1}, m10 = {tone = 4, hair = 0, eye = 1, beard = 3, age = 0.35}, m11 = {tone = 2, hair = 0, eye = 1, beard = 5, age = 0.5}, m12 = {tone = 5, hair = 0, eye = 0, beard = 0},
-	f1 = {tone = 2, hair = 0, eye = 1, locks = 1, mark = ["kajal", "tikka"]}, f2 = {tone = 4, hair = 0, eye = 0, mark = ["kajal", "bindi"]}, f3 = {tone = 1, hair = 1, eye = 2, locks = 1, mark = ["kajal", "tikka"]}, f4 = {tone = 3, hair = 0, eye = 0, mark = ["kajal", "bindi"]}, f5 = {tone = 2, hair = 4, eye = 1, age = 0.7}}
+	m1 = {tone = 3, hair = 0, eye = 1, beard = 2}, m2 = {tone = 4, hair = 0, eye = 0, beard = 6}, m3 = {tone = 1, hair = 1, eye = 2, beard = 6}, m4 = {tone = 3, hair = 4, eye = 1, beard = 7, age = 0.9}, m5 = {tone = 7, hair = 0, eye = 0, beard = 1, locks = 3}, m6 = {tone = 0, hair = 2, eye = 4, beard = 2},
+	m7 = {tone = 5, hair = 0, eye = 0, beard = 3}, m8 = {tone = 2, hair = 0, eye = 1, beard = 1}, m9 = {tone = 1, hair = 1, eye = 1, beard = 4, age = 0.1}, m10 = {tone = 4, hair = 0, eye = 1, beard = 3, age = 0.35}, m11 = {tone = 2, hair = 0, eye = 1, beard = 5, age = 0.5}, m12 = {tone = 5, hair = 0, eye = 0, beard = 0, locks = 5},
+	f1 = {tone = 2, hair = 0, eye = 1, locks = 1, mark = ["kajal", "tikka"]}, f2 = {tone = 4, hair = 0, eye = 0, locks = 3, mark = ["kajal", "bindi"]}, f3 = {tone = 1, hair = 1, eye = 2, locks = 1, mark = ["kajal", "tikka"]}, f4 = {tone = 3, hair = 0, eye = 0, mark = ["kajal", "bindi"]}, f5 = {tone = 2, hair = 4, eye = 1, age = 0.7}}
 const RANKS := ["m1", "m2", "m3", "m7", "m8", "m9", "m10", "m11", "m12"]
 const WOMEN := ["f1", "f2", "f3", "f4"]
 ## Cloth that plain people wear, faded by the sun
@@ -73,8 +73,8 @@ static func make(look: Dictionary) -> Dictionary:
 		mi.skeleton = NodePath("..")
 		parts[str(mi.name)] = mi
 		if ready:
-			mi.visibility_range_end = {Lash = 9.0, Eyes = 60.0, Nape = 24.0, Jewel = 16.0, Tikka = 16.0}.get(str(mi.name), 28.0 if str(mi.name).begins_with("Beard") else 0.0)
-			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if str(mi.name) in ["Face", "Hair", "HairLong"] else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			mi.visibility_range_end = {Lash = 9.0, Eyes = 60.0, Nape = 24.0, Jewel = 16.0, Tikka = 16.0, Gajra = 30.0, NapeLong = 40.0}.get(str(mi.name), 28.0 if str(mi.name).begins_with("Beard") else 0.0)
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if str(mi.name) in ["Face", "Hair", "HairLong", "HairLoose", "HairTop"] else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	h.free()
 	Own.dress(parts, own, hat)
 	if hat != "":

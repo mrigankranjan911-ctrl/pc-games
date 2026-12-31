@@ -521,7 +521,7 @@ func _inn() -> void:
 	c._act(box, "Buy supper for all your men (%d rupees)" % cost, func():
 		w.s.money -= cost
 		w.s.feast = int(w.s.day)
-		w.s.spirits = minf(100.0, w.s.spirits + 8.0)
+		w.s.morale = minf(100.0, w.s.morale + 8.0)
 		app.sound("cash")
 		c._tell("The sarai", c._scene("caravanserai", 260), "%d men, two cauldrons and one song, which has forty verses. They'll complain about the road tomorrow, and mean it less." % maxi(men, 1), c.close), "Raises their spirits. Once every four days" if not fed else "They've only just eaten here", w.s.money >= cost and not fed)
 	c._act(box, "Who's in town?", c._people.bind(id))

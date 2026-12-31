@@ -91,8 +91,10 @@ class Sheet:
         """Every piece of hair a face of this sex can wear."""
         if getattr(s, 'grown', None): return s.grown
         rng = np.random.default_rng(5); skin = strands.Skin(s.P0, s.faces); fem = s.k == 'f'; sc = lambda p: s.paint(p, np.zeros(len(p)), np.full(len(p), .5))[:, 6]
-        if fem: body = strands.Skin(s.P0, [f for f in F['body'] if abs(s.P0[f][:, 0]).max() < 1.5 and s.P0[f][:, 1].max() < s.eye[1] - .9]); G = dict(Hair=strands.tied(skin, sc, s.eye, rng), HairLong=strands.plait(skin, body, sc, s.eye, rng))
-        else: G = dict(Hair=strands.crop(skin, sc, s.eye, rng), Nape=strands.nape(skin, sc, s.eye, rng), **strands.beards(skin, s.paint, s.eye, s.mouth, s.chin, rng))
+        body = strands.Skin(s.P0, [f for f in F['body'] if abs(s.P0[f][:, 0]).max() < (1.5 if fem else 2.4) and s.P0[f][:, 1].max() < s.eye[1] - .9])
+        if fem: G = dict(Hair=strands.tied(skin, sc, s.eye, rng), HairLong=strands.plait(skin, body, sc, s.eye, rng), HairLoose=strands.loose(skin, body, sc, s.eye, rng, 4.3), HairTwo=strands.plaits(skin, body, sc, s.eye, rng), HairShort=strands.crop(skin, sc, s.eye, rng), Gajra=jasmine(s.eye))
+        else: G = dict(Hair=strands.crop(skin, sc, s.eye, rng), HairShort=strands.short(skin, sc, s.eye, rng), HairLoose=strands.loose(skin, body, sc, s.eye, rng, 2.5, 400, 9), HairCurl=strands.curls(skin, sc, s.eye, rng), HairLock=strands.lock(skin, sc, s.eye, rng),
+            HairTop=strands.tied(skin, sc, s.eye, rng, np.array([0, s.eye[1] + 1.28, -.22]), (.25, .27, .25), (0, .10, 0), 480), Nape=strands.nape(skin, sc, s.eye, rng), NapeLong=strands.under(skin, body, sc, s.eye, rng), **strands.beards(skin, s.paint, s.eye, s.mouth, s.chin, rng))
         if fem: G.update(jewels(skin, s.P0, s.eye, s.nose))
         for g in G.values(): q, n, h, t, bw = skin.near(g.pop('at', g['p'])); g['tie'] = (t, bw, g['p'] - (s.P0[t] * bw[..., None]).sum(1))
         s.crown = s.fit.of_head(s.P0)[np.unique(np.concatenate([np.array(f) for f in s.faces]))][:, 2].max(); s.grown = G; return G
@@ -151,6 +153,13 @@ def jewels(skin, P, eye, nose):
     a, b = q[0], n[0]; J += [(a + b * .03, (.062, .062, .022), GOLD, a), (a + b * .05, (.034, .036, .018), RUBY, a), (a + b * .03 + [0, -.085, 0], (.018, .024, .018), PEARL, a)]
     return dict(Jewel=beads(I), Tikka=beads(J))
 
+def jasmine(eye):
+    """A string of flowers round the knot."""
+    c = np.array([0, eye[1] + .12, -.60]); rng = np.random.default_rng(4); I = []
+    for ring, z, m in ((.40, -.02, 30), (.35, -.12, 26)):
+        for a in np.linspace(0, 2 * math.pi, m, endpoint=False): p = c + [math.cos(a) * ring * 1.04, math.sin(a) * ring * .97, z + rng.normal() * .015]; I.append((p, (.040, .040, .046), (.95, .93, .84) if rng.random() < .85 else (.62, .70, .40), c))
+    return dict(beads(I))
+
 def pictures():
     strands.pictures(OUT)
     e = Image.open(f'{mh.A3}/textures/eyes_brown.png').convert('RGB'); w = e.size[0]; c = (.7075 * w, .30 * w); r = .293 * w; a = np.asarray(e.crop([int(v) for v in (c[0] - r, c[1] - r, c[0] + r, c[1] + r)]).resize((256, 256), Image.LANCZOS), np.float32) / 255
@@ -161,8 +170,9 @@ def pictures():
 HAIR = {}
 # which pieces make up each beard in Own.BEARDS, and who among the ready-made faces wears what (from people.gd)
 STYLES = [[], [], ['BeardLip'], ['BeardLip', 'BeardCurl'], ['BeardLip', 'BeardChin'], ['BeardLip', 'BeardShort'], ['BeardLip', 'BeardFull'], ['BeardLip', 'BeardCurl', 'BeardLong']]
-LOOKS = {m[0]: (int((re.search(r'beard = (\d)', m[1]) or [0, 0])[1]), 'locks = 1' in m[1]) for m in re.findall(r'(\b[mf]\d+) = \{(.*?)\}', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'people.gd')).read())}
-def WEARS(name): k = name[5:]; return (['Hair', 'HairLong'] if LOOKS[k][1] else ['Hair']) + ['Jewel', 'Tikka'] if k[0] == 'f' else ['Hair', 'Nape'] + STYLES[LOOKS[k][0]]
+LOOKS = {m[0]: (int((re.search(r'beard = (\d)', m[1]) or [0, 0])[1]), int((re.search(r'locks = (\d)', m[1]) or [0, 0])[1])) for m in re.findall(r'(\b[mf]\d+) = \{(.*?)\}', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'people.gd')).read())}
+LOCKS = dict(m=[['Hair'], ['HairShort'], ['HairLoose', 'NapeLong'], ['HairTop'], ['HairCurl'], ['HairLock'], []], f=[['Hair'], ['Hair', 'HairLong'], ['Hair', 'HairLoose'], ['Hair', 'Gajra'], ['Hair', 'HairTwo'], ['Hair', 'HairShort']])
+def WEARS(name): k = name[5:]; return LOCKS['f'][LOOKS[k][1]] + ['Jewel', 'Tikka'] if k[0] == 'f' else LOCKS['m'][LOOKS[k][1]] + ['Nape'] + STYLES[LOOKS[k][0]]
 def tidy(path):
     """Shapes of hair move it without relighting it."""
     import json, struct
@@ -238,7 +248,7 @@ def person(s, name, b, own=False):
         if not own and nm not in WEARS(name): continue
         t, bw, off = g['tie']; near_ = [k for k, d in S.items() if np.abs((d[t] * bw[..., None]).sum(1)).max() > .02]
         pts = lambda q, t=t, bw=bw, off=off: (q[t] * bw[..., None]).sum(1) + off; co = fit.of_head(pts(P))
-        cards(nm, co, g, plait(co, s.crown) if nm == 'HairLong' else head(len(co)), {k: fit.of_head(pts(P + S[k])) for k in near_})
+        cards(nm, co, g, plait(co, s.crown) if nm in ('HairLong', 'HairLoose', 'HairTwo', 'NapeLong') else head(len(co)), {k: fit.of_head(pts(P + S[k])) for k in near_})
     bpy.ops.object.select_all(action='SELECT'); bpy.ops.export_scene.gltf(filepath=f'{OUT}/{name}.glb', export_format='GLB', export_animations=False, export_yup=True, export_vertex_color='ACTIVE', export_all_vertex_colors=False, export_morph=True, export_morph_normal=True); tidy(f'{OUT}/{name}.glb')
     q = fit.of_head(P)[use]; print(name, {o.name: len(o.data.polygons) for o in made}, 'top', q[np.argmax(q[:, 2])].round(4), 'half width', q[:, 0].max().round(3), 'back', q[:, 1].max().round(3), 'brow', fit.of_head(P[[s.EH[0]]]).round(3))
 def plait(co, top):

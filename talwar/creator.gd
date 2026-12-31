@@ -223,14 +223,24 @@ func _face(v: Control) -> void:
 		app._pick(v, "Beard", Own.BEARDS.map(func(b): return b[0]), int(o.beard), func(i):
 			o.beard = i
 			_redraw())
-	else:
-		app._pick(v, "Wear it", ["In a knot", "In a plait"], int(o.get("locks", 0)), func(i):
+	var worn := Kit.row(6)
+	v.add_child(worn)
+	var wl := Kit.label("Worn", 15, Kit.DIM)
+	wl.custom_minimum_size.x = 110
+	worn.add_child(wl)
+	var styles := HFlowContainer.new()
+	styles.size_flags_horizontal = SIZE_EXPAND_FILL
+	worn.add_child(styles)
+	for i in Own.LOCKS[o.sex].size():
+		var b: Button = app._but(styles, Own.LOCKS[o.sex][i][0], func():
 			o.locks = i
-			if i == 1 and _hat() == "veil":      # a veil goes over tied hair
+			hero.touched = true
+			if _hat() != "none":      # so that you can see it
 				hero.hat = "none"
 				_portrait()
-			else:
-				_redraw())
+			show_page(1))
+		b.toggle_mode = true
+		b.button_pressed = i == int(o.get("locks", 0))
 	var mr := Kit.row(8)
 	v.add_child(mr)
 	var ml := Kit.label("Marks", 15, Kit.DIM)
