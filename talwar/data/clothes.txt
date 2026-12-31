@@ -1,0 +1,161 @@
+# garb|who|what they say about what you have on. By Nyx
+war|soldier|That buckle is still dry; the rain has not reached the march yet.
+war|soldier|Scabbard tied, please; the mud is looking for a new owner.
+war|soldier|My spare sash is for a bandage, not a banner.
+war|merchant|Horse, spear, wash bill; I can price all three.
+war|merchant|Those boots have crossed three provinces and owe each one rent.
+war|merchant|The red thread costs more than the cloth it holds.
+war|woman|Neat stitching follows the sleeve; someone matched the weave.
+war|woman|You have a pocket sewn where a purse cannot be seen.
+war|woman|That scarf would keep dust off a book better than a head.
+war|lord|Your colors arrived before your letter did.
+war|lord|The buckle is plain; I take that as a deliberate answer.
+war|lord|A campaign coat tells me more than a family seal.
+war|priest|Sheathe the sword outside; the prayer-room doorway is narrow.
+war|priest|The dust on your hem has travelled farther than your argument.
+war|priest|Sash washed, account still dirty.
+war|child|Feather on your hat; my horse wants one for its bridle.
+war|child|Rope on my toy horse needs cutting; your sword could help.
+war|child|Is the hat warmer than a saddle blanket?
+war|innkeeper|I'll hang the wet cloak by the oven, not over the lamp.
+war|innkeeper|Your boots can stay by the door; they have brought enough road inside.
+war|innkeeper|A night under my roof costs less than a new sole.
+war|companion|You tied the belt on the wrong side again; the dagger keeps knocking the cup.
+war|companion|Ford water dried on that coat before we crossed.
+war|companion|Save the spare scarf; the pass turns cold after sunset.
+court|soldier|If you fall in that, sir, who gets the buttons?
+court|soldier|The brocade catches on the saddle; I'd keep a plain riding coat nearby.
+court|soldier|Belt that sword plainly; the gate is all mud.
+court|merchant|Real gold thread, and the tailor wants his balance by noon.
+court|merchant|That cloth came through Surat with a customs mark still under the lining.
+court|merchant|Matching buttons are findable; the price may disappoint you.
+court|woman|The cuff is embroidered in a hand I recognise from Lahore.
+court|woman|You chose a quiet colour; the pearls are doing all the talking.
+court|woman|Audience veil, carefully pinned; it will not help you flee.
+court|lord|Formal robe, hurried shoes; the audience may be short.
+court|lord|A new sash, and no new claim. Sensible.
+court|lord|The tailor has given your sleeves more authority than your seal.
+court|priest|Court gold and shrine gifts belong in separate accounts.
+court|priest|Your hem is clean enough for the carpet. The petitioners still need room.
+court|priest|Verse embroidery is lovely; I cannot read it from across the room.
+court|child|Jewel on your hat; would it fit a horse's bridle?
+court|child|Those shiny buttons look like tiny shields for a sword.
+court|child|Does that feather help your hat outrun a horse?
+court|innkeeper|I'll put the silk away from the kitchen smoke; it keeps every smell.
+court|innkeeper|A court robe needs a room to itself and a servant to remember the door.
+court|innkeeper|Chair catches the embroidery; I will turn it around.
+court|companion|Grand robe, empty pocket; your purse remains in the saddlebag.
+court|companion|I polished the buckle because you forgot the audience was today.
+court|companion|Collar stays here; the road has no use for jewels.
+poor|soldier|That tear is old; the newer patch is holding.
+poor|soldier|Your belt has a knot where the buckle used to be.
+poor|soldier|A sandal cannot wait; the sleeve can.
+poor|merchant|Cloth by the hand is yours; the bolt stays here.
+poor|merchant|That patch was cut from a good sack; keep it out of the rain.
+poor|merchant|Bring the coat back after harvest; the seamstress is paid by the stitch.
+poor|woman|Someone darned the elbow with thread from a different house.
+poor|woman|The torn hem is short enough to miss the puddles.
+poor|woman|You kept the old buttons; that was a sensible choice.
+poor|lord|I see the patched coat. I also see you came without asking for alms.
+poor|lord|The household has spare cloth; ask the steward, not the gate guard.
+poor|lord|Your sandals have been repaired more often than my province.
+poor|priest|The cloth is worn. The person wearing it still has a name.
+poor|priest|Take the blanket from the shelf; the night wind is not a test.
+poor|priest|A patched shawl is warmer than a perfect promise.
+poor|child|Two patches on your hat; mine still needs one.
+poor|child|Your horse blanket is more patched than the saddle.
+poor|child|Could a sword fit through that torn hat?
+poor|innkeeper|The cloak can dry by the hearth if you mend the corner tomorrow.
+poor|innkeeper|Straw waits for the boots; a rag is ready for the cuff.
+poor|innkeeper|The blanket is thin; take two and leave one at dawn.
+poor|companion|I stitched this seam badly; it will survive one more march.
+poor|companion|Your spare shirt is mine until I find the laundry cart.
+poor|companion|We both know that patch came from the cook's apron.
+royal|soldier|The guard has orders to keep the rain off you and the mud off this carpet.
+royal|soldier|I was told not to touch the cape; I am asking before the wind does.
+royal|soldier|The velvet is dragging near the horse; shorten it before mounting.
+royal|merchant|This dye is costly, and the boy carrying it has the receipt.
+royal|merchant|Jewels can be insured; your tailor's patience cannot.
+royal|merchant|The pearls are genuine. The story about them is extra.
+royal|woman|Border of gold, careful work; the narrow stitches are finer.
+royal|woman|Your cloak has a hidden clasp, useful when the hall grows drafty.
+royal|woman|The ruby is impressive; the clean line of the collar is rarer.
+royal|lord|A royal robe makes the claim visible; it does not make the claim lawful.
+royal|lord|I expected more gold. You chose to let the room notice the silence.
+royal|lord|The crest is familiar; the colors are new.
+royal|priest|The offering plate is not a place to display that jewel.
+royal|priest|A heavy cloak is a poor companion on a narrow stair.
+royal|priest|The crown rests lightly only in the paintings.
+royal|child|Plume atop your cap; my horse needs one to race.
+royal|child|Gold handle on your sword; mine is plain wood.
+royal|child|Can the crown fit on a horse's head?
+royal|innkeeper|Best room is clear; the gold curtain needs another hook.
+royal|innkeeper|The servants brought a carpet. I brought a broom. We are both useful.
+royal|innkeeper|That cloak will take the whole peg; I will find another.
+royal|companion|You look like a throne with boots; the road is still waiting.
+royal|companion|I checked the clasp twice; it likes to open at the worst moment.
+royal|companion|I'll carry the spare jewel box. You carry the water.
+foreign|soldier|The coat is cut for a colder country; keep your powder under the sash.
+foreign|soldier|That helmet has a better curtain than our tent.
+foreign|soldier|The boots are built for a ship deck, not a fort stair.
+foreign|merchant|Lisbon stitching, Hormuz dye; this cloth has sailed far.
+foreign|merchant|Your buckle has a maker's mark I have not seen in Surat.
+foreign|merchant|The fabric travelled farther than the man wearing it.
+foreign|woman|Knot your veil that way; it will survive the bazaar.
+foreign|woman|Wrist fastenings keep that sleeve steady on deck.
+foreign|woman|Your scarf carries the smell of salt and a distant kitchen.
+foreign|lord|A foreign cut is still a political statement in this court.
+foreign|lord|Elsewhere-trained tailors choose buttons like those.
+foreign|lord|That sash was made for ceremony across the sea, not this audience.
+foreign|priest|The garment is unfamiliar; the courtesy at the door is not.
+foreign|priest|Threshold first, travel dust second; the room is shared.
+foreign|priest|The stitched emblem can stay covered during the service.
+foreign|child|Round cap, round feed bowl; my horse sees a resemblance.
+foreign|child|Is that sword from the same country as your horse?
+foreign|child|Your feathered hat would make a fine flag for my toy horse.
+foreign|innkeeper|Never seen a coat fasten there; the hook still works.
+foreign|innkeeper|The salt has reached the cloak; I will hang it outside.
+foreign|innkeeper|The guest from the west packed three belts and no towel.
+foreign|companion|That coat looks strange beside ours; it still needs a button.
+foreign|companion|I learned your greeting and forgot the word for breakfast.
+foreign|companion|Dry that foreign map; its ink is already travelling.
+legend|soldier|They say the sword has a name; I still check the edge before battle.
+legend|soldier|The shield is older than the fort story and twice as dented.
+legend|soldier|That helmet's inscription has outlasted every man who can read it.
+legend|merchant|The price is a legend too; the receipt would be more convincing.
+legend|merchant|Ring insured, tune uninsurable; that is the offer.
+legend|merchant|The horse has better papers than half the nobles here.
+legend|woman|I heard the robe belonged to a singer; the hem says it travelled.
+legend|woman|Those pearls have a long story and a very short clasp.
+legend|woman|The shoes ring clearly; the story attached to them does not.
+legend|lord|The bow's owner is uncertain; its weight is not.
+legend|lord|A famous name can open a treasury faster than a key.
+legend|lord|That mace has been called three different things by three proud families.
+legend|priest|The shrine keeps the spear; the village keeps the memory.
+legend|priest|The stone is old. The inscription is newer than the story.
+legend|priest|A relic deserves care even when its history has gaps.
+legend|child|Famous sword, fast horse; which one wins the race?
+legend|child|Does the old hat have a horse name too?
+legend|child|My toy sword needs a story before it can be legendary.
+legend|innkeeper|The famous coat has a famous stain; I will not guess its owner.
+legend|innkeeper|The relic gets a better room than the storyteller.
+legend|innkeeper|I keep the jewel locked; the key is less famous.
+legend|companion|I believe the old saddle; I am still asking about the horse.
+legend|companion|The blade has a legend. The scabbard has a loose stitch.
+legend|companion|You can borrow the famous shield after you return my ordinary one.
+war|soldier|The spear strap is mended; I used the last clean thread.
+court|merchant|Your account says one cloak; I see two sleeves worth of silk.
+poor|woman|The blue patch came from my old curtain; it is holding through winter.
+royal|lord|Hall robe on, hard decision waiting outside.
+foreign|merchant|That stamp is from a port I have not visited since the monsoon.
+legend|soldier|The blade's old name is unproven; its balance is plain to feel.
+war|companion|I found your missing glove beside the map and put it back.
+court|woman|The new stitching makes the old cloth look deliberate.
+poor|innkeeper|Dry wall for your patched cloak; the doorway is too damp.
+royal|companion|The clasp is secure now; I tied it with the cord from my boot.
+foreign|lord|The cut may be foreign; the petition is written in Persian.
+legend|woman|The old buckle is the only part I would trust on a wet road.
+court|soldier|For the hall, wear the bright sash; the stables need the plain one.
+poor|merchant|Patchwork sells better than a polished story.
+war|woman|Your scabbard knot is loose; the cloth strap will hold until camp.
+court|priest|The audience bell has rung; fold the long end of your sash inward.

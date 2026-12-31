@@ -653,6 +653,11 @@ func _chat(p: Person, kind: String) -> void:
 	var local: Array = World.data.street_lands.get(land(), {}).get(kind, []).filter(func(l): return not hash(l) in said)
 	if not local.is_empty() and rng.randf() < 0.55:
 		fresh = local
+	# Now and then it's about what you're wearing.
+	var kin_: String = {child = "child", soldier = "soldier", guard = "soldier", camp = "soldier", seller = "merchant", clerk = "merchant", widow = "woman", singer = "woman" if p.sex == "f" else "innkeeper", mulla = "priest", priest = "priest", porter = "innkeeper"}.get(kind, "")
+	var on: Array = World.data.clothes.get(w.dressed(), {}).get(kin_, []).filter(func(l): return not hash(l) in said)
+	if not on.is_empty() and rng.randf() < 0.22:
+		fresh = on
 	var l: String = fresh[rng.randi() % fresh.size()]
 	said.append(hash(l))
 	p.set_meta("says", l)

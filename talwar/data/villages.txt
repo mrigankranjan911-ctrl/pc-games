@@ -65,7 +65,7 @@ nirmal|Nirmal|golconda|340|1.1|artisans|Kammari Naga|iron|bandits|They carve toy
 ganjam|Ganjam|srirangapatna|110|0.2|artisans|Achari Linga|sugar|none|Smiths who make swords from Monday to Friday, and temple bells at the weekend.
 melukote|Melukote|srirangapatna|20|0.4|brahmins|Iyengar Rama|grain|none|The outcastes here may enter the temple for three days each year, because they once brought the god home from Delhi.
 channapatna|Channapatna|srirangapatna|60|0.7|weavers|Chitra Miya|silk|tiger|Wooden toys and a very unhappy goat.
-alagar|Alagar Koil|madurai|10|0.3|forest|Kallar Virappa|cotton|bandits|The Kallars here will guard you from thieves for a fee. If you don't pay the fee, you'll find out why it's good value.
+alagar|Alagar Koil|madurai|10|0.3|nayaks|Kallar Virappa|cotton|bandits|The Kallars here will guard you from thieves for a fee. If you don't pay the fee, you'll find out why it's good value.
 korkai|Kilakarai|madurai|140|0.9|firangis|Maraikkayar Umar|pearls|pirates|Divers, boats and a mosque with a temple's pillars, or the other way about.
 karaikudi|Karaikudi|madurai|80|0.8|khatris|Chettiar Muthu|rice|debt|Bankers' country. The houses are plain in front, and go back for a hundred yards.
 beypore|Beypore|calicut|170|0.2|artisans|Odayi Koya|spice|none|They build ocean ships by eye, with no nails and no drawings.
@@ -77,6 +77,6 @@ karwar|Karwar|goa|170|0.8|marathas|Naik Timma|pepper|pirates|A good harbour with
 mylapore|Mylapore|madras|170|0.1|weavers|Mudali Kannan|cotton|debt|Saint Thomas is buried on the beach, and Shiva lives up the road. The weavers owe money to both.
 pulicat|Pulicat|madras|5|0.4|firangis|Opperhoofd Speelman|indigo|none|The Dutch have a better fort than the English, and they've put up a sign.
 kanchi|Kanchipuram|madras|240|0.7|weavers|Saliyar Muthu|silk|feud|A thousand temples, and left-hand castes and right-hand castes who can't agree which street a wedding may go down.
-charaideo|Charaideo|garhgaon|80|0.3|forest|Deodhai Phu|silk|none|The kings sleep here, under grass hills, with their elephants and their cooks. Nobody asked the cooks.
+charaideo|Charaideo|garhgaon|80|0.3|hills|Deodhai Phu|silk|none|The kings sleep here, under grass hills, with their elephants and their cooks. Nobody asked the cooks.
 majuli|Majuli|garhgaon|300|0.6|brahmins|Satradhikar Madhav|rice|flood|An island of monks who sing all day. It's smaller each year.
 sualkuchi|Sualkuchi|garhgaon|250|1.1|weavers|Tanti Rupai|silk|tax|The silk here's gold without being dyed. The clerk's put that down as a kind of tax evasion.

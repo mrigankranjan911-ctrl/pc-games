@@ -600,3 +600,947 @@ bundi|beaten|You beat me. The robe is still being made.
 bundi|mercy|You let me go. I will wear the saffron at home, where the tea is better.
 bundi|ransom|Name the price. I have paid more to a tailor for less cloth.
 bundi|emperor|Do not count battles as years. Some of us would be very old.
+
+# The other 86 lords, by Nyx
+aurangzeb|hello|Aurangzeb. State the business, then state the price of delay.
+aurangzeb|friend|You kept the appointment and the figures. I remember both.
+aurangzeb|foe|Do not call this personal. I have filed it under preventable.
+aurangzeb|boast|My men do not shout before a march. They have work to do.
+aurangzeb|gossip|Shuja spends daylight charming a room and dusk trying to command it.
+aurangzeb|war|The road is full of messengers. None has brought a better reason to wait.
+aurangzeb|beaten|You won the field. You have not yet won the account that follows.
+aurangzeb|mercy|You have left me my horse. I will remember the exact saddle.
+aurangzeb|ransom|The sum is clear. Your keeper may count it twice if that comforts him.
+aurangzeb|emperor|A throne is a chair until the provinces answer your letters.
+
+shuja|hello|Shah Shuja. If the business is grim, let us at least sit somewhere pleasant.
+shuja|friend|You saved a place at supper. I shall pretend that was strategy.
+shuja|foe|You have made the room cold. I dislike cold rooms and colder friends.
+shuja|boast|My dancers keep time better than most captains.
+shuja|gossip|Murad thinks a plan is a horse pointed at the enemy.
+shuja|war|The musicians have packed before the cooks. That is how I know this is serious.
+shuja|beaten|I would call that a rehearsal, but the bruises have objected.
+shuja|mercy|You spared me. Now spare us both the speech and find a chair.
+shuja|ransom|My steward will pay. He is less amusing than I am, and better with sums.
+shuja|emperor|I will attend the coronation if the musicians have somewhere to sit.
+
+murad|hello|Murad Bakhsh. Tell me where the line is and I will find it.
+murad|friend|You trusted me with the front. That is the right place for a horse.
+murad|foe|If you wanted a quarrel, you could have saved the messenger.
+murad|boast|I have crossed worse ground than that before breakfast.
+murad|gossip|Aurangzeb writes very long letters to a man he calls emperor.
+murad|war|The horses are ready. The plan can catch up on the road.
+murad|beaten|You had the better ground. I will not give you the horse as well.
+murad|mercy|I owe you my life. Do not ask me to call it a debt.
+murad|ransom|Count the coin and leave the saddle. I have another road to ride.
+murad|emperor|I will kneel if the men who followed me are fed first.
+
+rajsingh|hello|Rana Raj Singh. Your envoy was early; I have not decided whether that is praise.
+rajsingh|friend|The garden wall is straight again. You may admire it without asking why.
+rajsingh|foe|I will answer your insult after I finish this account of the pass.
+rajsingh|boast|My house has kept its word longer than some courts keep their roofs.
+rajsingh|gossip|Jaswant writes philosophy as if the page can hold a horse.
+rajsingh|war|Mewar's stores are counted. We know which gate will be shut first.
+rajsingh|beaten|You took the road. You did not take the hills from us.
+rajsingh|mercy|A generous choice. I will not confuse it with surrender.
+rajsingh|ransom|My treasurer can raise the sum. My pride will take longer.
+rajsingh|emperor|I will not oppose a ruler who keeps the terms he gives Mewar.
+
+jaswant|hello|Maharaja Jaswant Singh. Have you brought a question or another horse?
+jaswant|friend|I kept your letter. It argued with me all morning.
+jaswant|foe|The verse is unfinished. Your quarrel may have to wait until it rhymes.
+jaswant|boast|My riders can read a ridge by moonlight and a court by breakfast.
+jaswant|gossip|Jai Singh listens for the hinge while everyone else praises the door.
+jaswant|war|The Marwar riders are saddled. The grain carts are still being counted.
+jaswant|beaten|I have lost the ground and kept the argument. That is not nothing.
+jaswant|mercy|I accept the mercy. I would rather owe you a horse than a funeral.
+jaswant|ransom|You may take my gold. The poem stays with me.
+jaswant|emperor|I will come if your court permits a man to disagree in verse.
+
+jaisingh|hello|Mirza Raja Jai Singh. Your map has a river missing and a road added.
+jaisingh|friend|You asked before moving the guns. That saved us a day and a wall.
+jaisingh|foe|I have not refused. I have asked what the promise costs.
+jaisingh|boast|A fort may be won twice: once by steel, once by knowing its grain.
+jaisingh|gossip|Shuja hears a room; Aurangzeb hears the clerk outside it.
+jaisingh|war|My scouts have the crossings. My clerks have the names of every boatman.
+jaisingh|beaten|The breach was yours. The agreement is still to be written.
+jaisingh|mercy|You have made a better ally than prisoner. We shall see if that lasts.
+jaisingh|ransom|I will pay the stated amount, not the amount your captain invented.
+jaisingh|emperor|I will serve a throne that keeps its written word.
+
+koksingh|hello|Raja Kok Shah. The forest road is open, but my people choose who uses it.
+koksingh|friend|You returned the hunters' spears and did not ask for a song.
+koksingh|foe|You have called the forest empty. It is not empty; it is listening.
+koksingh|boast|My hill men know every stream that takes a horse's weight.
+koksingh|gossip|Rana Raj Singh rebuilds a wall and calls it a garden. I respect the gardening.
+koksingh|war|Deogarh has food in the hills. The road below is another matter.
+koksingh|beaten|You held the path. My people still know where it narrows.
+koksingh|mercy|I will go home with my own name and my own feet. That is enough.
+koksingh|ransom|The silver is counted by the village council. You will wait for their answer.
+koksingh|emperor|The forest will watch your rule before it offers you a road.
+
+shivaji|hello|Shivaji Bhonsle. Your men are looking at the gate; I am looking at the wall.
+shivaji|friend|You kept the agreement after the pass was open. That is useful.
+shivaji|foe|Do not mistake my small camp for a small intention.
+shivaji|boast|A steep road saves distance when the low road belongs to someone else.
+shivaji|gossip|Afzal Khan trusts his size. The hills do not care for size.
+shivaji|war|My horsemen are ready. The grain is hidden where your map says nothing grows.
+shivaji|beaten|You have the fort today. Count the paths before you count the victory.
+shivaji|mercy|You let me ride away. I will decide what that means after the next hill.
+shivaji|ransom|I pay for my people, not for your captain's arithmetic.
+shivaji|emperor|If you want the Deccan's answer, speak to the villages as well as the forts.
+
+adilshah|hello|Ali Adil Shah. Bijapur has room for a visitor and no patience for a surprise.
+adilshah|friend|Your letter reached my hand before your horse reached the gate.
+adilshah|foe|You have mistaken courtesy for permission.
+adilshah|boast|Bijapur's guns are quiet because the powder is dry, not because we are afraid.
+adilshah|gossip|Qutb Shah prefers a quiet court; quiet courts still hear the border.
+adilshah|war|The armourers have worked through the night. The city has noticed.
+adilshah|beaten|The field is yours. The city has not yet voted.
+adilshah|mercy|You chose a difficult kindness. I will not waste it.
+adilshah|ransom|My treasury will pay the sum. My officers will dispute every coin.
+adilshah|emperor|I will recognise the throne after I have seen how it treats Bijapur.
+
+qutbshah|hello|Sultan Abdullah Qutb Shah. The court is quiet; the accounts are not.
+qutbshah|friend|You brought the musicians their wages before asking them to play.
+qutbshah|foe|Your envoy was heard. The answer is no, and the door remains open.
+qutbshah|boast|Golconda has stone, water, and men who know the difference between them.
+qutbshah|gossip|Ali Adil Shah has hired another gunner. He may be expecting company.
+qutbshah|war|The diamond merchants have closed early. They know what the soldiers are doing.
+qutbshah|beaten|You took the outer post. The inner gate has its own keeper.
+qutbshah|mercy|I accept your terms, and I shall keep a copy of them.
+qutbshah|ransom|The court will pay after the mint verifies the weight.
+qutbshah|emperor|I will send a letter when your coin and your khutba agree.
+
+kanthirava|hello|Kanthirava Narasaraja Wodeyar. Speak plainly; the guards are tired.
+kanthirava|friend|You left the temple road clear for the morning procession. I noticed.
+kanthirava|foe|Your men crossed the line. Mine have not crossed it back.
+kanthirava|boast|The Mysore horse can climb a wet slope without losing its order.
+kanthirava|gossip|The Zamorin has many ships and many people who want to use them.
+kanthirava|war|The rain has slowed the carts, not the riders.
+kanthirava|beaten|You won at the river. My stores are still on the other bank.
+kanthirava|mercy|I will return to Srirangapatna and keep the road quiet for now.
+kanthirava|ransom|My steward will count the ransom beside the grain accounts.
+kanthirava|emperor|Mysore will judge the emperor by the roads left open.
+
+tirumala|hello|Tirumala Nayak. I have seen three courts rise and one roof leak through all of them.
+tirumala|friend|You remembered the musicians' meal. The dancers will hear of it.
+tirumala|foe|Do not ask an old man to admire a young man's impatience.
+tirumala|boast|Madurai's pillars have carried more weight than most commanders.
+tirumala|gossip|The Zamorin counts ships. I count the people who unload them.
+tirumala|war|The palace keeps its lamps lit. The market has begun closing before dusk.
+tirumala|beaten|You have the road. I still have the city, the keys, and the afternoon.
+tirumala|mercy|You have spared a tired man. That is kinder than it looks.
+tirumala|ransom|I will pay once the account is read aloud, not before.
+tirumala|emperor|An emperor should hear the dancers before he hears the drums.
+
+zamorin|hello|The Zamorin. Calicut's harbor is busy; your business should be brief.
+zamorin|friend|You paid the boatmen before asking for the next crossing.
+zamorin|foe|Your ships may anchor. Your soldiers may not wander.
+zamorin|boast|A harbor can close without a gate. Ask the pilots.
+zamorin|gossip|The Governor in Goa calls every delay a Portuguese problem.
+zamorin|war|The pepper boats are waiting offshore. The merchants are counting losses.
+zamorin|beaten|You hold the landing. The boats still answer to their owners.
+zamorin|mercy|I will take the passage and leave the harbor in order.
+zamorin|ransom|The merchants will contribute if your men stop searching their ledgers.
+zamorin|emperor|Calicut will hear the khutba, then decide what the harbor can afford.
+
+govgoa|hello|Francisco de Melo, Governor of Goa. State your request before the tide turns.
+govgoa|friend|You kept the safe-conduct and returned the pilot's papers.
+govgoa|foe|I have written your name in the book of delays. It is already crowded.
+govgoa|boast|Goa's walls are old. Our guns are not.
+govgoa|gossip|The English agent offers friendship with a price attached to the ink.
+govgoa|war|The harbor chain is raised. The chapel bells will not warn the ships.
+govgoa|beaten|You have the outer battery. The city has its own terms.
+govgoa|mercy|A measured mercy. I will tell Lisbon the measurement exactly.
+govgoa|ransom|You will have your payment after the council counts the cargo.
+govgoa|emperor|I will recognise your title when the crown's instructions reach my desk.
+
+agent|hello|Agent Greenhill. I represent a Company that dislikes surprises more than storms.
+agent|friend|You paid the dock fee without asking which clerk kept it.
+agent|foe|That contract is void. I have brought the page with the right seal.
+agent|boast|A ship can carry letters, guns, and a great many excuses.
+agent|gossip|Francisco de Melo would charge the sea rent if he could find the ledger.
+agent|war|The ships are provisioned. The factors have moved their silver inside.
+agent|beaten|You have the warehouse. The Company will send another clerk.
+agent|mercy|I will take the passage you offered and leave the books behind.
+agent|ransom|My principals will pay. They will also ask for a receipt in triplicate.
+agent|emperor|We shall wait for the customs rate before deciding what to call you.
+
+jayadhwaj|hello|Swargadeo Jayadhwaj Singha. The river carries news faster than your riders.
+jayadhwaj|friend|You released the boatmen before asking them for a route.
+jayadhwaj|foe|The river has moved since your map was copied.
+jayadhwaj|boast|My scouts can cross a channel without waking the reeds.
+jayadhwaj|gossip|Mir Jumla brings guns and accounts. Both travel with a long tail.
+jayadhwaj|war|The boats are drawn above the flood line. The watch knows every bend.
+jayadhwaj|beaten|You crossed once. The return crossing will be a different river.
+jayadhwaj|mercy|You have let me go. The current will decide how far.
+jayadhwaj|ransom|The council will count the silver after the boats return.
+jayadhwaj|emperor|Assam will look for your seal on the water treaty before your coin.
+mirjumla|hello|Mir Jumla. Bring me the manifest, not the man who lost it.
+mirjumla|friend|You checked the tide and the tally before loading the guns.
+mirjumla|foe|I will not pay for a mistake I warned you about in writing.
+mirjumla|boast|A good account can move more weight than a good cannon.
+mirjumla|gossip|Shaista Khan likes a long office; I prefer a short road.
+mirjumla|war|The boats are loaded. The clerks have been told to keep their shoes on.
+mirjumla|beaten|You have the landing. I still know what came ashore.
+mirjumla|mercy|You may keep the manifest. I will take the boat.
+mirjumla|ransom|Send the sum to my factor; he will return the receipt with corrections.
+mirjumla|emperor|Your seal will be useful if it matches the customs book.
+
+shaista|hello|Shaista Khan. The petition is missing one witness and two signatures.
+shaista|friend|You kept the gate quiet while the clerk found the old order.
+shaista|foe|Your men crossed the line before the order was read.
+shaista|boast|Burhanpur can feed an army when the carts are counted properly.
+shaista|gossip|Qilich Khan gives short orders; the soldiers seem to prefer them.
+shaista|war|The roads are watched, the storehouses sealed, and the clerks still complaining.
+shaista|beaten|The fort is yours for now. The record of its title is not.
+shaista|mercy|You have done the decent thing. I will enter it in the record.
+shaista|ransom|The account is ready. The amount is not negotiable.
+shaista|emperor|I will recognise your order when the provincial seals arrive.
+
+qilich|hello|Qilich Khan Bahadur. If you came to bargain, sit down.
+qilich|friend|You sent the wounded back before counting the horses.
+qilich|foe|There is no need to explain twice. I understood the first insult.
+qilich|boast|A gate holds because the men behind it do not leave.
+qilich|gossip|Mir Jumla keeps a ledger for the cannons. I keep the cannons ready.
+qilich|war|My men have eaten. The sentries have not slept.
+qilich|beaten|You took the wall. I will not call that a small thing.
+qilich|mercy|You have spared me. I will not waste your time with thanks.
+qilich|ransom|Count it in front of me. I do not trust a fast hand.
+qilich|emperor|I will ride for a ruler who stands where he sends his men.
+
+allahwardi|hello|Allah Wardi Khan. I can hear the market from here; it is already pricing us.
+allahwardi|friend|You settled the pay before the men began asking their wives.
+allahwardi|foe|Your promise has changed. My memory has not.
+allahwardi|boast|A province is not won until its merchants reopen the stalls.
+allahwardi|gossip|Shuja keeps a fine table. His officers would like a finer schedule.
+allahwardi|war|Rajmahal's stores are locked, but the keys are with the grain clerk.
+allahwardi|beaten|You have the road. The market will decide whether it stays open.
+allahwardi|mercy|You may call it mercy; I will call it a debt in the ledger.
+allahwardi|ransom|I can raise the sum. I cannot promise the coin will be quiet.
+allahwardi|emperor|I will serve the throne that keeps the markets open after victory.
+
+ramsingh|hello|Kunwar Ram Singh. I was told you kept your word at Amber.
+ramsingh|friend|You gave my men their share before asking for another ride.
+ramsingh|foe|The insult was plain. The answer will be plain too.
+ramsingh|boast|My father's riders do not need a second drum to find the front.
+ramsingh|gossip|Rana Raj Singh measures walls as if every stone were a witness.
+ramsingh|war|The Kachhwaha banners are ready. The family letters are not.
+ramsingh|beaten|You have beaten my line, not my house.
+ramsingh|mercy|I accept the road you have left me.
+ramsingh|ransom|My father will pay the sum. He will ask what it bought.
+ramsingh|emperor|I will ride for an emperor who does not spend the family lightly.
+
+durgadas|hello|Asakaran Rathore. I know the plough and the matchlock; both need tending.
+durgadas|friend|You let the tenants keep their oxen after the levy. They remember.
+durgadas|foe|The field can wait. The men you insulted cannot.
+durgadas|boast|A farmer with a musket still knows where the furrow turns.
+durgadas|gossip|Jaswant writes a verse about every march. I remember the water stops.
+durgadas|war|The grain is in the carts. I have checked every wheel myself.
+durgadas|beaten|You have the road. The fields on either side are not yours.
+durgadas|mercy|I will go home and repair the plough before the next rain.
+durgadas|ransom|I will pay when the harvest comes, not before the seed is in.
+durgadas|emperor|The tenants will judge you by the oxen you leave them.
+
+jhala|hello|Rawat Jhala Bhan. My men are ready; the gate is not.
+jhala|friend|You asked the scouts before choosing the ridge.
+jhala|foe|I have heard your claim. I will answer after the watch changes.
+jhala|boast|A narrow pass can hold an army longer than a wide promise.
+jhala|gossip|Ram Singh is young enough to ride all day and old enough to count the cost.
+jhala|war|The drums are quiet. Every man knows his place.
+jhala|beaten|The ridge is lost. The path behind it is still ours.
+jhala|mercy|I will take the wounded and leave the rest of the argument here.
+jhala|ransom|The sum is fair. The messenger is not.
+jhala|emperor|I will attend your court if the hill road remains open.
+
+afzal|hello|Afzal Khan. I have come to speak before anyone measures the door.
+afzal|friend|You sent the cook to feed my men. That was a larger gesture than it looked.
+afzal|foe|Do not send a boy to carry a threat meant for a general.
+afzal|boast|I have carried heavier shields than this argument.
+afzal|gossip|Shivaji watches the slopes. He knows the steep way is the short way.
+afzal|war|The camp is set beyond the stream; the horses have the higher ground.
+afzal|beaten|You had the better field. I will not pretend the field was small.
+afzal|mercy|You have let me walk out. I will walk out without borrowing a horse.
+afzal|ransom|Name the sum. I will not haggle over a man's life.
+afzal|emperor|I will meet the emperor in a room with a wide door.
+
+shahaji|hello|Shahaji Bhonsle. I have seen sons inherit trouble faster than land.
+shahaji|friend|You asked what the men needed before asking what I could promise.
+shahaji|foe|I am not a messenger between your quarrel and my household.
+shahaji|boast|A good horse and a quiet route have saved me more than titles.
+shahaji|gossip|Shivaji is building a road where the map says there is only a hill.
+shahaji|war|My household has packed what it can carry. The rest is under lock.
+shahaji|beaten|You have the field. My family will decide where it stands next.
+shahaji|mercy|I will remember the courtesy and keep the old caution.
+shahaji|ransom|I can pay for my men. Do not add my son's name to the bill.
+shahaji|emperor|The throne should settle the succession, not turn fathers into hostages.
+
+netaji|hello|Netaji Palkar. Tell me where the horses can water.
+netaji|friend|You left the remounts fresh. The riders have noticed.
+netaji|foe|My men will not carry your insult at a gallop.
+netaji|boast|A fast horse is useful; a rested one is a plan.
+netaji|gossip|Afzal Khan brings a large force. Shivaji brings roads the force cannot see.
+netaji|war|The remounts are ready, and the farrier has stopped complaining.
+netaji|beaten|You held the field. My riders still have their horses.
+netaji|mercy|I take the men and leave the banners.
+netaji|ransom|Pay the grooms too. They carried the wounded back.
+netaji|emperor|I will ride for a ruler who counts the horses and their keepers.
+
+madanna|hello|Madanna Pant. I have brought the account; the sum is less friendly than I am.
+madanna|friend|You paid the masons before the court singers.
+madanna|foe|The numbers do not change because the room has become angry.
+madanna|boast|Golconda has a treasury because someone writes down what leaves it.
+madanna|gossip|Neknam Khan trusts a seal. I trust the clerk who saw it pressed.
+madanna|war|The fort stores are counted; the river tolls are not.
+madanna|beaten|The gate is open. The ledger remains under my arm.
+madanna|mercy|You have spared me the prison. I will spare you a false total.
+madanna|ransom|I will pay in weighed coin, not in promises from a distant mint.
+madanna|emperor|I will accept your seal after the mint and the market do.
+
+neknam|hello|Neknam Khan. I have the letter and the seal; which one do you distrust?
+neknam|friend|You returned the original after taking the copy.
+neknam|foe|The word was witnessed. I have brought the witness.
+neknam|boast|A promise can be strong if the right people hear it.
+neknam|gossip|Madanna Pant counts coin twice and names the clerk once.
+neknam|war|The court has sent orders. The frontier has sent questions.
+neknam|beaten|You have won the quarrel. I will keep the record.
+neknam|mercy|I will accept it under seal, with the terms written clearly.
+neknam|ransom|The treasury will answer when the messenger returns with the receipt.
+neknam|emperor|Your claim needs a seal that survives a rainy road.
+
+dalavay|hello|Dalavay Hamparajaiah. The drill is finished; now the men need rice.
+dalavay|friend|You inspected the bridge before marching the elephants over it.
+dalavay|foe|You gave the order. I will not let the soldiers carry your blame alone.
+dalavay|boast|Mysore's footmen keep their line when the ground turns slick.
+dalavay|gossip|Kanthirava expects the road watched, not merely described.
+dalavay|war|The powder is dry. The river crossing is marked with stakes.
+dalavay|beaten|You broke the line at the bridge. The men have withdrawn in order.
+dalavay|mercy|I will take the company home with its colors and its wounded.
+dalavay|ransom|Pay the surgeons first; my men can wait for the rest.
+dalavay|emperor|I will serve a ruler who knows the difference between a muster and an army.
+
+setupati|hello|Raghunatha Setupati. The sea has a tide; the court has moods.
+setupati|friend|You kept the fishermen's boats clear of the troop landing.
+setupati|foe|My coast is not a road you can order to open.
+setupati|boast|Ramnad can feed a fleet if the storehouses are left in peace.
+setupati|gossip|Tirumala Nayak listens longer than he lets the petitioners know.
+setupati|war|The boats are drawn in. The shore watch has doubled.
+setupati|beaten|You took the landing. The sea has not changed its mind.
+setupati|mercy|You may keep the pier. My people keep their boats.
+setupati|ransom|The pearl merchants will contribute after the catch is weighed.
+setupati|emperor|I will hear the khutba after the fishing boats are allowed home.
+
+borphukan|hello|Baduli Phukan. The river is wide today and the channel has moved.
+borphukan|friend|You let the boatmen choose the crossing after the rain.
+borphukan|foe|Your map is dry. The river has not read it.
+borphukan|boast|My oarsmen know the current by its sound under the hull.
+borphukan|gossip|Jayadhwaj Singha has counted the boats and the men who mend them.
+borphukan|war|The ferry ropes are hidden. The watch fires are not.
+borphukan|beaten|You reached the bank. I chose where the boats waited.
+borphukan|mercy|I will take the wounded across first and argue later.
+borphukan|ransom|The council will decide after the flood drops.
+borphukan|emperor|Assam will answer from the river, not from a distant court.
+
+chundawat|hello|Rawat Raghunath Singh Chundawat. I came to hear the terms in person.
+chundawat|friend|You gave my riders the right of way through the pass.
+chundawat|foe|Do not hide an order inside a courtesy.
+chundawat|boast|My house knows how to hold a ridge and how to leave it.
+chundawat|gossip|Jhala Bhan waits for the watch to change before he speaks.
+chundawat|war|The banners are raised; the household stores are not for the army.
+chundawat|beaten|You have taken the ridge. The household has not changed its oath.
+chundawat|mercy|I accept the passage. I will carry no false thanks.
+chundawat|ransom|My family will pay. They will want the terms signed.
+chundawat|emperor|I will stand with a ruler who lets a house keep its own word.
+
+jaisalmer|hello|Rawal Sabal Singh Bhati. The desert makes every promise expensive.
+jaisalmer|friend|You filled the wells before sending the riders out.
+jaisalmer|foe|Your caravan has crossed my land without asking.
+jaisalmer|boast|A small water jar can command a larger army than a trumpet.
+jaisalmer|gossip|Durgadas knows the fields as well as he knows the matchlock.
+jaisalmer|war|The wells are guarded. The camels have been moved at night.
+jaisalmer|beaten|You found the water. That is not the same as holding the desert.
+jaisalmer|mercy|I will leave with my family and the keys to the wells.
+jaisalmer|ransom|The price is water, not gold. Gold cannot be drunk here.
+jaisalmer|emperor|I will recognise the throne that protects the wells and the caravans.
+
+garha|hello|Raja Hirde Shah. The forest road is not empty because your map is blank.
+garha|friend|You asked the village headman before cutting a path.
+garha|foe|You have mistaken silence for agreement.
+garha|boast|The hills can hide a road from a large army and show it to a child.
+garha|gossip|Kok Shah lets the hunters tell him where the boundary moved.
+garha|war|The forest watch is set; the grain stays with the villages.
+garha|beaten|You have passed the ridge. The people still know their own paths.
+garha|mercy|I will go back without making the forest answer for me.
+garha|ransom|The council will choose what it can spare. I will not choose for them.
+garha|emperor|I will judge you by the forest villages that remain after your march.
+
+kanhoji|hello|Kanhoji Jedhe. I know the village lanes better than the court road.
+kanhoji|friend|You heard the headmen before setting the levy.
+kanhoji|foe|My people are not a toll station for your dispute.
+kanhoji|boast|A hill fort is held by the feet that carry food uphill.
+kanhoji|gossip|Shivaji has learned that a gate has more than one side.
+kanhoji|war|The village watches are in place; the harvest is not to be touched.
+kanhoji|beaten|You have the fort road. The villages have not moved.
+kanhoji|mercy|I will take the men back before the fields are trampled.
+kanhoji|ransom|Ask the council. The coin is theirs before it is mine.
+kanhoji|emperor|I will support a throne that listens to the villages it taxes.
+
+moropant|hello|Moropant Pingle. I have the route, the provisions, and one missing cart.
+moropant|friend|You sent the stores before you sent the banners.
+moropant|foe|Your order has reached the fort. Your grain has not.
+moropant|boast|A march can be won by a cart wheel that does not break.
+moropant|gossip|Netaji keeps the horses ready; I keep the road ready for them.
+moropant|war|The provisions are counted, except for the cart that has learned to disappear.
+moropant|beaten|You crossed the pass. I will count what it cost after sunset.
+moropant|mercy|I will take the route book and leave the empty carts.
+moropant|ransom|I will pay when the accounts arrive. They are riding slower than I am.
+moropant|emperor|A throne needs a storehouse and a clerk who can find its key.
+
+shahraju|hello|Shah Raju. I came to sweep the yard; the court found me first.
+shahraju|friend|You let me finish the song before you asked for advice.
+shahraju|foe|Your voice is loud. The yard remains unswept.
+shahraju|boast|I can make a room listen without raising the broom.
+shahraju|gossip|Madanna Pant has a ledger for every purse and a song for none.
+shahraju|war|The shrine yard is quiet; the soldiers have taken the long road around it.
+shahraju|beaten|You have won the court. The dust is still here.
+shahraju|mercy|I will go home, sweep, and sing about your decision.
+shahraju|ransom|I have little coin. I can offer a clean yard and an honest song.
+shahraju|emperor|I will sing at the coronation if the sweepers get supper too.
+
+kuttiali|hello|Kutti Ali Marakkar. The shore is calm; the shoals are not.
+kuttiali|friend|You let the pilots set the course in the dark.
+kuttiali|foe|Your captain has mistaken a chart for the coast.
+kuttiali|boast|A mariner who knows the rocks can save more men than a brave speech.
+kuttiali|gossip|Ayisha reads the admiral's chart better than he reads his own hand.
+kuttiali|war|The fishing boats are inland. The armed ones are not.
+kuttiali|beaten|You have the harbor mouth. I still know the back channels.
+kuttiali|mercy|I will take my crew and leave the guns where they are.
+kuttiali|ransom|The crew's pay comes first. The rest can wait for a fair wind.
+kuttiali|emperor|I will recognise the throne that leaves the coast to its pilots.
+
+mangat|hello|Mangat Achan. I know the market price and the price after it rains.
+mangat|friend|You paid the porters before the merchants began their speeches.
+mangat|foe|Your collectors have made the bazaar quieter than it should be.
+mangat|boast|A good market can provision an army without closing its doors.
+mangat|gossip|The Zamorin can count ships; he should count the hands that unload them.
+mangat|war|The market is open, but the pepper buyers have stopped bidding.
+mangat|beaten|You have the square. The merchants have taken their scales home.
+mangat|mercy|I will leave the keys and take the market book.
+mangat|ransom|I can raise coin, but not from stalls that are shut.
+mangat|emperor|I will accept your seal if the weights remain honest.
+
+eralpad|hello|Eralpad of Calicut. The harbor council has heard your request.
+eralpad|friend|You let the pilots speak before your captain chose the anchorage.
+eralpad|foe|The council has said no. Repeating the request will not improve it.
+eralpad|boast|Calicut has survived kings who thought a harbor belonged to them.
+eralpad|gossip|Kutti Ali knows every shoal. The Governor in Goa knows every fee.
+eralpad|war|The council has closed the landing to armed boats.
+eralpad|beaten|You control the street. The council has not signed your order.
+eralpad|mercy|I will return to the council with the terms you offered.
+eralpad|ransom|The port merchants will pay only if the boats can sail again.
+eralpad|emperor|Calicut will recognise your throne through its harbor agreement.
+
+cochin|hello|Vira Kerala Varma of Cochin. We can speak after the harbor chain is raised.
+cochin|friend|You returned the pilot and kept the cargo untouched.
+cochin|foe|You have sent soldiers to negotiate where merchants should stand.
+cochin|boast|A safe harbor is built by agreements as much as by walls.
+cochin|gossip|Francisco de Melo prefers a cannon to a signed passage.
+cochin|war|The chain is raised and the small boats have gone upriver.
+cochin|beaten|You have passed the chain. You have not earned the harbor.
+cochin|mercy|I will take my household inland and leave the quay clear.
+cochin|ransom|The merchants will count the fee after the cargo is weighed.
+cochin|emperor|I will honour your title if the coast can trade without fear.
+
+admiral|hello|Dom Luis de Mendonca. My ships are ready; my captains need orders.
+admiral|friend|You returned the pilot's boat before the tide turned.
+admiral|foe|You have mistaken a harbor visit for permission to board.
+admiral|boast|A fleet is only as steady as the rope on its smallest boat.
+admiral|gossip|Agent Greenhill brings a contract to every conversation.
+admiral|war|The powder is dry and the anchor chain is doubled.
+admiral|beaten|You took the quay. The fleet is still beyond your guns.
+admiral|mercy|I will withdraw with the crew and leave no fire behind.
+admiral|ransom|I will pay for my officers, not for cargo already sold.
+admiral|emperor|I will salute the throne after the ships receive safe conduct.
+
+inquisitor|hello|Father Inacio de Brito. I ask for a quiet room and an accurate record.
+inquisitor|friend|You kept the meeting orderly and let each witness finish.
+inquisitor|foe|I will not sign a statement I did not hear.
+inquisitor|boast|A record can outlast a quarrel if the clerk keeps his hand steady.
+inquisitor|gossip|The Governor has sent a new order; the old one is still on my desk.
+inquisitor|war|The chapel is open to the wounded. The gate remains guarded.
+inquisitor|beaten|You have the town. The witnesses are still free to speak.
+inquisitor|mercy|I accept the passage and will record the terms accurately.
+inquisitor|ransom|The council will state the amount in writing.
+inquisitor|emperor|I will recognise the throne after its order protects the people here.
+timmanna|hello|Beri Timmanna. The masons have opened the gate; the merchants have not.
+timmanna|friend|You paid the stonecutters before asking for another wall.
+timmanna|foe|Your captain has taken the road and the toll with it.
+timmanna|boast|A city can be defended with a wall, a market, and a working well.
+timmanna|gossip|Agent Greenhill keeps his contracts dry, even when the harbor floods.
+timmanna|war|The outer road is closed. The inner market is still selling rice.
+timmanna|beaten|You have the gate. The guilds have not agreed to your fee.
+timmanna|mercy|I will leave the masons their tools and take the account book.
+timmanna|ransom|The merchants will pay after they weigh the remaining stock.
+timmanna|emperor|I will open the city when the new toll is written clearly.
+rohtaszam|hello|Babu Kunwar Dhir Singh. The grain road is open until the rains.
+rohtaszam|friend|You paid the cart men before asking them to hurry.
+rohtaszam|foe|Your collector came twice and brought no second receipt.
+rohtaszam|boast|My stores have grain because the tenants keep their seed.
+rohtaszam|gossip|Mahesh Thakur's grandson keeps a sharper account than his steward.
+rohtaszam|war|The river has risen; the north road carries the last carts.
+rohtaszam|beaten|You hold the road. The grain is already in the village.
+rohtaszam|mercy|I will return to the fields before the next rain.
+rohtaszam|ransom|The tenants will not pay for my pride.
+rohtaszam|emperor|The village needs a road more than another royal letter.
+
+darbhanga|hello|Raja Shubhankar. I have compared your seal with the one from last year.
+darbhanga|friend|You let the village copy the order before taking the original.
+darbhanga|foe|The land record disagrees with your map and I trust the record.
+darbhanga|boast|A boundary survives a quarrel if somebody wrote it down.
+darbhanga|gossip|Babu Abu Ray reads a market before the market sees him.
+darbhanga|war|The ledgers are locked; the tenants have moved the cattle.
+darbhanga|beaten|You have crossed the boundary. The record still marks it.
+darbhanga|mercy|I will go home and let the clerk finish his copy.
+darbhanga|ransom|The sum must be entered in the district book.
+darbhanga|emperor|I will recognise a throne whose surveyors can read.
+
+kharagpur|hello|Raja Bahroz of Kharagpur. My men are fed and waiting.
+kharagpur|friend|You came to the fort before the messenger had to ride twice.
+kharagpur|foe|Your captain searched the grain bins after I said they were empty.
+kharagpur|boast|A hungry garrison is only a wall with a short temper.
+kharagpur|gossip|Raja Shubhankar trusts his papers more than his riders.
+kharagpur|war|The wells are guarded and the gate is barred before dusk.
+kharagpur|beaten|You took the gate; the garrison still has its feet.
+kharagpur|mercy|I will carry my wounded home and leave the fort key.
+kharagpur|ransom|My officers will pay the stated sum, not the extra fee.
+kharagpur|emperor|The throne must feed the forts it asks to hold.
+
+bhushana|hello|Mukunda Ray. My father left land, debts, and one very bad map.
+bhushana|friend|You asked which villages the levy would hurt before setting it.
+bhushana|foe|The river tax was already paid. Your clerk has the wrong book.
+bhushana|boast|I can tell a flood year by how the rice seller counts.
+bhushana|gossip|Champa's father keeps people smiling when the carts are late.
+bhushana|war|The fields are under water; the raised road is still passable.
+bhushana|beaten|You have crossed the wet ground. The storehouse is higher.
+bhushana|mercy|I will return with the dry-season account.
+bhushana|ransom|The heir's silver is not the village's grain.
+bhushana|emperor|The throne must not tax a crop the river has taken.
+
+sylhet|hello|Raja Barua. I am Champa's father, not her answer.
+sylhet|friend|You spoke to Champa directly and did not ask me to translate.
+sylhet|foe|Do not trade my daughter's name for a safe crossing.
+sylhet|boast|Our boats reach the market before the road dries.
+sylhet|gossip|Mukunda Ray knows which embankment can bear a cart.
+sylhet|war|The boats are tied high; the low fields are already gone.
+sylhet|beaten|You have the landing. The river still chooses the channel.
+sylhet|mercy|I will take the family upriver before night.
+sylhet|ransom|I will pay for my own release, not for Champa's promise.
+sylhet|emperor|The emperor may command a toll; he cannot command a daughter's answer.
+
+bardhaman|hello|Babu Abu Ray. The market has opened, though the scales are slow.
+bardhaman|friend|You returned the merchant's weights after the dispute.
+bardhaman|foe|Your men took the grain and left the price blank.
+bardhaman|boast|A market can survive a bad harvest if the road stays open.
+bardhaman|gossip|Raghunath Malla listens to the potters before he orders the kiln.
+bardhaman|war|The grain is being sold in small measures to keep the queue moving.
+bardhaman|beaten|You have the market gate; the merchants have closed their boxes.
+bardhaman|mercy|I will reopen at dawn if the carts are left alone.
+bardhaman|ransom|Pay the porters too; they carried the coin here.
+bardhaman|emperor|A throne should keep the market scale honest.
+
+bishnupur|hello|Raja Raghunath Malla. The kiln is warm and the petition is cold.
+bishnupur|friend|You left the potters their clay and took only the finished tax.
+bishnupur|foe|You broke the kiln wall and called it a search.
+bishnupur|boast|My craftsmen can make a plain pot outlast a proud speech.
+bishnupur|gossip|Babu Abu Ray knows when the market is pretending to be busy.
+bishnupur|war|The kiln is closed; its workers have taken the clay home.
+bishnupur|beaten|You won the yard. The kiln can be rebuilt by its makers.
+bishnupur|mercy|I will go back and ask the potters what they want repaired.
+bishnupur|ransom|I will pay from the treasury, not from the kiln wages.
+bishnupur|emperor|Let your officers leave the artisans their tools.
+
+khurda|hello|Gajapati Mukunda Deva. My court has heard the request.
+khurda|friend|You asked for a hearing before sending soldiers to the temple road.
+khurda|foe|You can take the road. You cannot make the old families forget.
+khurda|boast|Khurda has kept its ceremonies through harder seasons.
+khurda|gossip|Raja Krishna Bhanj can put a hunting party on a ridge before dawn.
+khurda|war|The temple stores are separate from the garrison stores.
+khurda|beaten|You hold the outer court; the inner doors are still closed.
+khurda|mercy|I will leave with the household and the records.
+khurda|ransom|The council will pay only what it can record.
+khurda|emperor|Your authority must be heard at the shrine and the market.
+
+mayurbhanj|hello|Raja Krishna Bhanj. The forest track is fit for riders, not wagons.
+mayurbhanj|friend|You sent back the hunters with their bows.
+mayurbhanj|foe|My people have not agreed to your road tax.
+mayurbhanj|boast|A scout who knows the ridge is worth three loud riders.
+mayurbhanj|gossip|Mukunda Deva guards the temple road more closely than the palace.
+mayurbhanj|war|The trackers are out; the cattle are inside the palisade.
+mayurbhanj|beaten|You found the track. My scouts have already moved on.
+mayurbhanj|mercy|I will guide the wounded through the forest and leave the rest.
+mayurbhanj|ransom|The forest council will answer after the hunt returns.
+mayurbhanj|emperor|The forest will judge the emperor by what remains standing.
+
+arrah|hello|Chaudhuri Ram Narayan. The ferry is delayed, not missing.
+arrah|friend|You waited for the boatman to finish his crossing.
+arrah|foe|Your men seized the ferry rope before the fare was agreed.
+arrah|boast|A river crossing depends on the rope, not the banner.
+arrah|gossip|Kunwar Dhir Singh has counted every grain cart in his district.
+arrah|war|The ferry is tied on the far bank; the road is being watched.
+arrah|beaten|You reached the bank. The boatman chose where to land.
+arrah|mercy|I will take the ferry home after the current settles.
+arrah|ransom|The boatmen will not pay for soldiers who damaged the rope.
+arrah|emperor|The throne needs a ferry that works after the army leaves.
+
+bundela|hello|Raja Champat Rai Bundela. The fort is small; the family is not.
+bundela|friend|You left the household path open for the women and children.
+bundela|foe|Your messenger spoke of alliance and carried a list of hostages.
+bundela|boast|A Bundela rider can find a way through broken country.
+bundela|gossip|Rawal Akhairaj keeps Sirohi's old promises close.
+bundela|war|The horses are ready, and the grain is in the inner court.
+bundela|beaten|You have the gate. The house has more than one door.
+bundela|mercy|I will leave with my household and no borrowed terms.
+bundela|ransom|Do not include my cousins in the sum.
+bundela|emperor|An emperor earns loyalty by leaving families out of his bargains.
+
+nagaur|hello|Rao Rai Singh Rathore. The horse market is louder than the court.
+nagaur|friend|You paid the breeder before choosing the best mount.
+nagaur|foe|Your men rode off with a horse and called it a levy.
+nagaur|boast|A good Marwari can turn before a rider finishes his order.
+nagaur|gossip|Vithaldas Champawat buys horses only after seeing the hoof.
+nagaur|war|The best mounts are moved to the dry yards beyond the walls.
+nagaur|beaten|You took the stable. The horses are already on the road.
+nagaur|mercy|I will return for my riders, not for my pride.
+nagaur|ransom|The ransom includes the mare your captain borrowed.
+nagaur|emperor|A ruler who wants cavalry must pay the horsemen.
+
+sirohi|hello|Rao Akhairaj Deora. I have kept the pass open for one hour.
+sirohi|friend|You sent the wounded down before asking about the fort.
+sirohi|foe|Your men have blocked the pass and blamed the mountain.
+sirohi|boast|The pass is narrow, but my scouts know each turn.
+sirohi|gossip|Champat Rai travels light because he has learned the hills.
+sirohi|war|The pass watch is doubled; the mule train has gone by night.
+sirohi|beaten|You reached the ridge. The descent belongs to us.
+sirohi|mercy|I will take the wounded through the lower path.
+sirohi|ransom|I will pay when the caravans return through the pass.
+sirohi|emperor|Keep the pass safe and Sirohi will hear your name.
+
+idar|hello|Rao Punja of Idar. The stone road is rough but honest.
+idar|friend|You let the village guides choose the hill path.
+idar|foe|Your map has cut through a field that belongs to three houses.
+idar|boast|A hill fort is only as strong as its water jar.
+idar|gossip|Karan Solanki counts the wells before he counts the men.
+idar|war|The cistern is covered, and the outer track is empty.
+idar|beaten|You hold the gate. The spring is above it.
+idar|mercy|I will leave the key with the keeper, not the captain.
+idar|ransom|The council has coin, but the wells are not for sale.
+idar|emperor|The throne can keep the hills if it keeps their water.
+
+patan|hello|Rawal Karan Solanki. The market has opened on the shaded side.
+patan|friend|You let the weavers finish their orders before closing the lane.
+patan|foe|Your men took cloth and left the seller with a broken loom.
+patan|boast|Patan's cloth travels farther than the men who weave it.
+patan|gossip|Shantidas Jhaveri can hear a false weight from across the bazaar.
+patan|war|The shutters are down; the dyers have hidden their indigo.
+patan|beaten|You have the market square; the looms have stopped.
+patan|mercy|I will ask the weavers to open their doors tomorrow.
+patan|ransom|The merchants will pay after the cloth is counted.
+patan|emperor|Let the imperial seal protect the market instead of emptying it.
+
+shantidas|hello|Nagarsheth Shantidas Jhaveri. The jewel is sealed and the account is open.
+shantidas|friend|You returned the pledged stone after settling the debt.
+shantidas|foe|Your officer took the pledge and denied the receipt.
+shantidas|boast|A merchant's word is useful; a merchant's book is safer.
+shantidas|gossip|Virji Vora prices risk before he prices silk.
+shantidas|war|The jewelers have closed their boxes and sent apprentices home.
+shantidas|beaten|You have the street. The keys are with the guild.
+shantidas|mercy|I will reopen the shop when my people return.
+shantidas|ransom|I will pay in weighed silver, with a witness at the scale.
+shantidas|emperor|The emperor should keep the pledge system safer than the road.
+
+virji|hello|Virji Vora. I can buy the cargo, not the story you tell about it.
+virji|friend|You let the ship unload before demanding the tax.
+virji|foe|Your men have closed the warehouse and spoiled the indigo.
+virji|boast|A ship with a sound manifest can cross more seas than a lord.
+virji|gossip|Shantidas keeps a jewel safe by keeping the ledger safer.
+virji|war|The ships are waiting offshore while the factors count the risk.
+virji|beaten|You have the quay. The cargo belongs to its owners.
+virji|mercy|I will send the boats out with no cargo taken.
+virji|ransom|Pay the warehouse fee and I will release the manifest.
+virji|emperor|The throne can tax the port after it keeps the ships safe.
+
+baglan|hello|Raja Bairam of Baglan. I have a road and no wish to lose it.
+baglan|friend|You told me the number before you named the title.
+baglan|foe|Your promise came with a second page I was not shown.
+baglan|boast|A small fort can make a large army spend a week.
+baglan|gossip|Virji Vora would rather count cargo than captives.
+baglan|war|The garrison has moved to the upper gate and packed the grain.
+baglan|beaten|You have taken the fort. My people know the back road.
+baglan|mercy|I will leave before either side changes the terms.
+baglan|ransom|I need a day to raise the sum and a witness to count it.
+baglan|emperor|I will support the throne that keeps its second page visible.
+
+chandrapur|hello|Raja Babaji Ballal Shah. The forest road is marked with fresh leaves.
+chandrapur|friend|You asked the headman which path the carts could use.
+chandrapur|foe|Your riders crossed the rice field and trampled the seedlings.
+chandrapur|boast|My people can move a storehouse before your scouts find it.
+chandrapur|gossip|Kok Shah knows when to ask the hunters instead of the map.
+chandrapur|war|The village stores are hidden; the fort stores are ready.
+chandrapur|beaten|You have the post. The carts have gone into the trees.
+chandrapur|mercy|I will return to the fields before the next planting.
+chandrapur|ransom|The village council decides what can be spared.
+chandrapur|emperor|Keep the forest roads open without cutting through the farms.
+
+more|hello|Prataprao More. My cousin's name is on the fort; mine is on the wall.
+more|friend|You asked which gate I could hold before you asked for the key.
+more|foe|Your captain spoke of peace and counted our guns.
+more|boast|A fort can be held by a family that agrees about the watch.
+more|gossip|Netaji Palkar moves faster than the message sent after him.
+more|war|The upper store is full; the lower gate is being repaired.
+more|beaten|You have the walls. The household still has its own claim.
+more|mercy|I will leave by the gate I guarded.
+more|ransom|My cousin will pay his share. Mine is already counted.
+more|emperor|A throne should settle claims before it sends soldiers.
+
+ghorpade|hello|Baji Ghorpade of Mudhol. I have brought riders, not excuses.
+ghorpade|friend|You warned my men before the road was closed.
+ghorpade|foe|Your envoy offered terms after your guns were set.
+ghorpade|boast|My horsemen can reach the ford before the water decides.
+ghorpade|gossip|Afzal Khan carries weight; Shivaji carries the path.
+ghorpade|war|The cavalry is mounted; the farrier is still shoeing the last horse.
+ghorpade|beaten|You have broken the line. I will bring the riders home.
+ghorpade|mercy|I will ride out with my men and leave the argument behind.
+ghorpade|ransom|Pay the grooms and the riders; both carried the charge.
+ghorpade|emperor|I will ride for a throne that does not hide its orders.
+
+jadhav|hello|Pilaji Jadhav. My grandfather's name opens doors he never entered.
+jadhav|friend|You asked about the household before mentioning the old claim.
+jadhav|foe|The claim is old. Your insult is new.
+jadhav|boast|A family can keep its standing even when the land changes hands.
+jadhav|gossip|Shahaji knows how quickly a son's name becomes a bargaining chip.
+jadhav|war|The household has moved the papers; the horses are still outside.
+jadhav|beaten|You hold the town. The inheritance is not settled.
+jadhav|mercy|I will go with my family papers and nothing else.
+jadhav|ransom|I can pay for my release; my cousins are not part of it.
+jadhav|emperor|The throne should hear the inheritance claim before it assigns the land.
+
+siddi|hello|Siddi Fateh Khan. The sea wall is open only to the people I know.
+siddi|friend|You returned the captured sailors before bargaining for the harbor.
+siddi|foe|Your boats have crossed my line without a pilot.
+siddi|boast|Janjira has stone, water, and sailors who can wait.
+siddi|gossip|Dom Luis watches the harbor mouth; Ayisha watches the shoals.
+siddi|war|The sea gate is barred; the small boats are already out.
+siddi|beaten|You hold the landing. The fortress remains surrounded by water.
+siddi|mercy|I will take my crew and leave the harbor clear.
+siddi|ransom|I will pay for my men after the ships return.
+siddi|emperor|The throne may command the coast, but the pilots still command the sea.
+
+keladi|hello|Shivappa Nayaka of Keladi. The pepper road has two gates.
+keladi|friend|You let the growers sell before collecting the toll.
+keladi|foe|Your men have taken pepper without paying the porters.
+keladi|boast|A forest kingdom can close a road without raising a wall.
+keladi|gossip|Rama Varma counts every boat; I count the pepper sacks.
+keladi|war|The pepper stores are sealed and the ridge watch is doubled.
+keladi|beaten|You have the low road. The high road remains ours.
+keladi|mercy|I will take my people through the forest and leave the toll gate.
+keladi|ransom|The growers will pay only after the harvest is weighed.
+keladi|emperor|Keep the pepper road safe and Keladi will keep it open.
+
+kolathiri|hello|Rama Varma of Kolathiri. The beach council has not finished speaking.
+kolathiri|friend|You waited for the fishing boats to return before closing the port.
+kolathiri|foe|Your men have taken the nets and left the boats empty.
+kolathiri|boast|Our coast has more landing places than your map has names.
+kolathiri|gossip|Kutti Ali knows the shoals; the Eralpad knows the council.
+kolathiri|war|The fleet has moved beyond the reef and the shore watch is ready.
+kolathiri|beaten|You have the beach. The boats are beyond your reach.
+kolathiri|mercy|I will return with the council's answer when the tide turns.
+kolathiri|ransom|The merchants will decide after they count the nets.
+kolathiri|emperor|The coast will hear your title after the fishermen hear your terms.
+
+gingee|hello|Varadappa Nayaka. The hill fort has water, and the road has none.
+gingee|friend|You sent the water carts before bringing the siege engines.
+gingee|foe|Your captain cut the well rope and called it a warning.
+gingee|boast|A fort with water can outlast a king with a timetable.
+gingee|gossip|Krishna Bhanj knows how to leave a ridge before the road closes.
+gingee|war|The cistern is full; the lower gate is being reinforced.
+gingee|beaten|You have the outer wall. The fort still has water.
+gingee|mercy|I will leave with the household after the cistern is opened.
+gingee|ransom|I will pay when my people can carry water again.
+gingee|emperor|A throne must keep the wells open after the siege.
+
+tanjore|hello|Vijayaraghava Nayak. The musicians are ready; the court is not.
+tanjore|friend|You kept the performers paid even after the audience left.
+tanjore|foe|Your soldiers have turned the rehearsal hall into a storehouse.
+tanjore|boast|A good court can keep a song alive through a bad harvest.
+tanjore|gossip|Tirumala Nayak lets the dancers finish before he ends a hearing.
+tanjore|war|The grain rooms are locked and the instruments are carried inside.
+tanjore|beaten|You have the palace steps. The musicians have gone home.
+tanjore|mercy|I will leave with the instruments and the court singers.
+tanjore|ransom|Pay the musicians first; I can wait.
+tanjore|emperor|I will attend a throne that leaves room for the arts.
+
+koch|hello|Pran Narayan of Koch Bihar. The border is a river, not a line.
+koch|friend|You let the boatmen set the crossing place.
+koch|foe|Your map has put a village on the wrong side of the water.
+koch|boast|A river changes its course; a careful ruler changes the toll.
+koch|gossip|Jayadhwaj Singha has more boats than most courts have horses.
+koch|war|The ferries are held upstream and the border watch is doubled.
+koch|beaten|You crossed the river. My people have crossed it before.
+koch|mercy|I will return with the boats and the boundary book.
+koch|ransom|The villages will pay only after the water goes down.
+koch|emperor|The throne must recognise the river's seasons before its border.
+
+manipur|hello|Paikhomba. I brought no answer from Khunjaoba's house.
+manipur|friend|You asked me what I wanted before invoking my brother.
+manipur|foe|Do not use my brother's name as a command.
+manipur|boast|Our riders can cross the ridge before the valley wakes.
+manipur|gossip|Jayadhwaj Singha trusts a river more than a messenger.
+manipur|war|The hill paths are guarded and the horses are kept above the marsh.
+manipur|beaten|You have the valley road. The hills remain uncounted.
+manipur|mercy|I will return to my own house without borrowing anyone's answer.
+manipur|ransom|My household will decide the sum; I will not promise for it.
+manipur|emperor|A throne should ask the living prince, not his brother.
+
+dungarpur|hello|Rawal Girdhar Das. The palace has shade and the road has dust.
+dungarpur|friend|You brought the water skins before the banners.
+dungarpur|foe|Your men cut the orchard trees for firewood.
+dungarpur|boast|A hill household can feed its guests without emptying the store.
+dungarpur|gossip|Bhopat of Panarwa watches the slopes before he watches the court.
+dungarpur|war|The orchard gate is closed; the wells remain open to villagers.
+dungarpur|beaten|You have the palace yard. The people are already on the hill road.
+dungarpur|mercy|I will leave before the fruit is trampled.
+dungarpur|ransom|The orchard cannot pay coin before harvest.
+dungarpur|emperor|The hills will remember whether you leave the trees standing.
+
+panarwa|hello|Rana Bhopat of Panarwa. The village meeting has not reached a vote.
+panarwa|friend|You waited for the headman to finish counting hands.
+panarwa|foe|Your officer has called a meeting a decision.
+panarwa|boast|A village that can choose its watch can hold a pass.
+panarwa|gossip|Rawal Girdhar Das keeps his orchard gate closed and his wells open.
+panarwa|war|The council has sent the children uphill and left the grain below.
+panarwa|beaten|You have the path. The village has not voted.
+panarwa|mercy|I will go back and hear the council out.
+panarwa|ransom|The village will decide what it can pay.
+panarwa|emperor|A ruler's order is not a village's consent.
+
+pokaran|hello|Vithaldas Champawat. A horse needs water before it needs praise.
+pokaran|friend|You paid the breeder before asking for the animal's story.
+pokaran|foe|Your riders have taken water from the well without asking.
+pokaran|boast|A horse that knows the desert is better than one that knows a parade.
+pokaran|gossip|Rai Singh of Nagaur knows every breeder by the look of his yard.
+pokaran|war|The wells are covered; the remounts are scattered beyond the ridge.
+pokaran|beaten|You have the fort. The horses did not wait for the gate.
+pokaran|mercy|I will take the remounts and leave the dust.
+pokaran|ransom|The horses are not part of the ransom.
+pokaran|emperor|The throne must pay for water if it wants horses.
+
+khandela|hello|Raja Varsingh Dev. The fort has a view of every road but one.
+khandela|friend|You asked which road the villagers actually use.
+khandela|foe|Your patrol has shut the only well on the southern track.
+khandela|boast|The best fort is the one that does not need to close the village road.
+khandela|gossip|Rao Kalyan Singh knows when to take a dispute to the gate.
+khandela|war|The watch is posted; the market has moved inside the wall.
+khandela|beaten|You have the ridge and the view. The village has the well.
+khandela|mercy|I will leave the gate open for the water carriers.
+khandela|ransom|The fort can pay; the village cannot.
+khandela|emperor|Your officers should guard the well before they guard the title.
+
+naruka|hello|Rao Kalyan Singh Naruka. I have brought the household records.
+naruka|friend|You asked the women of the house before settling the boundary.
+naruka|foe|Your clerk used a dead man's name to take a living field.
+naruka|boast|A family record is only useful if the family can read it.
+naruka|gossip|Varsingh Dev has watched the well more closely than the road.
+naruka|war|The tenants have moved the cattle; the household keeps the papers.
+naruka|beaten|You have the estate gate; the claim is still in the book.
+naruka|mercy|I will return with the record and the witnesses.
+naruka|ransom|The house will pay after the court copies the claim.
+naruka|emperor|The throne must protect the record from its own clerk.
+
+uikey|hello|Bhimsen Uikey. The village paths are clear only when people say so.
+uikey|friend|You asked the hunters before moving the boundary stones.
+uikey|foe|Your tax man has marked forest as empty land.
+uikey|boast|My people can find water where the map shows only trees.
+uikey|gossip|Hirde Shah hears the village before he hears the fort.
+uikey|war|The forest watch is set; the people have moved their grain.
+uikey|beaten|You crossed the ridge. The paths are not yours to name.
+uikey|mercy|I will take my people home along the old trail.
+uikey|ransom|The council will decide after the grain is counted.
+uikey|emperor|A throne should ask who lives in a forest before it taxes it.
+
+tanaji|hello|Tanaji Malusare. My brother checks the rope; I check the wall.
+tanaji|friend|You gave my men the climbing hooks before the order came.
+tanaji|foe|Your captain has sent climbers without telling them the height.
+tanaji|boast|A wall is only tall until someone learns where it is weak.
+tanaji|gossip|Moropant Pingle can find a road for the supplies I need.
+tanaji|war|The rope is tested, the hooks are sharp, and the men are quiet.
+tanaji|beaten|You have the wall. My men have learned its shape.
+tanaji|mercy|I will take the wounded down before the next order.
+tanaji|ransom|Pay the climbers who carried the hooks.
+tanaji|emperor|The throne should send men up a wall only after showing them the rope.
+
+bajiprabhu|hello|Baji Prabhu Deshpande. The pass is narrow and the order must be clear.
+bajiprabhu|friend|You named the rear guard and the time to withdraw.
+bajiprabhu|foe|Your order has left the rear line with no way back.
+bajiprabhu|boast|A pass can hold an army if the men know what it protects.
+bajiprabhu|gossip|Tanaji studies the wall; Moropant studies the road behind it.
+bajiprabhu|war|The pass is held, the signal is set, and the wounded are moving.
+bajiprabhu|beaten|The pass is lost. The people behind it are already clear.
+bajiprabhu|mercy|I will leave after the last cart crosses.
+bajiprabhu|ransom|The sum can wait until the rear guard is safe.
+bajiprabhu|emperor|The throne should remember the men who hold the way out.
+
+yachama|hello|Kumara Yachama Nayudu. My house can offer riders and a claim.
+yachama|friend|You asked which one I meant before answering.
+yachama|foe|Your offer is for my men; your threat is for my family.
+yachama|boast|A loyal house can raise riders without raising its voice.
+yachama|gossip|Madanna Pant checks every account before he calls it settled.
+yachama|war|The household riders are ready; the estate papers remain sealed.
+yachama|beaten|You have the field. The family claim remains.
+yachama|mercy|I will return home with my riders and the terms.
+yachama|ransom|My men are not included in the price of my release.
+yachama|emperor|I will serve the throne that recognises the house's claim.
+
+coorg|hello|Muddu Raja of Kodagu. It rains here even when the clouds deny it.
+coorg|friend|You let the path guide decide where the carts could pass.
+coorg|foe|Your soldiers have taken honey and left the hives broken.
+coorg|boast|A steep path makes a slow army honest about its size.
+coorg|gossip|Kanthirava keeps the roads watched without asking the rain to stop.
+coorg|war|The ridge watch is awake; the valley paths are slick.
+coorg|beaten|You crossed the ridge. The forest has not crossed with you.
+coorg|mercy|I will take my people into the hills before dark.
+coorg|ransom|The honey harvest is gone; the payment must wait.
+coorg|emperor|The hills will remember if you repair what your army broke.
+
+gauncar|hello|Dom Diogo Fernandes. The village council is still counting its fields.
+gauncar|friend|You waited until the gauncars finished the land roll.
+gauncar|foe|Your officer has called the fields his before the council answered.
+gauncar|boast|A village with a written roll can outlast a governor.
+gauncar|gossip|Francisco de Melo trusts the harbor chain more than the village book.
+gauncar|war|The fields are harvested; the council keeps the key to the grain room.
+gauncar|beaten|You have the road. The village book remains with the council.
+gauncar|mercy|I will return and ask the council what it wants.
+gauncar|ransom|The village will not pay for a governor's quarrel.
+gauncar|emperor|The throne should leave the land roll in village hands.
+
+damarla|hello|Ayyappa Nayaka. The gate is open to merchants and closed to soldiers.
+damarla|friend|You asked the merchants to move the carts before marching through.
+damarla|foe|Your riders blocked the market and called it a patrol.
+damarla|boast|A busy gate pays for a wall better than a quiet one.
+damarla|gossip|Timmanna listens to the guilds before he collects the toll.
+damarla|war|The merchants have gone inside; the gate watch has doubled.
+damarla|beaten|You have taken the gate. The market is closed.
+damarla|mercy|I will reopen the gate when your soldiers leave the lane.
+damarla|ransom|The guilds will pay after business resumes.
+damarla|emperor|The throne should keep the gate safe enough for merchants to return.
+
+captain|hello|Captain Thomas Hale. The Company's ship leaves when the tide says.
+captain|friend|You let the sailors finish their watch before summoning them.
+captain|foe|Your clerk has changed the harbor fee after the ship was loaded.
+captain|boast|A ship with a good crew can outlast a better captain.
+captain|gossip|Agent Greenhill carries contracts for men who dislike the sea.
+captain|war|The crew is aboard; the harbor chain has not been lowered.
+captain|beaten|You have the landing. My ship is beyond your small guns.
+captain|mercy|I will sail with the crew and leave the cargo list behind.
+captain|ransom|The Company will pay after the captain signs the receipt.
+captain|emperor|I will salute the throne if the harbor lets the ship leave.

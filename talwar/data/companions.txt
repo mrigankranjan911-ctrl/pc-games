@@ -17,13 +17,13 @@ e_siam|Phra Chai|m|30|firangis|B|e_siam|madurai|Elephant fighter|70|talk 4|fame|
 e_aceh|Tuan Rahim|m|39|firangis|M|e_aceh|calicut|Sea raider|72|trade 4,scout 3|gold|battle|poverty|e_ava|260|He'd like to stress that it was the Portuguese he robbed. Mostly.
 rival|Uday Karan|m|25|rajputs|H|rival|jodhpur|Disinherited son|76|train 2,talk 2|honour|battle|lies|haidar|340|His uncle has his fort, his horse and his good boots. He's got the sword, and he's walking back with it.
 farid|Mulla Farid|m|55|sayyids|M|farid|delhi|Astronomer|10|learn 9,scout 4|learning|learning|cruelty|barha|180|He finds the way by the stars and falls into ditches. He's worked out the date of the next eclipse, and he's selling it.
-hakimbeg|Hakim Beg|m|30|khatris|M|hakimbeg|ahmedabad|Accountant|16|trade 8|gold|trade|poverty|qaravul|240|He smiles all the time. It isn't happiness. He's just seen your accounts.
+hakimbeg|Hakim Beg|m|30|turks|M|hakimbeg|ahmedabad|Accountant|16|trade 8|gold|trade|poverty|qaravul|240|He smiles all the time. It isn't happiness. He's just seen your accounts.
 harinath|Harinath|m|52|brahmins|H|harinath|agra|Singer and envoy|8|talk 8|peace|peace|cruelty|tulsi|160|He sang one couplet to the old Emperor and got an elephant for it. He gave the elephant away. It eats.
 ilyas|Ilyas|m|27|kayasths|M|ilyas|patna|Courier|44|scout 6,talk 2|home|honour|lies|sukhlal|130|He's run letters across Hindustan for nine years. He's never opened one. He's carried his own death warrant twice.
 itibar|Itibar Khan|m|50|sayyids|M|itibar|agra|Keeper of keys|20|talk 6,trade 3|gold|trade|lies|bijli|280|He kept the keys of a prince's house. Nobody remembers hiring him, and three people remember firing him.
 kishandas|Kishan Das|m|36|kayasths|H|kishandas|aurangabad|Newswriter|14|talk 5,learn 4,scout 2|fame|fame|lies|bhairav|150|If you've read it, he wrote it. If you haven't, that's what you're paying him for.
 lalkhan|Lal Khan|m|58|artisans|M|lalkhan|agra|Court musician|6|talk 7|fame|fame|cruelty|gulnaz|170|He taught half the court to sing. He's sitting in the bazaar now, because the other half's gone to war.
-mubarak|Mubarak Ali|m|47|khatris|M|mubarak|rajmahal|Quartermaster|24|trade 6,heal 1|home|peace|poverty|ganga|190|He can feed two hundred men on nothing, and has. He'd rather not say what the nothing was.
+mubarak|Mubarak Ali|m|47|sayyids|M|mubarak|rajmahal|Quartermaster|24|trade 6,heal 1|home|peace|poverty|ganga|190|He can feed two hundred men on nothing, and has. He'd rather not say what the nothing was.
 bakhtawar|Bakhtawar|m|38|sayyids|M|bakhtawar|bijapur|Fixer|26|talk 8|gold|fame|poverty|e_persia|300|Arrangements are made. You've never been sure what, but things are always very well arranged.
 clerk|Govind|m|23|kayasths|H|clerk|burhanpur|Runaway clerk|12|trade 4,learn 5|justice|justice|cruelty|itibar|80|He made a copy of a ledger that he shouldn't have seen. He's been walking quickly ever since.
 saint|Haridas Baba|m|66|outside|H|saint|srirangapatna|Wandering saint|2|heal 5,talk 6|peace|peace|cruelty|tewabech|40|He eats more than you'd think. He says dreadful things in a gentle voice, and the men sleep better for it.
@@ -41,7 +41,7 @@ gulnaz|Gulnaz Bakhtiari|f|21|turks|M|gulnaz|bijapur|Hunter|74|scout 6|fame|battl
 zheng_lan|Zheng Lan|f|24|firangis|B|zheng_lan|madras|Sea captain|82|train 4,trade 3|battle|battle|lies|e_china|420|She had nine junks off Xiamen, until there was an argument about whose they were. She's looking for a coast and an open mind.
 tewabech|Tewabech|f|23|firangis|X|tewabech|surat|Envoy|40|talk 7,trade 3|honour|honour|lies|saint|260|A noblewoman of the Ethiopian highlands. The King of Kings sent her with a letter and two zebras. She's still got the letter.
 cornelia|Cornelia van Dijk|f|27|firangis|X|cornelia|cuttack|Bookkeeper|16|trade 9|gold|trade|poverty|juliana|300|A Dutch merchant's widow. She found nine mistakes in the captain's books, and told the crew.
-khurshid|Khurshid Mir|f|21|khatris|M|khurshid|srinagar|Shawl merchant|18|trade 7,talk 3|gold|trade|poverty|ponni|220|She's built the business up threefold, and it's called Mir and Sons.
+khurshid|Khurshid Mir|f|21|sayyids|M|khurshid|srinagar|Shawl merchant|18|trade 7,talk 3|gold|trade|poverty|ponni|220|She's built the business up threefold, and it's called Mir and Sons.
 samudra|Samudra|f|23|artisans|B|samudra|madurai|Cinnamon smuggler|52|trade 5,scout 4|gold|trade|poverty|ponni|160|She worked out what cinnamon sells for in Amsterdam, and she hasn't been the same since.
 ponni|Ponni|f|21|outside|H|ponni|madurai|Pearl-diver|48|scout 4,trade 2|gold|trade|cruelty|samudra|120|She can hold her breath for as long as it takes a merchant to lose his nerve.
 tulsi|Tulsi Dai|f|23|outside|H|tulsi|patna|Boatwoman|50|scout 6,heal 1|justice|justice|cruelty|harinath|100|She's rowed the living one way and the dead the other, and she charges the same.

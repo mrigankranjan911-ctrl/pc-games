@@ -121,6 +121,9 @@ static func load_data() -> void:
 	data.street_lands = {}      # land: {who: [lines]}
 	for l in Story._lines("street_lands"):
 		data.street_lands.get_or_add(l[0], {}).get_or_add(l[1], []).append(l[2])
+	data.clothes = {}      # garb: {who: [lines]}
+	for l in Story._lines("clothes"):
+		data.clothes.get_or_add(l[0], {}).get_or_add(l[1], []).append(l[2])
 	data.siege_says = _by_kind("siege_says")
 	data.promises = table("promises", ["id", "kind", "args", "days", "text", "after", "like", "does"])
 	data.people = table("people", ["id", "traits", "past", "want", "fear", "secret", "family", "ends", "wed"])
@@ -739,6 +742,8 @@ func speed() -> float:
 	var land := land_at(s.pos)
 	if land in ["hills", "forest", "mountain"]:
 		v *= 0.95 if good("forest") else (0.7 if bitter("forest") else 0.82)
+	if land in ["hills", "delta"]:
+		v *= 1.12 if good("hills") else (0.88 if bitter("hills") else 1.0)
 	return v
 
 
@@ -1702,6 +1707,25 @@ func in_armour() -> bool:
 	return s.get("garb", "court") == "war"
 
 
+## What people notice about your clothes: legend, foreign, royal, poor, war or court.
+func dressed() -> String:
+	var on := garb("war" if in_armour() else "court")
+	var ranks: Array = []
+	for slot in on:
+		var d := Gear.find(slot, on[slot]) if on[slot] != "" and Gear.TABLES.has({side = "weapon", jewel2 = "jewel"}.get(slot, slot)) else {}
+		if d.has("legend"):
+			return "legend"
+		if slot in ["coat", "hat"] and not d.is_empty():
+			ranks.append(d)
+	if ranks.any(func(d): return "firangi" in d.from and not "*" in d.from) and here_style() != "firangi":
+		return "foreign"
+	if ranks.any(func(d): return int(d.get("rank", 0)) >= 3 or int(d.price) >= 900):
+		return "royal"
+	if ranks.any(func(d): return int(d.get("rank", 0)) <= -1):
+		return "poor"
+	return "war" if in_armour() else "court"
+
+
 func garb(name_: String) -> Dictionary:
 	return court() if name_ == "court" else gear()
 
@@ -2090,6 +2114,9 @@ func _catch_up() -> void:
 		for c in s.cities:
 			if not s.cities[c].mult.has(g):
 				s.cities[c].mult[g] = base_mult(data.cities[c], g)
+	for id in data.samaj:
+		if not s.samaj.has(id):
+			s.samaj[id] = int(data.samaj[id].start)
 	for id in data.kin:
 		if not s.kin.has(id):
 			s.kin[id] = {love = 0, met = false, state = "", visit = -99.0, secret = false}

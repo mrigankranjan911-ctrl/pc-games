@@ -309,8 +309,8 @@
 @ madurai 1 | go alagar | The robber caste
 : "I need granite from Alagar, and the Kallars won't let the carts through unless they're paid for guarding them. I asked whom they guard them against. They said, 'Us.' I'm seventy-four. I haven't got time for this. Fix it."
 ~ Kallar Virappa receives you under a tree, with a curved stick across his knees. He's quite open about it. His people were kings of this forest before there were kings. If they're thieves, whose fault is that, and since when?
-> Hire them as the king's own guard | By custom nothing guarded by a Kallar is ever stolen. The carts come through with flowers on them. The king's ministers count the spoons, and there are two more than before. | money -60, lord tirumala 18, samaj forest 12, deed justice 2, garrison madurai 25
-> Force the road | The carts come through. A week later the king wakes up, and his bed's in the garden. | lord tirumala 8, samaj forest -10, renown 6
+> Hire them as the king's own guard | By custom nothing guarded by a Kallar is ever stolen. The carts come through with flowers on them. The king's ministers count the spoons, and there are two more than before. | money -60, lord tirumala 18, samaj nayaks 12, deed justice 2, garrison madurai 25
+> Force the road | The carts come through. A week later the king wakes up, and his bed's in the garden. | lord tirumala 8, samaj nayaks -10, renown 6
 
 @ madurai 2 | go korkai | Under the sea
 : "The pearl season's short. I get a day's catch, the temple gets a day, the Dutch are asking for a week, and the Setupati says the sea's his. I need pearls for the goddess's wedding. She's getting married again. She does it every year."
@@ -422,7 +422,7 @@
 @ ahom 3 | go charaideo | Under the hill
 : "We bury our kings in hills, with their boats and their cooks. The cooks are alive when they go in. They've always gone gladly. I'm told that they've always gone gladly. My own cook made me an excellent fish last night, and I couldn't eat it. Go to Charaideo, and ask the hill people how it's really done."
 ~ The old keeper shows you a door that's lower than your knee. He says that they don't go gladly. He says that he's had to tell four kings that they do. He's eighty-one, and he's been waiting for one of them to ask.
-> Take the keeper to the king | He tells it all, in a small dry voice, to the whole hall. It's written in the book that day that no living person shall go under the hill again. The cook drops a whole pot. | lord jayadhwaj 24, deed justice 5, renown 16, samaj forest 4
+> Take the keeper to the king | He tells it all, in a small dry voice, to the whole hall. It's written in the book that day that no living person shall go under the hill again. The cook drops a whole pot. | lord jayadhwaj 24, deed justice 5, renown 16, samaj hills 4
 > Bring the king a kinder story | He listens. He eats his fish. "Thank you," he says. "You're a kind person. I'd hoped you'd be another sort." | lord jayadhwaj 4, deed lies 3
 
 @ ahom 4 | go garhgaon | Three nobles and a pillow

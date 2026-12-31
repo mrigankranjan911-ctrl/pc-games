@@ -39,7 +39,7 @@
 
 @ durgavati weapon deogarh
 ~ "The Gonds have the Rani's spear. Durgavati, who fought Akbar's general in the pass. They'll tell you about her for a week, if you've got a week."
-: It's standing in the ground outside a hut, with fresh flowers round it. A very old woman looks you over. "She was better looking than you," she says, "and she had two arrows in her."
+: It's standing in the ground outside a hut, with fresh flowers round it. A very old woman looks you over. "She was better looking than you," she says, "and she had an arrow in her."
 > "Tell me about her. I've got a week." (needs the forest people's goodwill at 70) | samaj forest 70 | samaj forest 5, deed learning 4, renown 30 | On the seventh evening, the old woman pulls the spear out of the ground as if it were a carrot. "You didn't interrupt," she says. "The last one kept telling me about his horse."
 > "Is there anything that she'd have wanted done?" | fight hindustani 16 1.6 The slavers in the pass | samaj forest 20, deed justice 6, renown 40 | You come back with eleven of their children walking in front of you. Nobody says anything. The old woman takes the flowers off the spear, one at a time, and gives it to you.
 
@@ -73,7 +73,7 @@
 > "And if I were?" (you have to be Emperor) | crown | renown 60 | You hold it up to the window, and there's a mountain in it, and light coming down the side. The treasurer says that every man who's owned it has died. You tell him that it's the same with shoes.
 
 @ timurruby jewel agra
-~ "The great red stone in the fort at Agra has six emperors' names on it. It goes with the city. Whoever has the keys has the stone."
+~ "The great red stone in the fort at Agra has emperors' names cut into it. It goes with the city. Whoever has the keys has the stone."
 : The keeper of the jewel house has a small file and a very steady hand. "It goes with the keys," he says. "It always has. I only do the lettering."
 > Give him your name, and how it's spelled (you have to hold Agra) | hold agra | renown 50 | It takes him nine days. He's left room underneath, you notice. "One always does," he says.
 

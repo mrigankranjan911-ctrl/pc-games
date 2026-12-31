@@ -1083,6 +1083,9 @@ func _greeting(id: String) -> String:
 		pick = "war"
 	elif st.get("heard", false):
 		pick = "friend" if st.rel >= 40 and int(w.s.day) % 2 == 0 else ["boast", "gossip"][int(w.s.day / 4.0) % 2]
+	var seen: Array = World.data.clothes.get("court" if w.dressed() == "war" else w.dressed(), {}).get("lord", [])
+	if st.get("heard", false) and pick in ["boast", "gossip"] and int(w.s.day) % 5 == 0 and not seen.is_empty():
+		return seen[absi(hash(id) + int(w.s.day)) % seen.size()]
 	st.heard = true
 	return w.voice(id, pick)
 

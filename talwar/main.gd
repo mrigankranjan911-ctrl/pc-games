@@ -55,8 +55,8 @@ Camp (the button at the top) puts up your tents. Everybody who rides with you is
 Companions, lovers and lords all remember what you do. Every one of them can say no.
 
 People have heard about your past too. How your vow stands is under You, Your past."
-const FOLK := {H = ["brahmins", "rajputs", "kayasths", "khatris", "jats", "herders", "artisans", "weavers", "outside", "forest", "banjaras", "marathas"],
-	M = ["sayyids", "afghans", "turks", "weavers", "artisans", "banjaras", "jats"], S = ["khatris", "jats", "artisans", "outside"], J = ["khatris"], X = ["firangis"]}
+const FOLK := {H = ["brahmins", "rajputs", "kayasths", "khatris", "jats", "herders", "artisans", "weavers", "outside", "forest", "banjaras", "marathas", "nayaks", "hills"],
+	M = ["sayyids", "afghans", "turks", "weavers", "artisans", "banjaras", "jats", "rajputs"], S = ["khatris", "jats", "artisans", "outside"], J = ["khatris"], X = ["firangis"]}
 const MEN := ["player_m1", "player_m2", "player_m3", "player_m4", "player_m5", "player_m6", "player_m7", "player_m8"]
 ## The head on the battlefield that goes with each portrait
 const HEADS := {player_m1 = "m3", player_m2 = "m1", player_m3 = "m3", player_m4 = "m8", player_m5 = "m1", player_m6 = "m7", player_m7 = "m3", player_m8 = "m5",
@@ -66,7 +66,7 @@ const FACES := ["noor_l", "taja", "shin_saw", "zoon", "phoolmati", "vaidehi", "n
 const PAINTED := {north = ["Hindustan", "m1", "f1", [3, 5]], punjab = ["Punjab", "m11", "f1", [1, 4, 5, 6]], afghan = ["Afghan", "m3", "f3", [1, 3, 4, 5]], turk = ["Turan and Iran", "m9", "f3", [2, 3, 4, 5, 6]],
 	bengal = ["Bengal", "m10", "f4", [1, 2, 3, 5, 6]], forest = ["Forest", "m7", "f2", [1, 2, 3, 4, 6]], deccan = ["Deccan", "m10", "f4", [2, 4, 5, 6]], south = ["South", "m7", "f2", [1, 3, 5, 6]],
 	habshi = ["Habshi", "m5", "f2", [1, 2, 3, 4, 5, 6]], firangi = ["Firangi", "m6", "f3", [1, 2, 3, 4, 5, 6]], old = ["Others", "m1", "f1", []]}
-const PEOPLES := {jats = "punjab", khatris = "punjab", afghans = "afghan", turks = "turk", sayyids = "turk", marathas = "deccan", forest = "forest", firangis = "firangi", outside = "deccan", weavers = "bengal"}
+const PEOPLES := {jats = "punjab", khatris = "punjab", afghans = "afghan", turks = "turk", sayyids = "turk", marathas = "deccan", forest = "forest", nayaks = "south", hills = "forest", firangis = "firangi", outside = "deccan", weavers = "bengal"}
 
 
 static func paintings(folk: String, sex: String) -> Array:

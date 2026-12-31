@@ -46,7 +46,7 @@ firdaus|Firdaus|shamshir|43 43 42 20|0.95|0.86|0.14|4800|legend, awe 2, charm 3,
 goarapier|The Viceroy's rapier|rapier|23 23 24 50|1.14|0.82|0.38|3900|legend, charm 2, awe 1, court|firangi|It came out with Albuquerque and has outlived eleven owners. All of them were excellent swordsmen.
 sukaphaa|Sukaphaa's hengdang|hengdang|46 46 58 36|1.16|1.04|0.22|4600|legend, two, awe 4, look wootz|eastern|The Ahoms walked over the mountains behind this sword four hundred years ago. They say that it still knows the way back.
 prithvibow|Prithviraj's bow|steelbow|56 56 56 56|0.6|0.92|0.36|4400|legend, bow, arrows 30, awe 3|rajput|He hit a man he couldn't see, by the sound of his voice. Speak softly near it.
-durgavati|The Rani's sang|sang|32 32 42 52|1.40|1.02|0.50|4100|legend, pole, long, awe 4|forest|Rani Durgavati of Garha held a pass with it, on an elephant, with two arrows in her.
+durgavati|The Rani's sang|sang|32 32 42 52|1.40|1.02|0.50|4100|legend, pole, long, awe 4|forest|Rani Durgavati of Garha held a pass with it, on an elephant, with an arrow in her.
 vajra|Vajra|mace|38 38 50 20|0.74|0.98|0.88|3800|legend, blunt, breaks 2.4, awe 3|southern eastern|The wrestlers of Puri use it for exercise. It takes two of them to put it away.
 @shield id|name|model|health|arc|weight|price|traits|made in|text
 small|Buckler|small|70|1.0|0.02|30||*|A steel plate the size of a plate.
@@ -144,7 +144,7 @@ nath|Pearl nath|nath|130|charm 2|deccani hindustani rajput southern|A nose ring 
 spinel|Badakhshan spinel|pendant|1100|charm 3, awe 1|afghan turk|Red as a pomegranate seed and as big as a date. Everybody will call it a ruby. Let them.
 tansenring|Tansen's ring|lampring|3200|legend, charm 5|hindustani turk|He sang the lamps alight, and Akbar took this off his own hand. Hum near it and it hums back.
 nurpearls|Nur Jahan's pearls|mala|4400|legend, charm 6|turk hindustani|She ran an empire from behind a curtain with these round her neck. They're still warm.
-timurruby|The Timur ruby|pendant|6500|legend, charm 4, awe 4|turk|Six emperors have had their names cut into it. There's room for one more, if you write small.
+timurruby|The Timur ruby|pendant|6500|legend, charm 4, awe 4|turk|Emperors have their names cut into it. There's room for one more, if you write small.
 kohinoor|Koh-i-Noor|diamond|9000|legend, charm 8, awe 3|turk|The Mountain of Light. They say that it's bad luck for any man who wears it. They say it quietly, and from further back each time.
 @horse id|name|health|top|turn|price|colour|traits|made in|text
 tattu|Tattu pony|90|7.0|1.0|70|8a6a48||*|Small, sturdy and full of opinions.

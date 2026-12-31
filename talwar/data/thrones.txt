@@ -88,7 +88,7 @@
 ! He's a wrestler, and you've come into his bedroom. It takes eleven men. He gets up twice. When they've got him down at last he's grinning. "Better," he says. "The last lot only sent four."
 ~ You climb the seven steps at Dasara with the whole island shouting. There's a goddess on every step, and you put a flower at each of them. A curse was put on this family by a queen who jumped in the river: no king of Mysore shall have a son. They tell you that when you've sat down.
 
-@ madurai | The Sceptre of Madurai | Nayak | Nayaki | monument | crowning | city madurai, renown 300, samaj artisans 60, money 3000, deed honour 8 | standing 0.4, low 0.2, income 0.93
+@ madurai | The Sceptre of Madurai | Nayak | Nayaki | monument | crowning | city madurai, renown 300, samaj nayaks 60, money 3000, deed honour 8 | standing 0.4, low 0.2, income 0.93
 : You walk under pillars that you couldn't get your arms round, down a hall you could sail a ship through. At the far end there's a very old, very large man on a great many cushions. He's telling off a sculptor about an elephant's knee.
 = The kingdom belongs to the goddess, and she lends the king her sceptre. You've got to go in and give it back each night. It keeps the builders in work, and the treasury empty.
 ^ "I've built for thirty-six years so that I shouldn't have to think about this," says Tirumala. "Help me up." He leans on you all the way to the temple. It takes an hour. He gives the sceptre back to the goddess, and he stands there with his hands empty. Then the priest turns round, and he holds it out to you.
@@ -116,7 +116,7 @@
 ! You go in at four, when they're all asleep with their wigs on the table. Captain Hale's holding the door. "I'd have done it for half," he says.
 ~ There's no crown, so they swear you in on a Bible, a ledger and a coconut, to be on the safe side. The gun's fired. It goes off the second time. Then the weavers come in at the gate, four hundred of them, each with a length of cloth, and lay it down till you can't see the floor.
 
-@ ahom | The Lion Seat of the Ahoms | Swargadeo | Swargadeo | b_ahom | title | city garhgaon, renown 280, samaj forest 60, lords 2, deed peace 8, money 1200 | garrison 0.30, low 0.25, traders -0.4
+@ ahom | The Lion Seat of the Ahoms | Swargadeo | Swargadeo | b_ahom | title | city garhgaon, renown 280, samaj hills 60, lords 2, deed peace 8, money 1200 | garrison 0.30, low 0.25, traders -0.4
 : The hall's all timber, as long as a street, and it's on stilts. There's no iron in it. The king sits high up and says very little. A clerk writes down what he says, and then he writes down what you say, and your cough as well.
 = Every man works one year in four for the king, and he's got his field in return. There's no tax, no money and no beggars. The merchants can't make head or tail of it.
 ^ "Three nobles choose a king here," says Jayadhwaj. "I've asked them. The first one said yes. The second one said yes. The third one said, 'Does this one snore?'" He nods to the clerk. The clerk turns to a new page, and writes one line, and everyone in the room bows to the book before they bow to you.

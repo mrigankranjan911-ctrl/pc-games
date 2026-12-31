@@ -80,6 +80,13 @@ static func win(w: World, id: String, way: Dictionary) -> void:
 	w.tell("%s is yours. It's in your bag." % World.cap(item(id).name), true)
 
 
+## Nyx's painting of where it's kept.
+static func view(id: String) -> Control:
+	var f := Kit.panel(Kit.box("card", 24, Vector4(9, 9, 9, 9)))
+	f.add_child(Kit.picture("legends/%s.jpg" % id, Vector2(450, 300)))
+	return f
+
+
 # --- Pages --------------------------------------------------------------------
 
 ## A drink for the storyteller.
@@ -108,7 +115,7 @@ static func visit(c: Campaign, id: String) -> void:
 	var l: Dictionary = all[id]
 	var d := item(id)
 	var st := state(w, id)
-	var box := c._page(d.name, Icons.of(l.slot, id, 230, w.s.me.sex), l.scene)
+	var box := c._page(d.name, view(id), l.scene)
 	c._note(box, c._facts(l.slot, id) + ". " + d.text, Kit.GOLD)
 	var wait := ceili(st.rest - w.s.day)
 	if wait > 0:
@@ -137,7 +144,7 @@ static func _try(c: Campaign, id: String, way: Dictionary, chance: int) -> void:
 		w.effects(way.undoes)
 		c.app.sound("bad")
 		c._digest_quiet()
-		c._tell(item(id).name, Icons.of(all[id].slot, id, 230, w.s.me.sex), way.fail, visit.bind(c, id))
+		c._tell(item(id).name, view(id), way.fail, visit.bind(c, id))
 		return
 	won(c, id, way)
 
@@ -146,7 +153,7 @@ static func won(c: Campaign, id: String, way: Dictionary, first := "") -> void:
 	win(c.w, id, way)
 	c.app.sound("fanfare")
 	c._digest_quiet()
-	var box := c._page(item(id).name, Icons.of(all[id].slot, id, 230, c.w.s.me.sex), first + way.after)
+	var box := c._page(item(id).name, view(id), first + way.after)
 	c._note(box, "It's in your bag.", Kit.GOLD)
 	c._act(box, "Put it on", c._bag)
 	c._act(box, "Go on", c._city_home.bind(all[id].city))

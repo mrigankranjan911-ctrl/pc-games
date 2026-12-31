@@ -365,8 +365,8 @@
 
 @ k_ahom1 in:ahom
 : They're building a road, and it goes dead straight, through a swamp, on a bank as high as your head. Every man here owes the king one year in four. They're singing. They've got two months to go.
-> Work a day with them | You get blisters and a gourd of rice beer. A clerk writes down your name and "one day", and you find out that it counts. | morale 4, samaj forest 5, realm ahom 4
-> Ask what happens if you say no | They think about it. No one's ever asked. It puts everyone off the song. | deed learning 1, samaj forest -2
+> Work a day with them | You get blisters and a gourd of rice beer. A clerk writes down your name and "one day", and you find out that it counts. | morale 4, samaj hills 5, realm ahom 4
+> Ask what happens if you say no | They think about it. No one's ever asked. It puts everyone off the song. | deed learning 1, samaj hills -2
 
 @ k_ahom2 in:ahom
 : A rhinoceros is standing in the only dry bit of the road. A boatman tells you not to worry, it can't see very well. "It can't see trees either," he says. "It just goes through them."
