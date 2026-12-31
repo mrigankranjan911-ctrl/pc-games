@@ -1593,3 +1593,149 @@
 > [honest] We can go together if you want. | Come to the first ridge, then wait while I speak to him. I want to arrive on my own feet. | love 6
 > [kind] I can write to him first. | No. I want to hear his voice before I answer what he thinks I should do. | love 5
 > [leave] We can stop if home is calling. | It is calling. I am not ready to leave you; I am ready to go see it. | love 4
+
+@ sundari stranger
+: My uncle keeps the public book. I keep the real one. If you want the tax figures, do not ask which uncle.
+> [honest] Why keep two? | The public book is for the collector. The real one is for knowing what the village can actually pay. | like 5
+> [tease] Which one is neater? | The false one. People care about neat ink when the numbers are wrong. | like 4
+> [coin] Sell me the real account. | It is not for sale. It tells me who will be hungry if the tax is raised. | like 2
+
+@ sundari court1
+: A headman has brought six sacks of rice and claims they are all the village harvest. I know there were nine.
+> [learned] Where did the other three go? | Two were promised to the landlord. One is in the store room behind the shrine. | like 6
+> [kind] Shall I ask him? | Ask him where the rice is. Let him decide whether to lie twice. | like 5
+> [hard] Take the sacks now. | Then the village pays for his story. We need the account, not a theft. | like 3
+
+@ sundari court2 needs love 20
+: My uncle lost the real book for one morning. He spent the whole morning asking whether the village was poorer or the ink was missing.
+> [tease] Which was it? | The ink. The village remained as poor as yesterday. | love 4
+> [honest] Did you find the book? | In his prayer room. He had put it there to keep it safe from himself. | love 5
+> [kind] You helped him? | I did. He has not thanked me yet, but he is using the correct figures. | love 6
+
+@ sundari family
+: My uncle wants a match that protects his account. I want a husband who understands the book belongs to people whose names are in it.
+> [honest] The village gets to see the figures. | Then show them at the well, where they can ask questions without a clerk present. | like 6
+> [coin] I will keep the book safe. | I need it read, not locked away. A secret account protects the wrong person. | like 4
+> [kind] What would make this fair? | Let every family know the share they owe and the date it is due. | like 5
+
+@ sundari secret needs love 40
+: I know which villages are lying about the rice. Some hide grain because the landlord takes too much; some hide it because they can.
+> [honest] How do you tell? | I compare the fields, the cart loads and what the women say at the well. | like 7, learn secret
+> [kind] You do not punish them all alike. | No. Hunger and greed do not leave the same mark in the book. | like 6, learn secret
+> [hard] They should all pay what is due. | They should. First we need to know what is due and who took the rest. | like 2
+
+@ sundari answer needs love 55
+: I will marry you if I can keep the true accounts and tell you when your own village is hiding grain.
+> [honest] Yes. Tell me even when it is mine. | Then yes. I want a household where the account matters more than a ruler's pride. | love 7
+> [kind] Let us wait through the next harvest. | I will. I want to see whether you can hear a bad number without blaming the messenger. | love 5
+> [hard] Keep the numbers from me. | Then no. I will not become a wife who hides the truth to protect your name. | love -5
+
+@ sundari married needs love 60
+: The accounts are closed for tonight. I have put away the ink and brought two cups of warm milk.
+> [tease] Does the milk balance? | It is exactly enough for two. No one has to write it down. | love 4
+> [kind] I'll carry the cups. | Careful. The cup on the left is for you; I have already counted. | love 5
+> [honest] Let the book rest. | It can. I like a person who remembers that a life is not a ledger. | love 7
+
+@ sundari lover needs love 60
+: My uncle says I have embarrassed him by keeping the real book. I want to tell him I will not destroy it to make him comfortable.
+> [honest] I'll stand there while you explain. | Stand beside me. Let him speak first, then let me answer without interruption. | love 6
+> [kind] I can take the book away. | No. The book stays with me. I need your company, not a rescue. | love 5
+> [leave] We can stop if it risks you. | I know. Tonight I want to stay and decide what to say in the morning. | love 4
+
+
+@ hemlata stranger
+: You owe the grain merchant twelve rupees, the stable four, and me nothing. I am checking whether you know the difference.
+> [honest] I know the first two. | Good. I have written them down in case your memory becomes expensive. | like 5
+> [tease] What do I owe you? | A clean table and a chair that does not wobble. The rest is negotiable. | like 4
+> [coin] I will pay you for the account. | You may pay my firm. I am not a loose page in your ledger. | like 3
+
+@ hemlata court1
+: My uncles want the firm name on the new shop. They have not agreed who will sign the lease or pay the rent.
+> [learned] Show me the accounts. | I have. The rent is clear; the signatures are the problem. | like 6
+> [kind] I'll speak to them. | Speak to the landlord. My uncles can disagree after the lease is safe. | like 5
+> [hard] Put your name on it. | I will, if the partners agree. I do not want to win a room and lose the firm. | like 3
+
+@ hemlata court2 needs love 20
+: The clerk tried to charge a widow twice for one cart. I made him read both entries beside each other.
+> [honest] Did he correct it? | Yes. He blamed his handwriting. The figures were legible enough for his own fee. | love 5
+> [kind] You protected her money. | She protected it. I only gave the clerk no place to hide the duplicate. | love 6
+> [tease] Did the ink confess? | It did. The clerk took longer. | love 4
+
+@ hemlata family
+: My uncles want a marriage that keeps the firm under their control. I want my name over a shop that I helped build.
+> [honest] Your name belongs there. | Then put it on the lease, not just the sign. A name without authority is decoration. | like 6
+> [coin] I can invest in the shop. | We need an investor who accepts the books and the partnership terms. | like 4
+> [kind] What do you want from a match? | A household where I can return from work and still be asked how the day went. | like 5
+
+@ hemlata secret needs love 40
+: I know what you owe, what you forgot to ask, and what you could have saved. I do not tell your court unless you make me.
+> [honest] Tell me now. | The cart fee was doubled. You could have saved four rupees by asking for the receipt. | like 6, learn secret
+> [kind] Keep my accounts private. | I do. I also keep yours honest. They are different services. | like 7, learn secret
+> [boast] I never need advice. | Then you will pay for it later. I prefer the receipt. | like 2
+
+@ hemlata answer needs love 55
+: I will marry you if my business stays mine and your officers do not treat a wife's ledger as household property.
+> [honest] Yes. Your business stays yours. | Then yes. I will marry you, with the firm, the shop, and my name intact. | love 7
+> [kind] Wait until the lease is settled. | I will. That is the first question I want answered. | love 5
+> [hard] Marriage joins property. | Then no. A marriage can join lives without taking the keys to my firm. | love -5
+
+@ hemlata married needs love 60
+: The shop ledger is balanced. I have left the final column blank because it is for tomorrow's sales.
+> [tease] No estimate for tomorrow? | I am a merchant, not a fortune teller. I have a respectable reputation to maintain. | love 4
+> [kind] I'll close the shop with you. | Good. We can walk home together and leave the numbers where they are. | love 6
+> [honest] You should have a night off. | I do. I am off duty and still thinking about the shop. That counts. | love 7
+
+@ hemlata lover needs love 60
+: My uncles say the shop is no longer mine if I live here. I want to answer them without losing the firm or asking you to fight.
+> [honest] Tell them the partnership stays. | I will. Stay nearby, but let me speak to the men who signed the papers. | love 6
+> [kind] I'll buy out their shares. | Do not purchase my family's quarrel. I want a fair agreement, not a new owner. | love 5
+> [leave] We can stop if the firm is at risk. | I know. Today I am staying and asking for the lease in my name. | love 4
+
+
+@ sumati stranger
+: This stone has a flaw inside. The trader says it is worthless. He has not looked through the cloudy edge.
+> [learned] Can you see the cut? | Yes. A small slice here keeps the colour and loses the crack. | like 5
+> [coin] I'll buy it as it is. | Then you buy uncertainty. I would rather price what I can see. | like 3
+> [tease] Is the stone more honest than the trader? | The stone has never claimed to be anything. | like 4
+
+@ sumati court1
+: A caravan has arrived with uncut stones and no scale. The merchant wants a price before the dust settles.
+> [honest] Ask for the scale. | I have. He says the cart is too far away. I said the scale is nearer than the money. | like 6
+> [kind] Let him rest first. | He may rest. The price waits until the scale arrives. | like 5
+> [hard] Take the best stone as payment. | No. That turns a disagreement into theft. We need a weight, not a prize. | like 2
+
+@ sumati court2 needs love 20
+: The jeweller asked my uncle to value a stone. My uncle asked me. I told him it was the first sensible thing he had done all week.
+> [tease] Did he object? | Only to the length of the week. He says Tuesday should not count. | love 4
+> [honest] You know your worth. | I know my work. The stone was worth less than the story around it. | love 5
+> [kind] What did it sell for? | Enough to pay the cutter and leave the buyer a fair margin. | love 6
+
+@ sumati family
+: My uncle wants a marriage that makes the family richer. I want one stone and one person nobody can price for me.
+> [honest] You cannot be priced. | Say that to my uncle. He will ask what it means for the account. | like 6
+> [coin] I'll give your uncle a larger dowry. | Then he will think he bought the answer. I do not want to be the stone on offer. | like 1
+> [kind] What should the match bring? | Respect for my work and a home where I can keep my own money. | like 5
+
+@ sumati secret needs love 40
+: My uncle tried to value me as he values a stone. I told him I can leave the room and keep my name.
+> [kind] You should never be a price. | I know. I still had to say it aloud before he believed I meant it. | like 7, learn secret
+> [honest] Did he listen? | He did after I picked up my shawl and started for the door. | like 6, learn secret
+> [hard] You might lose your inheritance. | Then I will lose it by leaving, not by agreeing to be sold. | like 3
+
+@ sumati answer needs love 55
+: I would marry you if my money stays in my hand and your family understands a dowry is not the price of a woman.
+> [honest] Yes. Your money and choice stay yours. | Then yes. I will marry you, and I will bring one stone I chose myself. | love 7
+> [kind] We can wait until they agree. | Good. I will not hurry a family into saying the right thing without meaning it. | love 5
+> [hard] It is how our houses work. | Then no. I am not an entry in anyone's account. | love -5
+
+@ sumati married needs love 60
+: I have put the stone on the window ledge. The morning light makes its flaw look like a small river.
+> [tease] Does the river have a price? | No. I checked. It is only beautiful. | love 4
+> [kind] Keep it there. | I will. It belongs to me and to this light, which is a fair arrangement. | love 6
+> [honest] You chose it well. | I chose it because I liked it, not because it was valuable. I am glad you see that. | love 7
+
+@ sumati lover needs love 60
+: My uncle says the family will refuse me if I remain here unmarried. I am ready to risk the refusal, but I want to write first.
+> [honest] Write before you decide. | I will. Stay beside me, but do not offer money or a bargain in my name. | love 6
+> [kind] I can protect your share. | Help me get the account. The share is mine to claim or leave. | love 5
+> [leave] We can part if you need to go. | I know. Today I want to send the letter, then choose with the answer in front of me. | love 4
