@@ -728,6 +728,7 @@ func _converse(id: String, t: Dictionary, back: Callable) -> void:
 						for o in World.data.talks:
 							if o.who == id and o.moment == a[1]:
 								next = _converse.bind(id, o, back)
+					_: w.effects(c)
 			_digest_quiet()
 			_tell(p.name, _face(p), (k[2] if k[2] != "" else "Nothing more is said.") + more, next))
 
@@ -788,8 +789,9 @@ func lord(id: String, back: Callable) -> void:
 	st.met = true
 	if not (st.party >= 0 and w.s.at != "") and _remark(id, "meet", lord.bind(id, back)):
 		return
-	var box := _page(l.name, _face(l), l.text)
-	_note(box, "%s of %s, aged %d, %s. He leads up to %d men, and he thinks %s of you." % [{ruler = "Ruler", great = "Great noble", zamindar = "Zamindar"}[l.rank], w.realm_name(st.realm), int(l.age), World.FAITHS[l.faith], int(l.men), _rel_text(st.rel)])
+	var line := _greeting(id) if not (st.party >= 0 and w.s.at != "") else ""
+	var box := _page(l.name, _face(l), l.text + ("\n\n\"%s\"" % line if line != "" else ""))
+	_note(box, "%s%s, aged %d, %s. He leads up to %d men, and he thinks %s of you." % [{ruler = "Ruler", great = "Great noble", zamindar = "Zamindar"}[l.rank], " of " + w.realm_name(st.realm) if w.realm_name(st.realm) != w.lord_name(id) else "", int(l.age), World.FAITHS[l.faith], int(l.men), _rel_text(st.rel)])
 	if st.party >= 0 and w.s.at != "":
 		_note(box, "He's out with his men, so you're talking to his steward.")
 		_act(box, "Back", back)
@@ -908,7 +910,7 @@ func _check_quests(place: String) -> void:
 func _check_promises(place: String) -> void:
 	for q in w.s.quests.duplicate():
 		if q.has("promise") and w.promise_met(q, place):
-			w.tell("%s: %s" % [World.data.comps[q.who].name.split(" ")[0], w.promise_kept(q)], true)
+			w.tell("%s: %s" % [w.person(q.who).name.split(" ")[0], w.promise_kept(q)], true)
 			app.sound("good")
 
 
@@ -1027,6 +1029,9 @@ func village_menu(id: String) -> void:
 	if st.trouble != "none":
 		_note(box, World.TROUBLE[st.trouble], Kit.ROSE)
 		_act(box, "Help them", _trouble.bind(id))
+	var tale := w.tale(id)
+	if not tale.is_empty() and st.rel > -40:
+		_act(box, "%s wants a word" % v.head if st.tale.step == 0 else "See how %s's business went" % v.head, _tale.bind(id, tale), "This village has a story of its own, in three meetings")
 	var cul := "forest" if v.samaj == "forest" else w.realm_culture(realm)
 	var cost := w.cost_of(cul, 0)
 	var n: int = maxi(0, st.men + (2 if w.good("jats") else (-2 if w.bitter("jats") else 0)) + (clampi(w.awe_worn().n / 3, 0, 4) if w.in_armour() and st.men > 0 else 0))
@@ -1053,6 +1058,33 @@ func village_menu(id: String) -> void:
 	if street:
 		_act(box, "Back to the village", close)
 	_act(box, "Ride on", _go_out)
+
+
+## A village's own story: what you say now is there the next time you come.
+func _tale(id: String, t: Dictionary) -> void:
+	var v: Dictionary = World.data.villages[id]
+	var box := _page(v.name, _scene("village", 280), w.sexed(t.text))
+	for o in t.options:
+		_act(box, w.sexed(o.text), func():
+			w.tale_told(id, o.does)
+			_digest_quiet()
+			_tell(v.name, _scene("village", 280), w.sexed(o.after), village_menu.bind(id)))
+
+
+## What a lord says when you come in, going by how things are between you.
+func _greeting(id: String) -> String:
+	var st: Dictionary = w.s.lords[id]
+	var pick := "hello"
+	if w.s.emperor:
+		pick = "emperor"
+	elif st.rel <= -20:
+		pick = "foe"
+	elif w.s.wars.keys().any(func(k): return str(st.realm) in str(k)) and int(w.s.day) % 3 == 0:
+		pick = "war"
+	elif st.get("heard", false):
+		pick = "friend" if st.rel >= 40 and int(w.s.day) % 2 == 0 else ["boast", "gossip"][int(w.s.day / 4.0) % 2]
+	st.heard = true
+	return w.voice(id, pick)
 
 
 func _trouble(id: String) -> void:
@@ -1413,19 +1445,24 @@ func _taken(id: String) -> void:
 
 func captive(id: String) -> void:
 	var l: Dictionary = World.data.lords[id]
-	var box := _page(l.name, _face(l), "He's standing in the mud, being dignified about it. His sword's on the ground, with the hilt towards you.")
+	var box := _page(l.name, _face(l), "He's standing in the mud, being dignified about it. His sword's on the ground, with the hilt towards you." + ("\n\n\"%s\"" % w.voice(id, "beaten") if w.voice(id, "beaten") != "" else ""))
+	var parting := func(line: String):
+		if w.voice(id, line) != "":
+			_tell(l.name, _face(l), "\"%s\"" % w.voice(id, line), close)
+		else:
+			close()
 	var price := int(l.men) * 7
 	_act(box, "Let him go, with his sword", func():
 		w.s.lords[id].held = ""
 		w.like_lord(id, 30)
 		w.deed("honour", 4)
 		w.add_renown(6)
-		close())
+		parting.call("mercy"))
 	_act(box, "Ask his family for %d rupees" % price, func():
 		w.s.lords[id].held = ""
 		w.s.money += price
 		w.deed("trade", 1)
-		close())
+		parting.call("ransom"))
 	_act(box, "Hand him to your king", func():
 		w.s.lords[id].held = w.s.serve
 		w.like_realm(w.s.serve, 14)
@@ -1663,7 +1700,9 @@ func _my_love(id: String) -> void:
 	_sit(box, id, 5.0 - (w.s.day - st.visit), _my_love.bind(id))
 	if st.get("rides", false):
 		if not app.janta:
-			_act(box, "Spend the evening together", func(): _tell(k.name, _face(k), w.evening(id), _my_love.bind(id)))
+			_act(box, "Spend the evening together", func():
+				var t := w.camp_talk(id)
+				_tell(k.name, _face(k), w.evening(id), _converse.bind(id, t, _my_love.bind(id)) if not t.is_empty() else _my_love.bind(id)))
 		if not w.s.fiefs.is_empty() or w.s.own != "":
 			_act(box, "Stay at home and run the estate", func():
 				st.rides = false

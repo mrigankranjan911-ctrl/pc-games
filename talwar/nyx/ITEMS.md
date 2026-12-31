@@ -2,7 +2,9 @@
 
 Talwar now has 148 things to wear, carry and ride. Nineteen of them are legends, and each has a story in `talwar/data/legends.txt`. Work on your own branch `nyx/items`, put everything in `talwar/nyx/items/`, push after each part, and don't stop to check in. Do the parts in order.
 
-If you still have work open from `REDO.md`, do parts 1 and 2 here first, and then go back to it: the companions' conversations are what the game misses most.
+Your rewrite is in the game now, and it's very good. Write part 5 below the same way: one person at a time, and run `talwar/nyx/check_writing.py` before you push.
+
+Two small things from last time. Call people by their names, not their ids ("Mustafa", not "E Ottoman"; "Amrit Kaur", not "Amrita"). And `men -1` in the effects kills a man: when somebody's only busy for a day, write `wait 1`.
 
 ## Part 1. Nineteen paintings, one for each legend
 
@@ -51,5 +53,13 @@ court|soldier|If you fall in that, sir, who gets the buttons?
 ## Part 4. Forty rumours
 
 `rumours.txt`: 40 things a storyteller in a sarai might say that turn out to be nonsense, one a line, under 40 words, each different in shape, each about a thing (a hat that makes you invisible, a horse that knows the Koran). We mix them with the true ones.
+
+## Part 5. The people who still have nothing to say
+
+In the same forms as in `redo/`:
+
+1. `talks_relatives.txt`: conversations for the 18 newer relatives: `violante unnimaya suryaji soyra ratanavati phoolkunwar nalini muddamma lourenco lakshmi_y kelu katherine kamal esperanca bhatiyani ayisha alamelu abulhasan`. Who they are is in `talwar/data/kin.txt`.
+2. `lords.txt`: ten lines each for the lords who have none. They're the ones in `talwar/data/lords.txt` that aren't in `talwar/data/voices.txt`. Rulers first.
+3. `village_stories.txt`: the 63 villages that aren't in `talwar/data/tales.txt`, each with a different trouble that belongs to its country.
 
 When it's finished, write `done.md` with what's in the folder and what isn't, and say plainly which parts you didn't do.

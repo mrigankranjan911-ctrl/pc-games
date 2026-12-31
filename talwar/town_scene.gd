@@ -545,6 +545,7 @@ func _dice() -> void:
 func _traveller() -> void:
 	var box := c._page("A traveller", null, "\"I've come a long way to sit on this floor,\" the traveller says, moving over to make room.")
 	c._note(box, w.rumour(id))
+	c._note(box, "\"%s\"" % w.whisper(id))
 	var news: Array = w.s.realms.keys().filter(func(r): return w.s.realms[r].alive)
 	var a: String = news[absi(hash(int(w.s.day / 3.0)) + hash(id)) % news.size()]
 	var foes: Array = news.filter(func(o): return o != a and w.at_war(a, o)).map(func(o): return w.realm_name(o))
@@ -562,6 +563,7 @@ func _traveller() -> void:
 func _inn() -> void:
 	var box := c._page("The sarai", c._scene("caravanserai", 260), "\"A bed's two rupees, and the bugs are free,\" says the innkeeper. \"They all say they're going to Agra. Nobody ever says why.\"")
 	c._note(box, w.rumour(id))
+	c._note(box, "\"%s\"" % w.whisper(id))
 	c._act(box, "Buy the storyteller a drink (12 rupees)", func(): Legends.ask(c, id, _inn), "He knows about things that aren't for sale" if Legends.may_ask(w) else "One a night. He has to walk home", Legends.may_ask(w))
 	c._act(box, "Rest until morning", func():
 		w.s.path = []

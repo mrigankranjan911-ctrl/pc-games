@@ -141,12 +141,45 @@ func talking() -> void:
 			check(k[1] != "" and k[2] != "", at + " answers everything")
 			for c: String in k[3].split(",", false):
 				var a := c.strip_edges().split(" ")
-				check(a[0] in ["like", "love", "learn", "quest", "leave", "goto"], at + " changes: " + c)
+				check(a[0] in ["like", "love", "learn", "quest", "leave", "goto", "morale", "wait", "money", "food", "deed", "heal", "health", "renown", "goods"], at + " changes: " + c)
 				check(a[0] != "quest" or World.data.promises.has(a[1]), at + " promise: " + c)
 	var w := World.new()
 	w.begin(hero(), 5)
-	w.s.money = 9999
+	w.s.money = 99999
 	var had: Array = w.s.get_or_add("talked", [])
+	for id: String in World.data.villages:      # every village story, both ways through
+		if World.data.tales.has(id + "/1"):
+			for way in 3:
+				w.s.villages[id].tale = {step = 0, path = "", day = -99.0}
+				for meeting in 3:
+					var t := w.tale(id)
+					check(not t.is_empty() and t.options.size() == 3 and t.text != "", "%s has meeting %d" % [id, meeting + 1])
+					if t.is_empty():
+						break
+					w.tale_told(id, t.options[way].does)
+					check(w.tale(id).is_empty(), id + " waits before the next")
+					w.s.day += 13
+				check(w.tale(id).is_empty(), id + " ends")
+	check(World.data.tales.size() == 72, "18 villages have stories")
+	for c in World.data.cities:
+		check(w.whisper(c) != "", c + " has rumours")
+	for id: String in World.data.kin:
+		if not World.data.talks.any(func(t): return t.who == id):      # eighteen newer ones have nothing written yet
+			continue
+		var kst: Dictionary = w.s.kin[id]
+		var kept: Dictionary = kst.duplicate()
+		kst.love = 80.0
+		var seen: Array = []
+		for state in ["", "wed", "lover"]:
+			kst.state = state
+			for i in 14:
+				var t := w.next_talk(id)
+				if t.is_empty():
+					break
+				seen.append(t.moment)
+				had.append(id + "/" + t.moment)
+		check("stranger" in seen and "married" in seen and "lover" in seen and ("answer" in seen) == w.may_court(id), "%s talks in order: %s" % [id, seen])
+		w.s.kin[id] = kept
 	for id in World.data.people:
 		var st: Dictionary = w.s.comps[id]
 		check(w.next_talk(id).get("moment", "") == "stranger", id + " starts as a stranger")
@@ -169,7 +202,7 @@ func talking() -> void:
 		check(w.camp_talk(id).is_empty() == (World.data.people[id].wed == "no"), id + " and the camp")
 		st.state = ""
 	for n in World.data.promises:
-		var q := w.promise(n, "moti")
+		var q := w.promise(n, "moti" if n.begins_with("ford") else "rupmati")
 		if q.kind == "goods":
 			w.s.goods[q.good] = q.n
 		if q.kind == "fight":

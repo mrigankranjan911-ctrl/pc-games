@@ -59,6 +59,20 @@ func _init() -> void:
 		w.s.at = "delhi"
 		Legends.ask(c, "delhi", c._bag)
 		await shot("g_teller")
+	elif "talk" in a:      # a lord, a village's story, a conversation, the inn
+		c.lord("dara", c.close)
+		await shot("t_lord")
+		w.s.at = "najafgarh"
+		c.village_menu("najafgarh")
+		await shot("t_village")
+		c._tale("najafgarh", w.tale("najafgarh"))
+		await shot("t_tale")
+		w.s.talked = ["cornelia/stranger", "cornelia/road1"]
+		c._my_companion("cornelia")
+		await shot("t_page")
+		w.s.day += 9
+		c._talk("cornelia", c.close)
+		await shot("t_talk")
 	elif "pages" in a:
 		c._market("delhi")
 		await shot("p_market")

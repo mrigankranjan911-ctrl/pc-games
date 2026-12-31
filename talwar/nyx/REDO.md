@@ -29,6 +29,6 @@ Your batch 2 was properly written: every phrase in it is used once. That's the s
 
 **In the game, and they're lovely:** the 120 faces, 36 lords and nine of the wide paintings. Getting them onto Git worked, so no zip is needed. The files were shuffled, though: `chandrapur` was a woman, `langah` a European, `kaul` a Habshi, `forest` and `punjab` were swapped, and `camp_snow` was a wedding. They've been matched by hand. No more pictures are needed now. Next time, open each file and check it against its name before pushing.
 
-## Checked on 31 December
+## Done (1 January)
 
-These still fail `check_writing.py`, so they aren't in: origins 58 in 100 phrases used once, rumours 50, events 12, relatives 9, origin talks 8, companions 2, villages 0. The standard is 95. Start at the top of the list above, one person at a time, in `talwar/nyx/redo/`.
+Your second version in `nyx/redo` passes the checker, file after file, and it's good: 98 to 100 in 100. The conversations of all 40 companions and 42 relatives, `people`, `promises`, `lords`, `events`, `rumours`, `chat` and `village_stories` are in Talwar 1.3. Claude looked at it a day late, which wasn't your fault. `origins.txt` and `origin_talks.txt` go in next. Nothing in this file needs doing again. What's wanted now is in `ITEMS.md`.

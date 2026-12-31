@@ -28,3 +28,29 @@ toll_receipt|pay|35|12|Pay the toll, and get a receipt|He's never written a rece
 protect_letter|city||40|Find a safe place for the original letter|A Jain banker locks it up. He doesn't ask what it is. He asks how heavy it is.|7|deed honour 1
 written_order|city||40|Get the port officer's order in writing|"I never gave such an order," says the port officer, in writing. That'll do nicely.|7|deed justice 1
 no_copy|village||15|Get Tewabech away before the letter's copied|You're gone before the ink's dry, and it's somebody else's ink.|5|deed honour 1
+
+# For the relatives and the rest, by Nyx
+rupmati_terms|city||12|Have the terms of a match read aloud before her uncle|Rupmati adds one line about her songs. Her uncle hears every word.|6|deed honour 2
+rupmati_wait|pay|20|8|Pay the singer for the hall and musicians without buying his silence|The hall is rented for a night. Rupmati chooses the verses herself.|5|money -20, deed peace 1
+charumati_yes|city||10|Have the marriage paper copied in Charumati's own hand|The copy is legible and correctly named. The clerk asks her for a job.|7|deed honour 2
+charumati_terms|city||14|Bring a copyist who will let Charumati read every line|She corrects the date and the witness list before anyone seals it.|6|goods paper -1, deed justice 1
+indumati_wait|village||15|Find the boundary witnesses before the next revenue visit|Two neighbours remember the mango tree. The landlord's steward remembers it too.|5|deed justice 2
+indumati_case|city||20|Get the old boundary map copied and witnessed at court|The clerk enters the map, the water stain, and the names of the witnesses.|7|money -30, deed justice 3
+vasanti_yes|pay|15|6|Pay for the quiet room where Vasanti can answer her family herself|The room is borrowed for a day. Vasanti delivers her answer without an audience.|6|money -15, deed honour 1
+vasanti_terms|city||12|Have Vasanti's terms entered in the household agreement|The steward reads them back without changing a word.|5|deed honour 2
+nawabbai_road|village||18|Arrange a safe route through the hills toward her brother's home|The route is marked by three ferries and one inn that serves hot bread.|6|morale 2, deed peace 1
+nawabbai_home|pay|25|10|Pay the guide and ferry charges for Nawabbai's journey north|The guide accepts the fee and promises not to call her a passenger.|5|money -25, deed honour 1
+sharika_winter|goods|paper 1|16|Find paper for Sharika's history before winter damp ruins the old copies|The paper is wrapped in oilcloth, and she has already made a list of names to check.|6|goods paper -1, deed learning 2
+sharika_history|city||18|Find a copyist who will preserve the names missing from the court record|The copyist agrees to leave the margins wide and every name intact.|7|money -20, deed learning 3
+gulchehra_yes|village||9|Secure a proper range where Gulchehra can train her riders|The villagers mark a safe stretch beyond the orchards. Nobody's cup is in danger.|6|deed honour 1, morale 2
+gulchehra_range|goods|iron 1|12|Bring iron fittings for a target stand that will not fall in the wind|The stand holds through the afternoon gust. Gulchehra says the target is still too easy.|5|goods iron -1
+nasrin_seal|city||15|Have Nasrin's own seal recorded beside her province accounts|The clerk records it under her name and reads the line aloud.|7|deed justice 2
+nasrin_wait|pay|30|12|Pay a clerk to copy the Kandahar accounts before Nasrin answers|The copies are complete. The clerk asks whether she needs a second ledger.|5|money -30, deed learning 1
+bhagwanti_wages|pay|40|10|Pay the women who lost work while they stood against the tax collector|The women are paid directly, and the ledger names each of them.|7|money -40, deed justice 2
+bhagwanti_pay|village||8|Stand with Bhagwanti while the village counts the grain and the debt|The count is read twice. The collector's cousin leaves before the final number.|6|deed justice 2, samaj jats 2
+amrita_ledger|goods|paper 1|10|Bring paper for the shared account book Amrita wants to keep open|The book has two columns for signatures and one for debts disputed by either side.|6|goods paper -1, deed trade 2
+amrita_debt|pay|35|10|Pay only the grain debts the household can verify|The lender gives a receipt. Amrita checks the sum before anyone puts it away.|7|money -35, deed justice 2
+mehro_letter|goods|paper 1|6|Bring Mehro paper for one final letter across the river|The paper reaches her unopened. She writes the letter herself and keeps the reply for later.|5|goods paper -1, deed peace 1
+mehro_cross|village||12|Find a boatman who will take Mehro's message across safely|The boatman delivers the letter and returns with the answer she asked for.|6|money -10, deed honour 1
+mankuwar_terms|city||15|Have the campaign terms written down before Mankuwar's wedding|The clerk writes what happens when he rides out and who decides when he returns.|7|deed honour 2
+mankuwar_wait|pay|20|8|Pay for a room where Mankuwar can speak with his family without the officers present|His mother brings tea. The officers wait outside and, for once, do not interrupt.|5|money -20, deed peace 1

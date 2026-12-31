@@ -110,6 +110,12 @@ static func load_data() -> void:
 			data.voices[c[0] + "/" + c[1]] = c[2]
 	data.talks = _read_talks()
 	data.petitions = _read_events("petitions")
+	data.tales = {}      # "village/1", "village/2a", "village/2b", "village/3"
+	for e in _read_events("tales"):
+		data.tales[e.id] = e
+	data.rumours = {}
+	for l in Story._lines("rumours"):
+		data.rumours.get_or_add(l[0], []).append(l[1])
 	Story.read()
 	data.street = _by_kind("street")
 	data.street_lands = {}      # land: {who: [lines]}
@@ -184,6 +190,13 @@ func next_talk(id: String) -> Dictionary:
 ## Is this the right time for that conversation?
 func _time_for(moment: String, id: String) -> bool:
 	if s.kin.has(id):
+		var is_: String = s.kin[id].state
+		match moment:
+			"stranger": return true
+			"court1", "court2", "family", "answer", "love1", "love2", "love3": return is_ in ["", "promised"] and may_court(id)
+			"married": return is_ == "wed"
+			"lover": return is_ not in ["", "promised", "wed"]
+			"camp": return false
 		return true
 	var st: Dictionary = s.comps[id]
 	var here: bool = st.state == "with"
@@ -310,6 +323,10 @@ func promise_kept(q: Dictionary) -> String:
 	elif q.kind == "goods":
 		effects("goods %s -%d" % [q.good, q.n])
 	effects(d.does)
+	if s.kin.has(q.who):
+		s.kin[q.who].love = clampf(s.kin[q.who].love + warmth(float(d.like)), -50, 100)
+		add_xp(20)
+		return d.after
 	var st: Dictionary = s.comps[q.who]
 	st.like = clampf(st.like + warmth(float(d.like)), -100, 100)
 	if may_court(q.who) and float(d.like) > 0:
@@ -945,13 +962,16 @@ func _new_day() -> void:
 			if q.has("lord"):
 				like_lord(q.lord, -8)
 			elif q.has("who"):
-				s.comps[q.who].like -= 8.0
+				if s.kin.has(q.who):
+					s.kin[q.who].love -= 8.0
+				else:
+					s.comps[q.who].like -= 8.0
 				deed("lies", 0.5)
 	if s.at == "" and s.day >= s.next_event:
 		s.next_event = s.day + rng.randf_range(7, 13) - s.wild * 2
 		var here := land_at(s.pos)
 		var near := near_city()
-		var pool: Array = data.events.filter(func(e): return (e.lands[0] == "any" or here in e.lands or e.lands[0].begins_with("in:") and data.cities[near].realm in e.lands[0].substr(3).split("+") or e.lands[0].begins_with("tag:") and has_past(e.lands[0].substr(4))) and not (e.id == "hearts" and has_past("hearts")) and s.day - s.seen.get(e.id, -999.0) > 90)
+		var pool: Array = data.events.filter(func(e): return (e.lands[0] == "any" or here in e.lands or "city" in e.lands and data.cities[near].at.distance_to(s.pos) < 45.0 or e.lands[0].begins_with("in:") and data.cities[near].realm in e.lands[0].substr(3).split("+") or e.lands[0].begins_with("tag:") and has_past(e.lands[0].substr(4))) and not (e.id == "hearts" and has_past("hearts")) and s.day - s.seen.get(e.id, -999.0) > 90)
 		if not pool.is_empty():
 			var e: Dictionary = pool[rng.randi() % pool.size()]
 			var mine := pool.filter(func(x): return x.lands[0].begins_with("tag:"))
@@ -1095,6 +1115,12 @@ func sell(city: String, g: String) -> bool:
 
 
 ## The best sale known for a good, for the rumours in the market.
+## Something people are saying, which may even be true. It changes every three days.
+func whisper(city: String) -> String:
+	var pool: Array = data.rumours.get(city, []) + data.rumours.get("any", [])
+	return pool[(int(s.day / 3.0) * 7 + city.hash() % 97) % pool.size()]
+
+
 func rumour(city: String) -> String:
 	var top := 0.0
 	var text := "Nobody in the market's got anything to say."
@@ -1481,7 +1507,7 @@ func marriage_bar(id: String) -> String:
 
 func may_court(id: String) -> bool:
 	var p := person(id)
-	return p.sex != s.me.sex and int(p.age) >= 18 and int(s.me.age) >= 18 and absi(int(p.age) - int(s.me.age)) <= 11 and not id in NOT_FOR_YOU and data.people.get(id, {}).get("wed", "") != "no"
+	return p.sex != s.me.sex and int(p.age) >= 18 and int(s.me.age) >= 18 and absi(int(p.age) - int(s.me.age)) <= 11 and (data.people[id].wed != "no" if data.people.has(id) else not id in NOT_FOR_YOU)
 
 
 ## They like you well enough, but no. Everyone here has a life that isn't you.
@@ -1957,7 +1983,7 @@ func beaten_party(p: Dictionary) -> int:
 		deed("justice", 1)
 		for q in s.quests.duplicate():
 			if q.get("gang", -1) == p.id:
-				tell("%s: %s" % [data.comps[q.who].name.split(" ")[0], promise_kept(q)], true)
+				tell("%s: %s" % [person(q.who).name.split(" ")[0], promise_kept(q)], true)
 			elif q.kind == "bandits" and p.pos.distance_to(q.pos) < 90:
 				q.done = true
 	p.men = 0
@@ -2012,6 +2038,26 @@ func effects(text: String) -> void:
 				s.goods[w[1]] = maxi(0, s.goods.get(w[1], 0) + int(w[2]))
 				if s.goods[w[1]] == 0:
 					s.goods.erase(w[1])
+
+
+## The next meeting of a village's own story, or nothing. It takes a while between them.
+func tale(id: String) -> Dictionary:
+	var had: Dictionary = s.villages[id].get_or_add("tale", {step = 0, path = "", day = -99.0})
+	if had.step >= 3 or had.step > 0 and s.day - had.day < 12.0:
+		return {}
+	return data.tales.get("%s/%d%s" % [id, had.step + 1, had.path if had.step == 1 else ""], {})
+
+
+func tale_told(id: String, does: String) -> void:
+	var had: Dictionary = s.villages[id].tale
+	had.step += 1
+	had.day = s.day
+	for part in does.split(",", false):
+		var a := part.strip_edges().split(" ", false)
+		if a.size() == 2 and a[0] == "path":
+			had.path = a[1]
+	s.villages[id].rel += 4
+	effects(does)
 
 
 func near_city() -> String:

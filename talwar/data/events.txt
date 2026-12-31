@@ -403,3 +403,305 @@
 > Walk over there | It's an hour before you say anything sensible, and it isn't very. Something's come loose in you, and you can tell that it's going to go on being loose. You're late back. You're going to be late back a good deal. | become hearts, morale 3
 > Send a coin and a thank you | It comes back with the boy, with a mango. The next night there's no music. You think about the mango longer than you'd admit. | money -5, morale 2
 > Move the camp | Your captain says that the ground's better here anyway. It isn't. He's a good captain. | deed honour 1, morale -1
+
+# --- Sixty of the road, by Nyx ---
+@ cracked_axle plains
+: The cart ahead has a cracked axle. If it breaks on the slope, the grain will spill into the ditch.
+> Lend the cart a spare axle | The driver can continue. Your own cart will travel lighter. | goods iron -1, deed peace 1
+> Buy the grain before it spills | The farmer accepts a low price and keeps the broken cart. | money -20, food 3
+> Leave them to their own repair | The driver waves you on. The grain stays by the road. | renown -1
+@ wrong_well desert
+: The next well may be dry. The guide says there is another one a day west, but he has not used it since last summer.
+> Follow the guide west | You lose a day and find water enough for the horses. | wait 1, morale 1
+> Send a scout ahead | The scout returns before dusk with a warning about a collapsed lip. | wait 1, deed learning 1
+> Stay and ration the skins | The column moves slowly and reaches camp thirsty. | food -2, morale -2
+@ falling_rock hills
+: A stone has just struck the road beside the rear cart. More are loose above the pass.
+> Clear the pass with the scouts | The scouts find a safer bend and lose one mule to the slope. | wait 1, deed battle 1
+> Turn back before dusk | The column retreats to the last village. The road will cost another day. | wait 1, food -1
+> Push through quickly | The carts pass. The rear guard spends the night counting missing loads. | goods grain -1, morale -2
+@ smoke_forest forest
+: Smoke is rising beyond the trees. The forester says it may be a cooking fire or a village roof.
+> Send two riders to look | They return with a cooking pot and a family who lost its path. | wait 1, deed peace 1
+> Keep the column moving | The smoke is behind you by noon. Nobody knows whose fire it was. | morale 1
+> Leave water by the track | A child comes out after you pass and takes the skins. | food -1, deed honour 1
+@ river_sack delta
+: The river is rising against a grain boat. The boatman shouts that his crew cannot unload fast enough.
+> Put your men on the bank | The sacks reach high ground. A cart wheel is lost to mud. | wait 1, food 2
+> Pay for another boat | The boat arrives late but carries the grain across. | money -25, food 2
+> Let the boatman choose | He cuts the rope and saves the hull. Some grain goes downstream. | goods grain -1, deed peace 1
+@ tide_road coast
+: The tide has covered the low causeway. A fisher says it will clear at sunset; your guide says the fisher is selling time.
+> Wait for the water to fall | The causeway reappears. The column reaches the next village after dark. | wait 1
+> Hire the fisher's boat | The front party crosses. The horses must take the longer road. | money -20, wait 1
+> Take the ridge path | The path is dry and steep. One pack slips but does not fall into the sea. | morale -1, goods salt 1
+@ snow_mark mountain
+: The snow markers have vanished under drift. The guide warns the next ridge is worse than this one.
+> Turn back while tracks remain | The column returns safely. The guide asks for his fee anyway. | wait 2, money -10
+> Tie the carts together | The carts hold the path, but the horses pull harder than they should. | wait 1, food -1
+> Send the guide alone ahead | He returns with a stone marker and a cold face. | wait 1, deed learning 1
+@ loose_bridge plains
+: The bridge boards are lifting. A herder says the last cart made it across, then lost a wheel.
+> Pay the carpenters nearby | They brace the boards for one crossing. The repair will not last the week. | money -15, deed trade 1
+> Cross one cart at a time | The loads make it over; the herder's cattle must wait. | wait 1, morale -1
+> Find the ford downstream | The water is shallow, but the path back up is steep. | wait 1, food -1
+@ bandaged_goat hills
+: A goat has a bandaged leg and is blocking the path. Its owner says it belongs to his neighbour.
+> Find the neighbour before moving it | The owner arrives and carries the goat home. The column waits. | wait 1, deed peace 1
+> Carry the goat to the village | The child walking behind it starts crying, then helps you lift. | morale 2, wait 1
+> Let it walk at its pace | The goat follows the rear cart and arrives first. | morale 1
+@ false_map desert
+: The map says the next caravanserai is two hours away. A camel driver says it was burned last month.
+> Ask the driver for the route | He draws a new path in the dust and requests a meal for his trouble. | food -1, deed learning 1
+> Trust the map | The walls are gone. The well remains, but its rope does not. | morale -2
+> Pay a local child to guide you | The child knows the old well and the new one. | money -5, food 1
+@ stray_mule forest
+: A mule with an empty pack has joined the column. It bites anyone who reaches for the lead rope.
+> Let the mule follow | It follows the food cart and steals a cabbage. | food -1, morale 1
+> Send a handler to search its tracks | The handler finds a broken cart and an owner asleep under a tree. | wait 1, deed peace 1
+> Tie it behind the baggage | The mule kicks a barrel open and then behaves. | goods salt -1, morale -1
+@ ferry_debt plains
+: The ferryman says you owe for the first crossing. Your men say the ferry was paid before dawn.
+> Check the tally | The tally shows one cart unpaid. The ferryman lets the men pass. | money -10, deed justice 1
+> Pay the full fee again | The boats leave at once. The ferryman looks embarrassed by the extra coin. | money -20, wait -1
+> Refuse and use the ford | The ford is passable, but the river takes a wheel from the last cart. | wait 1, goods grain -1
+@ broken_lantern coast
+: A lighthouse keeper is waving a broken lantern from the bluff. Two fishing boats are still out.
+> Send a runner for oil | The keeper lights a spare lamp. The boats can see the shore. | money 6, deed peace 1
+> Offer a signal from camp | The boats answer, but one lands on the wrong beach. | morale -1, wait 1
+> Keep to your route | The boats find shore by moonrise. The keeper will remember you left. | renown -1
+@ horse_hoof mountain
+: Your best horse has lost a shoe. The blacksmith is on the far side of the pass, and the horse will not walk there.
+> Find a village smith | He makes a rough shoe from an old cart fitting. | money -15, wait 1
+> Use a spare shoe from the pack | It fits badly, but the horse can travel slowly. | food -1, morale -1
+> Let the horse rest | The column waits while the hoof is cleaned and wrapped. | wait 2, health 2
+@ orchard_guard plains
+: The orchard keeper says soldiers took fruit without paying. The soldiers say the trees overhang the road.
+> Pay the keeper for the fruit | He takes the coin and gives the rear guard a basket. | money -10, food 2, deed honour 1
+> Ask the soldiers to return it | They bring back half the fruit and one very bruised melon. | food 1, morale -1
+> Let both sides settle it | They argue until the column passes. The keeper closes the gate behind you. | renown -1
+@ hill_child hills
+: A child is sitting on a milestone with a basket of wet socks. The nearest village is behind you.
+> Buy the socks | The child names a fair price and counts the coins twice. | money -5, morale 1
+> Carry the child to the village | The basket stays on the stone. A parent arrives running. | wait 1, deed peace 1
+> Ask where the socks came from | The child points to a cart stuck near the stream. | wait 1, deed learning 1
+@ night_owl forest
+: A night bird keeps calling from the same tree. Your scout says it followed the camp for three miles.
+> Move camp before dark | The bird stops when the tents move. The new ground is damp. | wait 1, morale -1
+> Set a quiet watch | The watch finds a small fire on the far side of the path. | wait 1, deed battle 1
+> Ignore the call | The bird flies off. A mule is missing in the morning. | goods grain -1
+@ rain_rope delta
+: The rain is coming hard. A rope on the ferry is fraying while your baggage carts wait at the bank.
+> Replace the rope with your spare | The carts cross. Your pack train will need a new line later. | money -6
+> Pay the ferrymen to repair it | They work under a cloth and charge for the dry cloth too. | money -15, wait 1
+> Camp until the storm passes | The water rises around the wheels, but the rope holds. | food -1, morale -1
+@ salt_cart desert
+: A salt cart has tipped over. The driver wants help; the sacks are slowly sinking into sand.
+> Unload the cart together | The salt is saved, and your men lose an hour in the heat. | goods salt 1, wait 1
+> Buy two intact sacks | The driver accepts coin and lets you travel. | money -20, goods salt 2
+> Leave the cart for its owner | He curses the road and starts digging with a spoon. | renown -1
+@ ford_toll coast
+: A child has put a stick across the ford and is collecting tolls for a bridge that does not exist.
+> Pay the child a coin | The child waves you through and buys a sweet with the coin. | money -1, morale 1
+> Ask who owns the bridge | The child points to a puddle and says it is a shared work. | deed learning 1
+> Move the stick yourself | The child moves it back after you pass and starts charging again. | morale -1
+@ city_stall city
+: A market seller has put the wrong weight on the scale. The buyer is a soldier who does not know the difference.
+> Show the seller the measure | The seller adjusts the weight and returns two coins. | deed justice 1, money 2
+> Pay the correct price for him | The buyer leaves with grain and asks your name. | money -10, deed honour 1
+> Let the bargain stand | The soldier carries away less grain than he paid for. | renown -1
+@ city_carpenter city
+: A carpenter is repairing a gate with timber bought for a shrine roof. The gate watch says the roof can wait.
+> Ask the shrine keeper to choose | The keeper wants both fixed and offers a beam from his store. | deed peace 1, money 6
+> Pay for another beam | The carpenter finishes the gate and leaves the roof timber untouched. | money -20
+> Stop the gate work | The watch complains, but the shrine roof can be repaired first. | morale -1, deed justice 1
+@ city_missing_seal city
+: A petition has arrived without a seal. The clerk says it cannot be read; the petitioner says the seal was stolen.
+> Ask the petitioner for witnesses | Two neighbours confirm the letter's hand. The clerk reads it aloud. | deed justice 2, wait 1
+> Send it back for a new seal | The petitioner leaves to find the official who took it. | wait 2
+> Make a copy before deciding | The copy is filed. The original stays with the petitioner. | goods paper -1, deed honour 1
+@ city_street_song city
+: A singer has gathered a crowd outside a spice shop. The seller says the crowd is blocking his cart.
+> Ask the singer to move the song | The crowd shifts to the courtyard and the tune continues. | morale 2
+> Pay the seller for lost trade | He accepts the coin and stays to listen. | money -10, deed peace 1
+> Break up the crowd | The cart moves. The singer leaves before the chorus. | renown -2
+@ city_rooftop city
+: Someone has been dropping ripe guavas from a roof onto the laundry below. The washerwoman knows which house it is.
+> Ask the household to pay for the cloth | They pay and send down a basket of guavas. | money 5, food 2
+> Climb up and speak to the thrower | A bored child is found with a basket and a very poor aim. | wait 1, deed peace 1
+> Buy the laundry a new line | The washerwoman accepts, then points you to the roof anyway. | money -8, deed honour 1
+@ city_coins city
+: A money changer says three coins in your purse are clipped. He offers to replace them at a generous rate.
+> Weigh the coins elsewhere | Another changer confirms one coin is light, not three. | wait 1, deed learning 1
+> Take the offer | The new coins are sound, but you have paid for his generosity. | money -10
+> Ask the guard to witness the exchange | The changer returns one coin and closes his box. | deed justice 1
+@ city_water city
+: A water carrier is filling jars from a private courtyard well. The owner is watching from the balcony.
+> Offer to pay for the water | The owner names a price for every jar, including the carrier's. | money -5, food 1
+> Ask the carrier why the public well is closed | The carrier says the rope snapped. The owner has a spare. | deed learning 1
+> Send a runner for a new rope | The public well opens after an hour. | money -6, deed peace 1
+@ city_broken_cart city
+: A cart has blocked the narrow lane. Its driver is asleep beside the wheel and refuses to wake.
+> Hire two porters to move it | The lane clears. The porters ask to be paid before the driver wakes. | money -5, wait 1
+> Wake the driver gently | He is not asleep; he is waiting for the owner to return. | deed peace 1
+> Send the traffic around the lane | The market loses an hour and the cart remains where it is. | wait 1, morale -1
+@ city_public_bath city
+: The public bath has closed early because the water carrier has not been paid.
+> Pay the carrier's account | The bath opens again. The keeper gives you a towel with someone else's initials. | money -12, deed peace 1
+> Ask the keeper to open the cold room | The room opens. The keeper says cold water is not free either. | morale 1, money -5
+> Leave the bath closed | The queue disperses. The carrier is still unpaid. | renown -1
+@ city_lost_child city
+: A child at the gate is looking for an aunt who sells green cloth. Three green cloth stalls are nearby.
+> Ask the child what she ate | She remembers a sweet seller near the north lane and leads the way. | food -1, deed peace 1
+> Ask every stallkeeper | The aunt is found at the third stall and has been searching too. | wait 1, morale 2
+> Send a guard to the gate | The child refuses to leave the gate without her aunt. | morale -1
+@ city_printer city
+: A printer has set a petition backwards. The words are right; the seal will be on the wrong side.
+> Let him reset the type | The petition is delayed until tomorrow, but the seal will read correctly. | wait 1, goods paper -1
+> Use the page as it stands | The clerk accepts it after turning the sheet over. | deed learning 1
+> Pay for fresh paper and type | The new copy is clear and arrives before court closes. | money -10, goods paper -1
+@ city_sick_merchant city
+: A spice seller has fainted in the lane. His apprentice wants to move the cart before the spices are stolen.
+> Send the apprentice for a healer | The healer arrives; you keep watch over the cart. | wait 1, deed peace 1
+> Help move the cart indoors | The merchant wakes in the storeroom and asks who carried the pepper. | wait 1, goods spice 1
+> Call the watch and stay nearby | The guard protects the cart and the healer finds the seller. | deed honour 1
+@ city_roof_leak city
+: Rain is dripping onto a stack of petitions. The clerk has set a bowl under the leak and gone to lunch.
+> Move the papers to a dry room | The petitions survive. The bowl is now overflowing. | deed justice 1, wait 1
+> Repair the roof with market cloth | The clerk returns to a dry room and a bill for cloth. | money -8
+> Leave a note for the clerk | He returns before the stack gets wet and moves it himself. | deed honour 1
+@ city_watchman city
+: A night watchman is asleep in the sun and awake all night. His neighbours are tired of his bell.
+> Offer to change his shift | He agrees, but asks for a second blanket at night. | goods cotton -1, morale 1
+> Ask his captain to reassign him | The captain puts him on the gate. The bell is quiet for a night. | deed justice 1
+> Let the neighbours ring the bell | They ring it at noon to make their point. | morale -1
+@ city_pigeon city
+: A pigeon has carried a scrap of paper into the council hall. The scrap is a recipe for lentils.
+> Give the recipe to the cook | The cook makes it for supper and claims no credit. | food 2, morale 2
+> Find the pigeon owner | A clerk says the bird belongs to the neighbouring house. | wait 1
+> Keep the note as a dispatch | It is not a dispatch. The cook asks if you can read. | morale -1
+@ city_old_wall city
+: The wall has a crack wide enough for a cat. The mason says the cat has been using it for years.
+> Hire the mason to repair it | He asks for lime and two days. The cat will need another route. | money -20, wait 2
+> Ask the watch to guard the crack | The guard stands there with a bowl of milk for the cat. | morale 1
+> Let the cat keep the passage | No one else fits through. The watch says that is not a defence. | deed learning 1
+@ city_debt_note city
+: A lender has brought a debt note signed by a man who says he cannot write.
+> Compare the mark with witnesses | A neighbour recognises the thumbprint but not the date. | deed justice 2
+> Pay the note to end the quarrel | The lender accepts and leaves the signed paper behind. | money -20
+> Send both to the court clerk | The clerk asks for the original and a chair. | wait 2
+@ city_wedding city
+: A wedding procession cannot cross the lane because a grain cart has lost its wheel.
+> Help lift the cart | The procession crosses and the grain stays dry. | wait 1, morale 2
+> Send the wedding by the river road | The musicians choose the longer path and keep playing. | wait 1
+> Pay for a new wheel | The cart moves. The groom asks if you are available for another wedding. | money -15, deed peace 1
+@ camp_wet_saddle any
+: Rain has soaked the saddles. If the horses go out now, the girths will chafe.
+> Dry them by the cookfire | The cook moves the stew. The saddles dry, the stew does not. | morale -1, food -1
+> Wait for the canvas to clear | The rain slows. The horses stamp and the scouts miss the light. | wait 1
+> Borrow blankets from the baggage | Saddles dry under cover. The baggage guard asks for them back. | goods cotton -1
+@ camp_missing_knife any
+: The cook's knife is gone. The evening meal has become a discussion of who last touched it.
+> Search the wash basin | The knife is under a bowl. The cook says it was exactly where he left it. | morale 1
+> Lend the cook your dagger | The cook cuts the onions carefully and gives the blade back clean. | deed honour 1
+> Ask every man to check his pack | The knife is found in a sack of onions. The cook is quiet. | wait 1
+@ camp_sick_horse any
+: A horse will not eat and keeps its head low. The groom says it was well at noon.
+> Call the healer now | The healer checks the horse and asks for clean water. | money -10, health 2
+> Give it a day of rest | The horse rests. The march will begin without it. | wait 1, food -1
+> Ask the groom what changed | He admits the horse drank from a ditch. The water can be tested. | deed learning 1, wait 1
+@ camp_newborn any
+: A camp washerwoman has given birth. The supply clerk says she must move her bedding away from the stores.
+> Find her a dry tent | The quartermaster gives up a spare canvas and complains about the paperwork. | goods cotton -1, morale 2
+> Ask the clerk to wait a day | He waits. The mother gets one quiet night before moving. | deed peace 1
+> Move the stores instead | The store carts shift to higher ground. The clerk writes a longer complaint. | wait 1, food -1
+@ camp_deserter any
+: A young soldier is missing from roll call. His boots are still by the fire and his mother is in the camp.
+> Ask his mother where he went | She says he has gone to look for medicine and asks you not to send him back empty-handed. | food -1, deed peace 1
+> Send riders after him | The riders find him at a healer's tent. He returns with a packet of herbs. | wait 1, deed honour 1
+> Mark him absent and continue | His mother takes the boots and leaves before dawn. | morale -2
+@ camp_quarrel any
+: Two cooks are arguing over who used the last onion. One says the other put it in the stew; the other says there was no stew.
+> Give them another onion | They make one pot together and disagree about salt. | food -1, morale 2
+> Ask the quartermaster to settle it | He finds the onion in his own tent. Neither cook apologises. | deed learning 1
+> Separate the cookfires | The quarrel stops. The firewood runs out twice as fast. | food -1, morale -1
+@ camp_song any
+: A guard is humming a song from home. The new recruits know the chorus but not the words.
+> Ask him to teach them | He does. They sing the chorus badly and the watch stays awake. | morale 3
+> Let the song continue | The guard finishes the verse alone and takes his post. | morale 1
+> Tell him to be quiet | He stops. The recruits sing the chorus without him. | morale -2
+@ camp_elephant any
+: The elephant has pulled its picket free and is eating a supply tarp. The mahout says it is not frightened, only bored.
+> Bring fruit and the mahout | The elephant drops the tarp and accepts the fruit. | food -1, morale 1
+> Add a second picket | The mahout secures the rope. The elephant looks at the knot with interest. | money -6
+> Move the supplies away | The tarp is lost, but the grain stays covered. | goods cotton -1, food 1
+@ camp_splinter any
+: A spear splinter has lodged in a guard's palm. He says he can still hold the shield.
+> Send him to the healer | The healer removes it and orders him off the wall for a day. | health 3, wait 1
+> Wrap the hand and keep him back | He rests by the cookfire and tells the recruits where the splinters come from. | health 1, morale 1
+> Let him return to duty | He holds the shield, but the wound opens before the watch ends. | health -2, morale -1
+@ camp_payroll any
+: The pay chest has one fewer coin than the roster says. The treasurer swears he counted twice.
+> Count it with the men | The shortage is a damaged coin, not a missing one. The men still want a replacement. | money -1, deed justice 1
+> Pay the roster as written | Everyone is paid, and the treasurer keeps the cracked coin. | money -1, morale 2
+> Delay payment until morning | The chest is checked again. The cook says the treasurer can count after breakfast. | wait 1, morale -1
+@ camp_lost_boot any
+: A soldier has lost one boot. The other boot is refusing to explain where its pair went.
+> Search the baggage pile | The boot is under a saddle. The soldier owes the groom a favour. | deed peace 1
+> Give him a spare pair | He takes them, though one is a size too large. | goods cotton -1, morale 1
+> Let him march barefoot | He wraps his foot in cloth and complains all day. | health -1
+@ camp_bad_dream any
+: A recruit woke shouting that the tents were on fire. The cook says it was the stew making smoke.
+> Check the cookfire | A blanket has slipped near the coals. The cook apologises to nobody. | deed learning 1
+> Sit with the recruit | He drinks water and returns to sleep. The stew is still smoking. | morale 2
+> Tell him to stop waking men | He turns away. The next watch will have one less pair of eyes. | morale -1
+@ camp_missing_water any
+: The water skins are short by two. The carrier says the mule drank; the mule says nothing.
+> Ask the carrier to show the route | A leak is found near the stream. The mule is innocent. | money -6, deed justice 1
+> Ration the remaining skins | Everyone gets a smaller cup. The mule is still thirsty. | food -1, morale -1
+> Send a runner to the well | The runner returns with water and a story about the mule. | wait 1, morale 1
+@ camp_broken_drum any
+: The drummer's strap has snapped before the morning march. He says the drum can travel, but not be played.
+> Mend the strap with leather | The drum is ready, though the drummer wants a better stitch. | money -6, morale 1
+> March without the drum | The column keeps time by hoofbeats and complaints. | morale -1
+> Ask the drummer to call the pace | He calls it loudly and the horses take no notice. | morale 2
+@ camp_snow_cloth any
+: Snow is settling on the outer tents. The baggage captain says there are blankets for half the watch.
+> Give blankets to the wettest men | The dry men complain, then share their coats. | goods cotton -1, morale 2
+> Move the watch inside the store tent | The grain stays outside in snow for an hour. | food -1, health 1
+> Keep the watch in place | The men stay alert and cold. The captain promises hot tea at dawn. | health -1, morale -1
+@ camp_messenger any
+: A courier arrives with two sealed letters and cannot remember which prince sent which.
+> Check the seals with the clerk | The clerk identifies one seal. The other letter must wait for its sender. | deed learning 1, wait 1
+> Open both letters | One is a supply list. The other is a private family note. | deed lies -1, renown -1
+> Send the courier back to ask | He rides away and returns before night with the names. | food -1, deed honour 1
+@ camp_firewood any
+: The firewood stack is wet. The cook says the next meal will be cold unless someone finds dry kindling.
+> Break up an old crate | The crate burns well. Its owner asks who will replace it. | money -6, food 1
+> Send men to the dry grove | They return with branches and a complaint from the grove keeper. | wait 1, deed justice -1
+> Eat the bread cold | The meal is plain. The cook says he will remember this at the next feast. | morale -1
+@ camp_rope_tent any
+: A tent rope is fraying, and the wind is rising. The person inside is asleep after a night watch.
+> Replace the rope quietly | The tent holds. The sleeper does not wake until morning. | money -6
+> Wake the sleeper and move tents | He moves, then asks for the reason after his boots are on. | morale -1, wait 1
+> Tie it to the supply cart | The rope holds until the cart is needed at dawn. | deed trade 1
+@ camp_bird any
+: A small bird has nested in the spare helmet. The armourer says the helmet is due back to the store.
+> Move the nest to a tree | The bird flies off. The armourer cleans the helmet. | deed peace 1
+> Leave the helmet until the chicks hatch | The armourer borrows another one and writes a stern note. | wait 3
+> Ask the armourer for a basket | He makes a small basket from scrap leather. The bird seems unimpressed. | money -6, morale 1
+@ camp_soup any
+: The soup tastes of smoke, pepper, and somebody's brass button. The cook says the button was already in the pot.
+> Ask the cook for a second pot | The second pot is clean and much less interesting. | food -1, morale 1
+> Find the owner of the button | A guard admits it fell from his coat. He pays for the soup. | money 5, deed justice 1
+> Eat carefully | The button is recovered. The cook asks if you want it polished. | morale -1
+@ camp_wheel any
+: A wagon wheel is loose. The driver says it has been loose since Lahore and is now part of the team.
+> Tighten it before the march | The wheel is sound. The driver is annoyed you noticed. | goods iron -1
+> Put the cart at the back | The road is smoother there. The driver calls it a promotion. | morale 1
+> Leave it for the next village | The cart makes it to camp. The axle will not make it another day. | wait 1, goods grain -1
+@ camp_night_watch any
+: The night watch has gone quiet. One guard is missing from his post and the bell rope hangs untouched.
+> Search the nearby tents | He is helping a sick child. The watch is reset and the child is warm. | wait 1, deed peace 1
+> Ring the alarm | The camp wakes; the guard returns with a healer. | morale -2, deed honour 1
+> Leave the post empty | No trouble comes before dawn. The captain will still ask for an account. | deed justice -1
