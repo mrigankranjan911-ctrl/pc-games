@@ -148,3 +148,69 @@
 > [leave] I should have asked how she was. | Yes. You should have. Ask the next person sooner. | like 3
 > [kind] Take this glove for her. | I will. She will judge the stitching and ignore the colour. | like 4
 > [honest] I wanted your skill, not your bird. | A fair answer. Still, she goes where I go. | like 2
+
+@ e_uzbek stranger
+: The wind was better in my valley. The people were worse. I miss the wind.
+> [tease] Have you tried asking it back? | I wrote twice. It has not answered. | like 4
+> [honest] What happened to the valley? | My cousin took it. His nephew took it from him. It is a family tradition now. | like 5
+> [brave] You can win it back. | I could. I am trying to become old enough not to want to. | like 3
+
+@ e_uzbek road1
+: This horse has a decent stride. The saddle is terrible. I shall complain to the horse.
+> [kind] I can find you a better saddle. | Find me one that does not announce my arrival to the whole camp. | like 5
+> [tease] The horse may defend itself. | Then it will have to make a better argument than the saddle. | like 4
+> [hard] Ride what we have. | I am. I am also making a list of what we have. | like 1
+
+@ e_uzbek road2
+: I sent my nephew a map of the valley. He wrote back that the river has moved.
+> [learned] Rivers do that. | Yes. My nephew is pleased to have discovered water. | like 4
+> [honest] Do you want to return? | Some mornings. Other mornings I want to send him a better map. | like 5
+> [tease] Tell him to move the valley. | I did. His reply was rude and geographically sound. | like 6
+
+@ e_uzbek trouble
+: We have enough coin to buy feed or pay the guides. We do not have enough for both, and the guides know the back pass.
+> [trade] Buy the feed and ask the guides to wait. | They will wait, then charge for waiting. Still, the horses will stand. | like 4, money -20, food 3
+> [brave] Pay the guides and ride light. | I will tell the horses their oats are delayed. They will be less polite than the guides. | like 5, money -30, wait 1
+> [honest] Send two men to scout the pass. | A sensible risk. I will send the ones who know what a quiet slope looks like. | like 6, men -2
+
+@ e_uzbek secret needs like 40
+: Before I rode south, I sent my nephew the only map I had of the valley. I thought he would need it more than I would.
+> [kind] You gave him a chance. | I gave him a map. He still had to keep the water channels open. | like 7, learn secret
+> [hard] He may have taken the land anyway. | He did. It is easier to be angry at a person than at a page. | like 4, learn secret
+> [boast] We will ride back and reclaim it. | Perhaps. I will not take it from a child who has not asked for help. | like 3
+
+@ e_uzbek quarrel
+: Leyla says I ride like an uncle who knows he has been caught. I say she rides like a messenger who lost the message.
+> [tease] At least you agree on the horses. | We agree on the horses. We disagree on whether she was sent after me. | like 4
+> [honest] Ask her what she wants. | I did. She asked why I care. I dislike questions with no saddle. | like 5
+> [hard] Stop taking shots at each other. | Fine. I will save my best insults for people who deserve them. | like 2
+
+@ e_uzbek parting
+: I have listened to you promise pasture, rank, and a place at court. I wanted a quiet patch of grass. I have found a road toward one.
+> [honest] I mistook your patience for ambition. | It happens. Ambition is louder and easier to recruit. | like 2
+> [kind] Take enough coin to settle. | I will take enough to buy feed. The pasture can wait another season. | like 4
+> [leave] I will not stop you. | Good. I have stopped myself often enough. | like 3
+
+@ e_uzbek love1
+: You found a dry blanket for me and a damp one for the horse. The horse has filed a complaint.
+> [tease] I thought you liked complaints. | I like them better when they can be read. The horse's handwriting is poor. | love 3
+> [kind] I can swap them. | No. Sit a while. I can warm the damp one by the fire. | love 5
+> [honest] I wanted you comfortable. | I am. I am also beginning to suspect you noticed. | love 4
+
+@ e_uzbek love2 needs love 24
+: I have spent more time telling you about a valley I left than telling you about the person I am now. That seems unfair to both of us.
+> [honest] Tell me what you want now. | A small pasture, an honest account, and a chair nobody expects me to leave. | love 6
+> [brave] Come build that life with me. | I might. First I want one season where nobody sends for me. | love 4
+> [tease] I can find a chair. | Find one with a back. My age is catching up with my jokes. | love 3
+
+@ e_uzbek love3 needs love 42
+: I want to stay with you if I can keep my own purse and refuse a ride when I am tired. Can you live with that?
+> [honest] Yes. I would rather hear you say no than watch you ride hurt. | He lays his hand over yours. "Then I will stay." | love 7
+> [kind] Take the season you asked for. | Thank you. If I come back, I will come back because I want to. | love 5
+> [hard] I need a companion who follows orders. | Then we have no match. I wish you a better one. | love -3
+
+@ e_uzbek camp needs love 50
+: He sets a kettle near the tent flap and puts both saddles under cover. Outside, the rain turns the path to dark paste.
+> [kind] Stay and share the quiet. | He pours tea into two cups. At the flap he says, "I will take first watch, if you want the sleep." | love 5
+> [tease] The horse gets the dry blanket. | The horse has a better lawyer. He sits beside you until the kettle cools, then draws the flap closed for the night. | love 4
+> [leave] I need the tent to myself. | He nods, leaves the kettle within reach, and says good night from outside. | love 2
