@@ -348,7 +348,7 @@ func _siege(id: String) -> void:
 	var c: Dictionary = World.data.cities[id]
 	var st: Dictionary = w.s.cities[id]
 	var k: Dictionary = w.s.camp_at
-	var box := _page("The siege of %s" % c.name, _scene("siege"), ["Your tents are up. Theirs is the better view.", "They're singing on the wall tonight. It's meant for you, and it's quite good.", "It's gone quiet inside. A dog was barking last week, and now it isn't.", "A woman lowers a basket from the wall every evening. Your men have begun putting bread in it."][mini(k.days / 6, 3)])
+	var box := _page("The siege of %s" % c.name, _scene("siege_wall"), ["Your tents are up. Theirs is the better view.", "They're singing on the wall tonight. It's meant for you, and it's quite good.", "It's gone quiet inside. A dog was barking last week, and now it isn't.", "A woman lowers a basket from the wall every evening. Your men have begun putting bread in it."][mini(k.days / 6, 3)])
 	_note(box, "Day %d. %d men on the walls, %s. You've food for %d days." % [k.days, st.garrison, "fed and cheerful" if k.days < 10 else ("on half rations" if k.days < 20 else "eating the horses"), int(w.food_days())])
 	if k.days >= 10:
 		if k.get("word_day", -9) != k.days:
@@ -941,7 +941,7 @@ func _ask_family(id: String, back: Callable) -> void:
 	w.wed(id, true)
 	app.sound("love")
 	_digest_quiet()
-	_tell("A wedding", _scene("wedding", 300), "Three days, four hundred guests, one elephant with opinions. %s leans over while the priest's looking for his place. \"%s,\" you're told, \"and don't you forget it.\"\n\n%s will ride with you now." % [k.name, World.cap(k.want), k.name.split(" ")[0]], back)
+	_tell("A wedding", _scene({M = "wedding_muslim", X = "wedding_church"}.get(w.s.me.faith, "wedding_hindu"), 300), "Three days, four hundred guests, one elephant with opinions. %s leans over while the priest's looking for his place. \"%s,\" you're told, \"and don't you forget it.\"\n\n%s will ride with you now." % [k.name, World.cap(k.want), k.name.split(" ")[0]], back)
 
 
 func _ask_lover(id: String, back: Callable) -> void:
@@ -973,7 +973,7 @@ func village_menu(id: String) -> void:
 	w.s.at = id
 	var realm: String = w.s.cities[v.city].realm
 	var burnt: bool = w.s.day - st.burnt < 60
-	var pic: String = "famine" if burnt else {delta = "river", coast = "hooghly", mountain = "pirpanjal", desert = "road"}.get(World.data.cities[v.city].land, "village")
+	var pic: String = "famine" if burnt else {delta = "river", coast = "hooghly", mountain = "village_hills", hills = "village_hills", desert = "village_desert", plains = "village_plains"}.get(World.data.cities[v.city].land, "village")
 	var box := _page(v.name, _scene(pic), v.text if not burnt else "There's a dog, two walls and a smell of wet ash. It'll be a village again. It isn't one now.")
 	_note(box, "%s. Headman: %s. %s They think %s of you.%s" % [World.data.samaj[v.samaj].name, v.head, "It makes %s." % World.data.goods[v.makes].name.to_lower(), _rel_text(st.rel), " This village is yours." if id in w.s.fiefs else ""])
 	if burnt:
@@ -1730,7 +1730,7 @@ func _camp() -> void:
 	if w.s.at != "":
 		say("You're in a town. There are beds.")
 		return
-	var box := _page("Camp", _scene("c_winter" if World.land_at(w.s.pos) == "mountain" else "morning", 280), "Fires, tents, somebody tuning something. The men are arguing about which of the four princes snores.")
+	var box := _page("Camp", _scene("camp_snow" if World.land_at(w.s.pos) == "mountain" else "camp_night", 280), "Fires, tents, somebody tuning something. The men are arguing about which of the four princes snores.")
 	_act(box, "Drill the men for three days", func():
 		for i in 3:
 			w.step(1.0)

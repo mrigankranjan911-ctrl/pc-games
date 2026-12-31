@@ -50,4 +50,21 @@ func _init() -> void:
 	app.creator._portrait()
 	app.creator.show_page(1)
 	await shot("9_woman")
+	app.hero.painted = true
+	app.hero.face = "p_north_2"
+	app.creator._portrait()
+	app.creator.show_page(1)
+	await shot("10_painted")
+	c = app.campaign
+	if is_instance_valid(c):
+		c.queue_free()
+	app.hero.name = "Tara"
+	app.creator.name_box = null
+	app.begin()
+	c = app.campaign
+	c.w.s.lords.kaul.party = -1
+	c.lord("kaul", c.close)
+	await shot("11_lord")
+	c.village_menu(World.data.villages.keys()[0])
+	await shot("12_village")
 	quit()

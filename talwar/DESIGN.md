@@ -57,11 +57,11 @@ Claude owns the code and checks everything. Nyx (ChatGPT) writes people, talk, e
 
 ## Next
 
-Nyx's second try at companions, relatives and village stories (`nyx/REDO.md`; the first was mostly copied, so it isn't in); the other town styles (Rajput, Deccani, southern temple, eastern river, foreign quarter) one kingdom at a time; muskets and elephants; tournaments; building in villages.
+Companions, relatives and village stories written one at a time (`nyx/REDO.md`; what's on `nyx/night` so far is still mostly repeated, so it isn't in); the other town styles (Rajput, Deccani, southern temple, eastern river, foreign quarter) one kingdom at a time; muskets and elephants; tournaments; building in villages.
 
 ## Still missing in the art
 
-About 38 lords have a painted shield instead of a portrait until Nyx's arrive.
+Every lord, companion and relative has a portrait. Nyx's came with names and pictures shuffled, so `tools/take_paintings.py` holds the right pairs. Lords' ages were changed where the painting is clearly younger and the man is little known.
 
 ## People
 

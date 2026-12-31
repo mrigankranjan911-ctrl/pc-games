@@ -142,7 +142,11 @@ func _you(v: Control) -> void:
 	app._pick(v, "The world is", ["Calm", "Normal", "Wild"], hero.wild, func(i): hero.wild = i, ["Fewer shocks, gentler blows", "", "More trouble, harder fights"])
 
 
+var paint_of := ""          ## whose paintings are on show; "" means your own people's
+
+
 func _changed_people() -> void:
+	paint_of = ""
 	if not hero.get("touched", false):
 		hero.own = Own.roll(hero.sex, hero.samaj, rng)
 	Story.tidy(hero)
@@ -159,11 +163,16 @@ func _face(v: Control) -> void:
 		_portrait()
 		show_page(1), ["The same face rides into battle and walks the streets", "In battle you'll wear the closest face there is"])
 	if painted:
+		var folk: String = paint_of if paint_of != "" else app.PEOPLES.get(hero.samaj, "north")
+		var names: Array = app.PAINTED.keys()
+		app._pick(v, "People", names.map(func(k): return app.PAINTED[k][0]), names.find(folk), func(i):
+			paint_of = names[i]
+			show_page(1))
 		var flow := HFlowContainer.new()
 		flow.add_theme_constant_override("h_separation", 10)
 		flow.add_theme_constant_override("v_separation", 10)
 		v.add_child(flow)
-		for f in (app.FACES if hero.sex == "f" else app.MEN):
+		for f in app.paintings(folk, hero.sex):
 			var b := Button.new()
 			b.custom_minimum_size = Vector2(150, 184)
 			var pic := Kit.portrait("women/%s_t.jpg" % f if hero.sex == "f" else "men/%s.jpg" % f, 140, hero.sex == "f")

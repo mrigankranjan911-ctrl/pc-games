@@ -44,6 +44,25 @@ const MEN := ["player_m1", "player_m2", "player_m3", "player_m4", "player_m5", "
 const HEADS := {player_m1 = "m3", player_m2 = "m1", player_m3 = "m3", player_m4 = "m8", player_m5 = "m1", player_m6 = "m7", player_m7 = "m3", player_m8 = "m5",
 	noor_l = "f3", taja = "f1", shin_saw = "f3", zoon = "f3", phoolmati = "f2", vaidehi = "f1", nayantara = "f2", laleh = "f3"}
 const FACES := ["noor_l", "taja", "shin_saw", "zoon", "phoolmati", "vaidehi", "nayantara", "laleh"]
+## Nyx's paintings: name on the button, faces in battle for a man and a woman, and which of the men's six there are (some went to lords)
+const PAINTED := {north = ["Hindustan", "m1", "f1", [3, 5]], punjab = ["Punjab", "m11", "f1", [1, 4, 5, 6]], afghan = ["Afghan", "m3", "f3", [1, 3, 4, 5]], turk = ["Turan and Iran", "m9", "f3", [2, 3, 4, 5, 6]],
+	bengal = ["Bengal", "m10", "f4", [1, 2, 3, 5, 6]], forest = ["Forest", "m7", "f2", [1, 2, 3, 4, 6]], deccan = ["Deccan", "m10", "f4", [2, 4, 5, 6]], south = ["South", "m7", "f2", [1, 3, 5, 6]],
+	habshi = ["Habshi", "m5", "f2", [1, 2, 3, 4, 5, 6]], firangi = ["Firangi", "m6", "f3", [1, 2, 3, 4, 5, 6]], old = ["Others", "m1", "f1", []]}
+const PEOPLES := {jats = "punjab", khatris = "punjab", afghans = "afghan", turks = "turk", sayyids = "turk", marathas = "deccan", forest = "forest", firangis = "firangi", outside = "deccan", weavers = "bengal"}
+
+
+static func paintings(folk: String, sex: String) -> Array:
+	if folk == "old":
+		return FACES if sex == "f" else MEN
+	return ([1, 2, 3, 4, 5, 6] if sex == "f" else PAINTED[folk][3]).map(func(n): return "p_%s_%d" % [folk, n])
+
+
+static func battle_head(face: String, sex: String) -> String:
+	var p := face.split("_")
+	if p.size() == 3 and p[0] == "p" and PAINTED.has(p[1]):
+		return PAINTED[p[1]][2 if sex == "f" else 1]
+	return HEADS.get(face, "f1" if sex == "f" else "m1")
+
 
 var easy_block := false
 var warnings := true
@@ -357,7 +376,7 @@ func begin() -> void:
 		creator._keep_name()
 	if hero.name == "":
 		hero.name = "Veer" if hero.sex == "m" else "Chandni"
-	hero.head = HEADS.get(hero.face, "m1")
+	hero.head = battle_head(hero.face, hero.sex)
 	if hero.get("painted", false):
 		hero.erase("own")
 	var w := World.new()
