@@ -8,7 +8,7 @@ birth|lamp|Temple quarter|You were born behind the kitchen where lamps were trim
 birth|caravan|Caravan child|You arrived between two pack trains, under a felt awning, while your aunt counted mules.|any|skill sword 1, money 200, wage -25|caravan
 birth|keel|Shipboard birth|The ship's cook swore you came during a storm. Your mother says the sea was calm and the cook was drunk.|faith X|skill command 1, samaj herders 20, money -200|keel
 birth|dawn|Dawn court|Your father served a court household; you learned that a servant's child still hears every quarrel.|faith M|skill trade 1, money 200, wage -25|dawn
-birth|loom|Weaver's door|The loom paid rent before it paid for sweets. Your sister learned the accounts before the pattern.|samaj weavers|skill talk 1, money 200, wage -25|loom
+birth|loom|Weaver's door|The loom paid rent before sweets. Your sister learned the same sums as the court clerk's son, but only he was offered a post.|samaj weavers|skill talk 1, money 200, wage -25|loom
 birth|iron|Smith's yard|You slept near the forge and learned the price of iron by its sound on the anvil.|samaj artisans|skill charm 1, money 200, wage -25|iron
 birth|herd|Herding camp|Your family moved with cattle. A clerk's boundary line never reached your grazing ground.|samaj herders|skill scout 1, samaj herders 20, money -200|herd
 birth|seed|Tenant field|Your mother saved seed in a jar while the collector measured the crop twice.|samaj jats|skill sword 1, money 200, wage -25|seed
@@ -83,20 +83,20 @@ road|widowroad|Widow's road|You left after your husband's kin claimed your earni
 road|mountainroad|Pass road|Snow closed your valley road. You took a guide's warning and ignored his fee.|home kabul|skill trade 1, money 200, wage -25|mountainroad
 road|delta|Delta road|You left the river after a boat owner claimed your share. You took a pole and a witness.|home dhaka|skill talk 1, money 200, wage -25|delta
 road|service|Court road|You left for service in Agra with a letter from a teacher and the shirt you wore to his funeral.|home agra|skill charm 1, money 200, wage -25|service
-flaw|temper|Temper|You can go from a quiet cup of tea to a broken cup in one sentence. Last week, the cup was not at fault.|any|money 200, skill sword -1, money -200|temper
-flaw|debt|Debt|You borrowed for a horse and sold the horse to pay a different lender. Both men still know your name.|any|money 200, skill command -1, money -200|debt
-flaw|drink|Drink|You drink when the camp sleeps and promise to stop when it wakes. The cook has heard this before.|any|money 200, skill trade -1, money -200|drink
-flaw|vanity|Vanity|You check your reflection in polished shields. One day a shield was pointed the other way.|any|money 200, skill talk -1, money -200|vanity
-flaw|leg|Bad leg|Your left leg stiffens in cold weather. You tell everyone it is the saddle.|any|money 200, skill charm -1, money -200|leg
-flaw|truth|Can't lie|You cannot tell a useful lie, even when the truth will cost a friend.|any|money 200, skill scout -1, money -200|truth
-flaw|lie|Can't stop lying|You lie about small things, then need a larger story to carry them. The ledger is tired of you.|any|money 200, skill sword -1, money -200|lie
-flaw|sleep|Light sleeper|You wake at every footstep and lose patience by breakfast.|any|money 200, skill command -1, money -200|sleep
-flaw|gamble|Dice habit|You know the odds and still keep throwing. The dice know your purse by touch.|any|money 200, skill trade -1, money -200|gamble
-flaw|pride|Pride|You take correction as a challenge and silence as agreement.|any|money 200, skill talk -1, money -200|pride
-flaw|jealous|Jealousy|You count who gets invited to supper and remember who sat nearest the fire.|any|money 200, skill charm -1, money -200|jealous
-flaw|stubborn|Stubbornness|Once you choose a road, you keep to it after the bridge is gone.|any|money 200, skill scout -1, money -200|stubborn
-flaw|fear|Fear of water|You will cross a river, but not while anyone watches.|sex f|money 200, skill sword -1, money -200|fear
-flaw|boast|Boasting|You promise a victory before you know the number of horses.|home delhi|money 200, skill command -1, money -200|boast
+flaw|temper|Temper|You can go from a quiet cup of tea to a broken cup in one sentence. Last week, the cup was not at fault.|any|money 200, skill talk -1, samaj outside -20|temper
+flaw|debt|Debt|You borrowed for a horse and sold the horse to pay a different lender. Both men still know your name.|any|money 200, skill trade -1, samaj rajputs -20|debt
+flaw|drink|Drink|You drink when the camp sleeps and promise to stop when it wakes. The cook has heard this before.|any|money 200, skill sword -1, samaj kayasths -20|drink
+flaw|vanity|Vanity|You check your reflection in polished shields. One day a shield was pointed the other way.|any|money 200, skill command -1, samaj khatris -20|vanity
+flaw|leg|Bad leg|Your left leg stiffens in cold weather. You tell everyone it is the saddle.|any|money 200, skill scout -1, samaj jats -20|leg
+flaw|truth|Can't lie|You cannot tell a useful lie, even when the truth will cost a friend.|any|money 200, skill charm -1, samaj herders -20|truth
+flaw|lie|Can't stop lying|You lie about small things, then need a larger story to carry them. The ledger is tired of you.|sex m|money 200, skill talk -1, samaj artisans -20|lie
+flaw|sleep|Light sleeper|You wake at every footstep and lose patience by breakfast.|home delhi|money 200, skill trade -1, samaj weavers -20|sleep
+flaw|gamble|Dice habit|You know the odds and still keep throwing. The dice know your purse by touch.|faith X|money 200, skill sword -1, samaj banjaras -20|gamble
+flaw|pride|Pride|You take correction as a challenge and silence as agreement.|sex f|money 200, skill command -1, samaj sayyids -20|pride
+flaw|jealous|Jealousy|You count who gets invited to supper and remember who sat nearest the fire.|home agra|money 200, skill scout -1, samaj afghans -20|jealous
+flaw|stubborn|Stubbornness|Once you choose a road, you keep to it after the bridge is gone.|faith S|money 200, skill charm -1, samaj turks -20|stubborn
+flaw|fear|Fear of water|You will cross a river, but not while anyone watches.|sex f|money 200, skill talk -1, samaj marathas -20|fear
+flaw|boast|Boasting|You promise a victory before you know the number of horses.|home delhi|money 200, skill trade -1, samaj firangis -20|boast
 vow|justice|Justice vow|You swore no one in your company would take a village's grain without payment. The quartermaster heard you.|any|skill command 1, money 200, wage -25|justice
 vow|homeward|Home vow|You swore to return with enough money to repair the roof. Your mother marked the date on the door.|any|skill trade 1, money 200, wage -25|homeward
 vow|revenge|Revenge vow|You swore to find the officer who took your sister's land. You remember his ring.|any|skill talk 1, money 200, wage -25|revenge
