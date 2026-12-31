@@ -6,7 +6,7 @@ func _init() -> void:
 	for lv in ([int(a[0])] if a.size() else [0, 1, 2]):
 		for n in ([int(a[1])] if a.size() > 1 else [1, 10, 25]):
 			var life := 0.0; var blows := 0; var landed := 0; var won := 0; var taken := 0; var kills := 0; var long := 0.0
-			var runs := 24 if n < 25 else 10
+			var runs := (72 if n == 1 else 24) if n < 25 else 10
 			for r in runs:
 				var b := Battle.new(r + 1)
 				b.damage_to_player = [0.6, 0.85, 1.0][lv]

@@ -243,18 +243,26 @@ func _lose_horse(who: Fighter, dead: bool) -> void:
 		m.gone = 0.0
 
 
-func _arrows() -> void:
+var trails: Trails
+
+func _arrows(dt: float) -> void:
 	var seen := {}
+	if trails == null:
+		trails = Trails.new()
+		world.add_child(trails)
 	for a in battle.arrows:
 		seen[a.id] = true
 		if not flying.has(a.id):
 			flying[a.id] = _arrow_model()
 		var n: Node3D = flying[a.id]
-		_point(n, a.pos + Vector3(0, field.height(a.pos.x, a.pos.z), 0), a.vel)
+		var at: Vector3 = a.pos + Vector3(0, field.height(a.pos.x, a.pos.z), 0)
+		_point(n, at, a.vel)
+		trails.add(a.id, at - a.vel.normalized() * 0.6, 0 if a.by.is_player else (1 if a.by.team == 0 else 2))
 	for id in flying.keys():
 		if not seen.has(id):
 			flying[id].queue_free()
 			flying.erase(id)
+	trails.draw(dt, cam.global_position)
 
 
 func _arrow_model() -> Node3D:
@@ -598,7 +606,7 @@ func _process(dt: float) -> void:
 	flick = flick.lerp(Vector2.ZERO, 1.0 - exp(-dt * 7.0))
 	if not playing or paused:
 		return
-	_arrows()
+	_arrows(dt)
 	for m: HorseView in strays:
 		if m.gone < 25.0:
 			m.wander(dt)

@@ -244,9 +244,9 @@ func _audience() -> void:
 	half = Vector2(8.2, 13.0)
 	H = 5.2 if _timber() else 6.3
 	start = Vector3(0, 0, -half.y + 1.6)
-	var stone: Color = S.trim if not _timber() else S.wood.lightened(0.08)
+	var stone: Color = {southern = Color(0.70, 0.64, 0.55), mughal = Color(0.80, 0.77, 0.72)}.get(S.kind, S.trim if not _timber() else S.wood.lightened(0.08))
 	var code := _stone()
-	var wall: Color = {mughal = Color(0.90, 0.86, 0.80), rajput = Color(0.90, 0.82, 0.70)}.get(S.kind, S.house[0])
+	var wall: Color = {mughal = Color(0.80, 0.77, 0.71), rajput = Color(0.90, 0.82, 0.70)}.get(S.kind, S.house[0])
 	var skin := Masonry.MARBLE if S.kind in ["mughal", "rajput"] else Masonry.PLASTER
 	var gold := Color(0.88, 0.66, 0.30)
 	var u := Vector3.UP

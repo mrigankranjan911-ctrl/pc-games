@@ -376,7 +376,7 @@ func _great_look(p: Dictionary, sex: String, culture: String, kind: String) -> D
 	var l := TownScene.folk(kind, sex, r, true)
 	l.dye = ["8a1f2a", "2a4a6a", "3f6a4a", "c9a04a", "6a2a5a", "e8dcc0", "a8481e", "35566e", "d8c8a0"][r.randi() % 9]
 	l.dye2 = ["d9a441", "e0c080", "b5382c", "f0e8d6"][r.randi() % 4]
-	l.print = 0.9
+	l.print = 2.0      # brocade
 	if sex == "m":
 		if p.get("faith", "") == "C" and kind == "firangi":
 			return {body = "m_jama", head = "m6", hat = "hat", dye = "2a2a30", dye2 = "f0e8d6", print = 0.0}

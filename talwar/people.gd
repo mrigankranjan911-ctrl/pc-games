@@ -39,6 +39,7 @@ static func cloth(skin: Color, dye: Color, dye2: Color, print_ := 0.0) -> Shader
 			c = c.lerp(Color(1, 1, 1) * c.get_luminance(), 0.16) * 0.94      # vegetable dyes, and sun
 			m.set_shader_parameter(p[0], Vector3(c.r, c.g, c.b))
 		m.set_shader_parameter("print_", print_)
+		m.set_shader_parameter("weave", load("res://assets/people/cloth.webp"))
 		mats[key] = m
 	return mats[key]
 
@@ -101,20 +102,9 @@ uniform float print_;
 instance uniform float blood = 0.0;
 varying float code;
 %s
-float hash(vec2 p) { return fract(sin(dot(p, vec2(12.99, 78.23))) * 43758.5); }
-float noise(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
-float folds(vec2 u) {
-	float bend = noise(u * vec2(5.0, 4.0)) * 2.4;
-	return noise(vec2(u.x * 26.0 + bend, u.y * 5.0)) * 0.62 + noise(vec2(u.x * 11.0 - bend, u.y * 17.0 + bend * 2.0)) * 0.55;
-}
-vec3 bump(vec3 at, vec3 n, float h) {
-	vec3 dx = dFdx(at); vec3 dy = dFdy(at);
-	vec3 r1 = cross(dy, n); vec3 r2 = cross(n, dx);
-	float det = dot(dx, r1);
-	vec3 g = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2);
-	return normalize(abs(det) * n - g);
-}
+// cloth sheet: red shade, green and alpha normal, blue roughness. 0 cotton, 1 folds, 2 brocade, 3 quilting, 4 mail, 5 velvet, 6 leather, 7 satin
+uniform sampler2DArray weave : filter_linear_mipmap_anisotropic, repeat_enable;
+vec2 slope(vec4 t) { return t.ag * 2.0 - 1.0; }
 void vertex() { code = COLOR.a * 5.0; }
 void fragment() {
 	int kind = int(round(code));
@@ -122,52 +112,55 @@ void fragment() {
 	ROUGHNESS = 0.92;
 	METALLIC = 0.0;
 	SPECULAR = 0.25;
-	float far = clamp(1.4 - length(VERTEX) * 0.12, 0.0, 1.0);
+	vec2 tilt = vec2(0.0);
 	if (kind == 1) { c *= pow(pow(skin, vec3(2.2)) * 0.70, vec3(0.4545)); ROUGHNESS = 0.55; SPECULAR = 0.4; BACKLIGHT = lit(skin) * vec3(0.3, 0.1, 0.06); }
 	else if (kind == 2 || kind == 3) {
-		float ply = folds(UV);
-		c = mix(vec3(1.0), c, 0.8);
-		c *= kind == 2 ? dye : dye2;
-		c *= 0.80 + 0.30 * ply;
-		vec2 w = UV * vec2(1500.0, 1500.0);
-		float near = smoothstep(1.6, 0.8, length(VERTEX));
-		c *= 1.0 - near * 0.12 * (0.5 + 0.5 * sin(w.x)) * (0.5 + 0.5 * sin(w.y));
-		c *= 0.95 + 0.10 * noise(UV * vec2(9.0, 7.0));
-		if (print_ < 0.0) {      // quilting, stitched in diamonds
-			vec2 q = abs(fract(vec2(UV.x + UV.y, UV.x - UV.y) * 17.0) - 0.5) * 2.0;
-			float puff = sqrt(max(0.0, 1.0 - max(q.x, q.y)));
-			ply = ply * 0.45 + puff * 0.42 * step(0.05, far);
-			c *= 0.62 + 0.42 * smoothstep(0.0, 0.45, puff);
-		}
-		if (kind == 2 && print_ > 0.0) {
-			vec2 q = UV * vec2(26.0, 20.0);
+		c = mix(vec3(1.0), c, 0.8) * (kind == 2 ? dye : dye2);
+		vec4 f = texture(weave, vec3(UV.x * 0.995, UV.y * 0.8, 1.0));
+		float layer = 0.0; float size = 4.0; float bite = 0.8;
+		if (print_ < 0.0) { layer = 3.0; size = 2.985; bite = 3.6; }
+		else if (print_ > 1.5) { layer = kind == 2 ? 2.0 : 7.0; size = 2.985; bite = 1.0; }
+		vec4 t = texture(weave, vec3(UV * size, layer));
+		if (layer == 2.0) c = mix(c, mix(dye2, vec3(0.86, 0.66, 0.30), 0.55), smoothstep(0.44, 0.52, t.r) * 0.75);
+		c *= (0.45 + 1.1 * f.r) * (0.25 + 1.5 * t.r);
+		float glint = 0.0;
+		if (kind == 2 && print_ > 0.0 && print_ < 1.5) {
+			vec2 q = UV * vec2(25.87, 20.0);
 			q.x += 0.5 * mod(floor(q.y), 2.0);
-			vec2 f = fract(q) - 0.5;
-			f.x += f.y * f.y * 0.5;
-			float leaf = smoothstep(0.17, 0.13, length(f * vec2(1.35, 0.85)) + f.y * 0.12);
-			float dot_ = smoothstep(0.05, 0.03, length(f - vec2(0.0, -0.33)));
+			vec2 e = fract(q) - 0.5;
+			e.x += e.y * e.y * 0.5;
+			float leaf = smoothstep(0.17, 0.13, length(e * vec2(1.35, 0.85)) + e.y * 0.12);
+			float dot_ = smoothstep(0.05, 0.03, length(e - vec2(0.0, -0.33)));
 			c = mix(c, mix(dye2, vec3(0.80, 0.66, 0.36), 0.45), max(leaf, dot_) * print_ * 0.85);
 		}
-		if (far > 0.05) NORMAL = bump(VERTEX, NORMAL, ply * 0.011 * far);
+		tilt = slope(f) * (print_ < 0.0 ? 0.35 : 0.62) + slope(t) * bite;
+		ROUGHNESS = print_ > 1.5 ? 0.62 : 0.90;
+		SPECULAR = print_ > 1.5 ? 0.45 : 0.22;
 	} else if (kind == 4) {
-		vec2 r = UV * vec2(115.0, 115.0);
-		far = smoothstep(6.0, 2.0, length(VERTEX));
-		r.x += 0.5 * mod(floor(r.y), 2.0);
-		float ring = abs(length(fract(r) - 0.5) - 0.32);
-		float k = mix(0.62, smoothstep(0.22, 0.04, ring), far);
-		c *= vec3(0.46, 0.46, 0.49) * (0.30 + 0.95 * k) * (0.86 + 0.28 * noise(UV * vec2(18.0, 9.0)));
-		ROUGHNESS = 0.48; METALLIC = 0.55; SPECULAR = 0.6;
+		vec4 t = texture(weave, vec3(UV * 6.0, 4.0));
+		vec4 f = texture(weave, vec3(UV.x * 0.995, UV.y * 0.8, 1.0));
+		c *= vec3(0.50, 0.50, 0.53) * (0.15 + 1.5 * t.r) * (0.7 + 0.6 * f.r);
+		tilt = slope(t) * 1.1 + slope(f) * 0.4;
+		ROUGHNESS = 0.44; METALLIC = 0.6; SPECULAR = 0.6;
 	} else if (kind == 5) {
-		c *= vec3(0.62, 0.63, 0.66);
-		ROUGHNESS = 0.26 + 0.18 * noise(UV * vec2(30.0, 90.0)); METALLIC = 0.8; SPECULAR = 0.7;
+		vec4 t = texture(weave, vec3(UV * 1.6 + 0.3, 6.0));
+		c *= vec3(0.62, 0.63, 0.66) * (0.55 + 0.9 * t.r);
+		ROUGHNESS = 0.18 + 0.45 * t.r * t.r + 0.06; METALLIC = 0.85; SPECULAR = 0.7;
 	}
 	else if (abs(c.g / c.r - 0.80) < 0.03 && abs(c.b / c.r - 0.436) < 0.04) { c = pow(c, vec3(1.1)) * vec3(0.94, 0.90, 0.80); ROUGHNESS = 0.42; METALLIC = 0.85; }
-	else { c *= 0.90 + 0.16 * noise(UV * vec2(24.0, 60.0)); }
+	else { vec4 t = texture(weave, vec3(UV * 3.0, 6.0)); c *= 0.4 + 1.2 * t.r; tilt = slope(t) * 0.8; ROUGHNESS = 0.62; SPECULAR = 0.35; }
 	if (blood > 0.01 && kind >= 1 && kind <= 4) {
-		float soak = noise(UV * vec2(8.0, 7.0)) * 0.55 + noise(UV * vec2(31.0, 13.0)) * 0.30 + noise(UV * vec2(90.0, 70.0)) * 0.15;
+		float soak = (texture(weave, vec3(UV * vec2(1.3, 1.1) + 0.37, 4.0), 4.0).r - 0.5) * 1.3 + texture(weave, vec3(UV * 1.7, 1.0)).r * 0.5 + 0.25;
 		float wet = smoothstep(0.80 - blood * 0.24, 0.92 - blood * 0.24, soak);
 		c = mix(c, vec3(0.42, 0.055, 0.045), wet * (kind == 4 ? 0.6 : 0.88));
 		ROUGHNESS = mix(ROUGHNESS, 0.45, wet);
+	}
+	if (dot(tilt, tilt) > 0.0004) {      // the meshes carry no tangents, so the slope is worked out on the spot
+		vec3 dx = dFdx(VERTEX); vec3 dy = dFdy(VERTEX); vec2 ux = dFdx(UV); vec2 uy = dFdy(UV);
+		vec3 px = cross(dy, NORMAL); vec3 py = cross(NORMAL, dx);
+		vec3 T = px * ux.x + py * uy.x; vec3 B = px * ux.y + py * uy.y;
+		float k = inversesqrt(max(max(dot(T, T), dot(B, B)), 1e-20));
+		NORMAL = normalize(NORMAL + (T * tilt.x - B * tilt.y) * k * (FRONT_FACING ? 1.0 : -1.0));
 	}
 	ALBEDO = lit(c * 0.86);
 	RIM = kind == 1 || kind > 3 ? 0.0 : 0.10; RIM_TINT = 0.8;

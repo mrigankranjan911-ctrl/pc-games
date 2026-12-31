@@ -1757,6 +1757,7 @@ func after_battle(r: Dictionary, foe_men: int, foe_q: float) -> Dictionary:
 		s.comps[id].hurt = rng.randf_range(4, 14)
 		speak(id, "hurt", 0.0)
 	var worth: float = foe_men * foe_q
+	s.fights = s.get("fights", 0) + 1
 	if r.won:
 		var xp := worth * 9.0 / maxf(1.0, men())
 		for t in s.troops:

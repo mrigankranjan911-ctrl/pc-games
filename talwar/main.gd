@@ -12,12 +12,12 @@ const PRACTICE_KIT := [
 	["Horse and bow", {weapon = "turkbow", side = "talwar", coat = "padded", hat = "rajput", head = "m1", horse = "marwari"}],
 ]
 ## name, skill, share of the harm you take, how long a blow gives itself away, how many swing at you at once, the pause they leave you after a wound
-const LEVELS := [["Recruit", 0.15, 0.45, 0.60, 1, 1.3], ["Soldier", 0.45, 0.60, 0.45, 1, 0.9], ["Veteran", 0.78, 0.85, 0.32, 2, 0.4]]
-const PACES := [0.82, 1.0, 1.2]
+const LEVELS := [["Recruit", 0.15, 0.33, 0.60, 1, 1.3], ["Soldier", 0.36, 0.42, 0.50, 1, 1.4], ["Veteran", 0.78, 0.85, 0.32, 2, 0.4]]
+const PACES := [0.70, 0.84, 1.0]
 const SIZES := [["1 v 1", 1], ["10 v 10", 10], ["25 v 25", 25]]
 const LANDS := ["plains", "desert", "hills", "forest", "delta", "coast", "mountain"]
 ## [harm to the player, seconds of warning, extra enemy skill]
-const WILD := [[0.45, 0.60, -0.12, 1, 1.3], [0.60, 0.45, 0.0, 1, 0.9], [0.90, 0.30, 0.12, 2, 0.4]]
+const WILD := [[0.33, 0.60, -0.12, 1, 1.3], [0.42, 0.50, -0.05, 1, 1.4], [0.90, 0.30, 0.12, 2, 0.4]]
 const CONTROLS := "Move: W A S D, and the mouse to look.
 Attack: move the mouse to a side, hold the left button to draw back, let go to strike. Up chops down, and down thrusts.
 Block: click the right button just before the blow lands. Any side will do, because only the timing counts. If you click too early your arm tires and the blow gets through. If you click at the last moment, he reels and you've a free cut.
@@ -482,6 +482,12 @@ func fight(spec: Dictionary, then: Callable) -> void:
 	spec.at_once = spec.get("at_once", wild[3])
 	spec.breather = spec.get("breather", wild[4])
 	spec.skill = wild[2] if campaign else 0.0
+	if campaign and campaign.w.s.wild < 2:      # the first six fights are gentler, less so each time
+		var green := clampf(1.0 - campaign.w.s.get("fights", 0) / 6.0, 0.0, 1.0)
+		spec.harm *= 1.0 - 0.35 * green
+		spec.warning += 0.15 * green
+		spec.breather += 0.4 * green
+		spec.skill -= 0.08 * green
 	after = then
 	if campaign:
 		Guard.save(campaign.w)
