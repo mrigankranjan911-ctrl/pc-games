@@ -1009,3 +1009,149 @@
 > [honest] Write exactly that. | I will. You can sit here and keep the lamp from going out. | love 6
 > [kind] I can promise a visit. | Do not promise my journey for me. I want to answer her when I know the road. | love 5
 > [leave] We can go separately. | We can. I do not want that tonight; I want to finish this letter first. | love 4
+
+@ mahin stranger
+: If you want a letter from Mir Jumla, tell me what you need. If you want flattery, find the man who signs it.
+> [honest] I need the truth about the stores. | Then ask which account. There are three, and one is written in a hand that lies. | like 5
+> [learned] Who taught you to write so well? | A tired clerk, a stack of bad orders, and a mother who checked every line. | like 4
+> [coin] I can pay for your time. | Pay the copyist. I am paid by the office, even when it forgets. | like 3
+
+@ mahin court1
+: The vizier's letter says the fort is well supplied. The grain receipt says otherwise. I have placed both on the table.
+> [honest] Which one is wrong? | The letter. The receipt has the seal of the storekeeper, who cannot afford to lie twice. | like 6
+> [kind] I'll make the vizier read it. | Good. Make him read the figures aloud, slowly. | like 5
+> [boast] I'll dismiss the clerk. | He did not write the lie. Dismiss the person who ordered it. | like 2
+
+@ mahin court2 needs love 20
+: I changed a sentence in my cousin's letter. It stopped a governor from taking three villages for a debt that was already paid.
+> [learned] Which sentence? | The one saying the debt was settled in full. The old wording said 'nearly settled.' | love 5
+> [kind] You saved those villages. | The receipt saved them. I made sure the right words reached the right desk. | love 6
+> [tease] A dangerous comma. | A comma has never cost a village. A vague promise has. | love 4
+
+@ mahin family
+: My cousin wants me to marry into a house that can protect the office. I want the seal of the office to mean something when I use it.
+> [honest] Your work should remain yours. | Then tell my cousin that in front of the clerks. He believes what witnesses remember. | like 6
+> [coin] I can offer a better office. | Offer the office to the person who can do it. I won't marry a title to get a seal. | like 2
+> [kind] What is your choice? | I want a say in the match and the accounts I am responsible for. | like 5
+
+@ mahin secret needs love 40
+: I write some of Mir Jumla's letters. Sometimes I soften the order before it leaves the room; I never change the amount.
+> [honest] You keep the force, lose the insult. | Exactly. A governor can obey an order without being made to hate the man who sent it. | like 7, learn secret
+> [kind] That is careful work. | It is still work. I want the person who signs it to read every word. | like 6, learn secret
+> [hard] A clerk should copy exactly. | Then the sender should write clearly. I have not yet been given that luxury. | like 3
+
+@ mahin answer needs love 55
+: My cousin says the match is settled. I have not agreed. I want to marry you if I can keep my office and my own seal.
+> [honest] Yes. Your seal stays yours. | Then yes. I will marry you, and I will still sign my own orders. | love 7
+> [kind] Take time to decide. | I will. I need to hear my cousin's answer before I give mine. | love 5
+> [hard] The household seal will be enough. | Then no. I will not hand over work I earned because a wedding has been arranged. | love -5
+
+@ mahin married needs love 60
+: The household accounts are correct for once. I have put away the seal and taken off the ink-stained cuffs.
+> [tease] Can the seal rest? | For tonight. Tomorrow it will ask what happened to the lamp oil. | love 4
+> [kind] Let me make tea. | Make it strong. I want one conversation without a clerk asking me to repeat a number. | love 6
+> [honest] You deserve the quiet. | I do. Sit here and tell me something with no official copy. | love 7
+
+@ mahin lover needs love 60
+: My cousin has stopped sending the office papers to my tent. He says I chose a private life. I need to answer him myself.
+> [honest] I'll listen while you write. | Stay. I want to say I chose you and did not resign from my work. | love 6
+> [kind] I can bring the papers here. | Not secretly. I will ask for them in daylight, under my own name. | love 5
+> [leave] We can end this if it harms you. | I know. Tonight I want to write first and decide after I sleep. | love 4
+
+
+@ farzaneh stranger
+: I have read the books people say should settle the question. None of them settled it. You may save your sermon.
+> [learned] Which book troubled you most? | The one that promised certainty. It was poorly argued and badly bound. | like 5
+> [honest] I was not going to preach. | Good. I would rather hear what you think than what you were told to repeat. | like 4
+> [faith] Faith can answer what books cannot. | It may answer you. I have not found an answer there. | like 2
+
+@ farzaneh court1
+: A court poet called me faithless, then borrowed my copy of the histories. He has not returned it.
+> [tease] Ask him for the book, not the faith. | I did. He sent a poem. The book is still missing. | like 4
+> [honest] Does it bother you? | The theft does. The label is lazy but familiar. | like 5
+> [hard] He should not speak that way. | Let him speak. I would prefer he return what he borrowed. | like 3
+
+@ farzaneh court2 needs love 20
+: I lost an argument this morning. My opponent had a better account of the tax and I had not checked the second page.
+> [honest] You admitted it? | I corrected the record. Pride is cheaper than a village paying the wrong sum. | love 6
+> [tease] That must have hurt. | The tea was worse. It had been steeping since dawn. | love 4
+> [boast] I would never admit a loss. | That is why I would not argue with you about an account. | love 2
+
+@ farzaneh family
+: My guardian wants a match with someone who will correct my opinions. I want someone who can disagree without calling me a problem to be solved.
+> [honest] I can disagree and stay curious. | Then keep doing both. I do not want an audience or a disciple. | like 6
+> [boast] I can outargue you. | That was not the question. But now I would like to test the claim. | like 3
+> [kind] What would you ask of a match? | That he lets me finish a sentence before deciding what I believe. | like 5
+
+@ farzaneh secret needs love 40
+: I am not a believer. I hide it at court when a careless word could cost my guardian his post.
+> [honest] You should not have to pretend. | I would rather not. I also know who pays when I speak without care. | like 6, learn secret
+> [kind] I will keep your confidence. | Thank you. I am not asking you to agree. Only not to make it court gossip. | like 7, learn secret
+> [faith] You may yet find belief. | Perhaps. I have spent years reading and have not found it. Do not make my mind your project. | like 1
+
+@ farzaneh answer needs love 55
+: My guardian asks for a final answer. I would marry you if my questions remain welcome after the guests leave.
+> [honest] Yes. Keep asking them. | Then yes. I will marry you, and I will not pretend belief to make the house comfortable. | love 7
+> [kind] Wait until your guardian is ready. | I will wait. He needs to understand that my answer is mine. | love 5
+> [hard] Do not bring religion into our home. | Then no. I will not be asked to hide a part of myself to keep a room quiet. | love -5
+
+@ farzaneh married needs love 60
+: The household priest left a book at the door. I have put it beside the history of revenue, where it can remain unread in peace.
+> [tease] Which book wins? | Neither. I am tired of books being entered into contests they did not ask for. | love 4
+> [honest] You can read what you like. | I know. I will read the revenue history; it has a useful table of villages. | love 6
+> [kind] Shall we close the door? | Yes. The tea is hot and the night is quiet enough for a decent question. | love 7
+
+@ farzaneh lover needs love 60
+: My guardian says I have disgraced his house. I won't ask you to argue with him. I want you to hear me say I am not ashamed.
+> [honest] I hear you. | Stay while I write to him. I will not ask for permission to be myself. | love 7
+> [kind] I can find you another home. | I have a home. I need a little space from his anger, not a new name. | love 5
+> [leave] We can stop if it becomes unsafe. | We can. Tonight I choose to stay; tomorrow I will assess the road again. | love 4
+
+
+@ parvaneh stranger
+: Sit still. I am drawing the room, not you. Your face is only in the way of the window.
+> [tease] I will try to be less visible. | You may start by not moving the stool. | like 4
+> [honest] What are you drawing? | The light on the floor. Faces complain too much about being drawn. | like 5
+> [boast] You should draw me. | I have. You were asleep in council. It is my best work so far. | like 3
+
+@ parvaneh court1
+: The painter has flattered the governor's nose. I told him the nose is smaller; he says the governor paid for larger.
+> [tease] Can the nose be taxed? | It already is. The paint bill is twice the usual rate. | like 4
+> [honest] Will you correct it? | I will. A portrait is a record as well as a favour. | like 5
+> [coin] Pay him to repaint it. | The governor paid for the lie. I would rather show the truthful version in my own book. | like 3
+
+@ parvaneh court2 needs love 20
+: I have drawn you asleep with your mouth open. It is kinder than the portrait the court painter made while you were awake.
+> [tease] Show me the evidence. | No. You may see it when the ink is dry and your pride has left the room. | love 4
+> [honest] Was I really asleep? | You were. The meeting was about grain and lasted three hours. | love 5
+> [boast] I look better awake. | You look louder awake. That is not the same thing. | love 3
+
+@ parvaneh family
+: My family wants a sitter who will bring commissions. I want enough time to draw what I see, even if it does not please the buyer.
+> [honest] Keep your work honest. | I will. I also need paper and a table that does not wobble. | like 6
+> [coin] I'll buy your drawings. | Buy the paper from the shop. I will choose what to draw. | like 3
+> [kind] What does your family need? | A steady commission. I can take one without turning every face into praise. | like 5
+
+@ parvaneh secret needs love 40
+: I sent one of my drawings to a woman who lost her brother in the war. I drew him from memory, though I had only seen him once.
+> [kind] Did she recognise him? | She recognised the way he held the cup. That was enough. | like 7, learn secret
+> [honest] You risked getting it wrong. | Yes. I asked her to correct it. She changed the sleeve and kept the face. | like 6, learn secret
+> [hard] You should not draw the dead. | She asked for the picture. The living decide what comfort they can bear. | like 2
+
+@ parvaneh answer needs love 55
+: I want to marry you if I can keep drawing, even when the truth makes a powerful sitter frown.
+> [honest] Yes. Your hand stays your own. | Then yes. I will marry you and keep the sketchbook beside the household books. | love 7
+> [kind] Give it another season. | I will. I want to see if you still say that after a difficult portrait. | love 5
+> [hard] Draw only what our house approves. | Then no. That would make me a copyist of praise, not a painter. | love -5
+
+@ parvaneh married needs love 60
+: The guests have gone. I have left the portrait unfinished because your eye was tired and the lamp was poor.
+> [tease] Was I difficult to paint? | You kept moving. It is a serious flaw in a sitter. | love 4
+> [kind] Finish it when you like. | I will. Tomorrow, in daylight. Tonight I want to look at the real face. | love 6
+> [honest] You know me better than the portrait. | I know the way you sit when no one is asking you to lead. That is a useful likeness. | love 7
+
+@ parvaneh lover needs love 60
+: My family says I have chosen a life with no commissions. I have two waiting. I want to tell them without asking you to speak for me.
+> [honest] Tell them in your own words. | I will. Sit nearby, and let the silence be mine if they do not answer. | love 6
+> [kind] I can find patrons. | I have patrons. I need them to stop treating my work as a wedding gift. | love 5
+> [leave] We can end this if they press you. | I know. I want to stay and finish the drawing before I decide. | love 4
