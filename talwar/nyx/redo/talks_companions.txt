@@ -214,3 +214,45 @@
 > [kind] Stay and share the quiet. | He pours tea into two cups. At the flap he says, "I will take first watch, if you want the sleep." | love 5
 > [tease] The horse gets the dry blanket. | The horse has a better lawyer. He sits beside you until the kettle cools, then draws the flap closed for the night. | love 4
 > [leave] I need the tent to myself. | He nods, leaves the kettle within reach, and says good night from outside. | love 2
+
+@ farid stranger
+: The eclipse is on the seventeenth. I am selling the date, not the darkness.
+> [learned] What table did you use? | A damaged Persian table and three nights of arithmetic. The arithmetic survived. | like 6
+> [tease] Can you predict a ditch? | I can. I cannot guarantee I will notice it. | like 4
+> [coin] I will buy the date. | Then you have bought a day. Keep the receipt; the moon does not issue refunds. | like 3
+
+@ farid road1
+: The stars are clear. That is good. The road is not. I have just found the road.
+> [tease] Did the stars tell you? | They told me north. The ditch was not north. | like 4
+> [kind] Take the lantern. | Thank you. Now the stars can see me better. | like 5
+> [hard] Watch your feet. | I have begun doing that. It is exhausting. | like 2
+
+@ farid road2
+: My sister says the eclipse will frighten her goats. I told her goats have survived worse predictions.
+> [honest] Will they be safe? | Yes. I wrote her that twice, and the goats are not listening anyway. | like 6
+> [tease] Charge them for the forecast. | They pay in milk. I am already owed two bowls. | like 4
+> [leave] Let the goats decide. | They have. One is eating my chart. | like 3
+
+@ farid trouble
+: The quartermaster says we should march before dawn. The sky says the pass will cloud over. The quartermaster says the sky owes him nothing.
+> [learned] Wait for a clear interval. | I can mark the hour. The quartermaster will still argue with it. | like 5, wait 1
+> [brave] Send scouts first. | Good. Men see rocks better than constellations when there is fog. | like 6, men -2
+> [hard] March now. | Then I will tell the men the weather was consulted and outvoted. | like 1, morale -1
+
+@ farid secret needs like 40
+: I gave the eclipse date to a widow who could not pay. She had been asking whether her son's return from the army was delayed by the moon.
+> [kind] You should not have charged her. | I did not. I told her the moon does not know where her son is. | like 8, learn secret
+> [hard] That was not an answer. | It was the only answer I could give without lying. | like 5, learn secret
+> [tease] Did she believe the moon? | She believed her son would write. I hope the stars are kind to that belief. | like 4
+
+@ farid quarrel
+: Barha wants me to predict whether a bridge will hold. I can predict the water's height. I cannot tell him what a carpenter forgot.
+> [honest] Tell him exactly that. | I did. He asked if the carpenter was an honest man. That is also not in my tables. | like 5
+> [learned] Look at the wood grain. | I did. It is damp. So are the men, and neither fact gives me a date. | like 4
+> [tease] Give him an eclipse instead. | I might. He will charge the bridge admission. | like 3
+
+@ farid parting
+: You asked me for dates and then marched when the clouds came. I am going back to Delhi. The market has more listeners than this camp.
+> [honest] You were right about the pass. | I was. I would rather have been wrong. | like 3
+> [kind] Keep the lantern. | I will leave it at my sister's. The goats can have a turn with it. | like 4
+> [leave] I will miss your forecasts. | The moon will miss your attention. It has managed before. | like 2
