@@ -286,3 +286,75 @@
 > [honest] I will help move the papers. | Good. Do not fold them. The oldest page is brittle at the edge. | love 6
 > [kind] We can find a room for your work. | I want a table near the light and no one deciding which names belong there. | love 5
 > [leave] I can send you home. | I do not want to go home today. I wanted you to know what they are saying. | love 4
+
+@ gulchehra stranger
+: If you want to know whether I shoot well, set a cup at the far end and stand behind it. I do not miss.
+> [brave] I would rather watch you shoot at a target. | Sensible. I would rather not explain your injury to my uncle. | like 5
+> [tease] Does the cup deserve it? | The cup has done nothing. The target has been rude. | like 4
+> [honest] What do you want to shoot at? | Something that matters. A paper circle is not enough. | like 6
+
+@ gulchehra court1
+: My uncle says I should put the bow away when guests arrive. I said guests should arrive with a target.
+> [honest] You should decide when to put it away. | Yes. I am not asking to make every visit a contest. | like 6
+> [tease] I will bring a target. | Bring a good one. The last was mostly holes. | like 4
+> [hard] You should obey your uncle. | He may ask me. He may not answer for me. | like -3
+
+@ gulchehra court2 needs love 20
+: I hit the mark you chose. You looked at the broken cup instead of the shot.
+> [honest] I was watching what it cost. | Good. A shot has a cost after the arrow leaves too. | love 5
+> [brave] Choose a harder target. | I will. This time I will choose the range and the wind. | love 6
+> [tease] I thought you were impressed. | I was. I am also tired of proving I can break a cup. | love 4
+
+@ gulchehra family
+: My uncle wants a match that keeps my bow in his household. I want to know whether I can keep command of my own riders.
+> [honest] I will not ask for your riders. | Then let us talk about what we each command, and what we do not. | like 6
+> [kind] I can support your training. | Support is useful. I do not need a sponsor to tell me I can shoot. | like 4
+> [hard] A wife cannot lead men. | Then you are not asking to marry me. You are asking for my obedience. | like -4
+
+@ gulchehra secret needs love 40
+: I lied to my uncle once and said I had missed the target. I had hit the rope holding a prisoner’s hands.
+> [kind] You gave him a chance to escape. | He did. He also told the guard where I had aimed. I deserved that. | like 7, learn secret
+> [honest] You could have told the truth. | I could. I was afraid my uncle would praise the shot and punish the escape. | like 6, learn secret
+> [hard] You lied to the family. | Yes. I would do it again if a prisoner needed the rope cut. | like 3
+
+@ gulchehra answer needs love 55
+: I want you beside me, but I will not hand you my bow or my riders. Say yes to the person, not to command of my life.
+> [honest] Yes. I want you as you are. | Then I say yes to marrying you. I keep my bow and the right to lead. | love 7, quest gulchehra_yes
+> [kind] I want to see you lead first. | Come to the range tomorrow. Watch, do not give orders. | love 5, quest gulchehra_range
+> [hard] I want your obedience. | Then my answer is no. I will not be a quiet life you can display. | love -4
+
+@ gulchehra married needs love 60
+: My uncle has given us a wedding cup. I will keep it on the shelf, where it cannot be mistaken for a target.
+> [tease] I would never mistake it. | I know. I wanted one thing in the room no one asks me to hit. | love 4
+> [kind] I will remember that. | Good. You can help me choose the next target later. | love 5
+> [honest] Do you regret the match? | No. I chose it. I also chose to keep the bow. | love 7
+
+@ gulchehra lover needs love 60
+: My uncle says I am making the family look weak by living with you unmarried. He has stopped asking me to join the morning range.
+> [honest] Do you want to go back? | I want to return to the range. I do not want permission to be used as punishment. | love 6
+> [kind] We can make a public commitment. | I do not want a new title used to quiet my uncle. I want him to hear my answer. | love 5
+> [leave] I can end this arrangement. | I am not asking you to end it. I am asking you to come to the range with me tomorrow. | love 4
+
+@ gulchehra love1
+: You did not ask for a demonstration. You asked whether I wanted to take the bow out. That was better.
+> [honest] I wanted you to decide. | Then I choose the range. You can carry the arrows. | love 5
+> [tease] I could have hit the cup. | I believe you. I am not asking you to prove it. | love 4
+> [brave] Show me how you set your stance. | I will. Keep your shoulders low and your questions short. | love 6
+
+@ gulchehra love2 needs love 24
+: I want to know if you can stand beside me when people say I am difficult, without trying to make me easier for them.
+> [honest] I can listen before I defend you. | Good. Sometimes I will be wrong. I need to be allowed to correct myself too. | love 6
+> [kind] I will stand with you. | Stand with me after you hear what happened. I do not need a banner before the facts. | love 5
+> [tease] I am difficult too. | I have noticed. That may save us time. | love 4
+
+@ gulchehra love3 needs love 42
+: I say yes to you. I will keep my own work, my own bow, and my own answer when my family asks where I am going.
+> [honest] Yes. I will not speak in your place. | She gives you the bowstring to hold while she checks the knot. "Then we begin with trust." | love 7
+> [kind] Let us speak with your uncle together. | Together, yes. I will answer first. | love 5
+> [hard] I need you to leave the bow behind. | Then I take back my yes. I will not marry a person who fears my work. | love -3
+
+@ gulchehra camp needs love 50
+: She strings the bow beneath the awning and places the arrows beside the fire, away from the rain.
+> [kind] Stay here after the watch. | She sits with you until the kettle cools. At the flap she says, "I have the first watch; sleep." | love 5
+> [tease] The arrows have better beds. | They are dry. That is what matters. She smiles and closes the flap when you both agree. | love 4
+> [leave] I will sleep outside. | She nods and takes the watch. In the morning she leaves tea by your bow. | love 2
