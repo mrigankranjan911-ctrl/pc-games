@@ -364,3 +364,45 @@
 > [honest] You deserved an audience. | I did. I found one. The tea seller's children know the second verse now. | like 4
 > [kind] Take the old songbook. | No. It belongs to the pupils. I have the tune in my head. | like 3
 > [leave] I will remember your songs. | Remember the children singing them. That is where the song is going. | like 5
+
+@ taqarrub stranger
+: A physician is not a witness, not a judge, and not a convenient answer. I am all three to people who have never treated a fever.
+> [learned] What will you tell me? | What I know, what I do not, and whether the patient has eaten. | like 6
+> [hard] I need certainty. | Then you need a stone. It will never change its answer. | like 2
+> [kind] Sit. We can speak after you drink. | You have understood the order of treatment. | like 5
+
+@ taqarrub road1
+: The water in the last village was poor. I boiled it twice. A man said that offended the water.
+> [tease] Did the water answer? | No. The man did. He drank it after I told him it was expensive. | like 4
+> [learned] What did you see in it? | Mud, mostly. That is enough to make a person cautious. | like 5
+> [kind] I will carry your kettle. | Thank you. It is heavier than my medicine bag and less argumentative. | like 6
+
+@ taqarrub road2
+: My son sent a letter from Lahore. He asks whether the city is safer than this road.
+> [honest] What did you say? | That a city has walls, but the road has fewer people who think they own you. | like 6
+> [tease] Tell him to become a physician. | He already has. I told him to learn a trade with fewer opinions. | like 4
+> [leave] Let him decide. | I did. That is why I am worried. | like 3
+
+@ taqarrub trouble
+: The camp has two fevers and one bottle of medicine. I can treat the child first, or the captain who signs the supply papers.
+> [kind] Treat the child. | I will. The captain may live through a day of waiting. | like 7, heal 10
+> [hard] Treat the captain. | I will. Then he can sign for more medicine, if he has the sense. | like 2, wait 1
+> [honest] Split the dose. | I can. Neither treatment will be complete, and both families should know that. | like 5, health -2
+
+@ taqarrub secret needs like 40
+: I refused a purse from one of the princes. I returned it through a kitchen servant so the man's attendants would not be humiliated.
+> [honest] You could have kept it. | I could. Then the next patient would wonder which part of my answer had a price. | like 7, learn secret
+> [hard] The prince may remember. | He does. I hope he remembers the refusal, not the route. | like 5, learn secret
+> [tease] Did the servant keep it? | No. I checked. The kitchens are the only honest court in this city. | like 4
+
+@ taqarrub quarrel
+: Meghna says I treat a patient's story before the patient. I say she asks questions after the patient has already fainted.
+> [honest] You both have a point. | Yes. That is why we argue in the courtyard and not beside a bed. | like 5
+> [learned] Ask her to teach you her order. | I have. She says she learned it from watching me ignore mine. | like 6
+> [tease] Let the patient settle it. | The patient would like us to stop talking and bring water. | like 4
+
+@ taqarrub parting
+: You asked me to say what Shah Jahan has. I cannot. I am returning to Lahore, where my son will ask the same question and accept the same answer.
+> [honest] I should not have pressed you. | No. But you did. That is how people learn what a boundary costs. | like 3
+> [kind] Give your son my regards. | I will. He will ask whether you ate. I will tell him you did not. | like 5
+> [leave] I will not ask again. | Thank you. A physician's silence should not have to be defended like a fort. | like 4
