@@ -837,3 +837,266 @@
 > [honest] I should have trusted your account. | Yes. I have spent too long proving what should have been obvious. | like 2
 > [kind] Take the pepper and sell it fairly. | I will. The crew gets its share before the buyer gets his. | like 5
 > [leave] I will change the manifest. | Change it before you load. I will not come back to check twice. | like 3
+@ bhairav stranger
+: Bhairav Singh. I have outlived three commanders, two horses and every man who told me to buy a better saddle.
+> [brave] Then you know how to survive. | I know how to listen when a horse is trying to tell me something. | like 5
+> [honest] What do you want from me? | A clear order and the truth when it goes badly. | like 6
+> [tease] Does the saddle still owe you? | It owes me nothing. The last one was a good saddle. | like 4
+
+@ bhairav road1
+: The horse is breathing too hard. We can walk the ridge or arrive tired and pretend it was strategy.
+> [honest] Walk the ridge. | Good. A man should not call a horse slow for carrying his haste. | like 6
+> [brave] Keep the pace. | I will. I will also remember who ordered it when the horse stumbles. | like 3
+> [kind] Give the horse water first. | That is the first order worth following today. | like 5
+
+@ bhairav road2
+: I keep the old saddle orders from my commanders. One says "ride at dawn." Another says "never ride before the cook."
+> [tease] Which one won? | The cook. He had more friends. | like 4
+> [learned] Did you follow both? | I did. We rode at dawn after breakfast. | like 5
+> [honest] What do you do now? | I ask the horse. It has never lied about the hour. | like 6
+
+@ bhairav trouble
+: One of the young riders swears the saddle is fine. The mare has a raw place under the strap.
+> [kind] Give the mare a day and replace the strap. | I will. The rider can walk beside her and learn to look. | like 6, health 2, wait 1
+> [hard] Keep him riding; the order is given. | No. The order is not more important than the horse it uses. | like -3, morale -1
+> [trade] Buy a new saddle from the fair. | I can. The old one will be checked before it goes back on a horse. | like 4, money -30
+
+@ bhairav secret needs like 40
+: I paid the smith for a broken stirrup after another rider claimed it was his. I had broken it in a fall, and the man would have lost his wages.
+> [honest] You paid your debt. | I paid the smith. The rider had a family. I did not need praise for that. | like 7, learn secret
+> [kind] He should know what you did. | He knows. He sent me a better stirrup the next season. | like 6, learn secret
+> [tease] Did you tell the commander? | No. He would have made a ceremony out of a piece of iron. | like 4
+
+@ bhairav quarrel
+: Kishan Das says my orders are too old to read. I told him the horses remember them.
+> [learned] Ask him what the records show. | I did. He found the order for the horse I sold ten years ago. | like 5
+> [tease] Does the horse remember? | It does. It still refuses that saddle. | like 6
+> [hard] Tell him the records are enough. | He says a record can be wrong. I told him to bring better proof. | like 4
+
+@ bhairav parting
+: You ordered me to ride a lame mare and blamed the horse when she fell. I am not staying to hear you explain it again.
+> [honest] I gave the wrong order. | Yes. You did. Learn to look before you command. | like 1
+> [kind] Take the mare and rest. | I will. She deserves a quiet stable and so do I. | like 4
+> [leave] I will not ask you back. | Good. A promise not to ask is the first good order you have given me. | like 3
+
+@ bhairav love1
+: I left a second cup by your bedroll. You had stood watch while I checked the horses.
+> [kind] You remembered I was thirsty. | I remembered you were still awake. The water was only a cup. | love 5
+> [tease] Is it from your horse's share? | No. The horse has a better cup and knows it. | love 4
+> [honest] I like when you notice me. | Then I will try to notice without making a report of it. | love 6
+
+@ bhairav love2 needs love 24
+: I am old enough to know what a household asks. I will not promise to become a different man because someone calls me husband.
+> [honest] I want the man who is here. | Then I can consider it. I need to know you will not ask me to stop riding. | love 6
+> [kind] We can build a quiet home. | Quiet is welcome. A stable close by is better. | love 5
+> [tease] I can learn to mend a saddle. | You can learn to hold a needle. The saddle will judge you later. | love 4
+
+@ bhairav love3 needs love 42
+: I say yes. I want a home with you, and I will keep riding when the horses need me. I will tell you before I leave.
+> [honest] Yes. I want the truth before the road. | He presses your hand once. "Then I will tell you, even when the road is not kind." | love 7
+> [kind] Take time to settle your affairs. | I will. I have three old orders to return and one horse to ask. | love 5
+> [hard] You are too old to keep riding. | Then the answer is no. My years are mine to spend. | love -3
+
+@ bhairav camp needs love 50
+: He lays the old saddle orders between you and reads one aloud. It says to sleep before the cook wakes.
+> [tease] Is that the one you follow? | I am trying. He folds the paper and turns the lantern low. | love 4
+> [kind] We can sleep after the story. | He sits close and tells you how the cook won the argument. At the flap, he says, "Good night." | love 5
+> [leave] I will take the first watch. | He thanks you, then leaves a blanket by your side before he steps out. | love 3
+
+@ e_persia stranger
+: Mirza Rustam. I brought poems across the plateau and discovered every patron thinks he is the ending.
+> [fame] Recite one for me. | I will. Do not clap before the last line; it has not arrived yet. | like 6
+> [coin] I can pay for a copy. | Pay the copyist. He does the hard work and keeps a cleaner hand. | like 5
+> [tease] Can a poem pay rent? | Sometimes. The landlord is not a very good listener. | like 4
+
+@ e_persia road1
+: My sister wrote that the wind in Isfahan is colder than this. She has never been here.
+> [honest] Perhaps she is remembering home. | I think so. The wind has a way of making people certain. | like 5
+> [tease] Tell her the wind is wrong. | I will. She has a better letter than I have an answer. | like 4
+> [kind] Write back that you miss her. | I will. I was saving the ink for a poem. The letter is more useful. | like 6
+
+@ e_persia road2
+: I sold my silver cup to pay a copyist. The poem now has clean margins and I have no cup.
+> [learned] Was the copy worth it? | Yes. The copyist found a line I had lost in my own handwriting. | like 6
+> [coin] I can buy you a cup. | Buy paper for the copyist instead. I can drink from the kettle. | like 5
+> [tease] The cup was too heavy anyway. | It was. I am pretending I sold it for the poem. | like 4
+
+@ e_persia trouble
+: A patron wants a poem praising a rival as a fool. The fee would pay three months of my lodging.
+> [honest] Refuse the commission. | I will. I can write a better poem about a man who pays for insults. | like 6
+> [coin] Take the fee and soften the verse. | I could. I would spend the next month hearing the patron's version. | like 4, money 40
+> [fame] Write the truth and sign it. | That could end my invitation to court. It might begin another one. | like 5, renown 2
+
+@ e_persia secret needs like 40
+: I sold my silver cup to pay a copyist before I paid for my bed. I thought the poem mattered more that night.
+> [learned] Did the copyist finish it? | He did. He added the line I had forgotten. I slept on a bench. | like 7, learn secret
+> [kind] I wish I had been there. | You would have bought me a cup. I would have asked you to buy paper instead. | like 5, learn secret
+> [tease] Did the poem sell? | Not yet. The copyist is still owed his fee. | like 4
+
+@ e_persia quarrel
+: Bakhtawar says the poem needs a better ending. He offered three endings and charged me for the ink.
+> [tease] Which ending did you choose? | None. I wrote a fourth and charged him for the paper. | like 6
+> [honest] Was his advice useful? | Yes. I dislike that he was right. | like 5
+> [hard] Refuse to pay him. | I paid him. A useful insult is still work. | like 4
+
+@ e_persia parting
+: You asked me to praise a man who has never paid his copyist. I am going where someone may hear a poem without buying it.
+> [honest] I wanted the court to like me. | Then write for the court yourself. I have already left. | like 2
+> [kind] Keep the copy and go. | I will. The poem can travel without the patron. | like 5
+> [leave] I will pay the copyist. | Pay him for his work, not to keep me. | like 4
+
+@ e_persia love1
+: You brought a cup with a chip in the rim. It is not silver, but it holds tea and does not ask for a poem.
+> [tease] It is a modest cup. | It has excellent manners. I may write about it. | love 4
+> [kind] I wanted you to have something useful. | I like useful gifts. I like that you did not call it a replacement. | love 5
+> [honest] I wanted to see you smile. | Then you have succeeded. The cup helped. | love 6
+
+@ e_persia love2 needs love 24
+: I want to know if you can share a room with a man whose work is sometimes praised and often unpaid.
+> [honest] I will ask whether the copyist is paid. | Good. Ask me too, before you decide what I need. | love 6
+> [kind] I can help with the rent. | I may accept. I do not want money to become the only sentence between us. | love 5
+> [tease] I can write an ending for you. | No. You may listen to mine, even if it takes longer. | love 4
+
+@ e_persia love3 needs love 42
+: I say yes, if you will let me keep my own name on the poems and speak plainly when the purse is empty.
+> [honest] Yes. Your name stays on your work. | Rustam smiles. "Then I will write the first line at home." | love 7
+> [kind] I want to help with the copyists. | Help by paying them directly when we agree. I do not want hidden debts. | love 5
+> [hard] I want you to write only for me. | Then the answer is no. A poem is not a locked room. | love -3
+
+@ e_persia camp needs love 50
+: He recites a new couplet, stops halfway through, and asks whether you want to hear the ending tomorrow.
+> [tease] You are making me wait. | I am making the ending better. He leaves the paper by your cup. | love 4
+> [kind] Tomorrow is fine. | He folds the page. At the flap, he says, "Then I will keep the last line for you." | love 5
+> [leave] Finish it for yourself. | He nods. In the morning he has written two endings and crossed out both. | love 6
+
+@ e_china stranger
+: Lin Bo. If you buy a leaf by its name, ask who named it. The seller may have brought a different tree.
+> [learned] Show me how you check. | Smell it, bend it, then ask where it grew. A name is only the first clue. | like 6
+> [trade] I will pay the asking price. | Then you may pay for the seller's confidence too. | like 4
+> [honest] I will ask the grower. | Good. The grower knows the plant better than the label. | like 5
+
+@ e_china road1
+: The cargo list says one crate of tea. The cart has two. Someone has made a small mistake that may become a large one.
+> [honest] Mark both crates before we move. | I will. The extra crate belongs to another trader, not to us. | like 6
+> [trade] Keep the extra and split the profit. | No. It is not ours, and the owner may be looking for it. | like -2
+> [learned] Find the clerk who wrote the list. | I will ask him. The ink is different on the second line. | like 5
+
+@ e_china road2
+: My daughter asked what the country looks like. I wrote that it has many roads and more people than one letter can hold.
+> [kind] What will you write next? | That I have met a person who listens before choosing a price. | like 6
+> [tease] Send her a leaf. | I will. She knows the names of plants better than I do. | like 4
+> [honest] Tell her the truth about the road. | I did. She asked whether the ferry has a safe rail. | like 5
+
+@ e_china trouble
+: A merchant offers more coin for the cargo if I accept his altered weights. My daughter needs a new roof at home.
+> [honest] Refuse the altered weights. | I will. The roof can wait; my name should not need repair. | like 7, deed honour 2
+> [trade] Offer the cargo at the proper measure. | I will. It may not pay for the roof, but it will pay for the work. | like 5, deed trade 1
+> [kind] Let us help with the roof separately. | I will accept a loan if it is written clearly and repaid on time. | like 6
+
+@ e_china secret needs like 40
+: I once refused a profitable cargo when I found the weights had been altered. The buyer called it a foolish decision.
+> [honest] You kept the account clean. | I did. The next buyer came back because he knew what he was paying for. | like 7, learn secret
+> [kind] Your daughter will be proud. | I hope she will be. I want her to learn that honesty is useful too. | like 6, learn secret
+> [coin] He might have paid more. | He could have. The next customer paid the proper price without arguing. | like 4
+
+@ e_china quarrel
+: Zheng Lan says I weigh every word before I speak. I say she speaks before the tea is poured.
+> [tease] Does the tea get a vote? | It does. She asks it first and me second. | like 4
+> [honest] You both notice different things. | Yes. She notices the room. I notice the account. | like 5
+> [kind] Ask her to teach you. | I have. She says I must first learn to interrupt politely. | like 6
+
+@ e_china parting
+: You asked me to sign a cargo list I could not verify. I will not leave my name on an unknown number.
+> [honest] I was wrong to ask. | Yes. I am leaving while I can still say that calmly. | like 2
+> [kind] Take the clean account book. | I will. You may need it when the next trader comes. | like 4
+> [leave] I will not ask you to return. | Good. I would not return to a false count. | like 3
+
+@ e_china love1
+: I saved the clean cup for you. The other one has a crack, but the tea tastes the same.
+> [tease] You marked my cup? | I marked it with a leaf. You noticed. | love 4
+> [kind] You remembered what I drink. | I remember more than prices. I do not always say so. | love 5
+> [honest] I like sharing tea with you. | Then I will make enough for two tomorrow. | love 6
+
+@ e_china love2 needs love 24
+: If we share a household, I will still write to my daughter and send money when she needs it. I need to know you understand.
+> [honest] Yes. Your family stays your family. | Good. I will tell her about you when I am ready. | love 6
+> [kind] I can help with the roof. | Thank you. Let us agree on the amount before the money travels. | love 5
+> [hard] I do not want your daughter involved. | Then we cannot share a life. She is not a package I can leave behind. | love -3
+
+@ e_china love3 needs love 42
+: I say yes, if my letters and accounts remain my own and we make decisions about shared money together.
+> [honest] Yes. I want to know what you choose. | Lin Bo places the tea cup beside yours. "Then we have begun." | love 7
+> [kind] Let us write the household account together. | Good. One book, two hands, and no hidden columns. | love 5
+> [hard] I will manage the money alone. | Then I say no. A shared home needs shared accounts. | love -4
+
+@ e_china camp needs love 50
+: He writes one line to his daughter, then lets the ink dry before folding it.
+> [kind] Tell her you are happy. | I will tell her I am safe and that the tea is good. At the flap he adds, "She will understand." | love 5
+> [tease] Ask her to send tea. | She will send leaves and a long letter about the roof. I will be pleased. | love 4
+> [leave] Finish your letter. | He nods. In the morning he reads you the first line and keeps the rest private. | love 6
+
+@ e_siam stranger
+: Phra Chai. I can juggle three oranges and a patron's attention. I cannot make him pay the drummer unless someone asks.
+> [fame] Show me the juggling. | After the drummer is paid. Then the oranges may perform. | like 6
+> [coin] I will pay the company. | Pay the drummer first. He has been keeping time without coin. | like 5
+> [tease] Can you juggle a sword? | I can. I prefer not to when the audience is armed. | like 4
+
+@ e_siam road1
+: The troupe's cart is behind us. The audience is ahead. The drummer is between them, asking who will pay for the wheel.
+> [trade] Pay the wheelwright now. | I will. The show can start on time and the wheelwright can eat. | like 6, money -15
+> [brave] Let the cart catch up. | It will. I will keep the audience busy with a story about a missing orange. | like 4
+> [kind] Help push the cart. | I will. The drummer can keep time with the wheel. | like 5
+
+@ e_siam road2
+: The younger performer lost a costume in the rain. I gave him mine. It was a poor costume anyway.
+> [kind] He must have been glad. | He was. He looked much better in it than I did. | like 6
+> [tease] Was it the bright one? | The very bright one. I am now harder to recognise. | like 4
+> [honest] You gave away your best. | It was his night to perform. He needed it more. | like 5
+
+@ e_siam trouble
+: The patron says the troupe will be paid after the performance. The drummer says he has heard this before and will not play.
+> [honest] Ask the patron to pay first. | I will. If he refuses, we perform for the people outside and pass the hat. | like 6, deed honour 1
+> [coin] Pay the drummer yourself. | I will. The troupe should not lose a night because the patron is slow. | like 5, money -10
+> [hard] Replace the drummer. | No. He has kept time for us longer than the patron has known our names. | like 3
+
+@ e_siam secret needs like 40
+: I gave my costume to a younger performer who had lost theirs. I told the troupe the costume was damaged so he would not refuse it.
+> [kind] He deserved the chance to perform. | He did. I wanted him to take it without feeling he owed me. | like 7, learn secret
+> [honest] You lied to the troupe. | I did. The truth would have made the gift harder to accept. | like 6, learn secret
+> [tease] Was it actually damaged? | The sleeve was torn. The tailor fixed it before the show. | like 4
+
+@ e_siam quarrel
+: Ketaki says the troupe's jokes are making the audience forget the story. I say the audience is still here.
+> [honest] What did the audience come for? | I do not know. That is why I want to hear the whole show before changing it. | like 5
+> [tease] Ask the oranges. | They have no opinion. Ketaki says that is the problem. | like 4
+> [learned] Let her rewrite one scene. | I will. If it works, I will say so in front of the company. | like 6
+
+@ e_siam parting
+: You asked the troupe to perform for free and said the crowd's applause would be payment. I am leaving with the drummer.
+> [honest] I was wrong. | Yes. Applause does not buy food. | like 2
+> [kind] Take the cart and the coin. | We will take the coin. The cart belongs to the troupe, not to me. | like 5
+> [leave] I will pay the drummer. | Pay him because he worked, not because you want me to return. | like 4
+
+@ e_siam love1
+: I taught the children a trick with oranges. You laughed before the third one landed.
+> [tease] I was laughing at the first one. | Then I should improve the ending. | love 4
+> [kind] You made them happy. | They made me happy too. I was glad you stayed to watch. | love 5
+> [honest] I like your company. | I like yours. We can make that plain without a performance. | love 6
+
+@ e_siam love2 needs love 24
+: I want to keep travelling with the troupe. If we make a home together, it may be a different town every month.
+> [honest] I want a life that moves with you. | Then help me keep the troupe paid. That is what makes the road possible. | love 6
+> [kind] We can stop whenever you want. | I do not want you to choose for me. I want you beside me while I choose. | love 5
+> [tease] I can juggle too. | You can carry the props. I have seen your timing. | love 4
+
+@ e_siam love3 needs love 42
+: I say yes, if the troupe stays part of my life and neither of us uses the other as a reason to stop travelling.
+> [honest] Yes. We can decide each road together. | He offers you an orange. "Then the next town is our first decision." | love 7
+> [kind] I will help the troupe find paid work. | Good. Ask the drummer what he charges before the patron says a word. | love 5
+> [hard] I want you to leave the performers. | Then I cannot say yes. They are my people and my work. | love -3
+
+@ e_siam camp needs love 50
+: He practices the orange trick by the fire, then hands you the last orange before it falls.
+> [tease] I thought you could catch three. | I can. I wanted to see if you would catch one. | love 4
+> [kind] Share it with the drummer. | He already has one. He says the troupe is finally learning to count. | love 5
+> [leave] Keep it for tomorrow. | He wraps it in cloth. At the flap he says, "Tomorrow, you can learn the trick." | love 6
