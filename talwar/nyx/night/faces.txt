@@ -1,121 +1,121 @@
 file|sex|people|age|what's memorable
 face_m_north_1.png|m|north|23|slightly broken nose
 face_m_north_2.png|m|north|26|none
-face_m_north_3.png|m|north|29|none
+face_m_north_3.png|m|north|29|gap between the front teeth
 face_m_north_4.png|m|north|21|small birthmark below the eye
 face_m_north_5.png|m|north|24|none
 face_m_north_6.png|m|north|27|slightly broken nose
-face_f_north_1.png|f|north|24|slightly broken nose
+face_f_north_1.png|f|north|24|gap between the front teeth
 face_f_north_2.png|f|north|27|none
-face_f_north_3.png|f|north|30|none
-face_f_north_4.png|f|north|22|small birthmark below the eye
+face_f_north_3.png|f|north|30|fine scar along the left cheek
+face_f_north_4.png|f|north|22|slightly broken nose
 face_f_north_5.png|f|north|25|none
-face_f_north_6.png|f|north|28|slightly broken nose
+face_f_north_6.png|f|north|28|gap between the front teeth
 face_m_turk_1.png|m|turk|25|grey at the temples
 face_m_turk_2.png|m|turk|28|none
-face_m_turk_3.png|m|turk|20|none
+face_m_turk_3.png|m|turk|20|small birthmark below the eye
 face_m_turk_4.png|m|turk|23|fine scar along the left cheek
 face_m_turk_5.png|m|turk|26|none
-face_m_turk_6.png|m|turk|29|none
-face_f_turk_1.png|f|turk|26|grey at the temples
+face_m_turk_6.png|m|turk|29|grey at the temples
+face_f_turk_1.png|f|turk|26|small birthmark below the eye
 face_f_turk_2.png|f|turk|29|none
-face_f_turk_3.png|f|turk|21|none
-face_f_turk_4.png|f|turk|24|fine scar along the left cheek
+face_f_turk_3.png|f|turk|21|slightly broken nose
+face_f_turk_4.png|f|turk|24|grey at the temples
 face_f_turk_5.png|f|turk|27|none
-face_f_turk_6.png|f|turk|30|none
+face_f_turk_6.png|f|turk|30|small birthmark below the eye
 face_m_afghan_1.png|m|afghan|27|gap between the front teeth
 face_m_afghan_2.png|m|afghan|30|none
-face_m_afghan_3.png|m|afghan|22|none
+face_m_afghan_3.png|m|afghan|22|fine scar along the left cheek
 face_m_afghan_4.png|m|afghan|25|slightly broken nose
 face_m_afghan_5.png|m|afghan|28|none
 face_m_afghan_6.png|m|afghan|20|gap between the front teeth
-face_f_afghan_1.png|f|afghan|28|gap between the front teeth
+face_f_afghan_1.png|f|afghan|28|fine scar along the left cheek
 face_f_afghan_2.png|f|afghan|20|none
-face_f_afghan_3.png|f|afghan|23|none
-face_f_afghan_4.png|f|afghan|26|slightly broken nose
+face_f_afghan_3.png|f|afghan|23|grey at the temples
+face_f_afghan_4.png|f|afghan|26|gap between the front teeth
 face_f_afghan_5.png|f|afghan|29|none
-face_f_afghan_6.png|f|afghan|21|gap between the front teeth
+face_f_afghan_6.png|f|afghan|21|fine scar along the left cheek
 face_m_deccan_1.png|m|deccan|29|small birthmark below the eye
 face_m_deccan_2.png|m|deccan|21|none
-face_m_deccan_3.png|m|deccan|24|none
+face_m_deccan_3.png|m|deccan|24|slightly broken nose
 face_m_deccan_4.png|m|deccan|27|grey at the temples
 face_m_deccan_5.png|m|deccan|30|none
-face_m_deccan_6.png|m|deccan|22|none
-face_f_deccan_1.png|f|deccan|30|small birthmark below the eye
+face_m_deccan_6.png|m|deccan|22|small birthmark below the eye
+face_f_deccan_1.png|f|deccan|30|slightly broken nose
 face_f_deccan_2.png|f|deccan|22|none
-face_f_deccan_3.png|f|deccan|25|none
-face_f_deccan_4.png|f|deccan|28|grey at the temples
+face_f_deccan_3.png|f|deccan|25|gap between the front teeth
+face_f_deccan_4.png|f|deccan|28|small birthmark below the eye
 face_f_deccan_5.png|f|deccan|20|none
-face_f_deccan_6.png|f|deccan|23|none
+face_f_deccan_6.png|f|deccan|23|slightly broken nose
 face_m_bengal_1.png|m|bengal|20|fine scar along the left cheek
 face_m_bengal_2.png|m|bengal|23|none
-face_m_bengal_3.png|m|bengal|26|none
+face_m_bengal_3.png|m|bengal|26|grey at the temples
 face_m_bengal_4.png|m|bengal|29|gap between the front teeth
 face_m_bengal_5.png|m|bengal|21|none
 face_m_bengal_6.png|m|bengal|24|fine scar along the left cheek
-face_f_bengal_1.png|f|bengal|21|fine scar along the left cheek
+face_f_bengal_1.png|f|bengal|21|grey at the temples
 face_f_bengal_2.png|f|bengal|24|none
-face_f_bengal_3.png|f|bengal|27|none
-face_f_bengal_4.png|f|bengal|30|gap between the front teeth
+face_f_bengal_3.png|f|bengal|27|small birthmark below the eye
+face_f_bengal_4.png|f|bengal|30|fine scar along the left cheek
 face_f_bengal_5.png|f|bengal|22|none
-face_f_bengal_6.png|f|bengal|25|fine scar along the left cheek
+face_f_bengal_6.png|f|bengal|25|grey at the temples
 face_m_south_1.png|m|south|22|slightly broken nose
 face_m_south_2.png|m|south|25|none
-face_m_south_3.png|m|south|28|none
+face_m_south_3.png|m|south|28|gap between the front teeth
 face_m_south_4.png|m|south|20|small birthmark below the eye
 face_m_south_5.png|m|south|23|none
-face_m_south_6.png|m|south|26|none
-face_f_south_1.png|f|south|23|slightly broken nose
+face_m_south_6.png|m|south|26|slightly broken nose
+face_f_south_1.png|f|south|23|gap between the front teeth
 face_f_south_2.png|f|south|26|none
-face_f_south_3.png|f|south|29|none
-face_f_south_4.png|f|south|21|small birthmark below the eye
+face_f_south_3.png|f|south|29|fine scar along the left cheek
+face_f_south_4.png|f|south|21|slightly broken nose
 face_f_south_5.png|f|south|24|none
-face_f_south_6.png|f|south|27|none
+face_f_south_6.png|f|south|27|gap between the front teeth
 face_m_punjab_1.png|m|punjab|24|grey at the temples
 face_m_punjab_2.png|m|punjab|27|none
-face_m_punjab_3.png|m|punjab|30|none
+face_m_punjab_3.png|m|punjab|30|small birthmark below the eye
 face_m_punjab_4.png|m|punjab|22|fine scar along the left cheek
 face_m_punjab_5.png|m|punjab|25|none
 face_m_punjab_6.png|m|punjab|28|grey at the temples
-face_f_punjab_1.png|f|punjab|25|grey at the temples
+face_f_punjab_1.png|f|punjab|25|small birthmark below the eye
 face_f_punjab_2.png|f|punjab|28|none
-face_f_punjab_3.png|f|punjab|20|none
-face_f_punjab_4.png|f|punjab|23|fine scar along the left cheek
+face_f_punjab_3.png|f|punjab|20|slightly broken nose
+face_f_punjab_4.png|f|punjab|23|grey at the temples
 face_f_punjab_5.png|f|punjab|26|none
-face_f_punjab_6.png|f|punjab|29|grey at the temples
+face_f_punjab_6.png|f|punjab|29|small birthmark below the eye
 face_m_forest_1.png|m|forest|26|gap between the front teeth
 face_m_forest_2.png|m|forest|29|none
-face_m_forest_3.png|m|forest|21|none
+face_m_forest_3.png|m|forest|21|fine scar along the left cheek
 face_m_forest_4.png|m|forest|24|slightly broken nose
 face_m_forest_5.png|m|forest|27|none
-face_m_forest_6.png|m|forest|30|none
-face_f_forest_1.png|f|forest|27|gap between the front teeth
+face_m_forest_6.png|m|forest|30|gap between the front teeth
+face_f_forest_1.png|f|forest|27|fine scar along the left cheek
 face_f_forest_2.png|f|forest|30|none
-face_f_forest_3.png|f|forest|22|none
-face_f_forest_4.png|f|forest|25|slightly broken nose
+face_f_forest_3.png|f|forest|22|grey at the temples
+face_f_forest_4.png|f|forest|25|gap between the front teeth
 face_f_forest_5.png|f|forest|28|none
-face_f_forest_6.png|f|forest|20|none
+face_f_forest_6.png|f|forest|20|fine scar along the left cheek
 face_m_habshi_1.png|m|habshi|28|small birthmark below the eye
 face_m_habshi_2.png|m|habshi|20|none
-face_m_habshi_3.png|m|habshi|23|none
+face_m_habshi_3.png|m|habshi|23|slightly broken nose
 face_m_habshi_4.png|m|habshi|26|grey at the temples
 face_m_habshi_5.png|m|habshi|29|none
 face_m_habshi_6.png|m|habshi|21|small birthmark below the eye
-face_f_habshi_1.png|f|habshi|29|small birthmark below the eye
+face_f_habshi_1.png|f|habshi|29|slightly broken nose
 face_f_habshi_2.png|f|habshi|21|none
-face_f_habshi_3.png|f|habshi|24|none
-face_f_habshi_4.png|f|habshi|27|grey at the temples
+face_f_habshi_3.png|f|habshi|24|gap between the front teeth
+face_f_habshi_4.png|f|habshi|27|small birthmark below the eye
 face_f_habshi_5.png|f|habshi|30|none
-face_f_habshi_6.png|f|habshi|22|small birthmark below the eye
+face_f_habshi_6.png|f|habshi|22|slightly broken nose
 face_m_firangi_1.png|m|firangi|30|fine scar along the left cheek
 face_m_firangi_2.png|m|firangi|22|none
-face_m_firangi_3.png|m|firangi|25|none
+face_m_firangi_3.png|m|firangi|25|grey at the temples
 face_m_firangi_4.png|m|firangi|28|gap between the front teeth
 face_m_firangi_5.png|m|firangi|20|none
-face_m_firangi_6.png|m|firangi|23|none
-face_f_firangi_1.png|f|firangi|20|fine scar along the left cheek
+face_m_firangi_6.png|m|firangi|23|fine scar along the left cheek
+face_f_firangi_1.png|f|firangi|20|grey at the temples
 face_f_firangi_2.png|f|firangi|23|none
-face_f_firangi_3.png|f|firangi|26|none
-face_f_firangi_4.png|f|firangi|29|gap between the front teeth
+face_f_firangi_3.png|f|firangi|26|small birthmark below the eye
+face_f_firangi_4.png|f|firangi|29|fine scar along the left cheek
 face_f_firangi_5.png|f|firangi|21|none
-face_f_firangi_6.png|f|firangi|24|none
+face_f_firangi_6.png|f|firangi|24|grey at the temples
