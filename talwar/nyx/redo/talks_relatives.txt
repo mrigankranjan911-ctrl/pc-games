@@ -358,3 +358,75 @@
 > [kind] Stay here after the watch. | She sits with you until the kettle cools. At the flap she says, "I have the first watch; sleep." | love 5
 > [tease] The arrows have better beds. | They are dry. That is what matters. She smiles and closes the flap when you both agree. | love 4
 > [leave] I will sleep outside. | She nods and takes the watch. In the morning she leaves tea by your bow. | love 2
+
+@ nasrin stranger
+: I ran Kandahar for a month after my husband died. The tax men arrived on the thirty-first day and asked where he was.
+> [honest] What did you tell them? | That he was dead and I had been keeping their books alive. | like 6
+> [tease] Did they listen? | They asked whether I had a seal. I asked whether they had a ledger. | like 5
+> [kind] That must have been hard. | It was work. The hard part was their surprise that I could do it. | like 4
+
+@ nasrin court1
+: I want a province. I have held one for a month. People keep telling me I should want a smaller thing.
+> [brave] Ask for Kandahar again. | I did. I will ask again with accounts, not with a story about my husband. | like 6
+> [honest] What do you need to govern? | A seal, a clerk who can add, and men who do not confuse a widow with an empty chair. | like 5
+> [coin] I can buy support. | Support bought with my purse will leave when the purse does. | like 3
+
+@ nasrin court2 needs love 20
+: I have learned you can share a table without sharing a decision. I am watching whether you know the difference.
+> [honest] I do not want your office. | Good. I want a companion, not a new governor who calls my accounts his. | love 6
+> [kind] I will help where you ask. | Then wait until I ask. You have done well so far. | love 5
+> [hard] I can decide for both of us. | That is not a courtship. That is a vacancy notice. | love -3
+
+@ nasrin family
+: My house wants a quiet match and a safe pension. I want my own seal and a seat where the revenue is discussed.
+> [honest] I will not ask you to trade the seal. | Then I can hear the rest of your proposal. | like 6
+> [coin] I can provide the pension. | I can provide for myself. I want the office, not an allowance. | like 4
+> [kind] What does your house fear? | Dependence. They have watched too many women lose their rooms when the accounts changed. | like 5
+
+@ nasrin secret needs love 40
+: My husband did not die of the illness named in the public record. I could not prove what happened, and I will not give you a suspect to punish.
+> [honest] I will not turn your grief into a case. | Thank you. I wanted one person to hear me without asking for a name. | like 7, learn secret
+> [kind] You can tell me what you know. | I have. I know the public account is false. I do not know who changed it. | like 6, learn secret
+> [hard] Someone must be held responsible. | Perhaps. But a guess is not justice, and I will not lend you mine. | like 3
+
+@ nasrin answer needs love 55
+: I would marry you if you accept that my work remains mine and my answer may change when the province calls.
+> [honest] Yes. Your office stays yours. | Then I say yes. I will not promise to stay away from a summons. | love 7, quest nasrin_seal
+> [kind] I will wait until Kandahar is settled. | I do not know when it will be settled. I will write when I know my own answer. | love 4, quest nasrin_wait
+> [hard] A wife should stay home. | Then my answer is no. You should find a homebound person. | love -4
+
+@ nasrin married needs love 60
+: The wedding accounts are balanced. The household steward keeps asking whose seal belongs on the province letters.
+> [honest] Yours does. | Good. I have signed the first one. You can read it if you like, but do not send it. | love 6
+> [tease] Use both seals. | On a wedding invitation, perhaps. The province has one governor. | love 4
+> [kind] I will introduce you to the clerks. | Introduce me as Nasrin, not as your wife. They know the rest. | love 7
+
+@ nasrin lover needs love 60
+: My brother says I am dependent on you now. I have sent him my accounts and asked him to find the missing sum.
+> [honest] Do you need me to leave? | No. I need you to understand that living together has made the question louder. | love 6
+> [kind] I can show him the household books. | Show him the shared expenses. Keep my office account private. | love 5
+> [leave] We can stop living together. | I will decide that after I hear from him. I am not asking you to choose for me. | love 4
+
+@ nasrin love1
+: I found your name in the margin of the Kandahar account. You were there when I asked the clerk to read the totals aloud.
+> [honest] I remember the room. | I remember who stayed quiet when the others started making guesses. | love 5
+> [tease] Was my name spelled correctly? | No. I corrected it. You may thank me by learning to read the accounts. | love 4
+> [kind] I was glad to help. | I know. I am telling you that I noticed, not making you a debt. | love 6
+
+@ nasrin love2 needs love 24
+: I want to know whether you can hear me discuss a province without turning every sentence into a question about our future.
+> [honest] I can listen to both. | Then listen to this: I may be called away, and I will go. | love 6
+> [kind] Tell me what support looks like. | Believe my accounts, and do not negotiate my office while I am absent. | love 5
+> [tease] Can I ask one question after? | One. If it is about the province, you may ask two. | love 4
+
+@ nasrin love3 needs love 42
+: I will marry you, if you accept that my work and my name do not become yours through the ceremony.
+> [honest] Yes. I want the woman and respect the office. | She hands you a folded letter. "Then read this before the wedding. It is from Kandahar." | love 7
+> [kind] I need time to understand the office. | Take it. I can explain the accounts, but I cannot promise the province will wait. | love 4
+> [hard] I want you to retire from court. | Then I cannot say yes. My work is part of the life you are asking to share. | love -3
+
+@ nasrin camp needs love 50
+: She finishes one line in the account book, closes it, and places it beneath her saddle blanket.
+> [kind] Rest beside me tonight. | She rests her hand on yours. At the flap, she says, "The letter can wait until morning." | love 5
+> [tease] The ledger gets a better pillow. | It has more important things written in it. She smiles, then leaves the book under the blanket. | love 4
+> [leave] Keep the book open. | She nods. The lamp stays lit until she finishes the page, then she comes to sit with you. | love 2
