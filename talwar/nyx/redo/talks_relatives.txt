@@ -142,3 +142,147 @@
 > [honest] I will stand beside you in court. | Stand beside me, and let me answer first. I need the witnesses to hear my voice. | love 6
 > [kind] We can make the arrangement public. | Public does not make it fair. I want my case judged on the map and testimony. | love 5
 > [leave] I can leave if it harms your claim. | I will decide that. Today I want you here, and tomorrow I will speak to the witnesses. | love 4
+
+@ vasanti stranger
+: I will answer tomorrow. I know you have asked. I have not forgotten; I have not finished thinking.
+> [honest] I can wait. | Good. I will tell you tomorrow whether waiting helped. | like 5
+> [tease] I may forget the question. | I will remember it for you. That is not the same as answering. | like 3
+> [hard] I need an answer now. | Then you need a different person to ask. | like -3
+
+@ vasanti court1
+: My cousin says the best match is the one that answers quickly. My cousin also buys fruit before checking for bruises.
+> [tease] The fruit can be returned. | The match cannot. That is why I take longer. | like 4
+> [honest] What do you need to know? | Whether you can leave a question alone until I have an answer. | like 6
+> [boast] I am very patient. | We will know tomorrow. | like 2
+
+@ vasanti court2 needs love 20
+: I have waited a day. You did not send a second message. I am pleased, and slightly surprised.
+> [kind] I did not want to hurry you. | I noticed. I have an answer, not a conclusion. | love 5
+> [tease] I was busy with the horses. | Then the horses have helped you court me. I should ask what they think. | love 4
+> [hard] What is the answer? | I like speaking with you. I do not yet know whether I want a marriage. | love 3
+
+@ vasanti family
+: My family wants me to say yes before the next visitor arrives. I want them to understand that a quiet answer is still an answer.
+> [honest] I will speak to them. | Do not speak for me. Sit beside me when I do. | like 6
+> [kind] What should I say? | Say I will answer when I decide. Use those words, not your own. | like 5
+> [coin] I can offer a gift to settle them. | They will accept the gift and keep asking. I would rather answer the question. | like 2
+
+@ vasanti secret needs love 40
+: I kept my sister's letter for three weeks before replying. She had asked me to help her leave a match she did not want.
+> [kind] Did she get away? | She did. I did not answer quickly, but I answered clearly. | like 7, learn secret
+> [honest] Why not tell your family? | My sister wanted her news to be hers first. I kept that promise. | like 6, learn secret
+> [tease] You can be slow and still be useful. | I prefer "careful." But I will accept useful today. | like 4
+
+@ vasanti answer needs love 55
+: I have had another day. I want to marry you, if we agree that I can take time before answering and you do not call the pause a refusal.
+> [honest] Yes. Your time is yours. | Then I say yes to you. I will still answer in my own hour. | love 7, quest vasanti_yes
+> [kind] Take longer if you need. | I do not need longer. I needed to know you would let me. | love 6, quest vasanti_terms
+> [hard] I cannot wait for you. | Then the answer is no. You were clear, and I am too. | love -4
+
+@ vasanti married needs love 60
+: The house is full of relatives asking what I think. I have written a list and placed it under the tea tray.
+> [tease] Is the list for me? | It is for whoever asks me the same question twice. You are not on it yet. | love 4
+> [kind] I will answer them for you. | No. I can answer them. You can bring tea and look patient. | love 5
+> [honest] What do you think? | I think I married someone who waited a day before asking. That was a good sign. | love 7
+
+@ vasanti lover needs love 60
+: Your cousin has asked three times whether I am staying. I am tired of being a guest whose future is discussed over my head.
+> [honest] I will tell her you decide. | Tell her with me there. I want her to hear it from my mouth. | love 6
+> [kind] We can leave if this is hard. | I want to stay. I want to stay because I chose it, not because no one asked me. | love 5
+> [leave] Let us end this arrangement. | If that is what you want, say so plainly. I will not ask you to wait. | love 3
+
+@ nawabbai stranger
+: If this place is hot in the afternoon, do not call it home. I have twice mistaken a pleasant morning for a promise.
+> [honest] Where do you call home? | Somewhere the snow is close enough to make the summers tolerable. | like 6
+> [tease] I can find you a cooler room. | Find me a road home. A room is only a room. | like 4
+> [kind] You have travelled far. | Twice as far as I intended, and once farther than I could return. | like 5
+
+@ nawabbai court1
+: I have been widowed twice. People think that means I have become wise. It means I have buried two husbands and learned which rooms are too hot.
+> [honest] I will not mistake grief for wisdom. | Good. I still make foolish choices. I simply know the cost better. | like 6
+> [kind] I am sorry for what you lost. | Thank you. I do not need you to make a lesson of it. | like 5
+> [boast] I would never leave you alone. | You cannot promise that. You can promise not to lie about it. | like 3
+
+@ nawabbai court2 needs love 20
+: You asked whether I would marry again. I am deciding whether the road to my brother's house is still open.
+> [honest] I will help you get home. | Help me plan it. Do not turn the journey into an argument for marriage. | love 5
+> [kind] I would be glad to go with you. | Perhaps. First I want to see the snowline without a husband's household around me. | love 4
+> [hard] You should not go alone. | I have travelled alone before. An escort can be useful; it is not permission. | love 2
+
+@ nawabbai family
+: My brother wants me to remain in his house through another hot season. His wife has been kind, and kindness is not the same as belonging.
+> [honest] What would make you feel at home? | A road, a choice of when to leave, and a room that is not borrowed from anyone. | like 6
+> [kind] You can stay with me. | I may. But I do not want to trade one household's permission for another's. | like 5
+> [coin] I can buy a house near the hills. | Do not buy a house before I have seen the road. | like 2
+
+@ nawabbai secret needs love 40
+: My second husband died after a sudden illness. I had suspected the medicine was wrong, but I did not know until the healer told me months later.
+> [kind] You were left without an answer. | I was left with one, late. I have stopped asking the household to make it kinder. | like 7, learn secret
+> [honest] Do you want the healer named? | No. He told me when he knew. I want the record kept, not a target made. | like 6, learn secret
+> [hard] You should have investigated. | I did. There was no proof then, and there is no proof now. | like 2
+
+@ nawabbai answer needs love 55
+: I do not want another marriage. I want to go home before I am too old to recognise the road. I would still like your company on the way.
+> [honest] I will travel with you as a friend. | Good. I can say yes to the journey and no to the wedding. | love 6, quest nawabbai_road
+> [kind] I will not ask you to change your mind. | Thank you. Keep the route through the hills; I want to see snow before the thaw. | love 5, quest nawabbai_home
+> [hard] I want a wife, not a travelling companion. | Then you want someone else. My answer is no. | love -4
+
+@ nawabbai married needs love 60
+: The wedding is over, and the room is warm. I have opened the window and set my boots toward the north.
+> [honest] We can leave when you are ready. | I am ready after breakfast. I want to go home as your wife, not be kept here as one. | love 7
+> [kind] I will bring a blanket. | Bring two. The road is cold even when the house is not. | love 5
+> [tease] The snow may have melted. | Then I will complain about the mud. I have not promised to be easy. | love 4
+
+@ nawabbai lover needs love 60
+: My brother says I have shamed the house by living with you. His wife says she will miss me. I have not decided which voice to answer first.
+> [honest] Answer the one you want to hear tomorrow. | I will write to his wife first. She has been kind without asking me to stay. | love 6
+> [kind] I can take you home now. | I want to choose the day. Do not make the road a rescue I did not request. | love 5
+> [leave] We can stop living together. | We can. I am not saying that today. I am telling you what it costs. | love 4
+
+@ sharika stranger
+: I can recite the kings of Kashmir for two thousand years. The trouble is that people remember the kings and forget who fed them.
+> [learned] Who fed them? | Farmers, porters, scribes, and the women who kept the granaries from being counted twice. | like 6
+> [tease] Can you recite my name? | Not until you have done something worth recording. | like 4
+> [honest] What are you writing now? | The gaps. They are harder to copy than the names. | like 5
+
+@ sharika court1
+: My history is missing three names from one reign. The court copy has a clean page where the names should be.
+> [honest] Someone removed them. | Perhaps. Or the scribe ran out of paper. I want the other copies before I accuse anyone. | like 6
+> [learned] Check the monastery register. | I have. It mentions a grain keeper and two sisters. That is more than the court copy. | like 5
+> [boast] I can make the missing names famous. | Fame is not a substitute for evidence. Bring me a source. | like 2
+
+@ sharika court2 needs love 20
+: I found one of the names. She kept a storehouse through a siege and is listed only as "the keeper's wife."
+> [kind] Write her name in the margin. | I will. Then I will find whether she had a name before the clerk made her a relation. | love 5
+> [honest] Can I help search? | Yes. Ask the oldest women in the lane. The records may be in their memory. | love 6
+> [tease] Was she a queen? | No. That may be why I care. | love 4
+
+@ sharika family
+: My family wants me to marry someone who will protect my papers. I want someone who will read them and argue with them.
+> [honest] I will read before I argue. | Start with the list of kings. The faults are in the margins. | like 6
+> [kind] I can protect your papers. | I want to carry my own papers. You can protect the room from leaks. | like 5
+> [coin] I can fund a copyist. | Fund the paper and pay the copyist. Do not buy the conclusion. | like 4
+
+@ sharika secret needs love 40
+: I wrote my grandmother into the history as a witness. My uncle asked me to remove her because she had no office.
+> [honest] Did you leave her in? | Yes. She remembered the names better than the men with offices. | like 7, learn secret
+> [kind] I would have kept her name too. | I know. I wanted to know whether you would say it without being asked. | like 6, learn secret
+> [hard] The record should be neutral. | It should be accurate. Silence is not neutral when the clerk chooses it. | like 3
+
+@ sharika answer needs love 55
+: I like your company. I do not know whether I want to marry. I need one winter to finish this history and find out.
+> [honest] Take the winter. | I will. I am not asking you to wait at my door; I am asking you not to call the delay a no. | love 5, quest sharika_winter
+> [kind] I can help with the records. | Help with the copying, not with choosing my answer. I can do both. | love 6, quest sharika_history
+> [hard] I need a wife now. | Then my answer is no. My work has a season; your demand has a deadline. | love -4
+
+@ sharika married needs love 60
+: The wedding visitors have gone. I have put the new household register beside the history and written both our names myself.
+> [kind] Let me add the date. | You may. Use the local calendar and check it twice. | love 5
+> [tease] You will correct the priest too. | Only if he spells my name wrong. Today he did not. | love 4
+> [honest] What will you write first? | The names of the people who carried the food. They were part of the wedding. | love 7
+
+@ sharika lover needs love 60
+: My uncle says the history will be damaged if I stay with you. I told him the papers are safer here than in his damp chest.
+> [honest] I will help move the papers. | Good. Do not fold them. The oldest page is brittle at the edge. | love 6
+> [kind] We can find a room for your work. | I want a table near the light and no one deciding which names belong there. | love 5
+> [leave] I can send you home. | I do not want to go home today. I wanted you to know what they are saying. | love 4
