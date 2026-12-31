@@ -1885,3 +1885,149 @@
 > [honest] I'll ride beside you. | Beside me, not ahead. I want her to see that I still choose my direction. | love 6
 > [kind] I can write her first. | Let me write. She knows my hand and will hear what I mean. | love 5
 > [leave] We can part if you want to go. | I want to visit, not to leave. I will say if that changes. | love 4
+
+@ shirin stranger
+: If this camp were a play, the first act would be the cook losing the saffron and the second act would be this conversation.
+> [tease] What happens in the third act? | Someone finds the saffron in the cook's sleeve. The audience pretends to be surprised. | like 4
+> [honest] What do you want the play to be about? | A court that earns the loyalty it keeps demanding. | like 5
+> [boast] I could improve your play. | Then tell me what the ruler does in the last scene. I will decide whether to keep you in it. | like 3
+
+@ shirin court1
+: I write to the Shah's vizier every month. This month I have nothing to say, so the letter is still blank.
+> [honest] Why write at all? | Because silence can be mistaken for surrender. I have not surrendered. | like 5
+> [kind] Tell him you are safe. | He knows I am safe. Tell him I am still worth hearing. | like 6
+> [hard] Stop writing to him. | When I decide to stop, I will. Exile is not permission for someone else to edit my letters. | like 2
+
+@ shirin court2 needs love 20
+: I put on the blue court gown for dinner. It was made for a room I can no longer enter.
+> [kind] Does it still fit? | Better than the room fits me. I may wear it again when I want to remember my own shape. | love 6
+> [tease] Shall I find a room for it? | Find a room where nobody asks what it means. | love 4
+> [honest] Is it painful to keep? | Sometimes. It is also mine, and I like that more than I dislike the memory. | love 5
+
+@ shirin family
+: My family wants a court that deserves my service. I want to decide whether that is this one, without being called disloyal for waiting.
+> [honest] You can decide in your time. | Then let me wait without sending an envoy to hurry my answer. | like 6
+> [boast] My court will deserve you. | That is a claim. Show me how it treats the person who asks an inconvenient question. | like 3
+> [kind] What do you need from me? | Do not call me an exile when I disagree. I am still a person, not a lesson. | like 5
+
+@ shirin secret needs love 40
+: I have written to the vizier every month because I fear exile will become the only story anyone tells about me.
+> [kind] I will remember more than that. | Tell me what to remember. I do not want your life reduced to a court's decision. | like 7, learn secret
+> [honest] What else should be in the story? | I made a good argument once, and I laughed so hard at supper that I ruined a sleeve. | like 6, learn secret
+> [tease] The sleeve deserves a verse. | It does. The poet made it sound intentional. | like 4
+
+@ shirin answer needs love 55
+: I will marry you if I can keep writing home and if you never ask me to prove loyalty by burning an old letter.
+> [honest] Yes. Your letters stay yours. | Then yes. I will marry you and keep one chair empty for the person I was before exile. | love 7
+> [kind] Take more time. | I will. A choice made in a borrowed court should have room to breathe. | love 5
+> [hard] Your old home is behind you. | Then no. You cannot ask me to erase a place so you can feel chosen. | love -5
+
+@ shirin married needs love 60
+: The vizier's letter arrived. I have folded it beside the blue gown and asked the servants to leave the room.
+> [kind] Shall I stay nearby? | Yes. Not to read it, only to be there when I finish. | love 6
+> [honest] You can answer tomorrow. | I can. Tonight I only want to remember the voice it came in. | love 5
+> [tease] Is this the end of the play? | No. The actors are tired, and the next scene needs better light. | love 4
+
+@ shirin lover needs love 60
+: The court calls me your companion and my family calls me absent. I want to write them that I am here by choice.
+> [honest] Write it plainly. | I will. I want them to hear my hand, not your seal. | love 6
+> [kind] I can send an envoy. | Not yet. I want to offer my own words before an envoy carries anyone else's. | love 5
+> [leave] We can stop if this costs you. | I know. Today I choose to stay and write; tomorrow I will choose again. | love 4
+
+
+@ ajab stranger
+: My sundial is four minutes fast. Please do not correct it; I am trying to find out why.
+> [learned] Is the shadow wrong? | The shadow is honest. The stone may be sitting crooked. | like 5
+> [tease] Could it be the sun? | If the sun is wrong, I will need a larger argument than the one I brought. | like 4
+> [boast] I can fix it. | You may try. Bring a straight edge and no confidence. | like 3
+
+@ ajab court1
+: I asked the steward what time council began. He said when the prince arrived. That is not a time; it is a weather report.
+> [honest] What time should it start? | At the hour on the summons. Then the prince can be late in a measurable way. | like 6
+> [kind] I'll raise it at court. | Please do. I have tried, and he thinks a sundial is a personal complaint. | like 5
+> [tease] Perhaps your sundial is fast too. | It is. I am correcting it. The steward is not. | like 4
+
+@ ajab court2 needs love 20
+: My uncle asked me to make a dial for the garden. I set it where the shade from the pavilion reaches at noon.
+> [learned] Will it work? | If the gardener trims the vine. It grows according to its own schedule. | love 5
+> [kind] I can cut the vine. | Ask first. The gardener planted it for shade, and the dial can move. | love 6
+> [tease] The vine has a better schedule. | It does. I am considering its appointment as steward. | love 4
+
+@ ajab family
+: My uncle wants me posted near him so he can see my work. I want a quiet assignment and a court that uses the time I calculate.
+> [honest] I will not make you perform for him. | Good. I can build a dial for a place that actually needs to know the hour. | like 6
+> [boast] I can get you a high office. | I would rather get a low office with a useful task. | like 4
+> [kind] What would you ask for? | A small observatory, steady paper, and permission to be wrong once without a joke. | like 5
+
+@ ajab secret needs love 40
+: My dials are four minutes fast because I keep using the same measure. I know the flaw; I have not yet found a better reference.
+> [honest] You admit it publicly. | I would rather be four minutes wrong than pretend I am exact. | like 7, learn secret
+> [kind] I will help you measure. | Bring a clock from another maker. We can compare them over several mornings. | like 6, learn secret
+> [tease] Perhaps the whole court is late. | It is. The dial merely makes the delay visible. | like 4
+
+@ ajab answer needs love 55
+: I would marry you if I can keep measuring the sky, even when your officers would rather the answer be convenient.
+> [honest] Yes. A correct answer is useful even when inconvenient. | Then yes. I will marry you, and I will make a dial for the new household. | love 7
+> [kind] Give it time. | I will. I want one more season of observations before I decide. | love 5
+> [hard] The court needs answers, not doubts. | Then no. A bad answer delivered confidently is still wrong. | love -5
+
+@ ajab married needs love 60
+: I have left the new dial on the sill. Its shadow is finally true to the hour, though the steward is still late.
+> [tease] Can you correct the steward too? | I can measure him. Correcting him is a separate science. | love 4
+> [kind] Shall we watch the shadow move? | Yes. Bring the tea; the sun has begun its most reliable work. | love 6
+> [honest] I like that you keep checking. | I like that you do not ask for certainty before I have measured. | love 7
+
+@ ajab lover needs love 60
+: My uncle says I have left his service. I want to explain I am still his nephew, but I am not his instrument.
+> [honest] Tell him that yourself. | I will. Please sit quietly while he misunderstands me the first time. | love 6
+> [kind] I can explain your work. | Let me explain it. I want him to know the difference between my work and my obedience. | love 5
+> [leave] We can stop if he objects. | I know. I want to speak to him before deciding whether his objection matters. | love 4
+
+
+@ sambhar stranger
+: That wall has good holds. The guard at the bottom has poor patience. I can climb it before he notices either fact.
+> [honest] Why are you climbing? | The gate is locked and the message is urgent. I will use the door next time. | like 5
+> [tease] Can I follow? | If you have hands and do not look down. I will not carry you. | like 4
+> [boast] I climb better than you. | The wall will decide. It has no interest in your claim. | like 3
+
+@ sambhar court1
+: The fort captain wants me on the battlement. The mason wants me below it, where the stones are shifting.
+> [learned] Which place matters more? | The wall will not hold if the base moves. I am going to the mason first. | like 6
+> [kind] I'll go with you. | Bring a rope. The mason has no patience for anyone blocking the work. | like 5
+> [hard] Go to the battlement. | I will. Then the wall may fall under me, and the captain will blame the mason. | like 2
+
+@ sambhar court2 needs love 20
+: I climbed the tower to watch the rain. The guard below thought I had gone missing and sent three men to find me.
+> [tease] Did they find you? | They found my shoes first. I had taken them off to feel the stone. | love 4
+> [honest] Were you safe? | Yes. I should have told someone. I do not like being searched for. | love 5
+> [kind] I'll tell the guard where you went. | Tell him I was above. Next time I will leave a note by the ladder. | love 6
+
+@ sambhar family
+: My cousin says a fort of my own would make a proper match. I want a place with a wall I can repair and a roof I can sleep under.
+> [honest] That sounds like a home. | It does. I am not asking for a banner, just a wall that belongs to the people inside it. | like 6
+> [boast] I can take a fort for you. | I want to choose the fort and see who lives there first. | like 4
+> [kind] What would you build first? | A stair that does not crumble and a roof that keeps the rain out. | like 5
+
+@ sambhar secret needs love 40
+: I climb because a wall gives me one quiet minute above the people telling me where to stand.
+> [honest] You want room to choose. | Yes. I am tired of being assigned a place before I can see the whole fort. | like 7, learn secret
+> [kind] I can give you that room. | Let me find it myself. You can keep the ladder clear. | like 6, learn secret
+> [hard] You should accept your post. | I will accept work I choose. I will not call a command a home. | like 2
+
+@ sambhar answer needs love 55
+: I will marry you if I can keep climbing and if you let me say no when a post is a bad fit.
+> [honest] Yes. You can refuse a post. | Then yes. I will marry you, and you can hold the rope when I go up. | love 7
+> [kind] Wait until I find a fort for us. | I will. I want to see whether you ask who lives there before you take it. | love 5
+> [hard] I choose the posts in my household. | Then no. I am not a post to assign. | love -5
+
+@ sambhar married needs love 60
+: The roof does not leak. I have set the ladder against the wall where it can be reached from inside.
+> [tease] Is that safe? | Safer than the outside wall. I am not climbing tonight. | love 4
+> [kind] I will bring the lantern. | Bring it to the landing. The view is better when both of us can see it. | love 6
+> [honest] I am glad this place is ours. | Me too. A home is a wall you can climb down from and still be welcomed inside. | love 7
+
+@ sambhar lover needs love 60
+: My cousin says I have stopped climbing for the family. I want to tell him I am still his kin, but I choose the walls I scale.
+> [honest] I'll come while you tell him. | Stay at the bottom. I need him to hear me without thinking you sent me. | love 6
+> [kind] I can speak for you. | No. You can hold the rope afterward. I will speak for myself. | love 5
+> [leave] We can stop if he is angry. | I know. I want to say it once, then decide what I owe him next. | love 4
