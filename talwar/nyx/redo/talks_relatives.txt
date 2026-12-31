@@ -1739,3 +1739,149 @@
 > [honest] Write before you decide. | I will. Stay beside me, but do not offer money or a bargain in my name. | love 6
 > [kind] I can protect your share. | Help me get the account. The share is mine to claim or leave. | love 5
 > [leave] We can part if you need to go. | I know. Today I want to send the letter, then choose with the answer in front of me. | love 4
+
+@ ramani stranger
+: I was sent to learn what kind of trouble you are. I have not decided whether your horses count as evidence.
+> [tease] What do they say? | They dislike your oats and have no opinion about your politics. | like 4
+> [honest] What have you learned so far? | Your guards are tired, your cook is careful, and you answer questions too quickly. | like 5
+> [boast] I am a peaceful man. | That is not the answer a peaceful man gives first. | like 2
+
+@ ramani court1
+: The river captain wants an escort for the ferries. The council wants to wait for an answer from the northern bank.
+> [learned] Can the ferries run safely? | Yes, if the watch changes at dusk and the grain boats travel together. | like 6
+> [kind] I'll send riders now. | Send a message first. Riders are useful after the other side knows what they are guarding. | like 5
+> [hard] Close the crossing. | Then the villages pay for a court's delay. Give me the watch and let the ferries move. | like 3
+
+@ ramani court2 needs love 20
+: I sent the question upstream and got an answer on a strip of bark. The ferry captain has written it on paper for the archive.
+> [tease] Is the bark more official? | It is more honest about where it came from. | love 4
+> [honest] What did the answer say? | The far bank will send a watch too. Nobody wanted to be the first to ask. | love 5
+> [kind] That is a good start. | It is. We can keep the crossing open without pretending there is no risk. | love 6
+
+@ ramani family
+: My house wants peace on the river. I want the people who live there to be asked before a court declares peace for them.
+> [honest] We will hear the ferrymen. | And the farmers on both banks. A river decision reaches more doors than a court sees. | like 6
+> [boast] I can make the peace hold. | You can sign a paper. People make it hold when they trust the crossing. | like 3
+> [kind] What should I ask? | Ask what they fear losing if the boats stop. Then ask the same thing across the river. | like 5
+
+@ ramani secret needs love 40
+: My father sent me here to judge you. I have been writing him the names of your people who keep their word.
+> [honest] And what do you think of me? | I have not finished. Your answer changes when no one is watching. | like 6, learn secret
+> [kind] I hope you find good people. | I have. I also found one cook who puts pepper in everything. | like 7, learn secret
+> [hard] You report on us? | I was asked to. I will not pretend I came without a purpose. | like 3
+
+@ ramani answer needs love 55
+: I will marry you if I can keep serving the river and return to my family without asking permission from your officers.
+> [honest] Yes. Your work and road stay yours. | Then yes. I will marry you and keep my father's river letters in order. | love 7
+> [kind] Let us wait until the river is quiet. | I will. I want the first visit home to happen without a military escort. | love 5
+> [hard] You would need my permission to travel. | Then no. My family is not a posting you can approve. | love -5
+
+@ ramani married needs love 60
+: The river report is finished. I have left a space at the bottom for what the ferrymen say next week.
+> [tease] Is there always another report? | There is always another week. You may complain after breakfast. | love 4
+> [kind] I'll bring you tea. | Bring it to the table. I want to read this aloud before the ink dries. | love 6
+> [honest] I like your patience. | It is not patience. I know how long a river takes to answer. | love 7
+
+@ ramani lover needs love 60
+: My father asks whether I will return home. I want to go for a visit, but I do not want the river council to call it resignation.
+> [honest] Write that clearly. | I will. Stay close while I explain the dates and the work that remains. | love 6
+> [kind] I can ask the council to wait. | Ask them to wait for my letter, not for your interpretation of it. | love 5
+> [leave] You can go home for good. | I could. I want to visit first, then decide after I see my family. | love 4
+
+
+@ bhanu stranger
+: I hunt on foot. If you are bringing hounds, keep them off the trail until I tell you the ground is safe.
+> [honest] What are we tracking? | A boar that broke a fence. We need to find it before the village boys do. | like 5
+> [tease] Can I keep up? | If you stop asking and watch the bent grass. | like 4
+> [boast] I can run faster than you. | Then run behind me. I know where the stones are loose. | like 3
+
+@ bhanu court1
+: The hunter says the tiger took a goat. The headman says it took three. I have found two tracks and one broken pen.
+> [learned] Where is the third goat? | Probably sold last week. The headman is adding it to the story. | like 5
+> [honest] What should we do? | Repair the pen, warn the herders, and ask who actually saw the animal. | like 6
+> [hard] Kill the tiger. | It may be a tiger. We should not kill it for a goat the headman never owned. | like 2
+
+@ bhanu court2 needs love 20
+: I brought back a pheasant and the cook burned it. I ate the burnt end first so the younger pages would not have to.
+> [tease] Was it terrible? | It tasted like a boot with feathers. The cook says that is my fault. | love 4
+> [kind] I'll find you better food. | Find the cook a better pan. The next bird deserves a chance. | love 5
+> [honest] You shared the bad part. | It was only dinner. The pages have enough difficult things to eat already. | love 6
+
+@ bhanu family
+: My aunt wants a marriage that brings me indoors. I want a partner who can walk the boundary with me and ask the headman what he saw.
+> [honest] I will walk with you. | Then wear shoes you can actually walk in. The court ones are no use on that path. | like 6
+> [boast] I can bring the tiger down. | I want the fence mended, not a hunter's song about you. | like 2
+> [kind] What should we tell your aunt? | Tell her the work I do is not a phase. She can still be proud of me. | like 5
+
+@ bhanu secret needs love 40
+: My great-grandfather kept this kingdom as a village until he found a way to make it larger. I worry people now praise the size and forget the people.
+> [honest] What do you want remembered? | That a ruler should know the names of those who live beyond the gate. | like 7, learn secret
+> [kind] You can keep that memory alive. | I can try. It is easier to remember when I walk the village paths myself. | like 6, learn secret
+> [hard] A kingdom must grow. | It may. But growth is not proof that every person is better off. | like 3
+
+@ bhanu answer needs love 55
+: I will marry you if I can keep hunting on foot and if you come to the village paths without a guard every time.
+> [honest] Yes. I will learn the paths and ask before following. | Then yes. I want to see whether your shoes survive the hill trail. | love 7
+> [kind] Let us wait through the next hunt. | Good. We will know one another better after we have walked in silence. | love 5
+> [hard] I will not travel without guards. | Then no. I do not want my life turned into an escorted inspection. | love -5
+
+@ bhanu married needs love 60
+: I have left the bow in its case. The village dogs are asleep, and the cook has promised not to burn tomorrow's bird.
+> [tease] Do you believe the cook? | Not entirely. I believe the pan is better. | love 4
+> [kind] Shall we walk at dawn? | Yes. We can check the fence before the heat makes the path unpleasant. | love 6
+> [honest] It is good to be quiet here. | It is. Quiet is easier when no one has to pretend the work is finished. | love 7
+
+@ bhanu lover needs love 60
+: My aunt says I have abandoned the family by staying with you. I want to visit her and explain that I still know the paths home.
+> [honest] I'll come and let you lead. | Good. Do not bring a guard unless the trail is unsafe. | love 6
+> [kind] I can speak to your aunt. | Let me speak first. You can help if she asks about the road. | love 5
+> [leave] We can end this if home matters more. | Home matters. So do I. I want to visit before deciding what comes next. | love 4
+
+
+@ thoibi stranger
+: The pony is sound. Your officer is not. He has put the saddle on backwards and is blaming the animal.
+> [tease] Can you prove it? | Watch the pony turn away from him. It has been trying to explain for ten minutes. | like 5
+> [honest] Will you show him? | I will show the pony. The officer may learn by watching. | like 4
+> [boast] I ride better than he does. | That is not a difficult claim. We can test it after the saddle is fixed. | like 3
+
+@ thoibi court1
+: The polo match has been moved because the ground is soft. The officers are sulking; the groom is pleased to have a dry stable.
+> [honest] How long until the ground is safe? | One day, perhaps two. The horses deserve better than a broken leg for our schedule. | like 6
+> [tease] Can we play in the mud? | You may. I will watch from a dry place and keep score of your falls. | like 4
+> [hard] Play on. | The groom will not bring the horses out. He has better judgement than the officers. | like 3
+
+@ thoibi court2 needs love 20
+: I beat your captain at practice and he says the pony was tired. The pony was carrying his saddle and mine.
+> [tease] The pony won, then. | The pony would agree. It has asked for a day off and a new groom. | love 4
+> [honest] You rode well. | I did. Say that before you explain why your captain lost. | love 5
+> [kind] I'll tell him to practice more. | Tell him to learn the pony's pace. He can keep his pride and improve his riding. | love 6
+
+@ thoibi family
+: My sister wants a match that keeps me near home. I want to travel and play, and to be able to return without being called back as property.
+> [honest] You return when you choose. | Good. My sister worries about distance, not ownership. Do not confuse them. | like 6
+> [boast] I can win every match for you. | I want to win some for myself. You may hold the water skin. | like 3
+> [kind] How often do you want to go home? | When I miss my people and when they miss me. A calendar cannot measure that. | like 5
+
+@ thoibi secret needs love 40
+: I like to win. I also like seeing a new player learn the game, even when I could have beaten them before the second chukker.
+> [honest] You do not need to prove it. | I know. Winning is fun. Teaching is different fun, and I want both. | like 6, learn secret
+> [kind] Let me learn from you. | I will. First, do not grip the mallet like it owes you money. | like 7, learn secret
+> [tease] I can beat you now. | You may try. I will choose a pony that likes you. | like 4
+
+@ thoibi answer needs love 55
+: I will marry you if I can keep playing, travel to tournaments and return to my family without a permission slip.
+> [honest] Yes. You choose your rides. | Then yes. I will marry you, and you can lose to me in public whenever you like. | love 7
+> [kind] Wait through one tournament. | Good. I want to see how you behave when I win and the crowd is loud. | love 5
+> [hard] A married woman should stay home. | No. You have chosen a quiet life for me without asking what I want. | love -5
+
+@ thoibi married needs love 60
+: I have left the mallet outside the tent and the score inside. The pony is asleep before either of us.
+> [tease] Who won today? | The pony. It carried both of us and did not complain once. | love 4
+> [kind] I'll rub down the pony tomorrow. | Good. Then you may earn another match. | love 5
+> [honest] I like this quiet after the game. | Me too. I can be still when I have chosen the moment. | love 7
+
+@ thoibi lover needs love 60
+: My sister says I have forgotten home. I want to ride back for a visit and tell her I have not forgotten; I have simply grown.
+> [honest] I'll ride beside you. | Beside me, not ahead. I want her to see that I still choose my direction. | love 6
+> [kind] I can write her first. | Let me write. She knows my hand and will hear what I mean. | love 5
+> [leave] We can part if you want to go. | I want to visit, not to leave. I will say if that changes. | love 4
