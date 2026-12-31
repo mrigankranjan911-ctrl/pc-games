@@ -1,0 +1,273 @@
+# Forty new fireside questions, each with four different answers.
+@ missing_morning
+: "What small thing do you miss when the camp moves?"
+> "A door that does not flap in the wind." | peace
+> "The sound of a forge before sunrise." | battle
+> "A ledger that stays on one table." | trade
+> "My mother's tea, though she makes it too sweet." | honour
+
+@ borrowed_boat
+: "What would you do with a boat you did not need?"
+> "Return it before the owner has to ask." | honour
+> "Take the wounded across first." | justice
+> "Carry grain to the village that has none." | peace
+> "Sell it to someone who knows the river." | trade
+
+@ first_coin
+: "What was the first coin you earned?"
+> "A copper for carrying water uphill." | honour
+> "A payment for staying awake on watch." | battle
+> "A fee for writing a letter clearly." | learning
+> "I still have it; the market never saw it." | fame
+
+@ bad_weather
+: "What do you do when the weather ruins a plan?"
+> "Ask who is cold before I ask who is late." | peace
+> "Move the column while the ground still holds." | battle
+> "Count what was lost before blaming anyone." | justice
+> "Find a seller who did not lose his stock." | trade
+
+@ empty_bowl
+: "How do you know whether a meal is enough?"
+> "When the last person stops looking at the pot." | justice
+> "When the cook can sit down too." | peace
+> "When the marchers have strength for the hill." | battle
+> "When nobody needs to borrow for tomorrow." | trade
+
+@ old_wall
+: "What makes a wall worth repairing?"
+> "It keeps rain off the grain." | peace
+> "It gives the watch a place to stand." | battle
+> "It protects the houses behind it, not the ruler's pride." | justice
+> "It costs less to mend than to rebuild." | trade
+
+@ second_name
+: "If you could change one name you were given, would you?"
+> "No. My mother chose it and I know why." | honour
+> "Only if the name stopped a guard from finding me." | scout
+> "I would keep it and change what people expect from it." | fame
+> "I would not spend coin on a new seal." | trade
+
+@ late_guest
+: "What do you do when a guest arrives after the kitchen closes?"
+> "Warm the leftovers and ask why they are late." | kind
+> "Put them on watch; they came in time for that." | battle
+> "Ask whether they bring a message or a bill." | learning
+> "Give them bread before asking either question." | peace
+
+@ disputed_measure
+: "Two merchants disagree about the weight. Who should settle it?"
+> "The person who knows the scale, not the loudest buyer." | learning
+> "Weigh it again in front of both." | justice
+> "Pay for the grain and keep the carts moving." | trade
+> "Ask the porter who carried it." | honour
+
+@ unmarked_grave
+: "What should be written on a grave with no name?"
+> "The place where someone was laid to rest." | honour
+> "Nothing until the family is asked." | peace
+> "The date, if a witness knows it." | learning
+> "A promise to look for the missing name." | justice
+
+@ loose_horse
+: "A horse has slipped its tether. Do you chase it or wait?"
+> "Check the road before it reaches the market." | scout
+> "Wait with feed; it knows where the camp is." | peace
+> "Send a rider who can stay mounted." | battle
+> "Ask the stable boy; he knows its habits." | learning
+
+@ torn_letter
+: "A letter arrives torn in half. What do you read first?"
+> "The name at the bottom." | honour
+> "The part that says who needs help." | justice
+> "The missing edge; it may fit another page." | learning
+> "The address, so the reply reaches someone." | peace
+
+@ hard_bargain
+: "When is a hard bargain a fair one?"
+> "When both sides can repeat the terms tomorrow." | justice
+> "When the seller can still feed the household." | peace
+> "When the price includes the risk of the road." | trade
+> "When no one has to hide the receipt." | honour
+
+@ last_arrow
+: "What would you do with the last arrow?"
+> "Keep it for the sentry who is still outside." | battle
+> "Give it to the child who found the quiver." | kindness
+> "Ask whether the fight is worth one more shot." | peace
+> "Mark the shaft so the armourer can count it." | learning
+
+@ wrong_door
+: "You enter the wrong house by mistake. What do you say?"
+> "I am sorry. I will leave by the same door." | honour
+> "I was looking for the person who can explain this lane." | learning
+> "I will pay for the tea I interrupted." | trade
+> "Tell me if someone here needs help first." | justice
+
+@ two_orders
+: "Two commanders give you opposite orders. What do you do?"
+> "Ask which order keeps the most people alive." | justice
+> "Follow the one responsible for the road I am on." | honour
+> "Find the messenger who can clarify the plan." | learning
+> "Choose quickly and own the result." | battle
+
+@ cold_iron
+: "What does a cold sword need before battle?"
+> "A hand that knows when to put it away." | peace
+> "A whetstone and a steady arm." | battle
+> "A reason someone else can understand." | honour
+> "A scabbard that does not split." | trade
+
+@ old_song
+: "Why do people keep singing an old song?"
+> "Because the dead still know the chorus." | honour
+> "Because it helps the work go quicker." | learning
+> "Because the young can change the ending." | fame
+> "Because silence is not always restful." | peace
+
+@ empty_stable
+: "The stable has one empty stall. Who gets it?"
+> "The horse with the sorest leg." | kindness
+> "The animal needed for tomorrow's patrol." | battle
+> "The owner who has paid for the feed." | trade
+> "The horse that was here first." | justice
+
+@ borrowed_ink
+: "What would you write with the last ink in the bottle?"
+> "A receipt nobody can dispute." | justice
+> "A letter home before the courier leaves." | honour
+> "A map for the next scout." | learning
+> "The name of the person who paid for it." | trade
+
+@ market_fire
+: "A stall catches fire during the market. What do you save?"
+> "The child sleeping behind the counter." | justice
+> "The water jar nearest the flame." | peace
+> "The account book that names the debtors." | learning
+> "The goods the seller needs to live." | trade
+
+@ borrowed_title
+: "Would you accept a title that belonged to someone else?"
+> "Only if the old holder agrees." | honour
+> "If it lets me keep the road open." | peace
+> "If the people under it can still object." | justice
+> "If it comes with a useful income." | trade
+
+@ slow_messenger
+: "A messenger is late with bad news. Do you punish the delay?"
+> "Hear the road story before judging the rider." | justice
+> "Send another rider and keep the first one fed." | peace
+> "Ask whether the message was still useful." | learning
+> "Pay the rider for the distance, not the speed." | trade
+
+@ cracked_cup
+: "What do you do with a cup that leaks?"
+> "Mend it and give it back to its owner." | honour
+> "Put it under the roof leak." | kindness
+> "Measure how much it loses before discarding it." | learning
+> "Sell it to someone with a better shelf." | trade
+
+@ narrow_bridge
+: "Who crosses a narrow bridge first?"
+> "The person carrying a child." | justice
+> "The guard who can clear the other side." | battle
+> "The cart whose axle will not hold another day." | trade
+> "The old woman who asked first." | honour
+
+@ quiet_room
+: "What makes a room quiet?"
+> "A door that closes properly." | peace
+> "A question nobody is afraid to answer." | justice
+> "A book read until the lamp runs out." | learning
+> "A person who has eaten." | kindness
+
+@ wrong_receipt
+: "A receipt has the wrong date. What do you do?"
+> "Ask the clerk to correct it while everyone can see." | justice
+> "Keep it and check the account at the next stop." | trade
+> "Find the person who wrote the date." | learning
+> "Pay again only when the record is clear." | honour
+
+@ too_many_swords
+: "What should a camp do when it has more swords than food?"
+> "Put the swords down and find grain." | peace
+> "Guard the food that remains." | battle
+> "Count the stores and publish the shortage." | justice
+> "Trade spare blades for a cartload." | trade
+
+@ lost_recipe
+: "A cook has forgotten a family recipe. Can it be recovered?"
+> "Ask the oldest person who ate it." | learning
+> "Try what is left in the pot and remember the smell." | kindness
+> "Write down the ingredients before guessing." | honour
+> "Pay the cook to make a new one." | trade
+
+@ public_apology
+: "When should an apology be made in public?"
+> "When the harm was done in public." | justice
+> "When the person harmed asks for it." | honour
+> "When it prevents the same mistake tomorrow." | learning
+> "When the crowd has stopped shouting." | peace
+
+@ small_bridge
+: "Would you repair a bridge that serves only one village?"
+> "Yes, if that village cannot reach its market." | justice
+> "Yes, if the people who use it help decide." | peace
+> "Only after checking the cost of the next flood." | learning
+> "If the toll can pay the builders fairly." | trade
+
+@ tired_captain
+: "How do you tell a tired captain to rest?"
+> "Take the map from his hand and offer tea." | kindness
+> "Put another person on the watch without asking." | battle
+> "Tell him the men need his judgment tomorrow." | honour
+> "Show him the hours he has stood." | learning
+
+@ hidden_coin
+: "You find a coin under a floorboard. Who owns it?"
+> "The person who can describe the floor." | justice
+> "The house, until someone claims it." | trade
+> "The person who lost it, if we can find them." | honour
+> "The floorboard, if it has been waiting long enough." | tease
+
+@ new_roof
+: "Who should choose the shape of a village roof?"
+> "The family that sleeps under it." | justice
+> "The carpenter who knows the rain." | learning
+> "The neighbours who share the wall." | peace
+> "The person paying for the timber." | trade
+
+@ long_queue
+: "What do you do when the water line is longer than the road?"
+> "Give the first jar to the person who cannot carry it." | kindness
+> "Make a fair order and keep it visible." | justice
+> "Find another source before the sun is high." | scout
+> "Pay the well keeper for another rope." | trade
+
+@ unclaimed_horse
+: "A horse has no owner at the fair. What is the first question?"
+> "Who has been feeding it?" | kindness
+> "Where did it come from?" | learning
+> "Who can prove a claim?" | justice
+> "How much grain will it eat?" | trade
+
+@ winter_letter
+: "What do you put in a letter that may arrive after winter?"
+> "The truth about when I will return." | honour
+> "A list of what the family needs." | kindness
+> "A route that stays open in snow." | scout
+> "A coin for the person carrying it." | trade
+
+@ quiet_guard
+: "A guard has stopped speaking. How do you find out why?"
+> "Ask whether he wants company or quiet." | kindness
+> "Check the last watch report." | learning
+> "Ask the person who stood beside him." | justice
+> "Give him a job that does not require words." | peace
+
+@ last_lamp
+: "There is oil for one lamp. Where does it go?"
+> "The sick tent." | kindness
+> "The gate where the road bends." | battle
+> "The room where the petition is being copied." | justice
+> "The cook's table so the meal can be counted." | trade
