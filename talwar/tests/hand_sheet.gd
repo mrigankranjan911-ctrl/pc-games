@@ -54,11 +54,11 @@ func _init() -> void:
 		var sk := v.skeleton
 		var spots := [["hand_r", Vector3(-0.25, 0.15, 0.4)], ["hand_r", Vector3(0.42, 0.1, 0.2)], ["hand_l", Vector3(-0.35 if i in [0, 6] else 0.25, 0.15, 0.4 if i else -0.2)]] if mode == "hands" else [["Head", Vector3(0.1, 0.08, 0.75)], ["Head", Vector3(0.62, 0.1, 0.36)], ["Head", Vector3(-0.5, 0.15, -0.5) if mode == "faces" else Vector3(-0.9, 0.1, -1.1)]]
 		if mode == "whole":
-			spots = [["Head", Vector3(0.2, 0.0, 1.0)], ["Head", Vector3(0.5, 0.1, 2.5)], ["Head", Vector3(-0.8, 0.1, -1.6)]]
+			spots = [["Head", Vector3(0.15, 0.0, 0.85)], ["Head", Vector3(0.5, 0.1, 2.5)], ["Head", Vector3(-0.8, 0.1, -1.6)]]
 		for s in spots.size():
 			var at: Vector3 = sk.global_transform * (sk.get_bone_global_pose(sk.find_bone("Head")).origin if mode != "hands" else (v.arm.fist_r if spots[s][0] == "hand_r" else v.arm.fist_l))
 			if mode == "whole":
-				at.y -= [0.22, 0.75, 0.5][s]
+				at.y -= [0.40, 0.75, 0.5][s]
 			elif mode != "hands":
 				at.y += 0.06
 			cam.fov = 28 if mode == "hands" else (40 if mode == "whole" else 32)

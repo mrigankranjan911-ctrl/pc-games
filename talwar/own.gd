@@ -11,7 +11,7 @@ const EYE_NAMES := ["Black", "Brown", "Hazel", "Green", "Grey"]
 const BEARDS := [["Clean", 0, 0, 0, 0, 0, 0], ["Stubble", 0, 0, 0, 0, 1, 0], ["Moustache", 1, 0, 0, 0, .5, .01], ["Curled moustache", 1, 1, 0, 0, .3, .02], ["Chin beard", 1, 0, 0, 1, .4, .03], ["Short beard", 1, 0, 1, 0, .3, 0], ["Full beard", 1, 0, 1, 0, .3, .035], ["Long beard", 1, 1, 1, 0, .3, .085]]
 ## The pieces of strands that each beard is put together from
 const PIECES := [[], [], ["BeardLip"], ["BeardLip", "BeardCurl"], ["BeardLip", "BeardChin"], ["BeardLip", "BeardShort"], ["BeardLip", "BeardFull"], ["BeardLip", "BeardCurl", "BeardLong"]]
-const MARKS := [["scar", "Scar"], ["tilak", "Tilak"], ["bindi", "Bindi"], ["kajal", "Kajal"], ["mole", "Mole"]]
+const MARKS := [["scar", "Scar"], ["tilak", "Tilak"], ["bindi", "Bindi"], ["kajal", "Kajal"], ["mole", "Mole"], ["tikka", "Brow jewel"]]
 const SHAPES := [
 	["Face", [["long", "Round to long"], ["full", "Thin to full"], ["jaw", "Jaw"], ["bones", "Cheekbones"], ["hollow", "Hollow cheeks"], ["chin", "Chin"], ["chinlong", "Chin length"], ["ears", "Ears"]]],
 	["Eyes", [["eyes", "Size"], ["slant", "Slant"], ["apart", "Set apart"], ["lids", "Heavy lids"], ["brow", "Brow"]]],
@@ -64,6 +64,8 @@ static func dress(parts: Dictionary, own: Dictionary, hat := "") -> void:
 		parts.Hair.visible = lady or hat == ""
 	if parts.has("Nape"):
 		parts.Nape.visible = hat not in ["", "helmet"]
+	if parts.has("Tikka"):
+		parts.Tikka.visible = "tikka" in own.get("mark", [])
 	if parts.has("HairLong"):
 		parts.HairLong.visible = int(own.get("locks", 0)) == 1 and hat != "veil"
 		parts.Hair.visible = not parts.HairLong.visible
@@ -84,7 +86,7 @@ static func material(id: String, own: Dictionary, b: Array, lady: bool, hat: Str
 			shaders[k] = s
 	var strands := id.begins_with("Hair") or id.begins_with("Beard") or id == "Nape"
 	var m := ShaderMaterial.new()
-	m.shader = shaders["Hair" if strands else id]
+	m.shader = shaders["Hair" if strands else ("Jewel" if id == "Tikka" else id)]
 	mats[key] = m
 	var tex := func(k: String, file: String):
 		if ResourceLoader.exists("res://assets/people/" + file):
@@ -197,6 +199,15 @@ void fragment() {
 	ALBEDO = lit(pow(c, vec3(0.4545)));
 	ROUGHNESS = 0.07;
 	SPECULAR = 0.65;
+}
+",
+	Jewel = "
+render_mode specular_schlick_ggx;
+%s
+void fragment() {
+	float gold = step(0.5, COLOR.g / COLOR.r) * step(COLOR.b / COLOR.r, 0.4);
+	ALBEDO = lit(pow(COLOR.rgb, vec3(0.45)) * mix(vec3(1.0), vec3(0.92, 0.84, 0.66), gold));
+	METALLIC = 0.85 * gold; ROUGHNESS = mix(0.18, 0.36, gold); SPECULAR = 0.6;
 }
 ",
 	Lash = "

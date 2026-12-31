@@ -5,7 +5,7 @@ class_name People
 const FACES := {
 	m1 = {tone = 3, hair = 0, eye = 1, beard = 2}, m2 = {tone = 4, hair = 0, eye = 0, beard = 6}, m3 = {tone = 1, hair = 1, eye = 2, beard = 6}, m4 = {tone = 3, hair = 4, eye = 1, beard = 7, age = 0.9}, m5 = {tone = 7, hair = 0, eye = 0, beard = 1}, m6 = {tone = 0, hair = 2, eye = 4, beard = 2},
 	m7 = {tone = 5, hair = 0, eye = 0, beard = 3}, m8 = {tone = 2, hair = 0, eye = 1, beard = 1}, m9 = {tone = 1, hair = 1, eye = 1, beard = 4, age = 0.1}, m10 = {tone = 4, hair = 0, eye = 1, beard = 3, age = 0.35}, m11 = {tone = 2, hair = 0, eye = 1, beard = 5, age = 0.5}, m12 = {tone = 5, hair = 0, eye = 0, beard = 0},
-	f1 = {tone = 2, hair = 0, eye = 1, locks = 1, mark = ["kajal"]}, f2 = {tone = 4, hair = 0, eye = 0, mark = ["kajal", "bindi"]}, f3 = {tone = 1, hair = 1, eye = 2, locks = 1, mark = ["kajal"]}, f4 = {tone = 3, hair = 0, eye = 0, mark = ["kajal", "bindi"]}, f5 = {tone = 2, hair = 4, eye = 1, age = 0.7}}
+	f1 = {tone = 2, hair = 0, eye = 1, locks = 1, mark = ["kajal", "tikka"]}, f2 = {tone = 4, hair = 0, eye = 0, mark = ["kajal", "bindi"]}, f3 = {tone = 1, hair = 1, eye = 2, locks = 1, mark = ["kajal", "tikka"]}, f4 = {tone = 3, hair = 0, eye = 0, mark = ["kajal", "bindi"]}, f5 = {tone = 2, hair = 4, eye = 1, age = 0.7}}
 const RANKS := ["m1", "m2", "m3", "m7", "m8", "m9", "m10", "m11", "m12"]
 const WOMEN := ["f1", "f2", "f3", "f4"]
 ## Cloth that plain people wear, faded by the sun
@@ -61,7 +61,7 @@ static func make(look: Dictionary) -> Dictionary:
 		if look.has("beard") and own.sex == "m":
 			own.beard = look.beard
 	var hat: String = look.get("hat", "")
-	var m := cloth(Own.hands(own), Color(look.get("dye", "d8cdb4")), Color(look.get("dye2", "a3301f")), look.get("print", 0.0))
+	var m := cloth(Own.hands(own), Color(look.get("dye", "d8cdb4")), Color(look.get("dye2", "a3301f")), -1.0 if str(look.body).ends_with("padded") else look.get("print", 0.0))
 	paint(node, m)
 	# the head, neck and all, moves onto this body's skeleton
 	var parts := {}
@@ -73,7 +73,7 @@ static func make(look: Dictionary) -> Dictionary:
 		mi.skeleton = NodePath("..")
 		parts[str(mi.name)] = mi
 		if ready:
-			mi.visibility_range_end = {Lash = 9.0, Eyes = 60.0, Nape = 24.0}.get(str(mi.name), 28.0 if str(mi.name).begins_with("Beard") else 0.0)
+			mi.visibility_range_end = {Lash = 9.0, Eyes = 60.0, Nape = 24.0, Jewel = 16.0, Tikka = 16.0}.get(str(mi.name), 28.0 if str(mi.name).begins_with("Beard") else 0.0)
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if str(mi.name) in ["Face", "Hair", "HairLong"] else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	h.free()
 	Own.dress(parts, own, hat)
@@ -132,6 +132,12 @@ void fragment() {
 		float near = smoothstep(1.6, 0.8, length(VERTEX));
 		c *= 1.0 - near * 0.12 * (0.5 + 0.5 * sin(w.x)) * (0.5 + 0.5 * sin(w.y));
 		c *= 0.95 + 0.10 * noise(UV * vec2(9.0, 7.0));
+		if (print_ < 0.0) {      // quilting, stitched in diamonds
+			vec2 q = abs(fract(vec2(UV.x + UV.y, UV.x - UV.y) * 17.0) - 0.5) * 2.0;
+			float puff = sqrt(max(0.0, 1.0 - max(q.x, q.y)));
+			ply = ply * 0.45 + puff * 0.42 * step(0.05, far);
+			c *= 0.62 + 0.42 * smoothstep(0.0, 0.45, puff);
+		}
 		if (kind == 2 && print_ > 0.0) {
 			vec2 q = UV * vec2(26.0, 20.0);
 			q.x += 0.5 * mod(floor(q.y), 2.0);
@@ -154,7 +160,7 @@ void fragment() {
 		c *= vec3(0.62, 0.63, 0.66);
 		ROUGHNESS = 0.26 + 0.18 * noise(UV * vec2(30.0, 90.0)); METALLIC = 0.8; SPECULAR = 0.7;
 	}
-	else if (c.r > 0.72 && c.b < 0.48 && c.g > 0.58) { ROUGHNESS = 0.36; METALLIC = 0.75; }
+	else if (abs(c.g / c.r - 0.80) < 0.03 && abs(c.b / c.r - 0.436) < 0.04) { c = pow(c, vec3(1.1)) * vec3(0.94, 0.90, 0.80); ROUGHNESS = 0.42; METALLIC = 0.85; }
 	else { c *= 0.90 + 0.16 * noise(UV * vec2(24.0, 60.0)); }
 	ALBEDO = lit(c * 0.86);
 	RIM = kind == 1 || kind > 3 ? 0.0 : 0.10; RIM_TINT = 0.8;

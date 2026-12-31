@@ -282,6 +282,9 @@ func _ride(dt: float) -> void:
 	step_due = mount.beat_due
 
 
+const SPEAR_READY := [Vector3(0.20, 0.98, 0.20), Vector3(-0.42, 0.58, 0.70), Vector3(0, -0.77, 0.64), 0.35]
+
+
 func _arm(dt: float) -> void:
 	if f.weapon.has("bow") and not cheer:
 		_bow(dt)
@@ -315,8 +318,8 @@ func _arm(dt: float) -> void:
 		arm.weight = move_toward(arm.weight, 0.0, dt * 3.0)
 	else:
 		arm.weight = move_toward(arm.weight, 0.55 if f.state == Fighter.State.STAGGER else 1.0, dt * 6.0)
-	if mount and rate < 50.0:
-		goal = goal.duplicate()
+	if held == "spear" and not mount and not arm.is_shield and is_same(goal, Combat.GUARD):
+		goal = SPEAR_READY      # the shaft across the body, where both hands reach it
 	shown = Combat.mix(shown, goal, 1.0 - exp(-dt * rate))
 	arm.pose = shown
 	if mount:      # the sword arm works from the shoulders, so turn with the look

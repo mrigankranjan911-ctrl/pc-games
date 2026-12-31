@@ -75,12 +75,12 @@ def beards(skin, paint, eye, mouth, chin, rng):
     out['BeardChin'] = full(170, .18, .34, .11, 5, only=9); out['BeardShort'] = full(900, .13, .17, .13, 3, pull=.1); out['BeardFull'] = full(900, .20, .42, .14, 5); out['BeardLong'] = full(860, .24, .90, .15, 7)
     return out
 
-def nape(skin, scalp, eye, rng, n=170):
+def nape(skin, scalp, eye, rng, n=260):
     """What shows below a turban or helmet: the hair at the back of the neck and a lock before each ear."""
     f = lambda p: scalp(p) * (p[:, 1] < eye[1] + .42) * (p[:, 1] > eye[1] - .75)
-    r = skin.scatter(f, n, rng); back = 1 - sm(r[:, 2], .0, .45); L = (.30 + .32 * back) * (.7 + .5 * rng.random(n))
+    r = skin.scatter(f, n, rng); back = 1 - sm(r[:, 2], .0, .45); L = (.24 + .22 * back) * (.8 + .3 * rng.random(n))
     def way(p, t): b = 1 - sm(p[:, 2], .0, .45); return np.stack([np.sign(p[:, 0]) * .06, np.full(len(p), -1.), .05 - .35 * b * t], 1)
-    return grow(skin, r, way, L, .12, 4, rng, lift=.25, pull=.2, out=.03 + .05 * rng.random(n), wave=.45, taper=.55)
+    return grow(skin, r, way, L, .12, 4, rng, lift=.25, pull=.2, out=.02 + .03 * rng.random(n), wave=.2, taper=.35)
 
 def crop(skin, scalp, eye, rng, n=560):
     """A bare-headed man: thick hair combed back off the brow, longer at the neck."""
@@ -94,7 +94,7 @@ def drawn(skin, scalp, eye, rng, knot, n=460):
     """Parted in the middle and drawn back over the ears to one place behind."""
     r = skin.scatter(lambda p: scalp(p) * (.30 + .70 * np.exp(-(p[:, 0] / .16) ** 2) * (p[:, 1] > eye[1] + .5)), n, rng); r[:, 0] += np.where(r[:, 0] >= 0, .012, -.012); d = np.linalg.norm(r - knot, axis=1)
     def way(p, t): to = unit(knot - p); s = np.where(p[:, 0] >= 0, 1., -1.); f = sm(p[:, 2], .2, 1.0) * sm(p[:, 1], eye[1] + .4, eye[1] + .8); return to + np.stack([s * f * 1.0 * sm(.72 - np.abs(p[:, 0]), 0, .3), -.10 * f, 0 * f], 1)
-    return grow(skin, r, way, np.minimum(d * 1.05, 1.5) * (.8 + .25 * rng.random(n)), .19 * (.30 + .70 * sm(soft(scalp, r, .16), .55, 1.)), 8, rng, lift=.10, out=.03 + .05 * rng.random(n), wave=.05, taper=.8, flat=.95, root=.2)
+    return grow(skin, r, way, np.minimum(d * 1.05, 1.5) * (.8 + .25 * rng.random(n)), .19 * (.30 + .70 * sm(soft(scalp, r, .16), .55, 1.)), 8, rng, lift=.10, out=.03 + .05 * rng.random(n), wave=.05, taper=.8, flat=.95, root=.03)
 def tied(skin, scalp, eye, rng):
     """Wound into a knot low at the back."""
     knot = np.array([0, eye[1] + .12, -.60]); g = [drawn(skin, scalp, eye, rng, knot)]
@@ -107,7 +107,11 @@ def tied(skin, scalp, eye, rng):
     g.append(dict(p=np.concatenate(V), uv=np.concatenate(UV), c=np.clip(np.concatenate(C), 0, 1), n=np.concatenate(NN), f=np.concatenate(Fs))); g.append(wisps(skin, scalp, eye, rng)); return join(*g)
 def wisps(skin, scalp, eye, rng, n=9):
     """A few loose hairs at the temples."""
-    r = skin.scatter(lambda p: scalp(p) * (np.abs(p[:, 0]) > .5) * (p[:, 2] > .45) * (p[:, 1] < eye[1] + .75), n, rng); way = lambda p, t: np.stack([np.sign(p[:, 0]) * (.25 - .3 * t), np.full(len(p), -1.), np.full(len(p), .25 - .5 * t)], 1); return grow(skin, r, way, .35 + .5 * rng.random(n), .035, 7, rng, lift=.35, out=.05, wave=.5, taper=.4)
+    r = skin.scatter(lambda p: scalp(p) * (np.abs(p[:, 0]) > .5) * (p[:, 2] > .45) * (p[:, 1] < eye[1] + .75), n, rng); way = lambda p, t: np.stack([np.sign(p[:, 0]) * (.25 - .3 * t), np.full(len(p), -1.), np.full(len(p), .25 - .5 * t)], 1); G = grow(skin, r, way, .35 + .5 * rng.random(n), .035, 7, rng, lift=.35, out=.05, wave=.5, taper=.4)
+    # fine short hair along the brow, so the hair doesn't start at a hard edge
+    m = 330; e = skin.scatter(lambda p: (lambda k: sm(k, .12, .35) * (1 - sm(k, .60, .85)))(soft(scalp, p, .10)) * (p[:, 2] > .25) * (p[:, 1] > eye[1] + .15), m, rng)
+    back = lambda p, t: np.stack([np.sign(p[:, 0]) * (.75 - .5 * sm(np.abs(p[:, 0]), .3, .7)), .25 - .5 * sm(np.abs(p[:, 0]), .4, .75), np.full(len(p), -.8)], 1)
+    return join(G, grow(skin, e, back, .30 + .25 * rng.random(m), .042, 4, rng, lift=.06, out=.018, wave=.12, taper=.5, flat=.95, root=.0))
 def tube(path, R, rng, sides=7, turns=1., dark=1., inner=False):
     """A lock of hair as a soft tube, its strands running along it."""
     n = len(path); T = unit(np.gradient(path, axis=0)); A = unit(np.cross(T, np.array([0, 0, 1.]))); B = np.cross(T, A); s_ = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]); V, UV, C, N = [], [], [], []; tl = rng.integers(0, TILES)

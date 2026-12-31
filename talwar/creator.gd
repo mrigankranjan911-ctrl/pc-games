@@ -221,6 +221,8 @@ func _face(v: Control) -> void:
 	ml.custom_minimum_size.x = 110
 	mr.add_child(ml)
 	for m in Own.MARKS:
+		if m[0] == "tikka" and o.sex != "f":
+			continue
 		var b: Button = app._but(mr, m[1], func():
 			if m[0] in o.mark:
 				o.mark.erase(m[0])

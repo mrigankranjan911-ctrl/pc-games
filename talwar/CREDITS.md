@@ -6,7 +6,7 @@
 | Walking, working, riding, hit, death and victory clips | [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app) | CC0 |
 | Bodies, hands and faces | Shaped by `tools/build_people.py` and `tools/build_heads.py` from the [MakeHuman](https://github.com/makehumancommunity/makehuman) base mesh | CC0 |
 | Skin photos, eyes, eyebrows, lashes | MakeHuman system assets, released as CC0 in September 2020 by Data Collection AB, Joel Palmius and Jonas Hauquier; taken from the npm package [ara3d-data](https://www.npmjs.com/package/ara3d-data) 1.4.0 | CC0 |
-| Hair | MakeHuman community packs by culturalibre (hair 01 and 02) and RehmanPolanski (hair bun), from the same package; repainted here | CC0 |
+| Hair, beards, jewellery | Made here, strand by strand, by `tools/strands.py` and `tools/build_heads.py` | Our own |
 | Coats, armour, turbans, helmets, weapons, shields, saddles | Made in code by the scripts in `tools/` | Ours |
 | Towns, villages, walls, gates, ram | Made in code (`town.gd`, `masonry.gd`, `fort.gd`) | Ours |
 | Ground, grass and trees | Painted in code by `tools/make_field_art.py` | Ours |

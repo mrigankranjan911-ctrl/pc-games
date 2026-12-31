@@ -84,7 +84,7 @@ class Sheet:
             wr = np.maximum(fold, np.maximum(sum(g(y - ec[1] - q - .02 * np.cos(ax * 7), .010) for q in (.34, .43, .52)) * (1 - smooth(ax, .30, .45)) * front, sum(g(np.arctan2(y - ec[1], ax - ec[0] - .12) - q, .07) for q in (-.5, -.1, .3)) * smooth(np.hypot(ax - ec[0], y - ec[1]), .16, .20) * (1 - smooth(np.hypot(ax - ec[0], y - ec[1]), .26, .32)) * (ax > ec[0]) * (z > .4)))
             z0 = np.zeros(n); return np.stack([col[:, 0], col[:, 1], col[:, 2], brow, z0 if fem else beard, z0 if fem else mous, scalp, lid, lips, z0 if fem else goat, scar, tilak, np.maximum(bindi, mole * .5), wr, z0 if fem else curl], 1).clip(0, 1)
 
-        s.eye, s.mouth, s.chin = ec, mouth[1], chin; s.paint = paint; s.k0 = paint(P, lips, np.full(len(P), .5)); s.P0 = P; N = np.zeros((len(P), 3))
+        s.eye, s.mouth, s.chin, s.nose = ec, mouth[1], chin, nose; s.paint = paint; s.k0 = paint(P, lips, np.full(len(P), .5)); s.P0 = P; N = np.zeros((len(P), 3))
         for f in s.faces: N[f] += np.cross(P[f[2]] - P[f[0]], P[f[-1]] - P[f[1]])
         s.N = N / np.maximum(np.linalg.norm(N, axis=1), 1e-9)[:, None]
     def hair(s):
@@ -93,7 +93,8 @@ class Sheet:
         rng = np.random.default_rng(5); skin = strands.Skin(s.P0, s.faces); fem = s.k == 'f'; sc = lambda p: s.paint(p, np.zeros(len(p)), np.full(len(p), .5))[:, 6]
         if fem: body = strands.Skin(s.P0, [f for f in F['body'] if abs(s.P0[f][:, 0]).max() < 1.5 and s.P0[f][:, 1].max() < s.eye[1] - .9]); G = dict(Hair=strands.tied(skin, sc, s.eye, rng), HairLong=strands.plait(skin, body, sc, s.eye, rng))
         else: G = dict(Hair=strands.crop(skin, sc, s.eye, rng), Nape=strands.nape(skin, sc, s.eye, rng), **strands.beards(skin, s.paint, s.eye, s.mouth, s.chin, rng))
-        for g in G.values(): q, n, h, t, bw = skin.near(g['p']); g['tie'] = (t, bw, g['p'] - (s.P0[t] * bw[..., None]).sum(1))
+        if fem: G.update(jewels(skin, s.P0, s.eye, s.nose))
+        for g in G.values(): q, n, h, t, bw = skin.near(g.pop('at', g['p'])); g['tie'] = (t, bw, g['p'] - (s.P0[t] * bw[..., None]).sum(1))
         s.crown = s.fit.of_head(s.P0)[np.unique(np.concatenate([np.array(f) for f in s.faces]))][:, 2].max(); s.grown = G; return G
     def pictures(s):
         fem = s.k == 'f'; n = 2048; tex = lambda k: np.asarray(Image.open(f'{mh.A3}/textures/skin_{k}.jpg').convert('RGB'), np.float32) / 255; PX, PP, PL = [], [], []
@@ -127,6 +128,29 @@ class Sheet:
             a = np.clip(a, .04, 1.9); pil((a / 2) ** (1 / 2.2)).save(f'{OUT}/own_{s.k}_{k}.jpg', quality=92); lum = np.log(a.mean(-1)); hp = blur(lum, .6) - blur(lum, 7); hp = np.clip(hp, -.25, .25)
             nx = (np.roll(hp, 1, 1) - np.roll(hp, -1, 1)) * 2.6; ny_ = (np.roll(hp, 1, 0) - np.roll(hp, -1, 0)) * 2.6; l = np.sqrt(nx ** 2 + ny_ ** 2 + 1); pil(np.stack([nx / l * .5 + .5, ny_ / l * .5 + .5, 1 / l * .5 + .5], -1)).save(f'{OUT}/own_{s.k}_{k}_n.jpg', quality=92)
 
+GOLD, RUBY, PEARL = (.62, .38, .10), (.45, .02, .03), (.75, .70, .62)
+def beads(items):
+    """items: middle, size, colour, and the point of skin each hangs from. One mesh of small balls."""
+    V, N, C, F, A = [], [], [], [], []
+    for c, r, col, at in items:
+        sg, rg = (9, 6) if max(r) > .05 else (6, 4); o = len(V)
+        for i in range(rg + 1):
+            for j in range(sg): t = math.pi * i / rg; f = 2 * math.pi * j / sg; d = np.array([math.sin(t) * math.cos(f), math.cos(t), math.sin(t) * math.sin(f)]); V.append(np.array(c) + d * r); N.append(d / np.array(r) / np.linalg.norm(d / np.array(r))); C.append((*col, 1)); A.append(at)
+        F += [[o + i * sg + j, o + i * sg + (j + 1) % sg, o + (i + 1) * sg + (j + 1) % sg, o + (i + 1) * sg + j] for i in range(rg) for j in range(sg)]
+    return dict(p=np.array(V), n=np.array(N), c=np.array(C), f=np.array(F), uv=np.zeros((len(V), 2)), at=np.array(A))
+def jewels(skin, P, eye, nose):
+    """Bell earrings, a stud in the nose, and a jewel on the brow on its chain."""
+    I = []
+    for s in (1, -1):
+        e = P[(P[:, 0] * s > eye[0] + .30) & (np.abs(P[:, 2] - .22) < .28) & (np.abs(P[:, 1] - eye[1] + .1) < .42)]; w = e[:, 0] * s; lobe = e[w > np.percentile(w, 55)]; lobe = lobe[np.argmin(lobe[:, 1])] + np.array([s * .01, .03, .02])
+        I += [(lobe + [s * .03, 0, .01], (.040, .040, .040), GOLD, lobe), (lobe + [s * .03, -.075, .01], (.014, .04, .014), GOLD, lobe), (lobe + [s * .03, -.150, .01], (.070, .055, .070), GOLD, lobe), (lobe + [s * .03, -.185, .01], (.076, .014, .076), RUBY, lobe)]
+        I += [(lobe + [s * .03 + .062 * math.cos(a), -.215, .01 + .062 * math.sin(a)], (.014, .016, .014), PEARL, lobe) for a in np.linspace(0, 2 * math.pi, 7)[:-1]]
+    q, n, *_ = skin.near(np.array([[.185, nose[1] - .03, nose[2] - .16]])); I.append((q[0] + n[0] * .012, (.020, .020, .020), GOLD, q[0]))
+    J = []; path = np.array([[0, y, 1.6] for y in np.linspace(eye[1] + .47, eye[1] + .82, 12)] + [[0, eye[1] + .82 + .5 * math.sin(a), .6 + 1. * math.cos(a)] for a in np.linspace(.3, 1.5, 14)]); q, n, *_ = skin.near(path)
+    for i, (a, b) in enumerate(zip(q, n)): J.append((a + b * (.03 if i < 3 else .055), (.013, .015, .013), GOLD, a))
+    a, b = q[0], n[0]; J += [(a + b * .03, (.062, .062, .022), GOLD, a), (a + b * .05, (.034, .036, .018), RUBY, a), (a + b * .03 + [0, -.085, 0], (.018, .024, .018), PEARL, a)]
+    return dict(Jewel=beads(I), Tikka=beads(J))
+
 def pictures():
     strands.pictures(OUT)
     e = Image.open(f'{mh.A3}/textures/eyes_brown.png').convert('RGB'); w = e.size[0]; c = (.7075 * w, .30 * w); r = .293 * w; a = np.asarray(e.crop([int(v) for v in (c[0] - r, c[1] - r, c[0] + r, c[1] + r)]).resize((256, 256), Image.LANCZOS), np.float32) / 255
@@ -138,7 +162,7 @@ HAIR = {}
 # which pieces make up each beard in Own.BEARDS, and who among the ready-made faces wears what (from people.gd)
 STYLES = [[], [], ['BeardLip'], ['BeardLip', 'BeardCurl'], ['BeardLip', 'BeardChin'], ['BeardLip', 'BeardShort'], ['BeardLip', 'BeardFull'], ['BeardLip', 'BeardCurl', 'BeardLong']]
 LOOKS = {m[0]: (int((re.search(r'beard = (\d)', m[1]) or [0, 0])[1]), 'locks = 1' in m[1]) for m in re.findall(r'(\b[mf]\d+) = \{(.*?)\}', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'people.gd')).read())}
-def WEARS(name): k = name[5:]; return (['Hair', 'HairLong'] if LOOKS[k][1] else ['Hair']) if k[0] == 'f' else ['Hair', 'Nape'] + STYLES[LOOKS[k][0]]
+def WEARS(name): k = name[5:]; return (['Hair', 'HairLong'] if LOOKS[k][1] else ['Hair']) + ['Jewel', 'Tikka'] if k[0] == 'f' else ['Hair', 'Nape'] + STYLES[LOOKS[k][0]]
 def tidy(path):
     """Shapes of hair move it without relighting it."""
     import json, struct
