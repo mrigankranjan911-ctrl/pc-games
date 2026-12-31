@@ -1,111 +1,111 @@
 step|id|title|what happened, in two or three sentences to you|who can pick it|effects|tag
-birth|silk|Silk-house child|You were born where account books slept under lock and the cook knew the price of saffron.|any|skill sword 1, money 200, wage -25|silk
-birth|mud|Mud-lane child|Your first room flooded each monsoon. Your mother kept the grain jar on a stool and the baby on her hip.|any|skill command 1, money 200, wage -25|mud
-birth|stigma|Disgraced house|Your family's seal was struck from a petition after an uncle sold a post twice.|any|skill trade 1, money 200, wage -25|stigma
-birth|runaway|Runaway household|Your parents came to town with a cart, two blankets and no wish to explain the old landlord.|any|skill talk 1, samaj herders 20, money -200|runaway
-birth|foundling|Foundling at the gate|A temple porter found you beside the morning flowers. He kept the blanket and raised you anyway.|any|skill charm 1, money 200, wage -25|foundling
-birth|lamp|Temple quarter|You were born behind the kitchen where lamps were trimmed and accounts were argued over.|any|skill scout 1, money 200, wage -25|lamp
-birth|caravan|Caravan child|You arrived between two pack trains, under a felt awning, while your aunt counted mules.|any|skill sword 1, money 200, wage -25|caravan
-birth|keel|Shipboard birth|The ship's cook swore you came during a storm. Your mother says the sea was calm and the cook was drunk.|faith X|skill command 1, samaj herders 20, money -200|keel
-birth|dawn|Dawn court|Your father served a court household; you learned that a servant's child still hears every quarrel.|faith M|skill trade 1, money 200, wage -25|dawn
-birth|loom|Weaver's door|The loom paid rent before sweets. Your sister learned the same sums as the court clerk's son, but only he was offered a post.|samaj weavers|skill talk 1, money 200, wage -25|loom
-birth|iron|Smith's yard|You slept near the forge and learned the price of iron by its sound on the anvil.|samaj artisans|skill charm 1, money 200, wage -25|iron
-birth|herd|Herding camp|Your family moved with cattle. A clerk's boundary line never reached your grazing ground.|samaj herders|skill scout 1, samaj herders 20, money -200|herd
-birth|seed|Tenant field|Your mother saved seed in a jar while the collector measured the crop twice.|samaj jats|skill sword 1, money 200, wage -25|seed
-birth|river|River household|Your people earned by boat and ferry. The toll keeper knew your face before your name.|home patna|skill command 1, money 200, wage -25|river
-birth|hill|Hill village|Your house stood above a pass; every new ruler sent a man to count its goats.|home kabul|skill trade 1, money 200, wage -25|hill
-birth|saffron|Saffron plot|The family tended a small saffron bed and hired hands at harvest, then bargained for the crop at the bridge.|home srinagar|skill talk 1, samaj herders 20, money -200|saffron
-child|kite|Kite thief|At ten you climbed the governor's wall for a kite. The guard caught you and asked for the string back.|any|skill command 1, money 200, wage -25|kite
-child|ledger|Little clerk|You copied a shop ledger for your mother and found the seller had charged her twice for salt.|any|skill trade 1, money 200, wage -25|ledger
-child|goat|Goat minder|You were trusted with one goat and came home with four. Nobody could agree whose they were.|any|skill talk 1, money 200, wage -25|goat
-child|song|Loud child|You sang at the wrong funeral and kept going when the adults stared.|any|skill charm 1, money 200, wage -25|song
-child|runner|Fast feet|You carried notes between the well and the market. People noticed you never read them.|any|skill scout 1, money 200, wage -25|runner
-child|wall|Wall climber|You learned every foothold on the fort wall and fell only once, into a basket of onions.|any|skill sword 1, money 200, wage -25|wall
-child|quiet|Quiet witness|You said little at ten and remembered exactly who took the sweetmeats.|any|skill command 1, money 200, wage -25|quiet
-child|dice|Dice player|You learned the dice from a groom and lost your new sandals before learning to stop.|any|skill trade 1, money 200, wage -25|dice
-child|horse|Stable child|You slept in the stable during a fever season. The groom said you had a gentler hand than most adults.|samaj herders|skill talk 1, money 200, wage -25|horse
-child|court|Court errand|You carried a tray past nobles who thought a child could not hear them.|home delhi|skill charm 1, money 200, wage -25|court
-child|ferry|Ferry helper|You hauled rope in flood water while the boatman shouted the fare at both banks.|home multan|skill scout 1, money 200, wage -25|ferry
-child|chalk|School slate|A teacher noticed you corrected his sums. He made you copy them all again.|faith H|skill sword 1, money 200, wage -25|chalk
-child|drum|Festival drummer|You beat the drum too fast, then blamed the goat that ate the festival list.|faith S|skill command 1, money 200, wage -25|drum
-child|stitch|Needle hand|Your aunt taught you to mend sleeves before you were allowed near the good cloth.|sex f|skill trade 1, money 200, wage -25|stitch
-teacher|swordman|Old swordman|A retired trooper taught you the draw and charged you in bruises, not coin.|any|skill trade 1, money 200, wage -25|swordman
-teacher|mother|Mother's sums|Your mother taught sums with lentils. She expected every lentil back.|any|skill talk 1, money 200, wage -25|mother
-teacher|mullah|Madrasa reader|A mulla taught you Persian letters and made you sweep the courtyard after lessons.|any|skill charm 1, money 200, wage -25|mullah
-teacher|pandit|Calendar keeper|A pandit taught you dates and stars, then asked you to carry water for the pupils.|any|skill scout 1, money 200, wage -25|pandit
-teacher|singer|Singer's ear|A singer taught you to hold a note and to listen for the room before using it.|any|skill sword 1, money 200, wage -25|singer
-teacher|carter|Caravan driver|A carter taught you knots, prices and when a road was too quiet.|any|skill command 1, money 200, wage -25|carter
-teacher|healer|Herb woman|A healer taught you which leaves eased fever, and which stories made patients calmer.|any|skill trade 1, money 200, wage -25|healer
-teacher|blacksmith|Smith's hammer|A smith taught you the hammer. He kept the best work for his sons.|any|skill talk 1, money 200, wage -25|blacksmith
-teacher|scribe|Persian clerk|A clerk taught you a clean hand, then made you copy petitions for free.|samaj kayasths|skill charm 1, money 200, wage -25|scribe
-teacher|horsewoman|Riding aunt|An aunt taught you to ride astride in a field. Her brothers complained; she kept the reins.|sex f|skill scout 1, money 200, wage -25|horsewoman
-teacher|sikh|Traveller's lesson|A Sikh trader taught you to read a bill and asked you to carry one to the next town.|faith S|skill sword 1, money 200, wage -25|sikh
-teacher|company|Company gunner|A foreign gunner taught you to measure powder and never trust a dry-looking sack.|faith X|skill command 1, money 200, wage -25|company
-teacher|knots|Boatman's knots|A boatman taught you to tie fast before asking where the current went.|home dhaka|skill trade 1, money 200, wage -25|knots
-teacher|housebook|House tutor|A household tutor taught you letters, but your cousins got the books with the gold edges.|home agra|skill talk 1, money 200, wage -25|housebook
-youth|wedding|Wedding quarrel|At seventeen you stopped a wedding fight over a borrowed mare. The bride left before the men agreed.|any|skill talk 1, money 200, wage -25|wedding
-youth|tax|Tax stand|You stood between a collector and a tenant who had already paid. The collector remembered your face.|any|skill charm 1, money 200, wage -25|tax
-youth|matchlock|Powder day|You fired a matchlock at a mango and hit the cook's water jar. The gunner made you pay for the jar.|any|skill scout 1, money 200, wage -25|matchlock
-youth|rescue|Flood rescue|You pulled a child from flood water and lost your only good shoes in the mud.|any|skill sword 1, money 200, wage -25|rescue
-youth|flight|Night escape|You led a cousin out of a locked house and left your own name on the gate.|any|skill command 1, money 200, wage -25|flight
-youth|council|Market argument|You talked three shopkeepers into sharing a cart. They still argue over the wheel.|any|skill trade 1, money 200, wage -25|council
-youth|charge|First charge|You rode with a troop at Dharmat's rumour, then turned back to carry a wounded man.|any|skill talk 1, money 200, wage -25|charge
-youth|letter|Wrong letter|You delivered a sealed letter to the wrong gate. Its owner paid you to forget the route.|any|skill charm 1, money 200, wage -25|letter
-youth|brand|Horse sale|You spotted a false brand at the fair and embarrassed a man with better clothes.|samaj herders|skill scout 1, money 200, wage -25|brand
-youth|poem|Court verse|You corrected a court poet's rhyme. He praised your ear and took your place at supper.|home delhi|skill sword 1, money 200, wage -25|poem
-youth|oars|Ferry strike|You refused to row until the owner paid the boat crew their share.|home patna|skill command 1, money 200, wage -25|oars
-youth|temple|Temple dispute|You carried a water pot through a quarrel and got both sides to move for it.|faith H|skill trade 1, money 200, wage -25|temple
-youth|market|Market witness|You testified that a merchant's scale was false. His cousins stopped buying from your family.|samaj khatris|skill talk 1, money 200, wage -25|market
-youth|saddle|Saddle race|You raced a prince's groom and won by taking the safer road.|sex f|skill charm 1, money 200, wage -25|saddle
-youth|riot|Street panic|You opened a shop door during a crush and got a child and a basket of dates out.|home lahore|skill scout 1, money 200, wage -25|riot
-youth|ship|Port escape|You slipped from a ship before it sailed and sold your berth to a man who regretted it.|faith X|skill sword 1, money 200, wage -25|ship
-loss|father|Father's absence|A fever took your father before the harvest. The landlord still wanted the rent on time.|any|skill charm 1, money 200, wage -25|father
-loss|horseloss|Stolen mare|A patrol took your family's mare and left an order nobody could read.|any|skill scout 1, money 200, wage -25|horseloss
-loss|shoploss|Shop seized|A lender took the shop after one missed payment. Your mother kept its key on a cord.|any|skill sword 1, money 200, wage -25|shoploss
-loss|sister|Sister's match|Your sister was sent to a house she did not choose. You were too young to stop the palanquin.|any|skill command 1, money 200, wage -25|sister
-loss|bookloss|Burned account|A fire destroyed the account book that proved your family had paid its dues.|any|skill trade 1, money 200, wage -25|bookloss
-loss|hand|Injury|A cart crushed two fingers on your right hand. The healer set them; the grip never came back fully.|any|skill talk 1, money 200, wage -25|hand
-loss|name|Name denied|A clerk entered your father's name under another household. The correction was never made.|any|skill charm 1, money 200, wage -25|name
-loss|landloss|Land taken|A boundary stone moved after a flood. The new owner had armed cousins.|any|skill scout 1, money 200, wage -25|landloss
-loss|faithloss|Shrine broken|A local officer broke the small shrine beside your lane during a tax quarrel.|faith H|skill sword 1, money 200, wage -25|faithloss
-loss|exile|Brother fled|Your brother left with a caravan after a fight over debt. No letter has reached you.|sex f|skill command 1, money 200, wage -25|exile
-loss|job|Post lost|A new court favourite took the post your teacher promised you.|home agra|skill trade 1, money 200, wage -25|job
-loss|boat|Boat sunk|A storm took the family boat and the year's nets. The lender kept the anchor.|home dhaka|skill talk 1, money 200, wage -25|boat
-road|debtroad|Debt road|You left after a lender came for the roof beams. You took a blanket, a chipped cup and the account copy.|any|skill scout 1, money 200, wage -25|debtroad
-road|oathroad|Oath road|You left to find a captain who would keep his word. You took your mother's knife and no blessing.|any|skill sword 1, money 200, wage -25|oathroad
-road|workroad|Work road|There was no wage left at home. You took a spare shirt and walked toward the market towns.|any|skill command 1, money 200, wage -25|workroad
-road|safeguard|Safe road|You carried a cousin's child away from a feud. You took the child's shoes and lost your own.|any|skill trade 1, money 200, wage -25|safeguard
-road|searoad|Sea road|You left the port before the ship changed its mind. You took a coil of rope and a small debt.|any|skill talk 1, money 200, wage -25|searoad
-road|letterroad|Letter road|A letter sent you to a city where its author had already died. You kept the seal.|any|skill charm 1, money 200, wage -25|letterroad
-road|soldierroad|Soldier road|You joined a passing troop for pay. You took a spear and learned the pay was late.|any|skill scout 1, money 200, wage -25|soldierroad
-road|pilgrimroad|Pilgrim road|You left with pilgrims, then stayed when they turned home. You took a water flask and a new name.|faith H|skill sword 1, money 200, wage -25|pilgrimroad
-road|widowroad|Widow's road|You left after your husband's kin claimed your earnings. You took the account tablet and your own horse.|sex f|skill command 1, money 200, wage -25|widowroad
-road|mountainroad|Pass road|Snow closed your valley road. You took a guide's warning and ignored his fee.|home kabul|skill trade 1, money 200, wage -25|mountainroad
-road|delta|Delta road|You left the river after a boat owner claimed your share. You took a pole and a witness.|home dhaka|skill talk 1, money 200, wage -25|delta
-road|service|Court road|You left for service in Agra with a letter from a teacher and the shirt you wore to his funeral.|home agra|skill charm 1, money 200, wage -25|service
-flaw|temper|Temper|You can go from a quiet cup of tea to a broken cup in one sentence. Last week, the cup was not at fault.|any|money 200, skill talk -1, samaj outside -20|temper
-flaw|debt|Debt|You borrowed for a horse and sold the horse to pay a different lender. Both men still know your name.|any|money 200, skill trade -1, samaj rajputs -20|debt
-flaw|drink|Drink|You drink when the camp sleeps and promise to stop when it wakes. The cook has heard this before.|any|money 200, skill sword -1, samaj kayasths -20|drink
-flaw|vanity|Vanity|You check your reflection in polished shields. One day a shield was pointed the other way.|any|money 200, skill command -1, samaj khatris -20|vanity
-flaw|leg|Bad leg|Your left leg stiffens in cold weather. You tell everyone it is the saddle.|any|money 200, skill scout -1, samaj jats -20|leg
-flaw|truth|Can't lie|You cannot tell a useful lie, even when the truth will cost a friend.|any|money 200, skill charm -1, samaj herders -20|truth
-flaw|lie|Can't stop lying|You lie about small things, then need a larger story to carry them. The ledger is tired of you.|sex m|money 200, skill talk -1, samaj artisans -20|lie
-flaw|sleep|Light sleeper|You wake at every footstep and lose patience by breakfast.|home delhi|money 200, skill trade -1, samaj weavers -20|sleep
-flaw|gamble|Dice habit|You know the odds and still keep throwing. The dice know your purse by touch.|faith X|money 200, skill sword -1, samaj banjaras -20|gamble
-flaw|pride|Pride|You take correction as a challenge and silence as agreement.|sex f|money 200, skill command -1, samaj sayyids -20|pride
-flaw|jealous|Jealousy|You count who gets invited to supper and remember who sat nearest the fire.|home agra|money 200, skill scout -1, samaj afghans -20|jealous
-flaw|stubborn|Stubbornness|Once you choose a road, you keep to it after the bridge is gone.|faith S|money 200, skill charm -1, samaj turks -20|stubborn
-flaw|fear|Fear of water|You will cross a river, but not while anyone watches.|sex f|money 200, skill talk -1, samaj marathas -20|fear
-flaw|boast|Boasting|You promise a victory before you know the number of horses.|home delhi|money 200, skill trade -1, samaj firangis -20|boast
-vow|justice|Justice vow|You swore no one in your company would take a village's grain without payment. The quartermaster heard you.|any|skill command 1, money 200, wage -25|justice
-vow|homeward|Home vow|You swore to return with enough money to repair the roof. Your mother marked the date on the door.|any|skill trade 1, money 200, wage -25|homeward
-vow|revenge|Revenge vow|You swore to find the officer who took your sister's land. You remember his ring.|any|skill talk 1, money 200, wage -25|revenge
-vow|peace|Peace vow|You swore to stop a feud before it buried another child. Both houses know the promise.|any|skill charm 1, money 200, wage -25|peace
-vow|seal|Letter vow|You swore to deliver one sealed letter unopened. It has survived two monsoons.|any|skill scout 1, money 200, wage -25|seal
-vow|wage|Wage vow|You swore to pay your riders before buying yourself a new coat.|any|skill sword 1, money 200, wage -25|wage
-vow|namedhorse|Horse vow|You swore never to sell a horse you had named. The stable has become crowded.|any|skill command 1, money 200, wage -25|namedhorse
-vow|teacher|Teacher vow|You swore to teach one poor child to read. Your old teacher keeps asking when.|any|skill trade 1, money 200, wage -25|teacher
-vow|widow|Widow vow|You swore to return a widow's field after the boundary dispute. The new owner has cousins.|sex f|skill talk 1, money 200, wage -25|widow
-vow|grain|Grain vow|You swore to keep seed grain out of the army stores. The cooks know your rule.|samaj jats|skill charm 1, money 200, wage -25|grain
-vow|shrine|Shrine vow|You swore to rebuild a roadside shrine your troop damaged. The mason's bill is still open.|faith H|skill scout 1, money 200, wage -25|shrine
-vow|sailor|Sea vow|You swore to bring your shipmates home, even the one who sold your share.|faith X|skill sword 1, money 200, wage -25|sailor
+birth|silk|Silk-house child|You were born where account books slept under lock and the cook knew the price of saffron. You kept the old cup long after the roof changed.|any|skill sword 1, money 200, wage -25|silk
+birth|mud|Mud-lane child|Your first room flooded each monsoon. Your mother kept the grain jar on a stool and the baby on her hip. A neighbor lent the lamp and asked for it back.|any|skill command 1, money 200, wage -25|mud
+birth|stigma|Disgraced house|Your family's seal was struck from a petition after an uncle sold a post twice. The first family argument you remember was about rice.|any|skill trade 1, money 200, wage -25|stigma
+birth|runaway|Runaway household|Your parents came to town with a cart, two blankets and no wish to explain the old landlord. You still know who got the dry side of the room.|any|skill talk 1, samaj herders 20, money -200|runaway
+birth|foundling|Foundling at the gate|A temple porter found you beside the morning flowers. He kept the blanket and raised you anyway. The house kept its debts longer than its roof.|any|skill charm 1, money 200, wage -25|foundling
+birth|lamp|Temple quarter|You were born behind the kitchen where lamps were trimmed and accounts were argued over. A stool by the door became your first seat.|any|skill scout 1, money 200, wage -25|lamp
+birth|caravan|Caravan child|You arrived between two pack trains, under a felt awning, while your aunt counted mules. The cook always counted one bowl twice.|any|skill sword 1, money 200, wage -25|caravan
+birth|keel|Shipboard birth|The ship's cook swore you came during a storm. Your mother says the sea was calm and the cook was drunk. You learned which door opened for whom.|faith X|skill command 1, samaj herders 20, money -200|keel
+birth|dawn|Dawn court|Your father served a court household; you learned that a servant's child still hears every quarrel. You kept the old cup long after the roof changed.|faith M|skill trade 1, money 200, wage -25|dawn
+birth|loom|Weaver's door|The loom paid rent before sweets. Your sister learned the same sums as the court clerk's son, but only he was offered a post. A neighbor lent the lamp and asked for it back.|samaj weavers|skill talk 1, money 200, wage -25|loom
+birth|iron|Smith's yard|You slept near the forge and learned the price of iron by its sound on the anvil. The first family argument you remember was about rice.|samaj artisans|skill charm 1, money 200, wage -25|iron
+birth|herd|Herding camp|Your family moved with cattle. A clerk's boundary line never reached your grazing ground. You still know who got the dry side of the room.|samaj herders|skill scout 1, samaj herders 20, money -200|herd
+birth|seed|Tenant field|Your mother saved seed in a jar while the collector measured the crop twice. The house kept its debts longer than its roof.|samaj jats|skill sword 1, money 200, wage -25|seed
+birth|river|River household|Your people earned by boat and ferry. The toll keeper knew your face before your name. A stool by the door became your first seat.|home patna|skill command 1, money 200, wage -25|river
+birth|hill|Hill village|Your house stood above a pass; every new ruler sent a man to count its goats. The cook always counted one bowl twice.|home kabul|skill trade 1, money 200, wage -25|hill
+birth|saffron|Saffron plot|The family tended a small saffron bed and hired hands at harvest, then bargained for the crop at the bridge. You learned which door opened for whom.|home srinagar|skill talk 1, samaj herders 20, money -200|saffron
+child|kite|Kite thief|At ten you climbed the governor's wall for a kite. The guard caught you and asked for the string back. The grownups laughed only after checking the damage.|any|skill command 1, money 200, wage -25|kite
+child|ledger|Little clerk|You copied a shop ledger for your mother and found the seller had charged her twice for salt. You learned a small errand could take all day.|any|skill trade 1, money 200, wage -25|ledger
+child|goat|Goat minder|You were trusted with one goat and came home with four. Nobody could agree whose they were. The person who noticed you kept asking questions.|any|skill talk 1, money 200, wage -25|goat
+child|song|Loud child|You sang at the wrong funeral and kept going when the adults stared. You still remember the smell of the wet rope.|any|skill charm 1, money 200, wage -25|song
+child|runner|Fast feet|You carried notes between the well and the market. People noticed you never read them. Your shoes were mended before anyone praised you.|any|skill scout 1, money 200, wage -25|runner
+child|wall|Wall climber|You learned every foothold on the fort wall and fell only once, into a basket of onions. The goat knew the shortcut better than you did.|any|skill sword 1, money 200, wage -25|wall
+child|quiet|Quiet witness|You said little at ten and remembered exactly who took the sweetmeats. You were proud of the part nobody saw.|any|skill command 1, money 200, wage -25|quiet
+child|dice|Dice player|You learned the dice from a groom and lost your new sandals before learning to stop. The story got bigger each time it was retold.|any|skill trade 1, money 200, wage -25|dice
+child|horse|Stable child|You slept in the stable during a fever season. The groom said you had a gentler hand than most adults. The grownups laughed only after checking the damage.|samaj herders|skill talk 1, money 200, wage -25|horse
+child|court|Court errand|You carried a tray past nobles who thought a child could not hear them. You learned a small errand could take all day.|home delhi|skill charm 1, money 200, wage -25|court
+child|ferry|Ferry helper|You hauled rope in flood water while the boatman shouted the fare at both banks. The person who noticed you kept asking questions.|home multan|skill scout 1, money 200, wage -25|ferry
+child|chalk|School slate|A teacher noticed you corrected his sums. He made you copy them all again. You still remember the smell of the wet rope.|faith H|skill sword 1, money 200, wage -25|chalk
+child|drum|Festival drummer|You beat the drum too fast, then blamed the goat that ate the festival list. Your shoes were mended before anyone praised you.|faith S|skill command 1, money 200, wage -25|drum
+child|stitch|Needle hand|Your aunt taught you to mend sleeves before you were allowed near the good cloth. The goat knew the shortcut better than you did.|sex f|skill trade 1, money 200, wage -25|stitch
+teacher|swordman|Old swordman|A retired trooper taught you the draw and charged you in bruises, not coin. The lesson cost more than the coin you paid.|any|skill trade 1, money 200, wage -25|swordman
+teacher|mother|Mother's sums|Your mother taught sums with lentils. She expected every lentil back. You kept the first tool wrapped in cloth.|any|skill talk 1, money 200, wage -25|mother
+teacher|mullah|Madrasa reader|A mulla taught you Persian letters and made you sweep the courtyard after lessons. The teacher never returned the lentils.|any|skill charm 1, money 200, wage -25|mullah
+teacher|pandit|Calendar keeper|A pandit taught you dates and stars, then asked you to carry water for the pupils. You still hear the correction when you rush.|any|skill scout 1, money 200, wage -25|pandit
+teacher|singer|Singer's ear|A singer taught you to hold a note and to listen for the room before using it. The useful part came after the lesson ended.|any|skill sword 1, money 200, wage -25|singer
+teacher|carter|Caravan driver|A carter taught you knots, prices and when a road was too quiet. Your hands remembered before your mouth did.|any|skill command 1, money 200, wage -25|carter
+teacher|healer|Herb woman|A healer taught you which leaves eased fever, and which stories made patients calmer. The next pupil got a cleaner slate.|any|skill trade 1, money 200, wage -25|healer
+teacher|blacksmith|Smith's hammer|A smith taught you the hammer. He kept the best work for his sons. You learned the fee was part of the teaching.|any|skill talk 1, money 200, wage -25|blacksmith
+teacher|scribe|Persian clerk|A clerk taught you a clean hand, then made you copy petitions for free. The lesson cost more than the coin you paid.|samaj kayasths|skill charm 1, money 200, wage -25|scribe
+teacher|horsewoman|Riding aunt|An aunt taught you to ride astride in a field. Her brothers complained; she kept the reins. You kept the first tool wrapped in cloth.|sex f|skill scout 1, money 200, wage -25|horsewoman
+teacher|sikh|Traveller's lesson|A Sikh trader taught you to read a bill and asked you to carry one to the next town. The teacher never returned the lentils.|faith S|skill sword 1, money 200, wage -25|sikh
+teacher|company|Company gunner|A foreign gunner taught you to measure powder and never trust a dry-looking sack. You still hear the correction when you rush.|faith X|skill command 1, money 200, wage -25|company
+teacher|knots|Boatman's knots|A boatman taught you to tie fast before asking where the current went. The useful part came after the lesson ended.|home dhaka|skill trade 1, money 200, wage -25|knots
+teacher|housebook|House tutor|A household tutor taught you letters, but your cousins got the books with the gold edges. Your hands remembered before your mouth did.|home agra|skill talk 1, money 200, wage -25|housebook
+youth|wedding|Wedding quarrel|At seventeen you stopped a wedding fight over a borrowed mare. The bride left before the men agreed. The people there still disagree about who began it.|any|skill talk 1, money 200, wage -25|wedding
+youth|tax|Tax stand|You stood between a collector and a tenant who had already paid. The collector remembered your face. You came home with mud on your cuffs.|any|skill charm 1, money 200, wage -25|tax
+youth|matchlock|Powder day|You fired a matchlock at a mango and hit the cook's water jar. The gunner made you pay for the jar. Somebody remembers the deed better than your name.|any|skill scout 1, money 200, wage -25|matchlock
+youth|rescue|Flood rescue|You pulled a child from flood water and lost your only good shoes in the mud. The bill arrived after the praise.|any|skill sword 1, money 200, wage -25|rescue
+youth|flight|Night escape|You led a cousin out of a locked house and left your own name on the gate. A witness kept the wrong half of the story.|any|skill command 1, money 200, wage -25|flight
+youth|council|Market argument|You talked three shopkeepers into sharing a cart. They still argue over the wheel. You were seventeen and thought that settled it.|any|skill trade 1, money 200, wage -25|council
+youth|charge|First charge|You rode with a troop at Dharmat's rumour, then turned back to carry a wounded man. The road was longer on the way back.|any|skill talk 1, money 200, wage -25|charge
+youth|letter|Wrong letter|You delivered a sealed letter to the wrong gate. Its owner paid you to forget the route. You have not worn those shoes since.|any|skill charm 1, money 200, wage -25|letter
+youth|brand|Horse sale|You spotted a false brand at the fair and embarrassed a man with better clothes. The people there still disagree about who began it.|samaj herders|skill scout 1, money 200, wage -25|brand
+youth|poem|Court verse|You corrected a court poet's rhyme. He praised your ear and took your place at supper. You came home with mud on your cuffs.|home delhi|skill sword 1, money 200, wage -25|poem
+youth|oars|Ferry strike|You refused to row until the owner paid the boat crew their share. Somebody remembers the deed better than your name.|home patna|skill command 1, money 200, wage -25|oars
+youth|temple|Temple dispute|You carried a water pot through a quarrel and got both sides to move for it. The bill arrived after the praise.|faith H|skill trade 1, money 200, wage -25|temple
+youth|market|Market witness|You testified that a merchant's scale was false. His cousins stopped buying from your family. A witness kept the wrong half of the story.|samaj khatris|skill talk 1, money 200, wage -25|market
+youth|saddle|Saddle race|You raced a prince's groom and won by taking the safer road. You were seventeen and thought that settled it.|sex f|skill charm 1, money 200, wage -25|saddle
+youth|riot|Street panic|You opened a shop door during a crush and got a child and a basket of dates out. The road was longer on the way back.|home lahore|skill scout 1, money 200, wage -25|riot
+youth|ship|Port escape|You slipped from a ship before it sailed and sold your berth to a man who regretted it. You have not worn those shoes since.|faith X|skill sword 1, money 200, wage -25|ship
+loss|father|Father's absence|A fever took your father before the harvest. The landlord still wanted the rent on time. You kept one small thing nobody thought to claim.|any|skill charm 1, money 200, wage -25|father
+loss|horseloss|Stolen mare|A patrol took your family's mare and left an order nobody could read. The empty place at supper lasted longer than the grief.|any|skill scout 1, money 200, wage -25|horseloss
+loss|shoploss|Shop seized|A lender took the shop after one missed payment. Your mother kept its key on a cord. A clerk wrote the loss in the wrong column.|any|skill sword 1, money 200, wage -25|shoploss
+loss|sister|Sister's match|Your sister was sent to a house she did not choose. You were too young to stop the palanquin. Your mother never asked you to forget it.|any|skill command 1, money 200, wage -25|sister
+loss|bookloss|Burned account|A fire destroyed the account book that proved your family had paid its dues. The first replacement cost more than the thing itself.|any|skill trade 1, money 200, wage -25|bookloss
+loss|hand|Injury|A cart crushed two fingers on your right hand. The healer set them; the grip never came back fully. You still hear the old gate latch in rain.|any|skill talk 1, money 200, wage -25|hand
+loss|name|Name denied|A clerk entered your father's name under another household. The correction was never made. The person who took it called the matter settled.|any|skill charm 1, money 200, wage -25|name
+loss|landloss|Land taken|A boundary stone moved after a flood. The new owner had armed cousins. You remember the day by what was cooking.|any|skill scout 1, money 200, wage -25|landloss
+loss|faithloss|Shrine broken|A local officer broke the small shrine beside your lane during a tax quarrel. You kept one small thing nobody thought to claim.|faith H|skill sword 1, money 200, wage -25|faithloss
+loss|exile|Brother fled|Your brother left with a caravan after a fight over debt. No letter has reached you. The empty place at supper lasted longer than the grief.|sex f|skill command 1, money 200, wage -25|exile
+loss|job|Post lost|A new court favourite took the post your teacher promised you. A clerk wrote the loss in the wrong column.|home agra|skill trade 1, money 200, wage -25|job
+loss|boat|Boat sunk|A storm took the family boat and the year's nets. The lender kept the anchor. Your mother never asked you to forget it.|home dhaka|skill talk 1, money 200, wage -25|boat
+road|debtroad|Debt road|You left after a lender came for the roof beams. You took a blanket, a chipped cup and the account copy. You looked back once, then counted your remaining coins.|any|skill scout 1, money 200, wage -25|debtroad
+road|oathroad|Oath road|You left to find a captain who would keep his word. You took your mother's knife and no blessing. The first inn charged extra for a dry corner.|any|skill sword 1, money 200, wage -25|oathroad
+road|workroad|Work road|There was no wage left at home. You took a spare shirt and walked toward the market towns. Your feet learned the road before your courage did.|any|skill command 1, money 200, wage -25|workroad
+road|safeguard|Safe road|You carried a cousin's child away from a feud. You took the child's shoes and lost your own. You kept the old key though the lock was gone.|any|skill trade 1, money 200, wage -25|safeguard
+road|searoad|Sea road|You left the port before the ship changed its mind. You took a coil of rope and a small debt. The first stranger asked for your name and your fare.|any|skill talk 1, money 200, wage -25|searoad
+road|letterroad|Letter road|A letter sent you to a city where its author had already died. You kept the seal. You slept badly and woke before the cart bells.|any|skill charm 1, money 200, wage -25|letterroad
+road|soldierroad|Soldier road|You joined a passing troop for pay. You took a spear and learned the pay was late. The water flask leaked by the second mile.|any|skill scout 1, money 200, wage -25|soldierroad
+road|pilgrimroad|Pilgrim road|You left with pilgrims, then stayed when they turned home. You took a water flask and a new name. The road did not ask whether you were ready.|faith H|skill sword 1, money 200, wage -25|pilgrimroad
+road|widowroad|Widow's road|You left after your husband's kin claimed your earnings. You took the account tablet and your own horse. You looked back once, then counted your remaining coins.|sex f|skill command 1, money 200, wage -25|widowroad
+road|mountainroad|Pass road|Snow closed your valley road. You took a guide's warning and ignored his fee. The first inn charged extra for a dry corner.|home kabul|skill trade 1, money 200, wage -25|mountainroad
+road|delta|Delta road|You left the river after a boat owner claimed your share. You took a pole and a witness. Your feet learned the road before your courage did.|home dhaka|skill talk 1, money 200, wage -25|delta
+road|service|Court road|You left for service in Agra with a letter from a teacher and the shirt you wore to his funeral. You kept the old key though the lock was gone.|home agra|skill charm 1, money 200, wage -25|service
+flaw|temper|Temper|You can go from a quiet cup of tea to a broken cup in one sentence. Last week, the cup was not at fault. It is hardest to notice when you are tired.|any|money 200, skill talk -1, samaj outside -20|temper
+flaw|debt|Debt|You borrowed for a horse and sold the horse to pay a different lender. Both men still know your name. The cook has already learned how to work around it.|any|money 200, skill trade -1, samaj rajputs -20|debt
+flaw|drink|Drink|You drink when the camp sleeps and promise to stop when it wakes. The cook has heard this before. Your friends know the warning signs by now.|any|money 200, skill sword -1, samaj kayasths -20|drink
+flaw|vanity|Vanity|You check your reflection in polished shields. One day a shield was pointed the other way. You have paid for it in time and small coins.|any|money 200, skill command -1, samaj khatris -20|vanity
+flaw|leg|Bad leg|Your left leg stiffens in cold weather. You tell everyone it is the saddle. You call it a habit when you want another chance.|any|money 200, skill scout -1, samaj jats -20|leg
+flaw|truth|Can't lie|You cannot tell a useful lie, even when the truth will cost a friend. The nearest witness is usually the person you trust.|any|money 200, skill charm -1, samaj herders -20|truth
+flaw|lie|Can't stop lying|You lie about small things, then need a larger story to carry them. The ledger is tired of you. It has spoiled at least one perfectly good meal.|sex m|money 200, skill talk -1, samaj artisans -20|lie
+flaw|sleep|Light sleeper|You wake at every footstep and lose patience by breakfast. You know the excuse before anyone asks.|home delhi|money 200, skill trade -1, samaj weavers -20|sleep
+flaw|gamble|Dice habit|You know the odds and still keep throwing. The dice know your purse by touch. It is hardest to notice when you are tired.|faith X|money 200, skill sword -1, samaj banjaras -20|gamble
+flaw|pride|Pride|You take correction as a challenge and silence as agreement. The cook has already learned how to work around it.|sex f|money 200, skill command -1, samaj sayyids -20|pride
+flaw|jealous|Jealousy|You count who gets invited to supper and remember who sat nearest the fire. Your friends know the warning signs by now.|home agra|money 200, skill scout -1, samaj afghans -20|jealous
+flaw|stubborn|Stubbornness|Once you choose a road, you keep to it after the bridge is gone. You have paid for it in time and small coins.|faith S|money 200, skill charm -1, samaj turks -20|stubborn
+flaw|fear|Fear of water|You will cross a river, but not while anyone watches. You call it a habit when you want another chance.|sex f|money 200, skill talk -1, samaj marathas -20|fear
+flaw|boast|Boasting|You promise a victory before you know the number of horses. The nearest witness is usually the person you trust.|home delhi|money 200, skill trade -1, samaj firangis -20|boast
+vow|justice|Justice vow|You swore no one in your company would take a village's grain without payment. The quartermaster heard you. You said it where at least one person could hear.|any|skill command 1, money 200, wage -25|justice
+vow|homeward|Home vow|You swore to return with enough money to repair the roof. Your mother marked the date on the door. The person who heard you has not forgotten.|any|skill trade 1, money 200, wage -25|homeward
+vow|revenge|Revenge vow|You swore to find the officer who took your sister's land. You remember his ring. You made the promise before you knew its cost.|any|skill talk 1, money 200, wage -25|revenge
+vow|peace|Peace vow|You swore to stop a feud before it buried another child. Both houses know the promise. The words were short; keeping them was not.|any|skill charm 1, money 200, wage -25|peace
+vow|seal|Letter vow|You swore to deliver one sealed letter unopened. It has survived two monsoons. You wrote it down on the back of a receipt.|any|skill scout 1, money 200, wage -25|seal
+vow|wage|Wage vow|You swore to pay your riders before buying yourself a new coat. Somebody asked you to repeat the last part.|any|skill sword 1, money 200, wage -25|wage
+vow|namedhorse|Horse vow|You swore never to sell a horse you had named. The stable has become crowded. The promise is still waiting at the edge of the road.|any|skill command 1, money 200, wage -25|namedhorse
+vow|teacher|Teacher vow|You swore to teach one poor child to read. Your old teacher keeps asking when. You can name the day you gave your word.|any|skill trade 1, money 200, wage -25|teacher
+vow|widow|Widow vow|You swore to return a widow's field after the boundary dispute. The new owner has cousins. You said it where at least one person could hear.|sex f|skill talk 1, money 200, wage -25|widow
+vow|grain|Grain vow|You swore to keep seed grain out of the army stores. The cooks know your rule. The person who heard you has not forgotten.|samaj jats|skill charm 1, money 200, wage -25|grain
+vow|shrine|Shrine vow|You swore to rebuild a roadside shrine your troop damaged. The mason's bill is still open. You made the promise before you knew its cost.|faith H|skill scout 1, money 200, wage -25|shrine
+vow|sailor|Sea vow|You swore to bring your shipmates home, even the one who sold your share. The words were short; keeping them was not.|faith X|skill sword 1, money 200, wage -25|sailor
