@@ -472,3 +472,69 @@
 > [kind] Sit inside with me until the fire settles. | She comes in and leaves the flap open toward the horses. At dawn, she says, "They stayed. So did I." | love 5
 > [tease] The mare can watch the tent. | She smiles. "Only if you keep watch on the gelding." She closes the flap when you are both ready. | love 4
 > [leave] Take first watch outside. | She nods and takes the outer side. In the morning, she brings hot tea and checks the hoof marks. | love 2
+
+@ leyla stranger
+: I am Leyla Hatun. If a messenger says my aunt sent him, ask which aunt. There are three and one is very good at lying.
+> [honest] I will ask his horse. | Ask the rider. The horse has enough trouble. | like 4
+> [brave] No one will take you back. | Good. I did not ride this far to be collected. | like 6
+> [tease] Which aunt lies best? | The youngest. The oldest believes her. | like 3
+
+@ leyla road1
+: Your horse is sweating under that saddle. Loosen the girth at the next stop or you will have a slower horse and a sore conscience.
+> [learned] Show me how you judge it. | Put two fingers here. If you can fit none, the horse is carrying your pride too. | like 6
+> [hard] The column cannot stop. | Then your column will arrive with a horse that remembers your hurry. | like 2
+> [kind] I will check it now. | Good. Do not thank me; the horse will not understand. | like 5
+
+@ leyla road2
+: The man at the inn says I outran three pursuers. It was two. The third was a boy who had lost his shoe.
+> [tease] Did you stop for the boy? | I gave him my spare shoe. He ran faster after that. | like 5
+> [honest] You could have left him behind. | I could. He was not the one chasing me. | like 6
+> [boast] I would have beaten all three. | The boy would have beaten you. He had the better shoes. | like 3
+
+@ leyla trouble
+: A courier has a letter with my aunt's seal. It says my cousin is ill and asks me to return. The ink is fresh; the story is not.
+> [honest] Ask your cousin directly. | I will send a rider. If she is ill, I will decide from her words. | like 6, money -10
+> [kind] Go with an escort. | No escort. One companion, one horse, and no one who calls me a duty. | like 5, men -1
+> [hard] Burn the letter. | No. It may be a lie, but it is still a message. I will keep it. | like 3
+
+@ leyla secret needs like 40
+: I sent my cousin money after refusing her father's match. I do not want her to think I left because I stopped caring for her.
+> [kind] She knows you care. | I hope so. She has never written those words, but she sends me horse news. | like 7, learn secret
+> [honest] You can ask her. | I did. She answered with a list of the horses in her yard. That is her answer. | like 6, learn secret
+> [tease] Horse news is a love letter. | It is a very practical one. She says the grey has a limp. | like 4
+
+@ leyla quarrel
+: Alim says I ride like a messenger who lost the message. I told him the message was that his horse is slow.
+> [tease] Is his horse slow? | Only when he is watching. It improves when he complains. | like 4
+> [honest] He misses the valley. | He can miss it without making my riding the subject. | like 5
+> [hard] Let the horses race. | His horse would win if he stopped telling it about the valley. | like 3
+
+@ leyla parting
+: You let my aunt's men into camp and called it a family matter. I have packed. Do not ask me to wait while you decide who owns my road.
+> [honest] I was wrong to let them in. | Yes. You were. I am leaving before you make it a habit. | like 1
+> [kind] Take my horse and go. | I will take my own horse. Keep yours and learn why I am angry. | like 2
+> [leave] I will not follow you. | Good. Let that be the first decision you made for me correctly. | like 3
+
+@ leyla love1
+: I found your saddle loose and tightened the strap. It is a small thing. It is also the reason your horse did not throw you.
+> [tease] My horse likes you better. | Your horse has poor judgment. I am beginning to share it. | love 4
+> [honest] I noticed you watching. | I watch everyone who rides badly. You are becoming more interesting than most. | love 5
+> [kind] Thank you for taking care of me. | Thank me by checking the next strap yourself. | love 3
+
+@ leyla love2 needs love 24
+: I want to know whether you like the woman who argues with you or only the rider who can keep your pace.
+> [honest] I like the woman who chooses her own pace. | Then come beside me, not behind me. | love 6
+> [tease] I like both and the horse too. | The horse has been told. He is not impressed. | love 4
+> [kind] I want to learn you slowly. | Fine. Start by remembering how I take my tea. | love 5
+
+@ leyla love3 needs love 42
+: I will say yes if you will not call my staying a victory over my family. I chose to come here. I may choose to leave.
+> [honest] Yes. Stay because you want to, and go if you must. | She takes your hand. "Then I will stay tonight and decide each morning." | love 7
+> [kind] I will make room for your cousin too. | That would matter. I will write to her before I answer you. | love 5
+> [hard] I need a promise you will never leave. | Then I cannot say yes. I am not a prize to keep. | love -3
+
+@ leyla camp needs love 50
+: She sets her boots beside yours but keeps her sword within reach. The rain ticks on the canvas.
+> [kind] We can leave the flap open. | She nods and settles near you. At dawn she says, "The horses stayed dry. So did we." | love 5
+> [tease] The rain can guard the tent. | It is doing a poor job. She smiles and closes the flap when you are both ready. | love 4
+> [leave] I will take the outer watch. | She takes the first watch anyway. In the morning she wakes you with tea and no comment. | love 2
