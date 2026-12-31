@@ -1,5 +1,5 @@
 extends SceneTree
-## The things of 1.2, without a screen: godot --headless --path . -s res://tests/camp_test.gd -- hair|camp|mood|hearts|depot
+## The things of 1.2, without a screen: godot --headless --path . -s res://tests/camp_test.gd -- hair|camp|mood|hearts|depot|cheats
 var failures := 0
 var app
 var c: Campaign
@@ -52,7 +52,7 @@ func start(sex := "m", home := "delhi", story := []) -> void:
 func _init() -> void:
 	await process_frame
 	var a := OS.get_cmdline_user_args()
-	for t in (a if a.size() else PackedStringArray(["hair", "camp", "mood", "hearts", "depot"])):
+	for t in (a if a.size() else PackedStringArray(["hair", "camp", "mood", "hearts", "depot", "cheats"])):
 		await call(t)
 		print(t, " done")
 	print("CAMP TESTS FAILED: %d" % failures if failures else "ALL CAMP TESTS PASSED")
@@ -239,3 +239,41 @@ func depot() -> void:
 	Depot.clear()
 	await frames(5)
 	check(Depot.up.is_empty() and Depot.doing == "", "and can be cleared half way")
+
+
+func ctrl(k: int) -> void:
+	for down in [true, false]:
+		var e := InputEventKey.new()
+		e.keycode = k as Key
+		e.physical_keycode = k as Key
+		e.ctrl_pressed = true
+		e.pressed = down
+		root.push_input(e)
+	await frames(2)
+
+
+## Ctrl+X and Ctrl+H, on the map, on a page and in a fight.
+func cheats() -> void:
+	await start()
+	c.close()
+	var had: int = w.s.money
+	w.s.hp = 20.0
+	await ctrl(KEY_X)
+	await ctrl(KEY_H)
+	check(w.s.money == had + 10000, "money on the map")
+	check(w.s.hp == w.full_hp(), "health on the map")
+	app.fight({mine = [], theirs = [{name = "A bandit", skill = 0.1, turban = "ffffff", gear = {weapon = "talwar", coat = "kurta", hat = "plain", head = "m1"}}], land = "plains", place = "", seed = 1, title = "", colours = [Color.RED, Color.GREEN],
+		hero = {hp = 100.0, sword = 3, turban = "c8262c", name = "You", gear = {weapon = "talwar", side = "mace", shield = "hide", coat = "mail", hat = "rajput", head = "m1", horse = "marwari"}}}, func(_r): pass)
+	await frames(6)
+	var me: Fighter = app.scene.battle.player
+	me.hp = 12.0
+	me.horse.hp = 5.0
+	var held: String = me.weapon.id
+	await ctrl(KEY_H)
+	await ctrl(KEY_X)
+	check(me.hp > 95.0, "health in a fight")
+	check(me.horse.hp == me.horse.kind.hp, "and the horse's")
+	check(me.weapon.id == held, "Ctrl+X doesn't change your weapon")
+	check(w.s.money == had + 20000, "money in a fight")
+	app._end_battle()
+	await frames(2)

@@ -28,6 +28,7 @@ Hits: a white cross means you cut him, grey that his armour took most of it, red
 Feint: press block while your sword is drawn back.
 Orders: F1 hold here, F2 follow me, F3 charge.
 On a horse: W spurs him on, S reins him in, and Shift holds him to a trot. Q changes weapon. With a bow, hold the left button to draw, aim with the middle of the screen, and let go.
+Cheats: Ctrl+X gives you 10,000 rupees, and Ctrl+H full health.
 In a street: E talks, Tab opens the town's menu, Shift runs, and L leaves.
 In a siege: stay with the ram or the gate crew until the gate's down, then get inside.
 On the map: click to ride. Drag or use W A S D to look round, and the wheel to zoom. Shift goes faster, Space waits, Esc is the menu."
@@ -613,6 +614,37 @@ func pause_battle() -> void:
 func resume_battle() -> void:
 	_clear()
 	scene.set_paused(false)
+
+
+const CHEAT_MONEY := 10000
+
+## Cheats, asked for by Mrigank. Ctrl+X: money. Ctrl+H: full health, for you and your horse.
+func _input(e: InputEvent) -> void:
+	if not (e is InputEventKey and e.pressed and not e.echo and e.ctrl_pressed and not e.alt_pressed and e.keycode in [KEY_X, KEY_H]):
+		return
+	if get_viewport().gui_get_focus_owner() is LineEdit or not (scene or campaign):
+		return
+	get_viewport().set_input_as_handled()
+	var said := ""
+	if e.keycode == KEY_X:
+		if campaign:
+			campaign.w.s.money += CHEAT_MONEY
+			said = "%d rupees, from nowhere at all" % CHEAT_MONEY
+		else:
+			said = "Money is for the campaign"
+	else:
+		if campaign:
+			campaign.w.s.hp = campaign.w.full_hp()
+		if scene and scene.battle and scene.battle.player and scene.battle.player.alive():
+			var me: Fighter = scene.battle.player
+			me.hp = me.max_hp
+			if me.horse:
+				me.horse.hp = maxf(me.horse.hp, me.horse.kind.hp)
+		said = "Good as new"
+	if scene:
+		scene.hud.say(said, 1.4)
+	elif campaign:
+		campaign.say(said, true)
 
 
 func _unhandled_key_input(e: InputEvent) -> void:
