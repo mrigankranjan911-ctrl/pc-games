@@ -863,3 +863,149 @@
 > [honest] I'll visit with you and let you speak. | Good. Let me answer first. I need them to hear my voice. | love 6
 > [kind] I can write for you. | No. I can write. I want you there to listen, not speak in my place. | love 5
 > [leave] We can stop if you miss home. | I do miss it. I also want to stay tonight. Both things can be true. | love 4
+
+@ kesar stranger
+: I can get this horse to stand still. Can you keep your men from shouting at it?
+> [tease] I will try not to frighten the horse. | Try not to frighten me either. I have already forgiven one nose. | like 4
+> [honest] What happened to the other nose? | He grabbed the bridle while I was saddling. I apologised after he did. | like 5
+> [boast] My horse obeys at a word. | Then you have a very polite horse. Mine needs a carrot and a reason. | like 3
+
+@ kesar court1
+: My uncle says the camp is no place for a young woman. I have been breaking horses since I was twelve.
+> [honest] What do you want to do here? | Ride out, see the remounts, and come back before the tea is cold. | like 6
+> [kind] I'll make sure you're safe. | I can manage the saddle. Make sure no one sells my horse while I am gone. | like 5
+> [boast] I can ride faster than you. | That is not the same as knowing what you are doing. But I accept the race. | like 4
+
+@ kesar court2 needs love 20
+: I helped a groom settle a colt. He said the animal was stubborn; it was only afraid of his hands.
+> [kind] You read it correctly. | It stopped shaking when he turned his palm up. A small thing, but it mattered. | love 5
+> [tease] Were your hands kinder? | No. I gave it time and stayed out of the way. | love 4
+> [boast] I would have broken it. | Then I would have had to find it a rider who liked broken horses. | love 1
+
+@ kesar family
+: My father wants me indoors until the marriage talks finish. I want to keep riding and be able to leave a room without permission.
+> [honest] I will not ask you to sit still. | Good. If your house has a concern, ask me to hear it. Do not make it my cage. | like 6
+> [coin] I can settle the marriage fee. | There is no fee that buys my agreement. Ask what I want instead. | like 1
+> [kind] What would help? | Let me take the horse out at dawn. My answer will be clearer after fresh air. | like 5
+
+@ kesar secret needs love 40
+: I broke a groom's nose years ago. He had struck a mare. I am sorry I hurt him, not that I stopped him.
+> [honest] You could have used fewer fists. | I could. I have apologised to him and still keep the mare's old bridle. | like 6, learn secret
+> [kind] The mare was safer after. | Yes. I regret the bruise, not the choice. Both things fit in one memory. | like 7, learn secret
+> [hard] Violence proves nothing. | It proved he would not strike her again. It also proved I needed better ways to intervene. | like 2
+
+@ kesar answer needs love 55
+: I want to marry you if I keep my horse, my morning rides, and the right to say when I am done with the camp.
+> [honest] Yes. Those are yours. | Then yes. I will marry you, and I will bring the horse to meet your stable. | love 7
+> [kind] Let us wait until your family agrees. | I will wait. I do not want a yes that starts another fight at home. | love 5
+> [hard] A wife belongs to her husband's house. | No. You have answered for me, so I will answer for myself. | love -5
+
+@ kesar married needs love 60
+: The wedding garland is caught on the saddle horn. I am deciding which one to rescue first.
+> [tease] Save the garland; it is more expensive. | The horse will forgive me. The aunties may not. | love 4
+> [kind] I'll untangle it. | Carefully. That horse has survived three campaigns and is not impressed by silk. | love 5
+> [honest] We can leave it there. | Good. Let the horse carry one useful thing for a change. | love 6
+
+@ kesar lover needs love 60
+: My uncle says I am embarrassing the family by staying here unmarried. I would like to go riding before I decide what to tell him.
+> [kind] I'll come with you. | Come, but don't turn the ride into a speech. I need room to think. | love 5
+> [honest] We can write him tonight. | After the ride. I want my answer to be mine, not something made while I am angry. | love 6
+> [leave] We can end it if you want. | I know. Today I want to stay. Tomorrow I will still have a choice. | love 4
+
+
+@ rukmini stranger
+: There are thirty people in my family. If your camp is quiet, I can correct that by supper.
+> [tease] I fear the correction. | You should. My cousins have brought cards and one very loud uncle. | like 5
+> [honest] What do they need? | A place to sit, water that isn't warm, and someone to tell my uncle the story is too long. | like 4
+> [boast] My camp is never quiet. | Then perhaps we shall compare noises after dinner. | like 3
+
+@ rukmini court1
+: My youngest cousin has been crying since the cart left. Everyone tells her to be brave; no one has found her wooden bird.
+> [kind] I'll help look. | Under the rice basket. She hid it there so nobody could pack it. | like 6
+> [honest] Let her miss home. | I did. Then I found the bird. Both were useful. | like 5
+> [hard] She will get over it. | She will. She does not have to do it alone. | like 2
+
+@ rukmini court2 needs love 20
+: My aunt has sent enough pickles for a whole regiment. I promised to share them before my cousins claim the jars.
+> [tease] Hide one jar for us. | I already did. I need to know whether you are trustworthy around lime pickle. | love 4
+> [kind] Let me carry them. | Take the heavy basket, not the glass jar. My aunt will notice if it breaks. | love 5
+> [coin] I can buy fresh food. | Buy bread. The pickle is the point, and the jars are already here. | love 3
+
+@ rukmini family
+: My house wants a match that welcomes the whole family. I want a home where I can have a quiet hour without being called ungrateful.
+> [honest] Both can fit. | Then make a room where a cousin may visit and I may shut the door after. | like 6
+> [boast] My house has room for everyone. | It needs a place to be alone too. Space is not only walls. | like 3
+> [kind] How often would you visit? | Often enough to help, not so often that my cousins stop asking before arriving. | like 5
+
+@ rukmini secret needs love 40
+: I said the camp was too quiet because I missed the noise at home. I was afraid that admitting it would sound childish.
+> [kind] It sounds like missing people. | Yes. I can miss them and still want to build a life here. | like 7, learn secret
+> [honest] You could have told me. | I am telling you now. Next time I will try before I bring three cousins as evidence. | like 6, learn secret
+> [tease] The cousins were convincing. | They were. One has already stolen my blanket and called it a family custom. | like 4
+
+@ rukmini answer needs love 55
+: My family has voted to stay another week. I want to marry you, but I need to ask them myself, not let the vote answer.
+> [honest] Ask them, then tell me. | I will. My answer is yes if I can keep my family close without being made their keeper. | love 7
+> [kind] Take another month. | I will. I need to know what home we are making before I say yes. | love 5
+> [hard] They should not decide for you. | They do not. I still want to hear what they fear before I answer. | love 4
+
+@ rukmini married needs love 60
+: My cousins have left. The room is so quiet that I can hear the kettle thinking about boiling.
+> [tease] Shall we invite them back? | Not tonight. We can enjoy one kettle without a committee. | love 4
+> [kind] I can make tea. | Do. I will tell you which jar of pickle survived the journey. | love 5
+> [honest] I missed the noise too. | I did. I also like this hour with you. That is the kind of quiet I wanted. | love 7
+
+@ rukmini lover needs love 60
+: My cousins say I have stopped sending letters. I have not stopped; I am tired of writing only that I am fine.
+> [honest] Tell them the truth. | I will. Help me find the paper with the little blue edge. | love 6
+> [kind] I can write to them. | No, but sit near me. I want to tell them myself that I miss them and still want this. | love 5
+> [leave] We can go home together. | Perhaps next week. Tonight I want to write, not travel. | love 4
+
+
+@ delbar stranger
+: These keys open a store room in Balkh. They do not open Balkh. People keep confusing the two.
+> [honest] Who has the city now? | A man who has the walls. My father lost them; I have the keys and the memory. | like 5
+> [tease] Could they open the pantry? | If the cook likes me. The keys have never persuaded a cook. | like 4
+> [boast] I can win the city back. | Then win it for its people, not for the satisfying sound of a key turning. | like 3
+
+@ delbar court1
+: My father asked me to show the keys at dinner. I laid them on the table and asked who would pay to feed the store guards.
+> [learned] What did he say? | He asked for another cup of tea. The question is still waiting. | like 5
+> [kind] I'll help find the money. | Find the account first. A promise without a count is only a pleasing noise. | like 6
+> [boast] I would have made him answer. | I did. He chose the tea. I will ask again when the room is less full. | like 3
+
+@ delbar court2 needs love 20
+: I repaired the ring on my key chain. The blacksmith charged for silver wire and refused to charge for his advice.
+> [tease] Was the advice worth more? | It was about a cracked hinge. I now owe him a visit and a little respect. | love 4
+> [honest] That was generous. | He said I have enough metal and need more patience. He may be right. | love 5
+> [coin] I would have paid him twice. | He would have taken it and charged you for the lecture. | love 3
+
+@ delbar family
+: My family wants a match that recovers Balkh. I want someone who understands that my keys are not a claim to a throne.
+> [honest] I won't call them a claim. | Good. My father may call them hope. I can live with that word. | like 6
+> [boast] We can take Balkh together. | Perhaps. First, ask what its people would gain from our return. | like 4
+> [coin] I can purchase the storehouse. | The storehouse is not the city, and the city is not for sale. | like 2
+
+@ delbar secret needs love 40
+: I keep one key that no longer fits any lock. It belonged to my little brother's box; he died before we left Balkh.
+> [kind] You kept a piece of his home. | I kept a piece of him. The lock is gone. I still turn it when I cannot sleep. | like 7, learn secret
+> [honest] May I hold it? | Yes. Gently. It is only iron, but it is the last thing he gave me. | like 6, learn secret
+> [tease] Does it open anything? | A memory. It is a stubborn door, but it opens. | like 4
+
+@ delbar answer needs love 55
+: I would marry you if I can keep the keys and return to Balkh when it is safe, whether the city is ours or not.
+> [honest] Yes. You keep them and choose the road. | Then yes. I want to see the city again with you beside me, not holding the keys for me. | love 7
+> [kind] Wait until the road is safe. | I will. I want a clear answer from the road, not a brave one from this room. | love 5
+> [hard] The keys belong to our house now. | Then no. They were my brother's, and I decide where they travel. | love -5
+
+@ delbar married needs love 60
+: The wedding guests have gone. I have put the old key beside the lamp, where I can find it without waking you.
+> [tease] Is there a lock here? | No. I like knowing where it is. You may laugh quietly. | love 4
+> [kind] I will leave the lamp lit. | Thank you. I want to look at it once, then sleep beside you. | love 6
+> [honest] Tell me about your brother. | He hated cold tea. Tomorrow I will tell you the story of how he stole the kettle. | love 7
+
+@ delbar lover needs love 60
+: My aunt says I have forgotten Balkh. I have not. I want to write her without promising that we will return soon.
+> [honest] Write exactly that. | I will. You can sit here and keep the lamp from going out. | love 6
+> [kind] I can promise a visit. | Do not promise my journey for me. I want to answer her when I know the road. | love 5
+> [leave] We can go separately. | We can. I do not want that tonight; I want to finish this letter first. | love 4
