@@ -106,3 +106,45 @@
 > [kind] Sit until the coals fade. | He sits beside you, shoulder to shoulder. At the tent flap, he says, "Sleep. I will wake you before dawn." | love 5
 > [tease] I thought you liked the wall. | I like the wall. I like this quiet too. He checks the flap and leaves the lamp burning low. | love 4
 > [leave] Take the watch alone. | He nods and steps outside. In the morning he brings hot water and says nothing about the cold. | love 1
+
+@ qaravul stranger
+: Begum has already decided you are loud. I am waiting to hear whether she is right.
+> [kind] I will keep my hands still. | Sensible. She dislikes sudden hands and sudden opinions. | like 5
+> [boast] I have handled falcons. | Then you know not to call a bird a hat with wings. | like 2
+> [honest] I have not. | Good. You may watch from there and learn what not to touch. | like 6
+
+@ qaravul road1
+: She ate before I did. Now she is asleep, and I have not eaten. This is how authority works.
+> [tease] Shall I wake your queen? | No. I enjoy being ruled by someone who cannot speak. | like 4
+> [kind] Take half my bread. | I will. Begum can have the crust; she prefers the insult. | like 5
+> [hard] Feed yourself first tomorrow. | I will make a note. It will join my other ignored notes. | like 2
+
+@ qaravul road2
+: The wind changed at the ridge. Begum knew before my knee did.
+> [learned] Can you read it from her flight? | I can read her patience. The wind is the part that keeps changing the answer. | like 5
+> [brave] Let her fly ahead. | Not over the ravine. I have learned which lessons need repeating. | like 3
+> [tease] Your knee is the weather vane? | It is a poor one. It predicts rain after the rain begins. | like 4
+
+@ qaravul trouble
+: Begum has torn one flight feather on the tent peg. The healer says she can fly after a week; the quartermaster wants her moved tonight.
+> [kind] Give her a quiet corner and a week. | I will pay the quartermaster's fee myself. She has earned the space. | like 7, money -10, wait 7
+> [hard] Move her before camp breaks. | I will carry her. But the bird will remember who tied the tent too close. | like 3, morale -1
+> [learned] Ask the healer to bind it. | Already done. He says the feather is not a hinge, despite my questions. | like 5, wait 2
+
+@ qaravul secret needs like 40
+: I sold my best saddle to clear a falconer's debt. The debt was not mine; his daughter had already pawned her winter shawl.
+> [kind] That was generous. | It was cheaper than watching a child sleep cold. | like 7, learn secret
+> [hard] You should have checked the bill. | I did. The number was true. The reason was enough. | like 5, learn secret
+> [tease] Did you get the saddle back? | No. The falconer now sends me excellent tea. I have made a poor trade. | like 3
+
+@ qaravul quarrel
+: Hakimbeg says hawks should be kept away from the maps. Begum has never damaged one. His sleeve is another matter.
+> [tease] She knows a bad map. | She knows a nervous hand. I am still deciding which he has. | like 4
+> [honest] Move her perch. | I will. I am not moving the map; it is already upside down. | like 5
+> [hard] Tell him to stop reaching. | I did. He says he was reaching for a date. There were no dates. | like 3
+
+@ qaravul parting
+: You kept asking whether the hawk was useful. She is a hawk, not a clerk. I have found a quieter road.
+> [leave] I should have asked how she was. | Yes. You should have. Ask the next person sooner. | like 3
+> [kind] Take this glove for her. | I will. She will judge the stitching and ignore the colour. | like 4
+> [honest] I wanted your skill, not your bird. | A fair answer. Still, she goes where I go. | like 2
