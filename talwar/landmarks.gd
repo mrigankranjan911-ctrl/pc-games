@@ -40,7 +40,7 @@ const OWN := {
 	madras = {wall = Color(0.82, 0.78, 0.70), house = [Color(0.94, 0.93, 0.89), Color(0.90, 0.86, 0.76), Color(0.86, 0.80, 0.70)], a = "chapel"},
 }
 const DARK := Color(0.15, 0.10, 0.08)
-const TILE := Color(0.70, 0.36, 0.24)
+const TILE := Color(0.52, 0.355, 0.285)
 const THATCH := Color(0.72, 0.60, 0.38)
 
 

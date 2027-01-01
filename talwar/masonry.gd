@@ -80,6 +80,20 @@ func box(at: Vector3, size: Vector3, col: Color, code := PLASTER, top := Color.T
 		quad(c[0] + Vector3(0, y0, 0), c[1] + Vector3(0, y0, 0), c[2] + Vector3(0, y0, 0), c[3] + Vector3(0, y0, 0), Vector3.DOWN, col.darkened(0.2), code)
 
 
+## A square pole from a to b.
+func beam(a: Vector3, b: Vector3, thick: float, col: Color, code := WOOD) -> void:
+	var d := (b - a).normalized()
+	var s := d.cross(Vector3.UP if absf(d.y) < 0.95 else Vector3.BACK).normalized() * thick * 0.5
+	var t := s.cross(d)
+	var l := a.distance_to(b)
+	for q: Array in [[s, t], [t, -s], [-s, -t], [-t, s]]:
+		var o: Vector3 = q[0]
+		var e: Vector3 = q[1]
+		quad(a + o - e, a + o + e, b + o + e, b + o - e, o, col, code, Vector2.ZERO, Vector2.ONE, [Vector2(0, 0), Vector2(thick, 0), Vector2(thick, l), Vector2(0, l)])
+	quad(a - s - t, a + s - t, a + s + t, a - s + t, -d, col.lightened(0.1), code)
+	quad(b - s - t, b + s - t, b + s + t, b - s + t, d, col.lightened(0.1), code)
+
+
 func solid(at: Vector3, size: Vector3) -> void:
 	var p := Basis(Vector3.UP, turn) * at + base
 	solids.append({at = Vector2(p.x * flip, p.z), half = Vector2(size.x, size.z) * 0.5, turn = turn * flip, top = p.y + size.y})

@@ -31,7 +31,7 @@ func _init() -> void:
 				wall = [Vector3(x - signf(x) * 2.6, 1.7, -t.half.y + 9.0), Vector3(x + signf(x) * 1.0, 1.9, -t.half.y + 19.0)],
 				square = [Vector3(-3.5, 2.2, t._cross + 17.0), Vector3(3, 2.5, t._cross - 4.0)], lane = [Vector3(signf(x) * (t.street + 8.9), 1.8, -t.half.y + 10.0), Vector3(signf(x) * (t.street + 8.9), 2.2, 10)], court = [t.spots.court.at + Vector3(5, 2.0, -16.0), t.spots.court.at + Vector3(0, 4, 8)]}
 		else:
-			views = {street = [t.start + Vector3(0, 2.0, -4), Vector3(0, 1.6, 4)], hut = [Vector3(8, 1.8, -6), Vector3(17, 1.4, -9)], square = [Vector3(2, 2.0, -9), Vector3(-5, 1.8, 5)]}
+			views = {street = [t.start + Vector3(0, 2.0, -4), Vector3(0, 1.6, 4)], hut = [Vector3(8, 1.8, -6), Vector3(17, 1.4, -9)], square = [Vector3(2, 2.0, -9), Vector3(-5, 1.8, 5)], cows = [Vector3(10.6, 1.7, 3.6), Vector3(7.2, 0.8, 6.6)], yard = [Vector3(-7, 1.9, -5), Vector3(-15.5, 1.2, -4)]}
 		for v: String in views:
 			if not only.is_empty() and v not in only:
 				continue

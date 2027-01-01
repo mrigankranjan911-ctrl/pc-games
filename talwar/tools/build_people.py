@@ -97,6 +97,15 @@ def body(name, sex, coat, legs=True, sash=True, armour='', flare=1.):
     hang = armw * np.maximum(0, -np.sin(th)) * {'kurta': .016, 'jama': .006, 'padded': .006}.get(coat, 0)       # spare cloth under the arm
     cuff = armw * (mh.sm(u, .80, .97) * (-.004 if coat != 'kurta' else .004)); C = X + N0 * (loose * (1 - armw) + sl * armw + ruck + cuff)[:, None]; C[:, 2] -= hang
     waist = (1.055 if fem else 1.035) * H; C = np.where(((z0 < waist + .25 * H) & (armw < .1))[:, None], C, C)
+    def straight(Y, much):      # cloth hangs from the chest and the shoulder blades to the sash; it doesn't follow the ribs and belly
+        top, low = 1.26 * H, waist + .015; t_ = BVHTree.FromPolygons([tuple(p) for p in C0_], TF); K = 48; c_ = lambda z: .03
+        R_ = np.array([[(lambda h: h[3] if h[0] else .13)(t_.ray_cast(Vector((0, c_(z), z)), Vector((math.cos(TAU * k / K), math.sin(TAU * k / K), 0)))) for k in range(K)] for z in (low, 1.20 * H, top)])
+        R_ = np.minimum(R_, .19); hi_ = np.maximum(R_[1], R_[2]); hi_ = (np.roll(hi_, 1) + 2 * hi_ + np.roll(hi_, -1)) / 4; lo_ = (np.roll(R_[0], 1) + 2 * R_[0] + np.roll(R_[0], -1)) / 4
+        a_ = np.mod(np.arctan2(Y[:, 1] - c_(0), Y[:, 0]), TAU) * K / TAU; i_ = np.floor(a_).astype(int) % K; f__ = a_ - np.floor(a_); g = lambda r: r[i_] * (1 - f__) + r[(i_ + 1) % K] * f__
+        t = np.clip((Y[:, 2] - low) / (1.20 * H - low), 0, 1); want = g(lo_) + (g(hi_) - g(lo_)) * t ** .75; r = np.hypot(Y[:, 0], Y[:, 1] - c_(0)); k = mh.sm(-Y[:, 2], -1.25 * H, -1.17 * H) * mh.sm(Y[:, 2], waist - .02, waist + .03) * much * (r < .22)
+        r2 = r + np.maximum(0, want - r) * k; Y = Y.copy(); Y[:, 0] *= r2 / np.maximum(r, 1e-6); Y[:, 1] = c_(0) + (Y[:, 1] - c_(0)) * r2 / np.maximum(r, 1e-6); return Y
+    C0_ = C
+    if coat in ('kurta', 'jama', 'padded') and not fem: C = straight(C, np.clip(1 - armw * 3, 0, 1))
     # --- the coat is cut larger than the man and left to fall on him, arms down
     F2, C2, W2 = TF, C, None
     if coat in ('kurta', 'jama', 'padded'):
@@ -109,6 +118,7 @@ def body(name, sex, coat, legs=True, sash=True, armour='', flare=1.):
         pin = np.maximum.reduce([mh.sm(-np.abs(zz - waist - .015), -.055, -.03), (zz < waist - .02) * 1., mh.sm(-np.hypot(worn_[:, 0], worn_[:, 1] - .022) - .6 * np.maximum(0, 1.40 * H - zz), -.15, -.125), mh.sm(ax_, hd[0] - .035, hd[0] - .015) * on_arm])
         st_ = drape.move(down, worn_); got = drape.fall(bp, bf_, st_, f_, loose_, pin, 50, .012 if coat != 'padded' else 4., 60 if coat != 'padded' else 20, .22, jit={'kurta': .0035, 'jama': .0022}.get(coat, 0.))
         got = drape.back(down, drape.smooth(got, f_, 1, .2)); far_ = np.linalg.norm(got - worn_, axis=1); print(name, 'cloth moved: mean %.3f most %.3f m' % (far_.mean(), far_.max())); got = worn_ + (got - worn_) * np.minimum(1, .07 / np.maximum(far_, 1e-9))[:, None]
+        if not fem: got = straight(got, .9 * mh.sm(-np.abs(got[:, 0]), -.19, -.16))
         C2, F2, W2 = got, f_, w_; C = C.copy(); C[us] = got[:old]; N2 = drape.normals(C2, F2); N2 *= np.sign(np.sum(N2[:old] * N0[us], 1).mean())
     bv = BVHTree.FromPolygons([tuple(p) for p in C2], F2); cy = lambda z: float(S(z / H, [.4, .97, 1.1, 1.3, 1.5], [.045, .045, .025, .02, .03]))
     def out(t, z, up=0.):

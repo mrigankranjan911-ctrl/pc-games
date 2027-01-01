@@ -53,7 +53,7 @@ func make(p: Pace) -> void:
 	if S.is_empty():
 		S = STYLES[STYLE_OF.get(land, "mughal")].duplicate()
 		S.merge({kind = "mughal", rise = 1.0, cusps = 5, roof = "flat", kiosks = 0.22, balcony = 0.45, up = [0.0, 3.0, 3.0, 3.4, 5.8], palace = "hall", a = "mosque", b = "temple", square = "fountain"})
-	M.dirt = true
+	M.dirt = is_city
 	M.ground = S.pave.lerp(Color(0.70, 0.59, 0.46), 0.5)
 	field = Field.new()
 	field.land = land
@@ -430,7 +430,7 @@ func _flank(o: Vector3, r: Vector3, n: Vector3, w: float, h: float, up: float, c
 				_window(o + r * (1.5 + i * 2.5) + n * -0.1 + u * (h + 0.2 + f * 2.8 + 0.55), r, n, c, code)
 	M.fine = true
 	match rng.randi() % 4:
-		0: M.prop("wooden_ladder", o + r * (w * 0.5) + n * 0.5, atan2(n.x, n.z), 1.5)
+		0: _ladder(o + r * (w * 0.5) + n * 1.15, o + r * (w * 0.5) + n * 0.07 + u * minf(h - 0.2, 3.6))
 		1:
 			for i in 9:          # cakes of fuel drying, and a stack of firewood
 				M.box(o + r * (w - 1.2) + n * (0.25 + (i % 3) * 0.16) + u * (i / 3) * 0.14, _span(r, n, 1.1, 0.13, 0.13), Color(0.46, 0.34, 0.24), Masonry.WOOD)
@@ -927,7 +927,7 @@ func _sarai(p: Vector3) -> void:
 # --- The village -------------------------------------------------------------
 
 const HUTS := {mughal = "mud", hill = "mud", rajput = "round", deccani = "flat", maratha = "tile", forest = "painted", southern = "tile", malabar = "tile", eastern = "curved", ahom = "stilts", firangi = "tile"}
-const TREE_OF := {southern = "palm", malabar = "palm", firangi = "palm", eastern = "palm", rajput = "babul", forest = "sal", ahom = "palm"}
+const TREE_OF := {mughal = "broad", hill = "broad", deccani = "babul", maratha = "broad", southern = "palm", malabar = "palm", firangi = "palm", eastern = "palm", rajput = "babul", forest = "sal", ahom = "palm"}
 
 
 func _village() -> void:
@@ -951,7 +951,7 @@ func _village() -> void:
 			for i in 7:
 				var z := -27.0 + i * 8.0
 				if rng.randf() < 0.9:
-					_hut(Vector3(side * 16.0, 0, z), -side * PI / 2.0, kind)
+					_hut(Vector3(side * 15.0, 0, z), -side * PI / 2.0, kind)
 					await pace.rest()
 				if i % 2 == 0 and rng.randf() < 0.8:
 					_hut(Vector3(side * (29.0 + rng.randf() * 3.0), 0, z + rng.randf_range(-1, 1)), -side * PI / 2.0 + rng.randf_range(-0.3, 0.3), kind)
@@ -970,7 +970,7 @@ func _village() -> void:
 			var a := TAU * (i + 0.5) / n + rng.randf_range(-0.08, 0.08) - PI / 2.0
 			if absf(wrapf(a + PI / 2.0, -PI, PI)) < 0.26:       # the way in
 				continue
-			var d := (17.0 if i % 2 else 26.0) + rng.randf_range(-1.5, 1.5)
+			var d := (16.2 if i % 2 else 25.0) + rng.randf_range(-1.2, 1.2)
 			var at := Vector3(cos(a) * d, 0, sin(a) * d)
 			if at.distance_to(pond) < 12.5:
 				continue
@@ -987,12 +987,14 @@ func _village() -> void:
 		var a := rng.randf() * TAU
 		if S.kind in ["malabar", "firangi", "southern"]:
 			a = [0.6, 0.9, 2.2, 2.5, 5.5][k]
+		if absf(wrapf(a + PI / 2.0, -PI, PI)) < 0.6:       # not across the way in
+			a += 1.4
 		_haystack(Vector3(cos(a) * 36.0, 0, sin(a) * 36.0))
 	for k in 6:
 		_crops(Vector3((k % 3 - 1) * 34.0 + 4.0, 0, 46.0 + (k / 3) * 17.0))
 		await pace.rest()
 	_shrine(shrine)
-	_cart(Vector3(9.5, 0, 6.0) if pond == Vector3.INF else Vector3(-9.0, 0, 11.5), 0.6)
+	_cart(Vector3(-9.6, 0, -6.0) if pond == Vector3.INF else Vector3(-9.0, 0, 11.5), 0.6)
 	if TREE_OF.has(S.kind):
 		var ts: Array = []
 		for i in 9:
@@ -1001,6 +1003,21 @@ func _village() -> void:
 		for p: Vector3 in [Vector3(-22.5, 0, -20.0), Vector3(22.5, 0, -12.0), Vector3(-22.5, 0, 14.0)]:
 			ts.append(p)
 		_trees(ts, TREE_OF[S.kind])
+	# The common: beasts at the trough, beds under the tree, grain on the threshing floor
+	var trough := Vector3(7.4, 0, 5.4)
+	M.box(trough, Vector3(2.6, 0.55, 0.9), Color(0.62, 0.55, 0.47), Masonry.STONE)
+	M.box(trough + Vector3(0, 0.50, 0), Vector3(2.36, 0.06, 0.66), Color(0.16, 0.21, 0.20), Masonry.WATER)
+	M.solid(trough, Vector3(2.6, 0.55, 0.9))
+	_beast(trough + Vector3(0.6, 0, 1.75), PI + 0.1, "zebu", 0.62)
+	if rng.randf() < 0.7:
+		_beast(trough + Vector3(-0.7, 0, 1.8), PI - 0.12, "buffalo", 0.60)
+	_charpoy(tree + Vector3(3.9, 0, 1.0), 1.4)
+	_charpoy(tree + Vector3(-1.2, 0, 4.2), 0.1)
+	for i in 4:
+		_pot(Vector3(4.0 - i * 0.55, 0, 3.4 + 0.3 * (i % 2)), rng.randf_range(0.7, 0.95))
+	var far_ := Vector3(-13.0, 0, 1.0) if S.kind not in ["southern", "malabar", "firangi"] else Vector3(0, 0, 19.0)
+	for i in 3:
+		_beast(far_ + Vector3(rng.randf_range(-2.5, 2.5), 0, i * 3.4 - 3.4), rng.randf() * TAU, "buffalo" if i == 2 and land != "desert" else "zebu")
 	spots.gate = {at = start, face = 0.0}
 	spots.store = {at = Vector3(9.0, 0, -7.0), face = -2.2}
 	spots.young = {at = Vector3(-3.0, 0, -11.0), face = 0.5}
@@ -1034,9 +1051,24 @@ func _hut(at: Vector3, angle: float, kind := "mud") -> void:
 			M.lathe(q + Vector3(0, 0.15, 0), [Vector2(r * 1.012, 0), Vector2(r * 1.012, 0.4)], 14, Color(0.93, 0.88, 0.78), Masonry.MUD)
 			M.lathe(q + Vector3(0, 1.65, 0), [Vector2(r * 1.40, 0), Vector2(r * 0.85, r * 0.55), Vector2(r * 0.35, r * 1.1), Vector2(0.04, r * 1.4)], 14, Color(0.72, 0.60, 0.40), Masonry.THATCH)
 			M.lathe(q + Vector3(0, 1.64, 0), [Vector2(r * 1.40, 0), Vector2(r * 0.9, 0.2)], 14, Color(0.34, 0.27, 0.18), Masonry.THATCH)
-			M.box(q + Vector3(0, 0, r * 0.94), Vector3(0.95, 1.6, 0.3), Color(0.14, 0.10, 0.08))
+			var wood := Color(0.44, 0.33, 0.23)
+			M.box(q + Vector3(0, 0, r * 0.90), Vector3(1.62, 1.92, 0.34), c.lightened(0.05), Masonry.MUD)       # the thick jamb that holds the door
+			_door(q + Vector3(0, 0.02, r * 0.90 + 0.17), Color(0.90, 0.85, 0.75), wood)
+			_disc_ring(q, r, Color(0.90, 0.85, 0.75))
+			M.lathe(q + Vector3(0, 1.65 + r * 1.36, 0), [Vector2(0.20, 0), Vector2(0.24, 0.12), Vector2(0.10, 0.30), Vector2(0.02, 0.42)], 9, Color(0.50, 0.40, 0.27), Masonry.THATCH)
 			M.solid(q, Vector3(r * 1.8, 2.2, r * 1.8))
-		M.lathe(Vector3(0, 0, 3.4), [Vector2(3.4, 0), Vector2(3.3, 0.12), Vector2(0, 0.12)], 14, c.lightened(0.08), Masonry.MUD)
+		_floor(Vector3(0, 0.025, 3.3), Vector2(3.4, 1.9), Masonry.EARTH, c.lerp(Color(0.72, 0.60, 0.46), 0.6))
+		for q: float in [-1.0, 1.0]:           # a low wall round the yard, whitewashed along the top
+			M.box(Vector3(q * 3.9, 0, 3.0), Vector3(0.30, 0.75, 3.6), c, Masonry.MUD)
+			M.box(Vector3(q * 3.9, 0.75, 3.0), Vector3(0.38, 0.08, 3.66), Color(0.86, 0.80, 0.70), Masonry.MUD)
+			M.solid(Vector3(q * 3.9, 0, 3.0), Vector3(0.35, 0.8, 3.6))
+		if n == 1 and rng.randf() < 0.5:
+			_charpoy(Vector3(2.7, 0, 3.0), 1.5)
+		for i in 3:
+			if rng.randf() < 0.6:
+				_pot(Vector3(-3.2 + i * 0.5, 0, 1.9 + 0.3 * (i % 2)), rng.randf_range(0.6, 0.9))
+		if rng.randf() < 0.3:
+			_beast(Vector3(5.0, 0, 2.6), rng.randf() * TAU)
 		M.place(Vector3.ZERO)
 		return
 	if kind == "stilts":
@@ -1047,10 +1079,27 @@ func _hut(at: Vector3, angle: float, kind := "mud") -> void:
 				M.box(Vector3((x - 1.5) * w / 3.3, 0, (z - 1) * 2.1), Vector3(0.2, 3.4, 0.2), wood, Masonry.WOOD)
 		M.box(Vector3(0, 1.3, 0.4), Vector3(w, 0.16, 5.6), wood.lightened(0.12), Masonry.WOOD)
 		M.box(Vector3(0, 1.46, -0.5), Vector3(w - 0.4, 2.0, 3.6), Color(0.74, 0.62, 0.42), Masonry.THATCH)
-		M.box(Vector3(w * 0.16, 1.46, 1.32), Vector3(0.95, 1.7, 0.1), Color(0.14, 0.10, 0.08))
-		M.gable(Vector3(0, 3.3, 0.2), Vector2(w, 5.4), 2.5, Color(0.70, 0.58, 0.36), Masonry.THATCH, 0.7, 0.88)
-		for i in 5:          # the ladder
-			M.box(Vector3(w * 0.16, 0.22 + i * 0.26, 3.5 - i * 0.12), Vector3(0.9, 0.06, 0.08), wood, Masonry.WOOD)
+		_door(Vector3(w * 0.16, 1.46, 1.31), Color(0.66, 0.56, 0.38), wood.lightened(0.1))
+		_barred(Vector3(-w * 0.22, 2.2, 1.31), Vector3(1, 0, 0), Vector3(0, 0, 1), wood.lightened(0.1), Color(0.66, 0.56, 0.38))
+		M.trim = 2
+		for i in 6:          # the bamboo frame that holds the matting
+			M.box(Vector3(-w / 2.0 + 0.25 + i * (w - 0.5) / 5.0, 1.46, 1.33), Vector3(0.07, 2.0, 0.06), wood.lightened(0.2), Masonry.WOOD)
+		for y: float in [1.95, 2.75]:
+			M.box(Vector3(0, y, 1.32), Vector3(w - 0.4, 0.06, 0.04), wood.lightened(0.2), Masonry.WOOD)
+		for q: float in [-1.0, 1.0]:        # a rail along the front, open at the steps
+			for i in 2:
+				var x0 := -w / 2.0 + 0.1 if q < 0.0 else w * 0.16 + 0.75
+				var x1 := w * 0.16 - 0.75 if q < 0.0 else w / 2.0 - 0.1
+				M.beam(Vector3(x0, 1.85 + i * 0.35, 3.1), Vector3(x1, 1.85 + i * 0.35, 3.1), 0.06, wood.lightened(0.15), Masonry.WOOD)
+			M.beam(Vector3(w * 0.16 + q * 0.75, 1.46, 3.1), Vector3(w * 0.16 + q * 0.75, 2.3, 3.1), 0.09, wood, Masonry.WOOD)
+		M.trim = 0
+		var t := Color(0.58, 0.49, 0.33).lerp(Color(0.44, 0.39, 0.32), rng.randf())
+		M.gable(Vector3(0, 3.3, 0.2), Vector2(w, 5.4), 2.5, t, Masonry.THATCH, 0.7, 0.88)
+		M.beam(Vector3(-w * 0.52, 5.78, 0.2), Vector3(w * 0.52, 5.78, 0.2), 0.3, t.darkened(0.15), Masonry.THATCH)
+		_ladder(Vector3(w * 0.16, 0, 3.85), Vector3(w * 0.16, 1.62, 3.2))
+		if rng.randf() < 0.5:
+			_beast(Vector3(-w * 0.1, 0, 0.2), rng.randf() * TAU, "buffalo" if rng.randf() < 0.5 else "zebu")
+		_log_pile(Vector3(w * 0.38, 0, -0.6), PI / 2.0, 4)
 		for i in 3:
 			M.lathe(Vector3(-w * 0.3 + i * 0.6, 0, 0.3), [Vector2(0.10, 0), Vector2(0.26, 0.2), Vector2(0.12, 0.45)], 8, Color(0.62, 0.36, 0.23))
 		M.solid(Vector3(0, 0, -0.1), Vector3(w, 3.4, 4.6))
@@ -1058,85 +1107,459 @@ func _hut(at: Vector3, angle: float, kind := "mud") -> void:
 		return
 	var w := rng.randf_range(5.5, 7.5)
 	var d := rng.randf_range(4.2, 5.2)
-	var h := 2.5
+	var h := rng.randf_range(2.45, 2.8)
 	var code := Masonry.MUD
+	var wood := Color(0.40, 0.28, 0.19).lerp(Color(0.52, 0.44, 0.36), rng.randf())
 	if kind == "tile":
-		c = pick(S.house)
-		code = Masonry.PLASTER
+		c = Color(pick(S.house)).lerp(Color(0.80, 0.74, 0.64), 0.35)
+		code = Masonry.OLD if rng.randf() < 0.4 else Masonry.PLASTER
 		w += 0.8
 	elif kind == "flat":
 		c = [Color(0.60, 0.54, 0.47), Color(0.54, 0.48, 0.43), Color(0.70, 0.62, 0.52)][rng.randi() % 3]
-		code = Masonry.STONE
-	# Front with a door, towards +z
-	M.box(Vector3(0, 0, 0), Vector3(w, h, d), c, code)
+		code = Masonry.RUBBLE if rng.randf() < 0.6 else Masonry.STONE
+	elif kind != "painted" and rng.randf() < 0.3:       # limewashed, some time ago
+		c = Color(pick(["d9cdb6", "cdbb98", "c9a77c", "b7b6a4"]))
+	M.box(Vector3.ZERO, Vector3(w, h, d), c, code)
 	M.solid(Vector3.ZERO, Vector3(w, h, d))
-	M.box(Vector3(0, 0, d / 2.0 + 0.8), Vector3(w, 0.35, 1.6), c.darkened(0.08) if kind != "tile" else Color(0.66, 0.40, 0.30), Masonry.MUD)
-	M.arch(Vector3(-0.8, 0.35, d / 2.0 + 0.03), Vector3(1, 0, 0), Z, 1.6, 2.1, 0.95, 1.4, 0.3 if kind != "tile" else 0.02, 0.3, Color(0.90, 0.84, 0.74), code, Color(0.14, 0.10, 0.08))
+	var F := d / 2.0
+	var X := Vector3(1, 0, 0)
+	var earth := c.lerp(Color(0.62, 0.50, 0.38), 0.6)
+	# The raised floor in front, with a rounded lip and a step
+	M.box(Vector3(0, 0, F + 0.8), Vector3(w, 0.35, 1.6), earth, Masonry.MUD, earth.lightened(0.06))
+	M.box(Vector3(0, 0, F + 1.8), Vector3(1.5, 0.17, 0.45), earth.darkened(0.06), Masonry.MUD)
+	# The door, with the colour round it that the family gives it each year
+	var side := 0.0 if rng.randf() < 0.5 else (w * 0.16 if rng.randf() < 0.5 else -w * 0.16)
+	var lime := Color(0.88, 0.83, 0.73) if kind != "flat" else c.lightened(0.08)
+	_door(Vector3(side, 0.35, F), lime, wood)
 	for q: float in [-1.0, 1.0]:
-		M.quad(Vector3(q * w * 0.33 - 0.3, 1.1, d / 2.0 + 0.03), Vector3(q * w * 0.33 + 0.3, 1.1, d / 2.0 + 0.03), Vector3(q * w * 0.33 + 0.3, 1.6, d / 2.0 + 0.03), Vector3(q * w * 0.33 - 0.3, 1.6, d / 2.0 + 0.03), Z, Color(0.14, 0.10, 0.08))
-		if kind != "flat":
-			M.box(Vector3(q * (w / 2.0 - 0.3), 0.35, d / 2.0 + 1.45), Vector3(0.14, 1.9, 0.14), Color(0.42, 0.28, 0.17), Masonry.WOOD)
-	# A painted band, different for each house
-	var F := d / 2.0 + 0.02
+		_barred(Vector3(side + q * w * (0.33 - 0.10 * q * signf(side)), 1.2, F), X, Z, wood, lime)
 	if kind == "painted":        # white figures on red mud
-		M.quad(Vector3(-w / 2.0, 0.36, F), Vector3(w / 2.0, 0.36, F), Vector3(w / 2.0, 2.2, F), Vector3(-w / 2.0, 2.2, F), Z, Color(0.62, 0.36, 0.25), Masonry.MUD)
-		for i in int(w / 0.8):
-			var x := -w / 2.0 + 0.5 + i * 0.8
-			if absf(x) < 0.95:
-				continue
-			var y := 0.65 + (i % 2) * 0.1
-			for t: Array in [[0.0, 0.34, 0.22], [0.36, 0.62, -0.20]]:
-				M.quad(Vector3(x - absf(t[2]) * (1.0 if t[2] > 0.0 else 0.1), y + t[0], F + 0.01), Vector3(x + absf(t[2]) * (1.0 if t[2] > 0.0 else 0.1), y + t[0], F + 0.01), Vector3(x + absf(t[2]) * (0.1 if t[2] > 0.0 else 1.0), y + t[1], F + 0.01), Vector3(x - absf(t[2]) * (0.1 if t[2] > 0.0 else 1.0), y + t[1], F + 0.01), Z, Color(0.94, 0.90, 0.82))
-			M.box(Vector3(x, y + 0.66, F), Vector3(0.14, 0.14, 0.03), Color(0.94, 0.90, 0.82))
+		M.quad(Vector3(-w / 2.0, 0.36, F + 0.012), Vector3(w / 2.0, 0.36, F + 0.012), Vector3(w / 2.0, 2.2, F + 0.012), Vector3(-w / 2.0, 2.2, F + 0.012), Z, Color(0.62, 0.36, 0.25), Masonry.MUD)
+		_dancers(w, side, F + 0.02)
 	elif kind != "flat":
-		var band: Color = Color(pick(CLOTHS)).lerp(c, 0.45) if kind != "tile" else S.trim
-		M.quad(Vector3(-w / 2.0, 0.36, F), Vector3(w / 2.0, 0.36, F), Vector3(w / 2.0, 0.8, F), Vector3(-w / 2.0, 0.8, F), Z, band, Masonry.MUD)
-	if kind == "tile":
-		M.gable(Vector3(0, h - 0.05, 0.5), Vector2(w, d + 1.6), 2.0 * S.get("steep", 1.0), Landmarks.TILE, Masonry.TILES, 0.5, 0.72)
-	elif kind == "curved":
-		M.bangla(Vector3(0, h + 0.25, 0.4), Vector2(w, d + 1.4), 1.9, Color(0.72, 0.60, 0.38), Masonry.THATCH)
-	elif kind in ["flat", "round"] or land in ["desert", "hills"] and kind == "mud" or kind == "mud" and rng.randf() < 0.3:        # a flat roof
-		M.box(Vector3(0, h, 0.2), Vector3(w + 0.5, 0.3, d + 0.7), c.darkened(0.12), Masonry.MUD)
-		M.box(Vector3(0, h - 0.1, d / 2.0 + 0.9), Vector3(w, 0.16, 1.8), Color(0.66, 0.54, 0.34), Masonry.THATCH)
-	else:
-		var t := Color(0.74, 0.62, 0.38) if land != "mountain" else Color(0.46, 0.36, 0.28)
-		var y0 := h - 0.35
-		var y1 := h + 1.9
-		var e := 0.6
-		var f := d / 2.0 + 1.8
-		var b := -d / 2.0 - 0.6
-		var X := w / 2.0 + e
-		M.quad(Vector3(-X, y0, f), Vector3(X, y0, f), Vector3(X * 0.72, y1, 0), Vector3(-X * 0.72, y1, 0), Vector3(0, 1, 0.9), t, Masonry.THATCH)
-		M.quad(Vector3(-X, y0, b), Vector3(X, y0, b), Vector3(X * 0.72, y1, 0), Vector3(-X * 0.72, y1, 0), Vector3(0, 1, -0.9), t, Masonry.THATCH)
-		for q: float in [-1.0, 1.0]:
-			M.quad(Vector3(q * X, y0, f), Vector3(q * X, y0, b), Vector3(q * X * 0.72, y1, 0), Vector3(q * X * 0.72, y1, 0), Vector3(q, 0.6, 0), t.darkened(0.06), Masonry.THATCH)
-		M.quad(Vector3(-X, y0 - 0.2, f), Vector3(X, y0 - 0.2, f), Vector3(X, y0, f), Vector3(-X, y0, f), Z, t.darkened(0.2), Masonry.THATCH)
-		M.quad(Vector3(-X, y0 - 0.02, b), Vector3(X, y0 - 0.02, b), Vector3(X, y0 - 0.02, f), Vector3(-X, y0 - 0.02, f), Vector3.DOWN, t.darkened(0.45), Masonry.THATCH)
-	# Yard: pots, a low wall, a bed
-	for i in 3:
+		var band := Color(pick(["8c4a34", "a06a3c", "6f7f78", "7a5a44", "94a0a0", "b08a50"])).lerp(c, 0.35)
+		M.quad(Vector3(-w / 2.0, 0.36, F + 0.012), Vector3(w / 2.0, 0.36, F + 0.012), Vector3(w / 2.0, 0.86, F + 0.012), Vector3(-w / 2.0, 0.86, F + 0.012), Z, band, code)
 		if rng.randf() < 0.6:
-			M.lathe(Vector3(w / 2.0 - 0.9 - i * 0.55, 0.35, d / 2.0 + 0.4), [Vector2(0.10, 0), Vector2(0.24, 0.16), Vector2(0.21, 0.32), Vector2(0.10, 0.42), Vector2(0.14, 0.48)], 8, Color(0.66, 0.36, 0.22))
-	if rng.randf() < 0.6:
-		M.box(Vector3(-w / 2.0 - 0.4, 0, d / 2.0 + 2.2), Vector3(0.35, 0.9, 5.0), c, Masonry.MUD)
-		M.solid(Vector3(-w / 2.0 - 0.4, 0, d / 2.0 + 2.2), Vector3(0.35, 0.9, 5.0))
-	M.fine = true
-	for i in 2:
-		var g := Vector3(rng.randf_range(-w / 2.0, w / 2.0), 0, d / 2.0 + rng.randf_range(2.0, 3.4))
-		match rng.randi() % 7:
-			0: _sack(g, 0.9)
-			1: M.prop("wicker_basket_02", g, rng.randf() * TAU, 1.5)
-			2: M.prop("wooden_bucket_01", g, 0.0, 0.9)
-			3: _pot(g, 1.1)
-			4: M.prop("spinning_whorl_01", g, rng.randf() * TAU, 0.8)
-			5:
-				for k in 7:          # firewood
-					M.box(g + Vector3((k % 4) * 0.13 - 0.2 + (0.06 if k > 3 else 0.0), (k / 4) * 0.12, 0), Vector3(0.11, 0.11, 1.0), Color(0.44, 0.32, 0.22), Masonry.WOOD)
-	if rng.randf() < 0.4:
-		M.prop("wooden_ladder", Vector3(-w / 2.0 + 0.7, 0, d / 2.0 + 0.6), 0.0, 1.5)
-	M.fine = false
-	if rng.randf() < 0.4:
-		M.box(Vector3(-w / 4.0, 0.0, d / 2.0 + 2.9), Vector3(1.9, 0.40, 0.95), Color(0.80, 0.70, 0.52), Masonry.CLOTH)
+			_border(w, side, F + 0.02, lime)
+	# The other three walls: small high windows, fuel drying, wood stacked up
+	for q: float in [-1.0, 1.0]:
+		var n := Vector3(q, 0, 0)
+		if rng.randf() < 0.6:
+			_barred(Vector3(q * w / 2.0, 1.55, rng.randf_range(-0.8, 0.8)), Vector3(0, 0, -q), n, wood, lime, 0.5)
+		if rng.randf() < 0.45 and kind != "stilts":
+			_dung(Vector3(q * (w / 2.0 + 0.02), 0.55, -d * 0.38), Vector3(0, 0, 1), n, d * 0.7)
+		elif rng.randf() < 0.5:
+			_log_pile(Vector3(q * (w / 2.0 + 0.32), 0, 0.2), PI / 2.0, 3)
+	_barred(Vector3(w * 0.2, 1.55, -F), Vector3(-1, 0, 0), Vector3(0, 0, -1), wood, lime, 0.5)
+	# A lean-to at the side for the animals
+	var lean := 0.0
+	if rng.randf() < 0.5:
+		lean = 1.0 if rng.randf() < 0.5 else -1.0
+		_lean_to(Vector3(lean * w / 2.0, 0, -0.3), lean, d - 1.0, h, kind, c, wood)
+	var posts := 3 + int(w > 6.6)
+	var thatch := [Color(0.60, 0.50, 0.34), Color(0.52, 0.44, 0.32), Color(0.66, 0.55, 0.36), Color(0.46, 0.40, 0.32)][rng.randi() % 4] as Color
+	if land == "mountain":
+		thatch = Color(0.44, 0.36, 0.28)
+	var flat_ := kind in ["flat", "round"] or land in ["desert", "hills"] and kind == "mud" or kind == "mud" and rng.randf() < 0.3
+	var eave := 2.16
+	for i in posts:
+		var x := -w / 2.0 + 0.25 + i * (w - 0.5) / (posts - 1)
+		if absf(x - side) < 0.7:
+			continue
+		M.beam(Vector3(x, 0.35, F + 1.42), Vector3(x + rng.randf_range(-0.05, 0.05), eave, F + 1.42), 0.13, wood, Masonry.WOOD)
+		for q: float in [-1.0, 1.0]:
+			M.beam(Vector3(x, eave - 0.34, F + 1.42), Vector3(x + q * 0.32, eave, F + 1.42), 0.07, wood, Masonry.WOOD)
+	M.beam(Vector3(-w / 2.0 - 0.15, eave + 0.05, F + 1.42), Vector3(w / 2.0 + 0.15, eave + 0.03, F + 1.42), 0.14, wood, Masonry.WOOD)
+	if kind == "tile":
+		M.gable(Vector3(0, h - 0.05, 0.5), Vector2(w, d + 1.6), 2.0 * S.get("steep", 1.0), _tile(), Masonry.TILES, 0.5, 0.72)
+	elif kind == "curved":
+		M.bangla(Vector3(0, h - 0.12, 0.4), Vector2(w, d + 1.4), 1.9, thatch, Masonry.THATCH)
+	elif flat_:        # a flat roof of beams and beaten earth, with a low wall round it, and life going on up there
+		var rim := c.darkened(0.05)
+		M.box(Vector3(0, h, 0), Vector3(w + 0.16, 0.22, d + 0.16), c.darkened(0.16), code)
+		for q: float in [-1.0, 1.0]:
+			M.box(Vector3(q * w / 2.0, h + 0.22, 0), Vector3(0.26, 0.30, d + 0.16), rim, code)
+			M.box(Vector3(0, h + 0.22, q * F), Vector3(w - 0.2, 0.30 if q < 0.0 else 0.22, 0.26), rim, code)
+		M.trim = 3
+		for i in int(w / 0.62):
+			M.box(Vector3(-w / 2.0 + 0.4 + i * 0.62, h - 0.16, F + 0.10), Vector3(0.12, 0.12, 0.5), wood, Masonry.WOOD)
+		M.trim = 0
+		_slope(Vector3(-w / 2.0 - 0.25, h - 0.2, F), Vector3(w / 2.0 + 0.25, h - 0.2, F), Vector3(0, -0.5, 1.95), thatch)
+		if rng.randf() < 0.6:
+			_ladder(Vector3(w / 2.0 - 0.9, 0.0, F + 2.5) if lean != 1.0 and rng.randf() < 0.3 else Vector3(-w * 0.2, 0, -F - 1.0), Vector3(-w * 0.2, h + 0.75, -F - 0.06))
+		match rng.randi() % 4:
+			0: M.quad(Vector3(-1.5, h + 0.25, -1.2), Vector3(0.6, h + 0.25, -1.2), Vector3(0.6, h + 0.25, 0.5), Vector3(-1.5, h + 0.25, 0.5), Vector3.UP, Color(0.60, 0.16, 0.10), Masonry.EARTH)       # chillies in the sun
+			1:
+				for i in 4:
+					_sheaf(Vector3(-w * 0.3 + i * 0.7, h + 0.2, -0.6 + 0.2 * (i % 2)), 1.0, thatch.lightened(0.15))
+			2: _pot(Vector3(w * 0.3, h + 0.2, 0.3), 1.2)
+	else:
+		_hipped(Vector2(w, d), h, thatch)
+	_front_yard(w, F, c, code, kind, lean)
 	M.place(Vector3.ZERO)
+
+
+func _tile() -> Color:
+	return Color(pick(["7f5646", "72503f", "8f6a58", "6c5448", "7a5c4e"]))
+
+
+## A plank door in a wooden frame, with a wash of lime round it.
+func _door(o: Vector3, lime: Color, wood: Color) -> void:
+	var X := Vector3(1, 0, 0)
+	var n := Vector3(0, 0, 1)
+	var z := n * 0.016
+	M.quad(o + z - X * 0.86, o + z + X * 0.86, o + z + X * 0.80 + Vector3(0, 2.10, 0), o + z - X * 0.80 + Vector3(0, 2.10, 0), n, lime, Masonry.MUD)
+	var paint := Color(pick(["6a4a34", "4f6a64", "7a3a2c", "5a4a3c", "3f5870", "6a4a34"]))
+	if rng.randf() < 0.35:       # standing open on a dark room
+		M.quad(o + n * 0.03 - X * 0.44, o + n * 0.03 + X * 0.44, o + n * 0.03 + X * 0.44 + Vector3(0, 1.74, 0), o + n * 0.03 - X * 0.44 + Vector3(0, 1.74, 0), n, Color(0.09, 0.07, 0.06))
+		for q: float in [-1.0, 1.0]:
+			var e := o + n * 0.04 + X * q * 0.44
+			var t := e + n * 0.40 + X * q * 0.14
+			M.quad(e, t, t + Vector3(0, 1.72, 0), e + Vector3(0, 1.72, 0), X * -q, paint, Masonry.DOOR, Vector2.ZERO, Vector2(0.44, 1.72))
+	else:
+		M.quad(o + n * 0.03 - X * 0.44, o + n * 0.03 + X * 0.44, o + n * 0.03 + X * 0.44 + Vector3(0, 1.74, 0), o + n * 0.03 - X * 0.44 + Vector3(0, 1.74, 0), n, paint, Masonry.DOOR, Vector2(-0.44, 0), Vector2(0.44, 1.74))
+	for q: float in [-1.0, 1.0]:
+		M.box(o + X * q * 0.50 + n * 0.05, Vector3(0.13, 1.76, 0.12), wood, Masonry.WOOD)
+	M.box(o + n * 0.06 + Vector3(0, 1.74, 0), Vector3(1.36, 0.15, 0.15), wood.darkened(0.08), Masonry.WOOD)
+	M.trim = 3
+	for i in 9:       # mango leaves on a string over the door
+		var x := -0.56 + i * 0.14
+		var y := 1.72 - 0.10 * (1.0 - pow(x / 0.56, 2.0))
+		M.quad(o + Vector3(x - 0.035, y, 0.15), o + Vector3(x + 0.035, y, 0.15), o + Vector3(x, y - 0.16, 0.16), o + Vector3(x, y - 0.16, 0.16), n, Color(0.34, 0.42, 0.20) if i % 3 else Color(0.84, 0.50, 0.14), Masonry.CLOTH)
+	M.trim = 0
+
+
+## A small window with wooden bars, and sometimes a pair of shutters. o is the middle of its sill.
+func _barred(o: Vector3, r: Vector3, n: Vector3, wood: Color, lime: Color, k := 0.72) -> void:
+	var u := Vector3.UP
+	var e := k / 2.0
+	var t := k * 1.05
+	M.quad(o + n * 0.014 - r * (e + 0.16) - u * 0.14, o + n * 0.014 + r * (e + 0.16) - u * 0.14, o + n * 0.014 + r * (e + 0.16) + u * (t + 0.16), o + n * 0.014 - r * (e + 0.16) + u * (t + 0.16), n, lime, Masonry.MUD)
+	M.quad(o + n * 0.02 - r * e, o + n * 0.02 + r * e, o + n * 0.02 + r * e + u * t, o + n * 0.02 - r * e + u * t, n, Color(0.07, 0.055, 0.05))
+	M.trim = 3
+	for i in 4:
+		M.box(o + n * 0.05 + r * (-e + k * (i + 0.5) / 4.0), _span(r, n, 0.045, t, 0.04), wood, Masonry.WOOD)
+	for q: float in [-1.0, 1.0]:
+		M.box(o + n * 0.05 + r * q * (e + 0.04), _span(r, n, 0.09, t, 0.10), wood, Masonry.WOOD)
+	M.box(o + n * 0.06 + u * t, _span(r, n, k + 0.34, 0.11, 0.13), wood.darkened(0.06), Masonry.WOOD)
+	M.box(o + n * 0.07 - u * 0.09, _span(r, n, k + 0.26, 0.09, 0.17), wood, Masonry.WOOD)
+	if k > 0.6 and rng.randf() < 0.55:
+		var paint := Color(pick(["6a4a34", "4f6a64", "7a3a2c", "3f5870"]))
+		for q: float in [-1.0, 1.0]:
+			var a := o + n * 0.10 + r * q * (e + 0.05)
+			var b := a + r * q * k * 0.44 + n * 0.12
+			M.quad(a, b, b + u * t, a + u * t, n, paint, Masonry.DOOR, Vector2.ZERO, Vector2(k * 0.5, t))
+	M.trim = 0
+
+
+## A row of painted points and dots over the band at the foot of the wall.
+func _border(w: float, side: float, z: float, ink: Color) -> void:
+	M.trim = 3
+	var n := Vector3(0, 0, 1)
+	var k := int(w / 0.30)
+	for i in k:
+		var x := -w / 2.0 + 0.15 + i * (w - 0.3) / (k - 1)
+		if absf(x - side) < 0.9:
+			continue
+		M.quad(Vector3(x - 0.13, 0.88, z), Vector3(x + 0.13, 0.88, z), Vector3(x, 1.05, z), Vector3(x, 1.05, z), n, ink)
+		M.quad(Vector3(x - 0.025, 1.09, z), Vector3(x + 0.025, 1.09, z), Vector3(x + 0.025, 1.14, z), Vector3(x - 0.025, 1.14, z), n, ink)
+	M.trim = 0
+
+
+func _dancers(w: float, side: float, z: float) -> void:
+	M.trim = 3
+	var n := Vector3(0, 0, 1)
+	var ink := Color(0.90, 0.86, 0.77)
+	for i in int(w / 0.5):
+		var x := -w / 2.0 + 0.35 + i * 0.5
+		if absf(x - side) < 1.0 or absf(absf(x - side) - w * 0.33) < 0.62:
+			continue
+		var y := 0.72 + 0.12 * (i % 2)
+		for t: Array in [[0.16, 0.34, 0.11, 0.0], [0.34, 0.54, 0.0, 0.11]]:      # two triangles, as the Warli draw a body
+			M.quad(Vector3(x - t[2], y + t[0], z), Vector3(x + t[2], y + t[0], z), Vector3(x + t[3], y + t[1], z), Vector3(x - t[3], y + t[1], z), n, ink)
+		for l: Array in [[-0.04, 0.16, -0.11, 0.0], [0.04, 0.16, 0.12, 0.0], [-0.10, 0.53, -0.24, 0.42], [0.10, 0.53, 0.25, 0.64]]:
+			M.quad(Vector3(x + l[0] - 0.012, y + l[1], z), Vector3(x + l[0] + 0.012, y + l[1], z), Vector3(x + l[2] + 0.012, y + l[3], z), Vector3(x + l[2] - 0.012, y + l[3], z), n, ink)
+		_disc(Vector3(x, y + 0.61, z), Vector3(1, 0, 0), n, 0.055, ink)
+	M.quad(Vector3(-w / 2.0, 2.12, z), Vector3(w / 2.0, 2.12, z), Vector3(w / 2.0, 2.18, z), Vector3(-w / 2.0, 2.18, z), n, ink)
+	M.trim = 0
+
+
+## Triangles and dots painted round a round house.
+func _disc_ring(q: Vector3, r: float, ink: Color) -> void:
+	M.trim = 3
+	var k := 30
+	for i in k:
+		var a := (i + 0.5) * TAU / k
+		var n := Vector3(cos(a), 0, sin(a))
+		if n.z > 0.86:
+			continue
+		var s := Vector3(-n.z, 0, n.x) * 0.15
+		var o := q + n * (r * 1.005 + 0.012)
+		M.quad(o - s + Vector3(0, 0.58, 0), o + s + Vector3(0, 0.58, 0), o + Vector3(0, 0.80, 0), o + Vector3(0, 0.80, 0), n, ink)
+		_disc(o + Vector3(0, 1.0, 0), s.normalized(), n, 0.04, ink)
+	M.trim = 0
+
+
+func _disc(c: Vector3, r: Vector3, n: Vector3, rad: float, col: Color, code := Masonry.PLASTER) -> void:
+	var at := func(i: int) -> Vector3: return c + (r * cos(i * TAU / 8.0) + Vector3.UP * sin(i * TAU / 8.0)) * rad
+	for i: int in [0, 2, 4, 6]:
+		M.quad(c, at.call(i), at.call(i + 1), at.call(i + 2), n, col, code)
+
+
+## Cakes of fuel slapped on a wall to dry.
+func _dung(o: Vector3, r: Vector3, n: Vector3, w: float) -> void:
+	M.trim = 3
+	for row in 3:
+		for i in int(w / 0.34):
+			if rng.randf() < 0.14:
+				continue
+			_disc(o + r * (i * 0.34 + 0.15 * (row % 2)) + Vector3(0, row * 0.33 + rng.randf_range(-0.03, 0.03), 0), r, n, rng.randf_range(0.11, 0.145), Color(0.38, 0.29, 0.20).lightened(rng.randf() * 0.08), Masonry.EARTH)
+	M.trim = 0
+
+
+func _log_pile(p: Vector3, angle: float, rows := 2) -> void:
+	M.fine = true
+	var a := Vector3(cos(angle), 0, -sin(angle))
+	var b := Vector3(-a.z, 0, a.x)
+	for row in rows:
+		for i in 4 - row % 2:
+			var o := p + b * ((i - 1.5 + 0.5 * (row % 2)) * 0.14) + Vector3(0, 0.07 + row * 0.125, 0)
+			var l := rng.randf_range(0.55, 0.75)
+			M.beam(o - a * l, o + a * l, 0.12, Color(0.42, 0.32, 0.23).lightened(rng.randf() * 0.12), Masonry.WOOD)
+	M.fine = false
+
+
+func _sheaf(p: Vector3, k: float, col: Color) -> void:
+	M.lathe(p, [Vector2(0.26 * k, 0), Vector2(0.15 * k, 0.45 * k), Vector2(0.28 * k, 0.95 * k), Vector2(0.0, 0.85 * k)], 9, col, Masonry.THATCH)
+
+
+## Two poles and rungs, leaning.
+func _ladder(foot: Vector3, top: Vector3) -> void:
+	var wood := Color(0.48, 0.38, 0.27)
+	var d := top - foot
+	var r := Vector3(d.z, 0, -d.x).normalized() * 0.21 if absf(d.x) + absf(d.z) > 0.01 else Vector3(0.21, 0, 0)
+	M.fine = true
+	M.beam(foot - r, top - r * 0.85, 0.07, wood, Masonry.WOOD)
+	M.beam(foot + r, top + r * 0.85, 0.07, wood, Masonry.WOOD)
+	var k := int(d.length() / 0.32)
+	for i in range(1, k):
+		var o := foot + d * (float(i) / k)
+		M.beam(o - r * 1.15, o + r * 1.15, 0.045, wood.lightened(0.06), Masonry.WOOD)
+	M.fine = false
+
+
+## A sloping cover of thatch: a and b are its upper corners, down is how it falls.
+func _slope(a: Vector3, b: Vector3, down: Vector3, col: Color, code := Masonry.THATCH) -> void:
+	var n := (b - a).cross(down)
+	if n.y < 0.0:
+		n = -n
+	var u := Vector3(0, 0.13, 0)
+	M.quad(a + down + u, b + down + u, b + u, a + u, n, col, code)
+	M.quad(a + down - u * 0.4, b + down - u * 0.4, b - u * 0.4, a - u * 0.4, -n, col.darkened(0.45), code)
+	M.quad(a + down - u * 0.4, b + down - u * 0.4, b + down + u, a + down + u, Vector3(down.x, 0, down.z), col.darkened(0.2), code)
+	for e: Array in [[a, a - b], [b, b - a]]:
+		M.quad(e[0] - u * 0.4, e[0] + down - u * 0.4, e[0] + down + u, e[0] + u, e[1], col.darkened(0.2), code)
+
+
+func _lean_to(o: Vector3, q: float, d: float, h: float, kind: String, c: Color, wood: Color) -> void:
+	var wide := rng.randf_range(2.0, 2.6)
+	var col := _tile() if kind == "tile" else Color(0.55, 0.46, 0.33)
+	_slope(o + Vector3(0, h - 0.15, -d / 2.0 - 0.3), o + Vector3(0, h - 0.15, d / 2.0 + 0.3), Vector3(q * (wide + 0.3), -0.72, 0), col, Masonry.TILES if kind == "tile" else Masonry.THATCH)
+	for i in 3:
+		var z := -d / 2.0 + i * d / 2.0
+		M.beam(o + Vector3(q * wide, 0, z), o + Vector3(q * wide, h - 0.82, z), 0.12, wood, Masonry.WOOD)
+	M.beam(o + Vector3(q * wide, h - 0.84, -d / 2.0 - 0.2), o + Vector3(q * wide, h - 0.84, d / 2.0 + 0.2), 0.11, wood, Masonry.WOOD)
+	M.box(o + Vector3(q * wide / 2.0, 0, -d / 2.0), Vector3(wide, h - 0.75, 0.22), c.darkened(0.06), Masonry.MUD)
+	if rng.randf() < 0.5:        # a manger with cut fodder
+		M.box(o + Vector3(q * 0.45, 0, 0.1), Vector3(0.7, 0.55, 1.7), c.darkened(0.1), Masonry.MUD)
+		M.box(o + Vector3(q * 0.45, 0.5, 0.1), Vector3(0.5, 0.13, 1.5), Color(0.56, 0.52, 0.26), Masonry.THATCH)
+		_beast(o + Vector3(q * (wide * 0.5 + 0.5), 0, d / 2.0 - 0.2), PI + q * 0.5)
+	else:
+		_log_pile(o + Vector3(q * 0.6, 0, -d * 0.2), 0.0 if wide > 2.2 else PI / 2.0, 4)
+		for i in 3:
+			_sheaf(o + Vector3(q * (wide - 0.5), 0, -d * 0.3 + i * 0.55), 1.1, Color(0.66, 0.57, 0.36))
+	M.solid(o + Vector3(q * wide / 2.0, 0, -0.3), Vector3(wide, h - 0.8, d * 0.8))
+
+
+## A hipped roof of thatch, thick at the eaves, tied down along the ridge.
+func _hipped(s: Vector2, h: float, t: Color) -> void:
+	var y0 := h - 0.35
+	var y1 := h + 1.9
+	var f := s.y / 2.0 + 1.8
+	var b := -s.y / 2.0 - 0.6
+	var x := s.x / 2.0 + 0.6
+	var u := Vector3(0, 0.2, 0)
+	M.quad(Vector3(-x, y0, f), Vector3(x, y0, f), Vector3(x * 0.66, y1, 0), Vector3(-x * 0.66, y1, 0), Vector3(0, 1, 0.9), t, Masonry.THATCH)
+	M.quad(Vector3(-x, y0, b), Vector3(x, y0, b), Vector3(x * 0.66, y1, 0), Vector3(-x * 0.66, y1, 0), Vector3(0, 1, -0.9), t, Masonry.THATCH)
+	for q: float in [-1.0, 1.0]:
+		M.quad(Vector3(q * x, y0, f), Vector3(q * x, y0, b), Vector3(q * x * 0.66, y1, 0), Vector3(q * x * 0.66, y1, 0), Vector3(q, 0.6, 0), t.darkened(0.06), Masonry.THATCH)
+		M.quad(Vector3(q * x, y0, f) - u, Vector3(q * x, y0, b) - u, Vector3(q * x, y0, b), Vector3(q * x, y0, f), Vector3(q, 0, 0), t.darkened(0.2), Masonry.THATCH)
+	for z: Array in [[f, 1.0], [b, -1.0]]:
+		M.quad(Vector3(-x, y0, z[0]) - u, Vector3(x, y0, z[0]) - u, Vector3(x, y0, z[0]), Vector3(-x, y0, z[0]), Vector3(0, 0, z[1]), t.darkened(0.2), Masonry.THATCH)
+	M.quad(Vector3(-x, y0 - 0.02, b), Vector3(x, y0 - 0.02, b), Vector3(x, y0 - 0.02, f), Vector3(-x, y0 - 0.02, f), Vector3.DOWN, t.darkened(0.45), Masonry.THATCH)
+	M.beam(Vector3(-x * 0.68, y1, 0), Vector3(x * 0.68, y1, 0), 0.34, t.darkened(0.16), Masonry.THATCH)
+	M.trim = 3
+	for i in 5:
+		var at := -x * 0.6 + i * x * 0.3
+		M.beam(Vector3(at - 0.16, y1 - 0.26, 0.34), Vector3(at + 0.16, y1 + 0.24, -0.02), 0.05, Color(0.44, 0.34, 0.24), Masonry.WOOD)
+		M.beam(Vector3(at + 0.16, y1 - 0.26, 0.34), Vector3(at - 0.16, y1 + 0.24, -0.02), 0.05, Color(0.44, 0.34, 0.24), Masonry.WOOD)
+	M.trim = 0
+
+
+## In front of the house: a wall or a fence at the sides, a bed, pots, whatever was being done.
+func _front_yard(w: float, F: float, c: Color, code: int, kind: String, lean: float) -> void:
+	for q: float in [-1.0, 1.0]:
+		if q == lean or rng.randf() < 0.25:
+			continue
+		var x := q * (w / 2.0 + 0.35)
+		var long := rng.randf_range(2.6, 3.6)
+		if kind in ["painted", "curved"] or rng.randf() < 0.45:
+			_fence(Vector3(x, 0, F + 0.2), Vector3(x, 0, F + 0.2 + long))
+		else:
+			var t := rng.randf_range(0.7, 1.05)
+			M.box(Vector3(x, 0, F + 0.2 + long / 2.0), Vector3(0.32, t, long), c.darkened(0.04), code)
+			M.box(Vector3(x, t, F + 0.2 + long / 2.0), Vector3(0.42, 0.09, long + 0.08), c.darkened(0.14), Masonry.MUD)
+		M.solid(Vector3(x, 0, F + 0.2 + long / 2.0), Vector3(0.35, 0.9, long))
+	for i in 3:          # water pots on the raised floor
+		if rng.randf() < 0.6:
+			_pot(Vector3(w / 2.0 - 0.6 - i * 0.5, 0.35, F + 0.4), rng.randf_range(0.6, 0.85))
+	if S.kind in ["southern", "malabar"]:
+		_kolam(Vector3(0, 0.05, F + 2.9))
+	if rng.randf() < 0.45:
+		_charpoy(Vector3(-w / 4.0 * (1.0 if rng.randf() < 0.5 else -1.0), 0, F + 2.6), rng.randf_range(-0.3, 0.3))
+	M.fine = true
+	for i in 3:
+		var g := Vector3(rng.randf_range(-w / 2.0, w / 2.0), 0, F + rng.randf_range(2.1, 3.2))
+		match rng.randi() % 8:
+			0: _sack(g, 0.7)
+			1: M.prop("wicker_basket_02", g, rng.randf() * TAU, 1.4)
+			2: M.prop("wooden_bucket_01", g, 0.0, 0.9)
+			3: _pot(g, 0.9)
+			4: M.prop("spinning_whorl_01", g, rng.randf() * TAU, 0.8)
+			5: _log_pile(g, rng.randf() * 3.0, 2)
+			6:          # a stone mortar and its pestle
+				M.lathe(g, [Vector2(0.22, 0), Vector2(0.26, 0.28), Vector2(0.20, 0.30), Vector2(0.12, 0.14), Vector2(0.0, 0.13)], 12, Color(0.50, 0.47, 0.43), Masonry.STONE)
+				M.beam(g + Vector3(0, 0.15, 0), g + Vector3(0.3, 1.2, 0.1), 0.06, Color(0.44, 0.32, 0.22), Masonry.WOOD)
+			7:          # a hearth, with ash and soot
+				M.lathe(g, [Vector2(0.28, 0), Vector2(0.26, 0.22), Vector2(0.17, 0.23), Vector2(0.14, 0.05), Vector2(0.0, 0.05)], 10, Color(0.40, 0.31, 0.25), Masonry.MUD)
+				_pot(g + Vector3(0, 0.20, 0), 0.55, Color(0.17, 0.14, 0.12))
+	M.fine = false
+	M.trim = 0
+
+
+## A string bed on turned legs.
+func _charpoy(p: Vector3, angle: float) -> void:
+	var b := Basis(Vector3.UP, angle)
+	var wood := Color(0.44, 0.31, 0.21)
+	M.fine = true
+	for x: float in [-0.92, 0.92]:
+		for z: float in [-0.44, 0.44]:
+			M.lathe(p + b * Vector3(x, 0, z), [Vector2(0.03, 0), Vector2(0.05, 0.16), Vector2(0.035, 0.28), Vector2(0.055, 0.42), Vector2(0.0, 0.50)], 7, wood, Masonry.WOOD)
+		M.beam(p + b * Vector3(x, 0.38, -0.44), p + b * Vector3(x, 0.38, 0.44), 0.06, wood, Masonry.WOOD)
+	for z: float in [-0.44, 0.44]:
+		M.beam(p + b * Vector3(-0.92, 0.38, z), p + b * Vector3(0.92, 0.38, z), 0.06, wood, Masonry.WOOD)
+	for y: Array in [[0.40, 1.0], [0.37, -1.0]]:
+		M.quad(p + b * Vector3(-0.90, y[0], -0.42), p + b * Vector3(0.90, y[0], -0.42), p + b * Vector3(0.90, y[0], 0.42), p + b * Vector3(-0.90, y[0], 0.42), Vector3(0, y[1], 0), Color(0.74, 0.65, 0.48), Masonry.CLOTH)
+	if rng.randf() < 0.6:       # a folded quilt
+		M.box(p + b * Vector3(0.62, 0.41, 0), Vector3(0.40, 0.09, 0.60), Color(pick(["8a4a3a", "4f6a78", "b08a4a", "6a5a74"])), Masonry.CLOTH)
+	M.fine = false
+
+
+## Stakes with branches woven through them.
+func _fence(a: Vector3, b: Vector3) -> void:
+	var k := maxi(2, int(a.distance_to(b) / 0.55))
+	var wood := Color(0.44, 0.35, 0.26)
+	M.trim = 2
+	for i in k + 1:
+		var p := a.lerp(b, float(i) / k)
+		M.beam(p, p + Vector3(rng.randf_range(-0.07, 0.07), rng.randf_range(0.95, 1.25), rng.randf_range(-0.07, 0.07)), 0.07, wood.lightened(rng.randf() * 0.1), Masonry.WOOD)
+	for row in 5:
+		for i in k:
+			var off := Vector3(0.05, 0, 0) * (1.0 if (i + row) % 2 else -1.0)
+			var y := 0.18 + row * 0.19
+			M.beam(a.lerp(b, float(i) / k) + Vector3(0, y + rng.randf_range(-0.03, 0.03), 0) - off, a.lerp(b, float(i + 1) / k) + Vector3(0, y + rng.randf_range(-0.03, 0.03), 0) + off, 0.05, wood.lightened(rng.randf() * 0.16), Masonry.WOOD)
+	M.trim = 0
+
+
+## The pattern in rice flour that the women of the south draw before the door each morning.
+func _kolam(p: Vector3) -> void:
+	M.fine = true
+	var ink := Color(0.93, 0.91, 0.86)
+	for i in 8:
+		var a := i * TAU / 8.0
+		var d := Vector3(cos(a), 0, sin(a))
+		var s := Vector3(-d.z, 0, d.x)
+		for t: Array in [[0.10, 0.34, 0.11], [0.34, 0.60, 0.11]]:
+			var w0: float = 0.0 if t[0] < 0.2 else t[2]
+			var w1: float = t[2] - w0
+			for q: float in [-1.0, 1.0]:
+				M.quad(p + d * t[0] + s * q * w0, p + d * (t[0] + 0.02) + s * q * (w0 + 0.03), p + d * t[1] + s * q * (w1 + 0.03), p + d * (t[1] + 0.02) + s * q * w1, Vector3.UP, ink, Masonry.PLAIN)
+	M.fine = false
+
+
+const HIDES := ["d8cfc0", "c9bda8", "a89a88", "8a5f40", "6e4a34", "b48a62", "4a4038"]
+
+
+## A cow or a buffalo, nodding and whisking its tail. turned: which way it faces.
+func _beast(at: Vector3, angle: float, kind := "zebu", graze := -1.0) -> void:
+	if Engine.has_meta("no_cattle"):
+		return
+	if herd.is_empty():
+		var s: Node = load("res://assets/town/cattle.glb").instantiate()
+		for n in s.get_children():
+			if n is MeshInstance3D:
+				herd[String(n.name)] = n.mesh
+		s.free()
+		hide_shader = Shader.new()
+		hide_shader.code = HIDE.replace("%s", Look.COLOUR)
+	var p := Basis(Vector3.UP, M.turn) * at + M.base
+	var a := angle + M.turn
+	M.solid(at, Vector3(0.9, 1.4, 1.1))
+	var n := MeshInstance3D.new()
+	n.mesh = herd[kind]
+	n.position = Vector3(p.x * flip, p.y, p.z)
+	n.rotation.y = a * flip
+	n.scale = Vector3.ONE * rng.randf_range(0.88, 1.04)
+	var m := ShaderMaterial.new()
+	m.shader = hide_shader
+	m.set_shader_parameter("coat", Color(pick(HIDES)) if kind == "zebu" else Color("2e2b2c").lightened(rng.randf() * 0.07))
+	m.set_shader_parameter("phase", rng.randf() * 20.0)
+	m.set_shader_parameter("graze", graze if graze >= 0.0 else (rng.randf_range(0.7, 1.0) if rng.randf() < 0.5 else rng.randf() * 0.25))
+	n.material_override = m
+	n.visibility_range_end = 90.0
+	add_child(n)
+
+
+static var herd := {}
+static var hide_shader: Shader
+const HIDE := "
+shader_type spatial;
+render_mode diffuse_burley, specular_schlick_ggx, cull_back;
+uniform vec3 coat; uniform float phase; uniform float graze;
+%s
+float n3(vec3 p) { return sin(p.x * 3.1 + sin(p.y * 2.3 + 1.0)) * sin(p.y * 2.7 + sin(p.z * 3.3)) * sin(p.z * 2.9 + 0.7); }
+varying vec3 w;
+void vertex() {
+	w = VERTEX;
+	if (UV.x > 0.001) {
+		float a = UV.x * (graze * 0.95 + 0.05 * sin(TIME * 0.9 + phase) * sin(TIME * 0.37 + phase * 2.0) + 0.03 * graze * sin(TIME * 3.1 + phase));
+		float s = sin(a); float c = cos(a);
+		float y = VERTEX.y - 0.98; float z = VERTEX.z - 0.62;
+		VERTEX = vec3(VERTEX.x, 0.98 + y * c - z * s, 0.62 + z * c + y * s);
+		NORMAL = vec3(NORMAL.x, NORMAL.y * c - NORMAL.z * s, NORMAL.z * c + NORMAL.y * s);
+	}
+	if (UV.y > 0.001) VERTEX.x += UV.y * UV.y * 0.55 * sin(TIME * 1.7 + phase) * smoothstep(0.1, 0.8, sin(TIME * 0.31 + phase));
+}
+void fragment() {
+	vec3 c = mix(COLOR.rgb, coat, step(0.5, COLOR.a));
+	float n = n3(w * 2.2 + phase) + 0.5 * n3(w * 7.0);
+	c *= 0.90 + 0.16 * n;
+	c *= mix(0.62, 1.0, smoothstep(0.05, 0.95, w.y));       // dust and shade below
+	c = mix(c, c * 0.72, smoothstep(0.55, 0.95, UV.x) * 0.5);
+	ALBEDO = lit(clamp(c, 0.0, 1.0) * 0.8);
+	ROUGHNESS = 0.78; SPECULAR = 0.25;
+}
+"
 
 
 func _well(p: Vector3) -> void:
