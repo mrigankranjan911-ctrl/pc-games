@@ -159,7 +159,12 @@ static func todo(w: World, realm: String) -> String:
 		"fight": return ("Fight the champion at %s, alone" if int(a[2]) == 1 else "Fight at %s") % place_name(a[1])
 	if o.ready:
 		return "Go back and tell %s" % w.lord_name(w.ruler_of(realm))
-	return "Beat %s %s (%d so far)" % [a[2], "gangs of robbers" if a[1] == "bandits" else "columns of %s" % w.realm_name(a[1]), o.n]
+	return "Beat %s %s (%d so far). The gold flag shows the nearest, %s" % [a[2], "gangs of robbers" if a[1] == "bandits" else "columns of %s" % w.realm_name(a[1]), o.n, w.near_text(where(w, realm))]
+
+
+## A column that your ruler sent you after: you may fight it whether or not there's a war.
+static func is_column(p: Dictionary) -> bool:
+	return p.get("task", "") != "" and p.realm != ""
 
 
 ## Where to look for it on the map, or Vector2.INF.
@@ -169,9 +174,12 @@ static func where(w: World, realm: String) -> Vector2:
 	if t.what[0] in ["go", "fight"]:
 		return World.data.cities[t.what[1]].at if World.data.cities.has(t.what[1]) else World.data.villages[t.what[1]].at
 	if t.what[0] == "beat" and not road(w, realm).on.ready:
+		var best := Vector2.INF
 		for p in w.s.parties:
-			if p.get("task", "") == realm and p.men > 0:
-				return p.pos
+			if p.get("task", "") == realm and p.men > 0 and (not best.is_finite() or p.pos.distance_to(w.s.pos) < best.distance_to(w.s.pos)):
+				best = p.pos
+		if best.is_finite():
+			return best
 	return home
 
 

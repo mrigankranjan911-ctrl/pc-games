@@ -19,7 +19,7 @@ const MANES := {
 ## How the hair's worn, and the pieces of it. A veil goes over a knot; a turban covers all but what hangs at the neck.
 const LOCKS := {
 	m = [["Combed back", ["ManeSlick"]], ["Cropped", ["ManeCrop"]], ["To the shoulders", ["ManeSleek"]], ["Topknot", ["ManeTop"]], ["Curls", ["HairCurl"]], ["Shaved, one lock", ["HairLock"]], ["Shaved", []], ["Tousled", ["ManeTousled"]], ["Side locks", ["ManeShort", "NapeZulf"]], ["Tied back", ["ManePony"]], ["Half tied up", ["ManeSleek", "HairBun"]], ["Down the back", ["ManeLong"]], ["Matted locks", ["HairMat"]], ["Short, parted", ["ManeShort"]], ["Brushed back", ["ManeSide"]], ["Swept aside", ["ManeSwept"]], ["To the jaw", ["ManeInvert"]], ["Straight fringe", ["ManeFringe"]], ["Brushed back, side locks", ["ManeSlick", "NapeZulf"]], ["Knot at the nape", ["ManeKnot"]], ["One plait", ["ManeDrawn", "ManePlait"]]],
-	f = [["In a knot", ["ManeKnot"]], ["In a plait", ["ManeDrawn", "ManePlait"]], ["Loose", ["ManeLong"]], ["Knot and jasmine", ["ManeKnot", "Gajra"]], ["Two plaits", ["ManeDrawn", "ManePlaits"]], ["Cut to the jaw", ["ManeBlunt"]], ["Coiled plait", ["ManeCoil"]], ["Plaited from the crown", ["ManeFrench"]], ["High tail", ["ManePony"]], ["Long and thick", ["ManeSleek"]], ["Half tied up", ["ManeLong", "HairBun"]], ["Plait and jasmine", ["ManeDrawn", "ManePlait", "GajraLow"]], ["Turned under", ["ManeCurl"]], ["Tight curls", ["HairCurl"]], ["Plait and gold", ["ManeDrawn", "ManePlait", "GajraGold"]], ["Loose, with flowers", ["ManeLong", "GajraBand"]], ["Half tied, with flowers", ["ManeLong", "HairBun", "GajraBand"]], ["Plait and fringe", ["ManeBraid"]], ["Two plaits and fringe", ["ManeTwin"]], ["Short behind", ["ManeInvert"]], ["Straight fringe", ["ManeFringe"]]] }
+	f = [["In a knot", ["ManeKnot"]], ["In a plait", ["ManeDrawn", "ManePlait"]], ["Loose", ["ManeLong"]], ["Knot and jasmine", ["ManeKnot", "Gajra"]], ["Two plaits", ["ManeDrawn", "ManePlaits"]], ["Cut to the jaw", ["ManeBlunt"]], ["Coiled plait", ["ManeCoil"]], ["Plaited from the crown", ["ManeFrench"]], ["High tail", ["ManePony"]], ["Long and thick", ["ManeSleek"]], ["Half tied up", ["ManeLong", "HairBun"]], ["Plait and jasmine", ["ManeDrawn", "ManePlait", "GajraLow"]], ["Turned under", ["ManeCurl"]], ["Tight curls", ["HairCurl"]], ["Plait and gold", ["ManeDrawn", "ManePlait", "GajraGold"]], ["Loose, with flowers", ["ManeLong", "GajraBand"]], ["Half tied, with flowers", ["ManeLong", "HairBun", "GajraBand"]], ["Plait and fringe", ["ManeBraid"]], ["Two plaits and fringe", ["ManeTwin"]], ["Short behind", ["ManeInvert"]], ["Straight fringe", ["ManeFringe"]], ["Parted waves, a knot", ["ManeKnot", "HairPart", "HairWisp"]], ["Parted waves, a plait", ["ManeDrawn", "ManePlait", "HairPart", "HairWisp"]], ["Loose curls by the face", ["ManeKnot", "HairWisp"]], ["Parted waves and jasmine", ["ManeKnot", "HairPart", "HairWisp", "Gajra"]], ["Loose waves", ["ManeLong"]], ["Parted waves, plait and gold", ["ManeDrawn", "ManePlait", "HairPart", "GajraGold"]]] }
 const MARKS := [["scar", "Scar"], ["tilak", "Tilak"], ["bindi", "Bindi"], ["kajal", "Kajal"], ["mole", "Mole"], ["tikka", "Brow jewel"]]
 const SHAPES := [
 	["Face", [["long", "Round to long"], ["full", "Thin to full"], ["jaw", "Jaw"], ["bones", "Cheekbones"], ["hollow", "Hollow cheeks"], ["chin", "Chin"], ["chinlong", "Chin length"], ["ears", "Ears"]]],
@@ -36,17 +36,34 @@ static var mats := {}
 static var shaders := {}
 
 
-static func roll(sex: String, samaj: String, rng: RandomNumberGenerator) -> Dictionary:
-	var f: Array = FROM.get(samaj, [.1, .05, .2, 2, 5])
+## What makes somebody easy to know again: four features that stand out, and the rest close to everybody's.
+static func features(sex: String, rng: RandomNumberGenerator) -> Dictionary:
 	var shape := {}
+	var names := []
 	for g in SHAPES:
 		for s in g[1]:
-			shape[s[0]] = snappedf(clampf(rng.randfn() * 0.27, -0.9, 0.9), 0.05)
+			shape[s[0]] = snappedf(clampf(rng.randfn() * 0.22, -0.5, 0.5), 0.05)
+			if g[0] != "Where from":
+				names.append(s[0])
+	for i in 5:
+		var k: String = names.pop_at(rng.randi() % names.size())
+		var v := rng.randf_range(0.55, 1.0) * (1 if rng.randf() < 0.5 else -1)
+		if sex == "f":
+			v *= 0.75
+		if sex == "f" and v > 0 and k in ["jaw", "brow", "chin", "hump", "noselong"] or k in ["ears", "eyes", "apart"] or k == "full" and v > 0:
+			v *= 0.5
+		shape[k] = snappedf(v, 0.05)
+	return shape
+
+
+static func roll(sex: String, samaj: String, rng: RandomNumberGenerator) -> Dictionary:
+	var f: Array = FROM.get(samaj, [.1, .05, .2, 2, 5])
+	var shape := features(sex, rng)
 	shape.north = snappedf(clampf(f[0] + rng.randfn() * 0.12, 0, 1), 0.05)
 	shape.east = snappedf(clampf(f[1] + rng.randfn() * 0.08, 0, 1), 0.05)
 	shape.south = snappedf(clampf(f[2] + rng.randfn() * 0.12, 0, 1), 0.05)
-	shape.age = snappedf(rng.randf() * 0.15, 0.05)
-	return {sex = sex, tone = rng.randi_range(f[3], f[4]), hair = 0 if samaj != "firangis" else rng.randi_range(1, 3), eye = rng.randi_range(0, 1) if rng.randf() < 0.85 else 2, beard = 0 if sex == "f" else rng.randi_range(1, 7), locks = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12][rng.randi() % 13] if sex == "f" and rng.randf() < 0.6 else rng.randi_range(13, 20) if sex == "f" else [0, 1, 2, 3, 4, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20][rng.randi() % 18], mark = ["kajal"] if sex == "f" else [], shape = shape}
+	shape.age = snappedf(pow(rng.randf(), 3.0) * 0.5, 0.05)
+	return {sex = sex, tone = rng.randi_range(f[3], f[4]), hair = 0 if samaj != "firangis" else rng.randi_range(1, 3), eye = rng.randi_range(0, 1) if rng.randf() < 0.85 else 2, beard = 0 if sex == "f" else rng.randi_range(1, 7), locks = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12][rng.randi() % 13] if sex == "f" and rng.randf() < 0.6 else rng.randi_range(13, 26) if sex == "f" else [0, 1, 2, 3, 4, 7, 8, 9, 10, 11, 13, 14, 16, 17, 18, 19, 20][rng.randi() % 17], mark = ["kajal"] if sex == "f" else [], shape = shape}
 
 
 static func hands(own: Dictionary) -> Color:
@@ -81,8 +98,8 @@ static func dress(parts: Dictionary, own: Dictionary, hat := "") -> void:
 			worn = worn + ["Nape"]
 	elif hat in HELMETS:      # pinned flat: a knot would stand out through the mail
 		worn = []
-	elif hat != "" and (hat == "veil" or not how in [0, 1, 3, 4, 11, 14]):
-		worn = ["ManeKnot"]
+	elif hat != "" and (hat == "veil" or not how in [0, 1, 3, 4, 11, 14, 21, 22, 23, 24, 26]):
+		worn = ["ManeKnot"] + (["HairPart", "HairWisp"] if how >= 21 else [])
 	for id: String in parts:
 		if id.begins_with("Hair") or id.begins_with("Nape") or id.begins_with("Gajra") or id.begins_with("Mane"):
 			parts[id].visible = id in worn
@@ -100,7 +117,9 @@ static func material(id: String, own: Dictionary, b: Array, lady: bool, hat: Str
 		first = "ManeKnot"
 	var back := first in ["ManeKnot", "ManeDrawn", "ManePony", "ManeTop"]
 	var scalp := 0.30 if not lady and how in [5, 6] else 1.0 if back or first in ["HairCurl", "HairMat"] or (hat != "" and not lady) else 0.0
-	var key := "%s%s%s%s%s%s%s%.2f%.1f%s" % [id, own.sex, tone.to_html(false), own.hair, own.eye, own.get("beard", 0), own.get("mark", []), age, scalp, back]
+	var wavy := lady and how == 25 and id == "ManeLong"
+	var tucked := lady and hat != "" and id in ["HairPart", "HairWisp"]      # pressed flat under a veil
+	var key := "%s%s%s%s%s%s%s%s%.2f%.1f%s" % ["~" if wavy or tucked else "", id, own.sex, tone.to_html(false), own.hair, own.eye, own.get("beard", 0), own.get("mark", []), age, scalp, back]
 	if mats.has(key):
 		return mats[key]
 	if mats.size() > 400:
@@ -143,9 +162,12 @@ static func material(id: String, own: Dictionary, b: Array, lady: bool, hat: Str
 		tex.call("t_mane", "mane_%s.webp" % MANES[own.sex][id])
 		tex.call("t_fine", "mane_toigo_blunt_bob.webp")
 		m.set_shader_parameter("puff", 0.0)
+		m.set_shader_parameter("wave", 1.0 if wavy else 0.0)
 		m.set_shader_parameter("deep", 0.75)
 		m.set_shader_parameter("fine", {ManeLong = Vector3(3, 0.95, 1.0), ManeTousled = Vector3(3, 1, 0.9), ManeSwept = Vector3(3, 1, 0.3), ManePony = Vector3(4, 1, 0.25)}.get(id, Vector3(1, 1, 0)))
 	if strands:
+		m.set_shader_parameter("tuck", (2.0 if id == "HairWisp" else 1.0) if tucked else 0.0)
+		m.set_shader_parameter("bright", 0.74 if id in ["HairPart", "HairWisp"] else 1.0)
 		tex.call("t_strand", "strand_short.png" if id.begins_with("Beard") else "strand_long.png")
 	return m
 
@@ -200,7 +222,7 @@ void fragment() {
 	rel = mix(rel, pow(rel, vec3(1.25)), deep);
 	rel = mix(rel, rel * mix(vec3(1.0), vec3(1.12, 0.86, 0.84), l.b), mix(0.45, 0.60, lady));      // colour in the cheeks, the nose and the ears
 	vec3 c = rel * tone * 0.72 * mix(vec3(1.0), vec3(0.78, 0.72, 0.68), smoothstep(0.24, 0.42, tone.g));      // fair skin in full sun isn't chalk
-	vec3 lip = mix(vec3(0.95, 0.72, 0.70), vec3(0.86, 0.50, 0.50), lady) * mix(tone, vec3(0.45, 0.24, 0.16), mix(0.30, 0.55, lady)) * clamp(dot(rel, vec3(0.45)), 0.35, mix(1.3, 0.95, lady));
+	vec3 lip = mix(vec3(0.95, 0.72, 0.70), vec3(0.86, 0.50, 0.50), lady) * mix(tone, vec3(0.45, 0.24, 0.16), mix(0.30, mix(0.18, 0.55, smoothstep(0.05, 0.22, tone.g)), lady)) * clamp(dot(rel, vec3(0.45)), 0.35, mix(1.3, 0.95, lady));
 	c = mix(c, lip, m.b * mix(0.55, 0.80, lady));
 	float ao = COLOR.r;
 	// a soft shadow where hair lies on the skin
@@ -275,19 +297,25 @@ void fragment() { ALBEDO = vec3(0.012, 0.009, 0.008); ALPHA = texture(t_lash, UV
 	Hair = "
 render_mode cull_disabled, alpha_to_coverage;
 uniform sampler2D t_strand : filter_linear_mipmap_anisotropic;
+uniform float bright = 1.0;
+uniform float tuck;
 uniform vec3 hair_c;
 %s
 varying vec3 way;
 varying float root;
+void vertex() {
+	VERTEX.x *= 1.0 - 0.12 * step(1.5, tuck);      // the curls by the face, pulled in
+	VERTEX -= NORMAL * step(0.5, tuck) * step(tuck, 1.5) * mix(0.003, 0.016, smoothstep(0.08, 0.45, COLOR.b));      // COLOR.b runs along the lock
+}
 void fragment() {
 	vec4 t = texture(t_strand, UV);
 	// strands thinner than a pixel mustn't vanish, so far away they count for more
 	vec2 px = fwidth(UV) * vec2(textureSize(t_strand, 0));
 	float far = max(0.0, 0.5 * log2(max(dot(px, px), 0.0001)));
 	float s = t.r * 0.75 + COLOR.g * 0.25;
-	vec3 c = hair_c * (0.25 + 1.7 * s * s) * mix(0.35, 1.0, COLOR.r) + vec3(0.026, 0.019, 0.014) * s * s * (0.4 + 0.6 * COLOR.b);
+	vec3 c = hair_c * (0.25 + 1.7 * s * s) * bright * mix(0.35, 1.0, COLOR.r) + vec3(0.019, 0.016, 0.014) * s * s * (0.4 + 0.6 * COLOR.b);
 	ALBEDO = lit(pow(c, vec3(0.4545)));
-	ALPHA = clamp(t.a * (1.0 + far * 0.45), 0.0, 1.0);
+	ALPHA = clamp(max(t.a * (1.0 + far * 0.45), 1.0 - COLOR.a), 0.0, 1.0);
 	ALPHA_SCISSOR_THRESHOLD = 0.42;
 	ALPHA_ANTIALIASING_EDGE = 0.30;
 	ALPHA_TEXTURE_COORDINATE = UV * vec2(textureSize(t_strand, 0));
@@ -314,15 +342,28 @@ uniform sampler2D t_fine : filter_linear_mipmap_anisotropic, hint_default_white;
 uniform vec3 fine;
 uniform float deep = 0.75;
 uniform float puff;
+uniform float wave;
 uniform vec3 hair_c;
 %s
+varying float ripple;
+void vertex() {
+	// loose hair in waves, hardly any at the parting and more towards the ends
+	float down = smoothstep(1.76, 1.52, VERTEX.y) * wave;
+	float turn = VERTEX.y * 88.0 + VERTEX.x * 16.0 + VERTEX.z * 22.0;
+	ripple = sin(turn) * down;
+	VERTEX += (NORMAL * 0.0065 * sin(turn) + vec3(0.0055 * cos(turn), 0.0, 0.0055 * sin(turn * 0.9))) * down;
+	NORMAL = normalize(NORMAL + vec3(0.0, -0.55 * cos(turn) * down, 0.0));
+}
 void fragment() {
 	vec4 t = texture(t_mane, UV);
 	vec2 px = fwidth(UV) * vec2(textureSize(t_mane, 0));
 	float far = max(0.0, 0.5 * log2(max(dot(px, px), 0.0001)));
 	float s = mix(t.r, texture(t_fine, vec2(UV.x * fine.x, 0.30 + 0.45 * fract(UV.y * fine.y))).r, fine.z);
-	s = mix(0.45, s, deep);
+	s = mix(0.45, s, deep) * (1.0 + 0.30 * ripple);
 	vec3 c = hair_c * (0.25 + 1.45 * s * s + 0.30 * s) + vec3(0.022, 0.018, 0.015) * s * s;
+	// the sky shines on the crown of the head, in the shade too
+	vec3 above = normalize((VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz + VIEW * 0.9);
+	c += (hair_c * 0.9 + vec3(0.020, 0.021, 0.024)) * pow(max(dot(FRONT_FACING ? NORMAL : -NORMAL, above), 0.0), 9.0) * s * s * 1.6;
 	ALBEDO = lit(pow(c, vec3(0.4545)));
 	ALPHA = clamp(t.a * (1.0 + far * 0.35), 0.0, 1.0);
 	ALPHA_SCISSOR_THRESHOLD = 0.40;

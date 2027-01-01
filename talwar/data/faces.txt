@@ -2,220 +2,220 @@
 # painting|skin 0-7|hair|eyes|beard|how the hair's worn|body|hat (:its own colour)|cloth|second cloth|marks|face
 # The numbers are the lists in own.gd. Hair: 0 black, 1 dark brown, 2 brown, 3 henna, 4 grey, 5 blond, 6 auburn, 7 white.
 @companions
-moti|5|0|0|2|4|dhoti|plain:e4d8c0|cbb894|8a3a2a||
-manucci|0|0|1|2|4|jama|-|5a4632|c9b48a||north 1
-bernier|0|2|2|0|2|jama|-|4a3a2c|d8ccb0||north 1,long .3
-english|0|6|4|0|1|kurta|-|7a6446|3a3430||north 1,full .2
-barha|3|4|1|6|0|mail|rajput:8a3a2a|6a4a34|8a3a2a|scar|north .6,age .5
-guard|2|0|0|6|0|padded|rajput:9a4a38|7a2c2a|c8b48a||north .5,jaw .3
-haidar|2|4|1|5|0|jama|plain:e6dcc8|8a7a5c|5a3a2a||north .6,age .6
-bhairav|3|7|0|3|0|jama|rajput:a83a22|d8c8a4|a83a22|tilak|north .3,age .8
-qaravul|2|4|1|6|0|padded|furcap:5a3a26|5a4630|7a3020||east .5,north .4,age .5
-e_uzbek|2|4|0|4|0|jama|furcap:7a2e26|6a3a2c|b08a4a||east .8,age .4
-e_ottoman|1|7|2|7|0|jama|grand:ece4d2|7a2a2a|c9a04a||north .9,age .7
-e_persia|0|0|1|6|0|jama|mughal:8a2a24|3c5a4a|8a2a24||north .9
-e_china|1|0|0|4|3|jama|court|2a4a62|8a2a24||east 1,long .3,age .3
-e_ava|3|0|0|0|3|jama|plain:e8dfc8|b0703a|e0c890||east .8
-e_siam|3|0|0|0|1|jama|spire|c8b070|8a2a24||east .8
-e_aceh|4|0|0|4|1|jama|deccan:4a3a1c|3a2a20|b0893a||east .5
-rival|2|0|1|0|4|jama|-|7a2430|d9b060||north .5
-farid|2|7|1|7|0|kurta|plain:e0d4b8|7a7050|5a4a34||north .5,age .8
-hakimbeg|1|0|1|4|0|jama|mughal:e2d6bc|4a5a4a|b0893a||north .7,hollow .3
-harinath|3|7|0|0|6|dhoti|-|dccfae|b0703a|tilak|age .9
-ilyas|3|0|0|5|0|kurta|plain:d8ccb0|6a5a44|7a3a2a||north .3
-itibar|3|4|1|0|1|jama|plain:3a3034|4a3a4a|c0a060||full .3,age .5
-kishandas|2|4|1|2|0|jama|deccan:e4dac0|cfc0a0|7a3a2a|tilak|age .4,full .2
-lalkhan|3|4|0|6|0|padded|rajput:9a2a24|6a4030|9a2a24||north .5,age .5
-mubarak|4|0|0|0|1|jama|cap:d8c8a0|b09a6a|6a2a3a||full .9
-bakhtawar|2|0|1|0|0|jama|plain:c88a8a|b06a7a|e0c890||full .4
-clerk|3|0|1|2|0|jama|plain:dfd4ba|cfc4a6|5a4a6a||
-saint|3|7|0|7|12|dhoti|-|b8602a|b8602a||age .9,hollow .4
-sukhlal|2|0|1|2|0|jama|deccan:ece2cc|e0d4b6|a04030|tilak|full .8
-taqarrub|1|7|1|7|0|jama|mughal:dccfae|4a5a54|b0893a||north .7,age .7
-yasaman|1|0|3|0|9|ghagra|veil:e0d6bc|3a6a4c|3a6a4c|kajal|north .8
-meghna|3|0|0|0|8|sari|veil:c07a84|c07a84|7a2a3a|kajal,bindi|
-juliana|2|0|1|0|9|ghagra|veil:1c181a|241e20|2c2426||north .7
-ganga|3|0|1|0|8|ghagra|veil:b03026|c9962e|a82a24|kajal,bindi,tikka|north .2
-jamuna|4|0|0|0|3|sari|-|3e6a44|7a2430|kajal,bindi|south .2
-ayla|1|1|1|0|4|jama|furcap:8a2420|8a2a28|c9a04a|kajal|east .7,north .4
-leyla|0|1|2|0|4|jama|furcap:5a2230|6a2230|c9b080|plain|north .7,east .3
-gupse|0|6|3|0|9|jama|-|8e2a22|d8c090|plain|north 1
-gulnaz|2|0|2|0|9|ghagra|veil:9a2a26|7a2428|3a5a5a|kajal,tikka|north .8
-zheng_lan|1|0|0|0|6|jama|-|2c4a72|c8b47a|plain|east 1
-tewabech|6|0|0|0|4|sari|-|dccfae|a03a2a|kajal|south .1,slant .2
-cornelia|0|5|4|0|0|ghagra|bonnet|242024|2c272a|plain|north 1
-khurshid|0|0|2|0|9|ghagra|veil:3c6a52|4a7a5e|c9b080|kajal|north 1
-samudra|5|0|0|0|0|sari|-|c8702c|7a2a2a|kajal,bindi|south .4
-ponni|6|0|0|0|8|sari|-|3a6444|8a2a2a|kajal,bindi|south .5
-tulsi|5|0|0|0|2|sari|-|34547a|2c4262|kajal,bindi|south .3
-bijli|4|0|1|0|9|ghagra|veil:a02c26|8a2a2e|2c4a5a|kajal,tikka|north .2
-revati|5|0|0|0|14|sari|-|b8862e|6a2a2a|kajal,bindi|south .4
-ketaki|3|0|1|0|11|sari|-|cfa23a|7a2c3a|kajal,bindi|
-rampyari|4|0|0|0|1|ghagra|veil:c8702c|a04a2a|c8702c|kajal,bindi|age .2
+moti|5|0|0|2|4|dhoti|plain:e4d8c0|cbb894|8a3a2a||long .4,nosewide .5,lips .5,bones .5,full -.3
+manucci|0|0|1|2|4|jama|-|5a4632|c9b48a||north 1,long .5,noselong .6,hump .4,hollow .3,smile .5,full -.3
+bernier|0|2|2|0|2|jama|-|4a3a2c|d8ccb0||north 1,long .3,noselong .4,jaw -.3,full -.3,brow -.3,chinlong .4
+english|0|6|4|0|1|kurta|-|7a6446|3a3430||north 1,full .2,jaw .4,nosewide .4,brow .4,smile -.5,long -.3
+barha|3|4|1|6|0|mail|rajput:8a3a2a|6a4a34|8a3a2a|scar|north .6,age .5,jaw .6,full .3,brow .5,nosewide .4
+guard|2|0|0|6|0|padded|rajput:9a4a38|7a2c2a|c8b48a||north .5,jaw .3,mouth .5,nosewide .4,full .2,brow .3
+haidar|2|4|1|5|0|jama|plain:e6dcc8|8a7a5c|5a3a2a||north .6,age .6,jaw .6,brow .6,noselong .4,long .3
+bhairav|3|7|0|3|0|jama|rajput:a83a22|d8c8a4|a83a22|tilak|north .3,age .8,full .5,nosewide .5,jaw .5,noselong .5,smile -.4
+qaravul|2|4|1|6|0|padded|furcap:5a3a26|5a4630|7a3020||east .5,north .4,age .5,hollow .5,bones .5,brow .5,noselong .4,long .3
+e_uzbek|2|4|0|4|0|jama|furcap:7a2e26|6a3a2c|b08a4a||east .8,age .4,bones .7,long .2,noselong -.2,nosewide .3,hollow .3
+e_ottoman|1|7|2|7|0|jama|grand:ece4d2|7a2a2a|c9a04a||north .9,age .7,brow .5,noselong .5,jaw .4,long .3
+e_persia|0|0|1|6|0|jama|mughal:8a2a24|3c5a4a|8a2a24||north .9,noselong .5,brow .4,long .2,lips .2
+e_china|1|0|0|4|3|jama|court|2a4a62|8a2a24||east 1,long .3,age .3,bones .3,full -.3,noselong .1
+e_ava|3|0|0|0|3|jama|plain:e8dfc8|b0703a|e0c890||east .8,bones .4,jaw .3,lips .4,nosewide .3
+e_siam|3|0|0|0|1|jama|spire|c8b070|8a2a24||east .8,long .3,bones .4,lips .3,full -.1
+e_aceh|4|0|0|4|1|jama|deccan:4a3a1c|3a2a20|b0893a||east .5,jaw .4,nosewide .4,lips .4,full .2
+rival|2|0|1|0|4|jama|-|7a2430|d9b060||north .5,jaw .4,lips .5,brow .3,noselong .3,mouth .2,full -.3
+farid|2|7|1|7|0|kurta|plain:e0d4b8|7a7050|5a4a34||north .5,age .8,long .5,noselong .6,hump .4,hollow .5
+hakimbeg|1|0|1|4|0|jama|mughal:e2d6bc|4a5a4a|b0893a||north .7,hollow .3,long .7,noselong .6,hump .4,smile .6,chinlong .5
+harinath|3|7|0|0|6|dhoti|-|dccfae|b0703a|tilak|age .9,full .7,long -.5,nosewide .4,smile .5,mouth .3
+ilyas|3|0|0|5|0|kurta|plain:d8ccb0|6a5a44|7a3a2a||north .3,long .5,noselong .4,brow -.2,smile -.2,full -.2
+itibar|3|4|1|0|1|jama|plain:3a3034|4a3a4a|c0a060||full .3,age .5,long .2,lids .6,lips .3,smile -.3
+kishandas|2|4|1|2|0|jama|deccan:e4dac0|cfc0a0|7a3a2a|tilak|age .4,full .2,long .3,noselong .5,brow -.2
+lalkhan|3|4|0|6|0|padded|rajput:9a2a24|6a4030|9a2a24||north .5,age .5,full .4,nosewide .5,lids .5,lips .3
+mubarak|4|0|0|0|1|jama|cap:d8c8a0|b09a6a|6a2a3a||full .9,long -.6,nosewide .4,smile .6,mouth .4,jaw .4
+bakhtawar|2|0|1|0|0|jama|plain:c88a8a|b06a7a|e0c890||full .4,long .4,noselong .5,lips .2,smile .4
+clerk|3|0|1|2|0|jama|plain:dfd4ba|cfc4a6|5a4a6a||long .6,full -.5,eyes .6,noselong .4,jaw -.5,smile -.4
+saint|3|7|0|7|12|dhoti|-|b8602a|b8602a||age .9,hollow .4,noselong .5,bones .4,smile .7,mouth .5
+sukhlal|2|0|1|2|0|jama|deccan:ece2cc|e0d4b6|a04030|tilak|full .8,long -.3,nosewide .3,jaw .3
+taqarrub|1|7|1|7|0|jama|mughal:dccfae|4a5a54|b0893a||north .7,age .7,noselong .6,brow .4,long .4,hollow .3
+yasaman|1|0|3|0|21|ghagra|veil:e0d6bc|3a6a4c|3a6a4c|kajal|north .8,long .3,noselong .3,brow .3,jaw .3,lips .2
+meghna|3|0|0|0|21|sari|veil:c07a84|c07a84|7a2a3a|kajal,bindi|long -.2,eyes .6,lips .5,full .2,noselong -.1
+juliana|2|0|1|0|21|ghagra|veil:1c181a|241e20|2c2426||north .7,long .2,noselong .3,lips .2,brow .1,bones .3
+ganga|3|0|1|0|21|ghagra|veil:b03026|c9962e|a82a24|kajal,bindi,tikka|north .2,jaw .4,brow .4,noselong .4,smile .7,mouth .6
+jamuna|4|0|0|0|21|sari|-|3e6a44|7a2430|kajal,bindi|south .2,long .5,noselong .4,lips .4,hollow .2,slant .3
+ayla|1|1|1|0|4|jama|furcap:8a2420|8a2a28|c9a04a|kajal|east .7,north .4,bones .6,slant .6,lids .4,lips .2,long .1
+leyla|0|1|2|0|4|jama|furcap:5a2230|6a2230|c9b080|plain|north .7,east .3,bones .5,slant .5,noselong -.1,jaw .2,long .2
+gupse|0|6|3|0|25|jama|-|8e2a22|d8c090|plain|north 1,jaw .4,long .3,noselong -.1,lips .2,brow -.2
+gulnaz|2|0|2|0|22|ghagra|veil:9a2a26|7a2428|3a5a5a|kajal,tikka|north .8,noselong .5,hump .3,bones .4,long .3,full -.2,brow .2
+zheng_lan|1|0|0|0|21|jama|-|2c4a72|c8b47a|plain|east 1,long .5,bones .1,noselong -.3,full -.3,lips -.1,jaw -.3
+tewabech|6|0|0|0|1|sari|-|dccfae|a03a2a|kajal|south .1,slant .2,long .4,eyes .5,lips .5,bones .4,jaw -.3,noselong -.1
+cornelia|0|5|4|0|21|ghagra|bonnet|242024|2c272a|plain|north 1,long -.1,full .3,noselong .1,lips -.1,brow -.3,jaw .1
+khurshid|0|0|2|0|21|ghagra|veil:3c6a52|4a7a5e|c9b080|kajal|north 1,long .4,noselong .2,lips .3,brow .2,jaw -.1
+samudra|5|0|0|0|21|sari|-|c8702c|7a2a2a|kajal,bindi|south .4,jaw .3,nosewide .3,lips .5,full .1,long -.1
+ponni|6|0|0|0|25|sari|-|3a6444|8a2a2a|kajal,bindi|south .5,smile .9,mouth .7,nosewide .4,bones .5,lips .4
+tulsi|5|0|0|0|25|sari|-|34547a|2c4262|kajal,bindi|south .3,long .6,noselong .4,nosewide .2,lips .5,full -.4,eyes .3
+bijli|4|0|1|0|21|ghagra|veil:a02c26|8a2a2e|2c4a5a|kajal,tikka|north .2,long .3,noselong .3,lips .4,bones .3,slant .2
+revati|5|0|0|0|26|sari|-|b8862e|6a2a2a|kajal,bindi|south .4,jaw .5,nosewide .6,lips .7,bones .4,brow .3,long -.1
+ketaki|3|0|1|0|25|sari|-|cfa23a|7a2c3a|kajal,bindi|smile .9,mouth .7,bones .4,nosewide .3,full .2
+rampyari|4|0|0|0|21|ghagra|veil:c8702c|a04a2a|c8702c|kajal,bindi|age .2,long .5,noselong .4,smile .8,mouth .5,full -.2
 @lords
-dara|1|1|1|5|0|jama|pearlturban:d8c49a|c0a884|7a2c32||north .6,long .2
-aurangzeb|1|0|0|5|0|jama|kalgi:ece2cc|e6dcc4|d8ccb0||north .6,long .4,hollow .3
-shuja|1|0|1|5|4|jama|kalgi:ddd0b0|2f5f48|b0893a||north .5,full .7
-murad|2|0|0|6|4|jama|-|7a2222|b08a3c|scar|north .5,full .6,jaw .5
-ramsingh|2|0|1|2|0|jama|rajput:d8c08a|c8692a|d8c08a||north .4
-jaswant|1|0|1|3|0|plate|kalgi:b8502a|8a2a2a|c9a04a||north .5,jaw .4
-jaisingh|2|4|1|3|0|jama|kalgi:c0662a|c98a4a|b8502a||north .5,age .6
-koksingh|5|0|0|3|0|dhoti|kalgi:ddcca4|cdb88e|3a4a34||south .3
-shivaji|2|0|1|4|0|jama|peshwai:ddd0b0|dccfae|7a2430||long .3,hump .5
-ghazi|1|0|1|5|0|jama|pearlturban:c8b48c|3c5a4a|a87a6a||north .6
-daulat|1|3|1|6|0|jama|pearlturban:6a2a34|24345a|c9a04a||north .5
-jagannath|2|0|1|0|3|jama|-|d8c49a|8a2a34|tilak|
-tirumala|4|7|0|3|0|dhoti|peshwai:a04a3a|e0d2ae|8a2a34|tilak|south .4,age .8,full .3
-vishwanath|3|4|0|0|5|dhoti|-|e6dcc6|c9a04a|tilak|south .2,age .6
-portuguese|0|1|1|5|2|jama|-|221e22|3a3032|scar|north 1,age .4
-agent|0|2|4|4|2|jama|-|2c2622|d8ccb0||north 1
-ahom|2|0|0|4|3|jama|-|c9a860|8a2a2e||east .9
-mirjumla|1|7|1|6|0|jama|kalgi:d8ccb0|3a5a52|b0893a||north .7,age .7
-shaista|1|7|1|6|0|plate|pearlturban:6a2430|5a2430|b0893a||north .6,age .6,smile .5
-jafar|1|0|1|5|0|jama|pearlturban:6a2430|7a4038|b0893a||north .5,full .6
-qilich|2|4|0|5|9|plate|pearlturban:ddd0b0|5a2a2a|b0893a|scar|east .6,north .4,age .5
-raghunath|3|4|1|3|0|jama|mughal:ddd0b0|ddd0b0|b0893a||age .5,hollow .5
-bahadur|2|0|1|3|0|kurta|afghan:8a4a34|6a4a34|a08a5a||north .6,jaw .4
-nizam|1|3|1|7|0|jama|plain:e6dcc4|5a3424|c8b890||north .6,age .5,full .3
-amin|2|7|1|5|0|jama|pearlturban:9a6a5c|3a3a2e|b0893a||north .6,age .7
-diler|2|0|0|6|0|jama|afghan:ddd0b0|4a3a2c|8a3a2e||north .9
-durgadas|2|1|1|3|0|jama|rajput:d8b8a0|e0d4b6|8a3a2e|tilak|north .4,age .3
-jhala|2|0|1|3|0|jama|rajput:c8642a|e0d4b6|c8642a|tilak|north .4
-afzal|3|0|0|6|0|jama|mughal:26242a|2a2c2c|a04a3a||north .5,full .8,jaw .4
-zamindar|2|7|1|2|0|jama|plain:e6dcc4|8a5a4a|c8b890||full .7,age .7,smile .5
-e_kandy|4|0|0|3|4|jama|deccan:8a3a2a|ddd0b0|8a2a2a||south .2
-ratnakar|3|4|0|2|2|dhoti|-|e0d2ae|8a2a34|tilak|age .3
-asad|1|0|1|5|0|jama|pearlturban:2a3a34|24483c|b0893a||north .6
-dalavay|3|0|0|3|0|jama|deccan:d8b8a0|dccfae|8a2a34|tilak|south .2
-setupati|4|0|0|3|3|dhoti|-|dccfae|8a2a34|tilak|south .4
-borphukan|3|0|0|4|0|padded|plain:e0d4c0|3a3434|a04a3a||east .9
-z_rohtaszam|2|4|1|3|0|jama|rajput:c8642a|e0d4b6|c8642a|tilak|north .3,age .4
-z_darbhanga|2|0|1|2|0|jama|plain:ddd0b0|d0c29c|b0893a||
-z_kharagpur|2|0|1|5|1|kurta|cap:6a3a3a|5a3438|6a4a44||north .6
-z_bhushana|4|0|1|3|0|kurta|plain:cdb88e|c0ac88|8a6a4a||
-z_sylhet|4|0|0|3|0|jama|kalgi:d8b080|ddd0b0|3a4a34||east .2
-chandarbhan|3|4|1|2|0|jama|plain:dcc0a4|ddd0b0|8a3a3e|tilak|age .5,hollow .5
-z_bishnupur|3|0|1|3|0|jama|deccan:d8b8a0|dccfae|8a2a34|tilak|
-kavindra|3|4|0|0|6|dhoti|-|e0d2ae|a0603a|tilak|age .7
-z_mayurbhanj|5|0|0|2|0|dhoti|plain:d8ccb0|d0c29c|8a6a4a||
-z_sinsini|3|1|1|5|0|kurta|plain:d0bc8e|6a5238|c0ac88||north .4
-z_bhadawar|2|0|1|3|0|jama|rajput:8a2a2a|d8ccb0|8a2a2a|scar|north .5
-z_mewat|2|0|1|6|4|kurta|plain:cdc0a8|8a7a68|5a4a40||north .5,smile .4
-z_katehr|3|0|1|3|0|jama|afghan:a04a3a|d0bc8e|8a3a2e||north .4
-steward|2|0|1|2|1|jama|-|d8ccb0|7a3038||hollow .5,long .3
-z_kahlur|2|0|1|2|0|jama|rajput:c8642a|c0662a|dccfae||north .4
-z_kartarpur|2|0|1|7|0|kurta|rajput:24283c|7a6a58|5a4a40||north .5
-z_sial|2|0|1|4|0|kurta|rajput:5a2430|6a4038|cdc0a8||north .5
-z_langah|2|0|1|6|0|jama|afghan:ddd0b0|4a3a2c|8a3a2e||north .6
-z_rajauri|3|0|1|5|0|jama|plain:2c3050|34385a|cdb88e||north .4
-z_kaul|2|4|1|2|4|kurta|rajput:9a3a2e|7a5a48|cdc0a8||north .6,age .4
-salih|0|7|1|7|0|jama|grand:ece4d2|3a2a24|d8ccb0||north .7,age .7,full .5
-z_hazara|2|1|1|5|0|kurta|afghan:cdb898|6a5240|4a3a2c||east .3,north .5
-z_kishangarh|2|0|1|2|0|jama|rajput:c8642a|c0662a|dccfae||north .4
-z_bundi|2|1|1|3|0|jama|rajput:d8b8a0|e0d4b6|8a3a2e|tilak|north .4,age .3
-z_bundela|3|0|0|6|0|jama|mughal:26242a|2a2c2c|a04a3a||north .3,full .8
-z_nagaur|2|0|1|5|0|kurta|afghan:ddd0b0|5a4636|8a3a2e||north .6
-z_sirohi|3|0|1|3|0|jama|rajput:c07a2a|c0662a|dccfae||north .3
-z_idar|3|0|1|3|0|jama|rajput:c8642a|c0662a|dccfae||north .3
-z_patan|3|0|1|5|0|kurta|rajput:a04a2e|cdb88e|6a3438||north .2
-banker|2|7|1|2|0|jama|deccan:ece4d2|ece2cc|d8ccb0|tilak|age .6,smile .5
-z_virji|4|7|0|3|0|dhoti|peshwai:a04a3a|e0d2ae|8a2a34|tilak|age .8
-z_baglan|3|0|1|3|0|kurta|plain:ddd0b0|cdc0a8|6a4a34||
-z_chandrapur|5|0|0|4|0|dhoti|plain:a05a4a|c0a088|8a4a3e||south .4
-z_more|2|0|1|3|0|kurta|plain:d0b8a0|cdc0a8|6a4a34||
-z_ghorpade|3|0|1|3|0|jama|plain:d0bc8e|cdb88e|8a3a2e||
-z_jadhav|4|0|0|3|0|jama|plain:d8c4a4|cdb88e|8a3a2e||
-siddi|7|0|0|4|0|jama|plain:e6dcc4|2a2426|d8ccb0||south .3,lips .6,nosewide .7
-z_keladi|6|0|0|3|4|kurta|-|a08a68|8a4a3e|tilak|south .5,full .5
-z_kolathiri|4|0|0|3|3|dhoti|-|e0d2ae|8a2a34|tilak|south .3
-z_gingee|6|0|0|4|0|kurta|plain:c0a47a|8a6a4a|cdb88e||south .5
-pandit|3|4|0|0|6|dhoti|-|e0d2ae|8a2a34|tilak|south .3,age .7,smile .5
-z_koch|3|0|0|4|0|padded|plain:e0d4c0|3a3434|a04a3a||east .9
-z_manipur|2|0|1|0|0|kurta|plain:8a7058|5a3e2c|8a6a4a||east .9
-chundawat|2|0|1|3|0|jama|rajput:a83030|e0d4b6|8a3a2e|tilak|north .4,jaw .4
-dungarpur|2|0|1|2|0|jama|rajput:d8c0a8|cfc09c|7a3038||north .3,long .3
-panarwa|6|0|0|2|4|kurta|plain:e6dcc4|cdc0a8|4a3a30||south .4,hollow .4
-jaisalmer|3|1|1|3|0|jama|kalgi:cfa02e|cdb898|8a5a4a||north .5
-pokaran|2|4|1|6|0|jama|rajput:8a2a2e|7a2a22|8a2a2e||north .5,age .6
-khandela|2|4|1|3|0|jama|kalgi:b8402a|a8481e|8a2a2a||north .4,full .8
-naruka|2|0|1|2|4|kurta|plain:ddd0b0|6a5a48|8a6a4a||north .4,long .3
-garha|5|0|0|3|3|dhoti|-|d0bc8e|a03a2e||south .4
-uikey|6|0|0|4|3|dhoti|-|cdc0a8|8a3a34||south .5
-kanhoji|3|7|1|3|0|jama|rajput:8a3a2a|ddd0b0|6a4a34|tilak|age .7
-moropant|2|0|1|2|0|jama|peshwai:8a2a30|ddd0b0|8a3a34||
-tanaji|4|0|1|3|4|jama|rajput:a83030|d8c8a4|8a2a34||jaw .5,smile .7
-bajiprabhu|3|0|1|3|0|jama|deccan:d8b8a0|cfc09c|5a2e2a|tilak|jaw .4
-yachama|4|0|0|3|0|jama|kalgi:d8b8a0|d8c49a|8a2a34|tilak|south .3
-shahraju|4|7|0|7|0|kurta|plain:d8ccb0|4a3c34|6a5a48||age .9,hollow .4
-coorg|3|0|0|3|0|jama|deccan:d8b8a0|26242a|a04a3a||south .2,full .4
-kuttiali|5|0|0|5|6|kurta|cap:ece4d2|2c2a2c|8a7a68||south .2
-mangat|4|4|0|3|3|dhoti|-|e6dcc6|c9a04a||south .3,age .5
-eralpad|3|0|0|3|3|dhoti|-|e6dcc6|c9a04a||south .2
-cochin|4|0|0|2|3|dhoti|-|e6dcc6|c9a04a|tilak|south .3,long .4
-admiral|0|1|1|4|2|jama|-|1e1c20|3a3430||north 1
-inquisitor|1|1|1|0|5|jama|-|221e1c|e0d8c4||north 1,hollow .5
-gauncar|4|0|0|2|1|jama|-|2c2420|d8c8a4||
-timmanna|4|0|0|3|0|jama|deccan:ece4d2|e6dcc4|c9a04a|tilak|south .3
-damarla|4|0|0|3|3|dhoti|-|e0d2ae|8a2a34|tilak|south .4,full .3
-captain|0|5|4|1|2|jama|-|8a6a42|d8ccb0||north 1
+dara|1|1|1|5|0|jama|pearlturban:d8c49a|c0a884|7a2c32||north .6,long .2,noselong .5,hollow .3,full -.2
+aurangzeb|1|0|0|5|0|jama|kalgi:ece2cc|e6dcc4|d8ccb0||north .6,long .4,hollow .3,noselong .7,hump .6,full -.4,brow .3
+shuja|1|0|1|5|4|jama|kalgi:ddd0b0|2f5f48|b0893a||north .5,full .7,nosewide .3,smile .4,long -.3,lips .3
+murad|2|0|0|6|4|jama|-|7a2222|b08a3c|scar|north .5,full .6,jaw .5,nosewide .5,smile .7,mouth .6
+ramsingh|2|0|1|2|0|jama|rajput:d8c08a|c8692a|d8c08a||north .4,long .4,full -.4,lips .3,noselong .3,jaw -.2
+jaswant|1|0|1|3|0|plate|kalgi:b8502a|8a2a2a|c9a04a||north .5,jaw .4,noselong .5,long .3,chin .3
+jaisingh|2|4|1|3|0|jama|kalgi:c0662a|c98a4a|b8502a||north .5,age .6,noselong .6,hump .3,jaw .4,hollow .2,long .3
+koksingh|5|0|0|3|0|dhoti|kalgi:ddcca4|cdb88e|3a4a34||south .3,nosewide .7,lips .5,jaw .5,long -.2,bones .3
+shivaji|2|0|1|4|0|jama|peshwai:ddd0b0|dccfae|7a2430||long .3,hump .5,noselong .8,hollow .4,smile .3,chinlong .3
+ghazi|1|0|1|5|0|jama|pearlturban:c8b48c|3c5a4a|a87a6a||north .6,long .5,noselong .4,full -.1,lips .2
+daulat|1|3|1|6|0|jama|pearlturban:6a2a34|24345a|c9a04a||north .5,noselong .5,long .3,full .2,smile .2
+jagannath|2|0|1|0|3|jama|-|d8c49a|8a2a34|tilak|long .6,noselong .5,full .1,lips .3,chin .3
+tirumala|4|7|0|3|0|dhoti|peshwai:a04a3a|e0d2ae|8a2a34|tilak|south .4,age .8,full .3,nosewide .6,bones .3,long -.1
+vishwanath|3|4|0|0|5|dhoti|-|e6dcc6|c9a04a|tilak|south .2,age .6,long .5,noselong .4,hollow .4,smile -.4,lids .3
+portuguese|0|1|1|5|2|jama|-|221e22|3a3032|scar|north 1,age .4,noselong .5,brow .6,hollow .4,jaw .5,smile -.4
+agent|0|2|4|4|2|jama|-|2c2622|d8ccb0||north 1,long .3,noselong .3,jaw .3,brow .2,smile -.2
+ahom|2|0|0|4|3|jama|-|c9a860|8a2a2e||east .9,bones .5,nosewide .3,smile .4,full .3,lips .3
+mirjumla|1|7|1|6|0|jama|kalgi:d8ccb0|3a5a52|b0893a||north .7,age .7,full .3,noselong .5,brow .5,nosewide .3
+shaista|1|7|1|6|0|plate|pearlturban:6a2430|5a2430|b0893a||north .6,age .6,smile .5,full .6,nosewide .4,long -.2,bones .4
+jafar|1|0|1|5|0|jama|pearlturban:6a2430|7a4038|b0893a||north .5,full .6,long .3,noselong .4,lips .3
+qilich|2|4|0|5|9|plate|pearlturban:ddd0b0|5a2a2a|b0893a|scar|east .6,north .4,age .5,bones .7,brow .5,nosewide .4,jaw .5,hollow .3
+raghunath|3|4|1|3|0|jama|mughal:ddd0b0|ddd0b0|b0893a||age .5,hollow .5,long .6,noselong .5,hump .4
+bahadur|2|0|1|3|0|kurta|afghan:8a4a34|6a4a34|a08a5a||north .6,jaw .4,noselong .5,brow .4,nosewide .3,mouth .3
+nizam|1|3|1|7|0|jama|plain:e6dcc4|5a3424|c8b890||north .6,age .5,full .3,hollow .4,noselong .6,brow .5,long .3
+amin|2|7|1|5|0|jama|pearlturban:9a6a5c|3a3a2e|b0893a||north .6,age .7,long .5,noselong .5,hollow .4
+diler|2|0|0|6|0|jama|afghan:ddd0b0|4a3a2c|8a3a2e||north .9,noselong .5,brow .5,jaw .3,long .2
+durgadas|2|1|1|3|0|jama|rajput:d8b8a0|e0d4b6|8a3a2e|tilak|north .4,age .3,long .4,noselong .4,hollow .4,bones .3
+jhala|2|0|1|3|0|jama|rajput:c8642a|e0d4b6|c8642a|tilak|north .4,jaw .6,noselong .5,brow .5,long .2
+afzal|3|0|0|6|0|jama|mughal:26242a|2a2c2c|a04a3a||north .5,full .8,jaw .4,brow .5,nosewide .4
+zamindar|2|7|1|2|0|jama|plain:e6dcc4|8a5a4a|c8b890||full .7,age .7,smile .5,long -.3,nosewide .6,lips .3,jaw .5
+e_kandy|4|0|0|3|4|jama|deccan:8a3a2a|ddd0b0|8a2a2a||south .2,long .4,jaw .3,nosewide .3,lips .4
+ratnakar|3|4|0|2|2|dhoti|-|e0d2ae|8a2a34|tilak|age .3,full .7,nosewide .4,long -.2,lips .2
+asad|1|0|1|5|0|jama|pearlturban:2a3a34|24483c|b0893a||north .6,long .5,noselong .5,brow .3,hollow .2
+dalavay|3|0|0|3|0|jama|deccan:d8b8a0|dccfae|8a2a34|tilak|south .2,jaw .6,full .4,nosewide .4,brow .4
+setupati|4|0|0|3|3|dhoti|-|dccfae|8a2a34|tilak|south .4,full .3,nosewide .5,lips .6,jaw .3
+borphukan|3|0|0|4|0|padded|plain:e0d4c0|3a3434|a04a3a||east .9,bones .6,nosewide .5,jaw .4,long -.1
+z_rohtaszam|2|4|1|3|0|jama|rajput:c8642a|e0d4b6|c8642a|tilak|north .3,age .4,jaw .6,noselong .5,brow .5,hollow .2,long .3
+z_darbhanga|2|0|1|2|0|jama|plain:ddd0b0|d0c29c|b0893a||long .4,full -.4,noselong .3,jaw -.3,lips .3
+z_kharagpur|2|0|1|5|1|kurta|cap:6a3a3a|5a3438|6a4a44||north .6,noselong .5,brow .4,jaw .4,hollow .2
+z_bhushana|4|0|1|3|0|kurta|plain:cdb88e|c0ac88|8a6a4a||full .5,nosewide .5,lips .5,lids .4
+z_sylhet|4|0|0|3|0|jama|kalgi:d8b080|ddd0b0|3a4a34||east .2,nosewide .7,lips .4,jaw .5,bones .3
+chandarbhan|3|4|1|2|0|jama|plain:dcc0a4|ddd0b0|8a3a3e|tilak|age .5,hollow .5,long .7,noselong .5,full -.3,smile -.2
+z_bishnupur|3|0|1|3|0|jama|deccan:d8b8a0|dccfae|8a2a34|tilak|jaw .6,full .4,nosewide .4,brow .4
+kavindra|3|4|0|0|6|dhoti|-|e0d2ae|a0603a|tilak|age .7,long .5,lids .5,noselong .3,hollow .2,smile -.3
+z_mayurbhanj|5|0|0|2|0|dhoti|plain:d8ccb0|d0c29c|8a6a4a||nosewide .5,lips .6,jaw .3,full -.2
+z_sinsini|3|1|1|5|0|kurta|plain:d0bc8e|6a5238|c0ac88||north .4,brow .5,nosewide .4,noselong .4,full .2
+z_bhadawar|2|0|1|3|0|jama|rajput:8a2a2a|d8ccb0|8a2a2a|scar|north .5,jaw .5,noselong .5,brow .4,long .2
+z_mewat|2|0|1|6|4|kurta|plain:cdc0a8|8a7a68|5a4a40||north .5,smile .4,noselong .4,brow .3,full .1
+z_katehr|3|0|1|3|0|jama|afghan:a04a3a|d0bc8e|8a3a2e||north .4,long .4,hollow .3,nosewide .3,noselong .3
+steward|2|0|1|2|1|jama|-|d8ccb0|7a3038||hollow .5,long .3,noselong .5,chinlong .3,full -.5,ears .4
+z_kahlur|2|0|1|2|0|jama|rajput:c8642a|c0662a|dccfae||north .4,long .3,jaw .3,noselong .4,full -.3
+z_kartarpur|2|0|1|7|0|kurta|rajput:24283c|7a6a58|5a4a40||north .5,noselong .5,eyes .4,brow .3
+z_sial|2|0|1|4|0|kurta|rajput:5a2430|6a4038|cdc0a8||north .5,eyes .5,noselong .4,lips .3,smile .1,full .1
+z_langah|2|0|1|6|0|jama|afghan:ddd0b0|4a3a2c|8a3a2e||north .6,brow .5,noselong .5,long .2
+z_rajauri|3|0|1|5|0|jama|plain:2c3050|34385a|cdb88e||north .4,jaw .4,noselong .3,full -.1
+z_kaul|2|4|1|2|4|kurta|rajput:9a3a2e|7a5a48|cdc0a8||north .6,age .4,jaw .5,noselong .5,brow .4,hollow .2
+salih|0|7|1|7|0|jama|grand:ece4d2|3a2a24|d8ccb0||north .7,age .7,full .5,nosewide .3,long .2,lids .3
+z_hazara|2|1|1|5|0|kurta|afghan:cdb898|6a5240|4a3a2c||east .3,north .5,long .4,bones .4,hollow .4,noselong .3
+z_kishangarh|2|0|1|2|0|jama|rajput:c8642a|c0662a|dccfae||north .4,jaw .5,noselong .3,full -.2,long .2
+z_bundi|2|1|1|3|0|jama|rajput:d8b8a0|e0d4b6|8a3a2e|tilak|north .4,age .3,long .4,noselong .4,hollow .4,bones .3
+z_bundela|3|0|0|6|0|jama|mughal:26242a|2a2c2c|a04a3a||north .3,full .8,jaw .7,brow .5,nosewide .4
+z_nagaur|2|0|1|5|0|kurta|afghan:ddd0b0|5a4636|8a3a2e||north .6,long .5,hollow .5,noselong .4,full -.3
+z_sirohi|3|0|1|3|0|jama|rajput:c07a2a|c0662a|dccfae||north .3,jaw .4,noselong .3,lips .3
+z_idar|3|0|1|3|0|jama|rajput:c8642a|c0662a|dccfae||north .3,long .3,noselong .3,jaw .3,full -.2
+z_patan|3|0|1|5|0|kurta|rajput:a04a2e|cdb88e|6a3438||north .2,noselong .6,jaw .4,long .3,brow .3
+banker|2|7|1|2|0|jama|deccan:ece4d2|ece2cc|d8ccb0|tilak|age .6,smile .5,long .4,hollow .4,noselong .4
+z_virji|4|7|0|3|0|dhoti|peshwai:a04a3a|e0d2ae|8a2a34|tilak|age .8,nosewide .6,full .4,bones .3
+z_baglan|3|0|1|3|0|kurta|plain:ddd0b0|cdc0a8|6a4a34||jaw .5,noselong .4,lips .3,brow .3
+z_chandrapur|5|0|0|4|0|dhoti|plain:a05a4a|c0a088|8a4a3e||south .4,nosewide .6,bones .6,lips .4,jaw .3
+z_more|2|0|1|3|0|kurta|plain:d0b8a0|cdc0a8|6a4a34||noselong .4,eyes .4,jaw .3,full .1,lips .3
+z_ghorpade|3|0|1|3|0|jama|plain:d0bc8e|cdb88e|8a3a2e||long .2,noselong .3,full -.1,jaw .1
+z_jadhav|4|0|0|3|0|jama|plain:d8c4a4|cdb88e|8a3a2e||long .3,nosewide .4,lips .4,full -.3,eyes .3
+siddi|7|0|0|4|0|jama|plain:e6dcc4|2a2426|d8ccb0||south .3,lips .6,nosewide .7,bones .5,long .2
+z_keladi|6|0|0|3|4|kurta|-|a08a68|8a4a3e|tilak|south .5,full .5,nosewide .6,lips .5,eyes .3
+z_kolathiri|4|0|0|3|3|dhoti|-|e0d2ae|8a2a34|tilak|south .3,full .3,nosewide .5,lips .6,jaw .4
+z_gingee|6|0|0|4|0|kurta|plain:c0a47a|8a6a4a|cdb88e||south .5,nosewide .6,lips .7,full .2,eyes .3
+pandit|3|4|0|0|6|dhoti|-|e0d2ae|8a2a34|tilak|south .3,age .7,smile .5,full .7,noselong .4,lips .3,chin .3
+z_koch|3|0|0|4|0|padded|plain:e0d4c0|3a3434|a04a3a||east .9,bones .6,nosewide .5,jaw .3
+z_manipur|2|0|1|0|0|kurta|plain:8a7058|5a3e2c|8a6a4a||east .9,jaw .3,lips .5,bones .3,noselong -.1
+chundawat|2|0|1|3|0|jama|rajput:a83030|e0d4b6|8a3a2e|tilak|north .4,jaw .4,noselong .6,brow .6,hump .3
+dungarpur|2|0|1|2|0|jama|rajput:d8c0a8|cfc09c|7a3038||north .3,long .3,noselong .4,lids .3,lips .3
+panarwa|6|0|0|2|4|kurta|plain:e6dcc4|cdc0a8|4a3a30||south .4,hollow .4,nosewide .6,bones .5,long .3
+jaisalmer|3|1|1|3|0|jama|kalgi:cfa02e|cdb898|8a5a4a||north .5,long .4,noselong .5,hollow .4,jaw .3
+pokaran|2|4|1|6|0|jama|rajput:8a2a2e|7a2a22|8a2a2e||north .5,age .6,jaw .4,brow .6,noselong .4,full .2
+khandela|2|4|1|3|0|jama|kalgi:b8402a|a8481e|8a2a2a||north .4,full .8,nosewide .3,jaw .5,smile .2
+naruka|2|0|1|2|4|kurta|plain:ddd0b0|6a5a48|8a6a4a||north .4,long .3,hollow .5,noselong .4,brow .3,full -.3
+garha|5|0|0|3|3|dhoti|-|d0bc8e|a03a2e||south .4,nosewide .6,full .4,jaw .5,mouth .4
+uikey|6|0|0|4|3|dhoti|-|cdc0a8|8a3a34||south .5,nosewide .7,lips .6,full .3,brow .3
+kanhoji|3|7|1|3|0|jama|rajput:8a3a2a|ddd0b0|6a4a34|tilak|age .7,full .3,nosewide .5,brow .3,jaw .4
+moropant|2|0|1|2|0|jama|peshwai:8a2a30|ddd0b0|8a3a34||long .3,noselong .3,full .1,jaw .1
+tanaji|4|0|1|3|4|jama|rajput:a83030|d8c8a4|8a2a34||jaw .5,smile .7,full .4,mouth .6,nosewide .5
+bajiprabhu|3|0|1|3|0|jama|deccan:d8b8a0|cfc09c|5a2e2a|tilak|jaw .4,long .2,noselong .3,brow .4
+yachama|4|0|0|3|0|jama|kalgi:d8b8a0|d8c49a|8a2a34|tilak|south .3,full .2,lips .5,eyes .4,noselong .3
+shahraju|4|7|0|7|0|kurta|plain:d8ccb0|4a3c34|6a5a48||age .9,hollow .4,long .5,noselong .4,lids .2
+coorg|3|0|0|3|0|jama|deccan:d8b8a0|26242a|a04a3a||south .2,full .4,jaw .5,nosewide .3,long -.1
+kuttiali|5|0|0|5|6|kurta|cap:ece4d2|2c2a2c|8a7a68||south .2,jaw .5,nosewide .6,lips .5,brow .5,full .2
+mangat|4|4|0|3|3|dhoti|-|e6dcc6|c9a04a||south .3,age .5,jaw .7,noselong .4,brow .4,hollow .1
+eralpad|3|0|0|3|3|dhoti|-|e6dcc6|c9a04a||south .2,jaw .4,lips .5,noselong .3,mouth .3
+cochin|4|0|0|2|3|dhoti|-|e6dcc6|c9a04a|tilak|south .3,long .4,hollow .6,smile -.5,nosewide .3,eyes .3
+admiral|0|1|1|4|2|jama|-|1e1c20|3a3430||north 1,long .6,noselong .6,hump .4,hollow .4
+inquisitor|1|1|1|0|5|jama|-|221e1c|e0d8c4||north 1,hollow .5,long .8,noselong .6,hump .5,lips -.5,full -.4
+gauncar|4|0|0|2|1|jama|-|2c2420|d8c8a4||full .2,noselong .4,long .2,nosewide .2
+timmanna|4|0|0|3|0|jama|deccan:ece4d2|e6dcc4|c9a04a|tilak|south .3,long .3,noselong .3,full .1,smile .2
+damarla|4|0|0|3|3|dhoti|-|e0d2ae|8a2a34|tilak|south .4,full .3,jaw .5,nosewide .4,lips .3
+captain|0|5|4|1|2|jama|-|8a6a42|d8ccb0||north 1,jaw .4,noselong .2,full -.1,brow -.1,long .2
 @kin
-chandravati|3|0|1|0|9|ghagra|veil:d08060|c0562a|c0562a|kajal,tikka|north .3
-padmini|2|0|1|0|8|ghagra|veil:c88a84|b06a64|b06a64|kajal,tikka|north .3
-hansa|2|0|1|0|9|ghagra|veil:c89a94|8a2430|8a2430|kajal,tikka|north .2
-rupmati|3|0|1|0|3|ghagra|-|2c6a6c|2c6a6c|kajal,tikka|smile .5
-kesar|4|0|1|0|8|ghagra|veil:a03026|9a2e26|7a2424|kajal,tikka|north .2
-charumati|2|0|1|0|9|ghagra|veil:dcb0b4|cfa0a8|cfa0a8|kajal,tikka|
-rukmini|3|0|1|0|3|sari|-|9a2a2c|2c4a34|kajal,bindi,tikka|
-indumati|5|0|0|0|0|sari|-|b89450|6a4a2a|kajal|south .3
-vasanti|2|0|1|0|8|ghagra|-|8a8c34|8a8c34|kajal,tikka|
-nawabbai|1|0|3|0|7|ghagra|-|24583c|24583c|kajal,tikka|north .8
-sharika|1|0|1|0|4|jama|cap:c86a5a|c98a3a|a03a2e|bindi|north .8
-delbar|0|0|2|0|9|jama|diadem:7a9ab0|5a7e9a|b0a070|kajal|north .8
-gulchehra|0|0|1|0|4|jama|cap:34345a|3c3a6a|b0a070|kajal|north .5,east .5
-mahin|1|0|2|0|9|ghagra|veil:2c4a38|244434|244434|kajal|north .8
-nasrin|0|0|4|0|9|ghagra|veil:6a2630|7a7468|6a2630|kajal|north .9,age .3
-farzaneh|1|0|1|0|0|jama|-|5a2c20|b0893a||north .8
-parvaneh|1|2|1|0|8|ghagra|veil:d8ccb0|2c3c7c|2c3c7c||north .8,smile .5
-salima_d|4|0|0|0|3|ghagra|-|6a2c44|6a2c44|kajal|
-ahilya|4|4|0|0|0|sari|veil:3a4a6a|cfc6b0|2e3a5a|bindi|age .5
-jija_j|3|0|1|0|0|sari|veil:5a2630|5a2630|7a2c2a|bindi|
-lalitha|4|0|0|0|0|sari|-|5a2c5a|5a2c5a|kajal,bindi|south .2
-kamakshi|4|0|0|0|3|sari|-|8a2048|8a2048|kajal,bindi|south .2
-tara_k|4|0|0|0|2|sari|-|dcc48a|c8a85a|kajal|south .2
-gayatri_o|4|0|0|0|9|ghagra|mukut|a07a70|8a3a40|kajal,bindi|
-piari|3|0|1|0|9|ghagra|veil:2c5a64|20585c|20585c|kajal,tikka|full .8,smile .8
-champa|3|0|1|0|2|ghagra|-|5c7236|5c7236|kajal,bindi|east .3
-sundari|3|0|1|0|11|ghagra|-|c8942e|c8942e|kajal,bindi|smile .4
-bhagwanti|2|0|1|0|9|ghagra|veil:2c3458|2c3458|2c3458|kajal,tikka|north .6
-amrita|2|0|1|0|8|ghagra|veil:2c3c64|2c3c64|2c3c64|kajal|north .4
-mehro|1|0|1|0|8|ghagra|veil:d8c8b0|c86a5a|3a6a44|kajal|north .6,smile .8
-hemlata|3|0|1|0|3|ghagra|veil:ddd0b0|d0bc94|d0bc94|kajal|
-sumati|3|0|1|0|9|ghagra|veil:c8702c|c0662a|d8c49a|kajal,tikka|
-ramani|3|0|0|0|6|sari|-|dcc8a0|d8b080||east .9
-bhanu|3|0|0|0|9|ghagra|-|2c4634|2c4634||east .8
-thoibi|2|0|0|0|2|sari|-|a85a72|3a2a30||east .9
-shirin|0|0|1|0|0|ghagra|diadem:9aa09a|2c6a6c|2c6a6c|kajal|north .8
-mankuwar|2|0|1|3|0|jama|rajput:c8642a|c0662a|dccfae|tilak|north .4
-ajab|2|0|1|2|0|jama|plain:d8c4b0|d0c29c|b0893a|tilak|
-sambhar|4|0|1|3|0|jama|plain:ddd0b0|d8c8a4|7a3038||
-iftikhar|1|0|1|5|0|jama|mughal:ddd0b0|4a4034|8a3a2e||north .7
-raghu|3|0|1|4|10|dhoti|-|e0d2ae|a04a4a||smile .7
-martanda|6|0|0|2|0|dhoti|plain:ddd0b0|d0c29c|8a6a4a||south .5
-phoolkunwar|3|0|1|0|0|ghagra|veil:8a2a2c|b08a74|8a2a2c|kajal,bindi,tikka|north .3
-bhatiyani|2|0|1|0|9|ghagra|veil:c89a34|c89a34|8a2a2c|kajal,tikka|north .4
-ratanavati|2|0|1|0|0|sari|veil:c89a8a|c8a890|9a4a4a|kajal|north .3
-kamal|4|0|0|0|9|sari|-|3a4634|8a2a24|bindi|south .3
-soyra|4|0|0|0|3|sari|-|8a2a2c|2c4a34|kajal,bindi|
-lakshmi_y|4|0|0|0|3|sari|-|8a2a34|2c4a34|kajal,bindi,tikka|south .2
-muddamma|4|0|0|0|3|sari|-|6a2028|6a2028|kajal|south .2
-unnimaya|4|0|0|0|3|sari|-|dccfae|6a2028|kajal|south .2
-ayisha|4|0|0|0|0|sari|veil:e6dcc4|e0d4b6|2c4438|kajal|south .2
-violante|1|0|1|0|9|ghagra|veil:cdb898|6a2428|8a5a34||north .8
-esperanca|4|0|1|0|3|ghagra|-|7a2c30|d8ccb0||
-katherine|0|2|2|0|0|ghagra|bonnet|b09a6a|cdc0a8|plain|north 1
-alamelu|4|0|0|0|3|sari|-|7a2030|2c4a34|kajal,bindi,tikka|south .2
-nalini|2|0|0|0|0|sari|-|7a2a34|e0d4b6|plain|east 1
-abulhasan|1|0|1|3|4|jama|plain:cdb898|d0bc8e|8a5a34||north .5,smile .4
-suryaji|4|0|1|3|0|jama|rajput:8a3438|cdc0a8|8a3a3e||
-kelu|4|0|0|3|3|dhoti|-|e6dcc6|c9a04a|tilak|south .2
-lourenco|4|0|1|4|4|jama|-|33241c|d8ccb0||
+chandravati|3|0|1|0|21|ghagra|veil:d08060|c0562a|c0562a|kajal,tikka|north .3,long .3,noselong .3,lips .5,jaw .1
+padmini|2|0|1|0|21|ghagra|veil:c88a84|b06a64|b06a64|kajal,tikka|north .3,noselong .3,eyes .4,lips .3,smile .3,full .1
+hansa|2|0|1|0|21|ghagra|veil:c89a94|8a2430|8a2430|kajal,tikka|north .2,long .3,noselong .2,lips .5,full -.1
+rupmati|3|0|1|0|24|ghagra|-|2c6a6c|2c6a6c|kajal,tikka|smile .5,eyes .4,lips .4,long .1
+kesar|4|0|1|0|25|ghagra|veil:a03026|9a2e26|7a2424|kajal,tikka|north .2,long .4,jaw .4,noselong .4,bones .3,mouth .3
+charumati|2|0|1|0|21|ghagra|veil:dcb0b4|cfa0a8|cfa0a8|kajal,tikka|long .4,noselong .1,lips .5,full -.3,jaw -.2
+rukmini|3|0|1|0|24|sari|-|9a2a2c|2c4a34|kajal,bindi,tikka|long -.1,full .3,noselong .2,lips .3,smile .2
+indumati|5|0|0|0|22|sari|-|b89450|6a4a2a|kajal|south .3,long .4,hollow .5,noselong .3,bones .3,lips .2
+vasanti|2|0|1|0|22|ghagra|-|8a8c34|8a8c34|kajal,tikka|full .3,noselong .3,lips .3,long -.1
+nawabbai|1|0|3|0|21|ghagra|-|24583c|24583c|kajal,tikka|north .8,jaw .3,noselong .3,chin .4,lips .3,long .2
+sharika|1|0|1|0|4|jama|cap:c86a5a|c98a3a|a03a2e|bindi|north .8,noselong .8,hump .6,long .5,lips -.1
+delbar|0|0|2|0|25|jama|diadem:7a9ab0|5a7e9a|b0a070|kajal|north .8,full .2,lips .3,noselong .1,jaw .1
+gulchehra|0|0|1|0|4|jama|cap:34345a|3c3a6a|b0a070|kajal|north .5,east .5,long -.2,full .4,bones .5,noselong -.2,lips .4
+mahin|1|0|2|0|25|ghagra|veil:2c4a38|244434|244434|kajal|north .8,jaw .3,brow .3,noselong .2,lips .3
+nasrin|0|0|4|0|21|ghagra|veil:6a2630|7a7468|6a2630|kajal|north .9,age .3,long .5,hollow .4,noselong .4,jaw .3,full -.2
+farzaneh|1|0|1|0|21|jama|-|5a2c20|b0893a||north .8,long .3,noselong .4,lips .2,hollow .1
+parvaneh|1|2|1|0|22|ghagra|veil:d8ccb0|2c3c7c|2c3c7c||north .8,smile .5,full .1,noselong .3,brow .2
+salima_d|4|0|0|0|21|ghagra|-|6a2c44|6a2c44|kajal|full .2,lips .6,noselong .1,jaw .2
+ahilya|4|4|0|0|21|sari|veil:3a4a6a|cfc6b0|2e3a5a|bindi|age .5,hollow .4,nosewide .3,long .3,jaw .3,brow .3
+jija_j|3|0|1|0|21|sari|veil:5a2630|5a2630|7a2c2a|bindi|long .4,noselong .3,lips .2,jaw .2
+lalitha|4|0|0|0|24|sari|-|5a2c5a|5a2c5a|kajal,bindi|south .2,long .3,noselong .4,lips .3
+kamakshi|4|0|0|0|24|sari|-|8a2048|8a2048|kajal,bindi|south .2,long .2,lips .5,eyes .3
+tara_k|4|0|0|0|2|sari|-|dcc48a|c8a85a|kajal|south .2,long .3,lips .4,nosewide .2,bones .3
+gayatri_o|4|0|0|0|21|ghagra|mukut|a07a70|8a3a40|kajal,bindi|full .2,lips .4,eyes .3
+piari|3|0|1|0|25|ghagra|veil:2c5a64|20585c|20585c|kajal,tikka|full .8,smile .8,long -.3,mouth .5
+champa|3|0|1|0|25|ghagra|-|5c7236|5c7236|kajal,bindi|east .3,full .2,lips .5,eyes .4,smile .3,long -.1
+sundari|3|0|1|0|24|ghagra|-|c8942e|c8942e|kajal,bindi|smile .4,full .6,long -.4,nosewide .3
+bhagwanti|2|0|1|0|21|ghagra|veil:2c3458|2c3458|2c3458|kajal,tikka|north .6,full .4,brow .5,smile -.6,jaw .3
+amrita|2|0|1|0|22|ghagra|veil:2c3c64|2c3c64|2c3c64|kajal|north .4,long .5,jaw .5,noselong .5,brow .3
+mehro|1|0|1|0|22|ghagra|veil:d8c8b0|c86a5a|3a6a44|kajal|north .6,smile .8,long .5,noselong .6,hump .4,full -.2
+hemlata|3|0|1|0|21|ghagra|veil:ddd0b0|d0bc94|d0bc94|kajal|long .2,lips .3,noselong .3,smile .2
+sumati|3|0|1|0|21|ghagra|veil:c8702c|c0662a|d8c49a|kajal,tikka|full .1,noselong .4,lips .3,eyes .3
+ramani|3|0|0|0|0|sari|-|dcc8a0|d8b080||east .9,full .5,long -.3,bones .3,noselong -.3,lips .3
+bhanu|3|0|0|0|21|ghagra|-|2c4634|2c4634||east .8,bones .6,lips .4,full .1,noselong -.1
+thoibi|2|0|0|0|2|sari|-|a85a72|3a2a30||east .9,bones .4,lips .3,noselong -.1,long .1
+shirin|0|0|1|0|25|ghagra|diadem:9aa09a|2c6a6c|2c6a6c|kajal|north .8,brow .6,long .3,noselong .3,full .1
+mankuwar|2|0|1|3|0|jama|rajput:c8642a|c0662a|dccfae|tilak|north .4,long .3,noselong .3,jaw .3,full -.2
+ajab|2|0|1|2|0|jama|plain:d8c4b0|d0c29c|b0893a|tilak|long .3,noselong .4,full -.3,jaw -.1
+sambhar|4|0|1|3|0|jama|plain:ddd0b0|d8c8a4|7a3038||jaw .4,nosewide .2,noselong .3,brow .3
+iftikhar|1|0|1|5|0|jama|mughal:ddd0b0|4a4034|8a3a2e||north .7,long .4,noselong .5,full -.2
+raghu|3|0|1|4|10|dhoti|-|e0d2ae|a04a4a||smile .7,lips .4,full -.2,eyes .3
+martanda|6|0|0|2|0|dhoti|plain:ddd0b0|d0c29c|8a6a4a||south .5,jaw .3,nosewide .5,lips .6
+phoolkunwar|3|0|1|0|21|ghagra|veil:8a2a2c|b08a74|8a2a2c|kajal,bindi,tikka|north .3,long .2,lips .4,brow .2,noselong .2
+bhatiyani|2|0|1|0|21|ghagra|veil:c89a34|c89a34|8a2a2c|kajal,tikka|north .4,long .3,lips .3,noselong .3
+ratanavati|2|0|1|0|21|sari|veil:c89a8a|c8a890|9a4a4a|kajal|north .3,long .4,noselong .5,jaw .2
+kamal|4|0|0|0|21|sari|-|3a4634|8a2a24|bindi|south .3,bones .4,nosewide .5,lips .5,slant .3
+soyra|4|0|0|0|24|sari|-|8a2a2c|2c4a34|kajal,bindi|jaw .2,lips .4,full .1,nosewide .2
+lakshmi_y|4|0|0|0|24|sari|-|8a2a34|2c4a34|kajal,bindi,tikka|south .2,eyes .5,lips .4,full .1
+muddamma|4|0|0|0|24|sari|-|6a2028|6a2028|kajal|south .2,jaw .3,lips .5,nosewide .3
+unnimaya|4|0|0|0|24|sari|-|dccfae|6a2028|kajal|south .2,full .3,lips .5,eyes .4
+ayisha|4|0|0|0|21|sari|veil:e6dcc4|e0d4b6|2c4438|kajal|south .2,long .4,noselong .3,lips .3,eyes .2
+violante|1|0|1|0|21|ghagra|veil:cdb898|6a2428|8a5a34||north .8,jaw .2,noselong .4,brow .3,lips .2
+esperanca|4|0|1|0|24|ghagra|-|7a2c30|d8ccb0||full .3,lips .6,nosewide .2,eyes .3
+katherine|0|2|2|0|21|ghagra|bonnet|b09a6a|cdc0a8|plain|north 1,long .2,full .2,noselong .2,lips -.1,brow -.3
+alamelu|4|0|0|0|24|sari|-|7a2030|2c4a34|kajal,bindi,tikka|south .2,lips .5,nosewide .3,eyes .4,full .1
+nalini|2|0|0|0|24|sari|-|7a2a34|e0d4b6|plain|east 1,full .4,bones .3,noselong -.2,lips .4,long -.1
+abulhasan|1|0|1|3|4|jama|plain:cdb898|d0bc8e|8a5a34||north .5,smile .4,long .3,noselong .5,eyes .4,full .2,lips .3
+suryaji|4|0|1|3|0|jama|rajput:8a3438|cdc0a8|8a3a3e||jaw .4,hollow .3,noselong .4,bones .3
+kelu|4|0|0|3|3|dhoti|-|e6dcc6|c9a04a|tilak|south .2,jaw .4,noselong .3,lips .3,full -.2
+lourenco|4|0|1|4|4|jama|-|33241c|d8ccb0||long .3,hollow .3,noselong .4,bones .3,lips .3

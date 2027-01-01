@@ -917,7 +917,7 @@ func _move_parties(days: float) -> int:
 	# Follow the party that the player has clicked on.
 	if s.get("hunt", -1) >= 0:
 		var h := party(s.hunt)
-		if h.is_empty() or h.pos.distance_to(s.pos) > 260.0:
+		if h.is_empty() or h.pos.distance_to(s.pos) > 260.0 and h.get("task", "") == "":
 			s.hunt = -1
 			s.path = []
 		else:
@@ -1915,7 +1915,7 @@ func comp_men(ids: Array) -> Array:
 		var cul: String = realm_culture(data.cities[c.city].realm) if c.samaj != "firangis" else "firangi"
 		var g := Gear.outfit(cul, 3 if f > 0.75 else (2 if f > 0.55 else 1), fmod(absf(hash(id)) * 0.00001, 1.0))
 		if c.sex == "f":
-			g.merge({hat = "veil" if f < 0.6 else "afghan", head = People.WOMEN[hash(id) % People.WOMEN.size()]}, true)
+			g.merge({hat = "veil" if f < 0.6 else "afghan", head = People.kin(People.WOMEN[hash(id) % People.WOMEN.size()], hash(id) / 4)}, true)
 		if int(c.age) >= 50 and c.sex == "m":
 			g.head = "m4"
 		if Faces.has(c.pic):

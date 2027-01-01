@@ -5,7 +5,21 @@ class_name People
 const FACES := {
 	m1 = {tone = 3, hair = 0, eye = 1, beard = 2}, m2 = {tone = 4, hair = 0, eye = 0, beard = 6}, m3 = {tone = 1, hair = 1, eye = 2, beard = 6}, m4 = {tone = 3, hair = 4, eye = 1, beard = 7, age = 0.9}, m5 = {tone = 7, hair = 0, eye = 0, beard = 1, locks = 3}, m6 = {tone = 0, hair = 2, eye = 4, beard = 2},
 	m7 = {tone = 5, hair = 0, eye = 0, beard = 3}, m8 = {tone = 2, hair = 0, eye = 1, beard = 1}, m9 = {tone = 1, hair = 1, eye = 1, beard = 4, age = 0.1}, m10 = {tone = 4, hair = 0, eye = 1, beard = 3, age = 0.35}, m11 = {tone = 2, hair = 0, eye = 1, beard = 5, age = 0.5}, m12 = {tone = 5, hair = 0, eye = 0, beard = 0, locks = 5},
-	f1 = {tone = 2, hair = 0, eye = 1, locks = 1, mark = ["kajal", "tikka"]}, f2 = {tone = 4, hair = 0, eye = 0, locks = 3, mark = ["kajal", "bindi"]}, f3 = {tone = 1, hair = 1, eye = 2, locks = 1, mark = ["kajal", "tikka"]}, f4 = {tone = 3, hair = 0, eye = 0, mark = ["kajal", "bindi"]}, f5 = {tone = 2, hair = 4, eye = 1, age = 0.7}}
+	f1 = {tone = 2, hair = 0, eye = 1, locks = 22, mark = ["kajal", "tikka"]}, f2 = {tone = 4, hair = 0, eye = 0, locks = 24, mark = ["kajal", "bindi"]}, f3 = {tone = 1, hair = 1, eye = 2, locks = 21, mark = ["kajal", "tikka"]}, f4 = {tone = 3, hair = 0, eye = 0, locks = 21, mark = ["kajal", "bindi"]}, f5 = {tone = 2, hair = 4, eye = 1, age = 0.7},
+	m13 = {tone = 4, hair = 0, eye = 0, beard = 3, age = 0.15}, m14 = {tone = 5, hair = 0, eye = 0, beard = 5, locks = 1}, m15 = {tone = 2, hair = 1, eye = 1, beard = 6, age = 0.3}, m16 = {tone = 6, hair = 0, eye = 0, beard = 2, locks = 4}, m17 = {tone = 3, hair = 0, eye = 1, beard = 1, locks = 2},
+	m18 = {tone = 2, hair = 0, eye = 0, beard = 4, age = 0.15}, m19 = {tone = 3, hair = 0, eye = 1, beard = 3, age = 0.3}, m20 = {tone = 3, hair = 4, eye = 2, beard = 5, age = 0.55}, m21 = {tone = 6, hair = 0, eye = 0, beard = 1, locks = 1}, m22 = {tone = 5, hair = 7, eye = 0, beard = 2, age = 0.95},
+	f6 = {tone = 3, hair = 0, eye = 0, locks = 21, mark = ["kajal", "bindi"]}, f7 = {tone = 1, hair = 1, eye = 1, locks = 0, mark = ["kajal"], age = 0.25}, f8 = {tone = 5, hair = 0, eye = 0, locks = 22, mark = ["kajal", "bindi"]}, f9 = {tone = 4, hair = 0, eye = 1, locks = 24, mark = ["kajal", "tikka"]},
+	f10 = {tone = 1, hair = 1, eye = 2, locks = 22, mark = ["kajal"], age = 0.1}, f11 = {tone = 2, hair = 0, eye = 0, locks = 25, mark = []}, f12 = {tone = 4, hair = 0, eye = 0, mark = ["bindi"], age = 0.35}, f13 = {tone = 3, hair = 1, eye = 1, locks = 25, mark = ["kajal", "bindi"]}}
+## Who can stand in for whom: the same people, another face
+const KIN := {m1 = ["m1", "m13", "m17"], m2 = ["m2", "m14", "m19"], m3 = ["m3", "m15"], m4 = ["m4", "m22"], m7 = ["m7", "m16", "m21"], m8 = ["m8", "m17", "m13"], m9 = ["m9", "m18"], m10 = ["m10", "m19", "m14"], m11 = ["m11", "m20"], m12 = ["m12", "m21", "m16"],
+	f1 = ["f1", "f6", "f7"], f2 = ["f2", "f8", "f13"], f3 = ["f3", "f10", "f11"], f4 = ["f4", "f9", "f12"]}
+
+
+static func kin(head: String, n: int) -> String:
+	var all: Array = KIN.get(head, [head])
+	return all[posmod(n, all.size())]
+
+
 const RANKS := ["m1", "m2", "m3", "m7", "m8", "m9", "m10", "m11", "m12"]
 const WOMEN := ["f1", "f2", "f3", "f4"]
 ## Cloth that plain people wear, faded by the sun
@@ -74,7 +88,7 @@ static func make(look: Dictionary) -> Dictionary:
 		mi.skeleton = NodePath("..")
 		parts[str(mi.name)] = mi
 		if ready:
-			mi.visibility_range_end = {Lash = 9.0, Eyes = 60.0, Nape = 24.0, Jewel = 16.0, Tikka = 16.0, Gajra = 30.0, NapeLong = 40.0}.get(str(mi.name), 28.0 if str(mi.name).begins_with("Beard") else 0.0)
+			mi.visibility_range_end = {Lash = 7.0, Eyes = 32.0, Nape = 14.0, Jewel = 12.0, Tikka = 10.0, Gajra = 20.0, NapeLong = 30.0, HairWisp = 9.0, HairPart = 18.0}.get(str(mi.name), 20.0 if str(mi.name).begins_with("Beard") else 0.0)
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if str(mi.name) == "Face" or str(mi.name).begins_with("Mane") else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	h.free()
 	Own.dress(parts, own, hat)

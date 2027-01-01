@@ -72,15 +72,20 @@ func sight() -> float:
 	return 120.0 + w.best("scout") * 9.0
 
 
+## Whoever your ruler sent you after is always on the map: people tell you where they are.
 func seen(p: Dictionary) -> bool:
-	return p.men > 0 and p.pos.distance_to(w.s.pos) < sight()
+	return p.men > 0 and (p.pos.distance_to(w.s.pos) < sight() or wanted(p))
+
+
+func wanted(p: Dictionary) -> bool:
+	return p.get("task", "") != "" and p.task == Crowns.active(w)
 
 
 func _under(m: Vector2) -> Dictionary:
 	if w == null:
 		return {}
 	for p in w.s.parties:
-		if seen(p) and scr(p.pos).distance_to(m) < 13.0:
+		if seen(p) and (scr(p.pos).distance_to(m) < 13.0 or wanted(p) and Rect2(scr(p.pos) + Vector2(4, -46), Vector2(32, 40)).has_point(m)):      # his flag counts as him
 			return {band = p.id}
 	for id in World.data.cities:
 		if scr(World.data.cities[id].at).distance_to(m) < 20.0:
@@ -220,8 +225,8 @@ func _paint() -> void:
 		if p.has("van"):
 			over.draw_arc(at + Vector2(0, 5), 9, 0, TAU, 20, Color(Kit.GOLD, 0.9), 1.6, true)
 		var foe: bool = p.kind == "bandits" or w.hostile(p.realm)
-		if zoom > 1.2 or hover.get("band", -1) == p.id:
-			_text(at + Vector2(0, -20), ("%s, %d" % [p.name, p.men]) if hover.get("band", -1) == p.id else str(p.men), 12, Kit.ROSE if foe else Kit.CREAM, Kit.body)
+		if zoom > 1.2 or hover.get("band", -1) == p.id or wanted(p):
+			_text(at + Vector2(0, 24 if wanted(p) else -20), ("%s, %d" % [p.name, p.men]) if hover.get("band", -1) == p.id or wanted(p) else str(p.men), 12, Kit.ROSE if foe else Kit.CREAM, Kit.body)
 	if w.s.at == "":
 		over.draw_arc(here + Vector2(0, 5), 11, 0, TAU, 24, Color(Kit.GOLD, 0.9), 2.0, true)
 	_rider(here, 1.35, Color("d8222c"), Color("f1e3c4"), not w.s.path.is_empty())

@@ -15,12 +15,13 @@ def smooth(x, a, b): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2
 def T(n): return mh.T(n)
 def size(*ns): return sum(np.linalg.norm(target(n), axis=1) for n in ns)
 def macro(race, sex, age): return target(f'macrodetails/{race}-{sex}-{age}')
+STRONG = 1.35      # how far a feature goes at the end of its slider
 def shapes(sex):
     young = {r: macro(r, sex, 'young') for r in ('caucasian', 'asian', 'african')}
     base = young['caucasian'] * .62 + young['asian'] * .16 + young['african'] * .22
     mid = target(f'macrodetails/universal-{sex}-young-averagemuscle-averageweight')
     old = macro('caucasian', sex, 'old') * .62 + macro('asian', sex, 'old') * .16 + macro('african', sex, 'old') * .22 + target(f'macrodetails/universal-{sex}-old-averagemuscle-averageweight')
-    p = lambda a, b, k=1.: (T(a) - T(b)) * .5 * k
+    p = lambda a, b, k=1.: (T(a) - T(b)) * .5 * k * STRONG
     S = dict(
         north=young['caucasian'] - base, east=young['asian'] - base, south=young['african'] - base, age=(old - base - mid),
         long=p('head/head-oval', 'head/head-round', 1.6) + p('head/head-scale-vert-incr', 'head/head-scale-vert-decr', .5), full=p('head/head-fat-incr', 'head/head-fat-decr', 1.2),
@@ -47,7 +48,7 @@ class Sheet:
     """What all faces of one sex share: which part of the body is face and neck, the map, the masks and the strands."""
     def __init__(s, sex):
         s.sex = sex; s.k = 'm' if sex == 'male' else 'f'; fem = s.k == 'f'; arm, s.B = mh.skeleton(s.k, SRC); fr = mh.FRAME[s.k]; s.frame = shape(sex, mh.MIX, muscle=fr['muscle'], extra=fr['extra']); s.fit = mh.Fit(s.frame, s.B, mh.HEAD[s.k]); H = s.B['Head'][2] / 1.6
-        s.up = smooth(V[:, 1], 5.55, 6.15)[:, None]; s.b0, s.S = shapes(sex); s.S = {k: (d - joint(d, 'head')) * s.up for k, d in s.S.items()}; s.b0 = s.b0 + T('nose/nose-hump-incr') * (.05 if fem else .25) + softer(s.k); s.b0 = s.b0 + sum(T(n) * k for n, k in fr['extra'].items() if n[:4] == 'neck')
+        s.up = smooth(V[:, 1], 5.55, 6.15)[:, None]; s.b0, s.S = shapes(sex); s.S = {k: (d - joint(d, 'head')) * s.up for k, d in s.S.items()}; s.S = {k: s.still(d) for k, d in s.S.items()}; s.b0 = s.b0 + T('nose/nose-hump-incr') * (.05 if fem else .25) + softer(s.k); s.b0 = s.b0 + sum(T(n) * k for n, k in fr['extra'].items() if n[:4] == 'neck')
         Q = s.fit(s.frame); ny, nz, sl = (.022, 1.500, .75) if fem else (.022, 1.532, .42)
         ok = (np.hypot(Q[:, 0], Q[:, 1] - ny) < .15) & (Q[:, 2] > (nz * H + sl * (Q[:, 1] - ny)) - .045)
         hid = lambda t: (lambda u: u[1] < .14 and u[0] > .756 or u[0] < .152 and .546 < u[1] < .634)(VT[t].mean(0))      # inside the mouth and behind the eyes
@@ -58,6 +59,9 @@ class Sheet:
             q = uv[m].reshape(-1, 2); lo, hi = q.min(0), q.max(0); k = min(w / (hi[0] - lo[0]), h / (hi[1] - lo[1])); s.rect.append((lo, hi, k, np.array([x0, y0])))
         s.uv = np.array([(q - s.rect[0 if a else 1][0]) * s.rect[0 if a else 1][2] + s.rect[0 if a else 1][3] for q, a in zip(uv, s.isl)]); s.faces = [F['body'][i] for i in s.F]
         print(sex, 'faces', len(s.F), 'map', [(r[0].round(3), r[1].round(3), round(r[2], 2)) for r in s.rect]); s.marks()
+    def still(s, d):
+        """A change to the face that leaves the top of the skull where it was, so that hats and hair still fit. What the crown would have risen, the chin falls a third of."""
+        body = V[:13380]; top = body[:, 1] > body[:, 1].max() - .12; rise = d[:13380][top][:, 1].mean(); w = .35 + .65 * smooth(V[:, 1], 6.3, body[:, 1].max() - .25); d = d.copy(); d[:, 1] -= rise * w * s.up[:, 0]; k = smooth(V[:, 1], 7.55, 8.0); d[:, 1] *= 1 - .8 * k; return d
     def points(s, b):
         """The head on the shared neck: every face starts from the same joint and is nearly the same height."""
         P = V + b + SKULL; j, j0 = joint(P, 'head'), joint(s.frame, 'head'); hi = lambda q: q[:13380, 1].max(); k = np.clip((hi(s.frame) - j0[1]) / (hi(P) - j[1]), .85, 1.15); return s.frame + (j0 + (P - j) * k - s.frame) * s.up
@@ -104,7 +108,7 @@ class Sheet:
         body = strands.Skin(s.P0, [f for f in F['body'] if abs(s.P0[f][:, 0]).max() < (1.5 if fem else 2.4) and s.P0[f][:, 1].max() < s.eye[1] - .9])
         if fem: G = dict(Hair=strands.tied(skin, sc, s.eye, rng), HairLong=strands.plait(skin, body, sc, s.eye, rng), HairLoose=strands.loose(skin, body, sc, s.eye, rng, 4.3), HairTwo=strands.plaits(skin, body, sc, s.eye, rng), HairShort=strands.crop(skin, sc, s.eye, rng), Gajra=jasmine(s.eye),
             HairHigh=strands.tied(skin, sc, s.eye, rng, strands.top(skin, s.eye), (.33, .33, .30), (0, .13, -.12)), HairCrown=strands.crown(skin, sc, s.eye, rng), HairSide=strands.side(skin, body, sc, s.eye, rng), HairWave=strands.loose(skin, body, sc, s.eye, rng, 3.7, 430, 14, wave=.85, flat=.6),
-            HairBun=strands.ball(np.array([0, s.eye[1] + .78, -.24]), (.33, .29, .22), (0, 0, -.05), rng, 70), GajraBand=band(skin, s.eye), HairCurl=strands.curls(skin, sc, s.eye, rng))
+            HairBun=strands.ball(np.array([0, s.eye[1] + .78, -.24]), (.33, .29, .22), (0, 0, -.05), rng, 70), GajraBand=band(skin, s.eye), HairCurl=strands.curls(skin, sc, s.eye, rng), HairPart=strands.parted(skin, sc, s.eye, np.random.default_rng(8)), HairWisp=strands.tendrils(skin, sc, s.eye, np.random.default_rng(9)))
         else: G = dict(Hair=strands.crop(skin, sc, s.eye, rng), HairShort=strands.short(skin, sc, s.eye, rng), HairLoose=strands.loose(skin, body, sc, s.eye, rng, 2.5, 400, 9), HairCurl=strands.curls(skin, sc, s.eye, rng), HairLock=strands.lock(skin, sc, s.eye, rng),
             HairSwept=strands.crop(skin, sc, s.eye, rng, 600, .42, .95), HairTail=strands.tail(skin, body, sc, s.eye, rng), HairWave=strands.loose(skin, body, sc, s.eye, rng, 2.5, 400, 11, wave=.85, flat=.6), HairMat=strands.matted(skin, body, sc, s.eye, rng), NapeZulf=strands.zulf(skin, s.eye, rng), HairBun=strands.ball(np.array([0, s.eye[1] + .80, -.26]), (.30, .27, .21), (0, 0, -.05), rng, 70),
             HairTop=strands.tied(skin, sc, s.eye, rng, strands.top(skin, s.eye, -.50), (.24, .24, .23), (0, .13, -.08), 480), Nape=strands.nape(skin, sc, s.eye, rng), NapeLong=strands.under(skin, body, sc, s.eye, rng), **strands.beards(skin, s.paint, s.eye, s.mouth, s.chin, rng))
@@ -260,8 +264,8 @@ def pictures():
 HAIR = {}
 # which pieces make up each beard in Own.BEARDS, and who among the ready-made faces wears what (from people.gd)
 STYLES = [[], [], ['BeardLip'], ['BeardLip', 'BeardCurl'], ['BeardLip', 'BeardChin'], ['BeardLip', 'BeardShort'], ['BeardLip', 'BeardFull'], ['BeardLip', 'BeardCurl', 'BeardLong']]
-LOOKS = {m[0]: (int((re.search(r'beard = (\d)', m[1]) or [0, 0])[1]), int((re.search(r'locks = (\d)', m[1]) or [0, 0])[1])) for m in re.findall(r'(\b[mf]\d+) = \{(.*?)\}', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'people.gd')).read())}
-LOCKS = dict(m=[['ManeSlick'], ['ManeCrop'], ['ManeSleek', 'NapeLong'], ['ManeTop'], ['HairCurl'], ['HairLock'], []], f=[['ManeKnot'], ['ManeKnot', 'ManeDrawn', 'ManePlait'], ['ManeKnot', 'ManeLong'], ['ManeKnot', 'Gajra'], ['ManeKnot', 'ManeDrawn', 'ManePlaits'], ['ManeKnot', 'ManeBlunt']])
+LOOKS = {m[0]: (int((re.search(r'beard = (\d)', m[1]) or [0, 0])[1]), int((re.search(r'locks = (\d+)', m[1]) or [0, 0])[1])) for m in re.findall(r'(\b[mf]\d+) = \{(.*?)\}', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'people.gd')).read())}
+LOCKS = dict(m=[['ManeSlick'], ['ManeCrop'], ['ManeSleek', 'NapeLong'], ['ManeTop'], ['HairCurl'], ['HairLock'], []], f={0: ['ManeKnot'], 21: ['ManeKnot', 'HairPart', 'HairWisp'], 22: ['ManeKnot', 'ManeDrawn', 'ManePlait', 'HairPart', 'HairWisp'], 24: ['ManeKnot', 'Gajra', 'HairPart', 'HairWisp'], 25: ['ManeKnot', 'ManeLong']})      # the numbers in Own.LOCKS
 def WEARS(name): k = name[5:]; return LOCKS['f'][LOOKS[k][1]] + ['Jewel', 'Tikka'] if k[0] == 'f' else LOCKS['m'][LOOKS[k][1]] + ['Nape'] + STYLES[LOOKS[k][0]]
 def tidy(path):
     """Shapes of hair move it without relighting it."""
@@ -354,12 +358,30 @@ if not ONLY or 'manes' in ONLY: manes()
 
 # --- the ready-made people: peoples, features, how old
 IN = mh.MIX; EY = {'eyes/%s-eye-scale-incr': .25}
+# what sets each ready-made woman apart, in the sculptor's own sliders
+APART = dict(f1=dict(long=.4, eyes=.4, noselong=.2), f2=dict(full=.5, nosewide=.5, lips=.3), f3=dict(noselong=.5, hump=.4, jaw=.3), f4=dict(full=.8, long=-.4, lips=.5), f6=dict(long=-.5, eyes=.4, tip=-.5), f7=dict(jaw=.6, long=.5, lips=-.3), f8=dict(bones=.7, lips=.7, hollow=.3),
+    f9=dict(long=.7, slant=.5, chinlong=.4), f10=dict(noselong=.6, hump=.5, full=-.5), f11=dict(slant=.7, bones=.5, noselong=-.5), f12=dict(full=.8, jaw=.4, smile=.5), f13=dict(jaw=-.6, lips=.4, eyes=.5, noselong=.3))
 READY = dict(
     m1=(IN, {'nose/nose-hump-incr': .35, 'nose/nose-scale-depth-incr': .25, **EY}, 0), m2=({'caucasian': .5, 'asian': .15, 'african': .35}, {'head/head-square': .5, 'chin/chin-width-incr': .4, 'nose/nose-scale-horiz-incr': .3}, .1),
     m3=({'caucasian': .85, 'asian': .1, 'african': .05}, {'nose/nose-hump-incr': .7, 'nose/nose-point-down': .4, 'head/head-oval': .5, 'cheek/%s-cheek-volume-decr': .5}, .1), m4=(IN, {'nose/nose-hump-incr': .4, 'head/head-fat-incr': .2}, .75),
     m5=({'african': 1.}, {}, 0), m6=({'caucasian': 1.}, {'nose/nose-hump-incr': .2, 'head/head-rectangular': .4}, 0), m7=({'caucasian': .4, 'asian': .2, 'african': .4}, {'nose/nose-scale-horiz-incr': .3, 'head/head-round': .3}, 0), m8=(IN, {'chin/chin-prominent-incr': .4, 'head/head-oval': .3, **EY}, 0),
     m9=({'caucasian': .55, 'asian': .35, 'african': .1}, {'cheek/%s-cheek-bones-incr': .6, 'head/head-round': .2}, .05), m10=(IN, {'head/head-fat-incr': .7, 'nose/nose-scale-horiz-incr': .35, 'mouth/mouth-lowerlip-volume-incr': .4}, .25), m11=({'caucasian': .7, 'asian': .05, 'african': .25}, {'head/head-rectangular': .6, 'cheek/%s-cheek-volume-decr': .7, 'nose/nose-hump-incr': .6, 'nose/nose-scale-vert-incr': .3}, .4), m12=({'caucasian': .45, 'asian': .15, 'african': .4}, {'head/head-invertedtriangular': .5, 'nose/nose-point-down': .3, 'chin/chin-height-incr': .3}, 0),
-    f1=(IN, {'head/head-oval': .4}, 0), f2=({'caucasian': .5, 'asian': .2, 'african': .3}, {'nose/nose-scale-horiz-incr': .2, 'head/head-round': .3}, 0), f3=({'caucasian': .75, 'asian': .25}, {'nose/nose-hump-incr': .3, 'cheek/%s-cheek-bones-incr': .4}, 0), f4=({'caucasian': .45, 'asian': .15, 'african': .4}, {'head/head-fat-incr': .4, 'mouth/mouth-upperlip-volume-incr': .3}, .1), f5=(IN, {'head/head-rectangular': .3, 'nose/nose-hump-incr': .3}, .65))
+    f1=(IN, {'head/head-oval': .4}, 0), f2=({'caucasian': .5, 'asian': .2, 'african': .3}, {'nose/nose-scale-horiz-incr': .2, 'head/head-round': .3}, 0), f3=({'caucasian': .75, 'asian': .25}, {'nose/nose-hump-incr': .3, 'cheek/%s-cheek-bones-incr': .4}, 0), f4=({'caucasian': .45, 'asian': .15, 'african': .4}, {'head/head-fat-incr': .4, 'mouth/mouth-upperlip-volume-incr': .3}, .1), f5=(IN, {'head/head-rectangular': .3, 'nose/nose-hump-incr': .3}, .65),
+    # brothers, sisters and cousins of those above, so that a crowd isn't thirteen people
+    m13=(IN, {'head/head-rectangular': .7, 'nose/nose-scale-vert-incr': .5, 'chin/chin-height-incr': .5, 'mouth/mouth-scale-horiz-incr': .4}, .15),
+    m14=({'caucasian': .5, 'asian': .1, 'african': .4}, {'head/head-round': .8, 'head/head-fat-incr': .5, 'nose/nose-scale-horiz-incr': .5, 'forehead/forehead-nubian-incr': .4}, .05),
+    m15=({'caucasian': .9, 'asian': .1}, {'head/head-square': .7, 'nose/nose-point-down': .7, 'nose/nose-scale-depth-incr': .5, 'chin/chin-width-incr': .5, 'mouth/mouth-angles-down': .4}, .3),
+    m16=({'caucasian': .35, 'asian': .15, 'african': .5}, {'head/head-invertedtriangular': .7, 'cheek/%s-cheek-bones-incr': .7, 'mouth/mouth-lowerlip-volume-incr': .6, 'nose/nose-flaring-incr': .5}, 0),
+    m17=(IN, {'head/head-oval': .8, 'nose/nose-hump-decr': .4, 'nose/nose-point-up': .4, 'chin/chin-prominent-decr': .5, 'mouth/mouth-scale-horiz-decr': .4, **EY}, 0),
+    m18=({'caucasian': .35, 'asian': .6, 'african': .05}, {'cheek/%s-cheek-bones-incr': .6, 'head/head-square': .5, 'nose/nose-scale-horiz-incr': .3}, .15),
+    m19=(IN, {'head/head-fat-incr': .9, 'head/head-round': .5, 'chin/chin-width-incr': .4, 'nose/nose-volume-incr': .5, 'mouth/mouth-angles-up': .4}, .35),
+    m20=({'caucasian': .75, 'african': .25}, {'cheek/%s-cheek-volume-decr': .9, 'nose/nose-hump-incr': .9, 'head/head-oval': .5, 'eyes/%s-eye-trans-in': .3, 'chin/chin-prominent-incr': .5}, .5),
+    m21=({'caucasian': .4, 'asian': .2, 'african': .4}, {'head/head-diamond': .7, 'nose/nose-scale-vert-decr': .4, 'mouth/mouth-scale-horiz-incr': .5, 'eyes/%s-eye-trans-out': .3}, 0),
+    m22=({'caucasian': .5, 'asian': .15, 'african': .35}, {'cheek/%s-cheek-volume-decr': .7, 'nose/nose-scale-vert-incr': .5, 'head/head-rectangular': .5, 'chin/chin-height-incr': .4}, .85),
+    f6=(IN, {'head/head-round': .6, 'nose/nose-scale-vert-decr': .4, 'mouth/mouth-lowerlip-volume-incr': .5, 'eyes/%s-eye-trans-out': .3}, 0), f7=(IN, {'head/head-rectangular': .5, 'nose/nose-scale-vert-incr': .4, 'nose/nose-hump-incr': .3, 'cheek/%s-cheek-volume-decr': .4}, .25),
+    f8=({'caucasian': .4, 'asian': .15, 'african': .45}, {'head/head-invertedtriangular': .5, 'cheek/%s-cheek-bones-incr': .6, 'mouth/mouth-scale-horiz-incr': .4, 'mouth/mouth-upperlip-volume-incr': .4}, 0), f9=({'caucasian': .5, 'asian': .1, 'african': .4}, {'head/head-oval': .7, 'nose/nose-scale-horiz-incr': .4, 'chin/chin-height-incr': .3, 'eyes/%s-eye-corner2-up': .4}, .1),
+    f10=({'caucasian': .9, 'asian': .1}, {'head/head-oval': .6, 'nose/nose-scale-vert-incr': .4, 'nose/nose-point-down': .3, 'cheek/%s-cheek-volume-decr': .3}, .15), f11=({'caucasian': .4, 'asian': .6}, {'head/head-round': .5, 'cheek/%s-cheek-bones-incr': .6, 'nose/nose-scale-vert-decr': .2}, 0),
+    f12=({'caucasian': .4, 'asian': .2, 'african': .4}, {'head/head-fat-incr': .8, 'head/head-round': .4, 'mouth/mouth-angles-up': .5, 'nose/nose-volume-incr': .3}, .35), f13=({'caucasian': .45, 'asian': .1, 'african': .45}, {'head/head-diamond': .5, 'nose/nose-point-up': .4, 'mouth/mouth-scale-horiz-decr': .3, 'eyes/%s-eye-trans-in': .2, **EY}, 0))
 for k, sex in (('m', 'male'), ('f', 'female')):
     todo = [n for n in ['own_' + k] + [n for n in READY if n[0] == k] if not ONLY or n in ONLY]
     if not todo and 'pictures' not in ONLY: continue
@@ -367,4 +389,4 @@ for k, sex in (('m', 'male'), ('f', 'female')):
     if not ONLY or 'pictures' in ONLY: s.pictures(); pictures()
     for n in todo:
         if n[:3] == 'own': person(s, n, s.b0, own=True); continue
-        mix, ex, old = READY[n]; b = shape(sex, mix, old=old, muscle=0, extra={**ex, **{a: c for a, c in mh.FRAME[k]['extra'].items() if a[:4] == 'neck'}}) - V; b = b + softer(k); person(s, 'head_' + n, b)
+        mix, ex, old = READY[n]; b = shape(sex, mix, old=old, muscle=0, extra={**ex, **{a: c for a, c in mh.FRAME[k]['extra'].items() if a[:4] == 'neck'}}) - V; b = b + softer(k) + sum(s.S[a] * v for a, v in APART.get(n, {}).items()); person(s, 'head_' + n, b)

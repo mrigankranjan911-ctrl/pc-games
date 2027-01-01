@@ -121,7 +121,7 @@ func _process(dt: float) -> void:
 	foot.text = "Riding.  Hold Shift to go faster, Space to stop." if moving else ("Waiting.  Space to stop." if waiting or hold else "Click a city, a village or a rider to go there.  Space to wait.")
 	if map.hover.has("place"):
 		foot.text = _place_tip(map.hover.place)
-	elif map.hover.has("band"):
+	elif map.hover.has("band") and not w.party(map.hover.band).is_empty():
 		var p := w.party(map.hover.band)
 		foot.text = "%s, %d men. %s" % [p.name, p.men, _odds_text(w.power(), w.party_power(p))]
 	if not (moving or waiting or hold):
@@ -1222,6 +1222,7 @@ func meet(pid: int) -> void:
 	var pic := _face(l) if not l.is_empty() else _scene("dacoits" if p.kind == "bandits" else "road", 250)
 	var text := ""
 	match p.kind:
+		"bandits" when Crowns.is_column(p): text = "Drums, a flag, and %d men who've seen yours. They're soldiers of %s, a long way inside somebody else's country, and they aren't going to go home because you ask." % [p.men, w.realm_name(p.realm)]
 		"bandits": text = "\"Your money, your bullocks and that nice coat. We'll leave you the boots.\""
 		"caravan": text = "Your own drivers. Somebody's holding the goat. \"All well, huzoor. Mostly.\"" if p.has("van") else "The guards have closed up round the bullocks. A fat man on a thin horse is smiling at you very hard."
 		"lord": text = "\"You're a long way from anywhere that likes you,\" says %s." % p.name if foe else "%s lifts a hand, and his column stops." % p.name
@@ -1242,7 +1243,7 @@ func meet(pid: int) -> void:
 		_act(box, "Stop and talk", lord.bind(p.lord, meet.bind(pid)))
 	if foe:
 		var cost := int(p.men * p.q * 5)
-		_act(box, "Pay them off (%d rupees)" % cost, func():
+		if not Crowns.is_column(p): _act(box, "Pay them off (%d rupees)" % cost, func():
 			w.s.money -= cost
 			p.wait = 4.0
 			w.add_renown(-2)
@@ -1373,7 +1374,7 @@ func _settle(r: Dictionary) -> void:
 		match f.why:
 			"party":
 				var p := w.party(f.party)
-				var what := {caravan = "the caravan", bandits = "the gang", lord = "the column"}[p.kind] as String
+				var what := "the column's money chest" if Crowns.is_column(p) else {caravan = "the caravan", bandits = "the gang", lord = "the column"}[p.kind] as String
 				lines.append("There are %d rupees in %s." % [w.beaten_party(p), what])
 			"village":
 				_helped(f.village, "%s\n\nThey've killed a goat for you. It's the only goat." % " ".join(lines), 6, "justice")
@@ -1750,20 +1751,25 @@ func _you() -> void:
 	row.add_child(a)
 	a.add_child(Kit.title("Skills", 20))
 	_note(a, "Level %d. Points to spend: %d. Next level at %d, you have %d." % [w.s.level, w.s.points, int(60.0 * w.s.level * w.s.level), int(w.s.xp)])
-	for k in [["sword", "Sword", "You hit harder"], ["command", "Command", "8 more men, and one more companion"], ["trade", "Trade", "Better prices"], ["talk", "Talk", "Bargains, bribes and quarrels go your way"], ["charm", "Charisma", "People warm to you faster, families say yes, two more men follow you. Your courtier's garb adds %d" % (w.charm() - w.s.skill.charm)], ["scout", "Scouting", "Ride faster, see further, get away"]]:
+	for k in [["sword", "Sword", "You hit harder"], ["command", "Command", "8 more men, and one more companion"], ["trade", "Trade", "Better prices"], ["talk", "Talk", "Bargains, bribes and quarrels go your way"], ["charm", "Charisma", "People and families warm to you, and two more men follow you%s" % ("" if w.charm() == w.s.skill.charm else ". Your clothes add %d" % (w.charm() - w.s.skill.charm))], ["scout", "Scouting", "Ride faster, see further, get away"]]:
 		var r := Kit.row(8)
 		a.add_child(r)
 		var l := Kit.label("%s %d" % [k[1], w.s.skill[k[0]]], 15)
-		l.custom_minimum_size.x = 110
+		l.custom_minimum_size.x = 92
 		r.add_child(l)
-		r.add_child(Kit.button("+", func():
+		var plus := Kit.button("+", func():
 			w.s.skill[k[0]] += 1
 			w.s.points -= 1
-			_you(), k[2], w.s.points > 0 and w.s.skill[k[0]] < 10))
-		r.add_child(Kit.label(k[2], 13, Kit.DIM))
+			_you(), k[2], w.s.points > 0 and w.s.skill[k[0]] < 10)
+		plus.size_flags_vertical = SIZE_SHRINK_CENTER
+		r.add_child(plus)
+		r.add_child(Kit.label(k[2], 13, Kit.DIM, null, true))
 	if not w.s.fiefs.is_empty():
 		_note(a, "Your villages: %s." % ", ".join(w.s.fiefs.map(func(v): return World.data.villages[v].name)))
+	a.size_flags_horizontal = SIZE_EXPAND_FILL      # the left side gives way, so that this one always fits
 	var b := _scroll(row, 380)
+	b.get_parent().custom_minimum_size.x = 330
+	b.get_parent().size_flags_horizontal = SIZE_SHRINK_END
 	b.add_child(Kit.title("How people see you", 20))
 	for id in World.data.samaj:
 		var d: Dictionary = World.data.samaj[id]
@@ -1780,6 +1786,11 @@ func _you() -> void:
 		l.mouse_filter = MOUSE_FILTER_PASS
 		r.add_child(l)
 		r.add_child(Kit.bar(w.s.samaj[id], 90, Kit.feel(w.s.samaj[id])))
+		var v := Kit.label(str(roundi(w.s.samaj[id])), 14, Kit.feel(w.s.samaj[id]))
+		v.custom_minimum_size.x = 30
+		v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		r.add_child(v)
+		r.add_child(Control.new())      # clear of the scroll bar
 	var foot := _flow(box)
 	_act(foot, "What you carry and wear", _bag)
 	_act(foot, "Affairs of the heart", Courting.page.bind(self, _you), "Who likes you, where they are, and what to do about it")

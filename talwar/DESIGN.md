@@ -2,7 +2,7 @@
 
 Mount & Blade: Warband, but richer, in the India of March 1658. Asked for by Mrigank on 30 Dec 2026. Free hand on design.
 
-## Where it stands: 1.7.2
+## Where it stands: 1.7.3
 
 All 17 kingdoms, from first steps to their thrones. You can start in any of the 27 cities, and every city and village can be walked in.
 
@@ -56,6 +56,13 @@ All 17 kingdoms, from first steps to their thrones. You can start in any of the 
   - Faces (`data/faces.txt`, `faces.gd`): one row for each of the 215 painted people gives the 3D person the painting's hair, beard, skin, eyes, hat and clothes. Change a row to change a person. `tests/face_sheet.gd` puts painting and person side by side.
   - Cost against 1.6.0: Delhi the same, villages 8 to 18% more triangles, a 10 v 10 11% more.
 - 1.7.1: hair, asked for on 1 Jan 2027 ("The hairstyles are terrible", "Can we find something online to help?"). Free ready-made hairstyles replace the ones made strand by strand, except men's curls, matted locks and beards. The head in the character creator turns right round with the mouse. Women's hair is pinned flat under mail helmets.
+- 1.7.3: people who don't look alike, a quest that couldn't be understood, and the "You" page.
+  - Ready-made heads for soldiers and streets: 35, 17 before (`READY` and `APART` in `tools/build_heads.py`; who can stand in for whom is `People.KIN`). Choosing one doesn't touch the crowd's dice, so a street stays the same street.
+  - All 215 painted people have their own nose, jaw, lips and brows written down from the painting, in the last column of `data/faces.txt`. Sliders reach a third further, so a face made before 1.7.3 looks a little more pronounced.
+  - No slider moves the top of the skull now (`Sheet.still`): hats and veils fit every face.
+  - Six more styles for women, 27 in all: a centre parting with waves, curls before the ears, loose waves. Made in code (`strands.parted`, `strands.tendrils`, and the wave in the `Mane` shader).
+  - "Beat two columns" tasks: the columns are put near the ruler's own capital and can be fought without a war. That was true before, but the game never said so. Now the ruler says it, the columns show on the map from anywhere by name, and the flag can be clicked. `tests/quest_test.gd` plays one through, and measures 15 pages against the screen.
+  - Cost: a 10 v 10 draws 806 thousand triangles in 345 draws, Delhi 881 in 413. In 1.7.2: 808 in 360, and 882 in 421.
 - 1.7.2: faces and hair, asked for on 1 Jan 2027 ("Let's have a few more hairstyles", "the hair and faces, both, can be improved").
   - Faces (`tools/build_heads.py`, `own.gd`): the mouth is closed inside, eyes have a real iris and a glint, kohl follows the lashes, cheeks and lips have colour, stubble thins out, earrings hang from the lobe, women's faces are softer with an arched hairline, and fair skin is toned down in the sun.
   - Hair: 21 styles for women and 21 for men. Plaits and knots are drawn back from the face without a fringe; flowers, jasmine and gold follow the hair they're worn in. New styles are only ever added at the end of `Own.LOCKS`, because saves and `data/faces.txt` keep their number.

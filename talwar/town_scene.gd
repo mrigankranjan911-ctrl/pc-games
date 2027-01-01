@@ -171,13 +171,13 @@ static func folk(land_: String, sex: String, r: RandomNumberGenerator, rich := f
 	if sex == "f":
 		var d: String = any.call(k.dyes)
 		var d2: String = any.call(k.dyes)
-		return {body = any.call(k.f), head = any.call(k.women), hat = "veil" if r.randf() < k.veil else "", dye = Color(d).lightened(r.randf() * 0.12).to_html(false), dye2 = d2 if d2 != d else "e0c080", print = 0.8 if r.randf() < (0.6 if land_ in ["rajput", "gujarat"] else 0.35) else 0.0}
+		return {body = any.call(k.f), head = People.kin(any.call(k.women), posmod(hash(r.state), 60)), hat = "veil" if r.randf() < k.veil else "", dye = Color(d).lightened(r.randf() * 0.12).to_html(false), dye2 = d2 if d2 != d else "e0c080", print = 0.8 if r.randf() < (0.6 if land_ in ["rajput", "gujarat"] else 0.35) else 0.0}
 	var body: String = any.call(k.m)
 	if rich and body != "m_dhoti":
 		body = "m_jama"
 	var hat: String = any.call(k.hats)
 	var white := body == "m_dhoti" and (r.randf() < 0.75 or land_ == "firangi")
-	var head: String = "m4" if r.randf() < 0.14 else any.call(k.heads)
+	var head: String = People.kin("m4" if r.randf() < 0.14 else any.call(k.heads), posmod(hash(r.state), 60))
 	if body == "m_dhoti" and (hat == "hat" or head == "m6"):
 		hat = ""
 		head = "m7"
@@ -432,7 +432,7 @@ func _great_look(p: Dictionary, sex: String, culture: String, kind: String) -> D
 		l.hat = Gear.HATS[Gear.HAT_OF.get(culture, "plain")].model
 		if int(p.age) >= 56:
 			l.head = "m4"
-		elif l.head == "m4":
+		elif l.head in People.KIN.m4:
 			l.head = "m1"
 	return l
 

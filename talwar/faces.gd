@@ -28,10 +28,12 @@ static func own(pic: String, sex: String) -> Dictionary:
 	var f: Dictionary = table()[pic]
 	var r := RandomNumberGenerator.new()
 	r.seed = hash(pic)
+	# the table says what stands out in the painting; the rest differs a little by chance
 	var shape := {}
 	for g in Own.SHAPES:
 		for s in g[1]:
-			shape[s[0]] = 0.0 if s[0] in ["north", "east", "south", "age"] else snappedf(clampf(r.randfn() * 0.34, -0.8, 0.8), 0.05)
+			shape[s[0]] = snappedf(clampf(r.randfn() * 0.24, -0.6, 0.6), 0.05)
+	shape.merge({north = 0.0, east = 0.0, south = 0.0, age = 0.0}, true)
 	shape.merge(f.shape, true)
 	var o := {sex = sex, tone = f.tone, hair = f.hair, eye = f.eye, beard = f.beard if sex == "m" else 0, locks = f.locks, mark = f.mark.duplicate(), shape = shape}
 	if f.tone <= 1 and f.shape.get("north", 0.0) >= 0.7 or f.tone <= 1 and f.shape.get("east", 0.0) >= 0.9:

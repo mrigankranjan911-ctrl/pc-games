@@ -209,9 +209,9 @@ const STYLE_NAMES := {turk = "Mughal", afghan = "Afghan", rajput = "Rajput", hin
 ## What a soldier of this people and rank carries. roll: 0 to 1, so the same man always gets the same things.
 static func outfit(culture: String, tier: int, roll: float) -> Dictionary:
 	var n := int(roll * 97.0)
-	var o := {weapon = "talwar", side = "", shield = "", coat = ["kurta", "jama", "padded", "mail"][tier], hat = HAT_OF.get(culture, "plain"), horse = "", head = FACES_OF[culture][n % FACES_OF[culture].size()]}
+	var o := {weapon = "talwar", side = "", shield = "", coat = ["kurta", "jama", "padded", "mail"][tier], hat = HAT_OF.get(culture, "plain"), horse = "", head = People.kin(FACES_OF[culture][n % FACES_OF[culture].size()], int(roll * 7919.0))}
 	if n % 7 == 3 and culture != "firangi":
-		o.head = "m4"
+		o.head = People.kin("m4", int(roll * 7919.0))
 	match tier:
 		0: o.weapon = ["stick", "spear", "talwar", "axe"][n % 4]
 		1:

@@ -50,9 +50,9 @@ func setup(fighter: Fighter) -> void:
 	if not o.has("coat"):
 		o.coat = "kurta"
 	if not o.has("head"):
-		o.head = People.WOMEN[f.id % People.WOMEN.size()] if f.sex == "f" else People.RANKS[f.id % People.RANKS.size()]
+		o.head = People.kin(People.WOMEN[f.id % People.WOMEN.size()], f.id / 4) if f.sex == "f" else People.kin(People.RANKS[f.id % People.RANKS.size()], f.id / 9)
 	if f.sex == "f" and o.head[0] != "f":
-		o.head = People.WOMEN[f.id % People.WOMEN.size()]
+		o.head = People.kin(People.WOMEN[f.id % People.WOMEN.size()], f.id / 4)
 	var look := Gear.look_of(o, f.sex, side, roll)
 	if Gear.base(o.coat) in ["padded", "mail", "plate"] and not o.has("dye"):      # soldiers of a house wear its colour
 		look.dye = COLOURS[f.team].lerp(Color(look.dye), 0.45).to_html(false)

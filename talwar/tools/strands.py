@@ -246,3 +246,41 @@ def pictures(out):
                     w = max(1, th * (1 - .72 * sm(ts[j] / end, .35, 1.)) * (.45 + .55 * min(1, j / 6))); q = [(xs[j] * W * k, ts[j] * H * k), (xs[j + 1] * W * k, ts[j + 1] * H * k + 1)]; dl.line(q, fill=g, width=int(round(w))); da.line(q, fill=255, width=int(round(w)))
             A = np.asarray(al, np.float32) / 255; l_[:, t * W * k:(t + 1) * W * k] = np.asarray(lay, np.float32) / 255; a_[:, t * W * k:(t + 1) * W * k] = A
         red = lambda a: a.reshape(H, k, W * TILES, k).mean((1, 3)); A = red(a_); L = red(l_ * a_) / np.maximum(A, 1e-3); L = np.where(A > .02, L, .5); Image.fromarray((np.stack([L, L, L, A], -1).clip(0, 1) * 255).astype('uint8')).save(f'{out}/{name}.png', optimize=True)
+
+def smooth_path(C, n):
+    """A curve through a few points, evenly spaced."""
+    C = np.array(C, float); m = len(C); P = np.concatenate([[2 * C[0] - C[1]], C, [2 * C[-1] - C[-2]]]); out = []
+    for i in range(m - 1):
+        a, b, c, d = P[i:i + 4]
+        for t in np.linspace(0, 1, 14, endpoint=i == m - 2): out.append(.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3))
+    out = np.array(out); s_ = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(out, axis=0), axis=1))]); return np.stack([np.interp(np.linspace(0, s_[-1], n), s_, out[:, i]) for i in range(3)], 1)
+def ribbon(P, N, wide, rng, shade, dark=None):
+    """One flat lock along a path, facing along N."""
+    n = len(P); T = unit(np.gradient(P, axis=0)); S = unit(np.cross(T, N)); M = unit(np.cross(S, T)); M *= np.sign((M * N).sum(1, keepdims=True)); t = np.linspace(0, 1, n); tl = rng.integers(0, TILES); V, UV, C, NN = [], [], [], []; dark = np.ones(n) if dark is None else dark
+    for j in range(3): k = j - 1.; V.append(P + S * (wide * k / 2)[:, None] - M * (abs(k) * wide * .16)[:, None]); UV.append(np.stack([np.full(n, (tl + .03 + .47 * j) / TILES), .80 - .58 * t], 1)); C.append(np.stack([dark, np.full(n, shade), t, np.ones(n)], 1)); NN.append(unit(M + S * k * .55))
+    F = [[i + j * n, i + 1 + j * n, i + 1 + (j + 1) * n, i + (j + 1) * n] for i in range(n - 1) for j in range(2)]
+    return dict(p=np.concatenate(V), uv=np.concatenate(UV), c=np.concatenate(C), n=np.concatenate(NN), f=np.array(F))
+def hairline(skin, scalp, eye):
+    """Where the hair begins in the middle of the brow."""
+    y = np.linspace(eye[1] + .35, eye[1] + 1.1, 40); q, *_ = skin.near(np.stack([np.zeros(40), y, 1.25 - .7 * sm(y, eye[1] + .6, eye[1] + 1.2)], 1)); return q[np.argmax(soft(scalp, q, .05) > .5)]
+def parted(skin, scalp, eye, rng, rows=12):
+    """Waves from a parting in the middle, over the temples and the tops of the ears, to the back of the head."""
+    h = hairline(skin, scalp, eye); G = []; e = eye[1]; print('hairline', h.round(2), 'eye', eye.round(2))
+    for s_ in (1, -1):
+        for layer in (0, 1):
+            for k in range(rows):
+                u = (k + .5 * layer + .22 * rng.random()) / rows; a = u * 2.35; u = min(1, a / 1.75); z = h[2] * math.cos(a) - .55 * (1 - math.cos(a)); y = h[1] + (e + 1.02 - h[1]) * math.sin(min(a, 1.57)) - .45 * max(0, a - 1.57); j = lambda m: rng.normal() * m
+                C = [[s_ * .012, y, z], [s_ * .40, y - .10 * (1 - u) - .02, z - .06 - .10 * (1 - u)], [s_ * .74, e + .42 + .40 * u + j(.02), .44 - .85 * u], [s_ * .90, e + .06 + .46 * u + j(.03), .02 - .75 * u], [s_ * .55, e - .06 + .25 * u + .2 * max(0, a - 1.75), -.72 - .1 * u], [s_ * .12, e + .08, -.98]]
+                P = smooth_path(C, 26); q, m, *_ = skin.near(P); t = np.linspace(0, 1, 26); ph = rng.random() * .9 + k * .35
+                up = .065 * float(sm(u, .04, .30)); rise = (.030 + up + max(0, .050 - up * .6) * sm(t, 0, .22) + .03 * layer) * (1 - 1.15 * sm(t, .66, .92)); w = np.sin(t * 17 + ph); P = q + m * (rise + .026 * w * sm(t, .10, .30) * (1 - sm(t, .6, .85)) + .012 * rng.random())[:, None]; P[:, 1] += .030 * np.cos(t * 17 + ph) * sm(t, .10, .3); P[0, 0] = s_ * .010
+                G.append(ribbon(P, m, .25 * (.55 + .45 * sm(t, 0, .2)), rng, rng.random(), .50 + .50 * sm(t, 0, .16) * (.75 + .25 * w)))
+    return join(*G)
+def tendrils(skin, scalp, eye, rng):
+    """Loose curls before the ears."""
+    G = []; e = eye[1]
+    for s_ in (1, -1):
+        for z, y, L, r, R in ((.56, .47, 1.30, .050, .026), (.44, .36, 1.62, .062, .032), (.33, .26, 1.35, .055, .030), (.50, .50, .80, .034, .016), (.24, .16, 1.75, .060, .028), (.50, .40, 1.45, .058, .016), (.38, .30, 1.15, .045, .014)):
+            n = 34; t = np.linspace(0, 1, n); L *= rng.uniform(.9, 1.1); q, m, *_ = skin.near(np.array([[s_ * .80, e + y, z]])); a = s_ * (t * L * 8.5 + rng.random() * 6); rr = r * sm(t, .04, .35) * (1 - .25 * t)
+            mid = np.stack([np.full(n, q[0, 0]) + s_ * (.05 + .05 * np.sin(t * 2.6)), q[0, 1] - .01 - L * t, np.full(n, q[0, 2]) - .05 * t], 1); b, mm, out, *_ = skin.near(mid); mid = mid + mm * np.maximum(.055 + rr - out, 0)[:, None] * (np.linalg.norm(mid - b, axis=1) < .4)[:, None]; mid[0] = q[0]
+            G.append(tube(mid + np.stack([np.cos(a), 0 * a, np.sin(a)], 1) * rr[:, None], R * .80 * (.5 + .5 * sm(t, 0, .2)) * (1 - .85 * t ** 2.2), rng, 5, dark=.95))
+    g = join(*G); g['c'][:, 3] = 0; return g      # solid: too thin to have gaps

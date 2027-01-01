@@ -52,6 +52,11 @@ static func task(c: Campaign, realm: String, back: Callable) -> void:
 	elif a[0] == "go":
 		var far: float = c.w.s.pos.distance_to(Crowns.where(c.w, realm))
 		c._note(box, "%s is about %d days' ride." % [Crowns.place_name(a[1]), maxi(1, int(far / maxf(c.w.speed(), 1.0)))] if far > 16 else "You needn't go far.")
+	elif a[0] == "beat":
+		var whose := "robbers" if a[1] == "bandits" else c.w.realm_name(a[1]) + "'s men"
+		c._note(box, "They're already in %s's country. A gold flag on the map will show you the nearest: click it, and you'll ride after them." % c.w.realm_name(realm))
+		if a[1] != "bandits" and not c.w.at_war(realm, a[1]):
+			c._note(box, "There's no open war with %s just now. That doesn't matter: %s have crossed the border, so you can attack these columns anyway." % [c.w.realm_name(a[1]), whose])
 	c._act(box, "I'll do it", func():
 		Crowns.take(c.w, realm)
 		c.app.sound("good")
