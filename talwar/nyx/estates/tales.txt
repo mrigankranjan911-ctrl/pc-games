@@ -1069,3 +1069,66 @@
 > Print a simple note with amount, date and witness. | Borrowers keep one copy and Muthu keeps another. The scribe charges less for the short form. | money -10, wealth 4, deed justice 2
 > Lend only from the rice reserve after harvest. | The store can refill before another loan. Some households wait a season for seed. | goods rice -1, deed honour 1
 > Sell grain at market and lend coin instead. | Households choose what to buy. Muthu's risk is clearer, and the grain stays in the store. | money 20, wealth 3, deed trade 1
+
+@ beypore/1 x
+: Odayi Koya's spice boat is ready, but the landing has no dry place to store pepper sacks. Rain is forecast; a buyer refuses to accept damp goods.
+> Borrow the fishers' raised racks for one tide. | The pepper stays dry. The fishers ask for a share of the storage fee and get it. | money -10, goods pepper 1, path a
+> Build a temporary platform from spare planks. | The sacks sit above the wet sand. The boat owner wants the planks returned before the next launch. | money -12, wealth 3, path b
+> Sell the spice at a discount before the rain. | The buyer takes the load. Koya gets coin but cannot meet the price he promised the growers. | money 28, deed trade 1, path b
+@ beypore/2a x
+: The fishers' racks held. A second spice boat arrives with a larger cargo, and the fishers say their drying space is already full of nets.
+> Pay for a covered rack shared by both trades. | Pepper and nets can dry apart. The fishers choose the side nearest the breeze. | money -30, wealth 5, deed peace 1
+> Send half the sacks to the inland store. | The cargo is divided safely. The inland carter asks for a fixed loading fee. | money -14, wealth 3
+> Turn the second boat back to sea. | The cargo stays dry aboard. Koya loses the buyer's order and pays the boat crew for the delay. | money -20, deed honour 1
+@ beypore/2b x
+: The temporary platform is due back. The boat owner wants it before dawn, though the rain has not passed and no other dry place is ready.
+> Move the spice onto the boat until the weather clears. | The cargo is safe. The boat owner cannot make his morning trip and asks for compensation. | money -15, deed peace 1
+> Replace the planks from the workshop. | The owner gets his platform back. The workshop delays a repair order by a day. | wait 1, wealth 2
+> Sell the sacks to a local buyer now. | The buyer pays less but takes delivery before the rain. Koya settles his debt to the growers. | money 22, deed trade 1
+@ beypore/3 x
+: The rain has passed. Koya and the fishers want a dry store that serves pepper and nets without one trade keeping the other out.
+> Build a raised shared store with marked sections. | Each group gets a dry corner and a key holder. The store ledger lists who paid for the roof. | money -32, wealth 6, deed justice 1
+> Keep using racks and charge by the tide. | Space stays flexible. A large cargo still needs a second tide to unload. | money 14, wealth 3
+> Send spice directly inland and leave the landing to fishers. | The beach clears. Spice growers pay a longer cart fee for every sack. | money -10, wealth 2, deed peace 1
+
+@ wayanad/1 x
+: Mooppan Chantu says the pepper crop was taxed before it dried. The collector has counted green berries as full sacks and asks for payment at the old rate.
+> Dry a sample and compare its weight with the collector's count. | The sample loses nearly half its weight. The collector agrees to measure dry pepper next visit. | deed justice 2, path a
+> Pay the tax in green berries now. | The collector takes the crop. Growers avoid a debt, but the market price is gone. | goods pepper -1, deed honour 1, path b
+> Hold the berries until the collector returns with a scale. | The crop dries in the store. The collector's office sends a notice for unpaid tax. | wait 2, path b
+@ wayanad/2a x
+: The dry measure is accepted. Chantu wants a roofed drying floor; the gatherers ask for a path through the forest that does not cut the pepper vines.
+> Mark a footpath and build a small drying roof. | Gatherers reach the vines without trampling them. The roof holds two loads at a time. | money -24, wealth 5
+> Ask the collector to pay half the drying floor cost. | He agrees to deduct it from next year's tax. Chantu asks for that promise in writing. | money -16, deed honour 1
+> Keep drying on woven mats and sell in small lots. | No building loan is needed. Growers make more trips to market. | wealth 2, deed trade 1
+@ wayanad/2b x
+: The berries are drying in storage, but the tax notice says the whole harvest is overdue. The growers ask Chantu whether they should sell before the collector returns.
+> Weigh the dry crop with the collector's scale. | The amount is lower than the notice. The collector corrects the count and takes the proper share. | deed justice 2
+> Sell half the pepper and keep coin for the tax. | The sale brings enough to pay. The remaining berries are held for the next market. | money 30, goods pepper -1, deed trade 1
+> Ask the village council to witness the tax count. | The collector agrees to return when the council meets. The berries stay in the store. | wait 3, deed peace 1
+@ wayanad/3 x
+: Pepper has been counted dry and the footpath is marked. Chantu asks whether each grower should dry privately or use one village floor.
+> Keep one roofed floor and publish its schedule. | Growers take turns and the collector sees one clear measure. The floor needs a keeper at harvest. | wealth 5, deed justice 1
+> Let households keep their own mats. | Small growers choose their own time. Buyers must visit several homes for a single load. | wealth 2, deed peace 1
+> Charge a small drying fee and repair the forest path. | The floor pays for its own roof and the path stays open to gatherers. | money 16, wealth 4, deed trade 1
+
+@ ponnani/1 x
+: Makhdum Zain's rice barge is waiting for a pilot. A boat crew says pirates have been seen near the channel; the pilot says the warning came from a rival crew.
+> Ask two independent fishers to check the channel. | One saw a strange sail, the other saw only a fishing net. The barge waits for daylight. | wait 1, deed learning 1, path a
+> Pay the pilot to guide the barge now. | The boat moves on the known channel. The pilot asks for an escort fee before casting off. | money -20, path b
+> Unload the rice and sell it locally. | Households buy small amounts. The barge crew refuses to return without a new pilot. | goods rice -1, wealth 2, path b
+@ ponnani/2a x
+: The fishers found no armed boat. The rice barge can sail by day, but the pilot asks to be paid even if the channel is clear.
+> Pay the pilot a fixed daylight rate. | The barge leaves with a clear receipt. The rate applies next week as well. | money -14, deed trade 1
+> Let the fishers lead the way for a share of rice. | They know the shifting shallows. The barge reaches port before the tide turns. | goods rice -1, deed peace 1
+> Wait for a second pilot to confirm the route. | Two pilots agree by evening. The boat misses the morning market but sails with less dispute. | wait 1, deed justice 1
+@ ponnani/2b x
+: The rice was sold locally. Several households ask whether the next barge will carry another load, while the crew says no pilot has been hired.
+> Recruit a pilot from the local fishers. | One fisher accepts a training wage. The barge crew will test his route knowledge on a short run. | money -12, wealth 3
+> Hire a pilot for one crossing only. | Rice can be brought in next week. The pilot gives no promise beyond that trip. | money -16, deed trade 1
+> Let households buy rice from the inland road. | The barge stays tied. Traders bring a smaller, dearer supply by cart. | wealth 2, deed peace 1
+@ ponnani/3 x
+: The channel has stayed quiet for a week. Zain asks whether the town should keep a pilot on wage or pay per crossing.
+> Pay one local pilot a seasonal wage and train a second. | The town has cover when the first pilot is away. Both keep a written route book. | money -28, wealth 5, deed learning 1
+> Pay by crossing and post the rate at the landing. | Boats know the cost before arrival. Pilots earn nothing during a quiet week. | money 16, wealth 4, deed justice 1
+> Use fishers as guides and share rice for each trip. | The boats move when the tide allows. Fishers can refuse a crossing when their catch is due. | goods rice -1, deed peace 2
