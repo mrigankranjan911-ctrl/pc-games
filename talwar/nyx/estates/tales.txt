@@ -754,3 +754,66 @@
 > Start a measured seed reserve in the headman's shed. | Households return a little grain after harvest. Doma puts the trader's terms beside the reserve rules. | goods grain -1, wealth 4, deed justice 1
 > Take a smaller loan and keep the first sheaf free. | The trader agrees after bargaining. The fields are planted, and the debt has a known end date. | money 12, deed trade 1
 > Let each household store its own seed. | Families choose their own measure. The poorest plots may still need help before the next rains. | deed peace 1, wealth 2
+
+@ pali_m/1 x
+: Patil Yesaji's rice store has a leaking roof. The village has enough timber for repairs, but the carpenter says half the rafters are already promised to the fort.
+> Inspect the rafters with the carpenter and fort clerk. | Two are marked for the fort, three are not. Yesaji offers to buy the unmarked timber at the listed price. | deed justice 2, path a
+> Cover the rice with borrowed sailcloth. | The sacks stay dry for now. The boat owner asks for his cloth back before the next trip. | money -12, path b
+> Move the rice to three household sheds. | The grain is divided and safer than one store. The households ask who will count it at harvest. | goods rice -1, deed peace 1, path b
+@ pali_m/2a x
+: The carpenter has repaired the roof with unmarked timber. The fort clerk wants a receipt for the rafters it has not yet collected.
+> Give him the inventory and a delivery date. | He signs for the three rafters and leaves the village store alone. | deed honour 1
+> Ask the fort to pay for any further timber. | The clerk agrees to request coin from the quartermaster. The repair crew waits two days. | wait 2, wealth 2
+> Set aside rice instead of more timber. | The fort takes grain as payment. The household sheds now have less seed for planting. | goods rice -2, deed trade 1
+@ pali_m/2b x
+: The rice is in three sheds. One keeper has left town to find work and has not told anyone where he stored his key.
+> Ask each household to open its shed in front of witnesses. | All three stores are counted. The missing key is found in the keeper's grain measure. | deed justice 2
+> Give the store keys to the headman. | Yesaji accepts, but asks another family to witness every count. | deed peace 1
+> Sell the shared rice and divide the coin. | The keepers settle their accounts. The village has no common grain if the next roof fails. | money 24, wealth 2, deed trade 1
+@ pali_m/3 x
+: The roof is sound and the grain is counted. Yesaji wants a reserve that can survive another leak and still leave enough seed for the fields.
+> Keep one raised store and appoint two key holders. | Rice sits above the floor and both keepers sign each opening. The carpenter asks for next year's repair work. | money -16, wealth 4, deed justice 1
+> Keep small household stores with a shared count. | Each family controls its own grain. The headman checks measures before the rains. | goods rice -1, deed peace 2
+> Sell the reserve and buy timber before the fort does. | Timber is stacked by the village. The households keep coin, but have little grain on hand. | money 20, wealth 3
+
+@ wai/1 x
+: Bhat Moro's rice field is claimed by two cousins after their boundary bund washed out. The next flood will decide the line if nobody rebuilds it first.
+> Walk the old bund with both cousins and their tenants. | The tenants remember the bend better than the cousins. A new line is marked with three stones. | deed justice 2, path a
+> Pay masons to rebuild the bund along the old map. | Water is kept in the fields. One cousin says the map was copied after the last dispute. | money -24, wealth 4, path b
+> Divide this season's water by the household count. | Both cousins get water. Neither agrees the boundary has been settled. | deed peace 1, path b
+@ wai/2a x
+: The stones mark the line. One cousin has removed a stone at night and replaced it closer to the stream.
+> Put the tenants' marks on the stone and record them. | The mark is visible to both fields. The cousin returns the stone before the next irrigation turn. | deed justice 2
+> Let the village council set the water hours. | Both plots receive the same number of turns. The council says the boundary can wait until harvest. | deed peace 1
+> Ask the district clerk to seal the new line. | The clerk takes the map and charges for a copy. The stone stays where it is. | money -10, deed honour 1
+@ wai/2b x
+: The rebuilt bund holds. The cousins have agreed to a water split but now argue about who will repair the stonework after the flood.
+> Share the repair by field acreage. | The larger field contributes more stone. The tenants are glad to be done counting buckets. | deed justice 1, wealth 3
+> Have the village provide labor in exchange for a water share. | Workers repair the weakest section. The cousins contribute food for the crew. | food -1, deed peace 1
+> Repair only the break and leave the rest. | It is cheap this week. The next storm will find the unlined section. | money -8, wealth 1
+@ wai/3 x
+: Rice is growing on both sides of the marked line. Bhat Moro asks whether to put the boundary in the court book or keep the agreement among the households.
+> Copy the line into the court book with tenant witnesses. | The clerk seals it. Both cousins pay a small fee and keep the same water hours. | money -12, deed honour 1, wealth 3
+> Keep the stones and publish the irrigation rota locally. | The village can check the hours at the well. The court charges nothing and promises nothing. | deed peace 2, wealth 3
+> Sell the disputed strip and divide the payment. | The buyer plants rice on both sides. The cousins stop arguing over it and resent the buyer instead. | money 32, deed trade 1
+
+@ chaul/1 x
+: Mestre Paulo's silk boat is waiting for a pilot. A harbor clerk says the channel has shifted; the boatmen say the clerk is charging for a chart he has not updated.
+> Ask two pilots to mark the shoals at low tide. | Their marks disagree at one bend. The clerk checks the water and offers to correct his chart. | deed learning 2, path a
+> Pay the clerk and use the old chart. | The boat sails before noon. The crew keeps a rope ready where the old chart shows deep water. | money -18, path b
+> Unload the silk and send it by road. | The cargo reaches the buyer after a long journey. The boat waits empty and earns nothing. | money -24, wealth -2, path b
+@ chaul/2a x
+: The pilots agree on the safer bend. A merchant wants to bring another silk load before the harbor chart is copied.
+> Wait for the chart to be corrected and witnessed. | The copy arrives after a day. The merchant pays for the delay and keeps the route. | wait 1, deed honour 1
+> Hire both pilots for the next crossing. | They guide the boat in turns. Their fee is high, and neither claims to know every current. | money -30, wealth 3
+> Mark the safe bend on the harbor wall. | Boatmen can see the mark from the landing. The clerk asks for money to repaint it each season. | money -8, deed peace 1
+@ chaul/2b x
+: The road shipment arrived, but the buyer deducted for damp silk. Paulo asks for a covered cart; the cartman wants the full fee before loading.
+> Pay the cartman and inspect each bundle before sealing. | The silk travels dry. Paulo keeps a sample seal so the next buyer can check the load. | money -20, deed justice 1
+> Ask the buyer to split the loss by damp bundle. | He agrees after opening the cargo. The cartman refuses to carry the next load without advance coin. | money 12, deed trade 1
+> Hold the cart until the harbor channel is checked again. | The cartman leaves. Paulo waits for the next tide and loses a market day. | wait 2, wealth -2
+@ chaul/3 x
+: The harbor chart is corrected and the silk buyers are back. Paulo wants a pilot fund; the cartmen want better cover on the road.
+> Collect a small harbor fee for pilot work. | Pilots update the chart after each season. Boatmen see the fee before they load. | money 16, wealth 5, deed justice 1
+> Build covered carts and keep using the road. | Silk can travel in rain. The cart shed costs coin and takes space from the landing. | money -32, wealth 6
+> Share each shipment between boat and road. | A delay will not hold the whole order. Both crews earn less from every trip. | money -12, wealth 3, deed peace 1
