@@ -1258,3 +1258,66 @@
 > Keep the channel maintained and accept the order at a safe pace. | The dye stays consistent. The buyer agrees to a later delivery after seeing the first length. | money -12, wealth 5, deed justice 1
 > Take the full order and hire extra hands. | The workshop earns well. The extra workers need clean water and a place to sleep. | money 30, wealth 5, deed trade 1
 > Limit the blue vat to small batches. | No one rushes the water or cloth. The buyer orders less than he first offered. | wealth 3, deed peace 1
+
+@ charaideo/1 x
+: Deodhai Phu says the silk store's floor has settled after a week of rain. The weavers want to move the cocoons; the carpenter says the wall will crack if the load shifts all at once.
+> Move one basket at a time and watch the wall. | The floor stays level. The carpenter marks a crack and asks for timber before the next rain. | deed learning 1, path a
+> Pay for a raised rack in the dry hall. | The cocoons are moved safely. The hall is crowded and the next weaving order must wait. | money -22, path b
+> Sell the cocoons before they spoil. | A trader takes them quickly. The weavers lose their material and ask who will replace it. | money 28, wealth -2, path b
+@ charaideo/2a x
+: The wall crack has widened. The carpenter wants to shore it with timber, but the storekeeper worries the work will block the loom doorway.
+> Shore the wall and move the loom for a day. | The wall is held and the doorway stays clear. The weavers lose one day's work. | money -18, wait 1
+> Build a second rack in the open shed. | The cocoons stay dry if the rain holds. The carpenter has less timber for the wall. | wealth 3, deed peace 1
+> Ask the weavers to help move the loom. | They shift it together and leave room for the carpenter. He asks the storekeeper to keep the doorway clear. | deed justice 1
+@ charaideo/2b x
+: The sale paid for the store roof, but the weavers need new cocoons before they can work. The trader can bring them after the next river journey.
+> Place a smaller order and pay the boat fee. | The first baskets arrive before the next rain. The weavers split them by loom and record each share. | money -24, wealth 4
+> Borrow cocoons from a neighboring weaving house. | Work restarts immediately. The loan must be repaid in silk, not coin. | goods silk -1, deed trade 1
+> Wait for the trader and repair the wall meanwhile. | The building is sound before fresh stock arrives. The looms stay quiet for another week. | money -15, wait 7
+@ charaideo/3 x
+: The store is dry and silk work has resumed. Deodhai Phu asks whether to invest in a strong hall or keep the village's stock split among smaller rooms.
+> Repair the hall and raise a common silk store. | The carpenter finishes the wall. Weavers share the rack and keep a joint count of the cocoons. | money -32, wealth 6, deed justice 1
+> Keep stock in household rooms and mend the hall only. | Each family guards its own supply. Small weavers can still borrow space when they need it. | money -14, wealth 3, deed peace 1
+> Sell silk by small orders and build slowly. | The work continues at a careful pace. The carpenter gets paid from each completed bundle. | money 20, wealth 4, deed trade 1
+
+@ majuli/1 x
+: Satradhikar Madhav's rice field is under water after the channel rose overnight. A boat can reach the grain shed, but the lower households have not been heard from.
+> Send the boat to check each household before the shed. | The boat finds two families on a roof and one dry grain pot. The shed can wait until they are safe. | food -1, deed justice 2, path a
+> Move the grain sacks to higher ground first. | The seed is saved. The boat returns after the current slows, and the lower families are still waiting. | goods rice 1, path b
+> Ask the boatman to take a rope and scout the bank. | He marks the safer channel and reaches one family. The rest need another boat. | wait 1, deed learning 1, path b
+@ majuli/2a x
+: The two families are safe, but one household's rice pot was swept away. Madhav wants to open the store; the keeper asks how much seed must remain.
+> Measure a household share and a seed share separately. | The families receive food and next season's seed is kept dry. The keeper writes both amounts. | goods rice -2, deed justice 2
+> Open the store until every family has a pot. | Nobody leaves hungry today. The seed reserve is smaller than the keeper wanted. | goods rice -3, morale 2
+> Bring rice by boat from the next island. | The store stays sealed. The boat fee is high after the flood and the family waits for the tide. | money -20, wait 1
+@ majuli/2b x
+: The grain sacks are high and dry. A boatman says the main channel has shifted; the lower families are visible from a sandbar but the current is too strong.
+> Wait for the tide to fall and mark the new channel. | The boat reaches the households safely at dusk. The boatman draws the turn on a plank. | wait 1, deed learning 2
+> Send a second boat with a shallow draft. | It reaches the sandbar and carries one family at a time. The boat owner wants a repair fee. | money -16, deed justice 1
+> Keep the boat at the grain shed. | The seed remains secure. The families on the far bank must wait for the current to ease. | goods rice 1, deed peace -1
+@ majuli/3 x
+: The flood has fallen. Madhav asks for a raised grain shed and a boat rota; the boatmen want their repairs paid before the next crossing.
+> Raise the shed and set a shared crossing rota. | The grain sits above the flood mark. Boat crews know when their turn begins and who pays for a broken oar. | money -30, wealth 6, deed justice 2
+> Pay for the boats first and store grain in household lofts. | Families can reach a boat when needed. Their small stores are harder to count for seed. | money -18, goods rice -1, deed peace 1
+> Keep one boat on call through the rainy season. | The boatman receives a steady wage. The village still has one crossing for every household. | money -24, wealth 4
+
+@ sualkuchi/1 x
+: Tanti Rupai's silk dyers have been given a tax count based on last year's output. The water was low this season, and several vats never opened.
+> Count the active vats with the tax clerk. | The clerk removes the closed vats from the roll. Rupai shows which ones can open after the next rain. | deed justice 2, path a
+> Pay the old count and appeal after selling the silk. | The tax is settled now. The dyers must borrow for fresh thread and dye. | money -28, path b
+> Close every vat until a new count is made. | The clerk sends a notice. The dyers keep their supplies but lose the week's orders. | wait 2, wealth -2, path b
+@ sualkuchi/2a x
+: The clerk corrected the count. The open vats need dye plants, but a supplier has held a bundle at the ferry until his fee is paid.
+> Ask for a receipt showing the ferry fee and tax separately. | The supplier's fee is smaller than the clerk's tax. Rupai pays the right amount and receives the bundle. | money -10, deed justice 1
+> Buy dye plants from a nearby grower. | The bundle arrives before dusk. The grower asks for payment in silk after the vat is emptied. | goods silk -1, deed trade 1
+> Wait until the supplier comes to the village. | The fee may be lower. The vats stay idle until he returns from the ferry. | wait 2, wealth -2
+@ sualkuchi/2b x
+: The tax is paid. The dyers have started borrowing thread, and a lender wants their next silk bundle as payment before the dye is ready.
+> Ask the lender to wait for a finished bundle and clear measure. | He agrees to take one bolt after inspection. The dyers keep enough thread for another order. | deed justice 1, wealth 3
+> Pay the lender from the sale before buying more dye. | The debt closes. The vats can open only after another supplier reaches the ferry. | money -22, wait 2
+> Share one vat between two weaving houses. | Both houses can dye a small lot. Their delivery dates must be written on the door. | deed peace 2, wealth 2
+@ sualkuchi/3 x
+: The water has risen and the vats can reopen. Rupai wants a tax count tied to actual output and a dye supply that does not depend on one ferry seller.
+> Keep a vat register and buy from two growers. | The clerk can count each open vat. Dyers split their orders and do not wait on one supplier. | money -18, wealth 5, deed justice 2
+> Pay the tax on output and keep the old supply route. | The rate is fair. The ferry seller remains the only source for dye plants. | wealth 3, deed honour 1
+> Share a reserve of dye plants among the weaving houses. | Small vats can start on time. Each house contributes a little after selling its silk. | goods silk -1, deed peace 2, wealth 4
