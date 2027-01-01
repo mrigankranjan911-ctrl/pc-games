@@ -376,3 +376,66 @@
 > Mark the water stops and post the lawful fee. | Drivers can plan their loads. Lakha pays a boy to replace the faded boards each month. | money -12, wealth 5, deed justice 1
 > Send a smaller train with the recovered fee as reserve. | The load is light and the guards are paid. The town receives enough salt for the week. | goods salt 1, money 10, deed trade 1
 > Wait for a royal patrol to clear the road. | The patrol arrives late. The caravan leaves safely, after the best market day has passed. | wait 3, wealth -2
+
+@ sanganer/1 x
+: Chhipa Ramu's paper sheets are drying on the roof when a buyer says the sizing has made them blot. The women at the vats say the buyer kept the paper in the sun too long.
+> Test a sheet from each drying rack. | The roof-side sheets are sound; the buyer's sample came from a damp bundle. Ramu offers to replace only that bundle. | deed learning 2, path a
+> Pay the buyer for half the disputed stock. | The buyer takes the coin and leaves. Ramu keeps the remaining sheets for local orders. | money -20, wealth 2, path b
+> Sell the stock to the next trader without a warranty. | The next trader accepts a lower price. The village gets coin today and a reputation to repair later. | money 24, deed trade 1, path b
+@ sanganer/2a x
+: The racks have been checked. One shaded rack is slow to dry, and the next order asks for paper before the monsoon.
+> Build a ventilated drying shelf from local timber. | The sheets dry evenly. Ramu pays the carpenter in paper for his children's school copybooks. | money -18, wealth 4
+> Turn the racks twice each day. | The workers keep the old system and add a shift. Nobody wants to be the first to forget the count. | wait 1, deed honour 1
+> Ask the buyer to inspect the next bundle here. | He comes with his own clerk and sees the process. The price is fair, though the order is smaller. | wealth 3, deed justice 1
+@ sanganer/2b x
+: The lower price brought coin but not trust. A local clerk has rejected a petition written on the disputed paper and wants a fresh copy by tomorrow.
+> Recopy the petition on a verified sheet. | The clerk accepts it. Ramu writes the bundle number in the margin for the next buyer. | goods paper -1, deed justice 1
+> Ask the clerk to test the paper before rejecting it. | The ink holds. The petition is delayed a day while the clerk checks each page. | wait 1, deed learning 1
+> Pay another scribe to use his own stock. | The copy is delivered on time. The village pays a fee it had not planned for. | money -10, deed peace 1
+@ sanganer/3 x
+: A new stack is ready. Ramu proposes selling under a village mark; the traders say a mark is useful only if someone stands behind it.
+> Set a quality mark and keep sample sheets in the shop. | Buyers can compare each bundle. Ramu says the sample shelf needs dusting more often than he does. | money -8, wealth 5, deed honour 1
+> Take a large order at the trader's price. | The vats stay busy for a month. Workers receive wages on time and lose their own small orders. | money 30, wealth 4, deed trade 1
+> Reserve paper for village petitions and accounts. | The clerk stops borrowing sheets from the temple store. The paper makers earn less this week. | goods paper -1, deed justice 2
+
+@ sambhar_v/1 x
+: Kharwal Deva's salt pans have a lender's mark on every third basket. The lender says the debt is overdue; the workers say the last measure was short.
+> Weigh the marked baskets in front of both sides. | Two baskets are lighter than the agreed load. The lender accepts a smaller payment and orders new scales. | deed justice 2, path a
+> Pay the marked share to keep the pans open. | Salt goes to the lender. The workers continue, but ask when their own wages will be counted. | goods salt -2, path b
+> Close the pans until the ledger is checked. | The workers keep their hands. The lender threatens to take the drying racks as payment. | wealth -3, deed honour 1, path b
+@ sambhar_v/2a x
+: The basket weights settled the old dispute. The lender offers a new loan for repairing the pans, at a rate Deva calls "generous for a man who brought his own scales."
+> Ask for the rate and due date in writing. | The rate is high but clear. Deva has time to decide before the paper is signed. | deed learning 1
+> Let the workers own a share of the repaired pans. | The lender reduces his advance. The workers put their names beside the shares and start the work. | money -15, wealth 4, deed justice 1
+> Refuse the loan and repair one pan at a time. | Production is smaller. Deva owes no lender and misses the first dry-weather market. | wealth 2, wait 2
+@ sambhar_v/2b x
+: The lender has set a date to claim the racks. Salt workers propose giving him a fixed amount from each basket instead of the equipment.
+> Negotiate a measured share with a witness. | He agrees to take one basket from every ten. The workers keep the racks and check the count. | goods salt -1, deed justice 1
+> Buy the debt from the lender. | He sells the note at a discount. Deva owes you coin instead, and asks for a calendar. | money -35, deed trade 1
+> Let the racks go and start over. | The workers take their tools home. The lender gets wood and iron, not another season of salt. | wealth -4, deed peace 1
+@ sambhar_v/3 x
+: The pans are producing again. Deva must choose whether to borrow for all of them, grow slowly or sell a larger share of the salt.
+> Repair the remaining pans from a worker-owned fund. | Each worker contributes a little after the sale. The lender's note is closed and the racks stay put. | money -18, wealth 6, deed honour 1
+> Take the advance with a fixed basket share. | The pans are mended before the dry wind ends. The lender receives his portion every market day. | money 20, wealth 5, deed trade 1
+> Keep only the sound pans in use. | Salt production stays modest. No worker is asked to borrow for a repair. | goods salt 1, wealth 2
+
+@ bairat/1 x
+: Gujar Hema's grain herd is penned near the old road. A tiger has taken two calves, and the herders disagree whether its track points toward the hills or the market.
+> Let the herders map the tracks before a hunt. | They find a second set leading away from the pens. A calf is missing, but nobody wastes a spear on the wrong hill. | deed learning 2, path a
+> Build a thorn pen around the young animals. | The calves are safer. The thorn cutters ask for coin before they bring their tools. | money -16, wealth 3, path b
+> Send armed men after the tiger. | They follow the first prints until dark and return with no animal. A herder's son has a cut hand. | men -1, deed battle 1, path b
+@ bairat/2a x
+: The tracks lead to a dry ravine. Hema wants the herd moved for a week, but the grazing there belongs to another settlement.
+> Ask that settlement for a temporary grazing share. | Their headman asks for two calves' worth of grain. Hema accepts the price and keeps the herd together. | goods grain -1, deed peace 2
+> Move the herd at night without asking. | The grass is good. A boundary watch brings the matter to the next court day. | wealth 2, deed honour -1
+> Keep the herd home and feed it from stores. | The animals rest. Grain stores fall quickly, but no boundary claim is made. | goods grain -2, wealth -2
+@ bairat/2b x
+: The pen is built. The thorn fence keeps the tiger out for now, but the market road has been narrowed by the new enclosure.
+> Set a gate and keep it open during market hours. | Carts pass in daylight. The herders close the gate each evening and count the calves. | wealth 3, deed justice 1
+> Move the pen farther from the road. | The road clears. The new pen takes an extra day to reach and needs more rope. | money -14, wealth 2
+> Pay the road keeper to guide carts past the enclosure. | He learns the route and charges every driver for remembering it. | money -8, morale -1
+@ bairat/3 x
+: The herd has returned to the usual pasture. Hema asks for a night watch, while the other settlement wants last week's grazing payment recorded.
+> Record the grazing payment and rotate a shared watch. | Both settlements sign the list. The watch begins with a borrowed lantern and a very loud bell. | goods grain -1, deed justice 2, wealth 3
+> Keep the herd inside its new pen. | The calves are protected. Hema buys extra fodder and the grazing land grows wild. | money -20, wealth 2
+> Send a small group to watch the ravine. | The tiger stays away from the pens. The watch misses one market morning. | wait 1, deed peace 1
