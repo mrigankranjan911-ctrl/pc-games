@@ -817,3 +817,66 @@
 > Collect a small harbor fee for pilot work. | Pilots update the chart after each season. Boatmen see the fee before they load. | money 16, wealth 5, deed justice 1
 > Build covered carts and keep using the road. | Silk can travel in rain. The cart shed costs coin and takes space from the landing. | money -32, wealth 6
 > Share each shipment between boat and road. | A delay will not hold the whole order. Both crews earn less from every trip. | money -12, wealth 3, deed peace 1
+
+@ torvi/1 x
+: Gavandi Malik's cotton workshop is short of iron pins for its loom frame. The smith wants payment now; the weavers say the last pins broke within a month.
+> Bring the broken pins to the forge and compare them. | The iron is soft and the smith agrees to replace the batch. The weavers lend him a sound pin as a sample. | deed justice 2, path a
+> Pay for new pins from another forge. | The loom is repaired today. The local smith loses the order and asks who will buy his next work. | money -20, path b
+> Tie the frame with rope until the next market. | The loom runs slowly. Malik refuses to load a full warp onto it. | wait 1, wealth -2, path b
+@ torvi/2a x
+: The forge has replaced the weak pins. Malik wants two spares kept beside the loom, but the smith asks for a deposit before making them.
+> Pay half now and half after the pins hold. | The smith accepts and tests each pin in the frame. Malik signs the payment after a week's use. | money -12, deed honour 1
+> Ask the weavers to buy the spares together. | They pool coin and store the pins in the workroom. Nobody can borrow them without a mark. | money -10, wealth 3
+> Use the old pins for small repairs only. | The loom frame stays sound. A second order waits while the smith makes the spares. | wait 2, wealth 2
+@ torvi/2b x
+: The rope has held, but one knot is cutting into the frame. The weavers want a repair before the next heavy cotton warp.
+> Buy a pin at the next market and keep the loom idle. | The frame is safe. The weavers make smaller cloth by hand until the pin arrives. | money -8, deed justice 1
+> Ask Malik to turn the frame and use the sound side. | The loom runs at half speed. Nobody risks loading the damaged joint. | wealth 2, deed learning 1
+> Pay the smith to fit a pin from his stock. | He does the work today, then asks for a standing order. | money -14, wealth 3
+@ torvi/3 x
+: The loom is working again. Malik asks whether the workshop should keep its own spare iron or buy only when a pin fails.
+> Keep a shared repair box with two spare pins. | Each loom adds one coin to the box. The smith writes the sizes on the lid. | money -15, wealth 4, deed justice 1
+> Order a whole new frame from the forge. | The frame will last longer. The workshop owes the smith through two market weeks. | money -35, wealth 5, deed trade 1
+> Continue repairs as needed. | The old frame stays in service. Malik keeps a rope tied nearby and watches the knots. | wealth 2, deed peace 1
+
+@ pandharpur/1 x
+: Chokha Mang's sugar cart is blocked by a dispute over who may use the road to the river. Two households have stacked grain bags across the lane.
+> Ask each household to show its road claim. | The claims overlap only at the ferry bend. Chokha marks a place for carts to pass while the elders compare maps. | deed justice 2, path a
+> Pay the two households to move the bags today. | The sugar reaches the ferry. Both households ask for the same payment again next week. | money -15, path b
+> Carry the sugar around the fields. | The load reaches the river late and loses one sack to a torn tie. | goods sugar -1, wait 1, path b
+@ pandharpur/2a x
+: A shared ferry bend is marked. The households disagree about who repairs the road after sugar carts leave ruts in the wet ground.
+> Have the cart owners supply gravel each market day. | The road improves slowly. The households stop blocking it and keep the gravel list. | goods grain -1, deed justice 1
+> Hire a crew and charge each cart a posted fee. | The crew fills the ruts. One merchant complains, then pays when his cart passes. | money -22, wealth 4, deed trade 1
+> Send carts only after the ground dries. | The road holds. Chokha misses the best river price for sugar. | wait 2, wealth -2
+@ pandharpur/2b x
+: The sugar crossed by the field track. One farmer reports that the cart tore a channel into his plot, and asks for repair before the next watering.
+> Pay the farmer for the damaged channel. | The field receives water again. Chokha asks the cartmen to use the marked lane next time. | money -12, deed justice 1
+> Repair the channel with the cart crew. | They bring a shovel and finish by dusk. The sugar sale covers their meal, not their full wage. | food -1, deed peace 1
+> Offer the farmer a share of the sugar sale. | He accepts after checking the amount. Chokha records the agreement at the ferry. | money -8, deed trade 1
+@ pandharpur/3 x
+: The road to the ferry is passable. Chokha asks whether a public lane should be maintained by toll, cart labor or a seasonal pause.
+> Post a small cart fee for gravel and repairs. | The fee is fixed and visible. The ferry keeper keeps a separate count from his own charges. | money 12, wealth 4, deed justice 1
+> Set a rota for cart owners to bring gravel. | The road stays open without a clerk. The largest traders must bring more stone than the small ones. | goods grain -1, deed peace 2
+> Close the lane when the ground is wet. | The fields are spared damage. Sugar carts lose two weeks of river trade. | wealth -3, deed honour 1
+
+@ bagalkot/1 x
+: Gauda Basappa's grain stacks are low after a dry stretch. The canal guard is charging water by field, but one of the smaller plots has been left off his list.
+> Walk the canal with the omitted farmer and guard. | A broken marker explains the missing plot. The guard adds it to the rota without charging a second time. | deed justice 2, path a
+> Pay for a private turn of water tonight. | The small field is watered. The guard's receipt does not say which canal turn was bought. | money -10, path b
+> Let the larger fields take the next turn. | More grain may be saved overall. The small farmer says his seed will not wait. | wealth 2, deed peace -1, path b
+@ bagalkot/2a x
+: The field is on the rota now. The canal is low and the upper farms want longer turns before the water reaches the lower plots.
+> Keep the order written on the canal post. | The upper farms get their turn and stop early. The lower plots receive water before dark. | deed justice 2
+> Let each farm take the same number of pots. | Small plots benefit. Large fields complain their water does not cover the full acreage. | deed peace 1, wealth 2
+> Pay the guard to open the gate longer. | Water reaches every field. The guard asks for a private fee again next week. | money -14, wealth 3
+@ bagalkot/2b x
+: The lower plot has not been watered. Its owner offers grain for a new channel, while the upper farms say they already paid for the main canal.
+> Dig a short branch channel with the lower households. | Water reaches the plot. The households carry the cost in labor and the upper farms keep their main turn. | wait 2, deed justice 1
+> Pay for a branch and record who maintains it. | The channel is ready before the field dries. The names on the repair list are read aloud. | money -20, wealth 4
+> Give the farmer grain for seed instead of water. | He can plant another patch. The dry plot remains unused through this season. | goods grain -1, deed peace 1
+@ bagalkot/3 x
+: The water has fallen again. Basappa wants a rule for the next dry month that does not depend on who knows the guard.
+> Post a turn schedule and collect one shared repair fee. | The guard follows the board. The fee pays for a new marker where the old one broke. | money 10, wealth 4, deed justice 2
+> Let farmers appoint a water keeper by rotation. | Each household keeps the gate for a day. The guard must show his receipt to the keeper. | deed peace 2, wealth 2
+> Buy grain now and wait for the rains. | Families have food for the lean weeks. The lower fields will be planted only after the monsoon. | money -24, goods grain 2, wealth -2
