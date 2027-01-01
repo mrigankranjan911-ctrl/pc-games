@@ -691,3 +691,66 @@
 > Keep a receipt book at both gates and post the rate. | Each payment can be checked against the same page. The clerk asks for ink and a locked box. | money -12, wealth 5, deed justice 2
 > Use one gate for village grain on market days. | Drivers know which clerk to find. The other gate still charges passing caravans. | wealth 3, deed peace 1
 > Sell from village stores to avoid the gate. | Buyers come to Jalna instead. The village pays less toll and the town market loses a share. | money 20, wealth 2, deed trade 1
+
+@ ramtek/1 x
+: Joshi Vaman's rice nursery has been trampled by a tiger coming down from the hill. The watch says the animal crossed near the shrine path; the farmers want the path closed.
+> Move the nursery plots away from the track. | The seedlings are replanted beside the lower stream. The water carrier asks for help with the longer walk. | wait 2, deed peace 1, path a
+> Keep watch at the path and protect the seedlings. | A watchman sees the tiger pass without entering the field. His family wants his pay delivered on time. | money -12, path b
+> Pay for seed rice from the next village. | The nursery can be replanted at once. The seller asks to be paid before the next harvest. | money -18, goods rice 1, path b
+@ ramtek/2a x
+: The lower nursery is safe, but the stream has a narrow crossing. Vaman says carts cannot carry the seedlings until the stones are set.
+> Ask the farmers to lay stones after planting. | The crossing is ready before the next cart. Farmers miss one morning of field work. | wait 1, wealth 3
+> Pay a mason to build a small bridge. | Carts cross with the seed trays. The mason wants a place to store his tools near the stream. | money -26, wealth 5
+> Carry trays by hand and leave the crossing as it is. | The seedlings arrive undamaged. The farmers' backs do not thank anyone. | morale -1, deed peace 1
+@ ramtek/2b x
+: The guard kept the tiger away. A second watchman says the night pay was promised from the rice sale, which has not happened.
+> Pay the watch from the seed reserve and refill it later. | The guard stays through the week. Vaman records the loan beside the nursery count. | goods rice -1, deed honour 1
+> Rotate the watch among field households. | Nobody is paid, though each household loses an evening. The guard returns to his own plot. | deed peace 1, wait 1
+> Sell part of the seed rice to cover the watch. | The guard is paid. The nursery will have fewer seedlings if the tiger returns. | money 14, goods rice -1, deed trade 1
+@ ramtek/3 x
+: The next rice crop is planted. The path remains open to the hill and the village must decide who will watch the nursery through the growing season.
+> Keep a paid watch on market nights and share the rota. | The guard has regular pay; farmers cover the other nights. The route is marked for travelers. | money -15, wealth 4, deed justice 1
+> Build a fenced seed plot by the stream. | The nursery is harder to reach from the hill. The fence needs repair after every heavy rain. | money -22, wealth 5
+> Let each household raise its own seedlings. | No single plot attracts a large loss. The harvest will be uneven across the village. | goods rice -1, deed peace 1
+
+@ pachmarhi/1 x
+: Thakur Bhura's spice gatherers returned with empty baskets from a grove they used last season. A timber crew has marked the trees for a road through the same patch.
+> Walk the marked line with gatherers and carpenters. | They find spice vines beside the proposed road. The crew agrees to shift its line uphill. | deed justice 2, path a
+> Pay the crew to cut a narrower road. | The carts fit through. The gatherers lose one grove and keep another. | money -20, wealth 3, path b
+> Send the spice gatherers to a different slope. | They find a smaller patch after a long walk. The timber crew begins clearing. | wait 2, goods spice 1, path b
+@ pachmarhi/2a x
+: The road line has moved uphill. Rain has softened the new slope, and the carpenters ask for a stone culvert before they bring carts.
+> Build a culvert before the rains deepen. | Water passes under the track. The crew can bring timber without crossing the spice vines. | money -28, wealth 5
+> Use the old footpath for spice baskets only. | The gatherers carry smaller loads. The cart road stays closed until the ground firms. | wait 3, goods spice 1
+> Ask the timber crew to clear a drain as part of the job. | They do it, but the road remains narrow for carts. Thakur Bhura pays the crew a little extra. | money -12, deed trade 1
+@ pachmarhi/2b x
+: The gatherers found a second spice patch. The timber crew has already cleared trees where the old path crossed, and their foreman offers to buy the baskets.
+> Sell the spice but reserve the path for walking. | The foreman pays a fair price. Gatherers keep access to the remaining slope. | money 22, wealth 3, deed justice 1
+> Ask the crew to mark a safe crossing. | They place two posts and leave the footpath open. The spice baskets reach the village by dusk. | deed peace 1, wait 1
+> Refuse the sale and gather only on the far slope. | The forest stays quiet near the road. The village earns less from the next market. | goods spice 1, wealth -2
+@ pachmarhi/3 x
+: Spice and timber both move through the new road. Bhura wants a posted boundary so the next crew knows where the grove begins.
+> Mark the grove and the cart road together. | Gatherers choose the boundary trees. The timber foreman copies the line onto his order. | wealth 5, deed justice 2
+> Charge a small road fee and use it for the culvert. | Carts pay at the village edge. The crew agrees to clear the drain once each season. | money 16, wealth 4, deed trade 1
+> Keep the path for gatherers and sell spice directly. | The baskets go to market on foot. The road carries timber only and the two trades stay apart. | money 20, deed peace 1
+
+@ katol/1 x
+: Gowari Doma's grain crop is thin after a dry month. A trader offers a seed loan if the herders promise to sell him every first sheaf.
+> Ask the trader to price the loan against the seed bag. | His interest is higher than he said aloud. Doma asks him to write both sums on the same page. | deed justice 1, path a
+> Take the seed and promise the first sheaf. | The field is planted. The household has grain now and a buyer waiting at harvest. | money 20, food 1, path b
+> Share seed from three households. | Each sows a smaller plot. The trader leaves without a contract. | goods grain -1, deed peace 1, path b
+@ katol/2a x
+: The written loan shows a large fee. The trader says it is for transport; the seed bag has been stored in Doma's own shed.
+> Offer to repay the seed cost and no transport fee. | The trader accepts after Doma shows the dry shed. The remaining sum is written clearly. | money -14, deed justice 2
+> Ask the village headman to witness a new agreement. | The trader lowers the fee and signs before the headman. Doma keeps a copy on cloth. | deed honour 1, wealth 2
+> Refuse the loan and return the seed. | Doma plants the shared seed instead. The dry plot may yield less, but no debt follows it. | goods grain -1, deed peace 1
+@ katol/2b x
+: The shared seed is in the ground. One household's goats entered the next plot at dawn, and the neighbors want the damaged rows counted before noon.
+> Count the damaged rows with both households. | They agree on the loss and move the goats behind a rope line. The grain reserve covers a small repayment. | goods grain -1, deed justice 1
+> Ask the goat keeper to work the other field at harvest. | The farmer accepts labor instead of seed. The goat keeper asks to choose the work day. | deed peace 1
+> Replace the seed from your own store. | The damaged field is replanted. The reserve is smaller and needs refilling after harvest. | goods grain -2, wealth -1
+@ katol/3 x
+: The crop has come up unevenly. Doma asks whether the village should borrow for seed again or keep a reserve for the next dry spell.
+> Start a measured seed reserve in the headman's shed. | Households return a little grain after harvest. Doma puts the trader's terms beside the reserve rules. | goods grain -1, wealth 4, deed justice 1
+> Take a smaller loan and keep the first sheaf free. | The trader agrees after bargaining. The fields are planted, and the debt has a known end date. | money 12, deed trade 1
+> Let each household store its own seed. | Families choose their own measure. The poorest plots may still need help before the next rains. | deed peace 1, wealth 2
