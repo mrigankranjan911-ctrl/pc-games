@@ -2113,6 +2113,9 @@ func _kingdoms() -> void:
 		t.add_child(Kit.label("%s%s" % [World.cap(w.realm_name(id)), "  ·  %s" % w.lord_name(lord_) if lord_ != "" and World.cap(w.realm_name(id)) != w.lord_name(lord_) else ""], 17, Kit.GOLD, Kit.semi))
 		if id != "mine":
 			_note(t, World.data.realms[id].text)
+		if id != "mine":
+			_note(t, "%s %s." % [World.cap(w.realm_name(id)), Purse.word(w, id)], Kit.ROSE if w.s.realms[id].owed > 0 else Kit.DIM)
+			_act(r, "His purse", PursePages.king.bind(self, id, _kingdoms)).size_flags_vertical = SIZE_SHRINK_CENTER
 		_note(t, "Holds %s.%s%s" % [", ".join(held), " At war with %s." % ", ".join(foes) if not foes.is_empty() else "", " Thinks %s of you." % _rel_text(w.s.realms[id].rel) if id != "mine" else ""], Kit.CREAM)
 	if w.s.own != "":
 		_act(box, "Rule your kingdom", ReignPages.rule.bind(self))

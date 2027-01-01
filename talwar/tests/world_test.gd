@@ -136,7 +136,7 @@ func talking() -> void:
 	for t in World.data.talks:
 		var at: String = t.who + "/" + t.moment
 		check(World.data.comps.has(t.who) or World.data.kin.has(t.who), at + " is somebody")
-		check(t.says != "" and t.picks.size() >= (1 if t.moment == "lover" else 2), at + " has words and choices")
+		check(t.says != "" and t.picks.size() >= 3, at + " has words and choices")
 		for k in t.picks:
 			check(k[1] != "" and k[2] != "", at + " answers everything")
 			for c: String in k[3].split(",", false):
@@ -160,7 +160,7 @@ func talking() -> void:
 					check(w.tale(id).is_empty(), id + " waits before the next")
 					w.s.day += 13
 				check(w.tale(id).is_empty(), id + " ends")
-	check(World.data.tales.size() == 72, "18 villages have stories")
+	check(World.data.tales.size() == 81 * 4, "81 villages have stories")
 	for c in World.data.cities:
 		check(w.whisper(c) != "", c + " has rumours")
 	for id: String in World.data.kin:

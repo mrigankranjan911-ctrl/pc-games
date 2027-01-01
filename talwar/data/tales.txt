@@ -376,3 +376,1326 @@
 > Feed the kiln workers before selling. | The workers eat under the trees. Ghulam says the pot looks better with no cracks. | food -2, morale 2
 > Sell the fruit and replace the kiln tools. | The tools arrive on time. The next pot comes out blue and whole. | money 25, deed trade 2
 > Record the kiln's users and repairs. | The potters keep the book by the oven, where no traveller can mistake the rule. | deed learning 2, deed justice 1
+
+@ maner/1 x
+: Makhdum Yahya's sugar press has stopped. The owner says the saint's water wheel has taken the stream; the pressman says the wheel is simply old.
+> Have the wheelwright inspect both channels. | He finds silt in the press race and a cracked pin at the tomb. Makhdum Yahya asks who will pay first. | money -12, deed learning 1, path a
+> Offer the pressman a loan for a new pin. | The press turns again by dusk. He keeps the loan written on the back of a sweet wrapper. | money -25, wealth 5, deed trade 1, path b
+> Leave them to settle it. | The argument lasts longer than the sugar season. The next batch will be smaller. | wealth -3, path b
+@ maner/2a x
+: The wheelwright's marks show two repairs are needed. The tomb keeper has brought tea; the pressman has brought a bill with no total.
+> Pay for the pin, let the keeper clear the race. | Water reaches both wheels. The keeper says the saint would have preferred the paperwork shorter. | money -18, wealth 4, deed peace 1
+> Ask the two men to share the cost. | They bargain over every dam, then sign. Makhdum Yahya keeps the paper safe from the tea. | money -9, deed justice 1
+> Close the press until they agree. | The pressman sits on a sack of sugar and waits. The shopkeepers do not. | wealth -4, morale -1
+@ maner/2b x
+: The press has run on the loan. The sweet seller wants payment today; the pressman says his first sack has not yet reached Patna.
+> Let him sell one sack before the debt is due. | The lender objects, then takes a box of laddus as interest. | wait 2, deed peace 1
+> Have Yahya read the note aloud. | The amount is clear; the deadline is not. The lender agrees to return after the next market. | deed justice 2
+> Buy the first sack yourself. | You get warm sugar and a very patient debtor. The seller keeps the change. | money -30, goods sugar 1, deed trade 1
+@ maner/3 x
+: Makhdum Yahya asks for the year's account. The press is working; nobody has agreed whether its water belongs to the shrine or the market.
+> Record a shared schedule beside the channel. | Both wheels get their hours. The keeper asks for a roof over the notice before the rains. | money -8, deed justice 2, wealth 3
+> Sell the pressman's surplus in town. | The sweets fetch a fair price. The market wants another load next week. | money 24, deed trade 2, wealth 4
+> Set aside sugar for the poor households. | The sack empties before noon. Yahya knows who carried it, and does not ask for names. | goods sugar -1, deed peace 2
+
+@ arrah_v/1 x
+: Babu Jagat's grain carts keep passing the boundary stone at night. His cousins say the field is theirs; the men guarding it are on opposite payrolls.
+> Walk the boundary with both families. | The oldest woman points out a neem tree the surveyor missed. Neither cousin likes her memory. | deed justice 2, path a
+> Hire one escort for each cart. | The grain reaches market. The escorts refuse to share a fire, though they share the road. | money -20, path b
+> Take the disputed grain into your own store. | Nobody fights in front of you. Both cousins go home and sharpen their claims. | goods grain 1, renown -2, path b
+@ arrah_v/2a x
+: The neem tree is now the boundary. A cousin has put a new marker three paces east and says the old woman measured from the wrong side.
+> Bring the village women to witness the line. | They name the trees, wells and graves along it. The surveyor copies their words carefully. | deed justice 2
+> Ask each cousin to plant half the field. | They accept. The first harvest will test whether they can share a threshing floor. | deed peace 1, wait 1
+> Pay a clerk to draw a fresh map. | The ink is good. One cousin says the map has insulted his grandfather. | money -15, deed learning 1
+@ arrah_v/2b x
+: The escorts report that one cousin's men took a sack from the other cart. Both sides claim it was a toll.
+> Compare the cart tallies in the open. | One missing sack appears in a guard's hut. Babu Jagat makes him carry it back himself. | deed justice 2, morale 1
+> Pay the loss and end the watch. | The carts resume. The cousins still will not share a cup. | money -18, deed peace 1
+> Dismiss both escorts and keep the grain. | You avoid another fight and acquire two lasting complaints. | goods grain 1, renown -3
+@ arrah_v/3 x
+: The next sowing depends on whether the two households will use the same strip of land. Babu Jagat has brought one plough and no opinion.
+> Put both names on the seed account. | Each family contributes a bullock. The account is legible, which surprises them all. | deed justice 2, wealth 3
+> Lease the field to a third farmer. | A neutral tenant offers rent in grain. The cousins agree because neither has to yield first. | money 16, deed trade 1
+> Leave the field fallow for a season. | The quarrel cools. So does the income from that strip. | wealth -3, deed peace 1
+
+@ rajgir/1 x
+: Bhikhari Manjhi found iron filings beside the spring path. A tiger took a goat there last night, and the smith wants the ore hauled before anyone else sees it.
+> Send scouts first, with the herders guiding them. | They find fresh paw marks and a safer track to the ore. The smith waits with a cart and a blunt spear. | wait 1, deed learning 1, path a
+> Pay the smith to buy ore from the next valley. | He agrees, but his mule train will miss this week's market. | money -22, path b
+> Let the men go up armed. | They return with half a basket and one torn sleeve. The goat's owner wants to know who pays. | men -1, deed battle 1, path b
+@ rajgir/2a x
+: Scouts mark the tiger's path away from the hot springs. The smith can work safely now, but the herders want the route closed at dusk.
+> Close the path after sunset. | The ore cart makes its trips by daylight. The herders keep their goats nearer home. | wealth 4, deed peace 1
+> Build a watch shelter at the fork. | The sentry gets a roof. The mason asks whether the village will maintain it. | money -20, wealth 5
+> Move the smithy down from the hill. | The furnace is safer and the ore haul longer. The smith counts the extra mule hire twice. | money -15, wealth 2
+@ rajgir/2b x
+: The ore came from outside the village. The smith has paid for it; now the mule owner says his animal was bitten on the return path.
+> Call the healer and inspect the track. | The bite is old and the mule is fit to travel. The owner accepts a little grain for the delay. | goods grain -1, deed justice 1
+> Pay for a new mule hire. | The iron arrives late but intact. The smith gives the driver a knife for his trouble. | money -14, deed trade 1
+> Ask the herders to escort the next cart. | They agree if the smith repairs two bells for their goats. | wait 2, deed peace 1
+@ rajgir/3 x
+: The smith offers a larger iron order. Bhikhari Manjhi says the path is safe enough by day and asks who will keep watch when the crop needs tending.
+> Fund a shelter and rotate the watch. | The forge expands without taking every able hand from the fields. The rota hangs beside the spring. | money -30, wealth 6, deed justice 1
+> Take the ore out by pack mule. | The order reaches town. The smith pays his workers, then complains about the road. | money 35, wealth 4, deed trade 2
+> Refuse the order until after harvest. | The grain is gathered on time. The buyer finds iron elsewhere. | food 2, wealth -2
+
+@ gaur_v/1 x
+: Kalu Dom says wild boar have rooted up the rice by the old wall. A contractor offers to fence the fields, though he wants the bricks meant for the ferry landing.
+> Mark the old wall and leave its bricks alone. | The contractor finds stone elsewhere. The boar still cross, but the bank remains safe for boats. | deed justice 2, wealth -2, path a
+> Pay for a thorn fence around the nearest paddies. | Rice near the lane is spared. The far plots remain open, and the bill is larger than the fence. | money -18, wealth 3, path b
+> Let the farmers set traps together. | They catch one boar and lose two nets. Kalu asks that nobody call it a harvest. | goods rice 1, deed learning 1, path b
+@ gaur_v/2a x
+: The landing is intact. Kalu's neighbors have made a watch list, but the families on the far plots say the list ends at the old wall.
+> Add the far households to the rota. | They agree to two nights a week. A boy draws the schedule on a rice sack. | deed justice 1, morale 2
+> Hire a watchman for the whole bank. | He keeps the ferry steps clear and refuses to chase boar. The farmers pay half his wage. | money -20, wealth 4
+> Ask the contractor to finish the fence elsewhere. | He takes a smaller payment and uses woven cane. It will need mending next monsoon. | money -10, wealth 3
+@ gaur_v/2b x
+: The grain near the lane is safe, but pigs have found a gap where a ditch was filled for a cart road.
+> Dig the ditch back out with the farmers. | The road narrows; water runs away from the rice. The contractor calls it poor engineering. | wait 1, wealth 3, deed justice 1
+> Pay for a gate on the cart road. | Carts pass by day. The keeper is told to close it at dusk and does. | money -16, wealth 4
+> Sell the remaining rice before another raid. | Buyers come early and bargain hard. The far households get coin, not grain. | money 18, deed trade 1
+@ gaur_v/3 x
+: A wet harvest is coming. The rice stores are low, and the old ferry landing can carry grain from the next bank if it is repaired.
+> Repair the landing and borrow grain for seed. | The ferry makes its first trip before noon. Kalu writes the borrowed measure on a wall. | money -24, food 2, wealth 5
+> Store what remains behind the thorn fence. | Fewer sacks are lost to animals, but the far families still need somewhere dry. | goods rice 1, wealth 2
+> Spend the money on seed instead. | More fields get planted. The ferry steps stay broken until someone has spare hands. | money -12, food 3, wealth -2
+
+@ malda/1 x
+: Karim Jola has silk ready for market and a debt note from a buyer who has not returned. Two foreign factors offer cash today, each asking him to sign away the next year's weave.
+> Ask the weavers to check the note and the weight. | They find the buyer's seal is genuine but the silk measure is short by a hand. Karim can claim the balance. | deed learning 2, path a
+> Take one factor's advance for this batch only. | The money buys thread and medicine. The contract's last line says next year too. | money 60, wealth 4, path b
+> Sell the silk in smaller lots at the river steps. | The first pieces go quickly. Karim loses a day to counting and refuses to hurry the rest. | wait 1, deed trade 1, path b
+@ malda/2a x
+: The weavers have the note and the factor has the short measure. He asks Karim to settle privately before his rival hears about it.
+> Bring both factors to the same table. | They compare scales. One admits his clerk copied the wrong figure; the other buys a fair share. | deed justice 2, wealth 4
+> Take the balance in thread instead of coin. | The factor pays in fine silk thread. Karim's apprentices can work through the next season. | goods silk 1, wealth 3
+> Put the debt claim before the town clerk. | The clerk accepts the paper and says the hearing will follow the next market day. | wait 7, deed honour 1
+@ malda/2b x
+: The advance has carried Karim through the week. A loom belt snapped, and the factor's agent says repair money is not part of the bargain.
+> Buy a belt from the local leatherworker. | The loom is running by morning. The agent says nothing; the leatherworker sends tea. | money -14, wealth 4
+> Have Karim teach two apprentices to repair it. | They spoil one belt before they get it right. Karim is more patient than the factor expected. | goods silk -1, deed learning 2
+> Accept the factor's repair fee. | The machine is mended today. The debt grows by another line in the ledger. | money -20, wealth 2
+@ malda/3 x
+: The next silk season is near. Karim wants dependable thread, clear accounts and one evening when no buyer stands beside the loom.
+> Fund a shared thread store run by the weavers. | Each loom contributes a little. The account has three signatures and one smudge of tea. | money -30, wealth 6, deed justice 1
+> Sell the remaining silk to the highest bidder. | The price is good and the order large. Karim asks who will weave the buyer's next design. | money 45, wealth 5, deed trade 2
+> Give the apprentices the first loom hours. | They make uneven cloth, then improve it. Karim spends more time correcting than he planned. | wealth 3, deed learning 2
+
+@ murshidabad/1 x
+: Seth Hira's new houses have drawn a second lender to the same street. Both claim the lane outside their doors; a silk cart can no longer turn.
+> Have the cartmen mark the turning space. | The drivers show where the axle needs room. Both lenders object until a cart tries the turn. | deed learning 1, path a
+> Pay masons to widen the lane. | The cart clears the corner. The mason says the walls were not built for commerce. | money -35, wealth 6, path b
+> Let the lenders settle it between themselves. | They exchange letters for a week. Silk sits in the sun while the lane stays blocked. | wealth -4, path b
+@ murshidabad/2a x
+: The cartmen's chalk line holds. One lender has put a bench across it for his clients and calls the bench temporary.
+> Ask the court clerk to record the shared way. | The clerk enters the line in the street book. The bench is carried indoors before supper. | deed justice 2
+> Give each lender half the turning space. | A narrow cart makes it through. A wide one still has to reverse twice. | wealth 2, deed peace 1
+> Charge a lane fee to fund repairs. | Shopkeepers pay reluctantly; the clerk collects promptly. | money 20, wealth 4, deed trade 1
+@ murshidabad/2b x
+: The walls have been set back, but the masons found an old drain under the lane. The first rain has filled it with silt.
+> Hire the masons to clear and line the drain. | Water runs toward the river instead of the shop doors. The shopkeepers bargain about the bill. | money -20, wealth 5
+> Let each shop clear the stretch by its door. | The near end is clean. The far end stays blocked because nobody claims it. | wealth 1, deed peace -1
+> Ask the lenders to pay for the work. | They each offer half and insist the other start. Seth Hira writes both names down. | deed justice 1, wait 2
+@ murshidabad/3 x
+: The silk carts are moving again. Seth Hira proposes a covered market bay, while the shopkeepers ask for a public drain before another roof.
+> Build the drain and keep the lane open. | It costs more than the merchants hoped. Their next cart arrives without a crowd behind it. | money -28, wealth 6, deed justice 1
+> Put up the market bay first. | Silk can wait under shade. Rainwater still crosses the street at ankle height. | money -35, wealth 7, deed trade 1
+> Collect small dues for both projects. | The account grows slowly. Seth Hira puts the ledger where the shopkeepers can inspect it. | money 10, wealth 4, deed honour 1
+
+@ panam/1 x
+: Fazil Karigar's muslin thread breaks when the room dries after sunrise. A buyer wants a larger order, though the women spinning it say the price leaves no time to rest.
+> Ask the buyer to pay by finished length, not guessed bundles. | He dislikes the delay but accepts a sample cloth as measure. Fazil writes the standard on the loom beam. | deed justice 2, path a
+> Buy damp cloth covers for the spinning room. | The thread holds longer. The covers cost more than Fazil expected and need daily washing. | money -20, wealth 4, path b
+> Take the large order at the old rate. | The buyer leaves satisfied. The spinners stay late, and two refuse the next bundle. | money 30, morale -2, path b
+@ panam/2a x
+: The sample cloth is accepted. The buyer now wants the same length in half the time, and says the river route will be closed by rain.
+> Set a weekly limit on the orders. | Fazil turns away some coin. The spinners finish each piece without racing the dawn. | wealth 2, deed honour 2
+> Hire two more women at the same rate. | Work is shared, but the old rate still buys too little rice. Fazil asks you to speak again. | money -10, morale 1
+> Send the finished cloth by boat now. | The first bundles leave before the water rises. The boatman charges for a second ferry. | money -15, goods muslin 1, deed trade 1
+@ panam/2b x
+: Damp covers helped the thread but slowed the room. One apprentice has started spinning at night, and her mother says the lamp oil costs more than the wage.
+> Pay for oil and fix a night rate. | The apprentice returns to daytime work. The ledger records the extra coin for every night shift. | money -12, deed justice 2
+> Move all spinning into the covered room. | The air stays moist. The room is crowded, and the youngest spinners lose elbow space. | wealth 3, morale -1
+> Stop the night work and shrink the order. | The buyer complains. Fazil says the cloth is worth more when the hands making it can sleep. | wealth -2, deed honour 1
+@ panam/3 x
+: The monsoon has passed. Fazil wants a reserve of fine thread, and the women ask that the new price be written where the buyer can see it.
+> Set up a shared thread reserve with posted rates. | Each spinner contributes a small amount and can take thread back. Fazil nails the rate sheet by the door. | money -18, wealth 5, deed justice 2
+> Sell the reserve to the buyer for ready coin. | The payment clears old debts. The looms will need another week before they can work at full speed. | money 40, wealth 3, deed trade 1
+> Give the reserve to apprentices learning the craft. | They waste some thread, then make a length good enough for the market. Fazil keeps the crooked first try. | goods muslin -1, deed learning 2
+
+@ bikrampur/1 x
+: Pandit Haridev's rice store is built low by the old river mark. Children found water beneath the floorboards; the ferryman says the bank has shifted again.
+> Move the sacks uphill before testing the bank. | Rice is safe by evening. Haridev's household loses a room to temporary storage. | wait 1, goods rice 1, path a
+> Pay the boatmen to carry the store across the channel. | The boatmen refuse to move the whole harvest, but take the seed rice first. | money -22, food 1, path b
+> Open the store and sell what is dry. | The buyers arrive fast. Families without coin stand outside while the water rises. | money 25, deed trade 1, path b
+@ bikrampur/2a x
+: The dry sacks are safe uphill. A survey line shows the river may cut through the low lane before the next planting.
+> Ask farmers to mark the water's old path. | Their marks show two earlier bends. The surveyor redraws the bank and charges for another day. | money -8, deed learning 2
+> Raise the store floor on stone posts. | It costs a cartload of brick. Haridev says the new floor is high enough for a boat to pass under. | money -25, wealth 5
+> Move the store permanently to higher ground. | The sacks are safe. The walk from the fields is longer for every household. | wealth 2, deed peace 1
+@ bikrampur/2b x
+: Seed rice crossed the channel. The boatmen now ask to be paid for the return journey, and the households want their share before planting.
+> Pay for the return trip and divide the seed by acreage. | The boats come back empty. The seed list is checked by two farmers who distrust each other equally. | money -16, food 2, deed justice 1
+> Take the boat fee from the first harvest. | The boatmen accept the promise. Haridev says next year's account will be awkward. | wealth 3, deed trade 1
+> Let each household fetch seed for itself. | The strong households manage. Several small plots wait another day. | wait 1, morale -2
+@ bikrampur/3 x
+: Water has left the low lane. The store can be rebuilt on raised posts, or the village can keep seed in smaller household bins.
+> Raise one common store with a public key list. | Haridev keeps one key and the farmers choose another keeper. The first entry is the cost of the roof. | money -35, wealth 6, deed justice 1
+> Help households build dry bins. | More families keep their own seed. Brick and labor are spread thin across the settlement. | money -20, wealth 4, deed peace 1
+> Keep the low store and mend it each year. | The repair is cheap this season. Everyone checks the river after every night of rain. | money -10, wealth -2
+
+@ sripur/1 x
+: Majhi Panchu spotted an Arakan boat above the bend. It is carrying people who say they fled a storm; the fishers recognize one of the sails.
+> Ask the passengers separately what happened. | Their stories differ on the storm, not on the missing boatman. Panchu keeps the landing closed. | deed learning 1, path a
+> Bring the village boats to the landing. | The strangers show empty hands. One boy spots a net knife hidden under a rice mat. | wait 1, deed battle 1, path b
+> Send the warning to the next ferry first. | The next landing is barred before the boat arrives. Panchu says someone there will have questions. | renown 2, path b
+@ sripur/2a x
+: The landing is closed. A woman asks for safe passage to a relative upriver; the fishers say her brother was taken last flood season.
+> Take her message by the back channel. | A ferryman recognizes the family and carries her note. He asks you to pay for his broken pole. | money -10, deed peace 2
+> Let Panchu decide who may cross. | He permits the woman and two children, then records the names on a plank. | deed justice 1, morale 1
+> Keep all boats tied until the patrol comes. | Nobody is taken tonight. The market loses a day of fish and salt. | wealth -2, wait 1
+@ sripur/2b x
+: The warning reached upriver. Fishers from two landings arrive with different versions of the same sail and no agreement on who will guard the channel.
+> Make a watch rota with each landing represented. | The first watch is late because everyone debates the order. It is still a watch. | deed peace 2, wait 1
+> Hire a boat crew for the channel mouth. | They know the shoals and charge by the tide. The villages can sleep for a few nights. | money -28, wealth 3
+> Ask the neighboring chief for riders. | Riders come, but none knows where a boat can pass. Panchu takes them to the reed bank. | deed learning 1, morale -1
+@ sripur/3 x
+: The channel is quiet. A rice barge is due with the spring tide, and the village must decide whether to guard it or keep the boats for fishing.
+> Escort the barge and take a small toll. | Rice reaches the store. The toll pays for nets, though one trader calls it a pirate's fee. | money 18, food 2, deed trade 1
+> Keep the boats for the fishers. | The catch is good. The barge waits another tide and its owner sends a sharp letter. | food 3, wealth 2
+> Share the watch with the next landing. | Half the boats escort, half fish. Panchu writes the arrangement on the old plank. | deed peace 2, wealth 3
+
+@ puri_v/1 x
+: Maharana Jagu's painters have run short of cotton for their panels. A trader offers cheap cloth, but it has been cut from a store meant for the next temple procession.
+> Ask the storekeeper to verify the cloth's measure. | The trader brought a short bolt. Jagu pays for the length actually delivered and sets the panel aside. | deed justice 2, path a
+> Buy rough cotton from a boat crew. | The cloth is coarse but usable. The boat crew wants payment in rice before they leave. | money -18, goods rice -1, path b
+> Paint on the old panels again. | The color comes through the first layer. Jagu says the work will take longer, but will not be thrown out. | wait 2, deed learning 1, path b
+@ puri_v/2a x
+: The seller's short bolt is held in the storehouse. Jagu has enough cloth for a few panels and must choose whose work goes first.
+> Finish the village's promised panels before taking new orders. | The buyers wait. Jagu's apprentices learn the old designs without rushing them. | deed honour 2, wealth 2
+> Sell small panels at the market. | Many families buy one. The money brings cotton, but not enough for the whole commission. | money 20, wealth 3
+> Send the cloth back and seek another trader. | The seller returns the full measure. A boat with fresh cotton will come after the next tide. | wait 3, deed justice 1
+@ puri_v/2b x
+: The reused panels need sanding. Jagu's apprentices ask for a week's wages; the boat crew wants rice before it unloads.
+> Pay both groups from the next market sale. | They accept a written date. Jagu keeps the ledger and asks you to witness it. | deed honour 1, wait 2
+> Give the boat crew rice and the apprentices coin. | Cotton is unloaded. The painters begin again with a smaller store of food. | goods rice -2, money -12, wealth 3
+> Delay the commission until the panels are ready. | The apprentices keep their wages. One buyer takes his order to a town shop. | wealth -2, deed peace 1
+@ puri_v/3 x
+: The new panels are nearly dry. Jagu can sell the work now, keep it for the promised procession, or train apprentices on a second set.
+> Deliver the promised work and collect the balance. | The buyer checks every panel. Jagu writes the final sum himself and pays the apprentices before supper. | money 32, wealth 4, deed honour 1
+> Keep one panel for the village and sell the rest. | The village gains a workbench sample. The sale pays for cotton and a better sanding stone. | money 22, wealth 5, deed trade 1
+> Have the apprentices make a second set. | They make uneven edges, then learn to correct them. The commission takes another week. | wait 7, wealth 3, deed learning 2
+
+@ dhauli/1 x
+: Sardar Bira says floodwater has cut the paddy path where the old stone marker stands. A tax runner still counts the field as whole and wants rice on the old date.
+> Walk the flooded edge with the runner and farmers. | They show him the broken channel and the missing strip. He agrees to record the damaged acres. | deed justice 2, path a
+> Carry the rice due before the water rises again. | The tax is paid. Two households ask whether their seed stores now count as empty. | goods rice -2, deed honour 1, path b
+> Send the runner away until the bank is dry. | He leaves with the list unsigned. The tax office will send somebody else. | renown -1, wait 3, path b
+@ dhauli/2a x
+: The runner recorded the damaged acres. The surviving fields need a channel cleared, but the village's strongest hands are still repairing roofs.
+> Hire workers from the next settlement. | They clear the channel in two days and ask to be paid in grain, not promises. | goods rice -1, wealth 4
+> Give the field households first claim on the work. | They clear one branch and leave the upper cut for later. The seed water reaches the nearest plots. | wait 2, deed justice 1
+> Ask the tax office for a remission in writing. | The clerk agrees to review the request. Bira says the water will not wait for the seal. | deed honour 1, wait 5
+@ dhauli/2b x
+: Rice went to the tax store. The field families have grain for neither seed nor meals, and the runner has not signed away the flood loss.
+> Lend seed rice and have the debt witnessed. | The households accept the seed. Bira records repayment after harvest, not before it. | goods rice -2, deed justice 2
+> Pay the tax from your own purse and recover it later. | The runner issues a receipt. The families keep their grain, and you keep a claim on the office. | money -35, deed honour 1
+> Ask the collector to take less this season. | He reduces the amount after hearing each household. The delay costs another visit. | wait 2, wealth -2
+@ dhauli/3 x
+: The fields have been replanted. Bira wants a raised grain shed; the farmers want the channel cleared before anyone speaks of storage.
+> Repair the channel first and set a grain reserve. | Water reaches the lower plots. The reserve is small, but every household sees its measure. | money -22, wealth 5, deed justice 2
+> Build a raised shed with a public grain count. | Rice stays dry above the next flood line. The cleared channel must wait for another season. | money -30, wealth 6, food 2
+> Let each family keep its own seed stock. | Nobody must ask a storekeeper for seed. Several small stores are harder to keep dry. | goods rice -1, deed peace 1
+
+@ balasore/1 x
+: Agent Pieter's salt is packed for the coast. Fishermen say an armed boat has been watching the mouth; the Company's clerk says it is only waiting for trade.
+> Ask the fishers to describe the boat and its flags. | They recognize no flag, only a patched square of sail. Pieter delays the cargo until a pilot checks the coast. | wait 1, deed learning 1, path a
+> Send the salt with local pilots and a small escort. | The cargo clears the mouth, though the escort loses a day waiting for the tide. | money -25, goods salt 2, path b
+> Sell the salt inland instead. | The carts leave by the river road. The coast buyers will pay less when the next boat arrives. | money 18, wealth 2, path b
+@ balasore/2a x
+: The pilot found a second boat behind the sandbar. It did not approach the cargo, but the fishers ask for a watch they can trust.
+> Pay the fishing boats to mark the shoals. | The route is posted at the landing. Pieter's clerk complains about the handwriting. | money -18, wealth 4
+> Share the next salt shipment with the fishers. | They agree to keep watch for one tide. The Company ledger calls the share an expense. | goods salt -1, deed peace 2
+> Hold the cargo until two pilots agree. | The salt stays dry. One buyer withdraws his offer; another asks for a smaller load. | wait 3, wealth -2
+@ balasore/2b x
+: The inland carts returned with word of a road toll. The salt sold, but two drivers say a second collector took money under the same seal.
+> Compare both receipts at the ferry. | The seals match, the dates do not. The second collector is told to return the duplicate sum. | deed justice 2, money 12
+> Pay the road toll once more and travel by daylight. | The carts reach town on time. Pieter says he will claim the payment from his factor. | money -15, deed honour 1
+> Send the carts by the coast after all. | The road is slow and the water is calmer now. The load arrives with damp sacks. | goods salt -1, wealth 1
+@ balasore/3 x
+: A new salt cargo is ready. Pieter can invest in a beacon, the fishers can share the landing, or the whole shipment can wait for a safer tide.
+> Fund a shore beacon and pay its keeper. | Boats find the channel in dusk light. The keeper asks who will replace the oil next month. | money -35, wealth 6, deed justice 1
+> Give the fishers a stake in the landing fee. | They mark the shoals and keep the channel clear. Pieter asks for the agreement in duplicate. | money 10, wealth 4, deed peace 2
+> Wait for the next tide and sell inland. | The cargo is safe and the price is ordinary. Nobody has to pretend the coast is calm. | wait 2, money 16, wealth 2
+
+@ eklingji/1 x
+: Gosain Ram's grain store has a new lock. Farmers say the old keeper's key still fits, and the collector says a sealed store is liable for the full tax.
+> Count the grain with the keeper and collector present. | The store holds less than the tax roll claims. Gosain Ram asks that the count be written twice. | deed justice 2, path a
+> Pay for a second lock and keep the key yourself. | No sack leaves without your leave. The keeper does not like asking you for seed. | money -14, path b
+> Open the store for the households before the collector arrives. | Families take seed by measure. The collector records a shortfall and asks for the names. | goods grain -2, deed peace 1, path b
+@ eklingji/2a x
+: The joint count is on paper. The collector has returned with a different roll, showing two fields that the farmers say were never planted.
+> Walk the two fields with the farmers. | One boundary stone has been dragged. The collector sees its old mark and stops arguing about the acreage. | deed justice 2, wait 1
+> Send a copy of the count to court. | The clerk takes the copy and gives no date for a hearing. The farmers keep the original. | money -8, deed honour 1
+> Let the collector take the listed share now. | The dispute can wait. The village loses seed at the start of planting. | goods grain -1, wealth -2
+@ eklingji/2b x
+: Seed has gone out before tax was settled. The keeper's key is in your tent, and a family wants enough grain to sow the plot their son returned to.
+> Return the key and let the village allot seed. | Gosain Ram takes the key with both hands. The households make their own list and show it to you. | goods grain -2, deed justice 1
+> Lend grain against the coming harvest. | The family accepts the measure and signs with a mark. The keeper witnesses the amount. | goods grain -1, deed trade 1
+> Keep the store locked until the tax is paid. | The collector approves. The returned son leaves to hire out his labor. | wealth -3, deed cruelty 1
+@ eklingji/3 x
+: The harvest is weighed. Gosain Ram asks for a common seed reserve; the collector wants a tax date that can be met in a dry or wet year.
+> Set a reserve before the tax measure is taken. | Seed stays in the store and the tax is paid from the rest. The collector requests a copy for his office. | goods grain -1, deed justice 2, wealth 3
+> Agree to a fixed date and a witnessed count. | The date is entered beside each field. The collector finally signs the copy without a new figure. | deed honour 2, wealth 2
+> Sell the grain and settle the tax in coin. | The lender offers a low price for a large lot. The collector accepts the coins and leaves. | money 30, goods grain -2, deed trade 1
+
+@ gogunda/1 x
+: Gameti Punja's iron workers say the tax clerk counts charcoal as ore. The clerk says the order came from the fort and has never been questioned.
+> Weigh a basket of charcoal and a basket of iron separately. | The clerk has no measure for charcoal. He agrees to tax only iron after the smiths show their tally. | deed justice 2, path a
+> Pay the fort's sum once, then appeal. | The clerk gives a receipt. The smiths have less coin to buy charcoal for next week. | money -24, path b
+> Close the forge until the tax is withdrawn. | The clerk leaves with no count. The fort will hear of it before the forge opens again. | wealth -3, deed honour 1, path b
+@ gogunda/2a x
+: The separate weights are written down. A fort messenger has arrived asking why the village's iron order is smaller than last season's.
+> Show the messenger the corrected tax count. | He takes the paper to the fort. The smiths keep their fuel and promise a smaller delivery. | deed honour 1, wealth 3
+> Meet the iron order from the village store. | The fort receives its metal. The village must buy fuel at the next market. | goods iron -1, money -16, deed trade 1
+> Ask the fort to send its own weighing man. | The messenger agrees to bring one. Nobody knows when the man will reach the hill. | wait 3, deed justice 1
+@ gogunda/2b x
+: The forge is idle. Two smith families have gone to seek work, while the fort messenger has asked Gameti Punja to name who stopped production.
+> Reopen the forge with a posted tax measure. | The smiths return when the measure is nailed by the store. The messenger copies it for the fort. | money -10, wealth 3, deed justice 1
+> Send the messenger home with the unused iron. | He takes the iron and says the fort can ask again next season. | goods iron -2, deed peace 1
+> Hire the smiths for farm tools instead. | Plough tips sell steadily. The fort receives no new fittings and sends no payment. | money 20, wealth 4, deed trade 1
+@ gogunda/3 x
+: The next order has arrived with a fresh seal. Gameti Punja asks whether the forge should serve the fort first or the farms that keep it fed.
+> Split each week's iron between both orders. | Neither customer gets a full load. Both receive dates and a signed measure. | deed justice 2, wealth 4
+> Take the fort's full order. | The money is good and the charcoal bill is paid. A farmer brings a bent ploughshare to another forge. | money 40, wealth 5, deed trade 1
+> Make farm tools before weapons. | The planting starts on time. The fort sends a stern note and no advance. | goods iron -1, food 2, deed honour 1
+
+@ rajnagar/1 x
+: Sutradhar Gajdhar has found a cracked gem in a trader's lot. The trader asks for his coin back; a buyer says the crack is natural and wants the stone cheap.
+> Ask a second cutter to inspect the stone. | The cutter finds a flaw that can be worked around. The trader waits while Gajdhar redraws the face. | money -10, deed learning 1, path a
+> Buy the stone at the buyer's lower offer. | The buyer leaves with a bargain. Gajdhar keeps the loss in his own account. | money 22, wealth 2, path b
+> Return the stone and divide the inspection fee. | The trader accepts the stone back. The buyer goes to the next town. | money -8, deed justice 1, path b
+@ rajnagar/2a x
+: The second cutter marked a smaller face for the gem. Gajdhar can finish it by hand, but the drought has brought more families asking for work.
+> Hire two cutters and pay them by the finished face. | They make one good stone and one poor one. Gajdhar pays for both days and keeps both pieces. | money -20, wealth 4
+> Sell the rough gem to fund a village well. | The price is fair. The buyer wants the stone before the well work begins. | money 35, wealth 5, deed justice 1
+> Keep the workshop small until the rains return. | No wages are owed. The apprentices help carry water instead of learning the wheel. | wealth -2, deed peace 1
+@ rajnagar/2b x
+: The trader took the stone back. His cart is still in town because the drought has made the road to the next market difficult.
+> Pay a carter to take him and his goods safely. | The trader leaves with the stone. He promises to bring another lot after the rains. | money -18, deed peace 1
+> Offer him a bench in Gajdhar's workshop. | He accepts the bench for a day, then sells the stone to a local buyer. | money 12, wealth 3
+> Buy the stone back at the full price. | The trader takes the coin and leaves. Gajdhar now has a stone and no buyer. | money -30, goods gems 1, deed trade 1
+@ rajnagar/3 x
+: The drought has not broken. Gajdhar asks for a shared well fund, while the cutters want steady work until the fields recover.
+> Put a well fund beside the workshop account. | The first contribution buys rope and a pulley. The water will come only after the digging is paid. | money -25, wealth 4, deed justice 1
+> Take a large commission from the distant court. | The workshop has months of work. The village gets wages now, but the commission sets the prices. | money 45, wealth 6, deed trade 1
+> Hold the bench open for small local repairs. | The cutters earn less, and nearby families can mend tools without travelling. | money -8, wealth 3, deed peace 2
+
+@ osian/1 x
+: Shah Kesar's salt well is yielding a bitter brine after a dry season. A caravan buyer offers to take the whole store at a low rate before the next rain.
+> Test the brine at two different wells. | The eastern well is still good. Shah Kesar can sell part of the stock and keep the better source working. | deed learning 2, path a
+> Sell half the salt now and hold the rest. | The caravan takes the clean sacks. The price is poor, but the village keeps a reserve. | money 20, goods salt -1, path b
+> Borrow against next season's salt. | The lender gives coin today and takes first claim on the next pans. | money 30, wealth 2, path b
+@ osian/2a x
+: The eastern well passed the test. Workers want the pans repaired before the wind dries the cracked channels further.
+> Hire masons to line the channels. | Brine reaches the pans without soaking into the ground. The masons want payment before moving on. | money -28, wealth 5
+> Ask the salt workers to repair one channel each. | The village spends less coin. Two pans will not be ready before the next market. | wait 2, wealth 3, deed peace 1
+> Use the good well for household water first. | The workers lose one salt day. The nearby families stop carrying water from far away. | wealth 2, deed justice 1
+@ osian/2b x
+: The advance has paid for grain and fuel. The lender's clerk has arrived to mark which pans will belong to him if the next crop fails.
+> Have the terms read aloud before signing. | The clerk removes one extra fee when the village points to the written sum. | deed justice 2, money -5
+> Offer the lender half the coming salt. | He accepts a fixed share and leaves the pans unmarked. | goods salt -1, deed trade 1
+> Repay part of the advance from household coin. | The debt shrinks. Several workers ask for a week's delay on their own rents. | money -20, morale -1
+@ osian/3 x
+: New brine is flowing. The village can mend the pans, pay off the advance or store salt for households still short of grain.
+> Repair the pans and post the salt measure. | Buyers see the standard before bargaining. Workers know their share before the sacks are loaded. | money -20, wealth 5, deed justice 1
+> Clear the debt and sell the next load. | The lender closes his book. Shah Kesar has less coin for repairs. | money 24, wealth 3, deed honour 1
+> Trade salt for grain with the caravan. | The caravan returns with food. The village keeps too little salt for its own winter stock. | goods salt -2, food 3, deed trade 1
+
+@ mandore/1 x
+: Godara Pema's grain cart has been delayed by a broken axle. The market clerk will hold the stall only until dusk, while the farmers say the axle was sold as sound.
+> Let the wheelwright inspect the axle before anyone pays. | The wood has split along an old knot. The seller agrees to replace it, though the market stall is lost. | deed justice 2, path a
+> Pay for a new axle and send the cart at once. | The grain reaches the clerk before dark. The wheelwright's bill will come after the market money. | money -18, goods grain 1, path b
+> Sell the grain from the roadside. | A passing buyer takes the load. Pema gets coin, but less than the stall price. | money 20, wealth 2, path b
+@ mandore/2a x
+: The seller brought a replacement axle. The wheelwright says the cart should carry a lighter load until the repaired joint dries.
+> Send two smaller loads tomorrow. | The market accepts both loads. The cart makes an extra trip and the driver misses supper at home. | wait 1, money -6
+> Sell only the grain that fits safely. | The clerk takes the smaller lot. Pema keeps the rest in the store for next week. | money 15, wealth 3
+> Ask the seller to pay the lost stall fee. | He pays part after the wheelwright backs the claim. The rest becomes a debt between neighbors. | money 10, deed justice 1
+@ mandore/2b x
+: The roadside buyer has paid. Another farmer says his axle came from the same seller and now makes a clicking sound.
+> Inspect the other carts before market day. | Three axles need a pin replaced. The seller agrees to supply the pins at cost. | money -10, deed learning 2
+> Let each driver choose whether to risk the road. | Two carts travel; one waits. Pema says the choice should have been made before dawn. | wait 1, deed honour 1
+> Buy a spare axle for the village store. | It costs more than a pin and less than a stranded harvest. The storekeeper records who may borrow it. | money -24, wealth 4
+@ mandore/3 x
+: Grain is moving again. The village can keep a spare axle, save for better carts or build a covered place to unload in rain.
+> Keep a spare axle and shared repair tools. | Drivers contribute a little each month. The wheelwright asks for a shelf that locks. | money -20, wealth 4, deed peace 1
+> Pool coin toward two stronger carts. | The loads grow larger. The farmers must agree on who gets the first market run. | money -35, wealth 6, deed trade 1
+> Build a covered grain bay by the road. | Grain stays dry at the stall. The market clerk charges rent for the ground. | money -25, wealth 5, food 1
+
+@ pali/1 x
+: Naik Lakha's salt caravan heard hoofbeats behind it on the Jodhpur road. The rear guard found a broken waterskin and no rider, but the load is intact.
+> Ask the next village about a missing rider. | A herder knows the horse and saw it turn toward the wells. The caravan waits while Lakha searches. | wait 1, deed peace 1, path a
+> Hire extra guards for the next stretch. | The guards agree to ride until the toll post. Their fee comes due before the salt sells. | money -25, path b
+> Split the salt into smaller carts and leave at dawn. | The loads are harder to seize. The slowest cart delays the whole line. | wait 1, wealth 2, path b
+@ pali/2a x
+: The rider was found at a well with a twisted ankle. He says the hoofbeats belonged to a loose pack horse, not bandits.
+> Pay the healer and let the rider rest. | He can walk tomorrow. Lakha gives him the lead rope and takes the rear position himself. | money -8, morale 2
+> Leave the rider with the well keeper. | The keeper agrees to watch him. The caravan moves, and Lakha sends back a meal. | food -1, deed peace 1
+> Turn the caravan back until the road is checked. | The salt is safe. Buyers in town complain when the load misses market. | wait 2, wealth -2
+@ pali/2b x
+: The hired guards found no raiders. They did find a toll collector using a private mark and charging each cart twice.
+> Compare receipts at the toll post. | The collector's second mark is not on the town roll. He returns the extra fee under witness. | money 14, deed justice 2
+> Pay one fee and send the rest by a side track. | The carts reach town with less salt than planned. A driver swears the side track is worse. | money -12, goods salt -1
+> Ask the guards to escort the next caravan too. | They agree, but the toll collector refuses to recognize their authority. | money -18, deed battle 1
+@ pali/3 x
+: Naik Lakha wants the next salt train to leave before dawn. The drivers ask for a water stop marked on the road and a clear toll price.
+> Mark the water stops and post the lawful fee. | Drivers can plan their loads. Lakha pays a boy to replace the faded boards each month. | money -12, wealth 5, deed justice 1
+> Send a smaller train with the recovered fee as reserve. | The load is light and the guards are paid. The town receives enough salt for the week. | goods salt 1, money 10, deed trade 1
+> Wait for a royal patrol to clear the road. | The patrol arrives late. The caravan leaves safely, after the best market day has passed. | wait 3, wealth -2
+
+@ sanganer/1 x
+: Chhipa Ramu's paper sheets are drying on the roof when a buyer says the sizing has made them blot. The women at the vats say the buyer kept the paper in the sun too long.
+> Test a sheet from each drying rack. | The roof-side sheets are sound; the buyer's sample came from a damp bundle. Ramu offers to replace only that bundle. | deed learning 2, path a
+> Pay the buyer for half the disputed stock. | The buyer takes the coin and leaves. Ramu keeps the remaining sheets for local orders. | money -20, wealth 2, path b
+> Sell the stock to the next trader without a warranty. | The next trader accepts a lower price. The village gets coin today and a reputation to repair later. | money 24, deed trade 1, path b
+@ sanganer/2a x
+: The racks have been checked. One shaded rack is slow to dry, and the next order asks for paper before the monsoon.
+> Build a ventilated drying shelf from local timber. | The sheets dry evenly. Ramu pays the carpenter in paper for his children's school copybooks. | money -18, wealth 4
+> Turn the racks twice each day. | The workers keep the old system and add a shift. Nobody wants to be the first to forget the count. | wait 1, deed honour 1
+> Ask the buyer to inspect the next bundle here. | He comes with his own clerk and sees the process. The price is fair, though the order is smaller. | wealth 3, deed justice 1
+@ sanganer/2b x
+: The lower price brought coin but not trust. A local clerk has rejected a petition written on the disputed paper and wants a fresh copy by tomorrow.
+> Recopy the petition on a verified sheet. | The clerk accepts it. Ramu writes the bundle number in the margin for the next buyer. | goods paper -1, deed justice 1
+> Ask the clerk to test the paper before rejecting it. | The ink holds. The petition is delayed a day while the clerk checks each page. | wait 1, deed learning 1
+> Pay another scribe to use his own stock. | The copy is delivered on time. The village pays a fee it had not planned for. | money -10, deed peace 1
+@ sanganer/3 x
+: A new stack is ready. Ramu proposes selling under a village mark; the traders say a mark is useful only if someone stands behind it.
+> Set a quality mark and keep sample sheets in the shop. | Buyers can compare each bundle. Ramu says the sample shelf needs dusting more often than he does. | money -8, wealth 5, deed honour 1
+> Take a large order at the trader's price. | The vats stay busy for a month. Workers receive wages on time and lose their own small orders. | money 30, wealth 4, deed trade 1
+> Reserve paper for village petitions and accounts. | The clerk stops borrowing sheets from the temple store. The paper makers earn less this week. | goods paper -1, deed justice 2
+
+@ sambhar_v/1 x
+: Kharwal Deva's salt pans have a lender's mark on every third basket. The lender says the debt is overdue; the workers say the last measure was short.
+> Weigh the marked baskets in front of both sides. | Two baskets are lighter than the agreed load. The lender accepts a smaller payment and orders new scales. | deed justice 2, path a
+> Pay the marked share to keep the pans open. | Salt goes to the lender. The workers continue, but ask when their own wages will be counted. | goods salt -2, path b
+> Close the pans until the ledger is checked. | The workers keep their hands. The lender threatens to take the drying racks as payment. | wealth -3, deed honour 1, path b
+@ sambhar_v/2a x
+: The basket weights settled the old dispute. The lender offers a new loan for repairing the pans, at a rate Deva calls "generous for a man who brought his own scales."
+> Ask for the rate and due date in writing. | The rate is high but clear. Deva has time to decide before the paper is signed. | deed learning 1
+> Let the workers own a share of the repaired pans. | The lender reduces his advance. The workers put their names beside the shares and start the work. | money -15, wealth 4, deed justice 1
+> Refuse the loan and repair one pan at a time. | Production is smaller. Deva owes no lender and misses the first dry-weather market. | wealth 2, wait 2
+@ sambhar_v/2b x
+: The lender has set a date to claim the racks. Salt workers propose giving him a fixed amount from each basket instead of the equipment.
+> Negotiate a measured share with a witness. | He agrees to take one basket from every ten. The workers keep the racks and check the count. | goods salt -1, deed justice 1
+> Buy the debt from the lender. | He sells the note at a discount. Deva owes you coin instead, and asks for a calendar. | money -35, deed trade 1
+> Let the racks go and start over. | The workers take their tools home. The lender gets wood and iron, not another season of salt. | wealth -4, deed peace 1
+@ sambhar_v/3 x
+: The pans are producing again. Deva must choose whether to borrow for all of them, grow slowly or sell a larger share of the salt.
+> Repair the remaining pans from a worker-owned fund. | Each worker contributes a little after the sale. The lender's note is closed and the racks stay put. | money -18, wealth 6, deed honour 1
+> Take the advance with a fixed basket share. | The pans are mended before the dry wind ends. The lender receives his portion every market day. | money 20, wealth 5, deed trade 1
+> Keep only the sound pans in use. | Salt production stays modest. No worker is asked to borrow for a repair. | goods salt 1, wealth 2
+
+@ bairat/1 x
+: Gujar Hema's grain herd is penned near the old road. A tiger has taken two calves, and the herders disagree whether its track points toward the hills or the market.
+> Let the herders map the tracks before a hunt. | They find a second set leading away from the pens. A calf is missing, but nobody wastes a spear on the wrong hill. | deed learning 2, path a
+> Build a thorn pen around the young animals. | The calves are safer. The thorn cutters ask for coin before they bring their tools. | money -16, wealth 3, path b
+> Send armed men after the tiger. | They follow the first prints until dark and return with no animal. A herder's son has a cut hand. | men -1, deed battle 1, path b
+@ bairat/2a x
+: The tracks lead to a dry ravine. Hema wants the herd moved for a week, but the grazing there belongs to another settlement.
+> Ask that settlement for a temporary grazing share. | Their headman asks for two calves' worth of grain. Hema accepts the price and keeps the herd together. | goods grain -1, deed peace 2
+> Move the herd at night without asking. | The grass is good. A boundary watch brings the matter to the next court day. | wealth 2, deed honour -1
+> Keep the herd home and feed it from stores. | The animals rest. Grain stores fall quickly, but no boundary claim is made. | goods grain -2, wealth -2
+@ bairat/2b x
+: The pen is built. The thorn fence keeps the tiger out for now, but the market road has been narrowed by the new enclosure.
+> Set a gate and keep it open during market hours. | Carts pass in daylight. The herders close the gate each evening and count the calves. | wealth 3, deed justice 1
+> Move the pen farther from the road. | The road clears. The new pen takes an extra day to reach and needs more rope. | money -14, wealth 2
+> Pay the road keeper to guide carts past the enclosure. | He learns the route and charges every driver for remembering it. | money -8, morale -1
+@ bairat/3 x
+: The herd has returned to the usual pasture. Hema asks for a night watch, while the other settlement wants last week's grazing payment recorded.
+> Record the grazing payment and rotate a shared watch. | Both settlements sign the list. The watch begins with a borrowed lantern and a very loud bell. | goods grain -1, deed justice 2, wealth 3
+> Keep the herd inside its new pen. | The calves are protected. Hema buys extra fodder and the grazing land grows wild. | money -20, wealth 2
+> Send a small group to watch the ravine. | The tiger stays away from the pens. The watch misses one market morning. | wait 1, deed peace 1
+
+@ sarkhej/1 x
+: Shaikh Ganj's indigo vats have been charged tax on the full dye crop. The growers say half their plants failed, and the clerk has counted the dried leaves twice.
+> Compare the field tally with the dye-house bundles. | The figures differ by a cart. Shaikh Ganj asks the clerk to correct the roll before collecting. | deed justice 2, path a
+> Pay the tax on the bundles already dyed. | The clerk accepts a smaller sum. Growers still owe rent on plants that never flowered. | money -24, wealth 2, path b
+> Close the vats and send the clerk to the fields. | He sees the bare rows. The dye order is delayed and the tax book stays open. | wait 2, deed honour 1, path b
+@ sarkhej/2a x
+: The clerk has marked the failed fields. A buyer wants the indigo before the next rain, while the dyers ask for a better roof over the vats.
+> Sell only the finished dye and repair the roof after. | The buyer takes the blue cakes at a fair rate. The vats stay exposed for one more season. | money 32, wealth 3, deed trade 1
+> Borrow for the roof against the sale. | The roof is built before the rains. The lender takes a share of the first market lot. | money -20, wealth 5
+> Keep the dye for local cloth orders. | The village sells smaller amounts to nearby weavers. The buyer goes to another town. | wealth 2, deed peace 1
+@ sarkhej/2b x
+: The tax remains disputed. The clerk has returned with a witness who says the failed fields were planted after the first inspection.
+> Ask the growers to show the planting dates. | Their seed receipts and neighbors' marks agree. The witness withdraws the claim. | deed justice 2, wait 1
+> Pay the disputed amount and appeal later. | The vats reopen today. The clerk gives a receipt without promising a refund. | money -18, deed honour 1
+> Have the clerk inspect the fields again. | He agrees to walk the rows. The next dye lot will miss the caravan. | wait 2, wealth -2
+@ sarkhej/3 x
+: Indigo is ready again. Shaikh Ganj wants a roofed vat house; the growers ask to know how much the buyer and collector each take.
+> Post the whole account beside the vat house. | Growers see the tax, sale price and repair share. One buyer asks for a private copy. | wealth 5, deed justice 2
+> Build the roof and take the large order. | The vats are protected. Workers receive wages in advance and the buyer sets the delivery date. | money 28, wealth 6, deed trade 1
+> Sell several small lots and avoid a new loan. | The village makes less at once. No lender can claim the vats if the crop fails. | money 18, wealth 3
+
+@ cambay/1 x
+: Bohra Musa's gem stall has flooded up to the lowest shelf. A porter says a wrapped box went missing while the shopkeepers were lifting their stock.
+> Count the boxes with the porters who stayed. | The missing wrap is found under a plank, wet but unopened. The porter asks to be paid for the search. | money -8, deed justice 1, path a
+> Move all gems to the upper arcade. | The stones are safe. Musa's stall loses its place to a seller with lighter goods. | wealth 2, path b
+> Close the stall and drain the lane first. | The water drops by night. The missing box is still missing, and buyers leave town. | wait 1, wealth -3, path b
+@ cambay/2a x
+: The box is safe, but two gems have loose settings. Musa wants the goldsmith to work while the market is still open.
+> Pay the goldsmith to reset both stones in public. | The settings hold. Buyers watch the work and ask the goldsmith for his name. | money -14, deed honour 1
+> Send the gems to a larger workshop. | The stones travel safely in a sealed pouch. Musa must wait a week to show them. | wait 7, deed learning 1
+> Sell them with the loose settings disclosed. | A buyer offers a lower price and takes both. Musa records the flaw on the receipt. | money 28, deed trade 1
+@ cambay/2b x
+: The upper arcade is dry, but the stall fee is higher. A spice seller offers Musa his old place if the gem boxes can be moved before the next shower.
+> Hire porters and keep the stones wrapped separately. | Every box arrives. The porters charge for carrying the empty wraps back too. | money -10, deed justice 1
+> Ask the spice seller to share a covered shelf. | He agrees for a small fee and asks Musa to keep the spices off the stones. | money -6, wealth 2
+> Leave the gems at the arcade and sell from samples. | Customers choose by the stones in Musa's hand. The heavy boxes stay safe but sales slow. | wealth 3, deed peace 1
+@ cambay/3 x
+: The lane is dry. Musa can repair his stall, remain upstairs or share space with the spice seller through the rainy months.
+> Repair the old stall and add a raised shelf. | The work protects the lower boxes. Musa pays the porters who helped him move. | money -24, wealth 5, deed honour 1
+> Rent a permanent place in the upper arcade. | The gems stay dry. Musa's old customers must climb two flights to bargain. | money -30, wealth 4
+> Share the spice seller's covered shelf. | Their customers trade between stalls. Musa's ledger has a new line for the shared rent. | money -10, wealth 3, deed peace 1
+
+@ patan_v/1 x
+: Salvi Chhota's silk loom has made a cloth with one narrow stripe. The buyer calls it a defect; the weaver says the thread was supplied in two shades.
+> Unpick one length and compare the thread cones. | Two cones are different colors. The buyer accepts the rest and pays for the defective length only. | deed learning 2, path a
+> Offer a lower price for the whole bolt. | The buyer agrees. Chhota has coin for thread, but less than the loom workers expected. | money 24, wealth 2, path b
+> Refuse the return and keep the cloth. | Chhota says the stripe is a pattern now. The buyer walks to another shop. | wealth -2, deed honour 1, path b
+@ patan_v/2a x
+: The thread supplier has sent a new cone and admitted that the shades were mixed. Chhota asks whether the old cloth should be sold or unpicked.
+> Sell the striped cloth as a separate design. | A local buyer likes the stripe and orders two more bolts. Chhota names the design after the street. | money 28, wealth 4
+> Unpick it for thread and let the workers keep their pay. | The thread can be used again. The loom workers have another day's work and no finished piece to show. | deed honour 2, wait 1
+> Send the supplier the buyer's note. | He offers a discount on the next cones. Chhota keeps the note pinned beside the loom. | deed justice 1, wealth 2
+@ patan_v/2b x
+: The lower price covered the thread but not the workers' full wage. Chhota asks the buyer to take one more bolt at the same rate.
+> Ask the buyer to inspect the cloth before setting a price. | He notices the stripe and offers a little more. Chhota accepts after the workers confirm the cost. | deed justice 1, money 8
+> Take a smaller deposit and pay the workers today. | The buyer agrees to collect the cloth next week. The loom stays busy on a short order. | money 10, morale 2
+> Sell the bolt to the next merchant. | The offer is lower but immediate. The workers are paid and Chhota loses the customer. | money 18, deed trade 1
+@ patan_v/3 x
+: New thread is ready. Chhota proposes a sample book so buyers can choose shades before the looms begin their work.
+> Make the sample book and charge for custom dyeing. | Buyers choose in advance. The dyer asks for a deposit before opening the vat. | money -12, wealth 5, deed trade 1
+> Keep the looms on the two safest shades. | Orders are plain but reliable. Chhota can pay the workers without borrowing. | wealth 3, deed peace 1
+> Let the workers choose one new pattern each. | The first pattern sells well; the second is still on the loom. Chhota allows both to finish. | goods silk 1, deed learning 2
+
+@ rander/1 x
+: Nakhuda Yusuf's pearl divers have brought up a small catch. A broker offers a high price for the largest pearl, but asks to buy it before the divers see the scale.
+> Weigh the pearls with the divers present. | The broker's scale is light by a grain. Yusuf calls for another weight and keeps the first pearl aside. | deed justice 2, path a
+> Take the broker's price for the largest pearl. | The coin is good. The divers learn of the sale after the broker's boat has left. | money 50, deed trade 1, path b
+> Sell the whole catch at the harbor auction. | Several buyers bid. The divers get a fair share, though Yusuf loses the broker's private offer. | money 42, wealth 3, path b
+@ rander/2a x
+: The broker has returned with a proper scale and asks for another chance. The divers want a written share of every sale.
+> Write the share beside each diver's name. | Yusuf reads the list aloud before the next bargain. The broker signs and asks for a copy. | deed justice 2, wealth 3
+> Let the broker bid against the harbor buyers. | He wins one pearl at a fair price. The auction takes longer than Yusuf prefers. | money 36, deed trade 1
+> Hold the largest pearl for a safer season. | The divers agree to keep it in Yusuf's box. The week's wages still need paying. | money -20, deed honour 1
+@ rander/2b x
+: The auction brought a fair sum. One diver says his share was counted after boat repair, and the repairer says the fee was never agreed.
+> Ask the boat crew to confirm the repair cost. | They name the same sum. Yusuf pays it from the sale before dividing the rest. | money -12, deed justice 1
+> Split the repair cost between the divers and the owner. | Nobody likes the arrangement. Everybody signs it because the next dive needs a sound boat. | money -8, deed peace 1
+> Pay the repairer and end the dispute. | The boat is ready. Yusuf says a quiet ledger is worth something, but not this much. | money -20, deed honour 1
+@ rander/3 x
+: A pearl lot is ready for the next market. Yusuf can sell through the broker, the harbor or a shared diving fund.
+> Keep the written shares and use the harbor auction. | Buyers know the measure and divers know the split. The broker watches from the quay. | money 38, wealth 4, deed justice 1
+> Take the broker's private offer with the signed shares. | The sale is quick and the price sound. Yusuf keeps a copy of every weight. | money 45, deed trade 1
+> Set aside coin for nets and boat repairs. | The next season starts with sound gear. This season's households receive smaller payments. | money -25, wealth 3, deed peace 1
+
+@ bardoli/1 x
+: Patel Kunvar's cotton is ready, but the tax collector has added a charge for each bale that crosses the canal. The farmers say the bridge was paid for years ago.
+> Ask the clerk for the bridge account. | The ledger shows repairs but no toll order. He agrees to take the account to the district office. | deed justice 2, path a
+> Pay the toll on today's bales. | The cotton reaches the buyer. The collector gives a receipt and says the rate may change next week. | money -18, goods cotton 1, path b
+> Hold the bales until the order is reviewed. | The cotton stays dry in the village shed. The buyer sends a cart to another farm. | wait 3, wealth -2, path b
+@ bardoli/2a x
+: The clerk has carried the bridge ledger to the district office. A repair crew is due next week, and Kunvar wants the village's payment recorded.
+> Demand a public rate before the crew begins. | The new notice lists a fixed fee for carts and no charge for foot travelers. Farmers copy it at the well. | deed justice 2, wealth 3
+> Let the crew repair the bridge first. | The bridge is sound. The district office asks the village to cover half the stone cost. | money -24, wealth 4
+> Sell cotton by boat while the bridge is closed. | The bales travel safely. The boat hire leaves little profit for the growers. | money 12, goods cotton -1, deed trade 1
+@ bardoli/2b x
+: The buyer has gone elsewhere. Cotton remains in the shed, and the collector is asking how long the village intends to block the canal road.
+> Negotiate a smaller toll for this stored crop. | The collector accepts a one-time rate and writes that it expires after harvest. | money -8, deed honour 1
+> Open the road and appeal after the sale. | The bales move. The collector keeps the toll and the clerk keeps the complaint. | money -16, goods cotton 1, deed trade 1
+> Spin some cotton locally and sell cloth. | Two households take up spinning. The buyer's order is lost, but the cotton earns more slowly. | wealth 3, deed learning 1
+@ bardoli/3 x
+: The bridge account has come back from the district. A toll is permitted for repairs, but the amount and the households who paid remain disputed.
+> Post the rate and the repair receipts beside the bridge. | Drivers can check each charge. Kunvar appoints two residents to keep the board legible. | money -8, wealth 5, deed justice 1
+> Pay the stone cost from the cotton sale. | The bridge is repaired without another levy. The village has less coin for seed. | money -30, food -1, deed honour 1
+> Keep using the boat route until the next harvest. | The crossing stays open. Boatmen earn more and carts take longer to arrive. | money -10, wealth 2, deed trade 1
+
+@ daman_v/1 x
+: Padre Luis's salt store has a broken roof. A coastal boat has been sighted twice near the mouth, and the boatmen refuse to unload while the sacks are exposed.
+> Move the salt to the chapel's dry room. | The room fits half the load. The rest stays aboard until a new roof is ready. | wait 1, goods salt 1, path a
+> Pay carpenters to cover the store with sailcloth. | The sacks are dry for now. The sailcloth belongs to a boat that sails tomorrow. | money -16, wealth 3, path b
+> Sell the salt before the boat returns. | Buyers take the dry sacks at a discount. The boatmen say the sea looked empty, not safe. | money 22, goods salt -1, path b
+@ daman_v/2a x
+: The dry room is full and the roof still leaks. The boatmen report that the strange vessel waited offshore through the night.
+> Hire local pilots to guide the next unloading. | The pilots choose a sheltered landing and bring the first sacks ashore before noon. | money -20, wealth 4
+> Repair the roof with the salt store's own timber. | The roof holds, but the shelves must be rebuilt before the next shipment. | money -12, wealth 3
+> Keep the rest of the cargo on the boat. | The boatmaster agrees to wait one tide. He asks for his crew's meals in advance. | food -1, wait 1
+@ daman_v/2b x
+: The salt sold quickly. The offshore boat has not returned, but the buyers want another load before the store can be repaired.
+> Take an advance for a smaller shipment. | The boatmen load fewer sacks and keep enough time to watch the coast. | money 30, wealth 3, deed trade 1
+> Repair the store before ordering new salt. | The carpenters finish a simple roof. The buyers find salt elsewhere this week. | money -25, wealth 5
+> Ask the pilots to watch the mouth for a day. | They see no vessel close in. They charge for lost fishing time and return to their nets. | money -10, deed learning 1
+@ daman_v/3 x
+: The coast has been quiet for a week. Padre Luis must choose between a larger store, a pilot fund or a smaller shipment that can be watched closely.
+> Build a raised store and pay a keeper. | Salt stays above the tide line. The keeper asks for the key to be held by two people. | money -32, wealth 6, deed justice 1
+> Set aside coin for pilot watches. | Boatmen mark the inlet and take turns at the landing. The store still holds only half a cargo. | money -20, wealth 4, deed peace 1
+> Order smaller loads as needed. | No large cargo sits overnight. The price per sack is higher and the clerk must count more often. | money -12, wealth 3, deed trade 1
+
+@ asirgarh/1 x
+: Killadar Sikandar's iron gate needs a new hinge. The smith says the fort's store has old bars that can be reused; the quartermaster says every bar is already counted.
+> Have both men weigh and mark the bars. | Two bars are spare and one is cracked. The quartermaster releases only the sound pair. | deed justice 2, path a
+> Buy iron from the market forge. | The gate can be repaired today. The market price is high because the fort order is due. | money -30, wealth 3, path b
+> Leave the gate as it is until the fort answers. | The hinge holds under a test. Sikandar sends a runner for an official count. | wait 2, deed honour 1, path b
+@ asirgarh/2a x
+: The two spare bars can make a hinge and a handrail by the steep stair. The smith offers to do both if the fort pays for fuel.
+> Repair the gate first and record the handrail as later work. | The gate opens smoothly. The stair remains dangerous when carts bring grain. | wealth 2, deed justice 1
+> Divide the bars between hinge and handrail. | Both jobs are finished, though the hinge is thinner than the smith likes. | goods iron -1, deed learning 1
+> Ask the quartermaster to supply fuel. | He releases charcoal after Sikandar signs the order. The smith begins at dawn. | money -10, wealth 3
+@ asirgarh/2b x
+: The market iron has been bought. The smith found a second crack in the hinge plate and says a patch will hold only for a little while.
+> Buy one more bar and replace the whole plate. | The gate is secure. Sikandar asks the fort to return the old plate for the account. | money -20, wealth 4
+> Patch the plate and schedule a full repair. | The gate holds for now. A written date is pinned above the latch. | money -8, deed honour 1
+> Use the cracked plate for the handrail instead. | The stair is steadier. The gate still needs another bar before the next siege drill. | goods iron -1, wealth 2
+@ asirgarh/3 x
+: The gate is sound. Sikandar wants the stair made safer before the next grain convoy climbs the hill.
+> Fit a handrail and set aside iron for repairs. | Porters move grain without gripping the wall. The smith keeps the spare stock under a signed list. | money -22, wealth 5, deed justice 1
+> Keep the iron for fort orders only. | The stock is ready for the garrison. Porters still climb the steep stair without a rail. | goods iron 1, wealth 2
+> Ask the porters to help build a timber rail. | They finish before the convoy arrives. The iron remains for the gate and the porters ask for a safer stair next year. | money -8, deed peace 1
+
+@ zainabad/1 x
+: Momin Isa has a debt note against his muslin loom. The lender says the next bundle is pledged; Isa says the advance was meant for thread, not his daughter's wedding cloth.
+> Read the note with the lender and Isa together. | The pledge names the next sale, not every piece on the loom. Isa keeps the wedding cloth aside. | deed justice 2, path a
+> Pay the advance back from the village account. | The lender closes the note. The village account has less for the well rope. | money -28, path b
+> Sell the pledged bundle and settle the debt. | The lender receives his coin. Isa's loom is free, but the wedding cloth is unfinished. | money 22, deed trade 1, path b
+@ zainabad/2a x
+: The note allows Isa to keep one household piece. The lender's clerk wants a mark on the finished bundle before it leaves town.
+> Mark the pledged bundle and leave the rest unmarked. | The clerk accepts the seal. Isa wraps the wedding cloth in plain cotton. | deed honour 1, wealth 2
+> Ask the lender to take payment in thread. | He accepts enough thread for his own loom and reduces the coin balance. | goods muslin -1, deed trade 1
+> Put the note in the village chest until the loom is paid. | Isa can work without a clerk beside him. The lender asks for a witness at every sale. | deed justice 1, wait 1
+@ zainabad/2b x
+: The debt is settled. Isa has no thread for a new run, and the village account cannot cover both the loom and its damaged well rope.
+> Lend thread from the weavers' store. | Isa agrees to repay by finished length. The storekeeper writes the return measure in the book. | goods muslin -1, deed trade 1
+> Repair the well rope first. | Water reaches the dye pots again. Isa waits for thread to come from the next market. | money -12, wealth 3, deed peace 1
+> Ask the lender for a small new advance. | He offers coin at a clear rate. Isa accepts only enough for one short batch. | money 20, wealth 2
+@ zainabad/3 x
+: The new muslin has sold. Isa wants a household piece ready before the next wedding season, while the weavers want thread kept in common reserve.
+> Set aside one length from each batch before sale. | The household cloth is ready on time. Buyers know the reserve is not for sale. | goods muslin -1, deed honour 2
+> Put a small thread reserve under the weavers' control. | The store grows by one bundle. Isa signs the measure and keeps his own ledger too. | money -18, wealth 4, deed justice 1
+> Sell the whole batch and take a larger order. | The loom earns well. Isa's family must buy its cloth at the market like everyone else. | money 32, wealth 5, deed trade 1
+
+@ adilabad/1 x
+: Patil Sonu's cotton cart was stopped at the scrub road. The guards found a torn sack and two sets of prints, one small enough for a child.
+> Follow the smaller prints to the nearest hamlet. | A boy admits he took loose cotton to patch his mother's quilt. Sonu wants the sack returned, not the boy beaten. | deed justice 1, path a
+> Hire a guard for the next two journeys. | The guard knows the scrub road. His fee leaves little profit on the cotton. | money -22, path b
+> Sell the remaining cotton at the roadside. | A buyer pays before asking about the torn sack. Sonu says he will not use that road again. | money 18, goods cotton -1, path b
+@ adilabad/2a x
+: The boy returned the cotton and named the track where the other prints turned away. The hamlet says the track crosses a disputed grazing patch.
+> Ask the herders to mark a shared path. | They point out the old stones and open a lane around the grazing ground. | deed peace 2, wealth 3
+> Pay the hamlet for a safe escort. | Two adults walk beside the next cart. Sonu pays them in grain and speaks to the boy's mother. | goods grain -1, deed justice 1
+> Close the track and use the longer road. | The cart avoids the grazing dispute. It reaches market a day late. | wait 1, wealth -2
+@ adilabad/2b x
+: The hired guard found no attackers. He did see cotton scattered where a cart wheel had broken, and another farmer's load is due tomorrow.
+> Repair both wheels at the village forge. | The smith fixes the carts and keeps one iron pin as payment. Both loads arrive late but intact. | money -14, deed peace 1
+> Have the guard travel with the second cart. | The crop reaches town safely. The guard asks for his fee before the buyer weighs it. | money -20, goods cotton 1
+> Leave the scattered cotton and help the farmer. | The farmer's cart rolls again. Sonu's load loses a sack and reaches market after noon. | goods cotton -1, deed honour 1
+@ adilabad/3 x
+: The scrub road is open again. Sonu wants a repair fund, and the herders ask for a marker so carts stop crossing their grazing ground.
+> Mark the shared lane and keep a wheel pin at the forge. | Drivers know where to pass and where to mend. The smith keeps the pin in a box with two keys. | money -16, wealth 5, deed justice 1
+> Hire guards only on market days. | The route costs less to protect. Farmers with early loads must still risk the road. | money -12, wealth 3
+> Use the longer road until the next harvest. | No new cart is stopped. The extra distance cuts into every cotton seller's margin. | wealth -3, deed peace 1
+
+@ ellora/1 x
+: Patil Bhonsle's cotton press is beside a spring that feeds the lower hamlet. The press owner wants longer hours; the potters say the water runs cloudy after dusk.
+> Take samples above and below the press. | The water is clear upstream and cloudy below the drain. The owner agrees to settle the runoff before evening work. | deed learning 2, path a
+> Pay for a settling pit beside the press. | The pit catches most of the fibers. The press can run later, but its owner must pay to empty it. | money -24, wealth 4, path b
+> Stop the press at dusk until the water is clear. | The potters get clean water. The cotton order will miss its delivery date. | wealth -3, deed justice 1, path b
+@ ellora/2a x
+: The owner has closed the drain. A mason says a shallow channel could return clean water to the lower hamlet, if nobody blocks its path.
+> Mark the channel with both hamlets present. | They agree where the water will run. The mason starts after each household moves its pots. | deed peace 2, wait 1
+> Pay for a stone-lined channel. | The water reaches the lower plots cleanly. The cost is higher than the press owner's share. | money -30, wealth 5
+> Let the owner redirect water through his yard. | The spring remains clear, but the lower hamlet must carry water farther. | wealth 2, deed justice -1
+@ ellora/2b x
+: The settling pit is full of cotton lint. The press owner wants someone else to clear it before the next load arrives.
+> Have the press workers empty it and weigh the lint. | They recover fiber for stuffing and keep the pit working. The owner agrees to provide baskets. | wealth 4, deed trade 1
+> Hire a crew and charge the press by load. | The pit is cleared in a morning. The owner says the rate is as heavy as the lint. | money -18, wealth 3, deed justice 1
+> Leave it full and shorten the press hours. | The water stays clearer. The owner loses one day's production and complains to the village headman. | wealth -2, deed peace 1
+@ ellora/3 x
+: The spring is running clear again. The hamlet asks for a water schedule; the press workers ask that the cotton contracts still be honored.
+> Post a shared water schedule and a cleaning fee. | The press runs by day and the hamlet fills pots before dusk. The fee pays for pit work. | wealth 5, deed justice 2
+> Take the press order and fund a new well pipe. | Cotton brings coin and the new pipe reaches the lower homes. | money 30, wealth 6, deed trade 1
+> Keep the press small and reserve water for households. | Potters and families have enough. The buyer takes the larger order elsewhere. | wealth 2, deed peace 1
+
+@ paithan/1 x
+: Eknath Koshti's silk bundle was soaked when a side channel flooded. The dyer says the river rose early; the boatman says the bundle was loaded too close to the edge.
+> Open the bundle with both men present. | The outer silk is spoiled and the inner lengths are dry. They agree to share the loss by measure. | deed justice 2, path a
+> Pay to move the rest of the silk into a dry store. | The remaining bundles are safe. The storekeeper asks for rent before the next boat arrives. | money -18, path b
+> Sell the wet silk at a discount immediately. | A buyer takes it for lining cloth. The dyer loses the fine order but has coin for another batch. | money 24, wealth 2, path b
+@ paithan/2a x
+: The dry lengths are set aside. Eknath needs a new dye order, but the dyer asks for a deposit before he will risk another flood season.
+> Pay the deposit in two parts as the cloth is dyed. | The dyer accepts. Eknath checks the first vat before releasing the second payment. | money -20, deed justice 1
+> Ask the dyer to make a smaller test batch. | The color is sound and the risk modest. Buyers will wait for the larger order. | goods silk -1, deed learning 2
+> Borrow against the next sale. | The deposit is paid today. The lender wants the first finished bundle as security. | money 25, wealth 2
+@ paithan/2b x
+: The dry store has kept the silk safe. The landlord wants a full month of rent for a bundle that stayed only four days.
+> Pay four days' rent and take a receipt. | The landlord grumbles but signs. Eknath leaves with dry cloth and a copy of the rate. | money -8, deed justice 1
+> Ask the other merchants what they pay. | Their rates are lower for short storage. The landlord agrees to match them next time. | deed learning 1, wealth 2
+> Move the next shipment to a boat shed. | The boatman charges less, though the floor must be raised before rain. | money -10, wealth 3
+@ paithan/3 x
+: The next silk run is ready. Eknath can rent a permanent store, pay for smaller shipments or split each load between several boats.
+> Build a raised shared store by the landing. | Three weavers contribute and get keys. The landlord loses his easy rent. | money -35, wealth 6, deed justice 1
+> Keep shipments small and pay storage by the day. | Each bundle is safer to move. The dye order takes longer to assemble. | money -12, wealth 3
+> Split the loads among boats and name one checker. | No single accident can ruin the whole order. The checker gets a wage and a stool. | money -15, deed trade 1, wealth 4
+
+@ jalna/1 x
+: Marwari Raja's grain ledger shows a tax payment at the eastern gate. The collector at the western gate says the receipt belongs to another village.
+> Compare the seal with the district copy. | The gate seal is genuine and the village name is written in a different hand. The collector postpones the second demand. | deed justice 2, path a
+> Pay the second gate now and contest it later. | The carts cross today. The storekeeper records two payments for one load. | money -24, path b
+> Keep the grain in the village until the claim is settled. | The collector cannot take the load at the gate. The buyer's cart waits outside town. | wait 2, wealth -2, path b
+@ jalna/2a x
+: The district copy confirms the first payment. A messenger has brought an order to replace the gate clerk, but the grain cart is still held.
+> Ask the new clerk to release the cart by the receipt. | He checks the old seal and opens the gate. The driver asks for the waiting fee. | money -8, deed justice 1
+> Let the village sell grain inside the gate. | Buyers come to the cart. The price is lower, but the second toll is avoided. | money 18, deed trade 1
+> Claim a day's loss from the old collector. | The district office accepts the petition. It will be heard after the next revenue visit. | wait 7, deed honour 1
+@ jalna/2b x
+: The grain remains in the village. Buyers have started offering less each day, and the collector has sent a written demand for the old amount.
+> Send the receipt to the district with a copy of the demand. | The office confirms the first payment and orders a review. The buyer waits one more day. | wait 1, deed justice 2
+> Sell to the buyer at today's lower price. | The grain moves before it spoils. The shortfall comes out of the seed account. | money 15, goods grain -1, wealth -2
+> Ask the collector to meet the village headman in public. | He agrees to hear the claim. He does not promise to release the cart before the meeting. | deed peace 1, wait 2
+@ jalna/3 x
+: The gate dispute is on record. Raja proposes a public receipt book, and the grain sellers ask whether a second toll can ever be lawful.
+> Keep a receipt book at both gates and post the rate. | Each payment can be checked against the same page. The clerk asks for ink and a locked box. | money -12, wealth 5, deed justice 2
+> Use one gate for village grain on market days. | Drivers know which clerk to find. The other gate still charges passing caravans. | wealth 3, deed peace 1
+> Sell from village stores to avoid the gate. | Buyers come to Jalna instead. The village pays less toll and the town market loses a share. | money 20, wealth 2, deed trade 1
+
+@ ramtek/1 x
+: Joshi Vaman's rice nursery has been trampled by a tiger coming down from the hill. The watch says the animal crossed near the shrine path; the farmers want the path closed.
+> Move the nursery plots away from the track. | The seedlings are replanted beside the lower stream. The water carrier asks for help with the longer walk. | wait 2, deed peace 1, path a
+> Keep watch at the path and protect the seedlings. | A watchman sees the tiger pass without entering the field. His family wants his pay delivered on time. | money -12, path b
+> Pay for seed rice from the next village. | The nursery can be replanted at once. The seller asks to be paid before the next harvest. | money -18, goods rice 1, path b
+@ ramtek/2a x
+: The lower nursery is safe, but the stream has a narrow crossing. Vaman says carts cannot carry the seedlings until the stones are set.
+> Ask the farmers to lay stones after planting. | The crossing is ready before the next cart. Farmers miss one morning of field work. | wait 1, wealth 3
+> Pay a mason to build a small bridge. | Carts cross with the seed trays. The mason wants a place to store his tools near the stream. | money -26, wealth 5
+> Carry trays by hand and leave the crossing as it is. | The seedlings arrive undamaged. The farmers' backs do not thank anyone. | morale -1, deed peace 1
+@ ramtek/2b x
+: The guard kept the tiger away. A second watchman says the night pay was promised from the rice sale, which has not happened.
+> Pay the watch from the seed reserve and refill it later. | The guard stays through the week. Vaman records the loan beside the nursery count. | goods rice -1, deed honour 1
+> Rotate the watch among field households. | Nobody is paid, though each household loses an evening. The guard returns to his own plot. | deed peace 1, wait 1
+> Sell part of the seed rice to cover the watch. | The guard is paid. The nursery will have fewer seedlings if the tiger returns. | money 14, goods rice -1, deed trade 1
+@ ramtek/3 x
+: The next rice crop is planted. The path remains open to the hill and the village must decide who will watch the nursery through the growing season.
+> Keep a paid watch on market nights and share the rota. | The guard has regular pay; farmers cover the other nights. The route is marked for travelers. | money -15, wealth 4, deed justice 1
+> Build a fenced seed plot by the stream. | The nursery is harder to reach from the hill. The fence needs repair after every heavy rain. | money -22, wealth 5
+> Let each household raise its own seedlings. | No single plot attracts a large loss. The harvest will be uneven across the village. | goods rice -1, deed peace 1
+
+@ pachmarhi/1 x
+: Thakur Bhura's spice gatherers returned with empty baskets from a grove they used last season. A timber crew has marked the trees for a road through the same patch.
+> Walk the marked line with gatherers and carpenters. | They find spice vines beside the proposed road. The crew agrees to shift its line uphill. | deed justice 2, path a
+> Pay the crew to cut a narrower road. | The carts fit through. The gatherers lose one grove and keep another. | money -20, wealth 3, path b
+> Send the spice gatherers to a different slope. | They find a smaller patch after a long walk. The timber crew begins clearing. | wait 2, goods spice 1, path b
+@ pachmarhi/2a x
+: The road line has moved uphill. Rain has softened the new slope, and the carpenters ask for a stone culvert before they bring carts.
+> Build a culvert before the rains deepen. | Water passes under the track. The crew can bring timber without crossing the spice vines. | money -28, wealth 5
+> Use the old footpath for spice baskets only. | The gatherers carry smaller loads. The cart road stays closed until the ground firms. | wait 3, goods spice 1
+> Ask the timber crew to clear a drain as part of the job. | They do it, but the road remains narrow for carts. Thakur Bhura pays the crew a little extra. | money -12, deed trade 1
+@ pachmarhi/2b x
+: The gatherers found a second spice patch. The timber crew has already cleared trees where the old path crossed, and their foreman offers to buy the baskets.
+> Sell the spice but reserve the path for walking. | The foreman pays a fair price. Gatherers keep access to the remaining slope. | money 22, wealth 3, deed justice 1
+> Ask the crew to mark a safe crossing. | They place two posts and leave the footpath open. The spice baskets reach the village by dusk. | deed peace 1, wait 1
+> Refuse the sale and gather only on the far slope. | The forest stays quiet near the road. The village earns less from the next market. | goods spice 1, wealth -2
+@ pachmarhi/3 x
+: Spice and timber both move through the new road. Bhura wants a posted boundary so the next crew knows where the grove begins.
+> Mark the grove and the cart road together. | Gatherers choose the boundary trees. The timber foreman copies the line onto his order. | wealth 5, deed justice 2
+> Charge a small road fee and use it for the culvert. | Carts pay at the village edge. The crew agrees to clear the drain once each season. | money 16, wealth 4, deed trade 1
+> Keep the path for gatherers and sell spice directly. | The baskets go to market on foot. The road carries timber only and the two trades stay apart. | money 20, deed peace 1
+
+@ katol/1 x
+: Gowari Doma's grain crop is thin after a dry month. A trader offers a seed loan if the herders promise to sell him every first sheaf.
+> Ask the trader to price the loan against the seed bag. | His interest is higher than he said aloud. Doma asks him to write both sums on the same page. | deed justice 1, path a
+> Take the seed and promise the first sheaf. | The field is planted. The household has grain now and a buyer waiting at harvest. | money 20, food 1, path b
+> Share seed from three households. | Each sows a smaller plot. The trader leaves without a contract. | goods grain -1, deed peace 1, path b
+@ katol/2a x
+: The written loan shows a large fee. The trader says it is for transport; the seed bag has been stored in Doma's own shed.
+> Offer to repay the seed cost and no transport fee. | The trader accepts after Doma shows the dry shed. The remaining sum is written clearly. | money -14, deed justice 2
+> Ask the village headman to witness a new agreement. | The trader lowers the fee and signs before the headman. Doma keeps a copy on cloth. | deed honour 1, wealth 2
+> Refuse the loan and return the seed. | Doma plants the shared seed instead. The dry plot may yield less, but no debt follows it. | goods grain -1, deed peace 1
+@ katol/2b x
+: The shared seed is in the ground. One household's goats entered the next plot at dawn, and the neighbors want the damaged rows counted before noon.
+> Count the damaged rows with both households. | They agree on the loss and move the goats behind a rope line. The grain reserve covers a small repayment. | goods grain -1, deed justice 1
+> Ask the goat keeper to work the other field at harvest. | The farmer accepts labor instead of seed. The goat keeper asks to choose the work day. | deed peace 1
+> Replace the seed from your own store. | The damaged field is replanted. The reserve is smaller and needs refilling after harvest. | goods grain -2, wealth -1
+@ katol/3 x
+: The crop has come up unevenly. Doma asks whether the village should borrow for seed again or keep a reserve for the next dry spell.
+> Start a measured seed reserve in the headman's shed. | Households return a little grain after harvest. Doma puts the trader's terms beside the reserve rules. | goods grain -1, wealth 4, deed justice 1
+> Take a smaller loan and keep the first sheaf free. | The trader agrees after bargaining. The fields are planted, and the debt has a known end date. | money 12, deed trade 1
+> Let each household store its own seed. | Families choose their own measure. The poorest plots may still need help before the next rains. | deed peace 1, wealth 2
+
+@ pali_m/1 x
+: Patil Yesaji's rice store has a leaking roof. The village has enough timber for repairs, but the carpenter says half the rafters are already promised to the fort.
+> Inspect the rafters with the carpenter and fort clerk. | Two are marked for the fort, three are not. Yesaji offers to buy the unmarked timber at the listed price. | deed justice 2, path a
+> Cover the rice with borrowed sailcloth. | The sacks stay dry for now. The boat owner asks for his cloth back before the next trip. | money -12, path b
+> Move the rice to three household sheds. | The grain is divided and safer than one store. The households ask who will count it at harvest. | goods rice -1, deed peace 1, path b
+@ pali_m/2a x
+: The carpenter has repaired the roof with unmarked timber. The fort clerk wants a receipt for the rafters it has not yet collected.
+> Give him the inventory and a delivery date. | He signs for the three rafters and leaves the village store alone. | deed honour 1
+> Ask the fort to pay for any further timber. | The clerk agrees to request coin from the quartermaster. The repair crew waits two days. | wait 2, wealth 2
+> Set aside rice instead of more timber. | The fort takes grain as payment. The household sheds now have less seed for planting. | goods rice -2, deed trade 1
+@ pali_m/2b x
+: The rice is in three sheds. One keeper has left town to find work and has not told anyone where he stored his key.
+> Ask each household to open its shed in front of witnesses. | All three stores are counted. The missing key is found in the keeper's grain measure. | deed justice 2
+> Give the store keys to the headman. | Yesaji accepts, but asks another family to witness every count. | deed peace 1
+> Sell the shared rice and divide the coin. | The keepers settle their accounts. The village has no common grain if the next roof fails. | money 24, wealth 2, deed trade 1
+@ pali_m/3 x
+: The roof is sound and the grain is counted. Yesaji wants a reserve that can survive another leak and still leave enough seed for the fields.
+> Keep one raised store and appoint two key holders. | Rice sits above the floor and both keepers sign each opening. The carpenter asks for next year's repair work. | money -16, wealth 4, deed justice 1
+> Keep small household stores with a shared count. | Each family controls its own grain. The headman checks measures before the rains. | goods rice -1, deed peace 2
+> Sell the reserve and buy timber before the fort does. | Timber is stacked by the village. The households keep coin, but have little grain on hand. | money 20, wealth 3
+
+@ wai/1 x
+: Bhat Moro's rice field is claimed by two cousins after their boundary bund washed out. The next flood will decide the line if nobody rebuilds it first.
+> Walk the old bund with both cousins and their tenants. | The tenants remember the bend better than the cousins. A new line is marked with three stones. | deed justice 2, path a
+> Pay masons to rebuild the bund along the old map. | Water is kept in the fields. One cousin says the map was copied after the last dispute. | money -24, wealth 4, path b
+> Divide this season's water by the household count. | Both cousins get water. Neither agrees the boundary has been settled. | deed peace 1, path b
+@ wai/2a x
+: The stones mark the line. One cousin has removed a stone at night and replaced it closer to the stream.
+> Put the tenants' marks on the stone and record them. | The mark is visible to both fields. The cousin returns the stone before the next irrigation turn. | deed justice 2
+> Let the village council set the water hours. | Both plots receive the same number of turns. The council says the boundary can wait until harvest. | deed peace 1
+> Ask the district clerk to seal the new line. | The clerk takes the map and charges for a copy. The stone stays where it is. | money -10, deed honour 1
+@ wai/2b x
+: The rebuilt bund holds. The cousins have agreed to a water split but now argue about who will repair the stonework after the flood.
+> Share the repair by field acreage. | The larger field contributes more stone. The tenants are glad to be done counting buckets. | deed justice 1, wealth 3
+> Have the village provide labor in exchange for a water share. | Workers repair the weakest section. The cousins contribute food for the crew. | food -1, deed peace 1
+> Repair only the break and leave the rest. | It is cheap this week. The next storm will find the unlined section. | money -8, wealth 1
+@ wai/3 x
+: Rice is growing on both sides of the marked line. Bhat Moro asks whether to put the boundary in the court book or keep the agreement among the households.
+> Copy the line into the court book with tenant witnesses. | The clerk seals it. Both cousins pay a small fee and keep the same water hours. | money -12, deed honour 1, wealth 3
+> Keep the stones and publish the irrigation rota locally. | The village can check the hours at the well. The court charges nothing and promises nothing. | deed peace 2, wealth 3
+> Sell the disputed strip and divide the payment. | The buyer plants rice on both sides. The cousins stop arguing over it and resent the buyer instead. | money 32, deed trade 1
+
+@ chaul/1 x
+: Mestre Paulo's silk boat is waiting for a pilot. A harbor clerk says the channel has shifted; the boatmen say the clerk is charging for a chart he has not updated.
+> Ask two pilots to mark the shoals at low tide. | Their marks disagree at one bend. The clerk checks the water and offers to correct his chart. | deed learning 2, path a
+> Pay the clerk and use the old chart. | The boat sails before noon. The crew keeps a rope ready where the old chart shows deep water. | money -18, path b
+> Unload the silk and send it by road. | The cargo reaches the buyer after a long journey. The boat waits empty and earns nothing. | money -24, wealth -2, path b
+@ chaul/2a x
+: The pilots agree on the safer bend. A merchant wants to bring another silk load before the harbor chart is copied.
+> Wait for the chart to be corrected and witnessed. | The copy arrives after a day. The merchant pays for the delay and keeps the route. | wait 1, deed honour 1
+> Hire both pilots for the next crossing. | They guide the boat in turns. Their fee is high, and neither claims to know every current. | money -30, wealth 3
+> Mark the safe bend on the harbor wall. | Boatmen can see the mark from the landing. The clerk asks for money to repaint it each season. | money -8, deed peace 1
+@ chaul/2b x
+: The road shipment arrived, but the buyer deducted for damp silk. Paulo asks for a covered cart; the cartman wants the full fee before loading.
+> Pay the cartman and inspect each bundle before sealing. | The silk travels dry. Paulo keeps a sample seal so the next buyer can check the load. | money -20, deed justice 1
+> Ask the buyer to split the loss by damp bundle. | He agrees after opening the cargo. The cartman refuses to carry the next load without advance coin. | money 12, deed trade 1
+> Hold the cart until the harbor channel is checked again. | The cartman leaves. Paulo waits for the next tide and loses a market day. | wait 2, wealth -2
+@ chaul/3 x
+: The harbor chart is corrected and the silk buyers are back. Paulo wants a pilot fund; the cartmen want better cover on the road.
+> Collect a small harbor fee for pilot work. | Pilots update the chart after each season. Boatmen see the fee before they load. | money 16, wealth 5, deed justice 1
+> Build covered carts and keep using the road. | Silk can travel in rain. The cart shed costs coin and takes space from the landing. | money -32, wealth 6
+> Share each shipment between boat and road. | A delay will not hold the whole order. Both crews earn less from every trip. | money -12, wealth 3, deed peace 1
+
+@ torvi/1 x
+: Gavandi Malik's cotton workshop is short of iron pins for its loom frame. The smith wants payment now; the weavers say the last pins broke within a month.
+> Bring the broken pins to the forge and compare them. | The iron is soft and the smith agrees to replace the batch. The weavers lend him a sound pin as a sample. | deed justice 2, path a
+> Pay for new pins from another forge. | The loom is repaired today. The local smith loses the order and asks who will buy his next work. | money -20, path b
+> Tie the frame with rope until the next market. | The loom runs slowly. Malik refuses to load a full warp onto it. | wait 1, wealth -2, path b
+@ torvi/2a x
+: The forge has replaced the weak pins. Malik wants two spares kept beside the loom, but the smith asks for a deposit before making them.
+> Pay half now and half after the pins hold. | The smith accepts and tests each pin in the frame. Malik signs the payment after a week's use. | money -12, deed honour 1
+> Ask the weavers to buy the spares together. | They pool coin and store the pins in the workroom. Nobody can borrow them without a mark. | money -10, wealth 3
+> Use the old pins for small repairs only. | The loom frame stays sound. A second order waits while the smith makes the spares. | wait 2, wealth 2
+@ torvi/2b x
+: The rope has held, but one knot is cutting into the frame. The weavers want a repair before the next heavy cotton warp.
+> Buy a pin at the next market and keep the loom idle. | The frame is safe. The weavers make smaller cloth by hand until the pin arrives. | money -8, deed justice 1
+> Ask Malik to turn the frame and use the sound side. | The loom runs at half speed. Nobody risks loading the damaged joint. | wealth 2, deed learning 1
+> Pay the smith to fit a pin from his stock. | He does the work today, then asks for a standing order. | money -14, wealth 3
+@ torvi/3 x
+: The loom is working again. Malik asks whether the workshop should keep its own spare iron or buy only when a pin fails.
+> Keep a shared repair box with two spare pins. | Each loom adds one coin to the box. The smith writes the sizes on the lid. | money -15, wealth 4, deed justice 1
+> Order a whole new frame from the forge. | The frame will last longer. The workshop owes the smith through two market weeks. | money -35, wealth 5, deed trade 1
+> Continue repairs as needed. | The old frame stays in service. Malik keeps a rope tied nearby and watches the knots. | wealth 2, deed peace 1
+
+@ pandharpur/1 x
+: Chokha Mang's sugar cart is blocked by a dispute over who may use the road to the river. Two households have stacked grain bags across the lane.
+> Ask each household to show its road claim. | The claims overlap only at the ferry bend. Chokha marks a place for carts to pass while the elders compare maps. | deed justice 2, path a
+> Pay the two households to move the bags today. | The sugar reaches the ferry. Both households ask for the same payment again next week. | money -15, path b
+> Carry the sugar around the fields. | The load reaches the river late and loses one sack to a torn tie. | goods sugar -1, wait 1, path b
+@ pandharpur/2a x
+: A shared ferry bend is marked. The households disagree about who repairs the road after sugar carts leave ruts in the wet ground.
+> Have the cart owners supply gravel each market day. | The road improves slowly. The households stop blocking it and keep the gravel list. | goods grain -1, deed justice 1
+> Hire a crew and charge each cart a posted fee. | The crew fills the ruts. One merchant complains, then pays when his cart passes. | money -22, wealth 4, deed trade 1
+> Send carts only after the ground dries. | The road holds. Chokha misses the best river price for sugar. | wait 2, wealth -2
+@ pandharpur/2b x
+: The sugar crossed by the field track. One farmer reports that the cart tore a channel into his plot, and asks for repair before the next watering.
+> Pay the farmer for the damaged channel. | The field receives water again. Chokha asks the cartmen to use the marked lane next time. | money -12, deed justice 1
+> Repair the channel with the cart crew. | They bring a shovel and finish by dusk. The sugar sale covers their meal, not their full wage. | food -1, deed peace 1
+> Offer the farmer a share of the sugar sale. | He accepts after checking the amount. Chokha records the agreement at the ferry. | money -8, deed trade 1
+@ pandharpur/3 x
+: The road to the ferry is passable. Chokha asks whether a public lane should be maintained by toll, cart labor or a seasonal pause.
+> Post a small cart fee for gravel and repairs. | The fee is fixed and visible. The ferry keeper keeps a separate count from his own charges. | money 12, wealth 4, deed justice 1
+> Set a rota for cart owners to bring gravel. | The road stays open without a clerk. The largest traders must bring more stone than the small ones. | goods grain -1, deed peace 2
+> Close the lane when the ground is wet. | The fields are spared damage. Sugar carts lose two weeks of river trade. | wealth -3, deed honour 1
+
+@ bagalkot/1 x
+: Gauda Basappa's grain stacks are low after a dry stretch. The canal guard is charging water by field, but one of the smaller plots has been left off his list.
+> Walk the canal with the omitted farmer and guard. | A broken marker explains the missing plot. The guard adds it to the rota without charging a second time. | deed justice 2, path a
+> Pay for a private turn of water tonight. | The small field is watered. The guard's receipt does not say which canal turn was bought. | money -10, path b
+> Let the larger fields take the next turn. | More grain may be saved overall. The small farmer says his seed will not wait. | wealth 2, deed peace -1, path b
+@ bagalkot/2a x
+: The field is on the rota now. The canal is low and the upper farms want longer turns before the water reaches the lower plots.
+> Keep the order written on the canal post. | The upper farms get their turn and stop early. The lower plots receive water before dark. | deed justice 2
+> Let each farm take the same number of pots. | Small plots benefit. Large fields complain their water does not cover the full acreage. | deed peace 1, wealth 2
+> Pay the guard to open the gate longer. | Water reaches every field. The guard asks for a private fee again next week. | money -14, wealth 3
+@ bagalkot/2b x
+: The lower plot has not been watered. Its owner offers grain for a new channel, while the upper farms say they already paid for the main canal.
+> Dig a short branch channel with the lower households. | Water reaches the plot. The households carry the cost in labor and the upper farms keep their main turn. | wait 2, deed justice 1
+> Pay for a branch and record who maintains it. | The channel is ready before the field dries. The names on the repair list are read aloud. | money -20, wealth 4
+> Give the farmer grain for seed instead of water. | He can plant another patch. The dry plot remains unused through this season. | goods grain -1, deed peace 1
+@ bagalkot/3 x
+: The water has fallen again. Basappa wants a rule for the next dry month that does not depend on who knows the guard.
+> Post a turn schedule and collect one shared repair fee. | The guard follows the board. The fee pays for a new marker where the old one broke. | money 10, wealth 4, deed justice 2
+> Let farmers appoint a water keeper by rotation. | Each household keeps the gate for a day. The guard must show his receipt to the keeper. | deed peace 2, wealth 2
+> Buy grain now and wait for the rains. | Families have food for the lean weeks. The lower fields will be planted only after the monsoon. | money -24, goods grain 2, wealth -2
+
+@ kollur/1 x
+: Malla Yelayya's gem cutters have stopped work after one apprentice fell ill. The healer wants clean water brought from the spring; the foreman says the stones cannot wait.
+> Close the cutting bench until the apprentice is examined. | The healer finds a fever, not a cut. The apprentice rests and the other workers wash the tools. | wait 1, deed justice 1, path a
+> Bring spring water and keep one cutter at work. | The bench runs slowly. The healer asks who will carry water for the sick household. | money -10, path b
+> Move the apprentice home and finish the order. | The order is delivered. The apprentice's family says the shop sent him away without medicine. | money 30, deed cruelty 1, path b
+@ kollur/2a x
+: The apprentice is recovering. The healer says the shop's water jars should be covered and filled from the clean spring each morning.
+> Pay a water carrier and cover the jars. | Workers have clean water through the shift. The carrier asks for a fixed wage instead of daily bargaining. | money -18, wealth 4
+> Rotate water duty among the cutters. | The jars stay clean. One cutter loses a morning's bench work each week. | deed peace 1, wealth 2
+> Ask the healer to inspect the shop every market day. | The healer agrees for a small fee. The cutters follow the instructions and keep working. | money -12, deed justice 1
+@ kollur/2b x
+: The order is finished, but the apprentice's household has borrowed for medicine. Malla Yelayya wants to pay; the foreman says the shop already lost a day's work.
+> Pay the medicine debt and let the apprentice return when ready. | His household closes the account. The foreman keeps his place open and says no more about the lost day. | money -16, deed peace 2
+> Offer the family a job sorting rough stones. | They accept when the apprentice feels stronger. The shop avoids another rushed shift. | money -10, wealth 3
+> Deduct the lost day from the apprentice's pay. | The foreman agrees. The family sells a small tool to cover the healer's fee. | money 8, deed cruelty 1
+@ kollur/3 x
+: The cutters have a covered water jar and the apprentice has returned. Yelayya asks whether to keep a healer's account or pay only when sickness comes.
+> Set aside a small monthly healer fund. | Workers contribute by choice and the shop adds the same amount. The healer leaves a clean ledger. | money -20, wealth 5, deed justice 1
+> Keep the jars and pay the healer per visit. | Costs stay low in healthy months. A fever will still arrive without warning. | wealth 2, deed peace 1
+> Hire a second apprentice and spread the work. | Orders take longer, but nobody works alone when the shop is short-handed. | money -14, wealth 4, deed honour 1
+
+@ chowmahalla/1 x
+: Komati Ranga's pearl ledger lists three orders against one box. The buyers each claim they paid a deposit, and the scribe cannot find the receipt book.
+> Weigh the pearls and ask each buyer for a witness. | Two deposits are confirmed. The third buyer brought a letter but no witness, and agrees to wait for the book. | deed justice 2, path a
+> Return the deposits and cancel all three orders. | Buyers leave with coin. Ranga's stall keeps the pearls and loses a week of business. | money -40, wealth -2, path b
+> Sell the pearls to a new buyer for ready coin. | One buyer pays immediately. The other two send complaints to the market clerk. | money 55, deed trade 1, path b
+@ chowmahalla/2a x
+: Two orders have witnesses. The missing book is found under the counter, with a page torn out where the third deposit should be entered.
+> Ask the scribe to restore the page from his daily notes. | The amount is recovered. The buyer accepts the entry after reading the scribe's notes aloud. | deed honour 2
+> Offer the third buyer first choice of another pearl. | He picks a smaller one and takes a reduced deposit. Ranga keeps the original order open. | money 18, deed peace 1
+> Let the market clerk decide the disputed deposit. | The clerk compares the letter and the weight. He schedules a hearing after the next market. | wait 5, deed justice 1
+@ chowmahalla/2b x
+: Ranga has coin from the new buyer. One of the first customers asks him to cover the price difference before the market clerk closes the complaint.
+> Pay the difference and record the sale date. | The customer accepts the coin and signs a receipt. Ranga keeps the buyer who paid on time. | money -20, deed justice 1
+> Offer the customer a smaller pearl at the old price. | He takes it after checking the weight. The complaint is withdrawn. | goods pearls 1, wealth 2
+> Take the case to the market clerk. | The clerk hears both accounts. Ranga loses a day of trade while the complaint stays open. | wait 1, deed honour 1
+@ chowmahalla/3 x
+: The ledger has been copied, the pearls are weighed and every deposit now has a witness. Ranga asks whether to keep the old stall or rent a larger counter.
+> Keep the stall and pay a scribe for the ledger each market. | The counter stays small and the accounts stay clear. The scribe charges by the page. | money -8, wealth 4, deed justice 1
+> Rent the larger counter and install a locked box. | More buyers can inspect the pearls. Ranga owes rent before the next orders arrive. | money -35, wealth 5
+> Sell fewer stones and let buyers inspect every one. | Orders come slowly. Ranga has time to check each weight and pay the scribe on time. | wealth 3, deed honour 1
+
+@ nirmal/1 x
+: Kammari Naga's iron cart was stopped by men claiming to guard the road. Their leader asks for coin; the cart driver says he knows the official toll and it is half as much.
+> Ask the guard to show his appointment and rate. | He has neither paper nor seal. He steps aside when Naga names the town clerk who keeps the toll list. | deed justice 2, path a
+> Pay the official rate and travel in daylight. | The cart passes. The guards ask the next driver for the full amount anyway. | money -18, path b
+> Turn the cart back and take the forest road. | The iron stays safe. The long path costs a day and two oxen's feed. | goods grain -1, wait 1, path b
+@ nirmal/2a x
+: The false toll was reported. The clerk sends a copy of the lawful rate, but the road men have returned with a new seal made of wax.
+> Compare the seal to the town register. | The wax has the wrong mark. The clerk sends two witnesses to stand beside the rate board. | deed justice 2, wealth 3
+> Ask Naga to leave a small iron bar as evidence. | The guards keep the bar and refuse to show the seal again. Naga records their faces for the clerk. | goods iron -1, deed learning 1
+> Escort each cart with the smiths until the board is posted. | The carts move in groups. The smiths lose a day at the forge. | wait 1, morale 1
+@ nirmal/2b x
+: The forest road is open, but another cart has broken an axle in the mud. The driver wants to leave the iron until the ground dries.
+> Repair the axle with a spare pin from Naga's shop. | The load moves again. Naga writes the pin's cost on the driver's bill. | goods iron -1, deed trade 1
+> Hire porters to carry part of the iron. | The cart is light enough to roll. The porters ask for rice before they continue. | goods grain -1, wealth 2
+> Wait for the road to firm up. | The axle is spared. The buyer takes a smaller lot from another smith. | wait 2, wealth -2
+@ nirmal/3 x
+: The lawful toll board is fixed at the fork. Naga asks whether to pay for a guard, keep escorts from the forge or change the cart route.
+> Fund a shared road watch with the neighboring smiths. | Each forge pays a small fee. The watch lists its route and cannot collect tolls. | money -20, wealth 5, deed justice 2
+> Send two smiths with each iron cart. | Loads reach town safely. The forge loses hands whenever an order is due. | morale -1, deed peace 1
+> Use the forest road for small loads only. | The illegal toll men lose business. The longer route keeps cart sizes low. | wealth 2, deed trade 1
+
+@ ganjam/1 x
+: Achari Linga's sugar cart is due at the river landing, but the ferry rope has frayed through. The ferryman wants new hemp; the cart owner says he already paid a crossing fee.
+> Inspect the rope and the ferry ledger. | The fee is recorded, but not as a rope charge. The ferry can take one light load while the rope is replaced. | deed justice 1, path a
+> Buy hemp and split the cost with cart owners. | The rope is sound by evening. The cart owners ask for the new fee to be fixed in writing. | money -20, wealth 4, path b
+> Send the sugar by the upper road. | The load reaches market a day late. The ferryman keeps the old rope until a buyer appears. | wait 1, wealth -2, path b
+@ ganjam/2a x
+: The first light load crossed safely. The new rope will arrive with a hemp seller, who wants a minimum purchase larger than the ferry needs.
+> Share the purchase with nearby boatmen. | The boats have spare rope for next season. Each crew pays a fair portion and signs the ledger. | money -18, wealth 4, deed peace 1
+> Ask the ferry to buy only enough for this crossing. | The seller agrees at a higher price. The ferry can operate again today. | money -14, wealth 3
+> Keep loads small until another seller comes. | The sugar crosses in several trips. The ferry rope lasts and the cart owner loses time. | wait 1, deed honour 1
+@ ganjam/2b x
+: The upper road is muddy. A wheel broke near the sugar field, and the driver asks for an axle before the river market closes.
+> Borrow a cart from the mill and repay with sugar. | The load reaches the river. The mill owner writes down the exact measure owed. | goods sugar -1, deed trade 1
+> Pay a carpenter to repair the axle on site. | The cart moves again. The carpenter charges for travel as well as work. | money -18, wealth 2
+> Unload the sugar and carry it by hand. | The market receives the load in time. The porters ask for coin before they help again. | money -12, deed peace 1
+@ ganjam/3 x
+: The rope and road are both usable. The ferry keepers ask whether to charge by cart or by load, and the mill wants its cart back.
+> Set one visible fee by load and maintain the rope. | Boatmen and cart owners can check the same board. The mill receives its cart and a sack of sugar. | goods sugar -1, wealth 5, deed justice 1
+> Charge each cart the same flat fee. | The ferry earns steadily. Small loads pay more than their owners hoped. | money 20, wealth 4, deed trade 1
+> Keep the upper road for sugar until dry season. | The ferry handles people and small goods. Cart owners avoid the crossing fee for now. | wealth 2, deed peace 1
+
+@ melukote/1 x
+: Iyengar Rama's grain store has been asked for rice by a household that says its field was missed in the water rota. The keeper says the rota was posted all month.
+> Walk the field and compare the rota with the water marks. | The post shows the right turn, but the gate was tied shut that morning. The keeper has the wrong key. | deed justice 2, path a
+> Lend rice from the store and check the rota later. | The household cooks tonight. The keeper records the loan and asks who will refill the store. | goods rice -1, deed peace 1, path b
+> Send the household to the water keeper. | The keeper opens the gate at dusk. The field has lost another day of water. | wait 1, deed honour 1, path b
+@ melukote/2a x
+: The gate key is replaced. Rama asks the households to check the rota after every market day, while the keeper says the list should remain his responsibility.
+> Give each field a witness to check its turn. | The witnesses mark the gate opening on the post. The keeper accepts the record and keeps the key. | deed justice 2
+> Let the keeper keep the list, but read it aloud weekly. | The rota is understood by everyone. One household sends a boy to hear it each week. | deed peace 1
+> Move the grain store beside the water post. | The keeper can lend seed quickly. The store is closer to damp ground and needs raised shelves. | money -12, wealth 3
+@ melukote/2b x
+: The store loan is recorded. The household offers to return rice after harvest, but the crop may be short if the gate fails again.
+> Set repayment after the harvest is weighed. | The keeper agrees to accept a smaller return if the field produces little. | deed honour 1, food 1
+> Refill the store from a village collection now. | Every household contributes a little. Two families ask to repay their share later. | goods rice 1, deed peace 1
+> Let the debt stand and lend no more this season. | The store keeps its seed. The household must buy rice from the market meanwhile. | wealth 2, deed justice -1
+@ melukote/3 x
+: The fields have water and the grain loan has been repaid. Rama wants a safer store; the households want a water schedule they can verify.
+> Raise the store and keep the rota beside its door. | Grain stays dry and the gate turns are visible in the same place. Rama hires a carpenter from the next village. | money -24, wealth 5, deed justice 1
+> Keep the store and appoint rotating field witnesses. | The rota is checked every week. No new building takes coin from the harvest fund. | wealth 3, deed peace 2
+> Use the market to refill the store before building. | Rice is bought at a fair rate. The shelves remain low until the next season. | money -20, goods rice 1, deed trade 1
+
+@ channapatna/1 x
+: Chitra Miya's silk has gone missing from the back room. The shopkeeper says a tiger entered the shed; the guard says the shutter was open before nightfall.
+> Check the shutter, paw marks and cloth count together. | The latch is bent outward and there are no tracks inside. One bolt is short from the day count. | deed learning 2, path a
+> Move the remaining silk to a locked room. | The stock is safe tonight. The shopkeeper asks for a second key so the weavers can work early. | money -10, path b
+> Pay the guard to watch the shed all night. | The guard stays. He sees a jackal outside and no tiger within the wall. | money -12, deed peace 1, path b
+@ channapatna/2a x
+: The inventory is short by one bolt. A weaver says she took it to finish a household order and planned to tell Chitra after the market.
+> Ask her to return the bolt or pay its value. | She brings the unfinished cloth and agrees to settle the short length from her next wage. | deed justice 1
+> Let her finish the household order and record the cloth. | The piece is delivered. Chitra writes the cost in the shop book and keeps her work. | deed peace 2
+> Charge the guard for missing the count. | He denies seeing the bolt. The shop hires another guard and loses the first one. | money -10, morale -1
+@ channapatna/2b x
+: The silk is locked away. Weavers cannot enter before Chitra arrives, and one order has missed the morning light at the dye vats.
+> Give one weaver a key and record each bundle out. | Work starts early. Chitra asks for the book at the end of every day. | deed honour 1, wealth 3
+> Open the room at sunrise with a guard present. | The bundles are counted and the dye order is saved. The guard earns a second shift fee. | money -10, wealth 2
+> Keep the room locked until orders are confirmed. | Nothing goes missing. One buyer takes the next order to another workshop. | wealth -2, deed justice 1
+@ channapatna/3 x
+: The shop count is complete and the missing bolt is accounted for. Chitra asks whether to keep a guard, share a key or use a daily bundle register.
+> Keep a daily register and give a weaver a sealed key. | The shop opens early and every bundle is counted. The guard moves to the market lane. | wealth 4, deed justice 1
+> Pay for a night guard through the silk season. | The stock stays locked. Wages and rent reduce the shop's margin. | money -24, wealth 3
+> Keep both keys with Chitra and open by appointment. | The stock is secure. Small weavers wait longer for silk than they used to. | wealth 2, deed peace 1
+
+@ alagar/1 x
+: Kallar Virappa's cotton bales were held at the hill path by men demanding a fee to pass the grove. The cart drivers say the fee has no village mark.
+> Ask the grove keepers to show the old path agreement. | The keepers recognize no fee. They walk the carts along the marked route and name the men who stopped them. | deed justice 2, path a
+> Pay once and get the cotton to market. | The bales arrive before dusk. The drivers ask whether the same men will stop them next week. | money -16, path b
+> Send the carts around the hill. | The cotton avoids the grove. The long road costs an ox's feed and one market day. | goods grain -1, wait 1, path b
+@ alagar/2a x
+: The marked path is open. The grove keepers ask for a repaired signpost, and the cart owners ask who will pay for the work.
+> Have cart owners provide timber and keepers set the post. | The route is visible from the bend. The cart owners agree to maintain it each harvest. | deed peace 2, wealth 3
+> Pay a carpenter to carve a durable marker. | The sign will last. The carpenter asks the keepers to protect his tools while he works. | money -14, wealth 4
+> Leave the route unmarked and travel in groups. | Carts move safely in daylight. Solo travelers still avoid the grove. | deed justice 1, wait 1
+@ alagar/2b x
+: The longer road cost an ox's feed. The cartman asks for a shared water stop before taking cotton past the hill again.
+> Pay for a covered water jar and appoint a keeper. | The jar is filled before each market run. The keeper gets a coin from every cart. | money -12, wealth 4
+> Ask the grove keepers to open their spring. | They permit water at the outer stone. Cartmen agree not to cut through the trees. | deed peace 2
+> Send the cotton only with a full convoy. | The convoy is safe, but small farmers must wait until enough bales gather. | wealth 2, deed trade 1
+@ alagar/3 x
+: Cotton buyers are willing to return. The village has a marked path, a water stop or a convoy rule to keep the road usable.
+> Keep the marked path and collect no private fee. | The post is checked after each rain. Cart owners and grove keepers share the work. | wealth 4, deed justice 2
+> Maintain the water stop from a small cart fee. | Travelers find water in the heat. The keeper posts the rate beside the jar. | money 12, wealth 3
+> Use scheduled convoys until the path is quiet. | The cotton reaches town safely. A small buyer may not have enough bales to join. | deed peace 1, wealth 2
+
+@ korkai/1 x
+: Maraikkayar Umar's pearl buyers are waiting offshore, but the boatmen say the shallow landing is too crowded with fish baskets to unload safely.
+> Set an unloading order with the fishers and buyers. | Fish goes first on the morning tide, pearls after. Nobody loses a basket to the water. | deed peace 2, path a
+> Pay for a second landing platform. | The pearl boats can unload apart from the fishers. The carpenters need timber before the next tide. | money -28, wealth 5, path b
+> Send the pearl boats to the deeper anchorage. | The boats remain safe. Buyers pay less after the extra trip and waiting. | money 20, wealth 2, path b
+@ korkai/2a x
+: The tide order is working. A buyer wants to arrive at night for the best water, while fishers say they cannot see his boat from shore.
+> Ask a pilot to meet the boat at the outer mark. | The pilot guides it in. The buyer pays the pilot directly and leaves a clear landing for fishers. | money 10, deed justice 1
+> Keep pearl unloading to daylight. | The buyer changes his schedule. Fishers know when the landing will be busy. | wealth 2, deed peace 1
+> Light a shore lamp and post a watcher. | The boat finds the mark. The watcher wants payment for oil and his night work. | money -12, wealth 3
+@ korkai/2b x
+: The platform has not been built. Carpenters ask whether the timber should be paid from pearl sales or cut from the boat shed.
+> Buy timber from the market and build by shares. | The platform is ready after the next tide. Fishers and pearl buyers both get a marked berth. | money -30, wealth 5, deed justice 1
+> Take timber from the old shed. | Work begins today. The boatmen have less cover from the coming rain. | wealth 3, deed honour -1
+> Keep the deeper anchorage for pearls. | No building cost is due. The boats pay in time and lose some buyers. | wealth 2, deed trade 1
+@ korkai/3 x
+: The landing is less crowded. Umar wants a regular tide board and the fishers want one place where their catch can be weighed before sale.
+> Set a shared tide board and fish scale. | The board lists pilot turns; the scale sits under shade. Both groups appoint a keeper. | money -18, wealth 5, deed peace 2
+> Expand the pearl platform first. | More boats can unload at once. Fishers keep weighing baskets on the wet sand. | money -24, wealth 4, deed trade 1
+> Keep the landing small and stagger arrivals. | No new fee is needed. Buyers and fishers both spend longer waiting for their turn. | deed honour 1, wealth 2
+
+@ karaikudi/1 x
+: Chettiar Muthu has lent rice to three households. One says it repaid in coin, another says in rice, and the third has no witness for either payment.
+> Open the ledger and hear each household separately. | The coin payment is marked. The rice measure is not. The third household is given time to find its witness. | deed justice 2, path a
+> Cancel the smallest debt to settle the street. | The household is relieved. The others ask whether their payments can be reconsidered too. | money -18, deed peace 1, path b
+> Take grain from the store against all three notes. | Muthu recovers his loan quickly. The households say the amount is larger than the debt. | goods rice 2, deed trade 1, path b
+@ karaikudi/2a x
+: Two debts are now clear. The third household's witness was away in the next town and has returned with a small bundle of receipts.
+> Compare the receipts with the ledger entries. | One payment was recorded under a cousin's name. Muthu corrects the account and keeps the note. | deed justice 2
+> Ask the witness to confirm the rice measure before the council. | The witness remembers the sack, not its size. The household agrees to repay half in grain. | goods rice 1, deed honour 1
+> Give the household another week to produce proof. | The note remains open. Muthu stops lending until the question is settled. | wait 7, wealth -2
+@ karaikudi/2b x
+: Grain has been taken from the store. The householders ask for a new loan rule so a payment can be recorded even when the lender is away.
+> Keep a duplicate receipt with the borrower. | Muthu makes copies by hand. The next payment is signed by both sides. | goods paper -1, deed justice 2
+> Appoint a neighborhood witness for every payment. | The witness receives a small fee. Households no longer wait for Muthu to return from town. | money -8, wealth 3
+> Stop lending rice until the old notes are closed. | No new debt is added. A household that needs seed must borrow elsewhere. | wealth 2, deed peace -1
+@ karaikudi/3 x
+: The loans have been counted. Muthu asks whether to lend again before planting, and the households ask for terms they can read and keep.
+> Print a simple note with amount, date and witness. | Borrowers keep one copy and Muthu keeps another. The scribe charges less for the short form. | money -10, wealth 4, deed justice 2
+> Lend only from the rice reserve after harvest. | The store can refill before another loan. Some households wait a season for seed. | goods rice -1, deed honour 1
+> Sell grain at market and lend coin instead. | Households choose what to buy. Muthu's risk is clearer, and the grain stays in the store. | money 20, wealth 3, deed trade 1
+
+@ beypore/1 x
+: Odayi Koya's spice boat is ready, but the landing has no dry place to store pepper sacks. Rain is forecast; a buyer refuses to accept damp goods.
+> Borrow the fishers' raised racks for one tide. | The pepper stays dry. The fishers ask for a share of the storage fee and get it. | money -10, goods pepper 1, path a
+> Build a temporary platform from spare planks. | The sacks sit above the wet sand. The boat owner wants the planks returned before the next launch. | money -12, wealth 3, path b
+> Sell the spice at a discount before the rain. | The buyer takes the load. Koya gets coin but cannot meet the price he promised the growers. | money 28, deed trade 1, path b
+@ beypore/2a x
+: The fishers' racks held. A second spice boat arrives with a larger cargo, and the fishers say their drying space is already full of nets.
+> Pay for a covered rack shared by both trades. | Pepper and nets can dry apart. The fishers choose the side nearest the breeze. | money -30, wealth 5, deed peace 1
+> Send half the sacks to the inland store. | The cargo is divided safely. The inland carter asks for a fixed loading fee. | money -14, wealth 3
+> Turn the second boat back to sea. | The cargo stays dry aboard. Koya loses the buyer's order and pays the boat crew for the delay. | money -20, deed honour 1
+@ beypore/2b x
+: The temporary platform is due back. The boat owner wants it before dawn, though the rain has not passed and no other dry place is ready.
+> Move the spice onto the boat until the weather clears. | The cargo is safe. The boat owner cannot make his morning trip and asks for compensation. | money -15, deed peace 1
+> Replace the planks from the workshop. | The owner gets his platform back. The workshop delays a repair order by a day. | wait 1, wealth 2
+> Sell the sacks to a local buyer now. | The buyer pays less but takes delivery before the rain. Koya settles his debt to the growers. | money 22, deed trade 1
+@ beypore/3 x
+: The rain has passed. Koya and the fishers want a dry store that serves pepper and nets without one trade keeping the other out.
+> Build a raised shared store with marked sections. | Each group gets a dry corner and a key holder. The store ledger lists who paid for the roof. | money -32, wealth 6, deed justice 1
+> Keep using racks and charge by the tide. | Space stays flexible. A large cargo still needs a second tide to unload. | money 14, wealth 3
+> Send spice directly inland and leave the landing to fishers. | The beach clears. Spice growers pay a longer cart fee for every sack. | money -10, wealth 2, deed peace 1
+
+@ wayanad/1 x
+: Mooppan Chantu says the pepper crop was taxed before it dried. The collector has counted green berries as full sacks and asks for payment at the old rate.
+> Dry a sample and compare its weight with the collector's count. | The sample loses nearly half its weight. The collector agrees to measure dry pepper next visit. | deed justice 2, path a
+> Pay the tax in green berries now. | The collector takes the crop. Growers avoid a debt, but the market price is gone. | goods pepper -1, deed honour 1, path b
+> Hold the berries until the collector returns with a scale. | The crop dries in the store. The collector's office sends a notice for unpaid tax. | wait 2, path b
+@ wayanad/2a x
+: The dry measure is accepted. Chantu wants a roofed drying floor; the gatherers ask for a path through the forest that does not cut the pepper vines.
+> Mark a footpath and build a small drying roof. | Gatherers reach the vines without trampling them. The roof holds two loads at a time. | money -24, wealth 5
+> Ask the collector to pay half the drying floor cost. | He agrees to deduct it from next year's tax. Chantu asks for that promise in writing. | money -16, deed honour 1
+> Keep drying on woven mats and sell in small lots. | No building loan is needed. Growers make more trips to market. | wealth 2, deed trade 1
+@ wayanad/2b x
+: The berries are drying in storage, but the tax notice says the whole harvest is overdue. The growers ask Chantu whether they should sell before the collector returns.
+> Weigh the dry crop with the collector's scale. | The amount is lower than the notice. The collector corrects the count and takes the proper share. | deed justice 2
+> Sell half the pepper and keep coin for the tax. | The sale brings enough to pay. The remaining berries are held for the next market. | money 30, goods pepper -1, deed trade 1
+> Ask the village council to witness the tax count. | The collector agrees to return when the council meets. The berries stay in the store. | wait 3, deed peace 1
+@ wayanad/3 x
+: Pepper has been counted dry and the footpath is marked. Chantu asks whether each grower should dry privately or use one village floor.
+> Keep one roofed floor and publish its schedule. | Growers take turns and the collector sees one clear measure. The floor needs a keeper at harvest. | wealth 5, deed justice 1
+> Let households keep their own mats. | Small growers choose their own time. Buyers must visit several homes for a single load. | wealth 2, deed peace 1
+> Charge a small drying fee and repair the forest path. | The floor pays for its own roof and the path stays open to gatherers. | money 16, wealth 4, deed trade 1
+
+@ ponnani/1 x
+: Makhdum Zain's rice barge is waiting for a pilot. A boat crew says pirates have been seen near the channel; the pilot says the warning came from a rival crew.
+> Ask two independent fishers to check the channel. | One saw a strange sail, the other saw only a fishing net. The barge waits for daylight. | wait 1, deed learning 1, path a
+> Pay the pilot to guide the barge now. | The boat moves on the known channel. The pilot asks for an escort fee before casting off. | money -20, path b
+> Unload the rice and sell it locally. | Households buy small amounts. The barge crew refuses to return without a new pilot. | goods rice -1, wealth 2, path b
+@ ponnani/2a x
+: The fishers found no armed boat. The rice barge can sail by day, but the pilot asks to be paid even if the channel is clear.
+> Pay the pilot a fixed daylight rate. | The barge leaves with a clear receipt. The rate applies next week as well. | money -14, deed trade 1
+> Let the fishers lead the way for a share of rice. | They know the shifting shallows. The barge reaches port before the tide turns. | goods rice -1, deed peace 1
+> Wait for a second pilot to confirm the route. | Two pilots agree by evening. The boat misses the morning market but sails with less dispute. | wait 1, deed justice 1
+@ ponnani/2b x
+: The rice was sold locally. Several households ask whether the next barge will carry another load, while the crew says no pilot has been hired.
+> Recruit a pilot from the local fishers. | One fisher accepts a training wage. The barge crew will test his route knowledge on a short run. | money -12, wealth 3
+> Hire a pilot for one crossing only. | Rice can be brought in next week. The pilot gives no promise beyond that trip. | money -16, deed trade 1
+> Let households buy rice from the inland road. | The barge stays tied. Traders bring a smaller, dearer supply by cart. | wealth 2, deed peace 1
+@ ponnani/3 x
+: The channel has stayed quiet for a week. Zain asks whether the town should keep a pilot on wage or pay per crossing.
+> Pay one local pilot a seasonal wage and train a second. | The town has cover when the first pilot is away. Both keep a written route book. | money -28, wealth 5, deed learning 1
+> Pay by crossing and post the rate at the landing. | Boats know the cost before arrival. Pilots earn nothing during a quiet week. | money 16, wealth 4, deed justice 1
+> Use fishers as guides and share rice for each trip. | The boats move when the tide allows. Fishers can refuse a crossing when their catch is due. | goods rice -1, deed peace 2
+
+@ ribandar/1 x
+: Dona Ana's spice store has a fever in the back room. The physician says the room is too close to the damp quay; the workers say the roof has leaked since last monsoon.
+> Move the workers and inspect the roof before moving stock. | The sick worker gets a clean room. A hole above the spice shelf explains the damp smell. | deed justice 1, path a
+> Pay the physician to visit every worker. | The fever is treated early. The store keeps the same leaking roof for another day. | money -14, path b
+> Close the store and sell no spice until it dries. | Workers rest at home. Buyers leave for a town with dry shelves. | wealth -3, deed peace 1, path b
+@ ribandar/2a x
+: The roof leak is patched and the workers have moved. A carpenter says the whole store needs raised shelves before the next storm.
+> Build shelves from the dry timber in town. | Spice stays above the floor. Dona Ana agrees to store a carpenter's tools until his next job. | money -22, wealth 5
+> Keep only one week's spice in the store. | The shelves are not needed now. The boats must bring more loads and pay extra handling. | wealth 2, deed trade 1
+> Ask workers to raise the shelves with spare crates. | The crates hold through a light shower. The carpenter warns they will not last through heavy rain. | wait 1, wealth 2
+@ ribandar/2b x
+: The physician has seen every worker. The store is closed for the day, and the spice buyer asks whether he can take the stock at a lower price.
+> Let the workers return after the room is cleaned. | They clean the shelves and reopen tomorrow. The buyer keeps his order at the old price. | money 18, deed peace 1
+> Sell half the stock and pay for cleaning. | The buyer accepts the smaller load. The remaining spice can stay sealed while the room airs. | money 24, wealth 2
+> Keep the store closed until the roof is repaired. | The workers return to a dry room. Two buyers take their orders elsewhere. | money -15, deed justice 1
+@ ribandar/3 x
+: The store is open again and the fever has passed. Dona Ana asks whether to invest in shelves or use smaller loads through the wet months.
+> Build raised shelves and set a cleaning rota. | The stock stays dry. Workers choose the cleaning days and the physician keeps the room record. | money -28, wealth 6, deed justice 1
+> Keep small loads and pay the crew by delivery. | No large stock waits in the damp. Boatmen charge more for repeated trips. | money -12, wealth 3
+> Store spice in several households' dry rooms. | The risk is spread. Dona Ana must send a runner to gather each order. | wealth 3, deed peace 1
+
+@ ponda/1 x
+: Bhat Mangesh's rice seed has been mixed with grain for sale. The seed keeper says the labels fell off in the rain; three households want to plant before the next shower.
+> Test a small handful from each sack before dividing. | One sack is not seed rice. Mangesh marks it for the market and reserves the others for planting. | deed learning 2, path a
+> Give each household equal sacks and let them sort it. | Planting begins today. One household may sow grain that will not take root. | goods rice -1, path b
+> Buy seed from the next town. | The sacks are marked and clean. The cart arrives after the first rain has passed. | money -24, wait 2, path b
+@ ponda/2a x
+: The seed is sorted. The rejected sack can be sold, but the store is short on grain for the households who lent labor to the test.
+> Sell the bad seed and repay the labor in grain. | The workers receive their measure before planting. Mangesh keeps the seed sacks apart from sale grain. | money 12, goods rice -1, deed honour 1
+> Keep the bad sack for food grain. | The store has enough for meals. The seed account remains smaller than expected. | food 2, wealth 2
+> Replace the seed from the village fund. | Each household gets a reliable measure. The fund must be refilled after harvest. | money -18, deed justice 1
+@ ponda/2b x
+: The equal sacks have been planted. One household brings back a tray of failed sprouts and asks who will replace its seed.
+> Compare the tray with the seed labels left in the store. | The label from the mixed sack matches. The keeper admits the mistake and replaces the measure. | goods rice -1, deed justice 2
+> Share seedlings from the households that sprouted well. | The failed plot gets a new start. The households with healthy trays lose part of their own rows. | deed peace 2, wealth 2
+> Wait for the next rain and replant from market seed. | The household keeps its labor. It misses the early crop and must buy a small lot. | money -12, wait 3
+@ ponda/3 x
+: The crop is growing. Mangesh proposes sealed seed sacks with labels kept indoors, while the households ask for a count before the next season.
+> Store seed apart from market grain and post the count. | Each household can check its measure. The keeper gets dry labels and a second witness. | money -10, wealth 4, deed justice 2
+> Let each household keep its own seed. | No single storage mistake can spoil the whole lot. Families with little land may have too little to save. | goods rice -1, deed peace 1
+> Buy seed from a merchant each season. | The store keeps no seed inventory. The merchant sets the price before planting. | money -20, wealth 2, deed trade 1
+
+@ karwar/1 x
+: Naik Timma's pepper boat is ready to leave, but the mast rope is frayed. The crew wants to sail before the wind changes; the rope maker says it will not last the channel.
+> Ask the rope maker to test it with a full load. | It snaps under strain. The crew stays ashore and avoids a dangerous crossing. | deed learning 2, path a
+> Buy a new rope from the dock store. | The boat can sail today. The store charges more for a rope that fits the mast. | money -20, wealth 3, path b
+> Send the pepper by a smaller boat. | The load is split and leaves in calmer water. The buyer pays less for the delayed delivery. | goods pepper -1, money 20, path b
+@ karwar/2a x
+: The mast rope failed its test. The rope maker can weave a stronger line tomorrow, but the crew wants pay while the boat sits idle.
+> Pay the crew for the waiting day. | They stay aboard and help replace the line. The rope maker brings a better hemp mix. | money -18, deed honour 1
+> Ask the crew to work on the rope in exchange for a share. | They help twist the line and accept a small share of the sale. | money 20, deed peace 1
+> Keep the boat ashore until the next tide. | The crew rests. The buyer sends a runner asking whether the pepper will arrive at all. | wait 2, wealth -2
+@ karwar/2b x
+: The new rope is fitted. A watchman says a second boat has been seen far offshore, and Timma asks whether the pepper should sail with an escort.
+> Ask two fishers to check the route before departure. | They find a safe channel and no armed boat. They request payment for missing their catch. | money -12, deed learning 1
+> Hire a second boat to sail beside it. | The boats travel together. The second crew charges half a cargo's fee for no cargo. | money -24, wealth 3
+> Wait one tide and watch the horizon. | The distant boat moves away. The pepper misses the buyer's first market hour. | wait 1, deed peace 1
+@ karwar/3 x
+: The pepper has been delivered and the mast rope is sound. Timma asks whether to keep a rope reserve or spend on a second boat for the season.
+> Keep a rope reserve and pay a maker for repairs. | Crews can sail after a break without waiting for a market run. The reserve is stored in a dry shed. | money -22, wealth 5, deed justice 1
+> Hire a second boat only during pepper season. | The village can carry a larger order. The crew must be found anew every year. | money -18, wealth 4, deed trade 1
+> Keep one boat and sail only with checked lines. | Loads remain modest. No crew is sent out on a doubtful rope. | wealth 2, deed honour 1
+
+@ mylapore/1 x
+: Mudali Kannan's cotton bales are stacked outside the weaving lane. A landlord says the lane belongs to his house; the weavers say it has always been the route to the market.
+> Ask the oldest weavers to show the lane's use. | They name the carts and stalls that have passed there for years. The landlord asks to see the account. | deed justice 2, path a
+> Pay the landlord for one market week's access. | The bales move today. Kannan must bargain again before the next load. | money -14, path b
+> Carry cotton through the back lane by hand. | The weaving rooms receive their bales. Several workers lose half a day's work. | wait 1, wealth -2, path b
+@ mylapore/2a x
+: The lane record lists every market day. The landlord offers a written lease, but wants the weavers to pay rent individually.
+> Negotiate one shared rent with a fixed term. | The weavers sign together. The landlord gets a known payment and cannot close the lane mid-season. | money -20, deed justice 1
+> Ask the market clerk to record the old route. | The clerk enters it as a public passage. The landlord keeps his house and loses the gate. | deed honour 1, wealth 3
+> Use the lane without paying and keep the record ready. | The carts pass. The landlord sends a complaint to the court clerk. | deed peace 1, wait 2
+@ mylapore/2b x
+: The cotton reached the looms by hand. The back lane is too narrow for a cart, and a builder offers to widen it through a row of stalls.
+> Ask stallholders where a cart can turn. | They point to an unused corner. The builder can widen the path without taking the working stalls. | deed justice 1, wealth 3
+> Pay the stallholders to move for a week. | The work finishes quickly. Two sellers lose their best market days. | money -24, wealth 4
+> Keep the hand route for small loads. | The weaving lane stays untouched. Large bales must be divided before delivery. | wealth 2, deed peace 1
+@ mylapore/3 x
+: The lane is open again. Kannan asks whether a public route should be marked or whether the weavers should keep paying rent to move their carts.
+> Mark the lane and repair the unused corner. | Carts turn without disturbing the stalls. The market clerk keeps the route in his ledger. | money -18, wealth 5, deed justice 1
+> Keep the shared lease and review it each season. | The weavers know the cost in advance. The landlord receives steady rent. | money -15, wealth 3, deed trade 1
+> Divide large deliveries into hand loads. | The lane is quiet and no fee is due. Cotton comes in slowly during busy weeks. | wait 1, deed peace 1
+
+@ pulicat/1 x
+: Opperhoofd Speelman says a dye shipment is held at the warehouse because the local clerk and company clerk disagree on which seal comes first.
+> Have both clerks inspect the seals side by side. | The local mark is clear; the company mark is smudged. They agree to copy both into the release book. | deed justice 2, path a
+> Pay the warehouse fee while they settle the order. | The shipment is released today. The fee may be claimed back if the clerks agree later. | money -18, path b
+> Move the dye to a local store and wait. | The goods are safe. The buyer's cart leaves without them. | wait 2, wealth -2, path b
+@ pulicat/2a x
+: The release book now shows both marks. One clerk asks for a fee to copy the entry; the other says copying is part of his work.
+> Pay the agreed copying charge and keep two copies. | Each office has a record. The warehouse stops asking for the fee on the same shipment. | money -6, deed honour 1
+> Ask the market council to set a copying rate. | The rate is posted. The clerks follow it, though neither says it was his idea. | deed justice 2, wealth 2
+> Let the buyer take the goods with one signed receipt. | The sale goes through. The second office will want its own copy next time. | money 25, deed trade 1
+@ pulicat/2b x
+: The dye is stored locally. The storekeeper wants payment for another week, and the buyer has asked whether the shipment can still arrive before his cloth is finished.
+> Hire a cart and deliver the dye today. | The buyer gets the load before sunset. The cart hire costs nearly the warehouse fee. | money -16, deed trade 1
+> Ask the buyer to pay the storage fee directly. | The buyer agrees and sends his clerk. The storekeeper keeps a copy of the payment. | deed justice 1, wealth 2
+> Keep the dye until the next order is ready. | Storage is paid for another week. The buyer saves the dye fee but delays his cloth. | money -10, wait 7
+@ pulicat/3 x
+: The dye reached the buyer. Speelman proposes a shared release book so future shipments do not sit between two offices.
+> Keep one book with both clerks and duplicate every release. | Each office signs each page. The warehouse can release goods without another day's debate. | money -12, wealth 5, deed justice 2
+> Pay the warehouse fee in advance for the season. | Shipments move quickly. The company pays a larger sum before knowing how much dye will arrive. | money -30, wealth 4, deed trade 1
+> Store goods locally until a buyer is ready. | No warehouse dispute blocks a sale. The local store charges by the week. | money -8, wealth 3
+
+@ kanchi/1 x
+: Saliyar Muthu's silk order is due before a feast day. The dyer has delayed the blue vat because the well water is cloudy after a mason's work nearby.
+> Have the mason and dyer trace the water line. | A fresh cut has let soil into the well channel. The mason agrees to line it before dyeing begins. | deed learning 2, path a
+> Buy clean water for the blue vat. | The dyeing starts on time. The water seller asks for coin before each pot. | money -14, path b
+> Change the order to undyed silk. | The buyer accepts a plain cloth at a lower rate. The dyer keeps his vat closed. | money 20, wealth 2, path b
+@ kanchi/2a x
+: The mason has found the leak. He can line the channel today, but the silk must wait until the water clears after the work.
+> Pay for the lining and test a pot before dyeing. | The first pot runs clear. Muthu gives the dyer a smaller batch to test the color. | money -20, deed justice 1
+> Ask the mason to finish one section at a time. | The well stays in use. The repair takes longer, and the dyer waits between pots. | wait 2, wealth 3
+> Move the vat to a clean source for this order. | The blue holds. Moving the vat costs labor and delays the next cloth. | money -12, wealth 2
+@ kanchi/2b x
+: The plain silk has sold at a lower rate. Muthu's workers have time before their next order and ask to clean the well channel themselves.
+> Give them tools and pay for the workday. | The channel is cleared. The workers get wages and a clean well before the next dye run. | money -16, deed honour 1
+> Ask the mason to inspect their work before reopening the vat. | He finds one loose stone and fixes it. The next dye batch can begin tomorrow. | money -10, deed learning 1
+> Take another plain order and leave the well for later. | The loom stays busy. The blue vat will remain closed through one more market. | wealth 2, deed trade 1
+@ kanchi/3 x
+: The well is clear, and the dyer has tested the blue. Muthu wants to choose between a reliable water channel and a larger order with a tight date.
+> Keep the channel maintained and accept the order at a safe pace. | The dye stays consistent. The buyer agrees to a later delivery after seeing the first length. | money -12, wealth 5, deed justice 1
+> Take the full order and hire extra hands. | The workshop earns well. The extra workers need clean water and a place to sleep. | money 30, wealth 5, deed trade 1
+> Limit the blue vat to small batches. | No one rushes the water or cloth. The buyer orders less than he first offered. | wealth 3, deed peace 1
+
+@ charaideo/1 x
+: Deodhai Phu says the silk store's floor has settled after a week of rain. The weavers want to move the cocoons; the carpenter says the wall will crack if the load shifts all at once.
+> Move one basket at a time and watch the wall. | The floor stays level. The carpenter marks a crack and asks for timber before the next rain. | deed learning 1, path a
+> Pay for a raised rack in the dry hall. | The cocoons are moved safely. The hall is crowded and the next weaving order must wait. | money -22, path b
+> Sell the cocoons before they spoil. | A trader takes them quickly. The weavers lose their material and ask who will replace it. | money 28, wealth -2, path b
+@ charaideo/2a x
+: The wall crack has widened. The carpenter wants to shore it with timber, but the storekeeper worries the work will block the loom doorway.
+> Shore the wall and move the loom for a day. | The wall is held and the doorway stays clear. The weavers lose one day's work. | money -18, wait 1
+> Build a second rack in the open shed. | The cocoons stay dry if the rain holds. The carpenter has less timber for the wall. | wealth 3, deed peace 1
+> Ask the weavers to help move the loom. | They shift it together and leave room for the carpenter. He asks the storekeeper to keep the doorway clear. | deed justice 1
+@ charaideo/2b x
+: The sale paid for the store roof, but the weavers need new cocoons before they can work. The trader can bring them after the next river journey.
+> Place a smaller order and pay the boat fee. | The first baskets arrive before the next rain. The weavers split them by loom and record each share. | money -24, wealth 4
+> Borrow cocoons from a neighboring weaving house. | Work restarts immediately. The loan must be repaid in silk, not coin. | goods silk -1, deed trade 1
+> Wait for the trader and repair the wall meanwhile. | The building is sound before fresh stock arrives. The looms stay quiet for another week. | money -15, wait 7
+@ charaideo/3 x
+: The store is dry and silk work has resumed. Deodhai Phu asks whether to invest in a strong hall or keep the village's stock split among smaller rooms.
+> Repair the hall and raise a common silk store. | The carpenter finishes the wall. Weavers share the rack and keep a joint count of the cocoons. | money -32, wealth 6, deed justice 1
+> Keep stock in household rooms and mend the hall only. | Each family guards its own supply. Small weavers can still borrow space when they need it. | money -14, wealth 3, deed peace 1
+> Sell silk by small orders and build slowly. | The work continues at a careful pace. The carpenter gets paid from each completed bundle. | money 20, wealth 4, deed trade 1
+
+@ majuli/1 x
+: Satradhikar Madhav's rice field is under water after the channel rose overnight. A boat can reach the grain shed, but the lower households have not been heard from.
+> Send the boat to check each household before the shed. | The boat finds two families on a roof and one dry grain pot. The shed can wait until they are safe. | food -1, deed justice 2, path a
+> Move the grain sacks to higher ground first. | The seed is saved. The boat returns after the current slows, and the lower families are still waiting. | goods rice 1, path b
+> Ask the boatman to take a rope and scout the bank. | He marks the safer channel and reaches one family. The rest need another boat. | wait 1, deed learning 1, path b
+@ majuli/2a x
+: The two families are safe, but one household's rice pot was swept away. Madhav wants to open the store; the keeper asks how much seed must remain.
+> Measure a household share and a seed share separately. | The families receive food and next season's seed is kept dry. The keeper writes both amounts. | goods rice -2, deed justice 2
+> Open the store until every family has a pot. | Nobody leaves hungry today. The seed reserve is smaller than the keeper wanted. | goods rice -3, morale 2
+> Bring rice by boat from the next island. | The store stays sealed. The boat fee is high after the flood and the family waits for the tide. | money -20, wait 1
+@ majuli/2b x
+: The grain sacks are high and dry. A boatman says the main channel has shifted; the lower families are visible from a sandbar but the current is too strong.
+> Wait for the tide to fall and mark the new channel. | The boat reaches the households safely at dusk. The boatman draws the turn on a plank. | wait 1, deed learning 2
+> Send a second boat with a shallow draft. | It reaches the sandbar and carries one family at a time. The boat owner wants a repair fee. | money -16, deed justice 1
+> Keep the boat at the grain shed. | The seed remains secure. The families on the far bank must wait for the current to ease. | goods rice 1, deed peace -1
+@ majuli/3 x
+: The flood has fallen. Madhav asks for a raised grain shed and a boat rota; the boatmen want their repairs paid before the next crossing.
+> Raise the shed and set a shared crossing rota. | The grain sits above the flood mark. Boat crews know when their turn begins and who pays for a broken oar. | money -30, wealth 6, deed justice 2
+> Pay for the boats first and store grain in household lofts. | Families can reach a boat when needed. Their small stores are harder to count for seed. | money -18, goods rice -1, deed peace 1
+> Keep one boat on call through the rainy season. | The boatman receives a steady wage. The village still has one crossing for every household. | money -24, wealth 4
+
+@ sualkuchi/1 x
+: Tanti Rupai's silk dyers have been given a tax count based on last year's output. The water was low this season, and several vats never opened.
+> Count the active vats with the tax clerk. | The clerk removes the closed vats from the roll. Rupai shows which ones can open after the next rain. | deed justice 2, path a
+> Pay the old count and appeal after selling the silk. | The tax is settled now. The dyers must borrow for fresh thread and dye. | money -28, path b
+> Close every vat until a new count is made. | The clerk sends a notice. The dyers keep their supplies but lose the week's orders. | wait 2, wealth -2, path b
+@ sualkuchi/2a x
+: The clerk corrected the count. The open vats need dye plants, but a supplier has held a bundle at the ferry until his fee is paid.
+> Ask for a receipt showing the ferry fee and tax separately. | The supplier's fee is smaller than the clerk's tax. Rupai pays the right amount and receives the bundle. | money -10, deed justice 1
+> Buy dye plants from a nearby grower. | The bundle arrives before dusk. The grower asks for payment in silk after the vat is emptied. | goods silk -1, deed trade 1
+> Wait until the supplier comes to the village. | The fee may be lower. The vats stay idle until he returns from the ferry. | wait 2, wealth -2
+@ sualkuchi/2b x
+: The tax is paid. The dyers have started borrowing thread, and a lender wants their next silk bundle as payment before the dye is ready.
+> Ask the lender to wait for a finished bundle and clear measure. | He agrees to take one bolt after inspection. The dyers keep enough thread for another order. | deed justice 1, wealth 3
+> Pay the lender from the sale before buying more dye. | The debt closes. The vats can open only after another supplier reaches the ferry. | money -22, wait 2
+> Share one vat between two weaving houses. | Both houses can dye a small lot. Their delivery dates must be written on the door. | deed peace 2, wealth 2
+@ sualkuchi/3 x
+: The water has risen and the vats can reopen. Rupai wants a tax count tied to actual output and a dye supply that does not depend on one ferry seller.
+> Keep a vat register and buy from two growers. | The clerk can count each open vat. Dyers split their orders and do not wait on one supplier. | money -18, wealth 5, deed justice 2
+> Pay the tax on output and keep the old supply route. | The rate is fair. The ferry seller remains the only source for dye plants. | wealth 3, deed honour 1
+> Share a reserve of dye plants among the weaving houses. | Small vats can start on time. Each house contributes a little after selling its silk. | goods silk -1, deed peace 2, wealth 4

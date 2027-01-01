@@ -142,7 +142,9 @@ func lands() -> void:
 	check(r1 > r0 * 1.8 and r1 < r0 * 5.0, "building pays, slowly")
 	w.s.villages.sikandra.tax = 2
 	var was: float = w.s.villages.sikandra.rel
-	run(w, 200)
+	for i in 29:       # Agra can change hands in a war, and its villages with it: hold on to this one
+		run(w, 7)
+		if not "sikandra" in w.s.fiefs: w.s.fiefs.append("sikandra")
 	print("squeezed: likes you %d, was %d; wealth %d" % [w.s.villages.sikandra.rel, was, w.s.villages.sikandra.wealth])
 	check(w.s.villages.sikandra.rel < was - 15, "squeezing them shows")
 	# Farming taxes for a year

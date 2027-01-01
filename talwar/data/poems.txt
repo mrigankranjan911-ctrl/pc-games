@@ -14,3 +14,34 @@ well|wisdom|The frog's sky|The frog in the well knows the whole sky by heart: it
 firstrain|rain|First rain|The first rain came, and asked the dust its name. / The whole country answered at once.
 mango|rain|The mango|Nobody ever taught the mango when to fall. / Stand under the tree with me, and be nobody's lesson.
 geese|rain|Geese|The geese go over with all they own, which is each other. / I've eleven mules, and I'm lonelier than a goose.
+
+reed|love|The reed bridge|You crossed on a reed bridge and called it sound. / It held because I was standing on the bank.
+tea|love|The second cup|The tea went cold while we were talking. / The kettle heard us and stayed on the fire.
+shadow|love|Noon shade|I followed your shadow for half a street. / You turned around, so I had to walk beside you.
+thread|love|Loose thread|Your sleeve kept catching on the door. / I tied the thread and you stayed another hour.
+rainlamp|love|Lamp in rain|The rain got in beneath the lamp's small shade. / You held your hand there till the flame steadied.
+bookmark|love|The page|I marked the page where you stopped reading. / You came back to it, and I kept the book open.
+goat|jest|The goat's account|The goat ate my receipt and owed no one. / I tried the same trick. The lender can read.
+horse|jest|Good advice|My horse told me to slow down. / It has since been promoted to chief of roads.
+hat|jest|The hat|My hat blew off in the wind. / It returned with a better opinion of the next town.
+account|jest|Interest|I borrowed one rupee for a joke. / The lender laughed last and charged me two.
+parrot|jest|The parrot's witness|The parrot saw me pay the bill. / It still tells everyone I owe the cook.
+onion|jest|A noble onion|I sliced an onion before the court. / Three lords wept, and one asked for the recipe.
+wall|valour|At the breach|The wall gave way before the dawn. / We stood where its shadow had been.
+horsehair|valour|The rein|My hand shook when the arrow came. / The horse kept the line straight.
+rainroad|valour|The ford|The water took the bridge by night. / We carried the message across at daybreak.
+shield|valour|The dent|A shield remembers each stone. / Its bearer remembers who stood behind it.
+drum|valour|After the charge|The drum was silent in the grass. / We brought it home and learned the quiet beat.
+lampwatch|valour|The watch|We kept one lamp burning at the gate. / No one slept, and no one came through unseen.
+pot|wisdom|The cracked pot|The potter kept the cracked bowl. / It watered the courtyard better than the new ones.
+measure|wisdom|The scale|A scale can weigh a sack of grain. / A witness can weigh the hand that moved it.
+roadbook|wisdom|The map|The map ended at the river. / The ferryman had drawn the rest on his sleeve.
+seed|wisdom|The seed|A seed keeps no account of last year's drought. / It still asks the ground for room.
+door|wisdom|The door|A door can be shut by one hand. / It takes a village to keep it open.
+ledger|wisdom|The ledger|The ledger remembered every coin. / The widow remembered who had carried the sack.
+firstdrop|rain|First drop|The first drop found the dust asleep. / The second woke the whole road.
+roofrain|rain|The roof|Rain tapped once on every tile. / The last tile answered from the kitchen.
+canal|rain|The canal|The canal filled before the fields were ready. / The farmers ran out with bowls and opinions.
+cloud|rain|Cloud line|A cloud crossed the hill without stopping. / The children followed it, carrying empty cups.
+mud|rain|New mud|The road became mud by noon. / Every cart arrived wearing the same brown coat.
+riverdoor|rain|Monsoon door|The river knocked at the village gate. / The gatekeeper asked it to wait until supper.

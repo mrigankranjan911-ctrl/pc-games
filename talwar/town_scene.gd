@@ -660,6 +660,10 @@ func _chat(p: Person, kind: String) -> void:
 	var on: Array = World.data.clothes.get(w.dressed(), {}).get(kin_, []).filter(func(l): return not hash(l) in said)
 	if not on.is_empty() and rng.randf() < 0.22:
 		fresh = on
+	# Or how the place is doing.
+	var luck: Array = Estate.says(w, id).filter(func(l): return not hash(l) in said) if kind != "child" and World.data.fortunes.size() and (w.s.cities.has(id) or w.s.villages.has(id)) else []
+	if not luck.is_empty() and rng.randf() < 0.25:
+		fresh = luck
 	var l: String = fresh[rng.randi() % fresh.size()]
 	said.append(hash(l))
 	p.set_meta("says", l)

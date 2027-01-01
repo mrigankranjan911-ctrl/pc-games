@@ -151,6 +151,27 @@ func _init() -> void:
 		if dir != "":
 			for i in 5: await process_frame
 			await shot("14_map")
+	# A king's purse
+	c._kingdoms()
+	await shot("20_realms")
+	press("His purse")
+	await shot("21_purse")
+	w.s.at = "delhi"
+	w.s.money = 9000
+	w.s.realms.dara.gold = 100.0
+	w.s.realms.dara.owed = 2
+	PursePages.king(c, "dara", c._kingdoms)
+	press("Lend him")
+	press("Go on")
+	w.s.lent[0].late = true
+	PursePages.king(c, "dara", c._kingdoms)
+	await shot("22_late")
+	press("Give him three")
+	w.s.lent[0].late = true
+	PursePages.king(c, "dara", c._kingdoms)
+	press("Tell the bankers")
+	press("Go on")
+	press("Back")
 	# A city of your own
 	w.found("Mine", "delhi")
 	w.s.at = "delhi"

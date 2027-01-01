@@ -121,6 +121,9 @@ static func load_data() -> void:
 	data.street_lands = {}      # land: {who: [lines]}
 	for l in Story._lines("street_lands"):
 		data.street_lands.get_or_add(l[0], {}).get_or_add(l[1], []).append(l[2])
+	data.fortunes = {}
+	for l in Story._lines("fortunes"):
+		data.fortunes.get_or_add(l[0], []).append(l[1])
 	data.clothes = {}      # garb: {who: [lines]}
 	for l in Story._lines("clothes"):
 		data.clothes.get_or_add(l[0], {}).get_or_add(l[1], []).append(l[2])
@@ -940,9 +943,11 @@ func _new_day() -> void:
 	Mood.day(self)
 	_heal()
 	Estate.day(self)
+	Purse.rains(self)
 	if int(s.day) % 7 == 0:
 		_pay_day()
 		Estate.week(self)
+		Purse.week(self)
 	_markets()
 	_lords()
 	_clashes()
@@ -1085,7 +1090,7 @@ func _markets() -> void:
 		for g in m:
 			m[g] = clampf(lerpf(m[g], base_mult(c, g), 0.035) * rng.randf_range(0.975, 1.026), 0.35, 3.2)
 		var st: Dictionary = s.cities[id]
-		if st.garrison < st.full and st.siege <= 0.0 and rng.randf() < 0.6:
+		if st.garrison < st.full and st.siege <= 0.0 and rng.randf() < 0.6 and Purse.hire(self, st.realm, 1 + st.full / 90):
 			st.garrison = mini(st.full, st.garrison + roundi((1 + st.full / 90) * (1.0 + Estate.extra(st, "fill"))))
 		if int(s.day) % 7 == 0:
 			st.hire = rng.randi_range(1, 4) + int(st.wealth / 16.0)
@@ -1167,7 +1172,7 @@ func _lords() -> void:
 			continue
 		var full := int(data.lords[id].men)
 		if st.party < 0:
-			if st.men < full and rng.randf() < 0.75:
+			if st.men < full and rng.randf() < 0.75 and Purse.hire(self, st.realm, 1 + full / 45):
 				st.men += 1 + full / 45
 			st.wait -= 1
 			if st.wait <= 0 and st.men > full * 0.55:
@@ -1347,7 +1352,7 @@ func _council(r: String, st: Dictionary) -> void:
 			if v > score:
 				score = v
 				st.target = c
-		if mine < 40:
+		if mine < 40 or Purse.weeks(self, r) < 2.0:      # nobody marches for nothing
 			st.target = ""
 	# Peace, when tired. War, when bored.
 	for o in foes:
@@ -1355,11 +1360,12 @@ func _council(r: String, st: Dictionary) -> void:
 			continue
 		var months: float = (s.day - s.wars[pair(r, o)]) / 30.0
 		var throne: bool = r in ["dara", "aurangzeb", "murad", "shuja"] and o in ["dara", "aurangzeb", "murad", "shuja"]
-		if rng.randf() < (0.0 if throne else 0.03 * months) or (throne and mine < 25 and rng.randf() < 0.1):
+		if rng.randf() < (0.0 if throne else 0.03 * months + (0.25 if Purse.weeks(self, r) < 4.0 else 0.0)) or (throne and mine < 25 and rng.randf() < 0.1):
 			s.wars.erase(pair(r, o))
 			s.truce[pair(r, o)] = s.day + 120
 			tell("%s and %s have made peace." % [cap(realm_name(r)), realm_name(o)])
-	if foes.size() < 2 and rng.randf() < float(data.realms[r].aggr) * (0.10 + 0.06 * s.wild):
+	var rich := Purse.weeks(self, r)
+	if foes.size() < 2 and rich > 9.0 and rng.randf() < float(data.realms[r].aggr) * (0.10 + 0.06 * s.wild) * clampf(rich / 16.0, 0.6, 1.6):
 		var near: Array = []
 		for o in data.realms:
 			if o == r or not s.realms[o].alive or at_war(r, o) or s.truce.get(pair(r, o), -1.0) > s.day:
@@ -1403,6 +1409,7 @@ func take_city(c: String, by: String) -> void:
 	s.cities[c].realm = by
 	s.cities[c].siege = 0.0
 	s.cities[c].garrison = int(s.cities[c].full * 0.45)
+	Purse.sacked(self, c, was, by)
 	s.cities[c].wealth = maxf(8.0, s.cities[c].wealth - 14.0)
 	s.cities[c].work = {}
 	tell("%s has fallen to %s." % [data.cities[c].name, realm_name(by)], true)

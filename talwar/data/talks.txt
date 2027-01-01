@@ -4997,698 +4997,862 @@ Total output lines: 251
 : I am Violante de Sousa. If you have a letter, put it on the dry side of the table.
 > [honest] I brought no letter. | Then you may be the first person today who has not asked me to print one. | like 4
 > [learned] I heard you want a press. | I want my type back before I want a press. | like 5
+> [coin] I'll pay for a page of your book. | Pay for the paper, not the page. I will decide what goes on it. | like 3
 
 @ violante court1
 : The convent well is deeper than the last cellar I rented. I have not decided whether that is useful.
 > [learned] What would you print first? | A small book of medicines, with blank space for corrections in the margin. | love 3
 > [boast] I can buy a press for you. | Buy the paper too. A press without paper is a very fine table. | like 3
+> [hard] Then publish it under your own name. | I will. I am asking whether you can stand beside the press without taking its handle. | like 4
 
 @ violante court2 needs love 20
 : I found a printer in Goa who remembers the old type. He asks whether I still have the letters.
 > [kind] I will help you recover them. | Bring a basket and do not tell the housekeeper. I will show you the well after supper. | love 5
 > [hard] Leave the type where it is. | I may. But then I will print with the letters I can remember. | love 2
+> [coin] I can pay for a press and leave the title page to you. | The press is useful. The title page is mine whether you pay or not. | love 2
 
 @ violante family
 : My aunt wants the family name on the title page. The printer wants cash. I want the book to be readable.
 > [honest] Put the money first. | My aunt will complain, then read every page twice. | like 4
 > [coin] I will pay for a neutral title. | Then my aunt will complain about the word neutral. | like 3
+> [learned] Your aunt fears the house will empty if you print. | She fears what people will read. I can keep the house and still put words outside it. | like 4
 
 @ violante secret needs love 40
 : I hid the last type in the convent well after a steward searched the house. I still know which stone covers it.
 > [kind] Show me where. | At dawn. The sisters are awake early and will ask why you brought a rope. | like 6, learn secret
 > [hard] You risked other people for letters. | I did. I also asked first. The well keeper said yes. | like 4, learn secret
+> [boast] I can bring the type up from the well myself. | You cannot. The well is deeper than your promises. Let me choose who helps. | love 3
 
 @ violante answer needs love 55
 : The book is nearly ready. I have kept a second title page aside, with your name nowhere on it.
 > [honest] Yes, if the book stays yours. | It will. I am asking whether you will sit beside me when the first copy dries. | love 6
 > [leave] Not yet. | Then the press can wait. I have waited longer for worse things. | love 2
+> [coin] I'll fund the first run and ask no share. | The book is not a bargain. It is a yes to the seat beside me, if you can be patient. | love 5
 
 @ violante married needs love 60
 : The first copy has a crooked letter. I kept it anyway. It is the one we carried home in the rain.
 > [tease] The printer will be insulted. | He has seen it. He says the rain is responsible and has charged us for a new roof. | love 5
 > [kind] Let me keep it safe. | You can. I have put it beside the clean towels, where no one will think to look. | love 6
+> [learned] We should keep the crooked first copy. | Yes. The crooked letter is ours; the clean one can belong to the shop. | love 5
 
 @ violante lover needs love 50
 : My aunt has stopped inviting me to family supper. I bring bread here instead, and she knows exactly where I am.
 > [honest] We can speak to her together. | Not tonight. Eat first; the bread is still warm and the door is not locked.
+> [brave] I'll come to supper with you, even if they shut the door. | Not tonight. Let me choose the night, and do not turn my family into your enemy. | love 3
+> [coin] I can send your aunt bread with the book. | Send bread, not a message. She'll know I still eat. | love 2
 
 @ unnimaya stranger
 : Unnimaya. I train with a sword, and I do not need a man to hold the practice shield.
 > [brave] I can hold my own. | Good. Then stand still while I test the edge. | like 5
 > [tease] Does the shield get a vote? | It has had one. It asked for a better owner. | like 3
+> [coin] I'll buy a practice shield and take my turn. | Buy one for yourself. I have enough shields and too few people who can stand still. | like 3
 
 @ unnimaya court1
 : I am repairing the strap on my sword belt. The stitch is ugly, but it will not break.
 > [kind] I can hold the buckle. | Hold it level. The last person tilted it and blamed the needle. | love 3
 > [boast] I can sew better than that. | Then you may mend the saddle blanket after this. | like 2
+> [hard] I will not ask you to lower the blade for me. | Good. If you duck, I will have to stop the lesson. | like 5
 
 @ unnimaya court2 needs love 20
 : My slippers are by the door. In my country that is a sentence, not an invitation.
 > [honest] I understand. | Good. Leave them there until I ask you to bring them inside. | love 5
 > [tease] I should hide mine too. | Do not. I may need to send you home. | love 2
+> [brave] Teach me the footwork, then let me try. | Tomorrow. If you fall, get up before you ask whether I saw. | love 5
 
 @ unnimaya family
 : My aunt asks whether you can bear being told to leave. My brother asks if you can sharpen a practice blade.
 > [brave] I can do both. | Do the blade first. My aunt has heard too many brave answers. | like 5
 > [honest] I might not like either. | That is at least an answer she can use. | like 4
+> [coin] I can give your house a generous wedding gift. | Keep it. My slippers will tell you if the marriage needs ending. | like 2
 
 @ unnimaya secret needs love 40
 : I once put my slippers outside my husband's door and left before he could ask whose they were.
 > [kind] You were clear. | I was tired of repeating myself. The slippers did the work. | like 6, learn secret
 > [hard] Was he cruel? | No. We wanted different lives. That was reason enough. | like 5, learn secret
+> [boast] I can face your whole family and their questions. | Face the questions. Do not answer for me while you do it. | love 4
 
 @ unnimaya answer needs love 55
 : I have a training day in the morning and a journey after it. If you want me, you must mean both.
 > [honest] Yes. I will come to the practice yard. | Bring your own sword. I will not lend you mine before breakfast. | love 6
 > [leave] Not yet. | Then keep the yard clear. I have no wish to trip over a promise. | love 2
+> [hard] I need you to choose today. | Then no. My answer is not a drill you can time with a bell. | love -5
 
 @ unnimaya married needs love 60
 : I left the slippers beside your door. This time I am asking you to bring them in.
 > [tease] Both of them? | Unless you have been keeping a spare pair in the armoury. | love 6
 > [kind] I will put them by the hearth. | Good. My sword belt is there too; do not mistake one for the other. | love 5
+> [brave] Leave the practice swords by the door. | They are staying. The real question is whether you can keep up tomorrow. | love 5
 
 @ unnimaya lover needs love 50
 : My aunt says the slippers are a disgrace. My brother says the sword belt is upside down. They have both written.
 > [honest] Shall I answer them? | No. I will send a drawing of the belt. They can argue with the picture.
+> [coin] I'll send your family the finest slippers in the market. | Send ordinary ones. Let them wonder whether I am coming home. | love 2
+> [learned] Tell me what the slippers mean at home. | They mean I have decided the visit is over. You may learn that without explaining it. | love 4
 
 @ suryaji stranger
 : Suryaji Malusare. Tanaji is my brother. I have a name besides that.
 > [honest] Tell me what it is for. | I cut ropes behind a wall. It keeps the retreat open. | like 5
 > [tease] Do people call you quiet? | Usually after they have stopped talking. | like 3
+> [brave] Give me the rope; I'll check the knot. | Check it twice. If it holds, I will let you carry the spare. | like 5
 
 @ suryaji court1
 : I checked the knot on your tent line. It would have held until the first wind.
 > [kind] Thank you for fixing it. | It needed fixing. The thanks can wait until the rain has passed. | love 3
 > [boast] My knots are excellent. | They are. This was the rope's fault. | like 2
+> [hard] I will not call you Tanaji's shadow. | Good. He casts enough shadow for both of us. | like 4
 
 @ suryaji court2 needs love 20
 : I cut a new coil of rope today. It is yours if you stop lending mine to the cook.
 > [tease] He says he needs it. | He needs a pot hook. He has been using my rope to hang onions. | love 4
 > [honest] I will ask before I borrow. | Good. I have marked the coil with a red thread so it can find its way back. | love 5
+> [boast] I can make a name beside your brother's. | Make one you can carry without borrowing his. Then tell me how it feels. | love 4
 
 @ suryaji family
 : My brother wants me at the front. My mother wants me home. I would like one meal where neither gives an order.
 > [kind] I will set the table. | Set one place extra. My mother will arrive with food and no explanation. | like 5
 > [hard] Tell them to settle it between them. | They have. They both sent me the same message. | like 2
+> [learned] A rope cut at the right time is also courage. | It is also the way home stays closed. Most men only notice the wall. | like 5
 
 @ suryaji secret needs love 40
 : I check every rope twice because Tanaji once fell from a wall when a knot slipped. I have never told him.
 > [kind] He should know. | He knows the knot slipped. He does not know I still count it before sleep. | like 6, learn secret
 > [hard] That is not your fault. | I know. The rope still gets checked. | like 4, learn secret
+> [brave] Let me hold the other end next time. | No. I need someone who will stay below and make sure the others get out. | love 3
 
 @ suryaji answer needs love 55
 : I am not good at asking. I brought the spare rope anyway, and I left it beside your saddle.
 > [honest] Yes. Stay with me. | I will. There is a camp stool by the fire; it is less wobbly than it looks. | love 6
 > [leave] Not yet. | Then I will leave the rope. You may need it before you need me. | love 2
+> [tease] I will marry the quiet brother and finally hear the loud one less. | You have mistaken quiet for empty. My answer is no. | love -4
 
 @ suryaji married needs love 60
 : The rope held through the night. I made tea while you slept and let the first cup go cold.
 > [tease] You forgot to drink it. | I was checking the knots. The second cup is ready. | love 5
 > [kind] Sit. I will pour it. | All right. The tent can wait ten minutes. | love 6
+> [honest] I am glad you came back from the wall. | So am I. I checked the rope before I came through the door. | love 5
 
 @ suryaji lover needs love 50
 : My mother asks why I do not come home. My brother asks why I do not ride with him. I have stopped answering both.
 > [honest] I can go with you to speak. | Come to the meal. You can sit beside me and say nothing.
+> [coin] I'll buy the best rope in the bazaar for your brother. | Buy it for the men who climb. He already has enough people buying him things. | love 2
+> [brave] I'll ask your brother to let you lead the next charge. | Do not ask him. Ask me what I want to lead. | love 4
 
 @ soyra stranger
 : Godavari Jedhe. If the kitchen is short of grain, tell me before the soldiers tell you.
 > [learned] You feed four hundred men? | Four hundred mouths, one path, and a cook who counts the salt twice. | like 5
 > [tease] Does the cook count you too? | He tries. I have stopped standing still. | like 3
+> [coin] Let me pay for the kitchen's next meal. | Pay the suppliers directly. I know which pot is short before you do. | like 3
 
 @ soyra court1
 : The rice is drying by the hearth. Help me turn it before the smoke settles.
 > [kind] Give me the spoon. | Not that one. It is for the pot that has already offended the cook. | love 3
 > [boast] I can carry the whole sack. | Carry the smaller one first; the kitchen has no use for a hero with a sore back. | like 2
+> [hard] I will not mistake your kitchen for a small job. | Then stop calling it a kitchen when you mean the army's stomach. | like 5
 
 @ soyra court2 needs love 20
 : I have worked out how much food the garrison needs if the road closes for six days.
 > [learned] Show me the sums. | After supper. I wrote them on the back of a song sheet and the ink is still damp. | love 5
 > [honest] I would rather hear your own plan. | Then bring me a chair. I have been standing since dawn. | love 4
+> [boast] I'll win your grandfather's land back for you. | Win it with me, not for me. I know who has the grain and who has the road. | love 4
 
 @ soyra family
 : My grandfather's lands were taken while the men argued over which seal counted. He wants me to ask for them back.
 > [honest] Ask with the harvest account. | I have it. He thinks I have only the kitchen list. | like 5
 > [hard] Take them back by force. | Then the grain goes to soldiers instead of the households. | like 2
+> [learned] Your accounts can move more men than a sword. | They can also keep four hundred men from going hungry. Learn the second use first. | like 5
 
 @ soyra secret needs love 40
 : I used the kitchen stores to feed a patrol that was meant to guard the road. The guard captain never saw the tally.
 > [kind] The men needed food. | They did. I replaced the grain before the steward counted it. | like 6, learn secret
 > [hard] You stole from the stores. | I borrowed from a cupboard that was already being stolen from. | like 4, learn secret
+> [brave] Let me confront the men holding your land. | Bring a map and a meal. I can choose the day to confront them. | love 4
 
 @ soyra answer needs love 55
 : The road is open tonight. If you ask me to leave the kitchen, I will say no.
 > [honest] I want you beside me, not under orders. | Then I can say yes. We will eat before we ride. | love 6
 > [leave] I will wait until the road is safer. | Thank you. I will send food with the riders, and meet you when I can. | love 3
+> [coin] I will purchase the claim and put it in your name. | No. You may help me recover it, but you cannot buy my family back for me. | love -4
 
 @ soyra married needs love 60
 : I brought a bowl to the tent. You are not to call it a feast; it is yesterday's rice with new ginger.
 > [tease] I was going to call it a feast. | Then you will have to eat the whole pot to prove it. | love 5
 > [kind] I saved you the last spoonful. | Keep it. I am taking the pot back to the kitchen. | love 6
+> [learned] I will learn the kitchen's supply list. | Start with the salt. The men notice when it is missing before they notice anything else. | love 5
 
 @ soyra lover needs love 50
 : My grandfather says I have put the house before him. I told him the house is where his grain comes from.
 > [honest] I will go with you to see him. | Bring the account book. He listens better when the numbers are nearby.
+> [honest] I will speak to your grandfather about your claim. | Wait until I ask you. My family knows the difference between help and an audience. | love 3
+> [brave] Come with me to the hill and hear the soldiers' account. | I can go. I will decide what to tell them when I get there. | love 5
 
 @ ratanavati stranger
 : Ratnavati Naruka. I measure shadows. It is less trouble than measuring men.
 > [learned] How high is the sundial? | Forty feet. The scaffold was the difficult part, not the mathematics. | like 5
 > [tease] Does it tell you when to stop? | It tells me when the sun has stopped. I have not found a way to stop men. | like 3
+> [boast] I can build a taller sundial. | Can you build one that is right? The height is for the neighbors, not the shadow. | like 4
 
 @ ratanavati court1
 : Hold this brass plate steady while I mark noon. It is four minutes better than the imperial instrument.
 > [kind] I will keep it level. | Thank you. The last helper was very confident and very crooked. | love 3
 > [boast] I can improve it. | You may. First explain why the shadow is in your shoe. | like 2
+> [hard] I will not call your work a hobby. | Good. I have not got time for hobbies; the next eclipse is coming. | like 5
 
 @ ratanavati court2 needs love 20
 : I predicted the eclipse before the priest did. He was kind enough to thank the sky.
 > [learned] You should claim the credit. | I did, in the margin of the calculation. The margin is still there. | love 5
 > [tease] Does the sky owe you wages? | It owes me one clear night. I have written twice. | love 3
+> [brave] Let me climb the roof with you at night. | Bring a lamp and keep your hands off the instrument. I will show you the mark. | love 5
 
 @ ratanavati family
 : My brother says a larger instrument will cost too much. He has not asked what the small one already earned.
 > [coin] I will fund the brass. | Fund the roof too. The rain is more dangerous than my sums. | like 4
 > [honest] Show him the figures. | I have. He says the column is too narrow. He is not wrong. | like 5
+> [learned] Your sundial is four minutes ahead of the court's. | Four minutes is enough to be early. I will not fix it for a court that is late. | like 4
 
 @ ratanavati secret needs love 40
 : That eclipse everyone praised the priest for predicting was mine. I lent him the table because his copy was smudged.
 > [kind] He should return the credit. | He sent me a sweetmeat. I would rather have the table back. | like 6, learn secret
 > [hard] Why give it away? | His prediction was being trusted. I did not want the village to panic. | like 5, learn secret
+> [boast] I will tell everyone you predicted the eclipse. | No. I want the sums checked, not a song made about me. | love 3
 
 @ ratanavati answer needs love 55
 : I can share a roof, but not my instruments. They stay where the sky is visible.
 > [honest] Yes. I can learn where to sit. | Sit on the west side. The east is for the charts and the cat. | love 6
 > [leave] Not yet. | I will keep the roof open. The clouds can decide their own schedule. | love 2
+> [hard] I cannot wait another season for you to decide. | Then do not. I will not marry because your calendar is impatient. | love -5
 
 @ ratanavati married needs love 60
 : I left the brass plate on the sill. The moon is nearly at the mark, and I saved a space beside me.
 > [kind] I brought the tea. | Good. Put it down before the cat mistakes it for a planet. | love 5
 > [tease] The cat is better at sums. | It is better at knocking over the answers. | love 6
+> [learned] We should move the instrument four minutes back. | We should check it first. A good marriage can survive a small correction. | love 5
 
 @ ratanavati lover needs love 50
 : My family thinks a woman living unmarried has lost her sense. I have told them the instrument has not complained.
 > [honest] I will speak with them. | Speak after the eclipse. They may be less offended when the sky agrees with me.
+> [coin] I'll pay for a better lens for the eclipse. | Pay the maker, not me. I will choose the glass and check the curve. | love 3
+> [boast] Tell me the eclipse was yours and I will keep the secret. | I will tell you when I am ready. A secret is not a gift you can claim. | love 4
+
 @ phoolkunwar stranger
 : Phool Kunwar. My brother gets called the rider. I get called when his horse needs water.
 > [honest] I heard you have led charges. | Twice. Both times he wore my helmet and got the song. | like 5
 > [tease] Is his horse better? | No. It is merely louder. | like 3
+> [brave] Let me ride beside you instead of behind. | Keep your horse level with mine. If it cannot, we walk. | like 5
 
 @ phoolkunwar court1
 : The mare is restless. Hold her rein while I loosen the girth.
 > [kind] She knows you. | She knows the saddle is wrong. I should have checked it sooner. | love 3
 > [boast] I can calm her. | Try the apple, not the speech. | like 2
+> [hard] I will not ask your brother to answer for you. | Good. He has answered for himself all his life. | like 4
 
 @ phoolkunwar court2 needs love 20
 : My brother offered me the rear line again. I told him I have already seen the rear line.
 > [brave] Take the front yourself. | I will. You can stand where the dust does not blind the archers. | love 5
 > [hard] Make him prove he is better. | I do not need his proof. I need the order changed. | love 4
+> [learned] Your brother's helmet did not fit you. | It fit well enough. The lesson was that his helmet was not the hard part. | love 4
 
 @ phoolkunwar family
 : My brother says the house has one place for a commander. My mother says the house has one saddle.
 > [honest] Ask for the command plainly. | I did. Mother says I may borrow her saddle if I bring it back clean. | like 5
 > [coin] I can buy you a horse. | Buy a helmet. Mine still has his name scratched inside. | like 3
+> [coin] I'll give you a horse of your own. | I have one. Offer my brother a horse if you want to impress him. | like 2
 
 @ phoolkunwar secret needs love 40
 : I rode two charges in my brother's helmet. He never noticed the braid tucked under the strap.
 > [kind] You were the better rider. | I know. The horse told me before anyone else did. | like 6, learn secret
 > [hard] Tell the house now. | I will. When I can tell them without asking permission first. | like 4, learn secret
+> [boast] I can tell your brother you rode in his helmet. | Tell him I rode better in it. He may finally believe me. | love 5
 
 @ phoolkunwar answer needs love 55
 : I will lead the next charge, with or without a wedding song. Do you want to ride beside me?
 > [brave] Yes. I will keep my place and follow your signal. | Good. If I raise two fingers, stop. It means the ground is bad. | love 6
 > [leave] Not yet. | Then we can ride the practice course first. It is not a promise. | love 3
+> [hard] You can stop riding once we marry. | No. I will ride when I choose, and I will not marry a man who calls that a condition. | love -6
 
 @ phoolkunwar married needs love 60
 : I put your helmet by the door and mine on the peg. You get to choose which one you wear.
 > [tease] Yours has the better plume. | Then you may carry it. I am taking the one that fits. | love 5
 > [kind] I will ride with you. | Bring the water. The horses are thirsty before the riders admit it. | love 6
+> [learned] I found the strap you broke last week. | Keep it. I want the one from your saddle; it has seen more miles. | love 4
 
 @ phoolkunwar lover needs love 50
 : My brother says the house is embarrassed. My mother says he can scrub the saddle if he has time.
 > [honest] Shall I write to them? | No. Come to the yard tomorrow; Mother wants help with the tack.
+> [coin] I'll send your brother a fine helmet so he stops complaining. | Send him a mirror. He already knows the helmet is mine. | love 3
+> [boast] I'll ride back and challenge him to a race. | Do not make my family your contest. I can race you myself. | love 4
 
 @ nalini stranger
 : Nalini. I weave the gold shroud kings ask for. I would rather weave a river net.
 > [learned] Why a net? | A river should carry boats and fish, not chains and orders. | like 5
 > [tease] Would a king wear it? | He would complain about the holes. That is the point. | like 3
+> [coin] I'll buy the gold silk before a king can. | The silk is already woven. Buy a shirt, and let someone wear it. | like 3
 
 @ nalini court1
 : This silk is catching on the table corner. Hold the spool while I free it.
 > [kind] I have it. | Don't pull. Gold thread remembers every impatient hand. | love 3
 > [boast] I can untangle it. | Then you can explain the knot to my loom. | like 2
+> [hard] I will not praise a burial cloth as a kindness. | Good. The kings are already dead; the cloth should be doing better work. | like 5
 
 @ nalini court2 needs love 20
 : I have woven a length that looks like water under moonlight. The patron wants it buried with a lord.
 > [honest] Let the living wear it. | I told him. He offered more money for the grave. I declined. | love 5
 > [coin] I will buy the cloth. | You may, if you promise it will not end in a tomb. | love 4
+> [brave] Let us send one length to the river. | No. I want it worn here first. Let the water wait. | love 4
 
 @ nalini family
 : My father says a royal commission pays for the roof. My mother says the roof is already leaking.
 > [coin] Take the commission and repair it. | I will. I will also ask to weave a sash for the boatmen. | like 4
 > [hard] Refuse the king. | Then the roof will leak on the loom. I can still refuse the shroud. | like 3
+> [learned] The river chain is a toll with a fine name. | It is still a chain. I would rather know who can lift it. | like 5
 
 @ nalini secret needs love 40
 : I sold one burial order and used the advance to buy a river boat for the weavers.
 > [hard] That is theft. | It was a deposit. The boat is in the village ledger, not my house. | like 4, learn secret
 > [kind] You made work for your people. | They are paid. The king's clerk has not noticed the missing cloth yet. | like 6, learn secret
+> [tease] I'll steal the chain and give the river a day off. | You would need a boat, a map and a quieter joke. I can provide two. | love 4
 
 @ nalini answer needs love 55
 : I want the river open, and I want my loom near it. I cannot promise a quiet house.
 > [honest] Yes. I can live with noise. | Then carry the spool. The boat leaves before sunrise. | love 6
 > [leave] Not yet. | All right. I will still send you the river cloth when it is finished. | love 2
+> [coin] I can buy your family a private crossing. | I do not want a private crossing. I want the chain gone for every boat. | love -4
 
 @ nalini married needs love 60
 : The net caught two fish and a sandal. I have set the fish aside for supper.
 > [tease] Keep the sandal for the king. | He has enough shoes. The fish are less troublesome. | love 5
 > [kind] I will mend the net. | Use the thick thread. The gold is for cloth, and I am watching you. | love 6
+> [brave] I will wear your silk before it leaves the loom. | Then stand still while I measure you. Kings get no special allowance. | love 5
 
 @ nalini lover needs love 50
 : My family says I have chosen a boat over a wedding. I told them the boat has not asked me to stop weaving.
 > [honest] I will speak to them. | Come with me to the river first. They can meet the boat too.
+> [honest] I will ask the river council about removing the chain. | Ask with me, not for me. I know the boatmen who will answer. | love 4
+> [coin] I'll pay for a crossing so you can visit home. | I can cross when I need to. I want the river open for the people who cannot pay. | love 3
 
 @ muddamma stranger
 : Muddamma. The rain made this honeycomb. The gun is mine. The flat road is not.
 > [brave] You carry both? | One keeps me alive. The other keeps breakfast sweet. | like 5
 > [tease] Which one is safer? | The honeycomb, unless a bear has heard of it. | like 3
+> [learned] Is the honey from the rain forest? | It is from a tree above the rain. The bees know the slope better than I do. | like 4
 
 @ muddamma court1
 : I have dried the powder by the fire. Keep the honey away from it, unless you want a very strange breakfast.
 > [kind] I'll move the jar. | Put it by the window. The smoke is making the bees angry in memory. | love 3
 > [boast] I know gunpowder. | Then you know not to breathe on it. | like 2
+> [hard] I will not call the plains your home. | Good. I have not agreed to stay on them. | like 5
 
 @ muddamma court2 needs love 20
 : I have never seen the sea. I have heard it is flat country with a louder voice.
 > [learned] We can go to the coast. | I will go. You may explain the horizon when I ask. | love 5
 > [tease] The sea will be less noisy than you. | Then it will be a disappointment. | love 3
+> [coin] I can pay a boat to take you to the sea. | I can pay my way. Come if you want to see it, but do not call it a gift. | love 4
 
 @ muddamma family
 : My mother wants me back before the rains. My uncle says the plains are safer. Neither has carried a gun in these hills.
 > [honest] Tell them where you will go. | I did. Mother sent honey. Uncle sent a map with the river upside down. | like 5
 > [hard] Ignore them both. | I will answer Mother. Uncle can turn his map around himself. | like 3
+> [learned] You know the forest's weather by its smell. | And you know a storm by your horse. We both learned somewhere. | like 5
 
 @ muddamma secret needs love 40
 : I took the gun from my cousin after he fired at a man over a boundary marker. I gave it back only after he apologised.
 > [hard] He could have hurt someone. | He did not. I kept him busy stacking wood until he could say the words. | like 5, learn secret
 > [kind] You protected the man. | I protected the road. The man was standing on it. | like 6, learn secret
+> [tease] The sea has fewer trees to argue with. | It has waves. They are louder and less reasonable. | love 3
 
 @ muddamma answer needs love 55
 : I want to see the sea. If you come, bring a coat that can take rain and salt.
 > [brave] Yes. I will pack both. | Good. Leave the polished boots behind; the shore eats them. | love 6
 > [leave] Not yet. | Then I will go with the next caravan and bring you a shell. | love 2
+> [hard] Decide before the rains make travel hard. | No. I decide when I am ready, and the rains do not vote. | love -5
 
 @ muddamma married needs love 60
 : The sea was louder than I expected. I kept your coat dry under the gun case.
 > [kind] You remembered. | Of course. I wanted to hear you complain about the salt, not the weather. | love 5
 > [tease] The shell is beautiful. | It is a small sea. Put it by the honey jar. | love 6
+> [boast] I can climb every hill you can. | You can try. Pack honey; the climb is long. | love 4
 
 @ muddamma lover needs love 50
 : My mother asks why I did not marry at home. I said the road is long and the sea was waiting.
 > [honest] We can visit her together. | Yes. Bring the shell. She will ask if it came from a river.
+> [brave] I will travel with you to the coast. | You may come. Do not promise to like the flat land before you see it. | love 5
+> [coin] I'll buy a house near the sea for you. | Buy no house yet. I want to see the sea before I choose a shore. | love 3
 
 @ lourenco stranger
 : Lourenco de Sousa. My father can say my name in private. We are testing the public version.
 > [honest] I will use your name. | Thank you. It is a small thing until someone refuses to do it. | like 5
 > [tease] Does he need a trumpet? | No. A clear voice would already be an improvement. | like 3
+> [coin] I'll buy you a better coat for the court. | Keep your money. This coat fits every room for ten minutes. | like 3
 
 @ lourenco court1
 : I brought two cups. The house steward counted one and asked whose guest I was.
 > [kind] Sit at my table. | I will. I have grown tired of explaining cups. | love 3
 > [boast] Tell him I invited you. | I did. He asked whether you had authority to invite me. | like 2
+> [hard] Your father can say your name in public. | He can. I am waiting to hear the word after it. | like 4
 
 @ lourenco court2 needs love 20
 : I can make a room welcome me for ten minutes. After that, someone remembers the family tree.
 > [honest] I will not make you wait outside. | Then let us use the ten minutes for supper. The room can catch up later. | love 5
 > [tease] I'll bring a smaller tree. | Good. This house has enough furniture already. | love 3
+> [boast] I can make him call you son. | Do not make me a campaign. I can ask him myself. | love 3
 
 @ lourenco family
 : My father wants the Company to hear him call me son. My aunt wants the house name kept out of it.
 > [hard] Ask him in front of them. | I will. I want the word, not another promise made in a side room. | like 5
 > [honest] Give him time. | He has had twenty-five years. I can give him one more dinner. | like 3
+> [learned] You belong to the room until its clock changes. | Exactly. I would like one room where the clock does not matter. | like 5
 
 @ lourenco secret needs love 40
 : I wrote my father's name on a shipping manifest as next of kin. The ship left before he could cross it out.
 > [kind] You wanted him to claim you. | I wanted the clerk to stop asking which household paid my passage. | like 6, learn secret
 > [hard] That could cost him. | It could. He signed the bill after the ship sailed. | like 4, learn secret
+> [brave] I will stand beside you when you ask him. | Stand beside me. Do not speak first. | love 4
 
 @ lourenco answer needs love 55
 : I will not be hidden in a house or displayed in a court. If you can stand that, I can stay.
 > [honest] Yes. I will say your name plainly. | Then say it at supper, where the steward can hear. | love 6
 > [leave] Not yet. | That is fair. I have spent enough years being hurried into a room. | love 2
+> [hard] I need to know what you expect from your father. | I expect nothing. I want you, and I will not pretend that is the same thing. | love 5
 
 @ lourenco married needs love 60
 : The steward set two cups this time. I let him decide which one was mine.
 > [tease] You should have switched them. | I did. He noticed after dinner and said nothing. | love 5
 > [kind] I saved you the good chair. | Keep it. I like the window seat; I can see the harbour. | love 6
+> [kind] Your name is enough for me. | Good. I will say it out loud often enough for both of us. | love 6
 
 @ lourenco lover needs love 50
 : My father has not said the word in public. He has sent a boat and a crate of oranges.
 > [honest] Do you want to wait? | I will take the oranges. The word can come when it comes.
+> [honest] I'll go with you when you see him. | Not this time. I want one conversation that is mine before it belongs to us. | love 4
+> [hard] I will not let him decide what we are. | He cannot. But do not make my answer into a fight he has not started. | love 3
 
 @ lakshmi_y stranger
 : Lakshmi Nayudu. I can tell you what a victory cost before the poet tells you what it meant.
 > [learned] What did the last one cost? | Three horses, a cart wheel, and two months of grain. The song omitted the wheel. | like 5
 > [tease] Was the song good? | It was excellent. The accounts were better. | like 3
+> [learned] Which victory cost your family the most? | The one we still sing as a cheap victory. The account is in my notebook. | like 5
 
 @ lakshmi_y court1
 : I am cutting a poem down to fit the margin. Hold the paper before the ink curls.
 > [kind] I have it. | Keep your thumb out of the line; the rhyme is delicate. | love 3
 > [boast] I can write a better verse. | Then write one that includes the price of the horses. | like 2
+> [hard] I will not ask you for a poem about me. | Good. Ask about the men who paid for the battle, then. | like 4
 
 @ lakshmi_y court2 needs love 20
 : The family wants a poem about our victories. I have written the bills beside each stanza.
 > [learned] Keep both pages. | I have. The printer says it is not a poem if the numbers show. | love 5
 > [tease] Tell him numbers rhyme. | They do, when the same lender appears twice. | love 3
+> [coin] I'll pay a poet to write the family's true account. | I write both poets' verses already. Pay for ink and let me write it. | love 5
 
 @ lakshmi_y family
 : My uncle wants the tenth war to prove the house is strong. I want the ninth to be the last.
 > [honest] What would end it? | A signed boundary and a harvest nobody has to guard. | like 5
 > [hard] Let him have one more battle. | He can pay for it himself. The household has stopped lending him grain. | like 3
+> [brave] Put your name under the poem, not the family's. | I will. The family can survive one honest line. | like 4
 
 @ lakshmi_y secret needs love 40
 : I wrote the verses credited to both family poets. They each asked me to keep the better one.
 > [kind] Which one was better? | Mine. I am keeping it in the account book, where no one looks for poetry. | like 6, learn secret
 > [hard] Tell them both. | I will. I would prefer to hear which one pays the printer. | like 5, learn secret
+> [learned] Your sums and songs are the same record. | Yes. A rhyme can hide a cost, so I keep the numbers beside it. | love 5
 
 @ lakshmi_y answer needs love 55
 : I will not give you a poem for a promise. I can give you a page after the harvest.
 > [honest] Yes. I will wait for the page. | Bring the ledger too. I want the ending to balance. | love 6
 > [leave] Not yet. | Then I will finish the stanza without you. It is almost there. | love 2
+> [hard] Stop measuring every promise. | No. I know what promises cost, and I still choose this one carefully. | love -4
 
 @ lakshmi_y married needs love 60
 : The poem is in the cupboard. The ledger is on the table. I brought the tea to the wrong one.
 > [tease] Which should I read? | Start with the ledger. It has a better plot. | love 5
 > [kind] I will put the tea by you. | Good. I have written your name in the margin, not the account. | love 6
+> [tease] Read me the victory that cost the least. | There isn't one. I will read you the one that taught us to stop boasting. | love 4
 
 @ lakshmi_y lover needs love 50
 : My relatives say I make a household look like a bookshop. I say books are cheaper than another war.
 > [honest] We can host them anyway. | Yes. Put the tea on the ledger; they will think it is official.
+> [coin] I'll purchase the family records for you. | Do not buy them. Help me copy the names before my uncles lose the book. | love 3
+> [brave] I will read your poem in the court. | Read the names too. A poem without them is another family story. | love 5
 
 @ kelu stranger
 : Kelu Nair. I fence when they ask, paint birds when they do not.
 > [learned] What bird is that? | A kingfisher. The beak is wrong, but the fish are impressed. | like 5
 > [brave] Show me the sword. | After the painting dries. I will not let you blame the brush for your grip. | like 3
+> [tease] I heard you paint birds. | They are easier to sit for than swordsmen. I can show you a bad one first. | like 4
 
 @ kelu court1
 : I need someone to hold this paper while I paint the wing. The sword can wait on the bench.
 > [kind] I will hold it. | Good. The bird has already escaped once today. | love 3
 > [boast] I can model for you. | I paint birds, not men who cannot sit still. | like 2
+> [hard] I will ask about the birds, not your blade. | Ask about both. Only one of them gets cleaned after supper. | like 5
 
 @ kelu court2 needs love 20
 : They call me the best swordsman in Calicut. Nobody asks why the kingfisher has a blue tail.
 > [learned] Why does it? | I saw one flash past a canal. I have been trying to keep it still ever since. | love 5
 > [tease] It is avoiding your brush. | It is avoiding everyone. That is what makes it worth painting. | love 3
+> [learned] A good sword sees the opening before the hand. | A good painter sees the bird before it moves. The sword gets more applause. | love 4
 
 @ kelu family
 : My uncle wants me on the platform at the next festival. I would rather put the birds where the light falls.
 > [honest] Tell him that. | I did. He says the platform has better light. He has not seen my studio. | like 5
 > [hard] Refuse the platform. | I will. He can ask about the painting if he wants me there. | like 3
+> [boast] I'll take your sword and meet you in the yard. | Take a brush instead. I have already met enough swords today. | like 3
 
 @ kelu secret needs love 40
 : I painted the face of a tax officer on a kite. The boys flew it over his courtyard for a week.
 > [tease] Did he recognise himself? | He recognised his nose. He asked for a copy and paid in mangoes. | like 6, learn secret
 > [hard] That could have angered him. | It did. Then he saw the kite and started laughing. | like 5, learn secret
+> [coin] I will buy the bird painting you like best. | Buy the blank page and let me choose what lands on it. | love 3
 
 @ kelu answer needs love 55
 : I can come with you, but the birds and the brushes come too. The sword has its own horse.
 > [honest] Yes. There is room for all three. | Then I will pack the blue paint. The road dust makes every bird brown. | love 6
 > [leave] Not yet. | All right. The canvas can wait; it does that better than most people. | love 2
+> [hard] You should give up painting if we marry. | No. I would rather give up the marriage. | love -6
 
 @ kelu married needs love 60
 : I finished the kingfisher. I left the last stroke for you, though it is only a line.
 > [kind] I will try not to ruin it. | You will. Then I will paint the mistake into a reed. | love 5
 > [tease] It is already perfect. | No painting is perfect. This one is merely dry. | love 6
+> [learned] I finally noticed the small bird on the wall. | It is a kingfisher. You may have the painting if you name it correctly. | love 5
 
 @ kelu lover needs love 50
 : My uncle has stopped asking when I will stand on the platform. He asks when the painting will be ready.
 > [honest] That sounds like progress. | It is. He has brought his own chair to the studio.
+> [coin] I'll buy you a quiet studio. | I already have a corner. I need time there, and you to stop calling it quiet. | love 3
+> [tease] I'll sit still while you paint me badly. | Sit still first. Then we will see whether the painting is bad. | love 4
+
 @ katherine stranger
 : Katherine Greenhill. If you ask whether I need help, I will ask what you charge.
 > [honest] I was asking how the trade is. | Indigo is late, the Company is impatient, and I am doing fine. | like 5
 > [coin] I can lend you money. | I have money. I need the ship to arrive when it was promised. | like 2
+> [learned] You know every price in this bazaar. | Not every price. I am still learning which men charge more when they smile. | like 5
 
 @ katherine court1
 : I am sorting my late husband's bills from my own. The ink is almost the same colour.
 > [kind] I can hold the ledger. | Hold the page flat, not the book. I have already lost one receipt in the binding. | love 3
 > [learned] Shall I compare the totals? | Yes. If they match, I will know the mistake is mine. | like 4
+> [hard] Your husband's name does not own your trade. | It never did. The Company simply found the name convenient. | like 5
 
 @ katherine court2 needs love 20
 : Hull writes that I should return. The indigo merchant writes that my cargo is ready. I know which letter I will answer.
 > [honest] You do not owe the sea a return. | No. I owe the dock workers their wages before I owe anyone an explanation. | love 5
 > [tease] Write back with the invoice. | I have. I added a note about the weather. It is still cheaper than passage. | love 3
+> [boast] I'll make sure you never need to go back to Hull. | I have never needed to go back. I need to know you understand why I stayed. | love 4
 
 @ katherine family
 : My husband's cousin wants the business returned to the family. He has not asked what I built while he was mourning.
 > [hard] Show him the accounts. | I have. He asked whether the ink was mine. It is. | like 5
 > [coin] Buy out his claim. | I would rather buy the next indigo shipment. That claim can wait. | like 3
+> [learned] Charity is not your price for staying. | Correct. Put that in writing before anyone offers it again. | like 5
 
 @ katherine secret needs love 40
 : I have traded in my husband's name for two years. I am ahead of the Company, and I dislike that they call it luck.
 > [kind] You earned the margin. | I did. I have the books to prove it, if anyone can read my small hand. | like 6, learn secret
 > [hard] Tell the Company who you are. | I have. They asked me to repeat it to a man who was standing beside me. | like 4, learn secret
+> [tease] Shall I ask the Company to make you an admiral? | Ask them for a better ledger. I have enough water already. | love 3
 
 @ katherine answer needs love 55
 : I will not go back to Hull. If you want me with you, there must be a place for my ledger and my work.
 > [honest] Yes. Your work travels with you. | Then I will bring the current account, not the old one. | love 6
 > [leave] Not yet. | Good. I have a shipment to settle before I go anywhere. | love 2
+> [hard] I will not make you prove you can live alone. | Good. I already have. I am deciding whether I want you beside me. | love 5
 
 @ katherine married needs love 60
 : The account closed in profit. I kept the receipt beside the tea, where it cannot be mistaken for a love letter.
 > [tease] I thought it was mine. | You may have the tea. The receipt stays with me. | love 5
 > [kind] I brought a clean ledger. | Excellent. We can start the next account before the kettle cools. | love 6
+> [coin] I will invest in your next cargo. | Bring the terms to my desk. I will reject them if they are foolish. | love 4
 
 @ katherine lover needs love 50
 : A widow living unmarried becomes a question for every cousin. I have told them to send the question with the invoice.
 > [honest] Do you want me to answer? | No. I can manage the cousins. Help me count the crates instead.
+> [honest] I want to know what staying here costs you. | A good question. Ask it when the accounts are closed and I can answer fully. | love 4
+> [boast] I can give you a reason never to leave. | I do not need a reason to stay. I need room to choose it again. | love 3
 
 @ kamal stranger
 : Kamal Kunwar. I shoot straight. The elephant does not; he chooses his own path.
 > [brave] Which elephant? | The grandson of Durgavati's mount. He has no respect for a map. | like 5
 > [tease] Does he respect you? | He listens when I bring sugarcane. We are both practical. | like 3
+> [brave] Let me see how you draw a bow. | Stand there and keep still. The arrow will pass over your shoulder. | like 4
 
 @ kamal court1
 : Hold the bow while I check the string. The elephant is tired of waiting.
 > [kind] I have it. | Keep your fingers clear. The string is older than the joke you are about to make. | love 3
 > [boast] I know archery. | Then tell me why the string is loose. | like 2
+> [hard] I will not compare you with Durgavati. | Good. I have my own aim and it is not a queen's shadow. | like 5
 
 @ kamal court2 needs love 20
 : I want to be worth the name Durgavati. I do not want to be compared to a dead queen every morning.
 > [honest] What would you choose for yourself? | A target nobody has put her name on. I have found one by the river. | love 5
 > [learned] You can honour her without copying her. | I know. I am trying to make the family understand it too. | love 4
+> [learned] Your elephant listens to you because you listen first. | He listens to food. I happen to bring it on time. | love 4
 
 @ kamal family
 : My uncle wants me to marry a house that can supply elephants. My mother wants someone who can listen.
 > [honest] Ask for both. | I did. Mother says that is two people, not one. | like 5
 > [coin] I can secure the elephants. | He wants land too. The elephant will still choose its path. | like 3
+> [boast] I'll ride the elephant before the court. | He has already met a fool. Do not make him meet another. | like 3
 
 @ kamal secret needs love 40
 : I gave my best bow to a young guard after he missed the target and stayed to retrieve every arrow.
 > [kind] You saw him trying. | I saw him not blame the bow. That is rare enough to keep. | like 6, learn secret
 > [hard] He could have broken it. | Then I would have taught him how to mend it. | like 5, learn secret
+> [kind] You do not have to carry your family alone. | I know. I want to carry my part without handing over the bow. | love 5
 
 @ kamal answer needs love 55
 : I will say yes only if you let me keep my own command and the elephant's own road.
 > [honest] Yes. Neither belongs to me. | Good. Then bring the sugarcane. He prefers you when you come prepared. | love 6
 > [leave] Not yet. | Then I will go to the river target. The answer can wait. | love 2
+> [coin] I'll give your house a fine bow and end the argument. | No. A bow is not a dowry, and I am not an argument to settle. | love -5
 
 @ kamal married needs love 60
 : The elephant has taken your blanket. I have found you a clean one by the door.
 > [tease] He likes me better. | He likes the blanket. You may keep the one he did not sit on. | love 5
 > [kind] We can share yours. | We can. But if he comes back, you are moving first. | love 6
+> [brave] Let us ride out before the court wakes. | Bring food for the elephant. He will decide how early we leave. | love 5
 
 @ kamal lover needs love 50
 : My family asks if I am living in your house or hiding from my own. I told them I have a bow in both places.
 > [honest] Shall we visit them? | Yes. Bring the bow, not the elephant. Mother likes a quiet arrival.
+> [hard] Leave the elephant and come with me. | I will not leave him because you are impatient. Ask me where I want to go. | love -4
+> [kind] Tell me where you want to ride tomorrow. | The forest road. Bring a bow that fits your hands. | love 5
 
 @ esperanca stranger
 : Esperanca Fernandes. I sing the Mass in Latin and the harvest in Konkani. Neither one makes the rain hurry.
 > [learned] Which song do you prefer? | The harvest song. The people know the next line without a book. | like 5
 > [tease] Can I sing along? | You may. The rain has heard worse. | like 3
+> [learned] Which song asks better for rain? | The harvest one. The Latin one has better shoes. | like 4
 
 @ esperanca court1
 : I am writing the field boundary in the village book. Hold the ruler while the ink dries.
 > [kind] I can hold it. | Keep it straight. The landlord will call a crooked line a new field. | love 3
 > [boast] I know the boundary. | Then you can show me where the old marker stood. | like 2
+> [hard] I will not take your family's fields for a match. | Good. They are not a wedding gift; they are where the village grows food. | like 5
 
 @ esperanca court2 needs love 20
 : The fields belong in the village's name. The paper says they belong to a man in Goa.
 > [hard] Take the paper to court. | I have. The clerk asked who will pay the fee. I have saved the harvest money. | love 5
 > [kind] I will help you carry the claim. | Carry the book. I have carried the rest of it long enough. | love 4
+> [brave] Let me stand with you when you claim the fields. | Stand with the village. My name will be there when the papers are read. | love 5
 
 @ esperanca family
 : My mother wants a husband who will stay near the village. I want the fields returned before anyone discusses the wedding.
 > [honest] The order matters. | It does. My mother agrees, though she has already chosen the wedding cloth. | like 5
 > [coin] I can pay the claim. | Pay the clerk, not the landlord. We need the record changed. | like 4
+> [coin] I can pay your family for the fields. | Pay the people who work them, if you want to help. | like 3
 
 @ esperanca secret needs love 40
 : I copied the boundary from the old chapel book before the steward could take it away.
 > [kind] You preserved the record. | I preserved what the elders had written. The church has another copy now. | like 6, learn secret
 > [hard] You stole a book. | I borrowed it. The steward still has the newer one. | like 4, learn secret
+> [tease] Sing the harvest in Latin and see who notices. | I did once. The priest noticed, the farmers did not, and everyone wanted the rain. | love 4
 
 @ esperanca answer needs love 55
 : I will say yes when the village fields are safe in the village's name. I will not call that a dowry.
 > [honest] Yes. I will stand beside you in court. | Bring a clean copy. The old pages smell of smoke. | love 6
 > [leave] Not yet. | Then I will finish the claim first. I have waited this long. | love 2
+> [hard] Let your family keep the fields and marry me. | No. If you ask me to give up the claim, you have not listened. | love -5
 
 @ esperanca married needs love 60
 : The clerk signed the record. I brought the harvest song back to the chapel and the fields back to the village.
 > [kind] Sing it for me. | Help carry the chairs first. Then I will sing until the lamps go out. | love 5
 > [tease] I cannot carry chairs. | Then you may turn the pages. The song still needs a reader. | love 6
+> [learned] Both songs ask for rain in different words. | And both have to be sung by people who need it. | love 5
 
 @ esperanca lover needs love 50
 : My aunt says an unmarried house is a scandal. The village says the field record matters more.
 > [honest] What do you want? | I want the record read aloud, then I want supper. In that order.
+> [honest] I'll help you put the fields in the village's name. | Help with the witnesses and the copy. I will do the asking. | love 4
+> [coin] I'll buy the title and give it back. | Do not buy it. The village's name belongs on it already. | love 2
 
 @ bhatiyani stranger
 : Umade Bhatiyani. If you have come to ask me to go somewhere, ask properly.
 > [honest] Would you join my company? | That is plain. Tell me where we are going and who has the keys. | like 5
 > [tease] May I ask twice? | You may. I may answer twice too. | like 3
+> [learned] Fifty years is a long time to sulk. | She had good cause. I am deciding whether I have one too. | like 4
 
 @ bhatiyani court1
 : My aunt kept a ledger of invitations. She said a missing name is a decision, not an accident.
 > [learned] Did you keep it? | I have it. The ink has faded; the names have not. | love 3
 > [kind] I would invite you myself. | Then do it in front of the steward. I dislike messages sent through servants. | love 4
+> [coin] I'll send a gift to your family before I ask. | Send your name first. The gift can arrive after they know who asked. | like 5
 
 @ bhatiyani court2 needs love 20
 : There was another Umade who sulked at a king for fifty years. I think she was economical with her time.
 > [tease] Would you keep it up that long? | Only if the king kept giving me reasons. | love 4
 > [honest] I would apologise sooner. | Then apologise before I have to decide whether to sulk. | love 5
+> [brave] I will ask properly, even if they refuse. | Ask me properly first. My family does not get my answer before I do. | love 5
 
 @ bhatiyani family
 : My family wants a proper match, a proper invitation, and a proper answer. They have not defined proper.
 > [honest] Let us ask them. | I have. They sent a list. The list contradicts itself in three places. | like 5
 > [hard] Ignore the list. | I could. I would rather make them explain it first. | like 3
+> [hard] I will not let them arrange your answer. | Good. They may arrange a meal, not my answer. | like 5
 
 @ bhatiyani secret needs love 40
 : I returned a marriage gift unopened because the messenger had not asked whether I wanted it.
 > [kind] You sent it back. | Yes. He came again the next day and asked properly. | like 6, learn secret
 > [coin] Was it valuable? | It was a shawl. The question was worth more than the cloth. | like 5, learn secret
+> [boast] I can wait fifty years if I must. | Do not boast about waiting. Ask clearly and accept what I say. | love 3
 
 @ bhatiyani answer needs love 55
 : Ask me yourself, in the courtyard, where the family can hear the question and my answer.
 > [honest] Will you marry me? | Yes. I will. Now tell the steward before he writes another list. | love 6
 > [leave] I need time. | Then ask again when you have it. I will not answer for you. | love 2
+> [coin] I have brought the gift and the papers. | Put the papers away. I asked for a question, and you have brought a purchase. | love -5
 
 @ bhatiyani married needs love 60
 : The invitation was addressed correctly. I kept it, though the ink ran at the corner.
 > [tease] I thought it was the rain. | It was. I refused to let the messenger blame the paper. | love 5
 > [kind] I saved the first copy. | Keep it. I want to see whether the next one is better. | love 6
+> [tease] Should I be afraid of your grandmother? | Only if you arrive late. She still keeps excellent time. | love 4
 
 @ bhatiyani lover needs love 50
 : My family has stopped sending lists. They now send invitations with a space for my answer.
 > [honest] Shall we reply together? | Yes. You write the date; I will write the place.
+> [honest] I will wait until your family welcomes me. | I will decide when they do. You can wait beside me if you like. | love 4
+> [brave] Let us go to your family together. | Together, yes. You will let me speak first. | love 5
 
 @ ayisha stranger
 : Ayisha Marakkar. I can take you through the shoals if you do not insist on steering.
 > [learned] You keep the admiral's charts? | I keep the charts. I keep the admiral from reading them upside down. | like 5
 > [boast] I know the sea. | Then you know the sea does not care what you know. | like 3
+> [learned] Show me the shoals you marked in your prayer book. | Not here. The ink is small and the coast is nearer than it looks. | like 5
 
 @ ayisha court1
 : I am drying the chart between two prayer-book pages. Do not turn either leaf.
 > [kind] I will hold the edge. | Good. The ink will run if you breathe on the coast. | love 3
 > [tease] The chart needs a better berth. | It has one. You are standing on it. | like 2
+> [hard] I will not ask you to leave the sea for me. | Good. I am deciding where to sail, not whom I must obey. | like 5
 
 @ ayisha court2 needs love 20
 : I want a ship of my own, with a captain who can read the shoals and the crew list.
 > [honest] I will help you find one. | Find a hull first. I will choose the crew after I have seen the deck. | love 5
 > [coin] I can buy you a ship. | You can buy wood. I will decide whether it floats. | love 4
+> [boast] I'll command your ship if you lend it to me. | You can carry a chart. I will command the ship. | love 3
 
 @ ayisha family
 : My brother wants me to marry into a trading house. The ships in that house have not paid their crews.
 > [hard] Refuse the match. | I have. He has asked me to show him the wage book. That is progress. | like 5
 > [trade] Offer a better deal. | I will. The crew gets paid before the family takes its share. | like 4
+> [coin] I can buy you a vessel of your own. | Buy timber and keep the title in my name. Then we can discuss a ship. | like 4
 
 @ ayisha secret needs love 40
 : The best chart of the Portuguese shoals is in my prayer book. The admiral cannot read his own notes.
 > [tease] Does he know? | He knows the chart is safe. He does not know how many pages I have corrected. | like 6, learn secret
 > [honest] You read his hand better than he does. | Someone has to. His handwriting has cost us two anchors. | like 5, learn secret
+> [brave] I will sail the shoals with you. | Bring a steady hand and follow my chart. The admiral's writing is not a chart. | love 5
 
 @ ayisha answer needs love 55
 : I will say yes if you can stand a house with wet boots, salt on the table, and departures before dawn.
 > [honest] Yes. I can learn the tide. | You can learn to tie a knot first. The tide is less patient. | love 6
 > [leave] Not yet. | Then I will keep looking for a hull. No hard feelings. | love 2
+> [hard] Choose between the ship and me. | No. I will not choose under an order. Ask again when you can hear the answer. | love -6
 
 @ ayisha married needs love 60
 : The crew has been paid. I left the account under your cup so we can check it before sailing.
 > [kind] I will check every name. | Good. The last man is written in the margin; he always arrives late. | love 5
 > [tease] Can the ship wait? | It can. The tide cannot, but I have asked it to. | love 6
+> [learned] I have copied the shoals from your book. | You missed one mark. The sea would have corrected you before I did. | love 5
 
 @ ayisha lover needs love 50
 : My family says a woman at sea will be talked about. I told them the sea has not asked for their opinion.
 > [honest] Shall I come along? | Yes, if you can coil a rope without making it a necklace.
+> [coin] I'll pay for your next voyage. | Pay the crew their wages. I can find the passage and the ship. | love 4
+> [brave] Take me with you and let me learn the channel. | Come as a learner. Do not expect the water to make room for us. | love 5
 
 @ alamelu stranger
 : Alamelu. The total is twelve, not thirteen. You were speaking while I counted.
 > [honest] I will be quiet. | Try. I am curious how long it lasts. | like 5
 > [tease] Count me too. | I have. You are currently one cup short. | like 3
+> [learned] You counted my words while I spoke. | I counted the pauses. Your words were easy. | like 4
 
 @ alamelu court1
 : I am adding the cloth bill in three languages. Hold the page so the wind stops helping.
 > [kind] I have it. | Keep your thumb off the total. It is the only line my father understands. | love 3
 > [learned] Why three languages? | The seller, my father, and the tax clerk each prefer a different one. | like 4
+> [hard] I will ask what you want, not what you are worth. | Ask both. I already know the first answer and am checking the second. | like 5
 
 @ alamelu court2 needs love 20
 : My father says the chair is a treasure. I say it is a chair and the account is a treasure.
 > [tease] May I sit in the treasure? | Only after I finish the sums. The chair will still be there. | love 4
 > [honest] Why do you want his chair? | Because it is where he hears people. I want him to hear me there. | love 5
+> [coin] I can offer a seat beside your father's. | Offer me the figures. I will decide whether his chair is worth keeping. | love 4
 
 @ alamelu family
 : The family wants me to marry a man who can keep the accounts. I already keep them.
 > [hard] Tell them you need no husband. | I did. They asked whether I would like a wife instead. They are learning. | like 5
 > [honest] Ask what you want. | I want the chair, a fair ledger, and someone who does not interrupt sums. | like 4
+> [boast] I'll make you mistress of every account. | I already know the accounts. I want the chair because I know what to do with it. | like 5
 
 @ alamelu secret needs love 40
 : I have counted your silences too. You have not once asked what the chair is worth.
 > [tease] How much? | Less than the papers inside it. More than the man who thinks he owns them. | like 6, learn secret
 > [learned] What papers? | Three deeds, one old debt, and a recipe for mango pickle. | like 5, learn secret
+> [tease] I will stop talking so you can finish counting me. | You have already been counted. The sum was less than your confidence. | love 3
 
 @ alamelu answer needs love 55
 : I will say yes if you ask without offering me as a prize or a peace treaty.
 > [honest] Will you build a life with me? | Yes. But I will keep the chair until my father stops pretending not to listen. | love 6
 > [leave] I need to think. | Good. I will finish the total while you do. | love 2
+> [hard] Your father's chair is not a condition of marriage. | It is not a condition. It is mine to ask for, and I will not pretend otherwise. | love 4
 
 @ alamelu married needs love 60
 : I moved the chair beside the window. The light is better for the ledger there.
 > [kind] I saved you the quiet seat. | It is not quiet. I can hear the market; I simply prefer the noise. | love 5
 > [tease] Shall I sit on the floor? | If you can reach the tea, yes. | love 6
+> [learned] I brought the household accounts for you to check. | I have checked them. You overpaid the lamp seller and underpaid the cook. | love 5
 
 @ alamelu lover needs love 50
 : My father asks whether I am a treasure or a person. I told him the ledger has both columns.
 > [honest] What did he say? | He laughed. Then he asked for the book so he could read it himself.
+> [honest] I will support your claim to the chair. | Support the decision I make. I can argue the claim without borrowing your voice. | love 4
+> [coin] I'll pay the clerk to transfer it to you. | Do not bribe the clerk. Bring the figures and let me win it properly. | love 3
 
 @ abulhasan stranger
 : Abul Hasan. I sweep the yard and sing while I do it. One of those tasks is going well.
 > [tease] Which one? | The singing. The dust has begun to avoid me. | like 3
 > [kind] I like the song. | You are being kind. The holy man says the broom is better. | like 5
+> [learned] The yard is cleaner than yesterday. | It is not. The broom has a poor memory and I have a song. | like 4
 
 @ abulhasan court1
 : I am sweeping the yard. If you wish to help, start by moving the sandals away from the wet patch.
 > [kind] I can carry them. | Thank you. Please do not sort them; nobody agrees whose pair is whose. | love 3
 > [tease] I thought the broom was yours. | It is. The sandals are a dispute I have not been hired to settle. | like 2
+> [hard] I will not ask you to stop singing while you sweep. | Good. Then do not ask me to sweep any better. | like 4
 
 @ abulhasan court2 needs love 20
 : I sing because the yard is quiet when I begin. The birds have stopped correcting me.
 > [learned] What do you sing? | Whatever I heard that morning. The tune changes when the broom gets stuck. | love 5
 > [tease] Are the birds kinder now? | No. They have learned to leave before the chorus. | love 3
+> [brave] I will choose you in front of everyone. | Choose me quietly too. Crowds are easy; a shared morning is harder. | love 5
 
 @ abulhasan family
 : My cousin wants me to join the court. The holy man says I would sweep a palace badly too.
 > [honest] What do you want? | To be left alone, unless someone loves me enough to bring tea. | like 5
 > [boast] I can find you a post. | I have a post. It is the one by the courtyard wall. | like 2
+> [learned] Your family wants you to become one thing. | They want me to choose. I can be ordinary and still be loved. | like 5
 
 @ abulhasan secret needs love 40
 : I leave a little grain under the fig tree for the birds. The caretaker thinks the broom misses that corner.
 > [kind] You feed them. | They sing better than I do. I would like them to stay. | like 6, learn secret
 > [hard] The yard must be swept clean. | It is. The grain is gone before the holy man comes. | like 4, learn secret
+> [coin] I will hire someone to sweep the yard. | Do not. The holy man likes the yard as it is, and so do I. | love 3
 
 @ abulhasan answer needs love 55
 : I can say yes if you let me keep the yard, the broom, and one hour without conversation.
 > [honest] Yes. I can sit quietly. | Bring tea. You can sit by the fig tree while I finish sweeping. | love 6
 > [leave] Not yet. | Then I will sing to the birds. They do not ask when you will return. | love 2
+> [hard] You must decide whether you want everyone or me. | No. I can care for you and still refuse your question. | love -4
 
 @ abulhasan married needs love 60
 : The birds ate the grain. I left the broom against the wall and kept the good cup for you.
 > [kind] I will wash it. | Thank you. The holy man says the cup is clean enough; he is a generous judge. | love 5
 > [tease] Will you sing? | After tea. The birds are still recovering from the morning. | love 6
+> [tease] I have found the broom's good side. | Keep it. I will take the side that reaches the corner. | love 4
 
 @ abulhasan lover needs love 50
 : My cousin says the house will not understand us. I said the birds understood the grain without a meeting.
 > [honest] What would make it easier? | A quiet room and a kettle. We can decide the rest after tea.
+> [honest] I will tell your family you chose me. | Let me tell them. You can stand near me and sing if the words get difficult. | love 4
+> [boast] I'll make them all love you. | Do not make love another conquest. Just stay while I speak. | love 3

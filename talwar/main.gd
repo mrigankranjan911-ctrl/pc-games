@@ -58,6 +58,8 @@ Estate (the button at the top) is what you own and owe. You needn't be a lord to
 
 Every village and city has a wealth. Yours grow with what you build there, light rents, trade and peace, and shrink with heavy rents, trouble and war. Rich places pay more, send more men and stock better things.
 
+Kings live on money too. Realms (the button at the top) shows what each one earns, spends and has left. A king who can't pay loses soldiers, then lords. He makes peace when he's poor and war when he's rich. You can lend to him in his own city, and if he can't pay you back, you choose what happens to him.
+
 Companions, lovers and lords all remember what you do. Every one of them can say no.
 
 People have heard about your past too. How your vow stands is under You, Your past."

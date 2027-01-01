@@ -9,7 +9,7 @@ const VILLAGE := {
 	well = ["A stepwell", 120, 15, "Water in a dry year. The village grows richer, and drought can't touch it", 8, {safe = ["drought"], rel = 6}],
 	tower = ["A watchtower, and spears for ten men", 180, 15, "Bandits, pirates and tigers go somewhere else", 6, {safe = ["bandits", "pirates", "tiger"], rel = 4}],
 	granary = ["A granary", 170, 20, "A flood doesn't mean a hungry year. Two loads of grain are put by for you every week, up to six", 6, {safe = ["flood"], rel = 5}],
-	road = ["A metalled road to the city", 260, 25, "Rents come in whole, and the city's market feels it", 10, {rent = 0.12, city = 3}],
+	road = ["A raised road to the city", 260, 25, "Rents come in whole, and the city's market feels it", 10, {rent = 0.12, city = 3}],
 	mill = ["A workshop for what they make", 380, 30, "Two more loads go to market every week, and the money's yours", 6, {makes = 2}],
 	school = ["A school, with a teacher who's paid", 240, 25, "Fewer feuds and debts, and people remember who built it", 8, {safe = ["feud", "debt", "tax"], rel = 10, renown = 4}],
 	healer = ["A healer's house", 210, 20, "Fever goes round the village, not through it. Your wounded mend faster too", 6, {safe = ["sick"], rel = 8, mend = 6}],
@@ -24,7 +24,7 @@ const CITY := {
 	walls = ["Higher walls", 1000, 50, "A quarter more men can hold them", 0, {walls = 0.25}],
 	stores = ["Siege granaries", 600, 25, "Bread stays cheap in a bad year, and the garrison fills up twice as fast", 4, {fill = 2.0}],
 	hospital = ["A hospital", 650, 30, "Six physicians and a garden of herbs. People like you for it", 6, {standing = 4, mend = 10}],
-	college = ["A college, with an observatory", 900, 45, "The learned come from all over to disagree with each other", 6, {standing = 5, renown = 25}],
+	college = ["A college, and a roof to watch the stars from", 900, 45, "The learned come from all over to disagree with each other", 6, {standing = 5, renown = 25}],
 	wonder = ["Something that people will cross the world to see", 6000, 150, "Marble, twenty thousand workmen, and your name", 15, {standing = 14, renown = 150}],
 }
 ## id: [name, rupees, makes, loads a week, what the raw stuff and the workmen cost for a load, lands or cities where it can be]
@@ -56,6 +56,7 @@ static func catch_up(w: World) -> void:
 		if not c.has("wealth"):
 			c.merge({wealth = city_base(id), built = [], work = {}, trade = 6.0})
 	w.s.merge({shops = {}, vans = [], leases = {}, debt = 0, ledger = [], till = {}, next_van = 1})
+	Purse.catch_up(w)
 
 
 static func city_base(id: String) -> float:
@@ -87,6 +88,20 @@ static func owns(w: World, what: String) -> bool:
 static func first(w: World, what: String) -> String:
 	var all: Array = (Reign.mine(w) if w.s.own != "" else []) if what == "city" else w.s.fiefs + w.s.leases.keys()
 	return "" if all.is_empty() else all[int(w.s.day) % all.size()]
+
+
+## What people in the street could say about this place: how it's doing, and what's been built.
+static func says(w: World, id: String) -> Array:
+	var is_city: bool = World.data.cities.has(id)
+	var st: Dictionary = w.s.cities[id] if is_city else w.s.villages[id]
+	var kinds: Array = st.built.duplicate()
+	if is_city and st.siege > 0.0: kinds = ["besieged city"]
+	elif not is_city and st.tax == 2 and village_yours(w, id): kinds.append("squeezed village")
+	elif st.wealth >= 60: kinds.append("rich city" if is_city else "rich village")
+	elif st.wealth < 28: kinds.append("poor city" if is_city else "poor village")
+	var out := []
+	for k in kinds: out.append_array(World.data.fortunes.get(k, []))
+	return out
 
 
 static func burnt(w: World, id: String) -> bool:
@@ -228,6 +243,11 @@ static func earn(w: World, what: String, n: float) -> void:
 	w.s.till[what] = w.s.till.get(what, 0.0) + n
 
 
+## A king who can't pay his own men doesn't pay you.
+static func service(w: World) -> int:
+	return 0 if w.s.realms[w.s.serve].owed > 0 else (40 + w.men() * 2 if w.s.rank == 1 else 60)
+
+
 ## Everything that comes in and goes out on pay day, line by line. Also what the accounts page shows.
 static func weekly(w: World) -> Array:
 	var out: Array = []
@@ -241,7 +261,7 @@ static func weekly(w: World) -> Array:
 	if w.s.own != "":
 		out.append(["Your cities", Reign.income(w)])
 	elif w.s.serve != "":
-		out.append(["Pay from %s" % w.realm_name(w.s.serve), 40 + w.men() * 2 if w.s.rank == 1 else 60])
+		out.append(["Pay from %s%s" % [w.realm_name(w.s.serve), ", who can't pay" if w.s.realms[w.s.serve].owed > 0 else ""], service(w)])
 	for v in w.s.vans:
 		out.append(["Drivers and guards of the %s caravan" % van_name(v), -van_wage(v)])
 	if w.s.debt > 0:
@@ -360,8 +380,6 @@ static func week(w: World) -> void:
 			to += {0: 5.0, 1: 0.0, 2: -9.0}[int(w.s.reign.laws.tax)] + (4.0 if int(w.s.reign.laws.tolls) == 0 else -5.0)
 		c.wealth = clampf(c.wealth + (to - c.wealth) * 0.07, 0, 100)
 		c.trade *= 0.86
-		if c.realm != "mine" and c.work.is_empty() and c.siege <= 0.0 and c.wealth > 45.0 and w.rng.randf() < 0.006:
-			_they_build(w, id, c)
 	for c in w.s.shops:
 		var d: Array = SHOPS[w.s.shops[c].kind]
 		w.s.shops[c].made += shop_earns(w, c, w.s.shops[c].kind)
@@ -371,14 +389,15 @@ static func week(w: World) -> void:
 
 
 ## Other rulers build as well. Take the city, and it's yours.
-static func _they_build(w: World, id: String, c: Dictionary) -> void:
+static func they_build(w: World, id: String, c: Dictionary) -> String:
 	var left: Array = CITY.keys().filter(func(b): return not b in c.built and b != "wonder")
 	if left.is_empty():
-		return
+		return ""
 	var b: String = left[w.rng.randi() % left.size()]
 	c.work = {id = b, until = w.s.day + CITY[b][2]}
 	if World.data.cities[id].at.distance_to(w.s.pos) < 500.0:
 		w.tell("%s is building in %s: %s." % [World.cap(w.realm_name(c.realm)), World.data.cities[id].name, CITY[b][0].to_lower()])
+	return b
 
 
 # --- Everybody's caravans ------------------------------------------------------------

@@ -101,10 +101,10 @@ func _init() -> void:
 	for city in World.data.cities:
 		w.s.poems = ["lamp"]
 		var got := {}
-		for i in 14:
+		for i in Courting.poems.size() - 1:
 			got[Courting.lesson(w, city)] = true
 			w.s.poems.append(Courting.lesson(w, city))
-		check(got.size() == 14 and Courting.lesson(w, city) == "", "every poem can be learnt in " + city)
+		check(got.size() == Courting.poems.size() - 1 and Courting.lesson(w, city) == "", "every poem can be learnt in " + city)
 	# The page for a town, and one of the relatives there
 	w = start()
 	var hers := Courting.hopes(w).filter(func(id): return w.s.kin.has(id) and Courting.near(w, id))

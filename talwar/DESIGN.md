@@ -2,7 +2,7 @@
 
 Mount & Blade: Warband, but richer, in the India of March 1658. Asked for by Mrigank on 30 Dec 2026. Free hand on design.
 
-## Where it stands: 1.4.0
+## Where it stands: 1.5.0
 
 All 17 kingdoms, from first steps to their thrones. You can start in any of the 27 cities, and every city and village can be walked in.
 
@@ -43,6 +43,13 @@ All 17 kingdoms, from first steps to their thrones. You can start in any of the 
   - Shields last about two thirds longer. The ring stays blue while the shield is up, open where it doesn't reach, and the log says when a blow came from outside it.
   - `tests/shield_test.gd` holds the button down through real fights. Pace is unchanged (65% against a Soldier).
   - Cheats, asked for by Mrigank: Ctrl+X gives 10,000 rupees, Ctrl+H full health for you and your horse. Listed in Help.
+- 1.5.0: Mrigank, 1 Jan 2027: "Where we can genuinely dominate is the economic and political engine... without making the game unnecessarily dense." The plan, told to him and open to his changes: **one loop, played through people: land pays for soldiers, soldiers hold lords, lords hold land.** Every choice is somebody asking for something, never a page of sliders; three things to read (money, land to give, trust), each with its why; it opens as the player rises; each new system replaces old pages. Left out on purpose: tech trees, population classes, long production chains.
+  - Step 1, done: kings live on money (`purse.gd`, `purse_pages.gd`). Income from cities and villages, less what leaks (more in bigger realms), garrisons, lords' men, campaigns and the court. Recruits cost money. Bold kings keep less back. Under 5 weeks' pay a king squeezes his villages; under 4 he wants peace; unpaid for 2 weeks his men go home; for 4, his hungriest lords leave for the nearest king who pays. He doesn't pay the player either.
+  - Loans to kings: four weeks of his costs, back with a quarter more in 120 days. If he can't pay: forgive, wait, or tell the bankers. In six kingdoms, a run on the bank took the armies from 1,076 men to 460 in three months, and nine lords left.
+  - The monsoon: three weeks' warning when it's late, and then it fails three times in five. Wells and granaries save a village.
+  - Balance round 1 of 3 used. Over four simulated years on three seeds, 10 or 11 of the 17 kingdoms are left. Fallback: kings' money decides only war and peace.
+  - Steps 2 to 4, next: lords act on what they want, in factions you can back; a council of five with at most three matters a month, in place of petitions, governors and plots; land given for service, as the Mughals did it, with never enough to go round.
+  - Nyx's land and love batch: stories for the other 63 villages, 57 events, 60 courtship moments, 30 poems, 162 third answers, 150 lines about how a place is doing. Her history check changed the "metalled" road and the observatory. Her 28 paintings haven't come yet.
 - 1.4.0: Mrigank after playing 1.3.1 ("the game is magnificent!"). Five points: the player's head, more hairstyles, courtship that can be understood (and dates, poems, nights), names that don't match their community, and the economy as the priority.
   - Heads: the skull was too deep at the back. Everybody's was reshaped to fit under every hat. 13 hairstyles for men and 12 for women.
   - Names: about 40 people renamed or moved, and two new communities, the southern Nayaks and the eastern hills. Old saves get them.
@@ -105,7 +112,7 @@ Claude owns the code and checks everything. Nyx (ChatGPT) writes people, talk, e
 
 ## Next
 
-Nyx's land and love batch (`nyx/ESTATES.md`); what you build showing in the streets; matchlocks and elephants; tournaments; her 110 origins.
+Steps 2 to 4 of the political engine; what you build showing in the streets; matchlocks and elephants; tournaments; her 110 origins.
 
 ## Still missing in the art
 
