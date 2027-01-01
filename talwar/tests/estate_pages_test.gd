@@ -151,6 +151,8 @@ func _init() -> void:
 		if dir != "":
 			for i in 5: await process_frame
 			await shot("14_map")
+	for t in [Estate.VILLAGE, Estate.CITY, Estate.SHOPS, {banker = 1, caravan = 1}]: for b in t:
+		if not ResourceLoader.exists("res://assets/scenes/e_%s.jpg" % b): check(false, "a painting of " + b)
 	# A king's purse
 	c._kingdoms()
 	await shot("20_realms")

@@ -104,6 +104,13 @@ static func _place_row(c: Campaign, v: Control, id: String, back: Callable) -> v
 	c._act(r, "Look", place.bind(c, id, back)).size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 
+## The painting of a building or a workshop, small.
+static func _thumb(what: String) -> Control:
+	var t := Kit.picture("scenes/e_%s.jpg" % what, Vector2(105, 70))
+	t.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	return t
+
+
 static func _name(what: String) -> String:
 	return (Estate.VILLAGE[what] if Estate.VILLAGE.has(what) else Estate.CITY[what])[0].to_lower()
 
@@ -140,9 +147,12 @@ static func place(c: Campaign, id: String, back: Callable) -> void:
 	c._scroll(box, 350).add_child(g)
 	for b in table:
 		var x: Array = table[b]
+		var line := Kit.row(10)
+		g.add_child(line)
+		line.add_child(_thumb(b))
 		var t := Kit.col(2)
-		t.custom_minimum_size.x = 465
-		g.add_child(t)
+		t.custom_minimum_size.x = 350
+		line.add_child(t)
 		var done: bool = Estate.has(st, b)
 		t.add_child(Kit.label(x[0] + (". Built" if done else ""), 15, Kit.GREEN if done else Kit.CREAM, Kit.semi))
 		t.add_child(Kit.label(x[3] + ".", 13, Kit.DIM, null, true))
@@ -164,7 +174,7 @@ static func business(c: Campaign, id: String, back: Callable) -> void:
 	var me := business.bind(c, id, back)
 	var st: Dictionary = w.s.cities[id]
 	var foe: bool = w.hostile(st.realm)
-	var box := c._page("Business in %s" % World.data.cities[id].name, c._scene("c_market" if ResourceLoader.exists("res://assets/scenes/c_market.jpg") else World.data.cities[id].pic, 250), "The bankers sit on white sheets under the arcade, and know what everything's worth, including you.")
+	var box := c._page("Business in %s" % World.data.cities[id].name, c._scene("e_" + w.s.shops[id].kind if w.s.shops.has(id) else "e_banker", 250), "The bankers sit on white sheets under the arcade, and know what everything's worth, including you.")
 	_wealth(c, box, st)
 	c._note(box, "%d caravans have come in lately.%s" % [roundi(st.trade), " Built here: %s." % ", ".join(st.built.map(func(b): return _name(b))) if not st.built.is_empty() else ""])
 	if st.realm == "mine":
@@ -201,7 +211,7 @@ static func shops(c: Campaign, id: String, back: Callable) -> void:
 		var n := Estate.shop_earns(w, id, k)
 		var r := Kit.row(12)
 		v.add_child(r)
-		r.add_child(Icons.of("goods", d[2], 46))
+		r.add_child(_thumb(k))
 		var t := Kit.col(1)
 		r.add_child(t)
 		t.add_child(Kit.label(d[0], 16, Kit.CREAM, Kit.semi))
@@ -271,7 +281,7 @@ static func van_who(c: Campaign, a: String, b: String, guards: int, lead: String
 	c._act(box, "Send it", func():
 		Estate.new_van(w, a, b, guards, lead, sure)
 		w.deed("trade", 1)
-		c._tell("The bells go first", c._scene("road", 250), "Ten bullocks, six drivers, %d guards and one goat that nobody will admit to owning. You can see them on the map, in gold." % guards, business.bind(c, a, c._city_home.bind(a))), "" if w.s.money >= Estate.VAN_COST else "You haven't the money", w.s.money >= Estate.VAN_COST)
+		c._tell("The bells go first", c._scene("e_caravan", 250), "Ten bullocks, six drivers, %d guards and one goat that nobody will admit to owning. You can see them on the map, in gold." % guards, business.bind(c, a, c._city_home.bind(a))), "" if w.s.money >= Estate.VAN_COST else "You haven't the money", w.s.money >= Estate.VAN_COST)
 	c._act(box, "Back", back)
 
 
@@ -285,7 +295,7 @@ static func van_text(w: World, x: Dictionary) -> String:
 static func van(c: Campaign, x: Dictionary, back: Callable) -> void:
 	var w := c.w
 	var lead: String = x.get("lead", "")
-	var box := c._page("Your caravan: %s" % Estate.van_name(x), c._scene("road", 250), van_text(w, x))
+	var box := c._page("Your caravan: %s" % Estate.van_name(x), c._scene("e_caravan", 250), van_text(w, x))
 	c._note(box, "%d guards. %s keeps the money.%s" % [x.guards, World.data.comps[lead].name if lead != "" else "A clerk", " Insured." if x.get("insured", false) else " Not insured."], Kit.CREAM)
 	var h := c._flow(box)
 	c._act(h, "Four more guards", func():
@@ -327,7 +337,7 @@ static func _men(w: World, x: Dictionary) -> void:
 static func bank(c: Campaign, id: String, back: Callable) -> void:
 	var w := c.w
 	var most := Estate.limit(w)
-	var box := c._page("The moneylender", c._scene("c_market" if ResourceLoader.exists("res://assets/scenes/c_market.jpg") else World.data.cities[id].pic, 250), "\"Money's like a wife's brother,\" he says. \"Easy to let in.\"")
+	var box := c._page("The moneylender", c._scene("e_banker", 250), "\"Money's like a wife's brother,\" he says. \"Easy to let in.\"")
 	c._note(box, "He'll trust you with %d rupees in all, going by your name and what you own. You owe him %s. The interest is %d in 100, every week, taken on pay day." % [most, "nothing" if w.s.debt == 0 else "%d" % w.s.debt, roundi(100.0 * Estate.rate(w))], Kit.CREAM)
 	var h := c._flow(box)
 	for n in [200, 500, 1000, 2500]:
@@ -400,4 +410,4 @@ static func on_road(c: Campaign, box: Control, p: Dictionary) -> void:
 		p.sold = int(p.get("sold", 0)) + 1
 		again.call(), "They'll part with %d more" % left if left > 0 else "That's all they'll sell", left > 0 and w.s.money >= cost and w.load_now() < w.load_max())
 	c._act(box, "Ask what the roads are saying", func():
-		c._tell(p.name, c._scene("road", 250), w.rumour(p.goal), again))
+		c._tell(p.name, c._scene("e_caravan", 250), w.rumour(p.goal), again))
