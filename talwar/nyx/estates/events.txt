@@ -1,0 +1,344 @@
+# New ownership events; @ id own:kind
+@ e_van_mule own:van
+: The caravan's lead mule has stopped at the toll gate and will not move. The driver says it has eaten a whole page of the route book.
+> Pay a copyist to redraw the route. | The mule moves once the book is shut. The copyist charges by the missing page. | money -18, deed trade 1
+> Unload the mule and check its pack. | A loose strap was pinching it. The driver insists this was the mule's opinion of tolls. | wait 1, morale 1
+> Sell the route book as a mule treat. | The mule refuses it. A passing clerk offers to buy the blank cover. | money 8, deed lies 1
+
+@ e_van_rain own:van
+: A rain cloud has followed your caravan since dawn. The cloth bales are dry, though the drivers have begun wrapping themselves in the invoices.
+> Buy oilcloth at the next stop. | Bales stay covered. The drivers ask for a separate blanket allowance next time. | money -40, wealth 4
+> Make a shelter from cart poles. | The cloth stays dry and one cart must wait outside the line. | wait 1, morale -1
+> Sell the wettest bale before the storm. | The buyer pays little and takes it at once. The rest travel under the best tarp. | money 25, goods cotton -1, deed trade 1
+
+@ e_van_scale own:van
+: Your caravan's scales disagree by half a seer. The merchant says the iron weights were cast in another town; the buyer says that is exactly the problem.
+> Ask a third shop to test the weights. | One weight is shaved. The merchant replaces it and pays for the buyer's waiting time. | money -12, deed justice 2
+> Use the lighter scale and lower the price. | The buyer accepts the bargain. Your clerk keeps the damaged weight as evidence. | money 18, deed trade 1
+> Refuse this sale until the weights match. | No one loses a coin today. The caravan misses the morning market. | wait 1, renown 1
+
+@ e_van_well own:van
+: One of your bullocks has gone lame at a dry well. The next water is half a day's march, and the driver has tied a wet rag around its hoof.
+> Rest the animal and buy water from the herders. | The bullock stands by evening. The herders charge for every skin and one for the rag. | money -24, wait 1
+> Shift the load to two spare carts. | The line moves slowly and the lame bullock rides empty. | morale -1, wait 1
+> Sell part of the load to lighten it. | A roadside buyer takes the grain. The caravan reaches water before sunset. | money 22, goods grain -1
+
+@ e_van_border own:van
+: At the river crossing, the ferryman claims your caravan owes for yesterday's passage. Your clerk has a receipt from a different ferryman on the same bank.
+> Match the receipt to the ferry ledger. | The clerk finds yesterday's crossing entered under another name. The ferryman waves you through and keeps the old coin. | deed justice 2, money -8
+> Pay this ferryman and get a new receipt. | The crossing is quick. Your clerk writes the ferry name in larger letters this time. | money -20, deed trade 1
+> Take the upper ford with a local guide. | The bullocks cross safely. The guide wants his fee before the water rises again. | money -15, wait 1
+
+@ e_van_ledger own:van
+: A junior driver has copied the same grain sack into two invoices. He swears the sack is real and asks why a number can be accused of theft.
+> Count the sacks together before blaming him. | Every sack is there. The copied line came from a smudged page. | deed justice 1, morale 2
+> Dock the driver's pay for the mistake. | The invoice is corrected. The other drivers stop asking questions about their own lists. | money 12, morale -2
+> Make him rewrite the whole ledger. | He works until lamp-light and catches a second error. | wait 1, deed learning 1
+
+@ e_van_ox own:van
+: A buyer wants your caravan's strongest ox for plough work. Your driver says the animal knows the road better than any hired guide.
+> Sell the ox and buy a younger one. | The buyer pays well. The new ox refuses to follow the old road marker. | money 80, wait 1
+> Keep it and hire a guide. | The caravan reaches the next town. The driver says the guide knows fewer songs than the ox. | money -18, deed trade 1
+> Let the buyer rent the ox for a season. | The ox returns in good condition. The rent buys fodder for the other animals. | money 35, morale 1
+
+@ e_van_salt own:van
+: A salt sack has split in the heat. Your men are scraping the grains from the road while a nearby seller offers to take the damaged lot.
+> Give the gathered salt to the seller by weight. | He pays for what remains. The road crew gets a bowl of curd for its trouble. | money 20, goods salt -1, morale 2
+> Dry and repack it at the next sarai. | The salt is saleable again. The sarai keeper charges for mats and floor space. | money -12, wait 1
+> Leave the salt for the road's poor. | The sack is empty by evening. The seller buys a fresh one from another caravan. | deed peace 1, renown 1
+
+@ e_van_band own:van
+: A cart wheel has come off near a ravine. The load is safe, but the driver has begun bargaining with the wheel as if it could be persuaded to return.
+> Pay the smith to fit a new pin. | The cart rolls again. The smith says he will charge double if the wheel argues next time. | money -20, wait 1
+> Move the bales onto the other carts. | The caravan continues, tightly packed. One driver loses his seat and walks beside the oxen. | morale -1, deed trade 1
+> Sell the broken cart for timber and iron. | A carpenter buys it. The caravan leaves lighter and short one cart. | money 18, wealth -2
+
+@ e_van_letter own:van
+: A sealed letter has arrived from the caravan. The sender asks for immediate coin, but the seal is pressed into the paper upside down.
+> Send a rider to confirm the message. | The letter is genuine; the courier was in a hurry. Coin arrives a day late. | money -60, wait 1
+> Send half the requested amount and ask for a second seal. | The caravan gets enough to buy fodder. Your clerk writes for confirmation. | money -30, deed honour 1
+> Refuse until the seal is checked. | No coin leaves today. The drivers borrow from a local seller at a higher rate. | money -15, deed justice 1
+
+@ e_van_fire own:van
+: Smoke is rising from a cart carrying dry dates. The cookfire is three paces away and the man tending it says the dates started it.
+> Pull the cart clear and douse the fire. | The dates are saved. The cook loses his best pan and asks who will replace it. | money -12, deed justice 1
+> Cut the burning tarp away. | The cargo survives and the tarp does not. The cook is pleased to have a cause he can prove. | goods cotton -1, morale 1
+> Sell the scorched dates at a discount. | A sweet seller takes them for paste. The caravan gets coin and a new cooking pan. | money 16, goods fruit -1, deed trade 1
+
+@ e_land_well own:land
+: The village well has gone cloudy. The potter says someone dropped a leather bucket into the lower shaft.
+> Pay a mason to clear and line the shaft. | The water runs clean again. He asks that carts stop blocking his path. | money -60, wealth land 6, deed justice 2
+> Boil water until the next inspection. | Families spend more fuel but keep drinking. The potter finds the bucket before dusk. | goods grain -1, deed learning 1
+> Close the well and buy water from the next hamlet. | The well stays safe. The water sellers raise their price by evening. | money -25, wealth land -2
+
+@ e_land_road own:land
+: A cart road through your village has become a trench. A grain buyer says he will stop coming unless his wheels can turn.
+> Hire the village to fill the ruts. | The cart passes. Households ask for payment before the next day's work. | money -70, wealth land 6, deed trade 1
+> Ask the buyer to supply stone for a lower fee. | He agrees to one cartload of stone, then charges less for the grain. | money 30, wealth land 3
+> Close the road until it dries. | No wheel breaks today. The buyer leaves for another market. | wealth land -3, wait 2
+
+@ e_land_lender own:land
+: A lender has come to collect a crop debt from a widow's field. Her receipt shows two payments; his book shows one.
+> Check both accounts with a neutral clerk. | The second payment is found in a side column. The lender corrects his total and signs the receipt. | money -10, deed justice 2
+> Pay the difference to end the visit. | The lender leaves. The widow returns the extra coin after harvest, without being asked. | money -35, deed honour 1
+> Let the field stand as security until harvest. | No coin changes hands now. The lender posts a claim on the field gate. | wealth land -4, deed cruelty 1
+
+@ e_land_tenant own:land
+: Your headman says a tenant has left before paying rent. The tenant's tools are still in the hut, and his brother says the crop failed.
+> Inspect the field before taking the tools. | The crop is thin but not empty. The rent is reduced and the tenant's tools remain his. | wealth land 2, deed justice 2
+> Take one tool as rent and settle the rest after harvest. | The tenant's brother agrees. The field is planted again next week. | money 12, deed trade 1
+> Clear the hut and lease the field elsewhere. | Another household accepts the land. The old tenant will not return to the village. | wealth land 3, deed cruelty 1
+
+@ e_land_fence own:land
+: Two farmers have put a thorn fence across the shared cattle path. Each claims the other's goats ate his bean rows.
+> Walk the path with both farmers and count the damage. | The fence crosses a public lane. They agree to open a gate and share the repair cost. | deed justice 2, wealth land 3
+> Pay for a second cattle path around the fields. | The goats pass without crossing crops. The new path takes a corner of your common ground. | money -50, wealth land 4
+> Fine both farmers for blocking the lane. | The fence comes down. They appeal the fine at the next court day. | money 25, morale -2
+
+@ e_land_seedloan own:land
+: The seed store has enough grain for planting, but a merchant offers cash if you sell the whole stock today.
+> Sell only the surplus after counting seed needs. | The merchant buys a smaller load. The fields are planted with seed to spare. | money 45, wealth land 4, deed trade 1
+> Take the cash and borrow seed next month. | The store is empty. A lender names a high rate for seed at planting time. | money 120, wealth land -5
+> Lend seed to the smallest plots first. | The poor fields are planted. The merchant takes his offer to another village. | goods grain -2, deed justice 2
+
+@ e_land_mill own:land
+: The village mill's stone has cracked. The miller says it can turn slowly; the farmers say slow flour is better than no flour.
+> Buy a new stone and repair the axle. | The mill opens before market day. The miller pays a share of the cost from his next earnings. | money -90, wealth land 7
+> Rent a mill upriver for a week. | Grain is ground on time. Cart hire costs more than the mill fee. | money -30, wait 1
+> Let households grind by hand until harvest. | No one owes a mill fee. Every household loses hours to the stone. | wealth land -2, morale -1
+
+@ e_land_school own:land
+: The village teacher has no roof over the lesson space. His pupils move their slates whenever the sun shifts.
+> Buy tiles and build a small school room. | Lessons continue through rain. Parents agree to supply one meal each week. | money -80, wealth land 7, deed learning 2
+> Rent a dry room during monsoon. | The children keep studying. The landlord raises the room's rent after the first month. | money -35, deed learning 1
+> Let lessons pause until the weather clears. | The teacher keeps his books dry. Two pupils go to work in the fields. | wealth land -2
+
+@ e_land_sick own:land
+: A fever has reached the workers in the eastern fields. The healer asks for a clean hut to separate the sick; the headman wants the harvest gathered first.
+> Clear the empty store hut for the healer. | The sick rest under cover and the healer checks them twice. The grain must be stored elsewhere. | money -20, deed justice 2
+> Pay field hands to finish the harvest in shifts. | Grain is gathered quickly. Workers take home less pay after the healer's fee. | money -40, wealth land 3
+> Close the eastern fields for two days. | The fever spreads more slowly. The ripe crop is left out in the weather. | wait 2, wealth land -3
+
+@ e_land_rent own:land
+: The new tenant says the landlord changed the rent after sowing. The landlord says the tenant agreed to the number at the well.
+> Ask the two witnesses to repeat the agreement. | One heard a lower rent and one heard no figure. They agree to write the next terms down. | deed justice 2
+> Pay the difference from the village account. | The tenant stays through harvest. The account has less for the road repair. | money -45, wealth land 2
+> Tell the tenant to leave after harvest. | The landlord keeps the field. The tenant will not sow it again next season. | wealth land -2, deed honour 1
+
+@ e_land_drain own:land
+: A blocked drain is sending rainwater toward the grain sheds. The laborers say the channel crosses a landlord's plot and needs his permission to clear.
+> Ask the landlord to mark the channel and let workers through. | He opens the gate after the route is recorded. The water runs away from the sheds. | deed justice 2, wealth land 4
+> Pay for a shallow drain along the public road. | The sheds stay dry. The road becomes muddy for carts until it settles. | money -30, wealth land 3
+> Move the grain sacks upstairs and wait. | Grain is safe today. The drain remains blocked for the next storm. | wait 1, wealth land 1
+
+@ e_land_hut own:land
+: A family returning from a failed harvest has found its hut occupied by a tenant. Both have a deed marked with the same tree.
+> Compare the marks with the village boundary list. | The old list names the returning family. The tenant is offered another empty hut nearby. | deed justice 2, money -12
+> Split the hut until the harvest ends. | The family has shelter. The tenant gives up his cooking corner and asks for a new lease. | deed peace 1
+> Pay the tenant to move and repair the hut. | He accepts coin and leaves. The returning family gets shelter before nightfall. | money -30, deed honour 1
+
+@ e_land_tax own:land
+: The tax collector wants payment before the village's grain has been weighed. His clerk says the order is usual; the farmers say the scale is still being repaired.
+> Ask for the rate and date in writing. | The clerk notes the date after weighing. The collector accepts the delay but keeps his seal ready. | deed justice 1, wait 1
+> Pay from last year's reserve. | The collector leaves with coin. The village must buy seed before planting. | money -60, wealth land -3
+> Offer grain after the scale is fixed. | The collector accepts a measured share. The headman watches both scales. | goods grain -2, wealth land 3
+
+@ e_land_shed own:land
+: The grain shed door is swelling in the rain. The carpenter says a new frame costs less than losing the stored crop, but the storekeeper asks for another estimate.
+> Get a second estimate before hiring. | The carpenter lowers his price and includes a new latch. The grain stays inside one more day. | money -55, wealth land 5
+> Pay for the new frame now. | The door closes firmly. The carpenter asks for half his fee in grain. | money -35, goods grain -1
+> Move the sacks to the temple store. | The crop is dry. The keeper charges a fee and wants the sacks returned before the festival. | money -20, wait 1
+
+@ e_land_calf own:land
+: A herder has lost a calf after the grazing boundary was shifted. The neighbor says the animal is in his pen and wants a fee for returning it.
+> Walk the boundary and inspect the hoof marks. | The calf crossed the old line, not the new one. The neighbors agree to open the gate without a fee. | deed justice 2
+> Pay the fee and bring the calf home. | The calf returns safely. The herder asks for the boundary to be marked before next month. | money -12, deed peace 1
+> Let the headman hear both households. | They settle the fee in grain. The boundary remains where the neighbor placed it. | goods grain -1, deed honour 1
+
+@ e_land_bridge own:land
+: The village footbridge has lost two planks. A grain buyer can cross with empty carts only and asks whether your men will replace it today.
+> Buy timber and hire the carpenter. | The bridge carries loaded carts by morning. The buyer pays the repair fund's first coin. | money -45, wealth land 5, deed trade 1
+> Ask households to bring one plank each. | The crossing is restored without a large bill. Several families have no spare timber. | wealth land 3, deed peace 1
+> Send carts to the ford until after harvest. | No one crosses the weak bridge. The river road adds half a day to every sale. | wait 1, wealth land -2
+
+@ e_land_storekey own:land
+: The grain store key has been copied. The keeper found the spare key in a lender's desk, beside a note asking for a share of the reserve.
+> Change the lock and count the reserve with witnesses. | Every sack is present. The lender's note is refused and the new key is held by two households. | money -25, deed justice 2
+> Ask the lender to return the key and sign a receipt. | He says he borrowed it to check the store. He returns it and pays for the new lock. | money 10, deed honour 1
+> Keep the old lock and move the seed elsewhere. | The reserve is safer in three homes. The keeper has no single count to show the collector. | goods grain -1, wealth land 2
+
+@ e_shop_loom own:shop
+: A loom belt snaps during a large order. The buyer says late cloth loses a day's price; the weavers say the belt was worn before they began.
+> Replace the belt and pay the weavers for the delay. | The loom runs again and the workers finish at a steady pace. | money -55, samaj artisans 4, deed justice 1
+> Ask the buyer to extend the date by one day. | He agrees, but lowers the rate. The weavers keep their wages. | money -15, deed honour 1
+> Make the cloth by hand for the first half. | The order is partly saved. Fingers are sore and the buyer still wants a discount. | morale -2, deed trade 1
+
+@ e_shop_rent own:shop
+: The landlord has raised the workshop rent after a good season. Your tenant says the roof still leaks and asks whether the rent includes the repair.
+> Pay for the roof and freeze rent for the season. | The workshop stays open. The landlord receives a written repair bill. | money -80, samaj artisans 5, deed justice 1
+> Let the tenant repair it and deduct the cost. | The roof is patched. The landlord says the deduction was more than the work. | money -30, deed trade 1
+> Find a cheaper room and move the tools. | Rent falls. The new room has no water line. | money -20, morale -1
+
+@ e_shop_dye own:shop
+: The dyer's blue vat has turned green. The apprentice says a supplier sent the wrong plant; the supplier says the water is to blame.
+> Test the water and the dye leaves separately. | The leaves are wrong. The supplier replaces them after seeing the sample. | money -10, deed learning 2, samaj artisans 3
+> Sell the green cloth as a new color. | A few buyers like it. The old order is still due in blue. | money 30, deed trade 1
+> Pay another dyer to finish the blue order. | The buyer receives the promised cloth. Your own workshop loses the sale. | money -45, renown 2
+
+@ e_shop_carpenter own:shop
+: Your carpenter has used the best timber on a client's door and left the workshop shelves unfinished. The client says he paid for the shelves first.
+> Compare the order book with the timber count. | The client paid first. The carpenter apologizes and begins the shelves before taking another job. | deed justice 2, money -15
+> Pay for new timber and keep both jobs moving. | Both orders are delivered. The shop's margin narrows by the price of the wood. | money -60, samaj artisans 3
+> Let the client wait and keep the door sale. | Coin comes in today. The client takes his next order elsewhere. | money 35, renown -2
+
+@ e_shop_apprentice own:shop
+: An apprentice has made a fine hinge, then asked to leave before the master takes credit for it at court.
+> Enter the apprentice's name on the order. | The master grumbles, then gives the apprentice the next hinge to make. | samaj artisans 5, deed honour 2
+> Pay a bonus but keep the shop's name on it. | The apprentice stays through the order. He asks to see the account book before the next one. | money -30, morale 2
+> Let the apprentice sell the hinge under his own name. | A buyer pays well. The master says the workshop loses a customer. | money 24, samaj artisans 3, deed trade 1
+
+@ e_shop_firewood own:shop
+: The forge's wood pile is damp. The smith says he can heat the small furnace; the larger one will consume twice the fuel.
+> Buy dry wood and finish the large order. | The order is ready on time. The wood seller charges for the cart as well as the load. | money -48, deed trade 1
+> Split the order across two small firings. | Fuel lasts. The smith loses a full day waiting for the furnace to cool. | wait 1, money -15
+> Return the order and keep the wood for repairs. | The forge stays open for small jobs. The buyer goes to another smith. | money -10, deed honour 1
+
+@ e_shop_mark own:shop
+: A rival stall has copied your painted shop mark. It is less careful than yours, but a customer has already bought from it.
+> Ask the rival to add his own initials. | He agrees and keeps selling. Customers can tell the stalls apart. | deed peace 1, samaj artisans 3
+> Pay a scribe to register your mark. | The mark is recorded. The scribe charges for a second copy for the guild. | money -28, deed justice 1
+> Change your mark to a harder design. | The new mark is distinctive. Your old customers ask if the shop has changed hands. | money -15, renown 1
+
+@ e_shop_orders own:shop
+: Three buyers have asked for delivery on the same day. Your workshop can finish two orders without putting the workers on a night shift.
+> Ask each buyer to choose a new date. | Two accept later dates. The third pays for a smaller first batch. | money 20, morale 2, deed honour 1
+> Hire temporary hands for the night shift. | All three loads leave on time. The master spends the next morning checking every seam. | money -65, samaj artisans 4
+> Deliver the best-finished orders first. | Two buyers praise the work. The third waits and asks for his deposit back. | money -30, deed trade 1
+
+@ e_shop_tools own:shop
+: The tool chest has been opened and one chisel is missing. The apprentice says the master lent it to a customer last month.
+> Ask the customer before accusing anyone. | The chisel is returned with a new handle. The apprentice had kept the old receipt. | deed justice 1, morale 1
+> Buy a replacement and keep the shop working. | Work continues today. The customer returns the chisel after market. | money -18, samaj artisans 2
+> Close the shop until the tool turns up. | Nothing else goes missing. Two customers find another workshop. | money -25, renown -1
+
+@ e_debt_rain own:debt
+: The lender's roof leaks onto his account book. He says your page has blurred and asks you to sign the balance again.
+> Copy the balance from your own receipt. | Both totals match. The lender dries his ledger near the hearth. | deed justice 2
+> Pay the amount you remember and ask for a receipt. | He accepts coin and writes a fresh note. The balance is lower, though not by much. | money -80, deed honour 1
+> Refuse to sign until the book is dry. | The lender waits a day. The interest keeps running while the ink dries. | wait 1, money -15
+
+@ e_debt_heir own:debt
+: Your moneylender's son has inherited the book but not the old agreement. He asks for the whole sum at once, with a fee for reading it.
+> Ask him to honor the dates in the signed note. | He finds the page and agrees to the old schedule. The reading fee disappears. | deed justice 1
+> Pay the fee and settle half the balance. | He gives you a receipt. His mother asks him why he charged for reading. | money -120, deed honour 1
+> Offer a smaller payment each market week. | He accepts after doing the sums. You owe more interest but avoid one large payment. | money -35, deed trade 1
+
+@ e_debt_collateral own:debt
+: The lender has listed your silver cups as collateral. One has been loaned to a guest who says it is at his cousin's house.
+> Find the cup and return it before the deadline. | The cousin sends it back wrapped in a kitchen cloth. The lender removes it from the list. | wait 1, deed honour 1
+> Pay coin in place of the missing cup. | The lender accepts the sum. The guest sends an apology and an empty cloth. | money -70, deed peace 1
+> Let the lender take another item. | He chooses the best saddle. The guest keeps his cup and stops borrowing. | deed trade 1, morale -1
+
+@ e_debt_rate own:debt
+: A moneylender offers to lower your rate if you renew the whole debt for another year. The new paper has two extra lines in small writing.
+> Have a clerk read every line before signing. | One line adds a fee for late payment. The lender removes it after you point at the old contract. | money -15, deed learning 1
+> Accept the lower rate and renew. | The monthly sum is smaller. The debt lasts longer than you planned. | money -30, deed trade 1
+> Refuse and pay a lump sum. | The old rate remains. The lender counts the coin slowly and gives you a clean receipt. | money -100, deed honour 1
+
+@ e_debt_garnish own:debt
+: The lender's collector has taken grain from your household store, saying the note allowed it. Your steward says the note named only coin.
+> Read the signed note with witnesses. | The collector cannot find a grain clause. He returns two sacks and asks the lender to amend his instructions. | goods grain 2, deed justice 2
+> Accept the deduction and reduce the debt by its market value. | The lender agrees to price the grain fairly. Your family has less food until the next delivery. | money 35, goods grain -1
+> Pay the debt in coin and close the account. | The collector returns the grain and tears the note. The household's reserve is thin. | money -180, deed honour 2
+
+@ e_debt_due own:debt
+: The payment date falls on a day the city gate is closed for repairs. The lender says the date will not move; your courier says no coin can pass.
+> Pay through a licensed money changer. | The coin reaches the lender by dusk. The changer takes a fee for the risk. | money -25, deed trade 1
+> Ask for a receipt showing the gate closure. | The lender accepts payment the next morning without a penalty. | wait 1, deed justice 1
+> Leave the coin with a witness at the gate. | The witness keeps it safe. The lender takes it at opening and confirms the amount. | money -10, deed honour 1
+
+@ e_debt_broker own:debt
+: A broker offers to buy your debt and promises a quieter lender. He wants the original note before showing you his own terms.
+> Ask him to write his terms first. | He writes a higher fee than he described. You keep the old note and send him away. | deed learning 1
+> Sell the note after the terms are witnessed. | The broker pays the lender and takes the debt. His clerk brings the new schedule at once. | money -40, deed trade 1
+> Keep the old lender and pay one installment now. | He accepts the coin and gives you another month. The broker goes to look for an easier account. | money -55, deed honour 1
+
+@ e_city_mint own:city
+: The mint's new coin weighs light. The master blames worn dies; merchants say the silver is being cut before it reaches the press.
+> Weigh samples from each stage of the mint. | The dies are sound. A clerk finds silver filings in a locked drawer. | standing 3, deed justice 2
+> Replace the dies and audit the silver later. | New coins are struck before market. The old batch remains in purses. | money -160, wealth city 3
+> Halt minting until the account is checked. | No light coins leave today. The bazaar runs short of small change. | standing -2, wait 2
+
+@ e_city_grain own:city
+: Grain sellers have stopped bringing carts to the eastern market after the night watch began charging a fee at the gate.
+> Remove the fee and publish the lawful toll. | Carts return by morning. The watch asks who will pay for its new lanterns. | standing 3, wealth city 4, deed justice 2
+> Pay the watch from the treasury for a month. | The gate opens without a charge. The treasury loses coin before the market fills. | money -120, standing 2
+> Let the sellers use the west gate. | Grain arrives through the longer route. The eastern stalls remain empty. | wealth city 2, standing -1
+
+@ e_city_roof own:city
+: Rain has soaked petitions in the courthouse. The clerk says a roof tile fell; the petitioner says the leak has been there since last year.
+> Fund the roof and move papers upstairs. | The petitions dry. The clerk has to re-copy three pages and asks for a better shelf. | money -90, standing 3, deed justice 1
+> Ask the guild to repair it in exchange for a court date. | The guild mends the roof. Its members get a hearing before the other petitioners. | standing -2, wealth city 3
+> Keep the court open and use bowls under the leak. | Cases continue. The bowls fill faster than the clerk can empty them. | standing -3, deed honour -1
+
+@ e_city_water own:city
+: The canal keeper has closed a branch to clean it. Neighborhoods downstream say the closure was not posted and their wells are running low.
+> Post the closure and bring water by cart. | The lower lane receives water before dusk. The canal crew finishes its work without a crowd at the gate. | money -80, wealth city 4, deed justice 2
+> Reopen the branch until nightfall. | Households fill their jars. Silt flows into the next reach and slows the cleaning. | wealth city 2, deed peace 1
+> Let the canal keeper finish first. | The main channel clears by morning. The downstream lanes buy water from sellers today. | standing -2, money -35
+
+@ e_city_wall own:city
+: A mason reports a crack near the south gate. The gate captain says it is old mortar; a shopkeeper has seen daylight through it.
+> Have two masons inspect it from both sides. | They find a loose section and close the lane before it can fall. | money -130, wealth city 5, standing 2
+> Keep a watch at the crack and schedule a repair. | The captain posts a guard. The lane stays open but carts must pass one at a time. | standing 1, wait 2
+> Patch the visible gap with timber. | The daylight disappears. The mason says the wall still needs stone. | money -30, wealth city 1
+
+@ e_city_school own:city
+: The city school has a room but no paper. A copyist offers to donate old account sheets if the students copy his ledgers in return.
+> Buy clean paper for the school. | Pupils can learn without copying debts. The paper seller offers a fair rate for the whole bundle. | money -75, wealth city 3, deed learning 2
+> Accept the account sheets and inspect them first. | The blank backs are useful. The copyist removes names before handing them over. | goods paper 1, deed justice 1
+> Ask the guild to sponsor one month's lessons. | The guild pays for paper. Its apprentices receive the first places in class. | standing -1, deed learning 1
+
+@ e_city_hospital own:city
+: The healer's courtyard has room for one more bed. Three patients arrived together, and their families are arguing over who came first.
+> Add two beds and appoint a clerk to track turns. | The patients are treated in order. The clerk's wage begins before the next tax receipt. | money -110, wealth city 4, deed justice 2
+> Send one patient to the charitable house. | Two remain in the courtyard. The family sent away asks for a travel escort. | money -20, deed peace 1
+> Pay for treatment outside the city. | All three get care. Their families must travel and pay for lodging. | money -60, standing 2
+
+@ e_city_bazaar own:city
+: A spice stall has put its weights under the counter. Buyers say the measure changes depending on who is watching.
+> Place a public stone weight at the market entrance. | Sellers complain, then use the same measure. Buyers return with larger baskets. | wealth city 5, standing 3, deed justice 2
+> Fine the stall and inspect the row. | The stall pays. Two neighbors produce weights just as light. | money 90, standing -1
+> Let the guild set its own inspection day. | The guild checks the row next market. Traders welcome the delay and buyers do not. | standing 1, deed peace 1
+
+@ e_city_fire own:city
+: Smoke is rising from a paper shop near the palace wall. Its owner says the lamp fell; the neighbors say the roof was already packed with dry paper.
+> Call the water crews and clear the lane. | The fire is contained. Carts lose the passage for a day and the paper shop needs a new roof. | money -90, wealth city 3, standing 2
+> Save the neighboring houses first. | The houses stay standing. The paper shop loses stock and asks the treasury for a loan. | money -60, deed justice 2
+> Order the lane emptied and let the shop burn. | The fire does not spread. The neighborhood will remember the order at the next tax meeting. | standing -5, deed cruelty 2
+
+@ e_city_tax own:city
+: The tax clerk has collected the same market fee from two gates. The ledger has a neat total and no names for the second collection.
+> Audit both gate books in public. | The duplicate fee is returned to the sellers. The clerk loses his place and the gate books get new locks. | standing 4, money -50, deed justice 3
+> Refund the fee from the treasury and investigate later. | The market gets coin today. The clerk keeps his office until the inquiry begins. | money -100, standing 2
+> Keep the fee for wall repairs. | The wall gets stone. Merchants raise prices to recover their lost coin. | money 80, wealth city 3, standing -3
+
+@ e_city_bridge own:city
+: A river bridge has a missing rail. The toll keeper says nobody has fallen; a porter says a child nearly did at dusk.
+> Close one side and repair the rail. | People cross safely tomorrow. The bridge toll falls while half the path is blocked. | money -70, wealth city 4, deed justice 2
+> Put a guard at the gap until repairs arrive. | The guard stops carts at night. He asks for a lantern and a second shift wage. | money -20, standing 2
+> Leave the bridge open and mark the gap. | Travelers can see the warning. The porter refuses to carry loads after dark. | standing -2, deed honour -1
+
+@ e_city_sarai own:city
+: The city sarai's well is dry. A caravan has paid for rooms and says it will leave unless the keeper finds water before sunrise.
+> Bring water from the public canal. | The guests stay. The canal ward asks that the sarai repay the cart hire. | money -40, wealth city 3
+> Send the caravan to the outer sarai. | The city well is not overused. Shops lose a night's custom. | wealth city -2, standing -1
+> Pay a water seller at the private rate. | The rooms remain occupied. The keeper asks whether the city will cover the bill. | money -55, wealth city 2
+
+@ e_city_gate own:city
+: A new gate guard has stopped a widow's cart, saying the permit is stamped for last month. Her paper has this month's seal.
+> Compare the permit with the register. | The guard used an old list. The cart passes and the gate captain corrects his copy. | standing 3, deed justice 2
+> Wave the cart through and review the guard's posting. | The widow reaches the market. The guard gets reassigned before the evening shift. | standing 2, deed honour 1
+> Make her pay the fee again and refund it later. | The gate clears quickly. The widow leaves her cart and sends for a witness. | money 20, standing -3, deed cruelty 1
+
+
