@@ -17,6 +17,7 @@ func _init() -> void:
 			r.seed = 3
 			var o := Own.roll(sex, "rajputs", r)
 			o.locks = first + i
+			o.hair = int(OS.get_environment("HAIR")) if OS.has_environment("HAIR") else o.hair
 			o.beard = 0
 			var p := Person.new()
 			w.add_child(p)

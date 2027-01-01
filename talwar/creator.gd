@@ -54,6 +54,8 @@ func _portrait() -> void:
 	who.custom_minimum_size.x = 380
 	who.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	who.text = "%s, %s, of %s" % [World.data.samaj[hero.samaj].name, World.FAITHS[hero.faith], World.data.cities[hero.home].name]
+	if studio:
+		who.text += "\nMove the mouse across the picture to turn your head"
 	hold.add_child(who)
 
 

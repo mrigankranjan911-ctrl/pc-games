@@ -7,7 +7,8 @@
 | Walking, working, riding, hit, death and victory clips | [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app) | CC0 |
 | Bodies, hands and faces | Shaped by `tools/build_people.py` and `tools/build_heads.py` from the [MakeHuman](https://github.com/makehumancommunity/makehuman) base mesh | CC0 |
 | Skin photos, eyes, eyebrows, lashes | MakeHuman system assets, released as CC0 in September 2020 by Data Collection AB, Joel Palmius and Jonas Hauquier; taken from the npm package [ara3d-data](https://www.npmjs.com/package/ara3d-data) 1.4.0 | CC0 |
-| Hair, beards, jewellery | Made here, strand by strand, by `tools/strands.py` and `tools/build_heads.py` | Our own |
+| Hairstyles | MakeHuman's own hair (Data Collection AB, Joel Palmius, Jonas Hauquier) and its community pack (Margaret Toigo, Elvaerwyn, culturalibre, RehmanPolanski), from the npm package `ara3d-data`; fitted by `tools/build_heads.py` | CC0 |
+| Men's curls, matted locks, beards, flowers, jewellery | Made here by `tools/strands.py` and `tools/build_heads.py` | Our own |
 | Coats, armour, turbans, helmets, weapons, shields, saddles | Made in code by the scripts in `tools/` | Ours |
 | Walls, floors, roofs, wood, stone (`assets/town/walls_*`) | Photographed materials from [Poly Haven](https://polyhaven.com) and [ambientCG](https://ambientcg.com), by way of the mirrors at github.com/zuujis-cc0; the carved friezes, figures and pierced screens are drawn in code | CC0; ours |
 | Pots, lamps, chests, furniture, food and other objects (`assets/town/props*`) | Photographed models from [Poly Haven](https://polyhaven.com), by way of the same mirrors | CC0 |

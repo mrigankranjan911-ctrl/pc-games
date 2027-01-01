@@ -75,7 +75,7 @@ static func make(look: Dictionary) -> Dictionary:
 		parts[str(mi.name)] = mi
 		if ready:
 			mi.visibility_range_end = {Lash = 9.0, Eyes = 60.0, Nape = 24.0, Jewel = 16.0, Tikka = 16.0, Gajra = 30.0, NapeLong = 40.0}.get(str(mi.name), 28.0 if str(mi.name).begins_with("Beard") else 0.0)
-			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if str(mi.name) in ["Face", "Hair", "HairLong", "HairLoose", "HairTop"] else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if str(mi.name) == "Face" or str(mi.name).begins_with("Mane") else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	h.free()
 	Own.dress(parts, own, hat)
 	if hat != "":

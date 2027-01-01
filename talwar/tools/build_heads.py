@@ -95,11 +95,13 @@ class Sheet:
         body = strands.Skin(s.P0, [f for f in F['body'] if abs(s.P0[f][:, 0]).max() < (1.5 if fem else 2.4) and s.P0[f][:, 1].max() < s.eye[1] - .9])
         if fem: G = dict(Hair=strands.tied(skin, sc, s.eye, rng), HairLong=strands.plait(skin, body, sc, s.eye, rng), HairLoose=strands.loose(skin, body, sc, s.eye, rng, 4.3), HairTwo=strands.plaits(skin, body, sc, s.eye, rng), HairShort=strands.crop(skin, sc, s.eye, rng), Gajra=jasmine(s.eye),
             HairHigh=strands.tied(skin, sc, s.eye, rng, strands.top(skin, s.eye), (.33, .33, .30), (0, .13, -.12)), HairCrown=strands.crown(skin, sc, s.eye, rng), HairSide=strands.side(skin, body, sc, s.eye, rng), HairWave=strands.loose(skin, body, sc, s.eye, rng, 3.7, 430, 14, wave=.85, flat=.6),
-            HairBun=strands.ball(np.array([0, s.eye[1] + .72, -.42]), (.25, .22, .17), (0, 0, -.05), rng, 70), GajraLow=strung(strands.hang(body, np.array([0, s.eye[1] - .28, -.40]))))
+            HairBun=strands.ball(np.array([0, s.eye[1] + .78, -.24]), (.33, .29, .22), (0, 0, -.05), rng, 70), GajraLow=strung(strands.hang(body, np.array([0, s.eye[1] - .28, -.40]))))
         else: G = dict(Hair=strands.crop(skin, sc, s.eye, rng), HairShort=strands.short(skin, sc, s.eye, rng), HairLoose=strands.loose(skin, body, sc, s.eye, rng, 2.5, 400, 9), HairCurl=strands.curls(skin, sc, s.eye, rng), HairLock=strands.lock(skin, sc, s.eye, rng),
-            HairSwept=strands.crop(skin, sc, s.eye, rng, 600, .42, .95), HairTail=strands.tail(skin, body, sc, s.eye, rng), HairWave=strands.loose(skin, body, sc, s.eye, rng, 2.5, 400, 11, wave=.85, flat=.6), HairMat=strands.matted(skin, body, sc, s.eye, rng), NapeZulf=strands.zulf(skin, s.eye, rng), HairBun=strands.ball(np.array([0, s.eye[1] + .78, -.42]), (.23, .21, .17), (0, 0, -.05), rng, 70),
+            HairSwept=strands.crop(skin, sc, s.eye, rng, 600, .42, .95), HairTail=strands.tail(skin, body, sc, s.eye, rng), HairWave=strands.loose(skin, body, sc, s.eye, rng, 2.5, 400, 11, wave=.85, flat=.6), HairMat=strands.matted(skin, body, sc, s.eye, rng), NapeZulf=strands.zulf(skin, s.eye, rng), HairBun=strands.ball(np.array([0, s.eye[1] + .80, -.26]), (.30, .27, .21), (0, 0, -.05), rng, 70),
             HairTop=strands.tied(skin, sc, s.eye, rng, strands.top(skin, s.eye, -.50), (.24, .24, .23), (0, .13, -.08), 480), Nape=strands.nape(skin, sc, s.eye, rng), NapeLong=strands.under(skin, body, sc, s.eye, rng), **strands.beards(skin, s.paint, s.eye, s.mouth, s.chin, rng))
         if fem: G.update(jewels(skin, s.P0, s.eye, s.nose))
+        G.update({k: made(k, f, s.P0, s.eye, not fem) for k, f in MADE[s.k].items()})
+        G = {k: g for k, g in G.items() if k not in GONE}
         for g in G.values(): q, n, h, t, bw = skin.near(g.pop('at', g['p'])); g['tie'] = (t, bw, g['p'] - (s.P0[t] * bw[..., None]).sum(1))
         s.crown = s.fit.of_head(s.P0)[np.unique(np.concatenate([np.array(f) for f in s.faces]))][:, 2].max(); s.grown = G; return G
     def pictures(s):
@@ -133,6 +135,39 @@ class Sheet:
         for k, a in (('skin', young), ('old', old)):
             a = np.clip(a, .04, 1.9); pil((a / 2) ** (1 / 2.2)).save(f'{OUT}/own_{s.k}_{k}.jpg', quality=92); lum = np.log(a.mean(-1)); hp = blur(lum, .6) - blur(lum, 7); hp = np.clip(hp, -.25, .25)
             nx = (np.roll(hp, 1, 1) - np.roll(hp, -1, 1)) * 2.6; ny_ = (np.roll(hp, 1, 0) - np.roll(hp, -1, 0)) * 2.6; l = np.sqrt(nx ** 2 + ny_ ** 2 + 1); pil(np.stack([nx / l * .5 + .5, ny_ / l * .5 + .5, 1 / l * .5 + .5], -1)).save(f'{OUT}/own_{s.k}_{k}_n.jpg', quality=92)
+
+# ready-made hair (CC0, MakeHuman and its community, by way of npm ara3d-data), worn by whom and called what in the game
+MADE = dict(f=dict(ManeKnot='rehmanpolanski_hair_bun_brown', ManeBraid='braid01', ManeTwin='elvs_double_mh_braid', ManeFrench='elvs_french_braid_variation', ManeCoil='elvs_reverse_french_braid_bun', ManePony='ponytail01', ManeLong='long01', ManeSleek='culturalibre_hair_01', ManeCurl='toigo_curled_under_bob', ManeBlunt='toigo_blunt_bob', ManeAfro='afro01'),
+    m=dict(ManeShort='short01', ManeCrop='short02', ManeSide='short04', ManeSwept='short03', ManeSlick='culturalibre_hair_02', ManeTousled='culturalibre_hair_05', ManeLong='long01', ManeSleek='culturalibre_hair_01', ManePony='ponytail01', ManeTop='rehmanpolanski_hair_bun_brown'))
+GONE = 'Hair HairLong HairLoose HairTwo HairShort HairHigh HairCrown HairSide HairWave HairSwept HairTail HairTop'.split()      # grown strand by strand before 1.7.1
+def made(nm, f, P, eye, man):
+    """A ready-made head of hair on this person, one point for every corner that has its own place on the picture."""
+    w = mh.Worn('hair_' + f); co = w.on(P)
+    if nm in ('ManeKnot', 'ManeTop'):      # the knot stands off on a stalk: bring it in, low at the back, or up to the crown
+        par = list(range(len(co)))
+        def root(a):
+            while par[a] != a: par[a] = par[par[a]]; a = par[a]
+            return a
+        for q in w.f:
+            for i in q[1:]: par[root(int(i))] = root(int(q[0]))
+        r = np.array([root(i) for i in range(len(co))]); knot = np.zeros(len(co), bool)
+        for k in np.unique(r): knot |= (r == k) & (co[r == k][:, 2].max() < co[:, 2].min() + .80)
+        c = co[knot].mean(0); d = co[knot] - c
+        if nm == 'ManeKnot': co[knot] = np.array([0, eye[1] + .24, -.40]) + d * [.84, .84, .74]
+        else: a = .45; d = d * [.66, .66, .80]; co[knot] = np.array([0, c[1] + .24, -.26]) + np.stack([d[:, 0], d[:, 1] * math.cos(a) - d[:, 2] * math.sin(a), d[:, 1] * math.sin(a) + d[:, 2] * math.cos(a)], 1)
+    if f in ('long01', 'culturalibre_hair_01'): y0 = eye[1] - 1.05; low = np.minimum(co[:, 1] - y0, 0); co[:, 1] -= low * (1 - (.62 if f == 'long01' else (.40 if man else 1.)))
+    if man and f == 'culturalibre_hair_01':      # a man's falls in to the neck instead of spreading over the shoulders
+        t = np.clip((eye[1] - .35 - co[:, 1]) / 1.0, 0, 1)[:, None]; co[:, [0, 2]] = co[:, [0, 2]] * (1 - .22 * t) + np.array([0, -.02]) * t
+    key, tri = {}, []
+    for a, b in zip(w.f, w.ft):
+        q = [key.setdefault((int(i), int(j)), len(key)) for i, j in zip(a, b)]; tri += [[q[0], q[k], q[k + 1]] for k in range(1, len(q) - 1) if len({a[0], a[k], a[k + 1]}) == 3]
+    ij = np.array(list(key)); N = np.zeros_like(co)
+    for a in w.f:
+        n = np.cross(co[a[2]] - co[a[0]], co[a[-1]] - co[a[1]])
+        for i in a: N[i] += n
+    if f == 'afro01': N = co - np.array([0, eye[1] + .15, -.25])      # curls are crossed cards: light them as one round head
+    N /= np.maximum(np.linalg.norm(N, axis=1), 1e-9)[:, None]; n = len(ij)
+    return dict(p=co[ij[:, 0]], uv=np.asarray(w.uv)[ij[:, 1]], n=N[ij[:, 0]], c=np.ones((n, 4)), f=np.array(tri))
 
 GOLD, RUBY, PEARL = (.62, .38, .10), (.45, .02, .03), (.75, .70, .62)
 def beads(items):
@@ -182,7 +217,7 @@ HAIR = {}
 # which pieces make up each beard in Own.BEARDS, and who among the ready-made faces wears what (from people.gd)
 STYLES = [[], [], ['BeardLip'], ['BeardLip', 'BeardCurl'], ['BeardLip', 'BeardChin'], ['BeardLip', 'BeardShort'], ['BeardLip', 'BeardFull'], ['BeardLip', 'BeardCurl', 'BeardLong']]
 LOOKS = {m[0]: (int((re.search(r'beard = (\d)', m[1]) or [0, 0])[1]), int((re.search(r'locks = (\d)', m[1]) or [0, 0])[1])) for m in re.findall(r'(\b[mf]\d+) = \{(.*?)\}', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'people.gd')).read())}
-LOCKS = dict(m=[['Hair'], ['HairShort'], ['HairLoose', 'NapeLong'], ['HairTop'], ['HairCurl'], ['HairLock'], []], f=[['Hair'], ['Hair', 'HairLong'], ['Hair', 'HairLoose'], ['Hair', 'Gajra'], ['Hair', 'HairTwo'], ['Hair', 'HairShort']])
+LOCKS = dict(m=[['ManeSlick'], ['ManeCrop'], ['ManeSleek', 'NapeLong'], ['ManeTop'], ['HairCurl'], ['HairLock'], []], f=[['ManeKnot'], ['ManeKnot', 'ManeBraid'], ['ManeKnot', 'ManeLong'], ['ManeKnot', 'Gajra'], ['ManeKnot', 'ManeTwin'], ['ManeKnot', 'ManeBlunt']])
 def WEARS(name): k = name[5:]; return LOCKS['f'][LOOKS[k][1]] + ['Jewel', 'Tikka'] if k[0] == 'f' else LOCKS['m'][LOOKS[k][1]] + ['Nape'] + STYLES[LOOKS[k][0]]
 def tidy(path):
     """Shapes of hair move it without relighting it."""
@@ -259,7 +294,7 @@ def person(s, name, b, own=False):
         if not own and nm not in WEARS(name): continue
         t, bw, off = g['tie']; near_ = [k for k, d in S.items() if np.abs((d[t] * bw[..., None]).sum(1)).max() > .02]
         pts = lambda q, t=t, bw=bw, off=off: (q[t] * bw[..., None]).sum(1) + off; co = fit.of_head(pts(P))
-        cards(nm, co, g, plait(co, s.crown) if nm in ('HairLong', 'HairLoose', 'HairTwo', 'NapeLong', 'HairWave', 'HairTail', 'HairMat', 'HairSide', 'NapeZulf', 'GajraLow') else head(len(co)), {k: fit.of_head(pts(P + S[k])) for k in near_})
+        cards(nm, co, g, plait(co, s.crown) if nm in ('HairLong', 'HairLoose', 'HairTwo', 'NapeLong', 'HairWave', 'HairTail', 'HairMat', 'HairSide', 'NapeZulf', 'GajraLow', 'ManeBraid', 'ManeTwin', 'ManeFrench', 'ManePony', 'ManeLong', 'ManeSleek') else head(len(co)), {k: fit.of_head(pts(P + S[k])) for k in near_})
     bpy.ops.object.select_all(action='SELECT'); bpy.ops.export_scene.gltf(filepath=f'{OUT}/{name}.glb', export_format='GLB', export_animations=False, export_yup=True, export_vertex_color='ACTIVE', export_all_vertex_colors=False, export_morph=True, export_morph_normal=True); tidy(f'{OUT}/{name}.glb')
     q = fit.of_head(P)[use]; print(name, {o.name: len(o.data.polygons) for o in made}, 'top', q[np.argmax(q[:, 2])].round(4), 'half width', q[:, 0].max().round(3), 'back', q[:, 1].max().round(3), 'brow', fit.of_head(P[[s.EH[0]]]).round(3))
 def plait(co, top):
@@ -267,6 +302,11 @@ def plait(co, top):
     r = []
     for p in co: t = float(smooth(np.array(top - p[2]), .17, .30)); r.append({'Head': 1 - t, 'spine_03': t} if t > 0 else {'Head': 1.})
     return r
+
+def manes():
+    for f in sorted({f for d in MADE.values() for f in d.values()}):
+        p = [q for e in ('png', 'jpg') for q in [f'{mh.A3}/textures/hair_{f}_dye.{e}'] if os.path.exists(q)][0]; a = np.asarray(Image.open(p).convert('RGBA'), np.float32) / 255; l = a[..., :3].mean(-1); on = a[..., 3] > .5; lo, hi = np.percentile(l[on], (2, 98)); l = np.clip((l - lo) / max(hi - lo, .05), 0, 1); Image.fromarray((np.stack([l, l, l, a[..., 3]], -1) * 255).astype('uint8')).save(f'{OUT}/mane_{f}.webp', quality=90, method=6)
+if not ONLY or 'manes' in ONLY: manes()
 
 # --- the ready-made people: peoples, features, how old
 IN = mh.MIX; EY = {'eyes/%s-eye-scale-incr': .25}

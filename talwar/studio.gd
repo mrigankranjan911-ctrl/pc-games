@@ -93,7 +93,9 @@ func _room() -> void:
 func _process(dt: float) -> void:
 	if live:
 		view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-		var w := clampf((get_local_mouse_position().x / size.x - 0.5) * 1.6, -1.0, 1.0) if Rect2(Vector2.ZERO, size).has_point(get_local_mouse_position()) else -0.22
+		# gentle in the middle, right round to the back of the head at the edges
+		var x := clampf(get_local_mouse_position().x / size.x * 2.0 - 1.0, -1.0, 1.0)
+		var w := x * (0.7 + 2.2 * x * x) if Rect2(Vector2.ZERO, size).has_point(get_local_mouse_position()) else -0.22
 		turn = lerpf(turn, w, 1.0 - exp(-dt * 6.0))
 		who.rotation.y = turn
 		return
