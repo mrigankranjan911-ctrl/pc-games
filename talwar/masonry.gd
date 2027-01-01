@@ -2,10 +2,12 @@ class_name Masonry
 extends RefCounted
 ## Builds walls, arches, domes and roofs into a few big meshes. Colours are screen colours; the material number goes in alpha.
 
-enum { PLASTER, STONE, WOOD, CLOTH, WATER, PAVING, MUD, THATCH, TILES, BRICK, FIGURES, ASHLAR, MARBLE, FRIEZE, FLOOR, BROCADE, RUBBLE, EARTH, JALI, DOOR, CARVED, OLD, METAL, GLOW, PLAIN }
+enum { PLASTER, STONE, WOOD, CLOTH, WATER, PAVING, MUD, THATCH, TILES, BRICK, FIGURES, ASHLAR, MARBLE, FRIEZE, FLOOR, BROCADE, RUBBLE, EARTH, JALI, DOOR, CARVED, OLD, METAL, GLOW, PLAIN, STREET, SETTS, CLAY }
 const CHUNK := 34.0
 static var shader: Shader
 static var mat: ShaderMaterial
+var dirt := false        ## earth banks up against whatever stands on the ground
+var ground := Color(0.66, 0.55, 0.43)
 var fine := false    ## small things that needn't be drawn from far off
 var trim := 0        ## 2 = carving that needs no shadow, 3 = the same, and gone from far off
 var v := {}          ## chunk -> [verts, normals, colours, uvs, order]
@@ -439,7 +441,44 @@ static func material() -> ShaderMaterial:
 	return mat
 
 
+## Dust and damp where a wall meets the ground, dark at the wall and fading out.
+func skirts() -> void:
+	var was := [turn, base, flip, trim, fine]
+	flip = 1.0
+	trim = 3
+	for s: Dictionary in solids:
+		if s.top < 2.4 or s.half.x < 0.7 or s.half.y < 0.7:
+			continue
+		place(Vector3(s.at.x, 0, s.at.y), s.turn)
+		for i in 4:
+			var n := Basis(Vector3.UP, i * PI / 2.0) * Vector3(0, 0, 1)
+			var r := n.cross(Vector3.UP) * -1.0
+			var w: float = s.half.x if i % 2 == 0 else s.half.y
+			var d: float = s.half.y if i % 2 == 0 else s.half.x
+			var k := maxi(1, int(w * 2.0 / 5.0))
+			for j in k:
+				var x0 := -w + 2.0 * w * j / k
+				var x1 := x0 + 2.0 * w / k
+				var e0 := 0.5 if j == 0 else 0.0
+				var e1 := 0.5 if j == k - 1 else 0.0
+				var o := n * d
+				quad(o + r * (x0 - e0) + n * 0.75 + Vector3(0, 0.042, 0), o + r * (x1 + e1) + n * 0.75 + Vector3(0, 0.042, 0), o + r * x1 + Vector3(0, 0.13, 0), o + r * x0 + Vector3(0, 0.13, 0), Vector3.UP * 2.0 + n * 0.3, ground, EARTH)
+				var bin := _bin(Basis(Vector3.UP, turn) * ((o + r * (x0 - e0) + n * 0.75 + o + r * x1) * 0.5) + base)
+				var code: float = bin[2][-1].a
+				for q in 2:
+					var c := ground.darkened(0.55)
+					c.a = code
+					bin[2][bin[2].size() - 1 - q] = c
+	turn = was[0]
+	base = was[1]
+	flip = was[2]
+	trim = was[3]
+	fine = was[4]
+
+
 func meshes(into: Node3D, pace := Pace.now()) -> void:
+	if dirt:
+		skirts()
 	var m := material()
 	for k in v:
 		var a: Array = []
@@ -509,8 +548,8 @@ shader_type spatial;
 render_mode diffuse_burley, specular_schlick_ggx, cull_disabled;
 uniform sampler2DArray walls : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2DArray bumps : filter_linear_mipmap, repeat_enable;
-const float SIZE[25] = float[](3.2, 2.5, 1.5, 0.9, 3.0, 3.2, 3.0, 1.8, 2.2, 0.95, 1.0, 2.6, 2.8, 1.8, 2.4, 1.1, 2.4, 3.4, 0.8, 1.5, 1.0, 3.6, 1.0, 1.0, 1.0);
-const float DEEP[25] = float[](0.8, 1.0, 1.0, 0.5, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.2, 0.8, 1.0, 0.8, 0.7, 1.0, 0.8, 1.0, 1.1, 1.0, 1.0, 0.0, 0.0, 0.0);
+const float SIZE[28] = float[](3.2, 2.5, 1.5, 0.9, 3.0, 2.1, 3.0, 1.8, 2.2, 0.95, 1.0, 2.6, 2.8, 1.8, 2.4, 1.1, 2.4, 3.4, 0.8, 1.5, 1.0, 3.6, 1.0, 1.0, 1.0, 1.7, 2.1, 1.6);
+const float DEEP[28] = float[](0.8, 1.0, 1.0, 0.5, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.2, 0.8, 1.0, 0.8, 0.7, 1.0, 0.8, 1.0, 1.1, 1.0, 1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.25);
 varying flat int kind;
 varying vec3 w;
 %s
@@ -519,25 +558,51 @@ void vertex() { kind = int(floor(COLOR.a * 32.0)); w = (MODEL_MATRIX * vec4(VERT
 void fragment() {
 	vec3 c = COLOR.rgb;
 	float far = length(VERTEX);
-	vec2 p = (kind == 5 || kind == 14 || kind == 17) ? w.xz : vec2(UV.x, -UV.y);
-	int layer = kind == 20 ? 10 : (kind == 21 ? 4 : kind);
+	bool floor_ = kind == 5 || kind == 14 || kind == 17 || kind == 25 || kind == 26;
+	vec2 p = floor_ ? w.xz : vec2(UV.x, -UV.y);
+	int layer = kind == 20 ? 10 : (kind == 21 ? 4 : (kind == 14 ? 12 : (kind == 25 ? 14 : (kind == 26 ? 5 : (kind == 27 ? 6 : kind)))));
 	float big = texture(walls, vec3(vec2(w.x + w.z, w.y * 0.7 + w.z * 0.3) * 0.045, 0.0)).g * 2.0;
 	ROUGHNESS = 0.92; SPECULAR = 0.2; METALLIC = 0.0;
 	vec3 n = vec3(0.5, 0.5, 1.0);
-	if (kind < 22 && kind != 4 && kind != 10 && kind != 13) {
+	if ((kind < 22 || kind > 24) && kind != 4 && kind != 10 && kind != 13) {
 		vec4 t = texture(walls, vec3(p / SIZE[kind], float(layer)));
 		vec3 d = t.rgb * 2.0;
 		if (kind == 20) d = mix(vec3(0.62), vec3(1.12), smoothstep(0.35, 0.62, t.g));
 		c *= d;
 		ROUGHNESS = clamp(t.a, 0.25, 1.0);
 		if (far < 34.0) n.xy = texture(bumps, vec3(p / SIZE[kind], float(layer))).ag;
-		if (kind != 3 && kind != 15) {
-			c *= 0.80 + 0.22 * big;
-			if (kind != 5 && kind != 14 && kind != 17) c *= mix(vec3(0.66, 0.58, 0.50), vec3(1.0), smoothstep(-0.1, 1.1, w.y + big * 0.4));
+		if (kind == 25 || kind == 26) {      // paving, worn down into the earth here and there, and lost in dust at its edges
+			vec4 e = texture(walls, vec3(w.xz / 3.4, 17.0));
+			vec3 dust = mix(COLOR.rgb, vec3(0.70, 0.59, 0.46), 0.5) * e.rgb * 2.0;
+			float lie = texture(walls, vec3(w.xz * 0.11 + 0.3, 6.0)).g + texture(walls, vec3(w.zx * 0.037, 0.0)).g - 1.0;
+			float edge = UV.y - abs(UV.x);
+			float worn = smoothstep(0.02, 0.22, lie * 2.2 + 0.0 + (0.5 - t.g) * 0.55 + 0.75 * smoothstep(2.4, 0.2, edge));
+			c = mix(c, dust, worn);
+			n.xy = mix(n.xy, vec2(0.5), worn * 0.85);
+			ROUGHNESS = mix(ROUGHNESS, 0.96, worn);
+		} else if (kind == 27) {
+			c *= 0.84 + 0.30 * big; ROUGHNESS = 0.66;
+		} else if (kind != 3 && kind != 15) {
+			c *= 0.84 + 0.18 * big;
+			if (!floor_) {
+				if (kind == 0 || kind == 21 || kind == 6) {      // rain runs down plaster, and it comes away from the brick low down
+					float run = texture(walls, vec3((w.x + w.z) * 0.42, w.y * 0.035, 0.0)).g;
+					c *= mix(vec3(0.80, 0.77, 0.73), vec3(1.0), smoothstep(0.36, 0.52, run));
+					if (kind == 21 && far < 60.0) {
+						float gone = texture(walls, vec3(vec2(w.x + w.z, w.y) * 0.23, 4.0)).g + texture(walls, vec3(vec2(w.x + w.z, w.y) * 0.9, 0.0)).g * 0.35;
+						float bare = smoothstep(0.02, 0.05, 0.585 - gone + 0.10 * smoothstep(1.8, 0.0, w.y));
+						vec3 brick = texture(walls, vec3(p / 0.95, 9.0)).rgb * 2.0 * vec3(0.60, 0.42, 0.33);
+						c = mix(c, brick, bare * 0.9);
+						if (far < 34.0) n.xy = mix(n.xy, texture(bumps, vec3(p / 0.95, 9.0)).ag, bare);
+					}
+				}
+				float low = w.y + (big - 1.0) * 0.9;
+				c *= mix(vec3(0.60, 0.53, 0.46), vec3(1.0), smoothstep(-0.1, 1.3, low));
+			}
 		}
 	} else if (kind == 4) {
 		vec2 a = texture(bumps, vec3(w.xz * 0.35 + TIME * 0.03, 6.0)).ag + texture(bumps, vec3(w.zx * 0.22 - TIME * 0.022, 6.0)).ag - 1.0;
-		n.xy = 0.5 + a * 1.2; c *= 0.85; ROUGHNESS = 0.06; SPECULAR = 0.7;
+		n.xy = 0.5 + a * 0.35; c *= 0.62; ROUGHNESS = 0.07; SPECULAR = 0.7;
 	} else if (kind == 10 || kind == 13) {     // painted figures in niches, carved in the round
 		vec2 q = UV / vec2(2.6, 1.3); q.y = -q.y;
 		vec4 t = texture(walls, vec3(q, 13.0));

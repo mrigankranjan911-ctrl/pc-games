@@ -53,6 +53,8 @@ func make(p: Pace) -> void:
 	if S.is_empty():
 		S = STYLES[STYLE_OF.get(land, "mughal")].duplicate()
 		S.merge({kind = "mughal", rise = 1.0, cusps = 5, roof = "flat", kiosks = 0.22, balcony = 0.45, up = [0.0, 3.0, 3.0, 3.4, 5.8], palace = "hall", a = "mosque", b = "temple", square = "fountain"})
+	M.dirt = true
+	M.ground = S.pave.lerp(Color(0.70, 0.59, 0.46), 0.5)
 	field = Field.new()
 	field.land = land
 	field.seed_ = seed_
@@ -94,11 +96,13 @@ func _city() -> void:
 	_walls(big)
 	await pace.rest()
 	# Trodden earth between the houses, and paving
-	_floor(Vector3(0, 0.012, 0), Vector2(half.x - 1.0, hz - 1.0), Masonry.EARTH, S.pave.lerp(Color(0.72, 0.58, 0.44), 0.5))
-	_floor(Vector3(0, 0.03, 0), Vector2(street + 1.0, hz - 1.0))
+	_floor(Vector3(0, 0.012, 0), Vector2(half.x - 1.0, hz - 1.0), Masonry.EARTH, M.ground)
+	var paved := Masonry.STREET if S.kind in ["mughal", "eastern", "ahom", "firangi", "maratha", "forest"] and land != "mountain" else Masonry.SETTS
+	_floor(Vector3(0, 0.03, 0), Vector2(street + 1.0, hz - 1.0), paved)
 	var cross := lerpf(-4.0, 6.0, rng.randf())
-	_floor(Vector3(0, 0.035, cross), Vector2(half.x - 5.0, 5.0))
-	if id == "delhi" or (id != "" and land == "mountain"):     # water down the middle of the street
+	_floor(Vector3(0, 0.035, cross), Vector2(half.x - 5.0, 5.0), paved)
+	var water: bool = id == "delhi" or (id != "" and land == "mountain")
+	if water:     # water down the middle of the street
 		for part: Array in [[-hz + 18.0, cross - 6.0], [cross + 6.0, hz - 34.0]]:
 			var c: float = (part[0] + part[1]) / 2.0
 			var l: float = part[1] - part[0]
@@ -109,17 +113,24 @@ func _city() -> void:
 	_cross = cross
 	Landmarks.square(self, S.square, Vector3(0, 0, cross))
 	await pace.rest()
+	_bend = 0.0 if water else rng.randf_range(0.9, 1.5) * (1.0 if rng.randf() < 0.5 else -1.0)
 	# Shops along both sides
 	for side: float in [-1.0, 1.0]:
 		var z := -hz + 15.0
+		var fresh := true                 # nothing stands before this one
 		while z < hz - 32.0:
 			if absf(z + 2.3 - cross) < 7.5:
 				z = cross + 5.4
+				fresh = true
 				continue
-			_shop(Vector3(side * street, 0, z), side, 4.6)
+			var gap := rng.randf() < 0.13      # an alley after it
+			var back := maxf(0.0, rng.randf_range(-0.25, 0.45))
+			var last: bool = gap or z + 4.6 >= hz - 32.0 or absf(z + 4.6 + 2.3 - cross) < 7.5
+			_shop(Vector3(side * (street + back) + bend(z + 2.3), 0, z), side, 4.6, fresh, last)
+			fresh = gap
 			await pace.rest()
 			z += 4.6
-			if rng.randf() < 0.13:       # an alley
+			if gap:
 				z += 2.6
 	# Behind the shops: havelis, in rows with lanes between them
 	for side: float in [-1.0, 1.0]:
@@ -156,7 +167,8 @@ func _city() -> void:
 	spots.court = {at = Vector3(0, 0, hz - 25.0), face = PI}
 	spots.sarai = {at = Vector3(half.x - 17.0, 0, cross + 7.5), face = PI}
 	spots.square = {at = Vector3(0, 0, cross), face = 0.0}
-	for s: Array in [[-street + 1.3, -hz + 8.0, hz - 28.0], [street - 1.3, hz - 28.0, -hz + 8.0], [-2.4, -hz + 9.0, cross - 6.0], [2.4, cross + 6.0, hz - 30.0]]:
+	var inn := 1.3 + absf(_bend)
+	for s: Array in [[-street + inn, -hz + 8.0, hz - 28.0], [street - inn, hz - 28.0, -hz + 8.0], [-2.4, -hz + 9.0, cross - 6.0], [2.4, cross + 6.0, hz - 30.0]]:
 		ways.append([Vector3(s[0], 0, s[1]), Vector3(s[0], 0, s[2])])
 	ways.append([Vector3(-half.x + 8.0, 0, cross - 2.5), Vector3(half.x - 8.0, 0, cross - 2.5)])
 	ways.append([Vector3(half.x - 8.0, 0, cross + 2.5), Vector3(-half.x + 8.0, 0, cross + 2.5)])
@@ -179,13 +191,25 @@ func _near_big(p: Vector3) -> bool:
 
 
 var _cross := 0.0
+var _bend := 0.0
+
+## The main street isn't quite straight. It is where the cross street meets it, and at both ends.
+func bend(z: float) -> float:
+	var l := half.y - 15.0
+	var d := z - _cross
+	return _bend * sin(clampf(d / (l - _cross if d > 0.0 else l + _cross), -1.0, 1.0) * PI) * (1.0 if d > 0.0 else -0.8)
 
 func _floor(at: Vector3, h: Vector2, code := Masonry.PAVING, col := Color.TRANSPARENT) -> void:
 	var step := 12.0
 	var z := -h.y
+	var edge: Array = []        # how far each corner is from the middle, and how far the edge is
+	if h.y >= h.x:
+		edge = [Vector2(-h.x, h.x), Vector2(h.x, h.x), Vector2(h.x, h.x), Vector2(-h.x, h.x)]
+	else:
+		edge = [Vector2(-h.y, h.y), Vector2(-h.y, h.y), Vector2(h.y, h.y), Vector2(h.y, h.y)]
 	while z < h.y:
 		var z1 := minf(z + step, h.y)
-		M.quad(at + Vector3(-h.x, 0, z), at + Vector3(h.x, 0, z), at + Vector3(h.x, 0, z1), at + Vector3(-h.x, 0, z1), Vector3.UP, S.pave if col.a == 0.0 else col, code)
+		M.quad(at + Vector3(-h.x, 0, z), at + Vector3(h.x, 0, z), at + Vector3(h.x, 0, z1), at + Vector3(-h.x, 0, z1), Vector3.UP, S.pave if col.a == 0.0 else col, code, Vector2.ZERO, Vector2.ONE, edge)
 		z = z1
 
 
@@ -310,14 +334,14 @@ func _skin() -> int:
 
 const PAINT := ["3f7d78", "35566e", "6e4a30", "7a3a2c", "58704a", "8a6a3a"]     ## what shutters and doors are painted
 
-func _shop(o: Vector3, side: float, w: float) -> void:
+func _shop(o: Vector3, side: float, w: float, open_a := false, open_b := false) -> void:
 	var n := Vector3(-side, 0, 0)
 	var r := Vector3(0, 0, 1)
 	var u := Vector3.UP
 	var c: Color = pick(S.house)
 	var code := _skin()
 	var tc := _trim()
-	var h := 4.0
+	var h: float = 4.0 + [0.0, 0.0, 0.25, 0.5, -0.2][rng.randi() % 5]
 	var up: float = pick(S.up)
 	var trade := shops.size()
 	var deep := 2.0
@@ -345,7 +369,10 @@ func _shop(o: Vector3, side: float, w: float) -> void:
 	for k in 2:
 		M.box(back + r * open / 2.0 + n * 0.2 + u * (1.25 + k * 0.62), Vector3(0.38, 0.05, open - 0.1), S.wood, Masonry.WOOD)
 	M.fine = false
-	M.box(o + n * 0.45 + r * w / 2.0, Vector3(0.9, 0.5, w), S.wall, Masonry.ASHLAR if S.wall_code == 1 else S.wall_code)            # the step where the shopkeeper sits
+	for q: Array in [[open_a, o, n, -r], [open_b, o + r * w - n * 7.3, -n, r]]:
+		if q[0]:
+			_flank(q[1] if q[3] != -r else o, -n if q[3] == -r else n, q[3], 7.3, h, up, c, code)
+	M.box(o + n * 0.45 + r * w / 2.0, Vector3(0.9, 0.5, w), (S.wall as Color).lerp(M.ground, 0.45), Masonry.ASHLAR if S.wall_code == 1 else S.wall_code)            # the step where the shopkeeper sits
 	M.box(o - n * 4.7 + r * w / 2.0, Vector3(5.2, h, w), c, code)
 	M.quad(o + u * h, o + r * w + u * h, o + r * w - n * 2.2 + u * h, o - n * 2.2 + u * h, u, S.trim, tc)
 	M.solid(o - n * 3.1 + r * w / 2.0, Vector3(8.0, h, w))
@@ -377,6 +404,41 @@ func _shop(o: Vector3, side: float, w: float) -> void:
 
 func _span(r: Vector3, n: Vector3, along: float, y: float, out: float) -> Vector3:
 	return Vector3(absf(r.x) * along + absf(n.x) * out, y, absf(r.z) * along + absf(n.z) * out)
+
+
+## The side of a house that stands at a corner: a painted foot, blind arches or windows, a string course, a pipe and something leaning on it.
+func _flank(o: Vector3, r: Vector3, n: Vector3, w: float, h: float, up: float, c: Color, code: int) -> void:
+	var u := Vector3.UP
+	var a := o + n * 0.012
+	var paint := c.lerp(Color(pick(["8c4a34", "a8875c", "6f7f78", "9a7a56"])), 0.55)
+	M.quad(a + u * 0.02, a + r * w + u * 0.02, a + r * w + u * 1.05, a + u * 1.05, n, paint, code, Vector2(0, 0), Vector2(w, 1.05))
+	M.strip(o, r, n, w, 1.05, 0.09, 0.05, S.trim, _trim())
+	var k := 3
+	var door := rng.randi() % 4
+	for i in k:
+		var x := 0.55 + i * (w - 0.7) / k
+		if i == door:
+			M.niche(o + r * (x + 0.1) + n * 0.01, r, n, 1.7, 2.75, 1.15, 1.95, 0.40 * S.rise + 0.01, c.lightened(0.05), code, Color(pick(PAINT)).darkened(0.15), S.trim, S.cusps, Masonry.DOOR, 0.10)
+		elif (i + door) % 2 == 0:
+			_window(o + r * x + u * 1.55, r, n, c, code)
+		else:
+			M.niche(o + r * x + u * 1.45, r, n, 1.5, 2.1, 1.0, 1.15, 0.45 * S.rise + 0.01, c.lightened(0.06), code, c.darkened(0.22), S.trim, S.cusps, code, 0.07)
+	M.strip(o, r, n, w, h - 0.30, 0.22, 0.06, S.trim, _trim())
+	if up > 0.0:
+		for f in maxi(1, int(up / 2.8)):
+			for i in 2:
+				_window(o + r * (1.5 + i * 2.5) + n * -0.1 + u * (h + 0.2 + f * 2.8 + 0.55), r, n, c, code)
+	M.fine = true
+	match rng.randi() % 4:
+		0: M.prop("wooden_ladder", o + r * (w * 0.5) + n * 0.5, atan2(n.x, n.z), 1.5)
+		1:
+			for i in 9:          # cakes of fuel drying, and a stack of firewood
+				M.box(o + r * (w - 1.2) + n * (0.25 + (i % 3) * 0.16) + u * (i / 3) * 0.14, _span(r, n, 1.1, 0.13, 0.13), Color(0.46, 0.34, 0.24), Masonry.WOOD)
+		2:
+			_pot(o + r * 0.8 + n * 0.5, 1.0)
+			_pot(o + r * 1.4 + n * 0.45, 0.7)
+		3: M.prop("wooden_crate_01", o + r * (w * 0.7) + n * 0.5, 0.2, 1.3)
+	M.fine = false
 
 
 ## The edge of a flat roof: a pierced screen, battlements or a plain wall.
@@ -465,12 +527,16 @@ func _jharokha(o: Vector3, r: Vector3, n: Vector3, c: Color) -> void:
 			M.dome(o + n * D * 0.45 + u * 2.14, 0.6, S.dome, 10, 0.8)
 
 
-func _sack(p: Vector3, k := 1.0, col := Color(0.62, 0.50, 0.35)) -> void:
-	M.lathe(p, [Vector2(0.24 * k, 0), Vector2(0.29 * k, 0.08 * k), Vector2(0.28 * k, 0.45 * k), Vector2(0.23 * k, 0.62 * k), Vector2(0.09 * k, 0.72 * k), Vector2(0.16 * k, 0.84 * k)], 9, col, Masonry.THATCH if rng.randf() < 0.5 else Masonry.CLOTH)
+func _sack(p: Vector3, k := 1.0, col := Color(0.66, 0.55, 0.40), what := Color.TRANSPARENT) -> void:
+	if what.a == 0.0:       # tied shut, and slumped
+		M.lathe(p, [Vector2(0.20 * k, 0), Vector2(0.31 * k, 0.07 * k), Vector2(0.34 * k, 0.22 * k), Vector2(0.29 * k, 0.45 * k), Vector2(0.17 * k, 0.60 * k), Vector2(0.07 * k, 0.65 * k), Vector2(0.13 * k, 0.74 * k), Vector2(0.03 * k, 0.72 * k)], 12, col, Masonry.CLOTH)
+		return
+	M.lathe(p, [Vector2(0.22 * k, 0), Vector2(0.32 * k, 0.07 * k), Vector2(0.34 * k, 0.24 * k), Vector2(0.30 * k, 0.46 * k), Vector2(0.35 * k, 0.49 * k), Vector2(0.36 * k, 0.55 * k), Vector2(0.31 * k, 0.57 * k), Vector2(0.27 * k, 0.53 * k)], 12, col, Masonry.CLOTH)
+	M.lathe(p + Vector3(0, 0.51 * k, 0), [Vector2(0.29 * k, 0), Vector2(0.18 * k, 0.09 * k), Vector2(0.0, 0.14 * k)], 10, what, Masonry.EARTH)
 
 
-func _pot(p: Vector3, k := 1.0, col := Color(0.66, 0.36, 0.22)) -> void:
-	M.lathe(p, [Vector2(0.12 * k, 0), Vector2(0.27 * k, 0.12 * k), Vector2(0.33 * k, 0.28 * k), Vector2(0.27 * k, 0.45 * k), Vector2(0.14 * k, 0.54 * k), Vector2(0.20 * k, 0.63 * k)], 11, col, Masonry.EARTH)
+func _pot(p: Vector3, k := 1.0, col := Color(0.58, 0.37, 0.26)) -> void:
+	M.lathe(p, [Vector2(0.12 * k, 0), Vector2(0.27 * k, 0.12 * k), Vector2(0.33 * k, 0.28 * k), Vector2(0.27 * k, 0.45 * k), Vector2(0.14 * k, 0.54 * k), Vector2(0.20 * k, 0.63 * k), Vector2(0.17 * k, 0.63 * k), Vector2(0.10 * k, 0.52 * k)], 14, col, Masonry.CLAY)
 
 
 ## What's for sale: on the step, on the ground in front, on the shelves, and hanging from the awning.
@@ -501,8 +567,7 @@ func _goods(o: Vector3, r: Vector3, n: Vector3, w: float, i: int, back: Vector3,
 				var col: Color = [Color(0.86, 0.58, 0.12), Color(0.66, 0.16, 0.08), Color(0.88, 0.80, 0.60), Color(0.50, 0.55, 0.24), Color(0.46, 0.27, 0.14)][(k + i) % 5]
 				M.prop("wicker_basket_02", p, t, 1.5)
 				M.lathe(p + u * 0.17, [Vector2(0.23, 0), Vector2(0.13, 0.12), Vector2(0.0, 0.19)], 9, col, Masonry.EARTH)
-				_sack(g, 0.85)
-				M.lathe(g + u * 0.58, [Vector2(0.17, 0), Vector2(0.0, 0.11)], 8, col, Masonry.EARTH)
+				_sack(g, 1.0, Color(0.68, 0.58, 0.43), col)
 			1:   # cloth, folded and rolled
 				for q in 4:
 					M.box(p + u * q * 0.11 + r * rng.randf_range(-0.03, 0.03), Vector3(0.46, 0.105, 0.62), Color(CLOTHS[(k + q + i) % CLOTHS.size()]).darkened(0.08), Masonry.BROCADE if (q + k) % 2 else Masonry.CLOTH)
@@ -517,8 +582,8 @@ func _goods(o: Vector3, r: Vector3, n: Vector3, w: float, i: int, back: Vector3,
 				M.prop(any.call(["planter_pot_clay", "ceramic_pot", "antique_ceramic_vase_01"]), p, t, 1.0)
 			4:   # sacks, barrels, crates
 				if k % 2:
-					_sack(g)
-					_sack(g + r * 0.5 + n * 0.1, 0.8, Color(0.66, 0.55, 0.38))
+					_sack(g, 1.05, Color(0.66, 0.55, 0.40), Color(0.80, 0.72, 0.52))
+					_sack(g + r * 0.62 + n * 0.1, 0.9, Color(0.60, 0.50, 0.37))
 				else:
 					M.prop("wine_barrel_01", g, t, 0.75)
 				M.prop("wooden_crate_01", p, PI / 2.0 if absf(r.z) > 0.5 else 0.0, 0.85)
@@ -666,25 +731,55 @@ func _cart(p: Vector3, angle: float) -> void:
 	M.place(Vector3.ZERO)
 
 
-## Strings of little flags across the street, carts, lamps on posts, and things left about.
+## A long cloth hung across the street, sagging in the middle and along its edges.
+func _sail(z: float, y: float, lean: float) -> void:
+	var c := Color(pick(["d8cbb0", "b0543a", "c79a4a", "8a8f78", "cfc0a0", "7f5a6a"]))
+	var long := rng.randf_range(3.2, 4.6)
+	var N := 10
+	var K := 4
+	var W := street + 1.0 + absf(_bend)
+	var f := func(i: int, k: int) -> Vector3:
+		var t := float(i) / N
+		var s := float(k) / K
+		var narrow := 1.0 - 0.22 * sin(t * PI)
+		return Vector3(lerpf(-W, W, t), y - sin(t * PI) * 0.85 - sin(s * PI) * 0.38 + sin(t * 9.0 + s * 5.0) * 0.05, z + (s - 0.5) * long * narrow + lean * (t - 0.5))
+	M.fine = false
+	for i in N:
+		for k in K:
+			var p: Array = [f.call(i, k), f.call(i + 1, k), f.call(i + 1, k + 1), f.call(i, k + 1)]
+			var nn := ((p[1] - p[0]) as Vector3).cross(p[3] - p[0]).normalized()
+			M.quad(p[0], p[1], p[2], p[3], nn if nn.y > 0.0 else -nn, c if k % 2 else c.darkened(0.05), Masonry.CLOTH)
+	M.fine = true
+
+
+## Strings of marigolds across the street, carts, lamps on posts, and things left about.
 func _dress(cross: float) -> void:
 	var hz := half.y
 	var u := Vector3.UP
 	M.fine = true
+	var sails := 0
 	var z := -hz + 20.0
 	while z < hz - 34.0:
 		if absf(z - cross) > 9.0:
 			var y := rng.randf_range(5.0, 5.8)
 			var last := Vector3.INF
 			var lean := rng.randf_range(-1.6, 1.6)
-			var n := 18
+			if sails < 5 and rng.randf() < 0.62:       # a cloth slung between the roofs, for shade
+				sails += 1
+				_sail(z, rng.randf_range(4.9, 5.5), lean)
+				z += rng.randf_range(11.0, 17.0)
+				continue
+			var n := 14
 			for i in n + 1:
 				var t := float(i) / n
 				var p := Vector3(lerpf(-street - 0.1, street + 0.1, t), y - sin(t * PI) * 0.95, z + lean * (t - 0.5))
 				if last != Vector3.INF:
 					M.quad(last - u * 0.012, p - u * 0.012, p + u * 0.012, last + u * 0.012, Vector3(0, 0, 1), Color(0.5, 0.4, 0.28))
 					var m := (last + p) / 2.0
-					M.quad(last.lerp(p, 0.15), last.lerp(p, 0.85), m - u * 0.36, m - u * 0.36, Vector3(0, 0.1, 1), Color(CLOTHS[(i * 3 + int(z)) % CLOTHS.size()]), Masonry.CLOTH)
+					M.quad(last - u * 0.035, p - u * 0.035, p + u * 0.03, last + u * 0.03, Vector3(0, 0.1, 1), Color(0.86, 0.48, 0.10) if i % 3 else Color(0.90, 0.68, 0.18), Masonry.THATCH)
+					var g := m - u * 0.42        # a second string looped under the first
+					for q: Array in [[last, last.lerp(g, 0.6) - u * 0.1], [last.lerp(g, 0.6) - u * 0.1, p.lerp(g, 0.6) - u * 0.1], [p.lerp(g, 0.6) - u * 0.1, p]]:
+						M.quad(q[0] - u * 0.03, q[1] - u * 0.03, q[1] + u * 0.03, q[0] + u * 0.03, Vector3(0, 0.1, 1), Color(0.90, 0.66, 0.16) if i % 2 else Color(0.84, 0.44, 0.10), Masonry.THATCH)
 				last = p
 		z += rng.randf_range(11.0, 17.0)
 	M.fine = false

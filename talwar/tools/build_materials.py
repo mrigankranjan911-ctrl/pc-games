@@ -8,10 +8,10 @@ SRC, OUT = sys.argv[1:3]
 N = 1024
 P, A = 'polyhaven-textures-', 'ambientcg-materials-'
 LAYERS = [  # in the order of Masonry's enum
- (P+'concrete-3', 'white_plaster_02'), (P+'brick-and-block-4', 'sandstone_blocks_05'), (P+'wood', 'brown_planks_03'), (P+'textiles-and-leather-2', 'rough_linen'),
- (A+'painted-plaster', 'PaintedPlaster015'), (P+'stone-2', 'monastery_stone_floor'), (P+'concrete', 'clay_plaster'), (A+'more-8', 'ThatchedRoof001A'),
+ (P+'concrete-3', 'plastered_wall_03'), (P+'brick-and-block-4', 'sandstone_blocks_05'), (P+'wood', 'brown_planks_03'), (P+'textiles-and-leather-2', 'rough_linen'),
+ (P+'concrete-3', 'white_plaster_02'), (P+'stone-2', 'monastery_stone_floor'), (P+'concrete', 'clay_plaster'), (A+'more-8', 'ThatchedRoof001A'),
  (P+'ceramic', 'clay_roof_tiles_02'), (P+'brick-and-block-2', 'large_red_bricks'), ('own', 'carved'), (P+'brick-and-block-4', 'sandstone_blocks_08'),
- (P+'stone-2', 'marble_01'), ('own', 'figures'), (P+'stone', 'floor_tiles_04'), (P+'textiles-and-leather', 'floral_jacquard'),
+ (P+'stone-2', 'marble_01'), ('own', 'figures'), (P+'brick-and-block-4', 'short_bricks_floor'), (P+'textiles-and-leather', 'floral_jacquard'),
  (P+'stone-2', 'medieval_blocks_05'), (P+'ground-and-terrain', 'dirt_floor'), ('own', 'jali'), (P+'wood-2', 'medieval_wood')]
 
 def load(repo, name):
@@ -127,8 +127,8 @@ for i, (repo, name) in enumerate(LAYERS):
     mean = c.reshape(-1, 3).mean(0); lum = mean.mean()
     own_hue = 0.0 if name in ('rough_linen', 'large_red_bricks') else 0.2
     rel = c / (mean * (1 - own_hue) + lum * own_hue)          # a little of its own hue stays
-    rel = 1 + (rel - 1) * {'white_plaster_02': 0.5, 'PaintedPlaster015': 0.6, 'medieval_blocks_05': 0.6, 'large_red_bricks': 0.8}.get(name, 1.0)
-    grey = {'large_red_bricks': 0.75, 'medieval_blocks_05': 0.3}.get(name, 0.0)
+    rel = 1 + (rel - 1) * {'white_plaster_02': 0.38, 'plastered_wall_03': 0.9, 'medieval_blocks_05': 0.6, 'large_red_bricks': 0.8, 'short_bricks_floor': 0.85, 'clay_roof_tiles_02': 0.75}.get(name, 1.0)
+    grey = {'large_red_bricks': 0.75, 'medieval_blocks_05': 0.3, 'clay_roof_tiles_02': 0.62, 'short_bricks_floor': 0.4}.get(name, 0.0)
     rel = rel * (1 - grey) + rel.mean(2, keepdims=True) * grey
     rel *= (0.35 + 0.65 * ao / max(ao.mean(), 0.3))[..., None]
     y0, x0 = i // W * N, i % W * N
