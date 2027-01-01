@@ -329,7 +329,7 @@ static func heir(w: World, realm: String) -> void:
 
 ## In a hundred.
 static func coup_odds(w: World, realm: String) -> int:
-	return clampi(8 + fond(w, realm).size() * 11 + w.best("talk") * 3 + w.charm() * 2 + w.s.skill.sword + road(w, realm).step * 3 + int(w.fit_men() / 5.0), 5, 85)
+	return clampi(8 + fond(w, realm).size() * 11 + Factions.lords(w, realm).filter(func(id): return w.s.lords[id].mood < 38.0).size() * 4 + w.best("talk") * 3 + w.charm() * 2 + w.s.skill.sword + road(w, realm).step * 3 + int(w.fit_men() / 5.0), 5, 85)
 
 
 static func coup(w: World, realm: String) -> bool:

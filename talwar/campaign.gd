@@ -793,6 +793,7 @@ func _court(id: String) -> void:
 	for lid in w.s.lords:
 		if w.s.lords[lid].held == st.realm:
 			_note(v, "In the cells: %s." % w.lord_name(lid))
+	_act(box, "Who wants what", FactionPages.court.bind(self, st.realm, _court.bind(id)), "The factions at this court, what they'll ask for, and a word in the king's ear")
 	_act(box, "Back", _city_home.bind(id))
 
 
@@ -809,24 +810,29 @@ func lord(id: String, back: Callable) -> void:
 		_note(box, "He's out with his men, so you're talking to his steward.")
 		_act(box, "Back", back)
 		return
+	if l.rank != "ruler" and st.held == "" and not st.get("retired", false):
+		_note(box, "He wants %s. %s He's %s." % [Factions.WANT[l.wants], Factions.why(w, id, Factions.facts(w, st.realm))[1], Factions.word(st.mood)], Kit.ROSE if st.mood < 38.0 else Kit.CREAM)
 	var free: bool = w.s.day - st.visit > 12
 	_act(box, "Give him a gift worth %d rupees" % _gift(l), func():
 		w.s.money -= _gift(l)
 		st.visit = w.s.day
 		var n := 6 + w.best("talk")
+		if l.wants == "gold": n *= 2
 		w.like_lord(id, n)
-		_tell(l.name, _face(l), "He turns it over twice, looking for the maker's name. He's pleased, and he's trying not to be.", lord.bind(id, back)), "You can do this once every twelve days", free and w.s.money >= _gift(l))
+		_tell(l.name, _face(l), "He turns it over twice, looking for the maker's name. He's pleased, and he's trying not to be.", lord.bind(id, back)), "You can do this once every twelve days" + (". Money's what he likes best, so it counts double" if l.wants == "gold" else ""), free and w.s.money >= _gift(l))
 	if not w.s.quests.any(func(q): return q.get("lord", "") == id):
 		_act(box, "Is there anything you need done?", _task.bind(id, back), "", st.rel > -20)
 	for q in w.s.quests.duplicate():
 		if q.get("lord", "") == id and q.get("done", false):
 			_act(box, "It's done: %s" % q.text, _paid.bind(q, back))
-	if w.s.own != "" and l.rank != "ruler" and st.realm != "mine" and st.held == "":
-		_act(box, "Leave him, and come over to me: %d in 100" % Reign.turn_odds(w, id), func():
+	var to := Factions.whither(w, id) if l.rank != "ruler" and st.realm != "mine" and st.held == "" and st.realm != w.my_realm() else ""
+	if to != "":
+		var n := Factions.tempt_odds(w, id)
+		_act(box, ("Leave him, and come over to me: %d in 100" % n) if to == "mine" else "Tell him he'd do better with %s: %d in 100" % [w.realm_name(to), n], func():
 			st.visit = w.s.day
-			var ok := Reign.turn(w, id)
+			var ok := Factions.tempt(w, id)
 			_digest_quiet()
-			_tell(l.name, _face(l), "He looks at the door, and then he shuts it. \"I've been waiting for somebody to ask,\" he says." if ok else "\"I didn't hear that,\" he says, loudly, for the benefit of the curtain.", back), "Better if he likes you and people think you'll last", free and Reign.turn_odds(w, id) > 0)
+			_tell(l.name, _face(l), "He looks at the door, and then he shuts it. \"I've been waiting for somebody to ask,\" he says." if ok else "\"I didn't hear that,\" he says, loudly, for the benefit of the curtain.", back), "Better if he likes you and he's unhappy where he is. He takes his men, and perhaps a city's keys. Once every twelve days", free and n > 0)
 	if l.rank == "ruler" and st.realm != "mine" and st.held == "":
 		var realm: String = st.realm
 		if w.s.serve == realm:
@@ -2116,6 +2122,7 @@ func _kingdoms() -> void:
 		if id != "mine":
 			_note(t, "%s %s." % [World.cap(w.realm_name(id)), Purse.word(w, id)], Kit.ROSE if w.s.realms[id].owed > 0 else Kit.DIM)
 			_act(r, "His purse", PursePages.king.bind(self, id, _kingdoms)).size_flags_vertical = SIZE_SHRINK_CENTER
+			_act(r, "His lords", FactionPages.court.bind(self, id, _kingdoms)).size_flags_vertical = SIZE_SHRINK_CENTER
 		_note(t, "Holds %s.%s%s" % [", ".join(held), " At war with %s." % ", ".join(foes) if not foes.is_empty() else "", " Thinks %s of you." % _rel_text(w.s.realms[id].rel) if id != "mine" else ""], Kit.CREAM)
 	if w.s.own != "":
 		_act(box, "Rule your kingdom", ReignPages.rule.bind(self))

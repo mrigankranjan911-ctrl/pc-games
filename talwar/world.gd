@@ -948,6 +948,7 @@ func _new_day() -> void:
 		_pay_day()
 		Estate.week(self)
 		Purse.week(self)
+		Factions.week(self)
 	_markets()
 	_lords()
 	_clashes()
@@ -1410,6 +1411,7 @@ func take_city(c: String, by: String) -> void:
 	s.cities[c].siege = 0.0
 	s.cities[c].garrison = int(s.cities[c].full * 0.45)
 	Purse.sacked(self, c, was, by)
+	Factions.lost(self, was, by)
 	s.cities[c].wealth = maxf(8.0, s.cities[c].wealth - 14.0)
 	s.cities[c].work = {}
 	tell("%s has fallen to %s." % [data.cities[c].name, realm_name(by)], true)

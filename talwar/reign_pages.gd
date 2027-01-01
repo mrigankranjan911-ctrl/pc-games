@@ -20,6 +20,7 @@ static func rule(c: Campaign) -> void:
 		var left: Array = World.data.realms.keys().filter(func(x): return w.s.realms[x].alive and not x in r.vassals)
 		c._note(box, "Still standing upright: %s." % ", ".join(left.map(func(x): return w.realm_name(x))) if not left.is_empty() else "There's nobody left to kneel.", Kit.GOLD)
 	var h: Control = c._flow(box)
+	c._act(h, "Your lords", FactionPages.court.bind(c, "mine", rule.bind(c)), "Who stands with whom, and what they want")
 	c._act(h, "Laws", laws.bind(c))
 	c._act(h, "Governors", governors.bind(c))
 	c._act(h, "Other kings", kings.bind(c))
@@ -151,6 +152,7 @@ static func court(c: Campaign) -> void:
 static func told(c: Campaign, what: String) -> void:
 	var w := c.w
 	match what:
+		"demand": FactionPages.demand(c)
 		"whisper":
 			if w.s.reign.is_empty() or w.s.reign.plot.is_empty(): return
 			w.s.reign.plot.known = true

@@ -168,7 +168,8 @@ static func _plot(w: World) -> void:
 		pool = w.s.lords.keys().filter(func(id): return w.s.lords[id].held == "" and w.s.lords[id].rel < 0)
 	if pool.is_empty():
 		return
-	r.plot = {who = pool[w.rng.randi() % pool.size()], weeks = 0, guard = 0.0, known = false}
+	pool.sort_custom(func(a, b): return w.s.lords[a].mood < w.s.lords[b].mood)      # the angriest of them
+	r.plot = {who = pool[w.rng.randi() % mini(3, pool.size())], weeks = 0, guard = 0.0, known = false}
 	w.news.append({kind = "reign", what = "whisper"})
 
 
@@ -199,7 +200,7 @@ static func plot_ends(w: World) -> bool:
 ## Will this lord leave his master for you? A number out of a hundred.
 static func turn_odds(w: World, id: String) -> int:
 	var st: Dictionary = w.s.lords[id]
-	return clampi(int(st.rel * 0.9 + (w.s.reign.standing - 50) * 0.6 + w.charm() * 4 + w.best("talk") * 2 - 22 - (15 if World.data.lords[id].rank == "great" else 0)), 0, 95)
+	return clampi(int((50.0 - st.mood) * 0.7 + st.rel * 0.9 + (w.s.reign.standing - 50) * 0.6 + w.charm() * 4 + w.best("talk") * 2 - 22 - (15 if World.data.lords[id].rank == "great" else 0)), 0, 95)
 
 
 static func turn(w: World, id: String) -> bool:

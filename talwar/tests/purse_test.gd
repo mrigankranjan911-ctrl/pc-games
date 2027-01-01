@@ -60,6 +60,10 @@ func years(sd: int) -> void:
 	for id in w.s.lords:
 		if w.s.lords[id].realm != was[id]: moved[id] = true
 	print("lords who left over pay: %d; other changes: %d" % [w.s.get("left_over_pay", 0), moved.size()])
+	var moods := {}
+	for r in w.s.realms:
+		if w.s.realms[r].alive: for id in Factions.lords(w, r): moods[Factions.word(w.s.lords[id].mood)] = moods.get(Factions.word(w.s.lords[id].mood), 0) + 1
+	print("seed %d moods %s; asked: %s" % [sd, moods, w.s.get("asks", {})])
 	print("seed %d: %d kingdoms left after four years, wars %d; behind with the pay %.1f%% of the time" % [sd, alive, w.s.wars.size(), share])
 	check(alive >= 8 and alive <= 17, "most of the kingdoms are still there after four years: %d" % alive)
 	check(share > 0.5 and share < 20.0, "kings run short now and then, not always: %.1f" % share)

@@ -57,6 +57,7 @@ static func catch_up(w: World) -> void:
 			c.merge({wealth = city_base(id), built = [], work = {}, trade = 6.0})
 	w.s.merge({shops = {}, vans = [], leases = {}, debt = 0, ledger = [], till = {}, next_van = 1})
 	Purse.catch_up(w)
+	Factions.catch_up(w)
 
 
 static func city_base(id: String) -> float:

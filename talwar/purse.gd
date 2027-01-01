@@ -204,17 +204,18 @@ static func _unpaid(w: World, r: String, st: Dictionary) -> void:
 		return
 	# One lord a week at most, and the hungry ones first.
 	var hungry: Array = w.s.lords.keys().filter(func(id): return w.s.lords[id].realm == r and w.s.lords[id].held == "" and World.data.lords[id].rank != "ruler")
-	hungry.sort_custom(func(a, b): return hunger(a) > hunger(b))
+	hungry.sort_custom(func(a, b): return hunger(w, a) > hunger(w, b))
 	for id in hungry:
-		if w.rng.randf() < 0.05 * hunger(id):
+		if w.rng.randf() < 0.05 * hunger(w, id):
 			var to := better(w, r)
 			if to != "":
 				leave(w, id, to)
 			return
 
 
-static func hunger(id: String) -> float:
-	return {gold = 2.0, land = 1.7, throne = 1.5, office = 1.4, fame = 1.0, battle = 0.8}.get(World.data.lords[id].wants, 0.5)
+## How near he is to going, from what his king has or hasn't done for him.
+static func hunger(w: World, id: String) -> float:
+	return clampf((58.0 - w.s.lords[id].mood) / 20.0, 0.1, 2.2)
 
 
 ## The nearest king who pays.
@@ -234,12 +235,8 @@ static func better(w: World, r: String) -> String:
 
 static func leave(w: World, id: String, to: String) -> void:
 	var was: String = w.s.lords[id].realm
-	w.s.lords[id].realm = to
+	Factions.move(w, id, to)
 	w.s.left_over_pay = w.s.get("left_over_pay", 0) + 1
-	var p: Dictionary = w.party(w.s.lords[id].party) if w.s.lords[id].party >= 0 else {}
-	if not p.is_empty():
-		p.realm = to
-		p.path = []
 	w.tell("%s has left %s for %s. He says it isn't about the money. It's about the money." % [w.lord_name(id), w.realm_name(was), w.realm_name(to)], true)
 
 
@@ -306,8 +303,9 @@ static func shame(w: World, l: Dictionary) -> void:
 	w.like_realm(l.realm, -50)
 	w.like_lord(w.ruler_of(l.realm), -60)
 	for id in w.s.lords:
-		if w.s.lords[id].realm == l.realm and World.data.lords[id].rank != "ruler" and hunger(id) >= 1.4:
-			w.like_lord(id, 8)
+		if w.s.lords[id].realm == l.realm and World.data.lords[id].rank != "ruler":
+			w.s.lords[id].mood = maxf(0.0, w.s.lords[id].mood - 12.0)
+			if Factions.kind_of(id) == "hungry": w.like_lord(id, 8)
 	w.deed("trade", 3)
 	w.stand("khatris", 8)
 	w.tell("By evening every banker between Kabul and Goa knows that %s can't pay." % w.realm_name(l.realm), true)
