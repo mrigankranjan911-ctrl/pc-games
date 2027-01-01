@@ -187,3 +187,66 @@
 > Escort the barge and take a small toll. | Rice reaches the store. The toll pays for nets, though one trader calls it a pirate's fee. | money 18, food 2, deed trade 1
 > Keep the boats for the fishers. | The catch is good. The barge waits another tide and its owner sends a sharp letter. | food 3, wealth 2
 > Share the watch with the next landing. | Half the boats escort, half fish. Panchu writes the arrangement on the old plank. | deed peace 2, wealth 3
+
+@ puri_v/1 x
+: Maharana Jagu's painters have run short of cotton for their panels. A trader offers cheap cloth, but it has been cut from a store meant for the next temple procession.
+> Ask the storekeeper to verify the cloth's measure. | The trader brought a short bolt. Jagu pays for the length actually delivered and sets the panel aside. | deed justice 2, path a
+> Buy rough cotton from a boat crew. | The cloth is coarse but usable. The boat crew wants payment in rice before they leave. | money -18, goods rice -1, path b
+> Paint on the old panels again. | The color comes through the first layer. Jagu says the work will take longer, but will not be thrown out. | wait 2, deed learning 1, path b
+@ puri_v/2a x
+: The seller's short bolt is held in the storehouse. Jagu has enough cloth for a few panels and must choose whose work goes first.
+> Finish the village's promised panels before taking new orders. | The buyers wait. Jagu's apprentices learn the old designs without rushing them. | deed honour 2, wealth 2
+> Sell small panels at the market. | Many families buy one. The money brings cotton, but not enough for the whole commission. | money 20, wealth 3
+> Send the cloth back and seek another trader. | The seller returns the full measure. A boat with fresh cotton will come after the next tide. | wait 3, deed justice 1
+@ puri_v/2b x
+: The reused panels need sanding. Jagu's apprentices ask for a week's wages; the boat crew wants rice before it unloads.
+> Pay both groups from the next market sale. | They accept a written date. Jagu keeps the ledger and asks you to witness it. | deed honour 1, wait 2
+> Give the boat crew rice and the apprentices coin. | Cotton is unloaded. The painters begin again with a smaller store of food. | goods rice -2, money -12, wealth 3
+> Delay the commission until the panels are ready. | The apprentices keep their wages. One buyer takes his order to a town shop. | wealth -2, deed peace 1
+@ puri_v/3 x
+: The new panels are nearly dry. Jagu can sell the work now, keep it for the promised procession, or train apprentices on a second set.
+> Deliver the promised work and collect the balance. | The buyer checks every panel. Jagu writes the final sum himself and pays the apprentices before supper. | money 32, wealth 4, deed honour 1
+> Keep one panel for the village and sell the rest. | The village gains a workbench sample. The sale pays for cotton and a better sanding stone. | money 22, wealth 5, deed trade 1
+> Have the apprentices make a second set. | They make uneven edges, then learn to correct them. The commission takes another week. | wait 7, wealth 3, deed learning 2
+
+@ dhauli/1 x
+: Sardar Bira says floodwater has cut the paddy path where the old stone marker stands. A tax runner still counts the field as whole and wants rice on the old date.
+> Walk the flooded edge with the runner and farmers. | They show him the broken channel and the missing strip. He agrees to record the damaged acres. | deed justice 2, path a
+> Carry the rice due before the water rises again. | The tax is paid. Two households ask whether their seed stores now count as empty. | goods rice -2, deed honour 1, path b
+> Send the runner away until the bank is dry. | He leaves with the list unsigned. The tax office will send somebody else. | renown -1, wait 3, path b
+@ dhauli/2a x
+: The runner recorded the damaged acres. The surviving fields need a channel cleared, but the village's strongest hands are still repairing roofs.
+> Hire workers from the next settlement. | They clear the channel in two days and ask to be paid in grain, not promises. | goods rice -1, wealth 4
+> Give the field households first claim on the work. | They clear one branch and leave the upper cut for later. The seed water reaches the nearest plots. | wait 2, deed justice 1
+> Ask the tax office for a remission in writing. | The clerk agrees to review the request. Bira says the water will not wait for the seal. | deed honour 1, wait 5
+@ dhauli/2b x
+: Rice went to the tax store. The field families have grain for neither seed nor meals, and the runner has not signed away the flood loss.
+> Lend seed rice and have the debt witnessed. | The households accept the seed. Bira records repayment after harvest, not before it. | goods rice -2, deed justice 2
+> Pay the tax from your own purse and recover it later. | The runner issues a receipt. The families keep their grain, and you keep a claim on the office. | money -35, deed honour 1
+> Ask the collector to take less this season. | He reduces the amount after hearing each household. The delay costs another visit. | wait 2, wealth -2
+@ dhauli/3 x
+: The fields have been replanted. Bira wants a raised grain shed; the farmers want the channel cleared before anyone speaks of storage.
+> Repair the channel first and set a grain reserve. | Water reaches the lower plots. The reserve is small, but every household sees its measure. | money -22, wealth 5, deed justice 2
+> Build a raised shed with a public grain count. | Rice stays dry above the next flood line. The cleared channel must wait for another season. | money -30, wealth 6, food 2
+> Let each family keep its own seed stock. | Nobody must ask a storekeeper for seed. Several small stores are harder to keep dry. | goods rice -1, deed peace 1
+
+@ balasore/1 x
+: Agent Pieter's salt is packed for the coast. Fishermen say an armed boat has been watching the mouth; the Company's clerk says it is only waiting for trade.
+> Ask the fishers to describe the boat and its flags. | They recognize no flag, only a patched square of sail. Pieter delays the cargo until a pilot checks the coast. | wait 1, deed learning 1, path a
+> Send the salt with local pilots and a small escort. | The cargo clears the mouth, though the escort loses a day waiting for the tide. | money -25, goods salt 2, path b
+> Sell the salt inland instead. | The carts leave by the river road. The coast buyers will pay less when the next boat arrives. | money 18, wealth 2, path b
+@ balasore/2a x
+: The pilot found a second boat behind the sandbar. It did not approach the cargo, but the fishers ask for a watch they can trust.
+> Pay the fishing boats to mark the shoals. | The route is posted at the landing. Pieter's clerk complains about the handwriting. | money -18, wealth 4
+> Share the next salt shipment with the fishers. | They agree to keep watch for one tide. The Company ledger calls the share an expense. | goods salt -1, deed peace 2
+> Hold the cargo until two pilots agree. | The salt stays dry. One buyer withdraws his offer; another asks for a smaller load. | wait 3, wealth -2
+@ balasore/2b x
+: The inland carts returned with word of a road toll. The salt sold, but two drivers say a second collector took money under the same seal.
+> Compare both receipts at the ferry. | The seals match, the dates do not. The second collector is told to return the duplicate sum. | deed justice 2, money 12
+> Pay the road toll once more and travel by daylight. | The carts reach town on time. Pieter says he will claim the payment from his factor. | money -15, deed honour 1
+> Send the carts by the coast after all. | The road is slow and the water is calmer now. The load arrives with damp sacks. | goods salt -1, wealth 1
+@ balasore/3 x
+: A new salt cargo is ready. Pieter can invest in a beacon, the fishers can share the landing, or the whole shipment can wait for a safer tide.
+> Fund a shore beacon and pay its keeper. | Boats find the channel in dusk light. The keeper asks who will replace the oil next month. | money -35, wealth 6, deed justice 1
+> Give the fishers a stake in the landing fee. | They mark the shoals and keep the channel clear. Pieter asks for the agreement in duplicate. | money 10, wealth 4, deed peace 2
+> Wait for the next tide and sell inland. | The cargo is safe and the price is ordinary. Nobody has to pretend the coast is calm. | wait 2, money 16, wealth 2
