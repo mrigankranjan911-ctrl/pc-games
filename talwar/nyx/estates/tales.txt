@@ -943,3 +943,66 @@
 > Fund a shared road watch with the neighboring smiths. | Each forge pays a small fee. The watch lists its route and cannot collect tolls. | money -20, wealth 5, deed justice 2
 > Send two smiths with each iron cart. | Loads reach town safely. The forge loses hands whenever an order is due. | morale -1, deed peace 1
 > Use the forest road for small loads only. | The illegal toll men lose business. The longer route keeps cart sizes low. | wealth 2, deed trade 1
+
+@ ganjam/1 x
+: Achari Linga's sugar cart is due at the river landing, but the ferry rope has frayed through. The ferryman wants new hemp; the cart owner says he already paid a crossing fee.
+> Inspect the rope and the ferry ledger. | The fee is recorded, but not as a rope charge. The ferry can take one light load while the rope is replaced. | deed justice 1, path a
+> Buy hemp and split the cost with cart owners. | The rope is sound by evening. The cart owners ask for the new fee to be fixed in writing. | money -20, wealth 4, path b
+> Send the sugar by the upper road. | The load reaches market a day late. The ferryman keeps the old rope until a buyer appears. | wait 1, wealth -2, path b
+@ ganjam/2a x
+: The first light load crossed safely. The new rope will arrive with a hemp seller, who wants a minimum purchase larger than the ferry needs.
+> Share the purchase with nearby boatmen. | The boats have spare rope for next season. Each crew pays a fair portion and signs the ledger. | money -18, wealth 4, deed peace 1
+> Ask the ferry to buy only enough for this crossing. | The seller agrees at a higher price. The ferry can operate again today. | money -14, wealth 3
+> Keep loads small until another seller comes. | The sugar crosses in several trips. The ferry rope lasts and the cart owner loses time. | wait 1, deed honour 1
+@ ganjam/2b x
+: The upper road is muddy. A wheel broke near the sugar field, and the driver asks for an axle before the river market closes.
+> Borrow a cart from the mill and repay with sugar. | The load reaches the river. The mill owner writes down the exact measure owed. | goods sugar -1, deed trade 1
+> Pay a carpenter to repair the axle on site. | The cart moves again. The carpenter charges for travel as well as work. | money -18, wealth 2
+> Unload the sugar and carry it by hand. | The market receives the load in time. The porters ask for coin before they help again. | money -12, deed peace 1
+@ ganjam/3 x
+: The rope and road are both usable. The ferry keepers ask whether to charge by cart or by load, and the mill wants its cart back.
+> Set one visible fee by load and maintain the rope. | Boatmen and cart owners can check the same board. The mill receives its cart and a sack of sugar. | goods sugar -1, wealth 5, deed justice 1
+> Charge each cart the same flat fee. | The ferry earns steadily. Small loads pay more than their owners hoped. | money 20, wealth 4, deed trade 1
+> Keep the upper road for sugar until dry season. | The ferry handles people and small goods. Cart owners avoid the crossing fee for now. | wealth 2, deed peace 1
+
+@ melukote/1 x
+: Iyengar Rama's grain store has been asked for rice by a household that says its field was missed in the water rota. The keeper says the rota was posted all month.
+> Walk the field and compare the rota with the water marks. | The post shows the right turn, but the gate was tied shut that morning. The keeper has the wrong key. | deed justice 2, path a
+> Lend rice from the store and check the rota later. | The household cooks tonight. The keeper records the loan and asks who will refill the store. | goods rice -1, deed peace 1, path b
+> Send the household to the water keeper. | The keeper opens the gate at dusk. The field has lost another day of water. | wait 1, deed honour 1, path b
+@ melukote/2a x
+: The gate key is replaced. Rama asks the households to check the rota after every market day, while the keeper says the list should remain his responsibility.
+> Give each field a witness to check its turn. | The witnesses mark the gate opening on the post. The keeper accepts the record and keeps the key. | deed justice 2
+> Let the keeper keep the list, but read it aloud weekly. | The rota is understood by everyone. One household sends a boy to hear it each week. | deed peace 1
+> Move the grain store beside the water post. | The keeper can lend seed quickly. The store is closer to damp ground and needs raised shelves. | money -12, wealth 3
+@ melukote/2b x
+: The store loan is recorded. The household offers to return rice after harvest, but the crop may be short if the gate fails again.
+> Set repayment after the harvest is weighed. | The keeper agrees to accept a smaller return if the field produces little. | deed honour 1, food 1
+> Refill the store from a village collection now. | Every household contributes a little. Two families ask to repay their share later. | goods rice 1, deed peace 1
+> Let the debt stand and lend no more this season. | The store keeps its seed. The household must buy rice from the market meanwhile. | wealth 2, deed justice -1
+@ melukote/3 x
+: The fields have water and the grain loan has been repaid. Rama wants a safer store; the households want a water schedule they can verify.
+> Raise the store and keep the rota beside its door. | Grain stays dry and the gate turns are visible in the same place. Rama hires a carpenter from the next village. | money -24, wealth 5, deed justice 1
+> Keep the store and appoint rotating field witnesses. | The rota is checked every week. No new building takes coin from the harvest fund. | wealth 3, deed peace 2
+> Use the market to refill the store before building. | Rice is bought at a fair rate. The shelves remain low until the next season. | money -20, goods rice 1, deed trade 1
+
+@ channapatna/1 x
+: Chitra Miya's silk has gone missing from the back room. The shopkeeper says a tiger entered the shed; the guard says the shutter was open before nightfall.
+> Check the shutter, paw marks and cloth count together. | The latch is bent outward and there are no tracks inside. One bolt is short from the day count. | deed learning 2, path a
+> Move the remaining silk to a locked room. | The stock is safe tonight. The shopkeeper asks for a second key so the weavers can work early. | money -10, path b
+> Pay the guard to watch the shed all night. | The guard stays. He sees a jackal outside and no tiger within the wall. | money -12, deed peace 1, path b
+@ channapatna/2a x
+: The inventory is short by one bolt. A weaver says she took it to finish a household order and planned to tell Chitra after the market.
+> Ask her to return the bolt or pay its value. | She brings the unfinished cloth and agrees to settle the short length from her next wage. | deed justice 1
+> Let her finish the household order and record the cloth. | The piece is delivered. Chitra writes the cost in the shop book and keeps her work. | deed peace 2
+> Charge the guard for missing the count. | He denies seeing the bolt. The shop hires another guard and loses the first one. | money -10, morale -1
+@ channapatna/2b x
+: The silk is locked away. Weavers cannot enter before Chitra arrives, and one order has missed the morning light at the dye vats.
+> Give one weaver a key and record each bundle out. | Work starts early. Chitra asks for the book at the end of every day. | deed honour 1, wealth 3
+> Open the room at sunrise with a guard present. | The bundles are counted and the dye order is saved. The guard earns a second shift fee. | money -10, wealth 2
+> Keep the room locked until orders are confirmed. | Nothing goes missing. One buyer takes the next order to another workshop. | wealth -2, deed justice 1
+@ channapatna/3 x
+: The shop count is complete and the missing bolt is accounted for. Chitra asks whether to keep a guard, share a key or use a daily bundle register.
+> Keep a daily register and give a weaver a sealed key. | The shop opens early and every bundle is counted. The guard moves to the market lane. | wealth 4, deed justice 1
+> Pay for a night guard through the silk season. | The stock stays locked. Wages and rent reduce the shop's margin. | money -24, wealth 3
+> Keep both keys with Chitra and open by appointment. | The stock is secure. Small weavers wait longer for silk than they used to. | wealth 2, deed peace 1
