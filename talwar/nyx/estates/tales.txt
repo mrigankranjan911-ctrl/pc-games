@@ -1132,3 +1132,66 @@
 > Pay one local pilot a seasonal wage and train a second. | The town has cover when the first pilot is away. Both keep a written route book. | money -28, wealth 5, deed learning 1
 > Pay by crossing and post the rate at the landing. | Boats know the cost before arrival. Pilots earn nothing during a quiet week. | money 16, wealth 4, deed justice 1
 > Use fishers as guides and share rice for each trip. | The boats move when the tide allows. Fishers can refuse a crossing when their catch is due. | goods rice -1, deed peace 2
+
+@ ribandar/1 x
+: Dona Ana's spice store has a fever in the back room. The physician says the room is too close to the damp quay; the workers say the roof has leaked since last monsoon.
+> Move the workers and inspect the roof before moving stock. | The sick worker gets a clean room. A hole above the spice shelf explains the damp smell. | deed justice 1, path a
+> Pay the physician to visit every worker. | The fever is treated early. The store keeps the same leaking roof for another day. | money -14, path b
+> Close the store and sell no spice until it dries. | Workers rest at home. Buyers leave for a town with dry shelves. | wealth -3, deed peace 1, path b
+@ ribandar/2a x
+: The roof leak is patched and the workers have moved. A carpenter says the whole store needs raised shelves before the next storm.
+> Build shelves from the dry timber in town. | Spice stays above the floor. Dona Ana agrees to store a carpenter's tools until his next job. | money -22, wealth 5
+> Keep only one week's spice in the store. | The shelves are not needed now. The boats must bring more loads and pay extra handling. | wealth 2, deed trade 1
+> Ask workers to raise the shelves with spare crates. | The crates hold through a light shower. The carpenter warns they will not last through heavy rain. | wait 1, wealth 2
+@ ribandar/2b x
+: The physician has seen every worker. The store is closed for the day, and the spice buyer asks whether he can take the stock at a lower price.
+> Let the workers return after the room is cleaned. | They clean the shelves and reopen tomorrow. The buyer keeps his order at the old price. | money 18, deed peace 1
+> Sell half the stock and pay for cleaning. | The buyer accepts the smaller load. The remaining spice can stay sealed while the room airs. | money 24, wealth 2
+> Keep the store closed until the roof is repaired. | The workers return to a dry room. Two buyers take their orders elsewhere. | money -15, deed justice 1
+@ ribandar/3 x
+: The store is open again and the fever has passed. Dona Ana asks whether to invest in shelves or use smaller loads through the wet months.
+> Build raised shelves and set a cleaning rota. | The stock stays dry. Workers choose the cleaning days and the physician keeps the room record. | money -28, wealth 6, deed justice 1
+> Keep small loads and pay the crew by delivery. | No large stock waits in the damp. Boatmen charge more for repeated trips. | money -12, wealth 3
+> Store spice in several households' dry rooms. | The risk is spread. Dona Ana must send a runner to gather each order. | wealth 3, deed peace 1
+
+@ ponda/1 x
+: Bhat Mangesh's rice seed has been mixed with grain for sale. The seed keeper says the labels fell off in the rain; three households want to plant before the next shower.
+> Test a small handful from each sack before dividing. | One sack is not seed rice. Mangesh marks it for the market and reserves the others for planting. | deed learning 2, path a
+> Give each household equal sacks and let them sort it. | Planting begins today. One household may sow grain that will not take root. | goods rice -1, path b
+> Buy seed from the next town. | The sacks are marked and clean. The cart arrives after the first rain has passed. | money -24, wait 2, path b
+@ ponda/2a x
+: The seed is sorted. The rejected sack can be sold, but the store is short on grain for the households who lent labor to the test.
+> Sell the bad seed and repay the labor in grain. | The workers receive their measure before planting. Mangesh keeps the seed sacks apart from sale grain. | money 12, goods rice -1, deed honour 1
+> Keep the bad sack for food grain. | The store has enough for meals. The seed account remains smaller than expected. | food 2, wealth 2
+> Replace the seed from the village fund. | Each household gets a reliable measure. The fund must be refilled after harvest. | money -18, deed justice 1
+@ ponda/2b x
+: The equal sacks have been planted. One household brings back a tray of failed sprouts and asks who will replace its seed.
+> Compare the tray with the seed labels left in the store. | The label from the mixed sack matches. The keeper admits the mistake and replaces the measure. | goods rice -1, deed justice 2
+> Share seedlings from the households that sprouted well. | The failed plot gets a new start. The households with healthy trays lose part of their own rows. | deed peace 2, wealth 2
+> Wait for the next rain and replant from market seed. | The household keeps its labor. It misses the early crop and must buy a small lot. | money -12, wait 3
+@ ponda/3 x
+: The crop is growing. Mangesh proposes sealed seed sacks with labels kept indoors, while the households ask for a count before the next season.
+> Store seed apart from market grain and post the count. | Each household can check its measure. The keeper gets dry labels and a second witness. | money -10, wealth 4, deed justice 2
+> Let each household keep its own seed. | No single storage mistake can spoil the whole lot. Families with little land may have too little to save. | goods rice -1, deed peace 1
+> Buy seed from a merchant each season. | The store keeps no seed inventory. The merchant sets the price before planting. | money -20, wealth 2, deed trade 1
+
+@ karwar/1 x
+: Naik Timma's pepper boat is ready to leave, but the mast rope is frayed. The crew wants to sail before the wind changes; the rope maker says it will not last the channel.
+> Ask the rope maker to test it with a full load. | It snaps under strain. The crew stays ashore and avoids a dangerous crossing. | deed learning 2, path a
+> Buy a new rope from the dock store. | The boat can sail today. The store charges more for a rope that fits the mast. | money -20, wealth 3, path b
+> Send the pepper by a smaller boat. | The load is split and leaves in calmer water. The buyer pays less for the delayed delivery. | goods pepper -1, money 20, path b
+@ karwar/2a x
+: The mast rope failed its test. The rope maker can weave a stronger line tomorrow, but the crew wants pay while the boat sits idle.
+> Pay the crew for the waiting day. | They stay aboard and help replace the line. The rope maker brings a better hemp mix. | money -18, deed honour 1
+> Ask the crew to work on the rope in exchange for a share. | They help twist the line and accept a small share of the sale. | money 20, deed peace 1
+> Keep the boat ashore until the next tide. | The crew rests. The buyer sends a runner asking whether the pepper will arrive at all. | wait 2, wealth -2
+@ karwar/2b x
+: The new rope is fitted. A watchman says a second boat has been seen far offshore, and Timma asks whether the pepper should sail with an escort.
+> Ask two fishers to check the route before departure. | They find a safe channel and no armed boat. They request payment for missing their catch. | money -12, deed learning 1
+> Hire a second boat to sail beside it. | The boats travel together. The second crew charges half a cargo's fee for no cargo. | money -24, wealth 3
+> Wait one tide and watch the horizon. | The distant boat moves away. The pepper misses the buyer's first market hour. | wait 1, deed peace 1
+@ karwar/3 x
+: The pepper has been delivered and the mast rope is sound. Timma asks whether to keep a rope reserve or spend on a second boat for the season.
+> Keep a rope reserve and pay a maker for repairs. | Crews can sail after a break without waiting for a market run. The reserve is stored in a dry shed. | money -22, wealth 5, deed justice 1
+> Hire a second boat only during pepper season. | The village can carry a larger order. The crew must be found anew every year. | money -18, wealth 4, deed trade 1
+> Keep one boat and sail only with checked lines. | Loads remain modest. No crew is sent out on a doubtful rope. | wealth 2, deed honour 1
