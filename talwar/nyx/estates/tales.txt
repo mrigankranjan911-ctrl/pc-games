@@ -565,3 +565,66 @@
 > Build a raised store and pay a keeper. | Salt stays above the tide line. The keeper asks for the key to be held by two people. | money -32, wealth 6, deed justice 1
 > Set aside coin for pilot watches. | Boatmen mark the inlet and take turns at the landing. The store still holds only half a cargo. | money -20, wealth 4, deed peace 1
 > Order smaller loads as needed. | No large cargo sits overnight. The price per sack is higher and the clerk must count more often. | money -12, wealth 3, deed trade 1
+
+@ asirgarh/1 x
+: Killadar Sikandar's iron gate needs a new hinge. The smith says the fort's store has old bars that can be reused; the quartermaster says every bar is already counted.
+> Have both men weigh and mark the bars. | Two bars are spare and one is cracked. The quartermaster releases only the sound pair. | deed justice 2, path a
+> Buy iron from the market forge. | The gate can be repaired today. The market price is high because the fort order is due. | money -30, wealth 3, path b
+> Leave the gate as it is until the fort answers. | The hinge holds under a test. Sikandar sends a runner for an official count. | wait 2, deed honour 1, path b
+@ asirgarh/2a x
+: The two spare bars can make a hinge and a handrail by the steep stair. The smith offers to do both if the fort pays for fuel.
+> Repair the gate first and record the handrail as later work. | The gate opens smoothly. The stair remains dangerous when carts bring grain. | wealth 2, deed justice 1
+> Divide the bars between hinge and handrail. | Both jobs are finished, though the hinge is thinner than the smith likes. | goods iron -1, deed learning 1
+> Ask the quartermaster to supply fuel. | He releases charcoal after Sikandar signs the order. The smith begins at dawn. | money -10, wealth 3
+@ asirgarh/2b x
+: The market iron has been bought. The smith found a second crack in the hinge plate and says a patch will hold only for a little while.
+> Buy one more bar and replace the whole plate. | The gate is secure. Sikandar asks the fort to return the old plate for the account. | money -20, wealth 4
+> Patch the plate and schedule a full repair. | The gate holds for now. A written date is pinned above the latch. | money -8, deed honour 1
+> Use the cracked plate for the handrail instead. | The stair is steadier. The gate still needs another bar before the next siege drill. | goods iron -1, wealth 2
+@ asirgarh/3 x
+: The gate is sound. Sikandar wants the stair made safer before the next grain convoy climbs the hill.
+> Fit a handrail and set aside iron for repairs. | Porters move grain without gripping the wall. The smith keeps the spare stock under a signed list. | money -22, wealth 5, deed justice 1
+> Keep the iron for fort orders only. | The stock is ready for the garrison. Porters still climb the steep stair without a rail. | goods iron 1, wealth 2
+> Ask the porters to help build a timber rail. | They finish before the convoy arrives. The iron remains for the gate and the porters ask for a safer stair next year. | money -8, deed peace 1
+
+@ zainabad/1 x
+: Momin Isa has a debt note against his muslin loom. The lender says the next bundle is pledged; Isa says the advance was meant for thread, not his daughter's wedding cloth.
+> Read the note with the lender and Isa together. | The pledge names the next sale, not every piece on the loom. Isa keeps the wedding cloth aside. | deed justice 2, path a
+> Pay the advance back from the village account. | The lender closes the note. The village account has less for the well rope. | money -28, path b
+> Sell the pledged bundle and settle the debt. | The lender receives his coin. Isa's loom is free, but the wedding cloth is unfinished. | money 22, deed trade 1, path b
+@ zainabad/2a x
+: The note allows Isa to keep one household piece. The lender's clerk wants a mark on the finished bundle before it leaves town.
+> Mark the pledged bundle and leave the rest unmarked. | The clerk accepts the seal. Isa wraps the wedding cloth in plain cotton. | deed honour 1, wealth 2
+> Ask the lender to take payment in thread. | He accepts enough thread for his own loom and reduces the coin balance. | goods muslin -1, deed trade 1
+> Put the note in the village chest until the loom is paid. | Isa can work without a clerk beside him. The lender asks for a witness at every sale. | deed justice 1, wait 1
+@ zainabad/2b x
+: The debt is settled. Isa has no thread for a new run, and the village account cannot cover both the loom and its damaged well rope.
+> Lend thread from the weavers' store. | Isa agrees to repay by finished length. The storekeeper writes the return measure in the book. | goods muslin -1, deed trade 1
+> Repair the well rope first. | Water reaches the dye pots again. Isa waits for thread to come from the next market. | money -12, wealth 3, deed peace 1
+> Ask the lender for a small new advance. | He offers coin at a clear rate. Isa accepts only enough for one short batch. | money 20, wealth 2
+@ zainabad/3 x
+: The new muslin has sold. Isa wants a household piece ready before the next wedding season, while the weavers want thread kept in common reserve.
+> Set aside one length from each batch before sale. | The household cloth is ready on time. Buyers know the reserve is not for sale. | goods muslin -1, deed honour 2
+> Put a small thread reserve under the weavers' control. | The store grows by one bundle. Isa signs the measure and keeps his own ledger too. | money -18, wealth 4, deed justice 1
+> Sell the whole batch and take a larger order. | The loom earns well. Isa's family must buy its cloth at the market like everyone else. | money 32, wealth 5, deed trade 1
+
+@ adilabad/1 x
+: Patil Sonu's cotton cart was stopped at the scrub road. The guards found a torn sack and two sets of prints, one small enough for a child.
+> Follow the smaller prints to the nearest hamlet. | A boy admits he took loose cotton to patch his mother's quilt. Sonu wants the sack returned, not the boy beaten. | deed justice 1, path a
+> Hire a guard for the next two journeys. | The guard knows the scrub road. His fee leaves little profit on the cotton. | money -22, path b
+> Sell the remaining cotton at the roadside. | A buyer pays before asking about the torn sack. Sonu says he will not use that road again. | money 18, goods cotton -1, path b
+@ adilabad/2a x
+: The boy returned the cotton and named the track where the other prints turned away. The hamlet says the track crosses a disputed grazing patch.
+> Ask the herders to mark a shared path. | They point out the old stones and open a lane around the grazing ground. | deed peace 2, wealth 3
+> Pay the hamlet for a safe escort. | Two adults walk beside the next cart. Sonu pays them in grain and speaks to the boy's mother. | goods grain -1, deed justice 1
+> Close the track and use the longer road. | The cart avoids the grazing dispute. It reaches market a day late. | wait 1, wealth -2
+@ adilabad/2b x
+: The hired guard found no attackers. He did see cotton scattered where a cart wheel had broken, and another farmer's load is due tomorrow.
+> Repair both wheels at the village forge. | The smith fixes the carts and keeps one iron pin as payment. Both loads arrive late but intact. | money -14, deed peace 1
+> Have the guard travel with the second cart. | The crop reaches town safely. The guard asks for his fee before the buyer weighs it. | money -20, goods cotton 1
+> Leave the scattered cotton and help the farmer. | The farmer's cart rolls again. Sonu's load loses a sack and reaches market after noon. | goods cotton -1, deed honour 1
+@ adilabad/3 x
+: The scrub road is open again. Sonu wants a repair fund, and the herders ask for a marker so carts stop crossing their grazing ground.
+> Mark the shared lane and keep a wheel pin at the forge. | Drivers know where to pass and where to mend. The smith keeps the pin in a box with two keys. | money -16, wealth 5, deed justice 1
+> Hire guards only on market days. | The route costs less to protect. Farmers with early loads must still risk the road. | money -12, wealth 3
+> Use the longer road until the next harvest. | No new cart is stopped. The extra distance cuts into every cotton seller's margin. | wealth -3, deed peace 1
