@@ -628,3 +628,66 @@
 > Mark the shared lane and keep a wheel pin at the forge. | Drivers know where to pass and where to mend. The smith keeps the pin in a box with two keys. | money -16, wealth 5, deed justice 1
 > Hire guards only on market days. | The route costs less to protect. Farmers with early loads must still risk the road. | money -12, wealth 3
 > Use the longer road until the next harvest. | No new cart is stopped. The extra distance cuts into every cotton seller's margin. | wealth -3, deed peace 1
+
+@ ellora/1 x
+: Patil Bhonsle's cotton press is beside a spring that feeds the lower hamlet. The press owner wants longer hours; the potters say the water runs cloudy after dusk.
+> Take samples above and below the press. | The water is clear upstream and cloudy below the drain. The owner agrees to settle the runoff before evening work. | deed learning 2, path a
+> Pay for a settling pit beside the press. | The pit catches most of the fibers. The press can run later, but its owner must pay to empty it. | money -24, wealth 4, path b
+> Stop the press at dusk until the water is clear. | The potters get clean water. The cotton order will miss its delivery date. | wealth -3, deed justice 1, path b
+@ ellora/2a x
+: The owner has closed the drain. A mason says a shallow channel could return clean water to the lower hamlet, if nobody blocks its path.
+> Mark the channel with both hamlets present. | They agree where the water will run. The mason starts after each household moves its pots. | deed peace 2, wait 1
+> Pay for a stone-lined channel. | The water reaches the lower plots cleanly. The cost is higher than the press owner's share. | money -30, wealth 5
+> Let the owner redirect water through his yard. | The spring remains clear, but the lower hamlet must carry water farther. | wealth 2, deed justice -1
+@ ellora/2b x
+: The settling pit is full of cotton lint. The press owner wants someone else to clear it before the next load arrives.
+> Have the press workers empty it and weigh the lint. | They recover fiber for stuffing and keep the pit working. The owner agrees to provide baskets. | wealth 4, deed trade 1
+> Hire a crew and charge the press by load. | The pit is cleared in a morning. The owner says the rate is as heavy as the lint. | money -18, wealth 3, deed justice 1
+> Leave it full and shorten the press hours. | The water stays clearer. The owner loses one day's production and complains to the village headman. | wealth -2, deed peace 1
+@ ellora/3 x
+: The spring is running clear again. The hamlet asks for a water schedule; the press workers ask that the cotton contracts still be honored.
+> Post a shared water schedule and a cleaning fee. | The press runs by day and the hamlet fills pots before dusk. The fee pays for pit work. | wealth 5, deed justice 2
+> Take the press order and fund a new well pipe. | Cotton brings coin and the new pipe reaches the lower homes. | money 30, wealth 6, deed trade 1
+> Keep the press small and reserve water for households. | Potters and families have enough. The buyer takes the larger order elsewhere. | wealth 2, deed peace 1
+
+@ paithan/1 x
+: Eknath Koshti's silk bundle was soaked when a side channel flooded. The dyer says the river rose early; the boatman says the bundle was loaded too close to the edge.
+> Open the bundle with both men present. | The outer silk is spoiled and the inner lengths are dry. They agree to share the loss by measure. | deed justice 2, path a
+> Pay to move the rest of the silk into a dry store. | The remaining bundles are safe. The storekeeper asks for rent before the next boat arrives. | money -18, path b
+> Sell the wet silk at a discount immediately. | A buyer takes it for lining cloth. The dyer loses the fine order but has coin for another batch. | money 24, wealth 2, path b
+@ paithan/2a x
+: The dry lengths are set aside. Eknath needs a new dye order, but the dyer asks for a deposit before he will risk another flood season.
+> Pay the deposit in two parts as the cloth is dyed. | The dyer accepts. Eknath checks the first vat before releasing the second payment. | money -20, deed justice 1
+> Ask the dyer to make a smaller test batch. | The color is sound and the risk modest. Buyers will wait for the larger order. | goods silk -1, deed learning 2
+> Borrow against the next sale. | The deposit is paid today. The lender wants the first finished bundle as security. | money 25, wealth 2
+@ paithan/2b x
+: The dry store has kept the silk safe. The landlord wants a full month of rent for a bundle that stayed only four days.
+> Pay four days' rent and take a receipt. | The landlord grumbles but signs. Eknath leaves with dry cloth and a copy of the rate. | money -8, deed justice 1
+> Ask the other merchants what they pay. | Their rates are lower for short storage. The landlord agrees to match them next time. | deed learning 1, wealth 2
+> Move the next shipment to a boat shed. | The boatman charges less, though the floor must be raised before rain. | money -10, wealth 3
+@ paithan/3 x
+: The next silk run is ready. Eknath can rent a permanent store, pay for smaller shipments or split each load between several boats.
+> Build a raised shared store by the landing. | Three weavers contribute and get keys. The landlord loses his easy rent. | money -35, wealth 6, deed justice 1
+> Keep shipments small and pay storage by the day. | Each bundle is safer to move. The dye order takes longer to assemble. | money -12, wealth 3
+> Split the loads among boats and name one checker. | No single accident can ruin the whole order. The checker gets a wage and a stool. | money -15, deed trade 1, wealth 4
+
+@ jalna/1 x
+: Marwari Raja's grain ledger shows a tax payment at the eastern gate. The collector at the western gate says the receipt belongs to another village.
+> Compare the seal with the district copy. | The gate seal is genuine and the village name is written in a different hand. The collector postpones the second demand. | deed justice 2, path a
+> Pay the second gate now and contest it later. | The carts cross today. The storekeeper records two payments for one load. | money -24, path b
+> Keep the grain in the village until the claim is settled. | The collector cannot take the load at the gate. The buyer's cart waits outside town. | wait 2, wealth -2, path b
+@ jalna/2a x
+: The district copy confirms the first payment. A messenger has brought an order to replace the gate clerk, but the grain cart is still held.
+> Ask the new clerk to release the cart by the receipt. | He checks the old seal and opens the gate. The driver asks for the waiting fee. | money -8, deed justice 1
+> Let the village sell grain inside the gate. | Buyers come to the cart. The price is lower, but the second toll is avoided. | money 18, deed trade 1
+> Claim a day's loss from the old collector. | The district office accepts the petition. It will be heard after the next revenue visit. | wait 7, deed honour 1
+@ jalna/2b x
+: The grain remains in the village. Buyers have started offering less each day, and the collector has sent a written demand for the old amount.
+> Send the receipt to the district with a copy of the demand. | The office confirms the first payment and orders a review. The buyer waits one more day. | wait 1, deed justice 2
+> Sell to the buyer at today's lower price. | The grain moves before it spoils. The shortfall comes out of the seed account. | money 15, goods grain -1, wealth -2
+> Ask the collector to meet the village headman in public. | He agrees to hear the claim. He does not promise to release the cart before the meeting. | deed peace 1, wait 2
+@ jalna/3 x
+: The gate dispute is on record. Raja proposes a public receipt book, and the grain sellers ask whether a second toll can ever be lawful.
+> Keep a receipt book at both gates and post the rate. | Each payment can be checked against the same page. The clerk asks for ink and a locked box. | money -12, wealth 5, deed justice 2
+> Use one gate for village grain on market days. | Drivers know which clerk to find. The other gate still charges passing caravans. | wealth 3, deed peace 1
+> Sell from village stores to avoid the gate. | Buyers come to Jalna instead. The village pays less toll and the town market loses a share. | money 20, wealth 2, deed trade 1
