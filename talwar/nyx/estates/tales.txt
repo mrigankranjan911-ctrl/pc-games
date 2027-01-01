@@ -1195,3 +1195,66 @@
 > Keep a rope reserve and pay a maker for repairs. | Crews can sail after a break without waiting for a market run. The reserve is stored in a dry shed. | money -22, wealth 5, deed justice 1
 > Hire a second boat only during pepper season. | The village can carry a larger order. The crew must be found anew every year. | money -18, wealth 4, deed trade 1
 > Keep one boat and sail only with checked lines. | Loads remain modest. No crew is sent out on a doubtful rope. | wealth 2, deed honour 1
+
+@ mylapore/1 x
+: Mudali Kannan's cotton bales are stacked outside the weaving lane. A landlord says the lane belongs to his house; the weavers say it has always been the route to the market.
+> Ask the oldest weavers to show the lane's use. | They name the carts and stalls that have passed there for years. The landlord asks to see the account. | deed justice 2, path a
+> Pay the landlord for one market week's access. | The bales move today. Kannan must bargain again before the next load. | money -14, path b
+> Carry cotton through the back lane by hand. | The weaving rooms receive their bales. Several workers lose half a day's work. | wait 1, wealth -2, path b
+@ mylapore/2a x
+: The lane record lists every market day. The landlord offers a written lease, but wants the weavers to pay rent individually.
+> Negotiate one shared rent with a fixed term. | The weavers sign together. The landlord gets a known payment and cannot close the lane mid-season. | money -20, deed justice 1
+> Ask the market clerk to record the old route. | The clerk enters it as a public passage. The landlord keeps his house and loses the gate. | deed honour 1, wealth 3
+> Use the lane without paying and keep the record ready. | The carts pass. The landlord sends a complaint to the court clerk. | deed peace 1, wait 2
+@ mylapore/2b x
+: The cotton reached the looms by hand. The back lane is too narrow for a cart, and a builder offers to widen it through a row of stalls.
+> Ask stallholders where a cart can turn. | They point to an unused corner. The builder can widen the path without taking the working stalls. | deed justice 1, wealth 3
+> Pay the stallholders to move for a week. | The work finishes quickly. Two sellers lose their best market days. | money -24, wealth 4
+> Keep the hand route for small loads. | The weaving lane stays untouched. Large bales must be divided before delivery. | wealth 2, deed peace 1
+@ mylapore/3 x
+: The lane is open again. Kannan asks whether a public route should be marked or whether the weavers should keep paying rent to move their carts.
+> Mark the lane and repair the unused corner. | Carts turn without disturbing the stalls. The market clerk keeps the route in his ledger. | money -18, wealth 5, deed justice 1
+> Keep the shared lease and review it each season. | The weavers know the cost in advance. The landlord receives steady rent. | money -15, wealth 3, deed trade 1
+> Divide large deliveries into hand loads. | The lane is quiet and no fee is due. Cotton comes in slowly during busy weeks. | wait 1, deed peace 1
+
+@ pulicat/1 x
+: Opperhoofd Speelman says a dye shipment is held at the warehouse because the local clerk and company clerk disagree on which seal comes first.
+> Have both clerks inspect the seals side by side. | The local mark is clear; the company mark is smudged. They agree to copy both into the release book. | deed justice 2, path a
+> Pay the warehouse fee while they settle the order. | The shipment is released today. The fee may be claimed back if the clerks agree later. | money -18, path b
+> Move the dye to a local store and wait. | The goods are safe. The buyer's cart leaves without them. | wait 2, wealth -2, path b
+@ pulicat/2a x
+: The release book now shows both marks. One clerk asks for a fee to copy the entry; the other says copying is part of his work.
+> Pay the agreed copying charge and keep two copies. | Each office has a record. The warehouse stops asking for the fee on the same shipment. | money -6, deed honour 1
+> Ask the market council to set a copying rate. | The rate is posted. The clerks follow it, though neither says it was his idea. | deed justice 2, wealth 2
+> Let the buyer take the goods with one signed receipt. | The sale goes through. The second office will want its own copy next time. | money 25, deed trade 1
+@ pulicat/2b x
+: The dye is stored locally. The storekeeper wants payment for another week, and the buyer has asked whether the shipment can still arrive before his cloth is finished.
+> Hire a cart and deliver the dye today. | The buyer gets the load before sunset. The cart hire costs nearly the warehouse fee. | money -16, deed trade 1
+> Ask the buyer to pay the storage fee directly. | The buyer agrees and sends his clerk. The storekeeper keeps a copy of the payment. | deed justice 1, wealth 2
+> Keep the dye until the next order is ready. | Storage is paid for another week. The buyer saves the dye fee but delays his cloth. | money -10, wait 7
+@ pulicat/3 x
+: The dye reached the buyer. Speelman proposes a shared release book so future shipments do not sit between two offices.
+> Keep one book with both clerks and duplicate every release. | Each office signs each page. The warehouse can release goods without another day's debate. | money -12, wealth 5, deed justice 2
+> Pay the warehouse fee in advance for the season. | Shipments move quickly. The company pays a larger sum before knowing how much dye will arrive. | money -30, wealth 4, deed trade 1
+> Store goods locally until a buyer is ready. | No warehouse dispute blocks a sale. The local store charges by the week. | money -8, wealth 3
+
+@ kanchi/1 x
+: Saliyar Muthu's silk order is due before a feast day. The dyer has delayed the blue vat because the well water is cloudy after a mason's work nearby.
+> Have the mason and dyer trace the water line. | A fresh cut has let soil into the well channel. The mason agrees to line it before dyeing begins. | deed learning 2, path a
+> Buy clean water for the blue vat. | The dyeing starts on time. The water seller asks for coin before each pot. | money -14, path b
+> Change the order to undyed silk. | The buyer accepts a plain cloth at a lower rate. The dyer keeps his vat closed. | money 20, wealth 2, path b
+@ kanchi/2a x
+: The mason has found the leak. He can line the channel today, but the silk must wait until the water clears after the work.
+> Pay for the lining and test a pot before dyeing. | The first pot runs clear. Muthu gives the dyer a smaller batch to test the color. | money -20, deed justice 1
+> Ask the mason to finish one section at a time. | The well stays in use. The repair takes longer, and the dyer waits between pots. | wait 2, wealth 3
+> Move the vat to a clean source for this order. | The blue holds. Moving the vat costs labor and delays the next cloth. | money -12, wealth 2
+@ kanchi/2b x
+: The plain silk has sold at a lower rate. Muthu's workers have time before their next order and ask to clean the well channel themselves.
+> Give them tools and pay for the workday. | The channel is cleared. The workers get wages and a clean well before the next dye run. | money -16, deed honour 1
+> Ask the mason to inspect their work before reopening the vat. | He finds one loose stone and fixes it. The next dye batch can begin tomorrow. | money -10, deed learning 1
+> Take another plain order and leave the well for later. | The loom stays busy. The blue vat will remain closed through one more market. | wealth 2, deed trade 1
+@ kanchi/3 x
+: The well is clear, and the dyer has tested the blue. Muthu wants to choose between a reliable water channel and a larger order with a tight date.
+> Keep the channel maintained and accept the order at a safe pace. | The dye stays consistent. The buyer agrees to a later delivery after seeing the first length. | money -12, wealth 5, deed justice 1
+> Take the full order and hire extra hands. | The workshop earns well. The extra workers need clean water and a place to sleep. | money 30, wealth 5, deed trade 1
+> Limit the blue vat to small batches. | No one rushes the water or cloth. The buyer orders less than he first offered. | wealth 3, deed peace 1
