@@ -124,3 +124,66 @@
 > Build the drain and keep the lane open. | It costs more than the merchants hoped. Their next cart arrives without a crowd behind it. | money -28, wealth 6, deed justice 1
 > Put up the market bay first. | Silk can wait under shade. Rainwater still crosses the street at ankle height. | money -35, wealth 7, deed trade 1
 > Collect small dues for both projects. | The account grows slowly. Seth Hira puts the ledger where the shopkeepers can inspect it. | money 10, wealth 4, deed honour 1
+
+@ panam/1 x
+: Fazil Karigar's muslin thread breaks when the room dries after sunrise. A buyer wants a larger order, though the women spinning it say the price leaves no time to rest.
+> Ask the buyer to pay by finished length, not guessed bundles. | He dislikes the delay but accepts a sample cloth as measure. Fazil writes the standard on the loom beam. | deed justice 2, path a
+> Buy damp cloth covers for the spinning room. | The thread holds longer. The covers cost more than Fazil expected and need daily washing. | money -20, wealth 4, path b
+> Take the large order at the old rate. | The buyer leaves satisfied. The spinners stay late, and two refuse the next bundle. | money 30, morale -2, path b
+@ panam/2a x
+: The sample cloth is accepted. The buyer now wants the same length in half the time, and says the river route will be closed by rain.
+> Set a weekly limit on the orders. | Fazil turns away some coin. The spinners finish each piece without racing the dawn. | wealth 2, deed honour 2
+> Hire two more women at the same rate. | Work is shared, but the old rate still buys too little rice. Fazil asks you to speak again. | money -10, morale 1
+> Send the finished cloth by boat now. | The first bundles leave before the water rises. The boatman charges for a second ferry. | money -15, goods muslin 1, deed trade 1
+@ panam/2b x
+: Damp covers helped the thread but slowed the room. One apprentice has started spinning at night, and her mother says the lamp oil costs more than the wage.
+> Pay for oil and fix a night rate. | The apprentice returns to daytime work. The ledger records the extra coin for every night shift. | money -12, deed justice 2
+> Move all spinning into the covered room. | The air stays moist. The room is crowded, and the youngest spinners lose elbow space. | wealth 3, morale -1
+> Stop the night work and shrink the order. | The buyer complains. Fazil says the cloth is worth more when the hands making it can sleep. | wealth -2, deed honour 1
+@ panam/3 x
+: The monsoon has passed. Fazil wants a reserve of fine thread, and the women ask that the new price be written where the buyer can see it.
+> Set up a shared thread reserve with posted rates. | Each spinner contributes a small amount and can take thread back. Fazil nails the rate sheet by the door. | money -18, wealth 5, deed justice 2
+> Sell the reserve to the buyer for ready coin. | The payment clears old debts. The looms will need another week before they can work at full speed. | money 40, wealth 3, deed trade 1
+> Give the reserve to apprentices learning the craft. | They waste some thread, then make a length good enough for the market. Fazil keeps the crooked first try. | goods muslin -1, deed learning 2
+
+@ bikrampur/1 x
+: Pandit Haridev's rice store is built low by the old river mark. Children found water beneath the floorboards; the ferryman says the bank has shifted again.
+> Move the sacks uphill before testing the bank. | Rice is safe by evening. Haridev's household loses a room to temporary storage. | wait 1, goods rice 1, path a
+> Pay the boatmen to carry the store across the channel. | The boatmen refuse to move the whole harvest, but take the seed rice first. | money -22, food 1, path b
+> Open the store and sell what is dry. | The buyers arrive fast. Families without coin stand outside while the water rises. | money 25, deed trade 1, path b
+@ bikrampur/2a x
+: The dry sacks are safe uphill. A survey line shows the river may cut through the low lane before the next planting.
+> Ask farmers to mark the water's old path. | Their marks show two earlier bends. The surveyor redraws the bank and charges for another day. | money -8, deed learning 2
+> Raise the store floor on stone posts. | It costs a cartload of brick. Haridev says the new floor is high enough for a boat to pass under. | money -25, wealth 5
+> Move the store permanently to higher ground. | The sacks are safe. The walk from the fields is longer for every household. | wealth 2, deed peace 1
+@ bikrampur/2b x
+: Seed rice crossed the channel. The boatmen now ask to be paid for the return journey, and the households want their share before planting.
+> Pay for the return trip and divide the seed by acreage. | The boats come back empty. The seed list is checked by two farmers who distrust each other equally. | money -16, food 2, deed justice 1
+> Take the boat fee from the first harvest. | The boatmen accept the promise. Haridev says next year's account will be awkward. | wealth 3, deed trade 1
+> Let each household fetch seed for itself. | The strong households manage. Several small plots wait another day. | wait 1, morale -2
+@ bikrampur/3 x
+: Water has left the low lane. The store can be rebuilt on raised posts, or the village can keep seed in smaller household bins.
+> Raise one common store with a public key list. | Haridev keeps one key and the farmers choose another keeper. The first entry is the cost of the roof. | money -35, wealth 6, deed justice 1
+> Help households build dry bins. | More families keep their own seed. Brick and labor are spread thin across the settlement. | money -20, wealth 4, deed peace 1
+> Keep the low store and mend it each year. | The repair is cheap this season. Everyone checks the river after every night of rain. | money -10, wealth -2
+
+@ sripur/1 x
+: Majhi Panchu spotted an Arakan boat above the bend. It is carrying people who say they fled a storm; the fishers recognize one of the sails.
+> Ask the passengers separately what happened. | Their stories differ on the storm, not on the missing boatman. Panchu keeps the landing closed. | deed learning 1, path a
+> Bring the village boats to the landing. | The strangers show empty hands. One boy spots a net knife hidden under a rice mat. | wait 1, deed battle 1, path b
+> Send the warning to the next ferry first. | The next landing is barred before the boat arrives. Panchu says someone there will have questions. | renown 2, path b
+@ sripur/2a x
+: The landing is closed. A woman asks for safe passage to a relative upriver; the fishers say her brother was taken last flood season.
+> Take her message by the back channel. | A ferryman recognizes the family and carries her note. He asks you to pay for his broken pole. | money -10, deed peace 2
+> Let Panchu decide who may cross. | He permits the woman and two children, then records the names on a plank. | deed justice 1, morale 1
+> Keep all boats tied until the patrol comes. | Nobody is taken tonight. The market loses a day of fish and salt. | wealth -2, wait 1
+@ sripur/2b x
+: The warning reached upriver. Fishers from two landings arrive with different versions of the same sail and no agreement on who will guard the channel.
+> Make a watch rota with each landing represented. | The first watch is late because everyone debates the order. It is still a watch. | deed peace 2, wait 1
+> Hire a boat crew for the channel mouth. | They know the shoals and charge by the tide. The villages can sleep for a few nights. | money -28, wealth 3
+> Ask the neighboring chief for riders. | Riders come, but none knows where a boat can pass. Panchu takes them to the reed bank. | deed learning 1, morale -1
+@ sripur/3 x
+: The channel is quiet. A rice barge is due with the spring tide, and the village must decide whether to guard it or keep the boats for fishing.
+> Escort the barge and take a small toll. | Rice reaches the store. The toll pays for nets, though one trader calls it a pirate's fee. | money 18, food 2, deed trade 1
+> Keep the boats for the fishers. | The catch is good. The barge waits another tide and its owner sends a sharp letter. | food 3, wealth 2
+> Share the watch with the next landing. | Half the boats escort, half fish. Panchu writes the arrangement on the old plank. | deed peace 2, wealth 3
