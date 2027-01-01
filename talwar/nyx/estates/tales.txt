@@ -439,3 +439,66 @@
 > Record the grazing payment and rotate a shared watch. | Both settlements sign the list. The watch begins with a borrowed lantern and a very loud bell. | goods grain -1, deed justice 2, wealth 3
 > Keep the herd inside its new pen. | The calves are protected. Hema buys extra fodder and the grazing land grows wild. | money -20, wealth 2
 > Send a small group to watch the ravine. | The tiger stays away from the pens. The watch misses one market morning. | wait 1, deed peace 1
+
+@ sarkhej/1 x
+: Shaikh Ganj's indigo vats have been charged tax on the full dye crop. The growers say half their plants failed, and the clerk has counted the dried leaves twice.
+> Compare the field tally with the dye-house bundles. | The figures differ by a cart. Shaikh Ganj asks the clerk to correct the roll before collecting. | deed justice 2, path a
+> Pay the tax on the bundles already dyed. | The clerk accepts a smaller sum. Growers still owe rent on plants that never flowered. | money -24, wealth 2, path b
+> Close the vats and send the clerk to the fields. | He sees the bare rows. The dye order is delayed and the tax book stays open. | wait 2, deed honour 1, path b
+@ sarkhej/2a x
+: The clerk has marked the failed fields. A buyer wants the indigo before the next rain, while the dyers ask for a better roof over the vats.
+> Sell only the finished dye and repair the roof after. | The buyer takes the blue cakes at a fair rate. The vats stay exposed for one more season. | money 32, wealth 3, deed trade 1
+> Borrow for the roof against the sale. | The roof is built before the rains. The lender takes a share of the first market lot. | money -20, wealth 5
+> Keep the dye for local cloth orders. | The village sells smaller amounts to nearby weavers. The buyer goes to another town. | wealth 2, deed peace 1
+@ sarkhej/2b x
+: The tax remains disputed. The clerk has returned with a witness who says the failed fields were planted after the first inspection.
+> Ask the growers to show the planting dates. | Their seed receipts and neighbors' marks agree. The witness withdraws the claim. | deed justice 2, wait 1
+> Pay the disputed amount and appeal later. | The vats reopen today. The clerk gives a receipt without promising a refund. | money -18, deed honour 1
+> Have the clerk inspect the fields again. | He agrees to walk the rows. The next dye lot will miss the caravan. | wait 2, wealth -2
+@ sarkhej/3 x
+: Indigo is ready again. Shaikh Ganj wants a roofed vat house; the growers ask to know how much the buyer and collector each take.
+> Post the whole account beside the vat house. | Growers see the tax, sale price and repair share. One buyer asks for a private copy. | wealth 5, deed justice 2
+> Build the roof and take the large order. | The vats are protected. Workers receive wages in advance and the buyer sets the delivery date. | money 28, wealth 6, deed trade 1
+> Sell several small lots and avoid a new loan. | The village makes less at once. No lender can claim the vats if the crop fails. | money 18, wealth 3
+
+@ cambay/1 x
+: Bohra Musa's gem stall has flooded up to the lowest shelf. A porter says a wrapped box went missing while the shopkeepers were lifting their stock.
+> Count the boxes with the porters who stayed. | The missing wrap is found under a plank, wet but unopened. The porter asks to be paid for the search. | money -8, deed justice 1, path a
+> Move all gems to the upper arcade. | The stones are safe. Musa's stall loses its place to a seller with lighter goods. | wealth 2, path b
+> Close the stall and drain the lane first. | The water drops by night. The missing box is still missing, and buyers leave town. | wait 1, wealth -3, path b
+@ cambay/2a x
+: The box is safe, but two gems have loose settings. Musa wants the goldsmith to work while the market is still open.
+> Pay the goldsmith to reset both stones in public. | The settings hold. Buyers watch the work and ask the goldsmith for his name. | money -14, deed honour 1
+> Send the gems to a larger workshop. | The stones travel safely in a sealed pouch. Musa must wait a week to show them. | wait 7, deed learning 1
+> Sell them with the loose settings disclosed. | A buyer offers a lower price and takes both. Musa records the flaw on the receipt. | money 28, deed trade 1
+@ cambay/2b x
+: The upper arcade is dry, but the stall fee is higher. A spice seller offers Musa his old place if the gem boxes can be moved before the next shower.
+> Hire porters and keep the stones wrapped separately. | Every box arrives. The porters charge for carrying the empty wraps back too. | money -10, deed justice 1
+> Ask the spice seller to share a covered shelf. | He agrees for a small fee and asks Musa to keep the spices off the stones. | money -6, wealth 2
+> Leave the gems at the arcade and sell from samples. | Customers choose by the stones in Musa's hand. The heavy boxes stay safe but sales slow. | wealth 3, deed peace 1
+@ cambay/3 x
+: The lane is dry. Musa can repair his stall, remain upstairs or share space with the spice seller through the rainy months.
+> Repair the old stall and add a raised shelf. | The work protects the lower boxes. Musa pays the porters who helped him move. | money -24, wealth 5, deed honour 1
+> Rent a permanent place in the upper arcade. | The gems stay dry. Musa's old customers must climb two flights to bargain. | money -30, wealth 4
+> Share the spice seller's covered shelf. | Their customers trade between stalls. Musa's ledger has a new line for the shared rent. | money -10, wealth 3, deed peace 1
+
+@ patan_v/1 x
+: Salvi Chhota's silk loom has made a cloth with one narrow stripe. The buyer calls it a defect; the weaver says the thread was supplied in two shades.
+> Unpick one length and compare the thread cones. | Two cones are different colors. The buyer accepts the rest and pays for the defective length only. | deed learning 2, path a
+> Offer a lower price for the whole bolt. | The buyer agrees. Chhota has coin for thread, but less than the loom workers expected. | money 24, wealth 2, path b
+> Refuse the return and keep the cloth. | Chhota says the stripe is a pattern now. The buyer walks to another shop. | wealth -2, deed honour 1, path b
+@ patan_v/2a x
+: The thread supplier has sent a new cone and admitted that the shades were mixed. Chhota asks whether the old cloth should be sold or unpicked.
+> Sell the striped cloth as a separate design. | A local buyer likes the stripe and orders two more bolts. Chhota names the design after the street. | money 28, wealth 4
+> Unpick it for thread and let the workers keep their pay. | The thread can be used again. The loom workers have another day's work and no finished piece to show. | deed honour 2, wait 1
+> Send the supplier the buyer's note. | He offers a discount on the next cones. Chhota keeps the note pinned beside the loom. | deed justice 1, wealth 2
+@ patan_v/2b x
+: The lower price covered the thread but not the workers' full wage. Chhota asks the buyer to take one more bolt at the same rate.
+> Ask the buyer to inspect the cloth before setting a price. | He notices the stripe and offers a little more. Chhota accepts after the workers confirm the cost. | deed justice 1, money 8
+> Take a smaller deposit and pay the workers today. | The buyer agrees to collect the cloth next week. The loom stays busy on a short order. | money 10, morale 2
+> Sell the bolt to the next merchant. | The offer is lower but immediate. The workers are paid and Chhota loses the customer. | money 18, deed trade 1
+@ patan_v/3 x
+: New thread is ready. Chhota proposes a sample book so buyers can choose shades before the looms begin their work.
+> Make the sample book and charge for custom dyeing. | Buyers choose in advance. The dyer asks for a deposit before opening the vat. | money -12, wealth 5, deed trade 1
+> Keep the looms on the two safest shades. | Orders are plain but reliable. Chhota can pay the workers without borrowing. | wealth 3, deed peace 1
+> Let the workers choose one new pattern each. | The first pattern sells well; the second is still on the loom. Chhota allows both to finish. | goods silk 1, deed learning 2
