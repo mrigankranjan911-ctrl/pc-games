@@ -250,3 +250,66 @@
 > Fund a shore beacon and pay its keeper. | Boats find the channel in dusk light. The keeper asks who will replace the oil next month. | money -35, wealth 6, deed justice 1
 > Give the fishers a stake in the landing fee. | They mark the shoals and keep the channel clear. Pieter asks for the agreement in duplicate. | money 10, wealth 4, deed peace 2
 > Wait for the next tide and sell inland. | The cargo is safe and the price is ordinary. Nobody has to pretend the coast is calm. | wait 2, money 16, wealth 2
+
+@ eklingji/1 x
+: Gosain Ram's grain store has a new lock. Farmers say the old keeper's key still fits, and the collector says a sealed store is liable for the full tax.
+> Count the grain with the keeper and collector present. | The store holds less than the tax roll claims. Gosain Ram asks that the count be written twice. | deed justice 2, path a
+> Pay for a second lock and keep the key yourself. | No sack leaves without your leave. The keeper does not like asking you for seed. | money -14, path b
+> Open the store for the households before the collector arrives. | Families take seed by measure. The collector records a shortfall and asks for the names. | goods grain -2, deed peace 1, path b
+@ eklingji/2a x
+: The joint count is on paper. The collector has returned with a different roll, showing two fields that the farmers say were never planted.
+> Walk the two fields with the farmers. | One boundary stone has been dragged. The collector sees its old mark and stops arguing about the acreage. | deed justice 2, wait 1
+> Send a copy of the count to court. | The clerk takes the copy and gives no date for a hearing. The farmers keep the original. | money -8, deed honour 1
+> Let the collector take the listed share now. | The dispute can wait. The village loses seed at the start of planting. | goods grain -1, wealth -2
+@ eklingji/2b x
+: Seed has gone out before tax was settled. The keeper's key is in your tent, and a family wants enough grain to sow the plot their son returned to.
+> Return the key and let the village allot seed. | Gosain Ram takes the key with both hands. The households make their own list and show it to you. | goods grain -2, deed justice 1
+> Lend grain against the coming harvest. | The family accepts the measure and signs with a mark. The keeper witnesses the amount. | goods grain -1, deed trade 1
+> Keep the store locked until the tax is paid. | The collector approves. The returned son leaves to hire out his labor. | wealth -3, deed cruelty 1
+@ eklingji/3 x
+: The harvest is weighed. Gosain Ram asks for a common seed reserve; the collector wants a tax date that can be met in a dry or wet year.
+> Set a reserve before the tax measure is taken. | Seed stays in the store and the tax is paid from the rest. The collector requests a copy for his office. | goods grain -1, deed justice 2, wealth 3
+> Agree to a fixed date and a witnessed count. | The date is entered beside each field. The collector finally signs the copy without a new figure. | deed honour 2, wealth 2
+> Sell the grain and settle the tax in coin. | The lender offers a low price for a large lot. The collector accepts the coins and leaves. | money 30, goods grain -2, deed trade 1
+
+@ gogunda/1 x
+: Gameti Punja's iron workers say the tax clerk counts charcoal as ore. The clerk says the order came from the fort and has never been questioned.
+> Weigh a basket of charcoal and a basket of iron separately. | The clerk has no measure for charcoal. He agrees to tax only iron after the smiths show their tally. | deed justice 2, path a
+> Pay the fort's sum once, then appeal. | The clerk gives a receipt. The smiths have less coin to buy charcoal for next week. | money -24, path b
+> Close the forge until the tax is withdrawn. | The clerk leaves with no count. The fort will hear of it before the forge opens again. | wealth -3, deed honour 1, path b
+@ gogunda/2a x
+: The separate weights are written down. A fort messenger has arrived asking why the village's iron order is smaller than last season's.
+> Show the messenger the corrected tax count. | He takes the paper to the fort. The smiths keep their fuel and promise a smaller delivery. | deed honour 1, wealth 3
+> Meet the iron order from the village store. | The fort receives its metal. The village must buy fuel at the next market. | goods iron -1, money -16, deed trade 1
+> Ask the fort to send its own weighing man. | The messenger agrees to bring one. Nobody knows when the man will reach the hill. | wait 3, deed justice 1
+@ gogunda/2b x
+: The forge is idle. Two smith families have gone to seek work, while the fort messenger has asked Gameti Punja to name who stopped production.
+> Reopen the forge with a posted tax measure. | The smiths return when the measure is nailed by the store. The messenger copies it for the fort. | money -10, wealth 3, deed justice 1
+> Send the messenger home with the unused iron. | He takes the iron and says the fort can ask again next season. | goods iron -2, deed peace 1
+> Hire the smiths for farm tools instead. | Plough tips sell steadily. The fort receives no new fittings and sends no payment. | money 20, wealth 4, deed trade 1
+@ gogunda/3 x
+: The next order has arrived with a fresh seal. Gameti Punja asks whether the forge should serve the fort first or the farms that keep it fed.
+> Split each week's iron between both orders. | Neither customer gets a full load. Both receive dates and a signed measure. | deed justice 2, wealth 4
+> Take the fort's full order. | The money is good and the charcoal bill is paid. A farmer brings a bent ploughshare to another forge. | money 40, wealth 5, deed trade 1
+> Make farm tools before weapons. | The planting starts on time. The fort sends a stern note and no advance. | goods iron -1, food 2, deed honour 1
+
+@ rajnagar/1 x
+: Sutradhar Gajdhar has found a cracked gem in a trader's lot. The trader asks for his coin back; a buyer says the crack is natural and wants the stone cheap.
+> Ask a second cutter to inspect the stone. | The cutter finds a flaw that can be worked around. The trader waits while Gajdhar redraws the face. | money -10, deed learning 1, path a
+> Buy the stone at the buyer's lower offer. | The buyer leaves with a bargain. Gajdhar keeps the loss in his own account. | money 22, wealth 2, path b
+> Return the stone and divide the inspection fee. | The trader accepts the stone back. The buyer goes to the next town. | money -8, deed justice 1, path b
+@ rajnagar/2a x
+: The second cutter marked a smaller face for the gem. Gajdhar can finish it by hand, but the drought has brought more families asking for work.
+> Hire two cutters and pay them by the finished face. | They make one good stone and one poor one. Gajdhar pays for both days and keeps both pieces. | money -20, wealth 4
+> Sell the rough gem to fund a village well. | The price is fair. The buyer wants the stone before the well work begins. | money 35, wealth 5, deed justice 1
+> Keep the workshop small until the rains return. | No wages are owed. The apprentices help carry water instead of learning the wheel. | wealth -2, deed peace 1
+@ rajnagar/2b x
+: The trader took the stone back. His cart is still in town because the drought has made the road to the next market difficult.
+> Pay a carter to take him and his goods safely. | The trader leaves with the stone. He promises to bring another lot after the rains. | money -18, deed peace 1
+> Offer him a bench in Gajdhar's workshop. | He accepts the bench for a day, then sells the stone to a local buyer. | money 12, wealth 3
+> Buy the stone back at the full price. | The trader takes the coin and leaves. Gajdhar now has a stone and no buyer. | money -30, goods gems 1, deed trade 1
+@ rajnagar/3 x
+: The drought has not broken. Gajdhar asks for a shared well fund, while the cutters want steady work until the fields recover.
+> Put a well fund beside the workshop account. | The first contribution buys rope and a pulley. The water will come only after the digging is paid. | money -25, wealth 4, deed justice 1
+> Take a large commission from the distant court. | The workshop has months of work. The village gets wages now, but the commission sets the prices. | money 45, wealth 6, deed trade 1
+> Hold the bench open for small local repairs. | The cutters earn less, and nearby families can mend tools without travelling. | money -8, wealth 3, deed peace 2
