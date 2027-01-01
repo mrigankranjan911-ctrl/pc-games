@@ -880,3 +880,66 @@
 > Post a turn schedule and collect one shared repair fee. | The guard follows the board. The fee pays for a new marker where the old one broke. | money 10, wealth 4, deed justice 2
 > Let farmers appoint a water keeper by rotation. | Each household keeps the gate for a day. The guard must show his receipt to the keeper. | deed peace 2, wealth 2
 > Buy grain now and wait for the rains. | Families have food for the lean weeks. The lower fields will be planted only after the monsoon. | money -24, goods grain 2, wealth -2
+
+@ kollur/1 x
+: Malla Yelayya's gem cutters have stopped work after one apprentice fell ill. The healer wants clean water brought from the spring; the foreman says the stones cannot wait.
+> Close the cutting bench until the apprentice is examined. | The healer finds a fever, not a cut. The apprentice rests and the other workers wash the tools. | wait 1, deed justice 1, path a
+> Bring spring water and keep one cutter at work. | The bench runs slowly. The healer asks who will carry water for the sick household. | money -10, path b
+> Move the apprentice home and finish the order. | The order is delivered. The apprentice's family says the shop sent him away without medicine. | money 30, deed cruelty 1, path b
+@ kollur/2a x
+: The apprentice is recovering. The healer says the shop's water jars should be covered and filled from the clean spring each morning.
+> Pay a water carrier and cover the jars. | Workers have clean water through the shift. The carrier asks for a fixed wage instead of daily bargaining. | money -18, wealth 4
+> Rotate water duty among the cutters. | The jars stay clean. One cutter loses a morning's bench work each week. | deed peace 1, wealth 2
+> Ask the healer to inspect the shop every market day. | The healer agrees for a small fee. The cutters follow the instructions and keep working. | money -12, deed justice 1
+@ kollur/2b x
+: The order is finished, but the apprentice's household has borrowed for medicine. Malla Yelayya wants to pay; the foreman says the shop already lost a day's work.
+> Pay the medicine debt and let the apprentice return when ready. | His household closes the account. The foreman keeps his place open and says no more about the lost day. | money -16, deed peace 2
+> Offer the family a job sorting rough stones. | They accept when the apprentice feels stronger. The shop avoids another rushed shift. | money -10, wealth 3
+> Deduct the lost day from the apprentice's pay. | The foreman agrees. The family sells a small tool to cover the healer's fee. | money 8, deed cruelty 1
+@ kollur/3 x
+: The cutters have a covered water jar and the apprentice has returned. Yelayya asks whether to keep a healer's account or pay only when sickness comes.
+> Set aside a small monthly healer fund. | Workers contribute by choice and the shop adds the same amount. The healer leaves a clean ledger. | money -20, wealth 5, deed justice 1
+> Keep the jars and pay the healer per visit. | Costs stay low in healthy months. A fever will still arrive without warning. | wealth 2, deed peace 1
+> Hire a second apprentice and spread the work. | Orders take longer, but nobody works alone when the shop is short-handed. | money -14, wealth 4, deed honour 1
+
+@ chowmahalla/1 x
+: Komati Ranga's pearl ledger lists three orders against one box. The buyers each claim they paid a deposit, and the scribe cannot find the receipt book.
+> Weigh the pearls and ask each buyer for a witness. | Two deposits are confirmed. The third buyer brought a letter but no witness, and agrees to wait for the book. | deed justice 2, path a
+> Return the deposits and cancel all three orders. | Buyers leave with coin. Ranga's stall keeps the pearls and loses a week of business. | money -40, wealth -2, path b
+> Sell the pearls to a new buyer for ready coin. | One buyer pays immediately. The other two send complaints to the market clerk. | money 55, deed trade 1, path b
+@ chowmahalla/2a x
+: Two orders have witnesses. The missing book is found under the counter, with a page torn out where the third deposit should be entered.
+> Ask the scribe to restore the page from his daily notes. | The amount is recovered. The buyer accepts the entry after reading the scribe's notes aloud. | deed honour 2
+> Offer the third buyer first choice of another pearl. | He picks a smaller one and takes a reduced deposit. Ranga keeps the original order open. | money 18, deed peace 1
+> Let the market clerk decide the disputed deposit. | The clerk compares the letter and the weight. He schedules a hearing after the next market. | wait 5, deed justice 1
+@ chowmahalla/2b x
+: Ranga has coin from the new buyer. One of the first customers asks him to cover the price difference before the market clerk closes the complaint.
+> Pay the difference and record the sale date. | The customer accepts the coin and signs a receipt. Ranga keeps the buyer who paid on time. | money -20, deed justice 1
+> Offer the customer a smaller pearl at the old price. | He takes it after checking the weight. The complaint is withdrawn. | goods pearls 1, wealth 2
+> Take the case to the market clerk. | The clerk hears both accounts. Ranga loses a day of trade while the complaint stays open. | wait 1, deed honour 1
+@ chowmahalla/3 x
+: The ledger has been copied, the pearls are weighed and every deposit now has a witness. Ranga asks whether to keep the old stall or rent a larger counter.
+> Keep the stall and pay a scribe for the ledger each market. | The counter stays small and the accounts stay clear. The scribe charges by the page. | money -8, wealth 4, deed justice 1
+> Rent the larger counter and install a locked box. | More buyers can inspect the pearls. Ranga owes rent before the next orders arrive. | money -35, wealth 5
+> Sell fewer stones and let buyers inspect every one. | Orders come slowly. Ranga has time to check each weight and pay the scribe on time. | wealth 3, deed honour 1
+
+@ nirmal/1 x
+: Kammari Naga's iron cart was stopped by men claiming to guard the road. Their leader asks for coin; the cart driver says he knows the official toll and it is half as much.
+> Ask the guard to show his appointment and rate. | He has neither paper nor seal. He steps aside when Naga names the town clerk who keeps the toll list. | deed justice 2, path a
+> Pay the official rate and travel in daylight. | The cart passes. The guards ask the next driver for the full amount anyway. | money -18, path b
+> Turn the cart back and take the forest road. | The iron stays safe. The long path costs a day and two oxen's feed. | goods grain -1, wait 1, path b
+@ nirmal/2a x
+: The false toll was reported. The clerk sends a copy of the lawful rate, but the road men have returned with a new seal made of wax.
+> Compare the seal to the town register. | The wax has the wrong mark. The clerk sends two witnesses to stand beside the rate board. | deed justice 2, wealth 3
+> Ask Naga to leave a small iron bar as evidence. | The guards keep the bar and refuse to show the seal again. Naga records their faces for the clerk. | goods iron -1, deed learning 1
+> Escort each cart with the smiths until the board is posted. | The carts move in groups. The smiths lose a day at the forge. | wait 1, morale 1
+@ nirmal/2b x
+: The forest road is open, but another cart has broken an axle in the mud. The driver wants to leave the iron until the ground dries.
+> Repair the axle with a spare pin from Naga's shop. | The load moves again. Naga writes the pin's cost on the driver's bill. | goods iron -1, deed trade 1
+> Hire porters to carry part of the iron. | The cart is light enough to roll. The porters ask for rice before they continue. | goods grain -1, wealth 2
+> Wait for the road to firm up. | The axle is spared. The buyer takes a smaller lot from another smith. | wait 2, wealth -2
+@ nirmal/3 x
+: The lawful toll board is fixed at the fork. Naga asks whether to pay for a guard, keep escorts from the forge or change the cart route.
+> Fund a shared road watch with the neighboring smiths. | Each forge pays a small fee. The watch lists its route and cannot collect tolls. | money -20, wealth 5, deed justice 2
+> Send two smiths with each iron cart. | Loads reach town safely. The forge loses hands whenever an order is due. | morale -1, deed peace 1
+> Use the forest road for small loads only. | The illegal toll men lose business. The longer route keeps cart sizes low. | wealth 2, deed trade 1
