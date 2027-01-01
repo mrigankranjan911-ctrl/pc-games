@@ -335,6 +335,8 @@ func _village_folk() -> void:
 
 ## How a companion looks in three dimensions.
 func comp_look(k: Dictionary) -> Dictionary:
+	if Faces.has(k.get("pic", "")):
+		return Faces.look(k.pic, k.sex)
 	for d in w.comp_men([k.id]):
 		return Gear.look_of(d.gear, k.sex, d.turban, d.roll)
 	return _look(k.sex)
@@ -411,6 +413,11 @@ func go_out() -> void:
 
 ## Clothes for somebody who matters. seed_: the same person always wears the same thing.
 func _great_look(p: Dictionary, sex: String, culture: String, kind: String) -> Dictionary:
+	if Faces.has(p.get("pic", "")):
+		var f := Faces.look(p.pic, sex)
+		if p.get("faith", "") != "C" and p.get("rank", "") != "zamindar" and not str(f.body).ends_with("dhoti") and not str(f.body).ends_with("sari"):
+			f.print = 2.0      # brocade
+		return f
 	var r := RandomNumberGenerator.new()
 	r.seed = hash(p.id)
 	var l := TownScene.folk(kind, sex, r, true)

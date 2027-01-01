@@ -36,7 +36,7 @@ static func cloth(skin: Color, dye: Color, dye2: Color, print_ := 0.0) -> Shader
 		m.set_shader_parameter("skin", Vector3(skin.r, skin.g, skin.b))
 		for p in [["dye", dye], ["dye2", dye2]]:
 			var c: Color = p[1]
-			c = c.lerp(Color(1, 1, 1) * c.get_luminance(), 0.16) * 0.94      # vegetable dyes, and sun
+			c = c.lerp(Color(1, 1, 1) * c.get_luminance(), 0.16 + 0.20 * c.s * c.s) * 0.94      # vegetable dyes, and sun
 			m.set_shader_parameter(p[0], Vector3(c.r, c.g, c.b))
 		m.set_shader_parameter("print_", print_)
 		m.set_shader_parameter("weave", load("res://assets/people/cloth.webp"))

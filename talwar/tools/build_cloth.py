@@ -16,9 +16,9 @@ def folds():
     ridge = lambda f, s: np.exp(-np.abs(f) * s)
     h = .60 * ridge(field(3.2, 1.6), 1.1)[by, bx] + .30 * ridge(field(6, 3.4, .6), 1.3)[by, bx] + .30 * ridge(field(6, 3.4, -.6), 1.3)[by, bx] + .20 * field(3, 2)[by, bx] * .5 + .10 * ridge(field(14, 9), 1.2)
     F = np.fft.fft2(h) * np.exp(-(fx ** 2 + fy ** 2) / 75 ** 2); h = np.real(np.fft.ifft2(F)); h = (h - h.mean()) / h.std()
-    dx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * 5.5; dy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * 5.5
+    dx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * 2.2; dy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * 2.2      # the big folds are in the clothes themselves
     n = np.dstack([-dx, dy, np.ones_like(h)]); n /= np.linalg.norm(n, axis=2, keepdims=True); low = np.real(np.fft.ifft2(np.fft.fft2(h) * np.exp(-(fx ** 2 + fy ** 2) / 9 ** 2)))
-    return 1 + np.clip((h - low) * .13, -.42, .24), n * .5 + .5, np.full((M, M), .85)
+    return 1 + np.clip((h - low) * .05, -.16, .10), n * .5 + .5, np.full((M, M), .85)
 W = 4; sheet = np.zeros((2 * N, W * N, 4), np.uint8)
 for i, (repo, name, k) in enumerate(LAYERS):
     if repo == 'own': s, n, r = folds()

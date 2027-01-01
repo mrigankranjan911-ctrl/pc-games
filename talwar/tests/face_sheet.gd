@@ -1,24 +1,43 @@
 extends SceneTree
-## A sheet of made-up faces. -- folder m|f
+## Painted people above, the same people in three dimensions below. args: folder name painting...
 func _init() -> void:
 	await process_frame
+	RenderingServer.render_loop_enabled = false
 	var a := OS.get_cmdline_user_args()
-	root.size = Vector2i(1280, 720)
-	var g := GridContainer.new()
-	g.columns = 5
-	root.add_child(g)
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 5
-	var i := 0
-	for k in ["afghans", "rajputs", "brahmins", "marathas", "forest", "turks", "jats", "firangis", "weavers", "khatris"]:
-		var own := Own.roll(a[1], k, rng)
-		if a[1] == "m": own.beard = i % 8
-		if i % 4 == 1: own.mark.append("scar")
-		if i % 4 == 2: own.mark.append("tilak" if a[1] == "m" else "bindi")
-		var o := {own = own, coat = ["jama", "kurta", "mail"][i % 3], hat = (["rajput", "none", "plain", "mughal"] if a[1] == "m" else ["veil", "none"])[i % (4 if a[1] == "m" else 2)]}
-		g.add_child(Studio.new().setup(Gear.look_of(o, a[1], "a3301f", i * 0.13), 250))
-		i += 1
-	for n in 12:
+	root.size = Vector2i(1800, 1000)
+	var w := Node3D.new()
+	root.add_child(w)
+	w.add_child(Field.new())
+	Look.apply(root)
+	var ids := a.slice(2)
+	var see := root.get_visible_rect().size
+	var t0 := Time.get_ticks_usec()
+	for i in ids.size():
+		var lady := ResourceLoader.exists("res://assets/women/%s_t.jpg" % ids[i])
+		var p := Person.new()
+		w.add_child(p)
+		p.setup(Faces.look(ids[i], "f" if lady else "m"))
+		p.position = Vector3((i - (ids.size() - 1) / 2.0) * 0.46, 0, 0)
+		p.rotation.y = 0.25
+		p.start("idle-a")
+		var r := TextureRect.new()
+		r.texture = load("res://assets/%s.jpg" % ("women/%s_t" % ids[i] if lady else "men/" + ids[i]))
+		r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		r.clip_contents = true
+		r.position = Vector2(see.x / ids.size() * i, 0)
+		r.size = Vector2(see.x / ids.size() - 4, see.y * 0.5)
+		root.add_child(r)
+	print("made %d in %d ms" % [ids.size(), (Time.get_ticks_usec() - t0) / 1000])
+	var cam := Camera3D.new()
+	w.add_child(cam)
+	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
+	cam.size = 0.46 * ids.size() * 1000.0 / 1800.0
+	cam.position = Vector3(0, 1.70 + cam.size * 0.25, 7)
+	for i in 6:
+		await process_frame
+	RenderingServer.render_loop_enabled = true
+	for i in 6:
 		await RenderingServer.frame_post_draw
-	root.get_texture().get_image().save_png("%s/faces_%s.png" % [a[0], a[1]])
+	root.get_texture().get_image().save_png("%s/%s.png" % [a[0], a[1]])
 	quit()

@@ -3,8 +3,8 @@ class_name Own
 
 const TONES := [Color(.66, .41, .30), Color(.58, .35, .225), Color(.50, .285, .175), Color(.42, .225, .13), Color(.34, .172, .098), Color(.27, .13, .072), Color(.19, .092, .054), Color(.115, .06, .038)]
 const TONE_NAMES := ["Fair", "Wheat", "Honey", "Brown", "Tan", "Deep", "Dark", "Ebony"]
-const HAIRS := [Color(.012, .010, .009), Color(.035, .018, .010), Color(.085, .036, .016), Color(.20, .055, .018), Color(.26, .25, .235)]
-const HAIR_NAMES := ["Black", "Dark brown", "Brown", "Henna", "Grey"]
+const HAIRS := [Color(.012, .010, .009), Color(.035, .018, .010), Color(.085, .036, .016), Color(.20, .055, .018), Color(.26, .25, .235), Color(.40, .245, .095), Color(.235, .078, .026), Color(.56, .54, .50)]
+const HAIR_NAMES := ["Black", "Dark brown", "Brown", "Henna", "Grey", "Blond", "Auburn", "White"]
 const EYES := [Color(.030, .014, .007), Color(.075, .034, .013), Color(.12, .075, .030), Color(.075, .095, .050), Color(.10, .13, .15)]
 const EYE_NAMES := ["Black", "Brown", "Hazel", "Green", "Grey"]
 ## moustache, turned-up ends, beard, chin beard, stubble, how far it hangs in metres
@@ -43,7 +43,7 @@ static func roll(sex: String, samaj: String, rng: RandomNumberGenerator) -> Dict
 
 
 static func hands(own: Dictionary) -> Color:
-	return TONES[int(own.tone)]
+	return own.skin if own.has("skin") else TONES[int(own.tone)]
 
 
 ## Makes the parts of a face match the numbers. The parts are the meshes People.make hung on the skeleton.
@@ -61,6 +61,8 @@ static func dress(parts: Dictionary, own: Dictionary, hat := "") -> void:
 				if i >= 0:
 					mi.set_blend_shape_value(i, float(shape[k]) * (0.75 if k in ["north", "east", "south"] else 1.0))
 		mi.material_override = material(id, own, b, lady, hat)
+	if parts.has("Jewel") and "plain" in own.get("mark", []):
+		parts.Jewel.visible = false
 	for id: String in parts:
 		if id.begins_with("Beard"):
 			parts[id].visible = id in PIECES[int(own.get("beard", 0))]
@@ -170,7 +172,7 @@ void fragment() {
 	float deep = 1.0 - smoothstep(0.10, 0.45, tone.g);
 	rel = mix(rel, pow(rel, vec3(1.25)), deep);
 	vec3 c = rel * tone * 0.70;
-	vec3 lip = mix(vec3(0.95, 0.72, 0.70), vec3(1.0, 0.50, 0.48), lady) * mix(tone, vec3(0.45, 0.24, 0.16), 0.30) * clamp(dot(rel, vec3(0.45)), 0.35, 1.3);
+	vec3 lip = mix(vec3(0.95, 0.72, 0.70), vec3(0.96, 0.62, 0.58), lady) * mix(tone, vec3(0.45, 0.24, 0.16), 0.30) * clamp(dot(rel, vec3(0.45)), 0.35, 1.3);
 	c = mix(c, lip, m.b * 0.6);
 	float ao = COLOR.r;
 	c *= mix(vec3(0.62, 0.38, 0.32), vec3(1.0), ao);

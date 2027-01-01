@@ -6,7 +6,7 @@ import bpy, sys, os, math
 import numpy as np
 from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import mh
+import mh, drape
 SRC, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True)
 PAINT, SKIN, DYE, DYE2, MAIL, STEEL = 0., .2, .4, .6, .8, 1.
 GOLD = (.62, .38, .10); LEATHER = (.13, .055, .025); WOOD = (.16, .08, .035); DARK = (.03, .02, .018)
@@ -97,16 +97,29 @@ def body(name, sex, coat, legs=True, sash=True, armour='', flare=1.):
     hang = armw * np.maximum(0, -np.sin(th)) * {'kurta': .016, 'jama': .006, 'padded': .006}.get(coat, 0)       # spare cloth under the arm
     cuff = armw * (mh.sm(u, .80, .97) * (-.004 if coat != 'kurta' else .004)); C = X + N0 * (loose * (1 - armw) + sl * armw + ruck + cuff)[:, None]; C[:, 2] -= hang
     waist = (1.055 if fem else 1.035) * H; C = np.where(((z0 < waist + .25 * H) & (armw < .1))[:, None], C, C)
-    bv = BVHTree.FromPolygons([tuple(p) for p in C], TF); cy = lambda z: float(S(z / H, [.4, .97, 1.1, 1.3, 1.5], [.045, .045, .025, .02, .03]))
+    # --- the coat is cut larger than the man and left to fall on him, arms down
+    F2, C2, W2 = TF, C, None
+    if coat in ('kurta', 'jama', 'padded'):
+        ids = [f for f in TF if max(z0[f]) > waist - .06]; us = sorted({v for f in ids for v in f}); im_ = {v: i for i, v in enumerate(us)}; us = np.array(us); w_ = fit.weights(ti[us], C[us]); f_ = [[im_[v] for v in f] for f in ids]; big = {'kurta': .020, 'jama': .016, 'padded': .008}[coat]
+        loose_ = C[us] + N0[us] * (big * (1 - armw[us]) + (.010 if coat == 'kurta' else .006) * armw[us])[:, None]; loose_[:, 2] -= .055 * np.maximum(0, ua[2] - .10 - loose_[:, 2]) * (1 - armw[us]) * (coat != 'padded'); loose_[:, 0] += np.sign(loose_[:, 0]) * np.maximum(0, np.abs(loose_[:, 0]) - ua[0] - .03) * (.14 if coat != 'padded' else .05)
+        worn_ = C[us]; old = len(us)
+        if not armour: loose_, _, _ = drape.split(loose_, f_, w_); worn_, f_, w_ = drape.split(worn_, f_, w_)
+        down = drape.arms_down(B, w_); bw = fit.weights(np.arange(13380), Q[:13380]); bp = drape.move(drape.arms_down(B, bw), Q[:13380]); bf_ = [f for f in mh.F['body'] if max(f) < 13380]
+        ax_, zz = np.abs(worn_[:, 0]), worn_[:, 2]; on_arm = zz > ua[2] - .16
+        pin = np.maximum.reduce([mh.sm(-np.abs(zz - waist - .015), -.055, -.03), (zz < waist - .02) * 1., mh.sm(-np.hypot(worn_[:, 0], worn_[:, 1] - .022) - .6 * np.maximum(0, 1.40 * H - zz), -.15, -.125), mh.sm(ax_, hd[0] - .035, hd[0] - .015) * on_arm])
+        st_ = drape.move(down, worn_); got = drape.fall(bp, bf_, st_, f_, loose_, pin, 50, .012 if coat != 'padded' else 4., 60 if coat != 'padded' else 20, .22, jit={'kurta': .0035, 'jama': .0022}.get(coat, 0.))
+        got = drape.back(down, drape.smooth(got, f_, 1, .2)); far_ = np.linalg.norm(got - worn_, axis=1); print(name, 'cloth moved: mean %.3f most %.3f m' % (far_.mean(), far_.max())); got = worn_ + (got - worn_) * np.minimum(1, .07 / np.maximum(far_, 1e-9))[:, None]
+        C2, F2, W2 = got, f_, w_; C = C.copy(); C[us] = got[:old]; N2 = drape.normals(C2, F2); N2 *= np.sign(np.sum(N2[:old] * N0[us], 1).mean())
+    bv = BVHTree.FromPolygons([tuple(p) for p in C2], F2); cy = lambda z: float(S(z / H, [.4, .97, 1.1, 1.3, 1.5], [.045, .045, .025, .02, .03]))
     def out(t, z, up=0.):
         """The coat's surface in direction t at height z."""
         o_ = Vector((0, cy(z), z)); d = Vector((math.cos(t), math.sin(t), 0)); h = bv.ray_cast(o_, d); r = (h[3] if h[0] else .15); r = min(r, .25); return np.array(o_ + d * (r + up))
     def on(x, z, up=.004, back=False):
         h = bv.ray_cast(Vector((x, 1 if back else -1, z)), Vector((0, -1 if back else 1, 0))); y = h[0][1] if h[0] else cy(z); return (x, y + (up if back else -up), z)
     tw = lambda idx, X_: fit.weights(ti[idx], X_)
-    def cloth(idx_faces, X_, col, code_uv='body', keep=()):
+    def cloth(idx_faces, X_, col, code_uv='body', keep=(), W_=None):
         """keep: functions of a point; the cloth is cut cleanly where one falls below nought. Returns the points along the cuts."""
-        use = sorted({v for f in idx_faces for v in f}); im = {v: i for i, v in enumerate(use)}; X_ = [np.array(p) for p in X_[use]]; ww = tw(np.array(use), X_); idx_faces = [[im[v] for v in f] for f in idx_faces]; cuts = []
+        use = sorted({v for f in idx_faces for v in f}); im = {v: i for i, v in enumerate(use)}; X_ = [np.array(p) for p in X_[use]]; ww = tw(np.array(use), X_) if W_ is None else [dict(W_[i]) for i in use]; idx_faces = [[im[v] for v in f] for f in idx_faces]; cuts = []
         for fn in keep:
             val = [fn(p) for p in X_]; new, out_, cut = {}, [], []
             for f in idx_faces:
@@ -141,19 +154,26 @@ def body(name, sex, coat, legs=True, sash=True, armour='', flare=1.):
         if sleeve and abs(c[0]) > hd[0] - .055 and coat != 'kurta': return dye(1., DYE2)
         return dye(1.)
     cf = [f for f in TF if max(z0[f]) > waist - .03]; end_x = .30 if short else hd[0] - .012
-    edge = None if bare else cloth(cf, C, coatc, keep=[neckline, lambda p: p[2] - (waist - .02), lambda p: end_x - abs(p[0])])[0]
+    edge = None if bare else cloth(cf if W2 is None else [f for f in F2 if max(C2[v][2] for v in f) > waist - .03], C2, coatc, W_=W2, keep=[neckline, lambda p: p[2] - (waist - .02), lambda p: end_x - abs(p[0])])[0]
     # --- a collar band, following the cut
     def around(pts, c0):
         ang = np.array([math.atan2(p[1] - c0[1], p[0] - c0[0]) for p in pts]); o_ = np.argsort(ang); ang = ang[o_]; pts = np.array(pts)[o_]; a3 = np.concatenate([ang - TAU, ang, ang + TAU]); p3 = np.concatenate([pts] * 3); return lambda t: np.array([S(t, a3, p3[:, i]) for i in range(3)])
-    nw = lambda p: {'neck_01': .55, 'spine_03': .45}
+    def nw(p):      # it moves with the cloth it's sewn to
+        if not hasattr(M, 'kd'):
+            from mathutils.kdtree import KDTree
+            M.kd = KDTree(len(M.w)); [M.kd.insert(M.v[i], i) for i in range(len(M.w))]; M.kd.balance(); M.kw = list(M.w)
+        out_ = {}
+        for _, i, d in M.kd.find_n(p, 4):
+            for b, k in (M.kw[i] or {}).items(): out_[b] = out_.get(b, 0) + k / (d + .004)
+        return out_
     if edge:
         g_ = around(edge, (0, ny)); cr = []
-        for dz, dr in ((-.012, .0045), (.002, .004), (.014, -.001), (.015, -.006), (-.004, -.007)):
-            cr.append([tuple(g_(TAU * j / 28 - math.pi) + np.array([math.cos(TAU * j / 28 - math.pi) * dr, math.sin(TAU * j / 28 - math.pi) * dr, dz * (1.6 if coat == 'padded' else .55 if fem else 1)])) for j in range(28)])
+        for dz, dr in ((-.016, .0075), (.000, .006), (.014, -.001), (.015, -.006), (-.004, -.007)):
+            cr.append([tuple(g_(TAU * j / 44 - math.pi) + np.array([math.cos(TAU * j / 44 - math.pi) * dr, math.sin(TAU * j / 44 - math.pi) * dr, dz * (1.6 if coat == 'padded' else .55 if fem else 1)])) for j in range(44)])
         M.grid(cr, lambda i, j: dye(.95, DYE2), nw, uvs=(.4, .05))
     # --- the skirt: from the waist, over the hips, then hanging in folds
     end = {'kurta': .60, 'jama': .40, 'padded': .60, 'ghagra': .045, 'sari': .045, 'dhoti': .20}[coat] * H; wide = {'kurta': .215, 'jama': .285, 'padded': .235, 'ghagra': .37, 'sari': .235, 'dhoti': .212}[coat] * flare; n = 84 if not short else 96
-    rng = np.random.default_rng(len(name) * 7 + ord(name[-1])); A_ = [TAU * j / n for j in range(n)]; m_ = 13 if coat != 'kurta' else 9; ph = rng.random(6) * TAU; nf = {'jama': 15, 'ghagra': 19, 'kurta': 6, 'padded': 4, 'sari': 17, 'dhoti': 13}[coat]
+    rng = np.random.default_rng(len(name) * 7 + ord(name[-1])); A_ = [TAU * j / n for j in range(n)]; m_ = {'kurta': 12, 'padded': 12}.get(coat, 20); ph = rng.random(6) * TAU; nf = {'jama': 15, 'ghagra': 19, 'kurta': 6, 'padded': 4, 'sari': 17, 'dhoti': 13}[coat]
     def wave(t):
         q = nf * t + 1.3 * math.sin(2 * t + ph[0]) + .9 * math.sin(3 * t + ph[1]); return (1 - abs(math.sin(q / 2)) ** .8 * 2) * .62 + .38 * math.sin(nf * .5 * t + ph[2] + 1.2 * math.sin(t + ph[3]))
     top = [out(t, waist + .02) for t in A_]; hz = .93 * H; hipr = [max(np.linalg.norm(out(t, z)[:2] - [0, cy(z)]) for z in (hz, hz + .05, hz + .09)) + .008 for t in A_]; hipr = [np.mean([hipr[(j + k) % n] for k in range(-3, 4)]) for j in range(n)]; sk, fo = [], np.zeros((m_ + 1, n))
@@ -164,6 +184,12 @@ def body(name, sex, coat, legs=True, sash=True, armour='', flare=1.):
             r0 = np.linalg.norm(top[j][:2] - [0, cy(waist + .02)]); h_ = sm(waist + .02 - z, 0, waist - hz); r = r0 + (hipr[j] - r0) * h_; dn = sm(hz + .04 - z, 0, hz + .04 - end) ** .75 if z < hz + .04 else 0; el = wide * (1 - .10 * math.sin(a) ** 2); r += (max(el, r) - r) * dn; w = wave(a) * front(a); s_ = sm(waist - z, 0, .35); fo[i, j] = w * s_
             r *= 1 + deep * w * s_; R.append((r * math.cos(a), cy(z) + r * math.sin(a), z + .010 * w * dn))
         sk.append(R)
+    if coat != 'padded':      # then it's let go, and hangs
+        from mathutils.bvhtree import BVHTree as BT_; bfa = [f for f in mh.F['body'] if max(f) < 13380]; body_ = Q[:13380] + drape.normals(Q[:13380], bfa) * (.016 * mh.sm(hz + .06 - Q[:13380, 2], 0, .08))[:, None]; bf2 = [f for f in mh.F['body'] if max(f) < 13380 and max(body_[v][2] for v in f) < 1.25 * H]; flat = np.array(sk).reshape(-1, 3); qf = [[i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j] for i in range(m_) for j in range(n)]
+        mid_ = np.array([0, cy(hz), 0]); big_ = flat.copy(); t_ = np.repeat(np.arange(m_ + 1) / m_, n); big_[:, :2] = mid_[:2] + (flat[:, :2] - mid_[:2]) * (1 + .10 * t_)[:, None]
+        pin = np.repeat(np.clip(1.6 - np.arange(m_ + 1) * .8, 0, 1), n); got = drape.fall(body_, bf2, flat, qf, big_, pin, 45, .12 if coat != 'kurta' else .2, 10, .2, own=coat != 'kurta')
+        got = drape.clear(drape.smooth(got, qf, 1, .3, pin), BT_.FromPolygons([tuple(p) for p in body_], bf2), .005).reshape(m_ + 1, n, 3); print(name, 'skirt moved: mean %.3f, hem from %.2f to %.2f m out' % (np.linalg.norm(got.reshape(-1, 3) - flat, axis=1).mean(), np.linalg.norm(np.array(sk[-1])[:, :2], axis=1).mean(), np.linalg.norm(got[-1][:, :2], axis=1).mean()))
+        rr = np.linalg.norm(got[..., :2] - mid_[:2], axis=2); av = sum(np.roll(rr, k, 1) for k in range(-5, 6)) / 11; fo = np.clip((rr - av) / np.maximum(av * deep * .6, .004), -1, 1); sk = [[tuple(p) for p in r] for r in got]
     pz = [B[b][2] for b in ('pelvis', 'spine_01', 'spine_02', 'spine_03')]
     def wt(p):
         x, y, z = p
@@ -177,7 +203,9 @@ def body(name, sex, coat, legs=True, sash=True, armour='', flare=1.):
         i = min(i, m_); k = .84 + .16 * fo[i, j % n]
         return dye(k, DYE2) if i > m_ - hem else dye(k)
     M.grid(sk, skc, wt, flip=True, uvs=(1.3, 1.0 * (waist - end)))
-    M.grid([sk[-1], [(x * .985, cy(z) + (y - cy(z)) * .985, z + .004) for x, y, z in sk[-1]], [(x * .93, cy(z) + (y - cy(z)) * .93, z + .16) for x, y, z in sk[-1]]], lambda i, j: dye(.32), wt, flip=True)
+    def inside(i, d):      # the back of the cloth, just behind it
+        A3_ = np.array(sk[i]); t_ = np.roll(A3_, -1, 0) - np.roll(A3_, 1, 0); up_ = np.array(sk[max(i - 1, 0)]) - np.array(sk[min(i + 1, m_)]); q = np.cross(t_, up_); q /= np.maximum(np.linalg.norm(q, axis=1), 1e-9)[:, None]; c_ = np.array([0, cy(hz), 0]); q *= np.sign(np.sum(q * (A3_ - c_) * [1, 1, 0], 1).mean()); return [tuple(p) for p in A3_ - q * d]
+    M.grid([sk[-1], inside(m_, .004)] + [inside(m_ - i, .006) for i in range(1, 4 if coat != 'padded' else 2)], lambda i, j: dye(.32), wt, flip=True)
     # --- the crossed front with its ties
     if not armour and not short and not bare:
         L, m2 = [], 16
@@ -185,8 +213,8 @@ def body(name, sex, coat, legs=True, sash=True, armour='', flare=1.):
             t = i / m2
             if coat == 'kurta': z = (1.475 - .20 * t) * H; x = -.004; hw = .012
             else: z = (1.485 - .42 * t) * H; x = (.035 - .165 * t ** .85) * (.86 if fem else 1); hw = .009
-            L.append([on(x - hw, z, .002), on(x - hw * .4, z, .006), on(x + hw * .4, z, .006), on(x + hw, z, .002)])
-        M.grid(L, lambda i, j: dye(1., DYE2), wt, closed=False, uvs=(.03, .4))
+            L.append([on(x - hw, z, .004), on(x - hw * .5, z, .011), on(x + hw * .5, z, .011), on(x + hw, z, .004)])
+        M.grid(L, lambda i, j: dye(1., DYE2), wt, closed=False, flip=True, uvs=(.03, .4))
         if coat != 'kurta':
             for z, x in ((1.37, -.055), (1.13, -.125)):
                 p = on(x * (.86 if fem else 1), z * H, .008)
@@ -195,11 +223,11 @@ def body(name, sex, coat, legs=True, sash=True, armour='', flare=1.):
             for i in range(4): p = on(-.004, (1.455 - .05 * i) * H, .008); M.ball(p, (.005, .004, .005), (*GOLD, PAINT), wt, 6, 4)
     # --- sash: three turns of cloth, a knot, hanging ends
     if sash:
-        ex = .014 if armour else .001; Rn = []; zc = waist + .015; m3 = 14
+        ex = .014 if armour else .003; skp = np.array(sk[:5]).reshape(-1, 3); ska = np.arctan2(skp[:, 1] - cy(waist), skp[:, 0]); skr_ = np.hypot(skp[:, 0], skp[:, 1] - cy(waist)); at_ = lambda a, z: max([r for r, b, h in zip(skr_, ska, skp[:, 2]) if abs(wrap(b - a)) < .12 and abs(h - z) < .055] + [0]); Rn = []; zc = waist + .015; m3 = 14
         for i in range(m3 + 1):
             t = i / m3; z = zc - .038 + .076 * t; fat = .012 * math.sin(math.pi * t) ** .5; row = []
             for j in range(40):
-                a = TAU * j / 40; p = out(a, zc, 0); r = np.linalg.norm(p[:2] - [0, cy(zc)]) + ex + fat + .0045 * abs(math.sin(t * math.pi * 4.5 + .8 * math.sin(a * 2 + 1) + .5 * a)); row.append((r * math.cos(a), cy(zc) + r * math.sin(a), z + .010 * math.sin(a * 1. + 2)))
+                a = TAU * j / 40; p = out(a, zc, 0); r = max(np.linalg.norm(p[:2] - [0, cy(zc)]), at_(wrap(a), zc) - .002) + ex + fat + .0045 * abs(math.sin(t * math.pi * 4.5 + .8 * math.sin(a * 2 + 1) + .5 * a)); row.append((r * math.cos(a), cy(zc) + r * math.sin(a), z + .010 * math.sin(a * 1. + 2)))
             Rn.append(row)
         M.grid(Rn, lambda i, j: dye(.70 + .30 * abs(math.sin(min(i, m3) / m3 * math.pi * 4.5 + .8 * math.sin(TAU * j / 40 * 2 + 1) + .5 * TAU * j / 40)), DYE2), wt, uvs=(1., .1))
         kx = -.055 if not fem else -.045; k0 = np.array(on(kx, zc, .016 + ex)); M.ball(k0, (.024, .013, .026), dye(.9, DYE2), wt, 10, 7)
@@ -210,7 +238,7 @@ def body(name, sex, coat, legs=True, sash=True, armour='', flare=1.):
             for i in range(11):
                 t = i / 10; z = zc - .01 - ln * t; x = kx + q * (1 + .9 * t); y = skr(x, z) - .014 - ex * .5; hw = .016 + .020 * t; R.append([(x + hw * k, y - .006 * math.cos(k * 7 + t * 2), z) for k in (-1, -.6, -.2, .2, .6, 1)])
             fl = lambda i, j: (*GOLD, PAINT) if i in (8, 9) else dye(1 - .25 * (j % 2), DYE2)
-            M.grid(R, fl, wt, closed=False, uvs=(.07, ln)); M.grid([[(x, y + .003, z) for x, y, z in r] for r in R], lambda i, j: dye(.5, DYE2), wt, closed=False, flip=True)
+            M.grid(R, fl, wt, closed=False, flip=True, uvs=(.07, ln)); M.grid([[(x, y + .003, z) for x, y, z in r] for r in R], lambda i, j: dye(.5, DYE2), wt, closed=False)
     # --- the small things: gold thread, straps and buckles, a dagger in the sash, a purse, beads
     def hit(p, d, tree=bv):
         h = tree.ray_cast(Vector(p), Vector(d)); return (np.array(h[0]), np.array(h[1]) * (-1 if np.dot(h[1], d) > 0 else 1)) if h[0] else None
@@ -272,18 +300,24 @@ def body(name, sex, coat, legs=True, sash=True, armour='', flare=1.):
         shin = mh.sm(.50 * H - z0, 0, .25); lw = (.007 + .0014 * np.sin(z0 * 170 + 1.5 * np.sin(np.arctan2(T0[:, 1] - .04, ax - .09))) * shin) if coat != 'kurta' else .012 + .0018 * np.sin(z0 * 75 + 2 * np.sin(np.arctan2(T0[:, 1] - .04, ax - .09))) * shin; Y = T0.copy()
         for k in range(4): Y = Y * .6 + (A @ Y) * .4
         Y = np.where((np.sum((Y - T0) * N0, 1) < 0)[:, None], T0, Y) + N0 * np.broadcast_to(lw, n_)[:, None]; dark = coat == 'padded'
-        cloth([f for f in TF if min(z0[f]) > .04 and max(z0[f]) < {'kurta': .69, 'jama': .54, 'padded': .69, 'ghagra': .34}[coat] * H and max(ax[f]) < .3], Y, lambda c, s: ((.20, .095, .05, PAINT) if dark else (.56, .52, .44, PAINT)), 'leg', keep=[lambda p: p[2] - .088])
+        if coat in ('kurta', 'jama', 'padded'):
+            lf = [f for f in TF if min(z0[f]) > .05 and max(z0[f]) < {'kurta': .80, 'jama': .62, 'padded': .80}[coat] * H and max(ax[f]) < .3]; us = sorted({v for f in lf for v in f}); im_ = {v: i for i, v in enumerate(us)}; us = np.array(us); f_ = [[im_[v] for v in f] for f in lf]; zl = z0[us]; hi_ = zl.max()
+            wl = fit.weights(ti[us], Y[us]); rest_ = Y[us] + N0[us] * (.030 if coat != 'jama' else .020) * (.35 + .65 * mh.sm(zl, .10, .30))[:, None]; rest_[:, 2] = .11 + (rest_[:, 2] - .11) * 1.13
+            w0, fl2, wl2 = drape.split(Y[us] + N0[us] * .004, f_, wl); rest_, _, _ = drape.split(rest_, f_, wl); f_ = fl2; zl = w0[:, 2]
+            pin = np.maximum(mh.sm(zl, hi_ - .06, hi_ - .02), mh.sm(.125 - zl, 0, .02)); got = drape.fall(Q[:13380], [f for f in mh.F['body'] if max(f) < 13380 and max(Q[v][2] for v in f) < .9 * H], w0, f_, rest_, pin, 45, .012, 60, .2, jit=.003); leg_ = (drape.smooth(got, f_, 1, .2), f_, wl2)
+        else: leg_ = None
+        cloth([f for f in TF if min(z0[f]) > .04 and max(z0[f]) < {'kurta': .69, 'jama': .54, 'padded': .69, 'ghagra': .34}[coat] * H and max(ax[f]) < .3] if leg_ is None else [f for f in leg_[1] if max(leg_[0][v][2] for v in f) < {'kurta': .69, 'jama': .54, 'padded': .69}[coat] * H], Y if leg_ is None else leg_[0], W_=leg_ and leg_[2], col=lambda c, s: ((.27, .21, .14, PAINT) if dark else (.47, .42, .34, PAINT)), code_uv='leg', keep=[lambda p: p[2] - .088])
         G_ = T0.copy()
         for k in range(8): G_ = np.where((z0 < .13)[:, None], G_ * .5 + (A @ G_) * .5, G_)
-        G_ = np.where((np.sum((G_ - T0) * N0, 1) < 0)[:, None], T0, G_) + N0 * (.008 + .006 * mh.sm(z0, .06, .12))[:, None]; G_[:, 2] = np.maximum(G_[:, 2], .001); lea = (.21, .065, .028) if not fem else (.36, .05, .06)
-        shoe = lambda c, s: (*GOLD, PAINT) if topz(c) < .009 else ((*[k * .4 for k in lea], PAINT) if c[2] < .010 else (*lea, PAINT)); high = .10 if not dark else .15; topz = lambda p: high - .30 * max(0, -(p[1] - .06)) * (0 if dark else 1) - p[2]
+        G_ = np.where((np.sum((G_ - T0) * N0, 1) < 0)[:, None], T0, G_) + N0 * (.008 + .006 * mh.sm(z0, .06, .12))[:, None]; G_[:, 2] = np.maximum(G_[:, 2], .001); lea = (.085, .030, .016) if not fem else (.26, .035, .05)
+        shoe = lambda c, s: ((*[k * .4 for k in lea], PAINT) if c[2] < .010 else (*lea, PAINT)); high = .10 if not dark else .15; topz = lambda p: high - .30 * max(0, -(p[1] - .06)) * (0 if dark else 1) - p[2]
         cloth([f for f in TF if max(z0[f]) < .24], G_, shoe, 'leg', keep=[topz])
         for s, d in ((1, 'l'), (-1, 'r')):
             fv = G_[(z0 < .10) & (T0[:, 0] * s > 0)]; tip = fv[np.argmin(fv[:, 1])]; M.tube([(tip[0], tip[1] + .045, .024), (tip[0], tip[1] + .010, .022), (tip[0], tip[1] - .012, .034), (tip[0], tip[1] - .014, .050)], [.026, .018, .009, .003], (*lea, PAINT), lambda p, d=d: {'ball_' + d: 1}, 10)
     # --- armour goes over the coat
     if armour:
-        up = C + N0 * .010; el = ua[0] + .20
-        cloth(cf, up, lambda c, s: (.80, .80, .84, MAIL), keep=[neckline, lambda p: p[2] - waist + .02, lambda p: el - abs(p[0])]); wa = lambda p: {('upperarm_' if abs(p[0]) < la[0] - .02 else 'lowerarm_') + ('l' if p[0] > 0 else 'r'): 1}
+        up = (C + N0 * .010) if W2 is None else C2 + N2 * .010; el = ua[0] + .20
+        cloth(cf if W2 is None else [f for f in F2 if max(C2[v][2] for v in f) > waist - .03], up, lambda c, s: (.80, .80, .84, MAIL), W_=W2, keep=[neckline, lambda p: p[2] - waist + .02, lambda p: el - abs(p[0])]); wa = lambda p: {('upperarm_' if abs(p[0]) < la[0] - .02 else 'lowerarm_') + ('l' if p[0] > 0 else 'r'): 1}
         def tube_round(x0, x1, rows, colf):
             for s in (-1, 1):
                 R = []
@@ -379,25 +413,30 @@ def thing(name, fn):
     bpy.ops.wm.read_factory_settings(use_empty=True); M = Mesh(); fn(M); o = M.finish(name); print(name, 'tris', sum(len(p.vertices) - 2 for p in o.data.polygons)); save(name)
 
 # --- Headgear: origin at the top of the skull, face towards -Y -------------------
-def wound(M, h0, h1, rx, ry, turns, tilt, code=DYE2, crown=True, cx=0., cyy=-.012):
-    """Cloth wound round the head."""
-    n, m_ = 32, 18; R = []; V = np.zeros((m_ + 1, n))
-    for i in range(m_ + 1):
-        t = i / m_; r = []
-        for j in range(n):
-            f = TAU * j / n; ph = (t * turns + .42 * math.sin(f + 1.1)) * TAU; rid = abs(math.sin(ph / 2)) ** .6; V[i, j] = rid; pr = math.sin(math.pi * (.12 + .76 * t)) ** .55 if crown else 1
-            k = pr * (1 + .085 * rid) ; z = h0 + (h1 - h0) * t + tilt * math.cos(f + math.pi / 2) * (1 - .3 * t); r.append((cx + rx * k * math.cos(f), cyy + ry * k * math.sin(f), z))
-        R.append(r)
-    M.grid(R, lambda i, j: dye(.55 + .45 * V[i, j], code)); top = R[-1]; c = np.mean(top, 0); M.grid([top, [tuple(c + np.array([0, 0, .012]))] * n], lambda i, j: dye(.7, code))
+def wound(M, rad, mid, bands, code=DYE2, seed=1, tones=(.78, 1.), base=.8):
+    """A turban: strips of cloth wound one over the other on a soft bundle. bands: (lean, towards, height -1 to 1, half width, how far out, code or None)."""
+    c = np.array([0, -.012, mid]); R = np.array(rad); rng = np.random.default_rng(seed); n = 26; soft = lambda p: p / (np.abs(p[0]) ** 2.5 + np.abs(p[1]) ** 2.5 + np.abs(p[2]) ** 2.5) ** .4
+    M.grid([[tuple(c + soft(np.array([math.sin(t) * math.cos(TAU * j / 20), math.sin(t) * math.sin(TAU * j / 20), math.cos(t)])) * R) for j in range(20)] for t in [.001 + (math.pi - .002) * i / 9 for i in range(10)]], lambda i, j: dye(base, code), flip=True)
+    for lean, to, d, hw, lift, cd in bands:
+        N = np.array([math.sin(lean) * math.cos(to), math.sin(lean) * math.sin(to), math.cos(lean)]); u = np.cross(N, [0, 1, .01]); u /= np.linalg.norm(u); v = np.cross(N, u); tone = tones[0] + (tones[1] - tones[0]) * rng.random(); ph = rng.random(2) * TAU; rows = []
+        for q, h in ((-1, -.035), (-.72, .012), (0, .028), (.72, .012), (1, -.035)):
+            r = []
+            for j in range(n):
+                a = TAU * j / n; e = float(np.clip(d + q * hw * (1 + .22 * math.sin(2 * a + ph[0])) + .05 * math.sin(a + ph[1]), -.98, .98)); p = soft(N * e + (u * math.cos(a) + v * math.sin(a)) * math.sqrt(1 - e * e)); r.append(tuple(c + p * R * (1 + lift + h)))
+            rows.append(r)
+        k_ = (.62, .92, 1., .92, .62); cd = cd or code; M.grid(rows, (lambda i, j, t=tone: dye(t * k_[min(i, 4)], cd)) if not isinstance(cd, tuple) else (lambda i, j: cd))
+def winds(k, lean, to, lo, hi, hw, lift=.01, step=.012, cross=0.):
+    """k strips from low to high, each over the one before; cross: every other one leans the other way."""
+    return [(lean * (1 if not cross or i % 2 else -cross), to + .35 * math.sin(i * 2.3), lo + (hi - lo) * i / max(k - 1, 1), hw, lift + step * (k - i) * .5 + .006 * (i % 2), None) for i in range(k)]
 def tail(M, x, y, z, ln, w_, code=DYE2):
     R = [[(x + s * w_ * (1 + .5 * t), y + .05 * t + .008 * math.sin(t * 6 + s), z - ln * t) for s in (-1, -.33, .33, 1)] for t in [i / 7 for i in range(8)]]
     M.grid(R, lambda i, j: dye(.8 + .2 * (j % 2), code), closed=False); M.grid([[(a, b - .006, c) for a, b, c in r] for r in R], lambda i, j: dye(.6, code), closed=False, flip=True)
 def jewel(M, y, z): M.ball((0, y, z), (.012, .008, .016), (.45, .02, .03, PAINT), None, 8, 6); M.tube([(0, y, z + .012), (0, y - .012, z + .05), (0, y - .002, z + .10)], [.004, .006, .001], (*GOLD, PAINT), None, 5)
-def h_mughal(M): wound(M, -.098, .038, .108, .130, 3.2, .016); M.ball((0, -.01, .03), (.055, .062, .04), (*GOLD, PAINT), None, 14, 6, (0, .5)); jewel(M, -.135, -.03)
-def h_plain(M): wound(M, -.095, .030, .103, .124, 3, .014)
-def h_rajput(M): wound(M, -.100, .062, .126, .144, 4.2, .026); tail(M, .02, .10, -.03, .34, .03)
-def h_afghan(M): wound(M, -.092, .012, .122, .142, 2.6, .012); M.tube([(0, -.01, -.02), (0, -.01, .05), (0, -.01, .085)], [.075, .055, .012], (.50, .32, .10, PAINT), None, 12); tail(M, -.05, .11, -.03, .30, .035)
-def h_deccan(M): wound(M, -.095, .020, .118, .138, 3.4, .03); M.ball((.01, .005, .03), (.05, .06, .035), dye(.9, DYE2), None, 12, 6, (0, .5))
+def h_mughal(M): wound(M, (.116, .140, .082), -.020, winds(6, .50, 1.9, -.62, .62, .25, .01, .012, .55) + [(.20, -1.2, .02, .17, .085, (*GOLD, PAINT))], seed=2); jewel(M, -.166, -.02)
+def h_plain(M): wound(M, (.109, .132, .082), -.022, winds(7, .52, 1.3, -.60, .66, .24, .01, .012, 1.), seed=5)
+def h_rajput(M): wound(M, (.124, .144, .102), -.004, winds(10, .62, 2.2, -.72, .80, .18, .01, .010), seed=3, tones=(.70, 1.)); tail(M, .02, .11, -.02, .34, .03)
+def h_afghan(M): wound(M, (.128, .150, .078), -.030, winds(7, .34, .9, -.60, .60, .26, .015, .016, .8), seed=8); M.tube([(0, -.01, -.02), (0, -.01, .05), (0, -.01, .085)], [.075, .055, .012], (.50, .32, .10, PAINT), None, 12); tail(M, -.05, .12, -.03, .30, .035)
+def h_deccan(M): wound(M, (.124, .146, .074), -.018, winds(8, .46, 2.6, -.60, .66, .20, .01, .012), seed=4); M.ball((.01, .005, .045), (.05, .06, .028), dye(.9, DYE2), None, 12, 6, (0, .5))
 def h_cap(M): M.ball((0, -.012, -.058), (.088, .110, .082), lambda i, j: (*GOLD, PAINT) if i > 6 else dye(.9, DYE2), None, 18, 8, (0, .5))
 def h_helmet(M):
     M.ball((0, -.012, -.062), (.094, .116, .105), lambda i, j: (*GOLD, PAINT) if i >= 9 or j % 6 == 0 and i > 2 else (.88, .88, .92, STEEL), None, 24, 9, (0, .5)); M.tube([(0, -.012, .035), (0, -.012, .06), (0, -.012, .115)], [.014, .008, .001], (*GOLD, PAINT), None, 8); M.tube([(0, -.128, -.03), (0, -.136, -.08), (0, -.138, -.135)], [.006, .005, .009], (.9, .9, .9, STEEL), None, 6)

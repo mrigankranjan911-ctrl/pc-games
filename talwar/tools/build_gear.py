@@ -98,7 +98,7 @@ def curtain(M, a0, a1, drop, flare=.05, code=(.55, .55, .58, MAIL)):
     A = [math.radians(a0 + (a1 - a0) * j / 26) for j in range(27)]; R = [[((.092 + flare * t) * C(a), -.010 + (.111 + .020 * max(0, S_(a)) * (1 - t * .6) + (flare - .006) * t) * S_(a), -.062 - drop * t) for a in A] for t in [i / 6 for i in range(7)]]
     M.grid(R, lambda i, j: code, closed=False, flip=True, uvs=(.55, .22)); M.grid([[(x * .985, y * .985, z) for x, y, z in r] for r in R], lambda i, j: (*[c * .4 for c in code[:3]], code[3]), closed=False, uvs=(.55, .22))
 def h_coif(M): skull(M, (.6, .6, .63, MAIL), (.093, .115, .094)); curtain(M, -58, 238, .25, .075, (.6, .6, .63, MAIL)); M.tube([(.093 * C(a), -.012 + .115 * S_(a), -.062) for a in [TAU * j / 24 for j in range(25)]], .004, LEA, None, 5, (0, 0, 1))
-def h_turbanhelm(M): skull(M, lambda i, j: BR if j % 6 == 0 and i > 1 else (.88, .88, .92, STEEL), (.088, .110, .125), -.040); M.tube([(0, -.012, .08), (0, -.012, .10), (0, -.012, .145)], [.012, .008, .001], BR, None, 8); wound(M, -.105, -.005, .112, .132, 2.8, .018, crown=False); curtain(M, 10, 170, .16, .04)
+def h_turbanhelm(M): skull(M, lambda i, j: BR if j % 6 == 0 and i > 1 else (.88, .88, .92, STEEL), (.088, .110, .125), -.040); M.tube([(0, -.012, .08), (0, -.012, .10), (0, -.012, .145)], [.012, .008, .001], BR, None, 8); wound(M, (.116, .136, .050), -.060, winds(6, .40, 1.9, -.60, .55, .26, .01, .012, .8), seed=6); curtain(M, 10, 170, .16, .04)
 def h_morion(M):
     skull(M, (.72, .72, .76, STEEL), (.093, .118, .112), -.055); M.grid([[(q * .006, -.012 + (.120 + h) * C(a), -.055 + (.112 + h) * S_(a)) for a in [math.pi * i / 16 for i in range(17)]] for q, h in ((-1, 0), (-.5, .045), (.5, .045), (1, 0))], lambda i, j: BR if i == 1 else (.72, .72, .76, STEEL), closed=False)
     R = [[((.088 + .055 * t) * C(TAU * j / 28), -.012 + (.112 + .085 * t) * S_(TAU * j / 28), -.055 + t * (.075 * abs(S_(TAU * j / 28)) ** 3 - .020)) for j in range(28)] for t in (0, .5, 1, 1.01, .5, 0)]; M.grid(R, lambda i, j: BR if i in (2, 3) else (.72, .72, .76, STEEL)); M.tube([(.07, .10, -.05), (.09, .15, .03), (.06, .20, .10), (.02, .23, .08)], [.004, .018, .020, .003], RED, None, 6)
@@ -107,14 +107,40 @@ def h_plumed(M):
 def h_padcap(M):
     skull(M, lambda i, j: dye(.95 if j % 3 else .45), (.092, .114, .098)); A = [math.radians(-40 + 260 * j / 26) for j in range(27)]
     M.grid([[((.093 + .012 * t) * C(a), -.010 + (.112 + .012 * t) * S_(a), -.060 - (.105 + .05 * max(0, S_(a))) * t) for a in A] for t in [i / 4 for i in range(5)]], lambda i, j: dye(.9 if j % 3 else .45) if i < 4 else dye(.9, DYE2), closed=False, flip=True); M.tube([(.093 * C(a), -.012 + .115 * S_(a), -.060) for a in [TAU * j / 24 for j in range(25)]], .008, dye(.9, DYE2), None, 6, (0, 0, 1)); nut(M, (0, -.012, .045), .012, dye(.9, DYE2))
-def h_kalgi(M): bp.h_mughal(M); [M.tube([(.012 * k, -.130, .0), (.016 * k, -.118, .09), (.030 * k, -.075, .18), (.040 * k, -.02, .215)], [.003, .010, .013, .001], BLACK, None, 5) for k in (-1, 0, 1)]; M.ball((0, -.142, .0), (.014, .006, .024), BR, None, 8, 6); nut(M, (0, -.149, .004), (.007, .004, .010), RED)
+def plume(M, col, n=7):
+    """One heron's plume, curling back from the jewel."""
+    for s_, w, l in ((-1, .020, 0), (0, .026, .010), (1, .020, 0)):
+        M.tube([(.004 * s_, -.150, .0), (.008 * s_, -.146, .045), (.014 * s_, -.128, .095 + l), (.020 * s_, -.095, .135 + l), (.026 * s_, -.050, .150 + l), (.030 * s_, -.015, .135 + l)], [.002, w * .28, w * .42, w * .5, w * .36, .001], col, None, 6)
+def h_kalgi(M): bp.h_mughal(M); plume(M, BLACK); M.ball((0, -.162, -.008), (.014, .006, .024), BR, None, 8, 6); nut(M, (0, -.169, -.004), (.007, .004, .010), RED)
 def h_pearlturban(M):
-    bp.h_mughal(M); [[M.ball((.119 * C(a), -.012 + .140 * S_(a), -.055 + .012 * k + .018 * C(a + 1.6 + k * .5)), (.0052,) * 3, PEARL, None, 5, 3) for a in [TAU * j / 34 for j in range(34)]] for k in (0, 2, 4)]; [M.ball((.088 + .006 * i, -.03 - .001 * i, -.10 - .011 * i), (.0045,) * 3, PEARL, None, 5, 3) for i in range(8)]
+    bp.h_mughal(M); plume(M, PEARL); [[M.ball((.126 * C(a), -.012 + .151 * S_(a), -.050 + .012 * k + .018 * C(a + 1.6 + k * .5)), (.0052,) * 3, PEARL, None, 5, 3) for a in [TAU * j / 34 for j in range(34)]] for k in (0, 2, 4)]; [M.ball((.088 + .006 * i, -.03 - .001 * i, -.10 - .011 * i), (.0045,) * 3, PEARL, None, 5, 3) for i in range(8)]
 def h_peshwai(M):
-    wound(M, -.090, .012, .126, .138, 4.4, .010); M.ball((0, -.012, .008), (.118, .130, .020), dye(.9, DYE2), None, 20, 6, (0, .5)); M.ball((.045, -.055, .022), (.060, .058, .030), dye(1, DYE2), None, 12, 6, (0, .55)); [M.tube([(.105, -.02 + .012 * k, .005), (.115, .04 + .01 * k, -.03), (.10, .09 + .006 * k, -.09)], [.007, .006, .004], BR, None, 5) for k in (0, 1)]
+    wound(M, (.130, .146, .058), -.040, winds(9, .30, 2.2, -.62, .60, .17, .01, .010), seed=7); M.ball((0, -.012, .008), (.118, .130, .020), dye(.9, DYE2), None, 20, 6, (0, .5)); M.ball((.045, -.055, .022), (.060, .058, .030), dye(1, DYE2), None, 12, 6, (0, .55)); [M.tube([(.105, -.02 + .012 * k, .005), (.115, .04 + .01 * k, -.03), (.10, .09 + .006 * k, -.09)], [.007, .006, .004], BR, None, 5) for k in (0, 1)]
 def h_karakul(M):
     rng = np.random.default_rng(5); n = 26; R = [[((.090 + .004 * rng.random()) * k * C(TAU * j / n), -.012 + (.120 + .004 * rng.random()) * k * S_(TAU * j / n) * (1 + .05 * abs(S_(TAU * j / n))), z + .022 * abs(S_(TAU * j / n)) * (z > 0)) for j in range(n)] for z, k in ((-.075, 1.04), (-.05, 1.06), (-.02, 1.05), (.01, 1.0), (.03, .92), (.022, .5), (.018, .02))]
     M.grid(R, lambda i, j: shade((.10, .085, .075, PAINT), .85 + .3 * rng.random()))
+def h_bonnet(M):
+    """White linen with a lace edge, the crown standing up over pinned hair."""
+    LIN = (.74, .71, .64, PAINT); rng = np.random.default_rng(4); A = [math.radians(-16 + 212 * j / 30) for j in range(31)]; R = []
+    for i in range(13):
+        t = i / 12; ph = math.pi * (.02 + .60 * t); up = math.sin(ph); R.append([((.006 + .098 * up + .004 * math.sin(j * 1.7) * t) * C(a), .006 + (.006 + .112 * up + .005 * math.sin(j * 1.7) * t) * S_(a) * (1 + .22 * max(0, S_(a))), -.052 + .085 * math.cos(ph) + .020 * max(0, S_(a)) * up) for j, a in enumerate(A)])
+    M.grid(R, lambda i, j: shade(LIN, .90 + .1 * (j % 2)), closed=False, flip=True); M.grid([[(x * .97, y * .97, z - .003) for x, y, z in r] for r in R], lambda i, j: shade(LIN, .6), closed=False)
+    L_ = [[(lambda q: (q[0] * (1 + .03 * t), q[1] - .004 * t, q[2] - .062 * t * (1 - max(0, S_(a)) * .25)))(R[-1][j]) for j, a in enumerate(A)] for t in (0, .5, 1)]
+    M.grid(L_, lambda i, j: shade(LIN, .90 + .1 * (j % 2)), closed=False, flip=True); M.grid([[(x * .97, y * .97, z) for x, y, z in r] for r in L_], lambda i, j: shade(LIN, .6), closed=False)
+    F_ = [[((.101 + .030 * t) * C(a), -.018 - .060 * abs(S_(a)) ** .8 - .012 * t + .008 * (-1) ** j * t, -.148 + .172 * abs(S_(a)) ** .62 + .030 * t * abs(S_(a)) + .004 * (-1) ** j * t) for j, a in enumerate([math.radians(180 + 180 * q / 48) for q in range(49)])] for t in (0, .5, 1)]
+    M.grid(F_, lambda i, j: shade(LIN, 1.05 if i < 2 else .9), closed=False); M.grid([[(x, y + .003, z) for x, y, z in r] for r in F_], lambda i, j: shade(LIN, .8), closed=False, flip=True)
+def h_furcap(M):
+    rng = np.random.default_rng(9); n = 30; RG = [[((.104 + b) * (1 + .05 * rng.random()) * C(TAU * j / n), -.012 + (.126 + b) * (1 + .05 * rng.random()) * S_(TAU * j / n), z + .006 * rng.random()) for j in range(n)] for z, b in ((-.078, -.008), (-.080, .010), (-.062, .020), (-.040, .020), (-.022, .008), (-.020, -.010))]
+    M.ball((0, -.012, -.050), (.096, .118, .125), lambda i, j: dye(.95 if j % 6 else .6, DYE2), None, 24, 8, (0, .5)); M.grid(RG, lambda i, j: shade((.16, .095, .05, PAINT), .6 + .6 * rng.random())); nut(M, (0, -.012, .078), (.010, .010, .012), BR)
+def h_grand(M):
+    """The great white turban of Istanbul and the elder scholars."""
+    wound(M, (.148, .166, .105), .006, winds(10, .48, 1.6, -.70, .74, .20, .01, .010, .7), seed=12, tones=(.86, 1.)); M.ball((0, -.012, .09), (.052, .056, .065), RED, None, 14, 6, (0, .5))
+def h_court(M):
+    """A stiff black gauze hat of the east."""
+    n = 24; M.grid([[((.090 + d) * C(TAU * j / n), -.012 + (.112 + d) * S_(TAU * j / n), z) for j in range(n)] for z, d in ((-.078, .003), (-.02, .004), (.03, .0), (.034, -.03), (.034, -.085))], lambda i, j: BLACK); M.grid([[(.080 * C(TAU * j / n), .030 + .060 * S_(TAU * j / n), z) for j in range(n)] for z in (.03, .085, .09)], lambda i, j: shade(BLACK, 1.3)); M.ball((0, -.124, -.03), (.010, .005, .012), JADE, None, 8, 6)
+def h_spire(M):
+    """A tall white pointed cap of Ayutthaya."""
+    LIN = (.74, .71, .64, PAINT); M.tube([(0, -.012, -.07), (0, -.012, -.03), (0, -.010, .03), (0, -.006, .10), (0, .0, .17), (0, .004, .215)], [.100, .104, .082, .050, .020, .003], LIN, None, 20); [M.tube([((.101) * C(a), -.012 + .105 * S_(a), -.066 + dz) for a in [TAU * j / 24 for j in range(25)]], .005, BR, None, 5, (0, 0, 1)) for dz in (0, .018)]
 def h_jaapi(M):
     n = 36; f = lambda t: .10 * (1 - t) ** 1.6 + .035 * (1 - t); R = [[(.27 * t * C(TAU * j / n), -.012 + .27 * t * S_(TAU * j / n), -.035 + f(t)) for j in range(n)] for t in (0.01, .18, .36, .55, .75, .92, 1.)]
     M.grid(R, lambda i, j: RED if i == 5 or i == 2 else ((.05, .20, .10, PAINT) if i == 3 and j % 6 < 3 else CANE), flip=True); M.grid([[(x, y, z - .006) for x, y, z in r] for r in R], lambda i, j: shade(CANE, .6)); [M.ball((.225 * C(TAU * k / 9), -.012 + .225 * S_(TAU * k / 9), -.035 + f(.83) + .004), (.022, .022, .005), BR, None, 8, 4) for k in range(9)]; nut(M, (0, -.012, .10), (.018, .018, .03), RED)

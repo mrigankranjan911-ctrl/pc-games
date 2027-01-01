@@ -1918,6 +1918,8 @@ func comp_men(ids: Array) -> Array:
 			g.merge({hat = "veil" if f < 0.6 else "afghan", head = People.WOMEN[hash(id) % People.WOMEN.size()]}, true)
 		if int(c.age) >= 50 and c.sex == "m":
 			g.head = "m4"
+		if Faces.has(c.pic):
+			g.own = Faces.own(c.pic, c.sex)
 		out.append({name = c.name, comp = id, sex = c.sex, skill = f * 0.95, turban = data.samaj[c.samaj].colour, gear = g, roll = fmod(absf(hash(id)) * 0.00013, 1.0)})
 	return out
 
@@ -1936,6 +1938,9 @@ func their_line(culture: String, n: int, q: float, chief := "") -> Array:
 		out.append(soldier(culture, tier))
 	if chief != "" and not out.is_empty():
 		out[0] = {name = chief, troop = -1, skill = 0.72, turban = "d8b24a", chief = true, roll = rng.randf(), gear = {weapon = "damascus", shield = "steel", coat = "plate" if q > 1.5 else "mail", hat = "mughal", head = "m3", horse = "turki" if q > 1.4 else ""}}
+		for l in data.lords.values():
+			if l.name == chief and Faces.has(l.pic):
+				out[0].gear.own = Faces.own(l.pic, l.get("sex", "m"))
 	return out
 
 
