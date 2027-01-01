@@ -132,6 +132,10 @@ func _city() -> void:
 			z += 4.6
 			if gap:
 				z += 2.6
+	# The cattle that belong to nobody in particular
+	_beast(Vector3(-street - 8.2, 0, cross + 1.6), 1.3, "zebu", 0.95)
+	_beast(Vector3(street + 8.2, 0, cross - 2.2), -2.0, "zebu", 0.1)
+	_beast(Vector3(street + 8.0, 0, -hz + 24.0), rng.randf_range(-0.3, 0.3), "buffalo" if land != "desert" else "zebu", 0.2)
 	# Behind the shops: havelis, in rows with lanes between them
 	for side: float in [-1.0, 1.0]:
 		var x := street + 7.1 + 3.6
@@ -994,7 +998,7 @@ func _village() -> void:
 		_crops(Vector3((k % 3 - 1) * 34.0 + 4.0, 0, 46.0 + (k / 3) * 17.0))
 		await pace.rest()
 	_shrine(shrine)
-	_cart(Vector3(-9.6, 0, -6.0) if pond == Vector3.INF else Vector3(-9.0, 0, 11.5), 0.6)
+	_cart(Vector3(1.2, 0, 11.8), 0.6)
 	if TREE_OF.has(S.kind):
 		var ts: Array = []
 		for i in 9:

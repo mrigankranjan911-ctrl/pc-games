@@ -2,7 +2,7 @@
 
 Mount & Blade: Warband, but richer, in the India of March 1658. Asked for by Mrigank on 30 Dec 2026. Free hand on design.
 
-## Where it stands: 1.6.0
+## Where it stands: 1.7.0
 
 All 17 kingdoms, from first steps to their thrones. You can start in any of the 27 cities, and every city and village can be walked in.
 
@@ -49,6 +49,12 @@ All 17 kingdoms, from first steps to their thrones. You can start in any of the 
   - The player: speak for or against one faction a month in the king's own city, with the odds shown; talk a lord into leaving, for your kingdom, the king you serve or the nearest who pays; and, as a ruler, hear the same demands from your own lords. Unhappy lords also help a palace coup, and the angriest are the ones who plot against you.
   - Balance round 2 of 3 used. Four years on three seeds: 10 or 11 of 17 kingdoms left, and about one demand a month across the whole map.
   - Can a king be brought down without a sword? A talker's year in four worlds each against Bijapur, Golconda, Mewar and Aurangzeb: left alone they end with 111 lords and 29 cities, talked at with 76 and 22 (2 of 16 kingdoms finished), and ruined by a called-in loan first with 20 and 9 (8 of 16 finished). Mewar's lords want honour, so talk does nothing there until their king stops paying. The test empties the treasury itself; the player has to find a king who's already short.
+- 1.7.0: looks, asked for by Mrigank on 1 Jan 2027 ("city/ village/ location and the people, both", "And the faces, too. Cornelia is blond, with brunette hair").
+  - Streets (`masonry.gd`, `town.gd`): brick paving and flagstones, calmer plaster, doors and windows on corner walls, a bend in the street, shade cloths, cattle in the lanes.
+  - Villages (`town.gd`, `_hut` and after): real doors, barred windows, porches on posts, lean-tos, painted borders, fuel cakes, ladders, fences, string beds. Cows and buffaloes (`tools/build_cattle.py`, `_beast`). Light thrown back into the shade (`field.gd`, `_light`).
+  - Clothes (`tools/drape.py`, `tools/build_people.py`): cut larger than the body and dropped on it by a cloth simulation when they're built, so nothing is simulated in the game. Turbans are wound from overlapping strips.
+  - Faces (`data/faces.txt`, `faces.gd`): one row for each of the 215 painted people gives the 3D person the painting's hair, beard, skin, eyes, hat and clothes. Change a row to change a person. `tests/face_sheet.gd` puts painting and person side by side.
+  - Cost against 1.6.0: Delhi the same, villages 8 to 18% more triangles, a 10 v 10 11% more.
 - 1.5.0: Mrigank, 1 Jan 2027: "Where we can genuinely dominate is the economic and political engine... without making the game unnecessarily dense." The plan, told to him and open to his changes: **one loop, played through people: land pays for soldiers, soldiers hold lords, lords hold land.** Every choice is somebody asking for something, never a page of sliders; three things to read (money, land to give, trust), each with its why; it opens as the player rises; each new system replaces old pages. Left out on purpose: tech trees, population classes, long production chains.
   - Step 1, done: kings live on money (`purse.gd`, `purse_pages.gd`). Income from cities and villages, less what leaks (more in bigger realms), garrisons, lords' men, campaigns and the court. Recruits cost money. Bold kings keep less back. Under 5 weeks' pay a king squeezes his villages, which earns him more now and makes them poorer; under 4 he wants peace; unpaid for 2 weeks his men go home; for 4, his hungriest lords leave for the nearest king who pays. He doesn't pay the player either.
   - Loans to kings: four weeks of his costs, back with a quarter more in 120 days. If he can't pay: forgive, wait, or tell the bankers. In six kingdoms, a run on the bank took the armies from 1,088 men to 420 in three months, and ten lords left.

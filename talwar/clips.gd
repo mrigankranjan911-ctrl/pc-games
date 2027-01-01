@@ -54,5 +54,11 @@ static func daily(sk_path: String, key: String) -> AnimationLibrary:
 	if town == null:
 		town = AnimationLibrary.new()
 	if not town.has_animation(key):
-		town.add_animation(key, one("res://assets/anims/%s.glb" % key, key, sk_path, "pelvis"))
+		if ResourceLoader.exists("res://assets/anims/%s.res" % key):       # poses made by tools/bake_crowd.gd
+			var a: Animation = load("res://assets/anims/%s.res" % key).duplicate(true)
+			for i in a.get_track_count():
+				a.track_set_path(i, NodePath(sk_path + ":" + a.track_get_path(i).get_concatenated_subnames()))
+			town.add_animation(key, a)
+		else:
+			town.add_animation(key, one("res://assets/anims/%s.glb" % key, key, sk_path, "pelvis"))
 	return town

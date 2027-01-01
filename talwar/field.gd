@@ -153,6 +153,15 @@ func make(pace: Pace) -> void:
 func _light() -> void:
 	if dusk.is_empty():
 		Look.light(self, L, seed_)
+		if place in ["town", "hamlet"]:      # pale walls and bare ground throw light back into the shade
+			Look.air.ambient_light_energy *= 1.5
+			var back := DirectionalLight3D.new()
+			back.rotation_degrees = Vector3(24, Look.lamp.rotation_degrees.y + 180.0, 0)
+			back.light_color = Color(1.0, 0.86, 0.68)
+			back.light_energy = Look.lamp.light_energy * 0.11
+			back.light_specular = 0.0
+			back.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
+			add_child(back)
 	else:
 		Look.light(self, L, seed_, Vector3(-11, -150, 0), 34.0)
 		Look.lamp.light_energy *= 0.72

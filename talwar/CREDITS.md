@@ -3,6 +3,7 @@
 | What | Source | Licence |
 | --- | --- | --- |
 | Skeleton, some clothes; props; horse | [Quaternius](https://quaternius.com), from the [Mesh2Motion art repository](https://github.com/Mesh2Motion/mesh2motion-assets) | CC0 |
+| Cows and buffaloes (`assets/town/cattle.glb`) | The cow in the [Mesh2Motion art repository](https://github.com/Mesh2Motion/mesh2motion-assets), reshaped and recoloured in code | CC0 |
 | Walking, working, riding, hit, death and victory clips | [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app) | CC0 |
 | Bodies, hands and faces | Shaped by `tools/build_people.py` and `tools/build_heads.py` from the [MakeHuman](https://github.com/makehumancommunity/makehuman) base mesh | CC0 |
 | Skin photos, eyes, eyebrows, lashes | MakeHuman system assets, released as CC0 in September 2020 by Data Collection AB, Joel Palmius and Jonas Hauquier; taken from the npm package [ara3d-data](https://www.npmjs.com/package/ara3d-data) 1.4.0 | CC0 |

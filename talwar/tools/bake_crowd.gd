@@ -35,6 +35,13 @@ func _init() -> void:
 		for key: String in CLIPS:
 			var a := lib.get_animation(key)
 			var n := maxi(2, roundi(a.length * FPS))
+			var own: Animation = Animation.new() if FROM.has(key) and sex == "m" else null      # the folded poses, for people with faces of their own
+			if own:
+				own.length = a.length
+				own.loop_mode = Animation.LOOP_LINEAR
+				for b in sk.get_bone_count():
+					own.track_set_path(own.add_track(Animation.TYPE_ROTATION_3D), NodePath("S:" + sk.get_bone_name(b)))
+				own.track_set_path(own.add_track(Animation.TYPE_POSITION_3D), NodePath("S:pelvis"))
 			text += "%s|%d|%d|%.4f\n" % [key, rows.size(), n, a.length]
 			for f in n + 1:
 				sk.reset_bone_poses()
@@ -42,12 +49,21 @@ func _init() -> void:
 				ap.seek(a.length * (f % n if a.loop_mode == Animation.LOOP_LINEAR else mini(f, n - 1)) / n, true)
 				if FROM.has(key):
 					_fold(sk, key == "sit-cross-talk")
+				if own and (f % 3 == 0 or f == n):
+					for b in sk.get_bone_count():
+						own.rotation_track_insert_key(b, a.length * f / n, sk.get_bone_pose_rotation(b))
+					own.position_track_insert_key(sk.get_bone_count(), a.length * f / n, sk.get_bone_pose_position(sk.find_bone("pelvis")))
 				var row := PackedFloat32Array()
 				for i in bones.size():
 					var t: Transform3D = sk.get_bone_global_pose(bones[i]) * skin.get_bind_pose(i)
 					for r in 3:
 						row.append_array([t.basis.x[r], t.basis.y[r], t.basis.z[r], t.origin[r]])
 				rows.append(row)
+			if own:
+				ResourceSaver.save(own, "res://assets/anims/%s.res" % key, ResourceSaver.FLAG_COMPRESS)
+		if "sit" in OS.get_cmdline_user_args():
+			quit()
+			return
 		var all := PackedFloat32Array()
 		for r in rows:
 			all.append_array(r)
