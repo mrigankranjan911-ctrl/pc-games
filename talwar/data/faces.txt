@@ -34,7 +34,7 @@ sukhlal|2|0|1|2|0|jama|deccan:ece2cc|e0d4b6|a04030|tilak|full .8
 taqarrub|1|7|1|7|0|jama|mughal:dccfae|4a5a54|b0893a||north .7,age .7
 yasaman|1|0|3|0|9|ghagra|veil:e0d6bc|3a6a4c|3a6a4c|kajal|north .8
 meghna|3|0|0|0|8|sari|veil:c07a84|c07a84|7a2a3a|kajal,bindi|
-juliana|1|0|1|0|9|ghagra|veil:1c181a|241e20|2c2426||north .7
+juliana|2|0|1|0|9|ghagra|veil:1c181a|241e20|2c2426||north .7
 ganga|3|0|1|0|8|ghagra|veil:b03026|c9962e|a82a24|kajal,bindi,tikka|north .2
 jamuna|4|0|0|0|3|sari|-|3e6a44|7a2430|kajal,bindi|south .2
 ayla|1|1|1|0|4|jama|furcap:8a2420|8a2a28|c9a04a|kajal|east .7,north .4
@@ -47,7 +47,7 @@ cornelia|0|5|4|0|0|ghagra|bonnet|242024|2c272a|plain|north 1
 khurshid|0|0|2|0|9|ghagra|veil:3c6a52|4a7a5e|c9b080|kajal|north 1
 samudra|5|0|0|0|0|sari|-|c8702c|7a2a2a|kajal,bindi|south .4
 ponni|6|0|0|0|8|sari|-|3a6444|8a2a2a|kajal,bindi|south .5
-tulsi|5|0|0|0|2|sari|-|34547a|7a5a3a|kajal,bindi|south .3
+tulsi|5|0|0|0|2|sari|-|34547a|2c4262|kajal,bindi|south .3
 bijli|4|0|1|0|9|ghagra|veil:a02c26|8a2a2e|2c4a5a|kajal,tikka|north .2
 revati|5|0|0|0|8|sari|-|b8862e|6a2a2a|kajal,bindi|south .4
 ketaki|3|0|1|0|11|sari|-|cfa23a|7a2c3a|kajal,bindi|

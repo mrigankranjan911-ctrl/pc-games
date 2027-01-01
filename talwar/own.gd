@@ -172,7 +172,7 @@ void fragment() {
 	float deep = 1.0 - smoothstep(0.10, 0.45, tone.g);
 	rel = mix(rel, pow(rel, vec3(1.25)), deep);
 	vec3 c = rel * tone * 0.70;
-	vec3 lip = mix(vec3(0.95, 0.72, 0.70), vec3(0.96, 0.62, 0.58), lady) * mix(tone, vec3(0.45, 0.24, 0.16), 0.30) * clamp(dot(rel, vec3(0.45)), 0.35, 1.3);
+	vec3 lip = mix(vec3(0.95, 0.72, 0.70), vec3(0.86, 0.50, 0.50), lady) * mix(tone, vec3(0.45, 0.24, 0.16), mix(0.30, 0.55, lady)) * clamp(dot(rel, vec3(0.45)), 0.35, mix(1.3, 0.95, lady));
 	c = mix(c, lip, m.b * 0.6);
 	float ao = COLOR.r;
 	c *= mix(vec3(0.62, 0.38, 0.32), vec3(1.0), ao);
@@ -183,12 +183,16 @@ void fragment() {
 	c = mix(c, min(tone * vec3(1.45, 1.05, 0.95), vec3(0.8)), a.g * scar * 0.8);
 	c *= 1.0 - m.g * kajal * 0.80;
 	float rough = max(h.g, h.b) * stubble;
-	float k = max(h.r * 0.92, max(rough * (0.16 + 0.30 * s), grows(h, a, texture(t_curl, UV).r * smoothstep(14.0, 30.0, -VERTEX.z)) * mix(0.50 + 0.30 * s, 0.85, smoothstep(14.0, 30.0, -VERTEX.z))));
+	// a woman's brows are drawn a little fuller than the photo gives them, and always darker than fair hair
+	float brow = max(h.r * 0.92, smoothstep(0.10, 0.42, texture(t_hair, UV, 2.2).r) * (0.55 + 0.35 * s) * lady);
+	// down at the edge of the hair, so that it doesn't start at a line
+	float down = smoothstep(0.03, 0.50, textureLod(t_more, UV, 5.8).r) * (0.30 + 0.70 * s) * scalp * lady;
+	float k = max(max(brow, down), max(rough * (0.16 + 0.30 * s), grows(h, a, texture(t_curl, UV).r * smoothstep(14.0, 30.0, -VERTEX.z)) * mix(0.50 + 0.30 * s, 0.85, smoothstep(14.0, 30.0, -VERTEX.z))));
 	k = max(k, m.r * mix(0.74 + 0.22 * s, 0.90 + 0.10 * s, lady) * scalp);
 	k = clamp(k * (1.0 - a.g * scar * 0.8), 0.0, 1.0);
 	float under = smoothstep(0.55, 0.95, m.r) * step(0.5, scalp);      // the skin beneath thick hair is as dark as the hair
 	k = max(k, under);
-	c = mix(c, hair_c * (0.65 + 0.7 * s) * (1.0 - 0.50 * under), k);
+	c = mix(c, hair_c * (0.65 + 0.7 * s) * (1.0 - 0.50 * under) * (1.0 - 0.45 * lady * step(0.02, brow) * (1.0 - under)), k);
 	ALBEDO = lit(pow(c, vec3(0.4545)));
 	NORMAL_MAP = mix(texture(t_skin_n, UV).rgb, texture(t_old_n, UV).rgb, aged);
 	NORMAL_MAP_DEPTH = 0.9 + 0.5 * aged;
@@ -211,8 +215,8 @@ void fragment() {
 	vec2 d = UV - 0.5;
 	c *= 1.0 - 0.55 * smoothstep(0.10, 0.34, abs(d.y) + 0.35 * max(abs(d.x) - 0.2, 0.0)) - 0.25 * smoothstep(0.0, 0.2, d.y);
 	ALBEDO = lit(pow(c, vec3(0.4545)));
-	ROUGHNESS = 0.07;
-	SPECULAR = 0.65;
+	ROUGHNESS = 0.12;
+	SPECULAR = 0.16;      // more than this and dark eyes turn grey with sky
 }
 ",
 	Jewel = "
@@ -227,7 +231,7 @@ void fragment() {
 	Lash = "
 render_mode cull_disabled, specular_disabled;
 uniform sampler2D t_lash : filter_linear_mipmap_anisotropic;
-void fragment() { ALBEDO = vec3(0.012, 0.009, 0.008); ALPHA = texture(t_lash, UV).a; ALPHA_SCISSOR_THRESHOLD = 0.35; }
+void fragment() { ALBEDO = vec3(0.012, 0.009, 0.008); ALPHA = texture(t_lash, UV).a; ALPHA_SCISSOR_THRESHOLD = 0.5; }
 ",
 	Hair = "
 render_mode cull_disabled, alpha_to_coverage;

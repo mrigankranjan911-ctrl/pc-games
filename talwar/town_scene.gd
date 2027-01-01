@@ -327,7 +327,7 @@ func _village_folk() -> void:
 	_add(Vector3(-7.4, 0, 2.0), 0.8, _look("m"), "sit-ground-idle")
 	_add(Vector3(-8.0, 0, 3.6), 1.4, _look("m"), "sit-ground-idle")
 	_add(Vector3(11.5, 0, 6.0), 2.0, _look("m", "kurta"), "chop-wood")
-	_add(Vector3(-11.0, 0, -4.0), 2.6, _look("f"), "farm-watering")
+	_add(Vector3(-9.4, 0, -3.2), 2.6, _look("f"), "farm-watering")
 	for i in 3:
 		_add(Vector3(-22.0 + i * 20.0, 0, 38.5), PI, _look("f" if i % 2 else "m", "kurta"), "farm-plantseed")
 	_walkers(9)

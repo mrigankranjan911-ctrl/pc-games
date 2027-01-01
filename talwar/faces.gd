@@ -35,7 +35,7 @@ static func own(pic: String, sex: String) -> Dictionary:
 	shape.merge(f.shape, true)
 	var o := {sex = sex, tone = f.tone, hair = f.hair, eye = f.eye, beard = f.beard if sex == "m" else 0, locks = f.locks, mark = f.mark.duplicate(), shape = shape}
 	if f.tone <= 1 and f.shape.get("north", 0.0) >= 0.7 or f.tone <= 1 and f.shape.get("east", 0.0) >= 0.9:
-		o.skin = Color(.70, .485, .385) if f.tone == 0 else Color(.64, .425, .315)      # paler than the sliders go
+		o.skin = Color(.61, .415, .325) if f.tone == 0 else Color(.56, .365, .265)      # paler than the sliders go
 	elif f.tone < 4:
 		o.tone += 2 if sex == "m" and f.tone in [1, 2] else 1      # the paintings are lit by lamps
 	return o

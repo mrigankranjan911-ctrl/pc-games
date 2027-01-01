@@ -8,6 +8,14 @@ func _init() -> void:
 	var w := Node3D.new()
 	root.add_child(w)
 	w.add_child(Field.new())
+	var board := MeshInstance3D.new()      # a plain board behind them
+	board.mesh = BoxMesh.new()
+	board.mesh.size = Vector3(8, 8, 0.1)
+	board.mesh.material = StandardMaterial3D.new()
+	board.mesh.material.albedo_color = Color(0.30, 0.27, 0.24)
+	board.position.z = -0.8
+	board.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	w.add_child(board)
 	Look.apply(root)
 	var ids := a.slice(2)
 	var see := root.get_visible_rect().size
@@ -33,7 +41,7 @@ func _init() -> void:
 	w.add_child(cam)
 	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
 	cam.size = 0.46 * ids.size() * 1000.0 / 1800.0
-	cam.position = Vector3(0, 1.70 + cam.size * 0.25, 7)
+	cam.position = Vector3(0, 1.64 + cam.size * 0.25, 7)
 	for i in 6:
 		await process_frame
 	RenderingServer.render_loop_enabled = true
