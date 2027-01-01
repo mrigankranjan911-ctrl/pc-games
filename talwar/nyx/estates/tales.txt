@@ -61,3 +61,66 @@
 > Fund a shelter and rotate the watch. | The forge expands without taking every able hand from the fields. The rota hangs beside the spring. | money -30, wealth 6, deed justice 1
 > Take the ore out by pack mule. | The order reaches town. The smith pays his workers, then complains about the road. | money 35, wealth 4, deed trade 2
 > Refuse the order until after harvest. | The grain is gathered on time. The buyer finds iron elsewhere. | food 2, wealth -2
+
+@ gaur_v/1 x
+: Kalu Dom says wild boar have rooted up the rice by the old wall. A contractor offers to fence the fields, though he wants the bricks meant for the ferry landing.
+> Mark the old wall and leave its bricks alone. | The contractor finds stone elsewhere. The boar still cross, but the bank remains safe for boats. | deed justice 2, wealth -2, path a
+> Pay for a thorn fence around the nearest paddies. | Rice near the lane is spared. The far plots remain open, and the bill is larger than the fence. | money -18, wealth 3, path b
+> Let the farmers set traps together. | They catch one boar and lose two nets. Kalu asks that nobody call it a harvest. | goods rice 1, deed learning 1, path b
+@ gaur_v/2a x
+: The landing is intact. Kalu's neighbors have made a watch list, but the families on the far plots say the list ends at the old wall.
+> Add the far households to the rota. | They agree to two nights a week. A boy draws the schedule on a rice sack. | deed justice 1, morale 2
+> Hire a watchman for the whole bank. | He keeps the ferry steps clear and refuses to chase boar. The farmers pay half his wage. | money -20, wealth 4
+> Ask the contractor to finish the fence elsewhere. | He takes a smaller payment and uses woven cane. It will need mending next monsoon. | money -10, wealth 3
+@ gaur_v/2b x
+: The grain near the lane is safe, but pigs have found a gap where a ditch was filled for a cart road.
+> Dig the ditch back out with the farmers. | The road narrows; water runs away from the rice. The contractor calls it poor engineering. | wait 1, wealth 3, deed justice 1
+> Pay for a gate on the cart road. | Carts pass by day. The keeper is told to close it at dusk and does. | money -16, wealth 4
+> Sell the remaining rice before another raid. | Buyers come early and bargain hard. The far households get coin, not grain. | money 18, deed trade 1
+@ gaur_v/3 x
+: A wet harvest is coming. The rice stores are low, and the old ferry landing can carry grain from the next bank if it is repaired.
+> Repair the landing and borrow grain for seed. | The ferry makes its first trip before noon. Kalu writes the borrowed measure on a wall. | money -24, food 2, wealth 5
+> Store what remains behind the thorn fence. | Fewer sacks are lost to animals, but the far families still need somewhere dry. | goods rice 1, wealth 2
+> Spend the money on seed instead. | More fields get planted. The ferry steps stay broken until someone has spare hands. | money -12, food 3, wealth -2
+
+@ malda/1 x
+: Karim Jola has silk ready for market and a debt note from a buyer who has not returned. Two foreign factors offer cash today, each asking him to sign away the next year's weave.
+> Ask the weavers to check the note and the weight. | They find the buyer's seal is genuine but the silk measure is short by a hand. Karim can claim the balance. | deed learning 2, path a
+> Take one factor's advance for this batch only. | The money buys thread and medicine. The contract's last line says next year too. | money 60, wealth 4, path b
+> Sell the silk in smaller lots at the river steps. | The first pieces go quickly. Karim loses a day to counting and refuses to hurry the rest. | wait 1, deed trade 1, path b
+@ malda/2a x
+: The weavers have the note and the factor has the short measure. He asks Karim to settle privately before his rival hears about it.
+> Bring both factors to the same table. | They compare scales. One admits his clerk copied the wrong figure; the other buys a fair share. | deed justice 2, wealth 4
+> Take the balance in thread instead of coin. | The factor pays in fine silk thread. Karim's apprentices can work through the next season. | goods silk 1, wealth 3
+> Put the debt claim before the town clerk. | The clerk accepts the paper and says the hearing will follow the next market day. | wait 7, deed honour 1
+@ malda/2b x
+: The advance has carried Karim through the week. A loom belt snapped, and the factor's agent says repair money is not part of the bargain.
+> Buy a belt from the local leatherworker. | The loom is running by morning. The agent says nothing; the leatherworker sends tea. | money -14, wealth 4
+> Have Karim teach two apprentices to repair it. | They spoil one belt before they get it right. Karim is more patient than the factor expected. | goods silk -1, deed learning 2
+> Accept the factor's repair fee. | The machine is mended today. The debt grows by another line in the ledger. | money -20, wealth 2
+@ malda/3 x
+: The next silk season is near. Karim wants dependable thread, clear accounts and one evening when no buyer stands beside the loom.
+> Fund a shared thread store run by the weavers. | Each loom contributes a little. The account has three signatures and one smudge of tea. | money -30, wealth 6, deed justice 1
+> Sell the remaining silk to the highest bidder. | The price is good and the order large. Karim asks who will weave the buyer's next design. | money 45, wealth 5, deed trade 2
+> Give the apprentices the first loom hours. | They make uneven cloth, then improve it. Karim spends more time correcting than he planned. | wealth 3, deed learning 2
+
+@ murshidabad/1 x
+: Seth Hira's new houses have drawn a second lender to the same street. Both claim the lane outside their doors; a silk cart can no longer turn.
+> Have the cartmen mark the turning space. | The drivers show where the axle needs room. Both lenders object until a cart tries the turn. | deed learning 1, path a
+> Pay masons to widen the lane. | The cart clears the corner. The mason says the walls were not built for commerce. | money -35, wealth 6, path b
+> Let the lenders settle it between themselves. | They exchange letters for a week. Silk sits in the sun while the lane stays blocked. | wealth -4, path b
+@ murshidabad/2a x
+: The cartmen's chalk line holds. One lender has put a bench across it for his clients and calls the bench temporary.
+> Ask the court clerk to record the shared way. | The clerk enters the line in the street book. The bench is carried indoors before supper. | deed justice 2
+> Give each lender half the turning space. | A narrow cart makes it through. A wide one still has to reverse twice. | wealth 2, deed peace 1
+> Charge a lane fee to fund repairs. | Shopkeepers pay reluctantly; the clerk collects promptly. | money 20, wealth 4, deed trade 1
+@ murshidabad/2b x
+: The walls have been set back, but the masons found an old drain under the lane. The first rain has filled it with silt.
+> Hire the masons to clear and line the drain. | Water runs toward the river instead of the shop doors. The shopkeepers bargain about the bill. | money -20, wealth 5
+> Let each shop clear the stretch by its door. | The near end is clean. The far end stays blocked because nobody claims it. | wealth 1, deed peace -1
+> Ask the lenders to pay for the work. | They each offer half and insist the other start. Seth Hira writes both names down. | deed justice 1, wait 2
+@ murshidabad/3 x
+: The silk carts are moving again. Seth Hira proposes a covered market bay, while the shopkeepers ask for a public drain before another roof.
+> Build the drain and keep the lane open. | It costs more than the merchants hoped. Their next cart arrives without a crowd behind it. | money -28, wealth 6, deed justice 1
+> Put up the market bay first. | Silk can wait under shade. Rainwater still crosses the street at ankle height. | money -35, wealth 7, deed trade 1
+> Collect small dues for both projects. | The account grows slowly. Seth Hira puts the ledger where the shopkeepers can inspect it. | money 10, wealth 4, deed honour 1
