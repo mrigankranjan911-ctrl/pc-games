@@ -1,0 +1,151 @@
+# Kind|What someone using the place says
+rich village|The grain bins are full enough that the rats have started negotiating for rent.
+poor village|The well is deep, the bucket is sound, and there is not much else to lift.
+squeezed village|The collector has taken the seed measure too. The fields will remember that.
+rich city|The market lamps stay lit late, and the watch has begun to charge for the privilege.
+poor city|Even the beggar has moved to a street with better foot traffic.
+besieged city|The wall is holding. The price of onions has decided not to.
+well|We have clean water now. The bucket comes up heavier than the arguments.
+well|The new rope has not snapped once, which is more than the old one could claim.
+well|I draw before sunrise and still meet three neighbors with the same plan.
+well|The stone lip is smooth from hands. The mason is paid and pleased to be forgotten.
+well|They set the well near the road. Travelers pay for water and leave the lane dusty.
+well|The water is sweet in the morning and tastes of the whole village by evening.
+well|A covered well gives us shade. The keeper says shade costs less than fever.
+well|We take turns at the wheel. Even the old men have stopped pretending they cannot lift.
+tower|The watchman sees carts two miles out and knows which ones bring grain.
+tower|The tower is high enough to spot rain, bandits, and the tax man all at once.
+tower|We climb to cool off. The guard says that is not why it was built.
+tower|The new stair is sturdy. Nobody has volunteered for the first night watch.
+tower|From up there the fields look peaceful. The village knows better.
+tower|Our bell carries to the next hamlet. They ring theirs back when the road is clear.
+tower|The watch can see the river bend now. The ferryman still sees us first.
+tower|It cost a lot of brick. At least the pigeons have moved somewhere expensive.
+granary|The new roof keeps rice dry. We have learned to count before the rain.
+granary|The store has two keys. Neither keeper can say the other took a sack.
+granary|We put grain aside for seed. The children keep asking when we will eat it.
+granary|The bins are raised above the damp. The rats have filed a complaint with the carpenter.
+granary|Every household knows its measure. The clerk cannot remember his own.
+granary|A full granary makes a poor harvest less frightening, not less poor.
+granary|The keeper records each bag at the door. He now knows everyone's handwriting.
+granary|We built another bin. The harvest is smaller this year, but the roof is ready.
+road|The carts cross without losing a wheel. Drivers now lose time arguing about the toll.
+road|The road has stone under it and dust over it. That is progress here.
+road|Our market is nearer now. The trader still claims the journey is longer.
+road|The new road goes around the fields. The oxen are grateful; the farmers are not.
+road|A good road brings work and strangers. We try to charge the strangers less.
+road|The ruts are filled and the old complaints have nowhere to stand.
+road|The bridge road is passable after rain. We have stopped calling mud a second river.
+road|We can send grain before it spoils. We still argue over who loads the cart.
+mill|The mill turns before dawn. The miller says that is a household matter.
+mill|Our flour comes back quickly, and the stones no longer bite the grain.
+mill|The new wheel is quiet. The miller says it is because we paid him.
+mill|We share the grinding hours now. Nobody is delighted, which means it is fair.
+mill|The mill can take two sacks at once. The line outside can take all morning.
+mill|A good stone costs coin. A broken stone costs a harvest.
+mill|The miller keeps one measure for himself and one for the public. We check both.
+mill|The wheel runs on canal water. The canal keeper has learned to arrive early.
+school|The children have a roof and chalk. The teacher has asked for a quieter wall.
+school|The copybooks are dry. The pupils have become bold enough to correct me.
+school|We send three children at a time. The others teach their parents at home.
+school|The lesson room is small but full. The teacher has begun charging for the extra bench.
+school|A girl reads the market notice aloud. The clerk now writes more carefully.
+school|The slate pile is growing. So is the list of children who want one.
+school|We have a school bell. It rings when the teacher is ready, not when the boys are.
+school|The new room faces the road. Travelers ask directions and leave with a lesson.
+healer|The healer has clean water and a dry shelf. We have fewer reasons to visit.
+healer|The new room holds two beds. The healer says it holds three if everyone behaves.
+healer|The herb jars are labeled. The patients still ask for the red one.
+healer|We share the healer's fee by household. The sick no longer hide until harvest.
+healer|A roof keeps the medicine dry. The healer keeps the roof from becoming a patient.
+healer|The village fund paid for the room. We are trying not to spend it all on the door.
+healer|The healer sees people at the same hour each day. The queue has become orderly and louder.
+healer|We built a clean room apart from the cattle. The cattle objected first.
+house|The roof does not leak now. We have discovered the ceiling has its own cracks.
+house|A second room lets the loom stay dry. The family still eats in the first one.
+house|The new doorway is wide enough for a grain sack and a guest.
+house|We raised the floor above the water mark. The flood has started aiming higher.
+house|The walls are thick, the roof is sound, and the rent is due at dawn.
+house|A proper home has a place for tools. Ours has a place for every tool except the hammer.
+house|We built the room ourselves. The carpenter inspected it and found a new trade.
+house|The house is warm in winter. In summer it remembers every brick.
+sarai|The caravan has a dry bed and a secure courtyard. The goat has no room for complaint.
+sarai|Water is drawn before the drivers arrive. The keeper now sleeps after noon.
+sarai|The new roof covers the baggage. It also covers the keeper's new stool.
+sarai|We charge by cart, not by the driver's story. The fee is easier to count.
+sarai|A traveler can sleep and leave before sunrise. The cook has learned their names anyway.
+sarai|The walls keep the night wind out. They keep the gossip in.
+sarai|The well is inside the yard. The queue has become a meeting of merchants.
+sarai|We built a guest room for officials. They still prefer the best room in the house.
+bazaar|The stalls are marked by trade. Customers can find the spice seller without asking the tailor.
+bazaar|A covered lane keeps cloth dry. Buyers have moved their bargaining under it.
+bazaar|The public weights are at the gate. Sellers have learned to bring honest ones.
+bazaar|The new row has more shops than shade. The shade seller is doing well.
+bazaar|We have a cleaner market and a longer list of cleaning fees.
+bazaar|The morning crowd is larger. The afternoon arguments are now easier to hear.
+bazaar|A place for every trade, and still the fish seller takes the corner.
+bazaar|The buyers come back because the measure is fair. The sellers say the buyers are too particular.
+canal|The water reaches the lower fields now. The upper fields ask for a second canal.
+canal|We dug it together and argue over it separately. That is how most things work.
+canal|The channel is lined with stone. The water has stopped taking the road instead.
+canal|Our turn is posted on a board. The guard has started reading it too.
+canal|A clean sluice saves the seed crop. The carpenter has been paid in grain.
+canal|The new branch is narrow but useful. The water keeper says narrow is easier to watch.
+canal|The canal flows before dawn. A farmer arrives before it does.
+canal|The banks hold after rain. We have stopped calling every overflow a blessing.
+karkhana|The workshop has a roof and a steady order. The artisans have asked for steady pay as well.
+karkhana|The new tools make finer work. The master says they make finer mistakes too.
+karkhana|We can take larger orders now. We still choose which ones deserve our time.
+karkhana|The dye vats are covered. The cloth no longer changes color with the weather.
+karkhana|The apprentices have benches of their own. They are learning which tools are not for sharing.
+karkhana|The workshop belongs to the city. The work belongs to the people who know it.
+karkhana|We have room for one more loom. The weavers have opinions about who gets it.
+karkhana|The master is proud of the new press. He has begun charging admission to look at it.
+mint|The new dies strike clean coins. Merchants have stopped weighing every one twice.
+mint|The silver is counted at the door and again at the press. The clerk dislikes neither count.
+mint|We repaired the dies before striking more. The bazaar has learned patience at last.
+mint|The mint is busy, the guards are paid, and the master is still missing one file.
+mint|A clear coin brings trust. A clear account brings fewer friends to the clerk.
+mint|The press works steadily. The workers ask for a better roof over the furnace.
+mint|The city has enough small change for a market day. The money changer wants a holiday.
+mint|Our seal is legible on every coin. The old coins are not impressed.
+walls|The new stones fit the old wall. The mason says the old wall was the difficult part.
+walls|The gate is repaired and the carts pass. The watch still wants a second lantern.
+walls|A wider parapet gives the guard room to turn around. He says that is a luxury.
+walls|The wall stands after the rain. The plaster has begun to negotiate.
+walls|We have a new watch stair. The captain now reaches the top before the complaint.
+walls|The city paid for stone and lime. The masons asked to be paid in coin.
+walls|The repaired gate opens without a shout. The gatekeeper has not adjusted to that.
+walls|The wall is sound enough for another year. The enemy has been informed.
+stores|The public store has two keepers and one book. The book has become the most guarded thing.
+stores|Grain, salt, and cloth have their own shelves. The clerk has begun to label the clerk.
+stores|The store roof holds. The quartermaster has put his chair beneath the best beam.
+stores|We made room for a reserve. Traders have started asking whether reserve means for sale.
+stores|Every sack has a mark. The rats have learned to read the grain labels.
+stores|The store opens at set hours. Everyone arrives one hour early.
+stores|A raised floor protects the grain. The keeper still checks every sack by hand.
+stores|We have enough to last a lean week. The city now argues over what counts as lean.
+hospital|The hospital has clean water and clean sheets. The patients have brought their own blankets.
+hospital|The healer can see more people in a day. The clerk can write down more names too.
+hospital|Two beds are new and one is always taken by a guard who says he is resting.
+hospital|The medicine cabinet locks. The healer keeps the key and the patients keep asking.
+hospital|A dry ward costs coin. A wet ward costs more, though nobody can say how much.
+hospital|The city pays for the room. The cooks still donate the broth.
+hospital|We have a place for the injured after a fight. The quiet afterward is less crowded.
+hospital|The healer has a bench by each bed. Visitors have stopped standing in the doorway.
+college|The college has a library room and a roof that keeps books dry.
+college|Students argue over the text, then over the tea. Both disputes are well attended.
+college|The new copyist can finish a page before the lamp runs out.
+college|We have more shelves than books. The librarian is filling both with rules.
+college|A lecture room holds forty. Forty-one have arrived and none will leave.
+college|The teacher has light to read by. The pupils can no longer blame the dark.
+college|The books are kept in order. The scholars have not yet agreed to follow them.
+college|The college doors open before sunrise. The first student is the porter.
+wonder|The new pavilion has shade at noon. By evening, the whole city has come to sit in it.
+wonder|The fountain works without a pump. The engineer refuses to explain it twice.
+wonder|The garden bridge is admired by everyone who has not carried a cart over it.
+wonder|The marble screen keeps the sun out and the breeze in. The keeper takes credit for both.
+wonder|The city built a view of the hills. The hills have not paid rent.
+wonder|The clock marks the hour correctly. The watchmen still arrive late.
+wonder|Visitors praise the carved stone. The mason points out the uncarved side.
+wonder|The pavilion cost a year's revenue. It holds a cool afternoon and a great many opinions.
