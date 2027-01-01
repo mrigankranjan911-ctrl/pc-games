@@ -1,0 +1,63 @@
+# Village stories in three meetings; stage two follows path a or b from stage one.
+@ maner/1 x
+: Makhdum Yahya's sugar press has stopped. The owner says the saint's water wheel has taken the stream; the pressman says the wheel is simply old.
+> Have the wheelwright inspect both channels. | He finds silt in the press race and a cracked pin at the tomb. Makhdum Yahya asks who will pay first. | money -12, deed learning 1, path a
+> Offer the pressman a loan for a new pin. | The press turns again by dusk. He keeps the loan written on the back of a sweet wrapper. | money -25, wealth 5, deed trade 1, path b
+> Leave them to settle it. | The argument lasts longer than the sugar season. The next batch will be smaller. | wealth -3, path b
+@ maner/2a x
+: The wheelwright's marks show two repairs are needed. The tomb keeper has brought tea; the pressman has brought a bill with no total.
+> Pay for the pin, let the keeper clear the race. | Water reaches both wheels. The keeper says the saint would have preferred the paperwork shorter. | money -18, wealth 4, deed peace 1
+> Ask the two men to share the cost. | They bargain over every dam, then sign. Makhdum Yahya keeps the paper safe from the tea. | money -9, deed justice 1
+> Close the press until they agree. | The pressman sits on a sack of sugar and waits. The shopkeepers do not. | wealth -4, morale -1
+@ maner/2b x
+: The press has run on the loan. The sweet seller wants payment today; the pressman says his first sack has not yet reached Patna.
+> Let him sell one sack before the debt is due. | The lender objects, then takes a box of laddus as interest. | wait 2, deed peace 1
+> Have Yahya read the note aloud. | The amount is clear; the deadline is not. The lender agrees to return after the next market. | deed justice 2
+> Buy the first sack yourself. | You get warm sugar and a very patient debtor. The seller keeps the change. | money -30, goods sugar 1, deed trade 1
+@ maner/3 x
+: Makhdum Yahya asks for the year's account. The press is working; nobody has agreed whether its water belongs to the shrine or the market.
+> Record a shared schedule beside the channel. | Both wheels get their hours. The keeper asks for a roof over the notice before the rains. | money -8, deed justice 2, wealth 3
+> Sell the pressman's surplus in town. | The sweets fetch a fair price. The market wants another load next week. | money 24, deed trade 2, wealth 4
+> Set aside sugar for the poor households. | The sack empties before noon. Yahya knows who carried it, and does not ask for names. | goods sugar -1, deed peace 2
+
+@ arrah_v/1 x
+: Babu Jagat's grain carts keep passing the boundary stone at night. His cousins say the field is theirs; the men guarding it are on opposite payrolls.
+> Walk the boundary with both families. | The oldest woman points out a neem tree the surveyor missed. Neither cousin likes her memory. | deed justice 2, path a
+> Hire one escort for each cart. | The grain reaches market. The escorts refuse to share a fire, though they share the road. | money -20, path b
+> Take the disputed grain into your own store. | Nobody fights in front of you. Both cousins go home and sharpen their claims. | goods grain 1, renown -2, path b
+@ arrah_v/2a x
+: The neem tree is now the boundary. A cousin has put a new marker three paces east and says the old woman measured from the wrong side.
+> Bring the village women to witness the line. | They name the trees, wells and graves along it. The surveyor copies their words carefully. | deed justice 2
+> Ask each cousin to plant half the field. | They accept. The first harvest will test whether they can share a threshing floor. | deed peace 1, wait 1
+> Pay a clerk to draw a fresh map. | The ink is good. One cousin says the map has insulted his grandfather. | money -15, deed learning 1
+@ arrah_v/2b x
+: The escorts report that one cousin's men took a sack from the other cart. Both sides claim it was a toll.
+> Compare the cart tallies in the open. | One missing sack appears in a guard's hut. Babu Jagat makes him carry it back himself. | deed justice 2, morale 1
+> Pay the loss and end the watch. | The carts resume. The cousins still will not share a cup. | money -18, deed peace 1
+> Dismiss both escorts and keep the grain. | You avoid another fight and acquire two lasting complaints. | goods grain 1, renown -3
+@ arrah_v/3 x
+: The next sowing depends on whether the two households will use the same strip of land. Babu Jagat has brought one plough and no opinion.
+> Put both names on the seed account. | Each family contributes a bullock. The account is legible, which surprises them all. | deed justice 2, wealth 3
+> Lease the field to a third farmer. | A neutral tenant offers rent in grain. The cousins agree because neither has to yield first. | money 16, deed trade 1
+> Leave the field fallow for a season. | The quarrel cools. So does the income from that strip. | wealth -3, deed peace 1
+
+@ rajgir/1 x
+: Bhikhari Manjhi found iron filings beside the spring path. A tiger took a goat there last night, and the smith wants the ore hauled before anyone else sees it.
+> Send scouts first, with the herders guiding them. | They find fresh paw marks and a safer track to the ore. The smith waits with a cart and a blunt spear. | wait 1, deed learning 1, path a
+> Pay the smith to buy ore from the next valley. | He agrees, but his mule train will miss this week's market. | money -22, path b
+> Let the men go up armed. | They return with half a basket and one torn sleeve. The goat's owner wants to know who pays. | men -1, deed battle 1, path b
+@ rajgir/2a x
+: Scouts mark the tiger's path away from the hot springs. The smith can work safely now, but the herders want the route closed at dusk.
+> Close the path after sunset. | The ore cart makes its trips by daylight. The herders keep their goats nearer home. | wealth 4, deed peace 1
+> Build a watch shelter at the fork. | The sentry gets a roof. The mason asks whether the village will maintain it. | money -20, wealth 5
+> Move the smithy down from the hill. | The furnace is safer and the ore haul longer. The smith counts the extra mule hire twice. | money -15, wealth 2
+@ rajgir/2b x
+: The ore came from outside the village. The smith has paid for it; now the mule owner says his animal was bitten on the return path.
+> Call the healer and inspect the track. | The bite is old and the mule is fit to travel. The owner accepts a little grain for the delay. | goods grain -1, deed justice 1
+> Pay for a new mule hire. | The iron arrives late but intact. The smith gives the driver a knife for his trouble. | money -14, deed trade 1
+> Ask the herders to escort the next cart. | They agree if the smith repairs two bells for their goats. | wait 2, deed peace 1
+@ rajgir/3 x
+: The smith offers a larger iron order. Bhikhari Manjhi says the path is safe enough by day and asks who will keep watch when the crop needs tending.
+> Fund a shelter and rotate the watch. | The forge expands without taking every able hand from the fields. The rota hangs beside the spring. | money -30, wealth 6, deed justice 1
+> Take the ore out by pack mule. | The order reaches town. The smith pays his workers, then complains about the road. | money 35, wealth 4, deed trade 2
+> Refuse the order until after harvest. | The grain is gathered on time. The buyer finds iron elsewhere. | food 2, wealth -2
