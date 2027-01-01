@@ -344,7 +344,7 @@ static func week(w: World) -> void:
 		var to: float = 41.0 + v.rel * 0.15
 		for b in v.built:
 			to += VILLAGE[b][4]
-		to += [9.0, 0.0, -14.0][v.tax] if village_yours(w, id) else 0.0
+		to += [9.0, 0.0, -14.0][v.tax] if village_yours(w, id) else (-14.0 if w.s.realms.get(w.s.cities[d.city].realm, {}).get("levy", false) else 0.0)     # a king short of money squeezes
 		to += extra(w.s.cities[d.city], "villages")
 		if v.trouble != "none":
 			to -= 9.0

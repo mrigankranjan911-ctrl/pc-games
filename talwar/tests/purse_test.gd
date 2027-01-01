@@ -85,7 +85,25 @@ func ruin() -> void:
 	check(men_[1] < men_[0] * 0.8, "money can hurt a king")
 
 
+## Squeezed villages get poorer.
+func squeeze() -> void:
+	var got := []
+	for on in [false, true]:
+		var o := begin(9)
+		var sum := 0.0
+		for i in 20:
+			for c in o.s.cities: o.s.cities[c].realm = "mewar" if c == "udaipur" else o.s.cities[c].realm
+			o.s.realms.mewar.levy = on
+			Estate.week(o)
+		for v in o.s.villages:
+			if World.data.villages[v].city == "udaipur": sum += o.s.villages[v].wealth
+		got.append(sum)
+	print("udaipur's villages after twenty weeks: wealth %d, squeezed %d" % got)
+	check(got[1] < got[0] - 15.0, "a king's squeeze hurts")
+
+
 func rules() -> void:
+	squeeze()
 	# A king who can't pay
 	var w := begin(5)
 	w.s.realms.bijapur.gold = 0.0
