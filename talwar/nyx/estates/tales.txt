@@ -1006,3 +1006,66 @@
 > Keep a daily register and give a weaver a sealed key. | The shop opens early and every bundle is counted. The guard moves to the market lane. | wealth 4, deed justice 1
 > Pay for a night guard through the silk season. | The stock stays locked. Wages and rent reduce the shop's margin. | money -24, wealth 3
 > Keep both keys with Chitra and open by appointment. | The stock is secure. Small weavers wait longer for silk than they used to. | wealth 2, deed peace 1
+
+@ alagar/1 x
+: Kallar Virappa's cotton bales were held at the hill path by men demanding a fee to pass the grove. The cart drivers say the fee has no village mark.
+> Ask the grove keepers to show the old path agreement. | The keepers recognize no fee. They walk the carts along the marked route and name the men who stopped them. | deed justice 2, path a
+> Pay once and get the cotton to market. | The bales arrive before dusk. The drivers ask whether the same men will stop them next week. | money -16, path b
+> Send the carts around the hill. | The cotton avoids the grove. The long road costs an ox's feed and one market day. | goods grain -1, wait 1, path b
+@ alagar/2a x
+: The marked path is open. The grove keepers ask for a repaired signpost, and the cart owners ask who will pay for the work.
+> Have cart owners provide timber and keepers set the post. | The route is visible from the bend. The cart owners agree to maintain it each harvest. | deed peace 2, wealth 3
+> Pay a carpenter to carve a durable marker. | The sign will last. The carpenter asks the keepers to protect his tools while he works. | money -14, wealth 4
+> Leave the route unmarked and travel in groups. | Carts move safely in daylight. Solo travelers still avoid the grove. | deed justice 1, wait 1
+@ alagar/2b x
+: The longer road cost an ox's feed. The cartman asks for a shared water stop before taking cotton past the hill again.
+> Pay for a covered water jar and appoint a keeper. | The jar is filled before each market run. The keeper gets a coin from every cart. | money -12, wealth 4
+> Ask the grove keepers to open their spring. | They permit water at the outer stone. Cartmen agree not to cut through the trees. | deed peace 2
+> Send the cotton only with a full convoy. | The convoy is safe, but small farmers must wait until enough bales gather. | wealth 2, deed trade 1
+@ alagar/3 x
+: Cotton buyers are willing to return. The village has a marked path, a water stop or a convoy rule to keep the road usable.
+> Keep the marked path and collect no private fee. | The post is checked after each rain. Cart owners and grove keepers share the work. | wealth 4, deed justice 2
+> Maintain the water stop from a small cart fee. | Travelers find water in the heat. The keeper posts the rate beside the jar. | money 12, wealth 3
+> Use scheduled convoys until the path is quiet. | The cotton reaches town safely. A small buyer may not have enough bales to join. | deed peace 1, wealth 2
+
+@ korkai/1 x
+: Maraikkayar Umar's pearl buyers are waiting offshore, but the boatmen say the shallow landing is too crowded with fish baskets to unload safely.
+> Set an unloading order with the fishers and buyers. | Fish goes first on the morning tide, pearls after. Nobody loses a basket to the water. | deed peace 2, path a
+> Pay for a second landing platform. | The pearl boats can unload apart from the fishers. The carpenters need timber before the next tide. | money -28, wealth 5, path b
+> Send the pearl boats to the deeper anchorage. | The boats remain safe. Buyers pay less after the extra trip and waiting. | money 20, wealth 2, path b
+@ korkai/2a x
+: The tide order is working. A buyer wants to arrive at night for the best water, while fishers say they cannot see his boat from shore.
+> Ask a pilot to meet the boat at the outer mark. | The pilot guides it in. The buyer pays the pilot directly and leaves a clear landing for fishers. | money 10, deed justice 1
+> Keep pearl unloading to daylight. | The buyer changes his schedule. Fishers know when the landing will be busy. | wealth 2, deed peace 1
+> Light a shore lamp and post a watcher. | The boat finds the mark. The watcher wants payment for oil and his night work. | money -12, wealth 3
+@ korkai/2b x
+: The platform has not been built. Carpenters ask whether the timber should be paid from pearl sales or cut from the boat shed.
+> Buy timber from the market and build by shares. | The platform is ready after the next tide. Fishers and pearl buyers both get a marked berth. | money -30, wealth 5, deed justice 1
+> Take timber from the old shed. | Work begins today. The boatmen have less cover from the coming rain. | wealth 3, deed honour -1
+> Keep the deeper anchorage for pearls. | No building cost is due. The boats pay in time and lose some buyers. | wealth 2, deed trade 1
+@ korkai/3 x
+: The landing is less crowded. Umar wants a regular tide board and the fishers want one place where their catch can be weighed before sale.
+> Set a shared tide board and fish scale. | The board lists pilot turns; the scale sits under shade. Both groups appoint a keeper. | money -18, wealth 5, deed peace 2
+> Expand the pearl platform first. | More boats can unload at once. Fishers keep weighing baskets on the wet sand. | money -24, wealth 4, deed trade 1
+> Keep the landing small and stagger arrivals. | No new fee is needed. Buyers and fishers both spend longer waiting for their turn. | deed honour 1, wealth 2
+
+@ karaikudi/1 x
+: Chettiar Muthu has lent rice to three households. One says it repaid in coin, another says in rice, and the third has no witness for either payment.
+> Open the ledger and hear each household separately. | The coin payment is marked. The rice measure is not. The third household is given time to find its witness. | deed justice 2, path a
+> Cancel the smallest debt to settle the street. | The household is relieved. The others ask whether their payments can be reconsidered too. | money -18, deed peace 1, path b
+> Take grain from the store against all three notes. | Muthu recovers his loan quickly. The households say the amount is larger than the debt. | goods rice 2, deed trade 1, path b
+@ karaikudi/2a x
+: Two debts are now clear. The third household's witness was away in the next town and has returned with a small bundle of receipts.
+> Compare the receipts with the ledger entries. | One payment was recorded under a cousin's name. Muthu corrects the account and keeps the note. | deed justice 2
+> Ask the witness to confirm the rice measure before the council. | The witness remembers the sack, not its size. The household agrees to repay half in grain. | goods rice 1, deed honour 1
+> Give the household another week to produce proof. | The note remains open. Muthu stops lending until the question is settled. | wait 7, wealth -2
+@ karaikudi/2b x
+: Grain has been taken from the store. The householders ask for a new loan rule so a payment can be recorded even when the lender is away.
+> Keep a duplicate receipt with the borrower. | Muthu makes copies by hand. The next payment is signed by both sides. | goods paper -1, deed justice 2
+> Appoint a neighborhood witness for every payment. | The witness receives a small fee. Households no longer wait for Muthu to return from town. | money -8, wealth 3
+> Stop lending rice until the old notes are closed. | No new debt is added. A household that needs seed must borrow elsewhere. | wealth 2, deed peace -1
+@ karaikudi/3 x
+: The loans have been counted. Muthu asks whether to lend again before planting, and the households ask for terms they can read and keep.
+> Print a simple note with amount, date and witness. | Borrowers keep one copy and Muthu keeps another. The scribe charges less for the short form. | money -10, wealth 4, deed justice 2
+> Lend only from the rice reserve after harvest. | The store can refill before another loan. Some households wait a season for seed. | goods rice -1, deed honour 1
+> Sell grain at market and lend coin instead. | Households choose what to buy. Muthu's risk is clearer, and the grain stays in the store. | money 20, wealth 3, deed trade 1
