@@ -136,7 +136,7 @@ void fragment() {
 	METALLIC = 0.0;
 	SPECULAR = 0.25;
 	vec2 tilt = vec2(0.0);
-	if (kind == 1) { c *= pow(pow(skin, vec3(2.2)) * 0.70, vec3(0.4545)); ROUGHNESS = 0.55; SPECULAR = 0.4; BACKLIGHT = lit(skin) * vec3(0.3, 0.1, 0.06); }
+	if (kind == 1) { c *= pow(pow(skin, vec3(2.2)) * 0.70 * mix(vec3(1.0), vec3(0.78, 0.72, 0.68), smoothstep(0.24, 0.42, pow(skin.g, 2.2))), vec3(0.4545)); ROUGHNESS = 0.55; SPECULAR = 0.4; BACKLIGHT = lit(skin) * vec3(0.3, 0.1, 0.06); }
 	else if (kind == 2 || kind == 3) {
 		c = mix(vec3(1.0), c, 0.8) * (kind == 2 ? dye : dye2);
 		vec4 f = texture(weave, vec3(UV.x * 0.995, UV.y * 0.8, 1.0));

@@ -49,7 +49,7 @@ samudra|5|0|0|0|0|sari|-|c8702c|7a2a2a|kajal,bindi|south .4
 ponni|6|0|0|0|8|sari|-|3a6444|8a2a2a|kajal,bindi|south .5
 tulsi|5|0|0|0|2|sari|-|34547a|2c4262|kajal,bindi|south .3
 bijli|4|0|1|0|9|ghagra|veil:a02c26|8a2a2e|2c4a5a|kajal,tikka|north .2
-revati|5|0|0|0|8|sari|-|b8862e|6a2a2a|kajal,bindi|south .4
+revati|5|0|0|0|14|sari|-|b8862e|6a2a2a|kajal,bindi|south .4
 ketaki|3|0|1|0|11|sari|-|cfa23a|7a2c3a|kajal,bindi|
 rampyari|4|0|0|0|1|ghagra|veil:c8702c|a04a2a|c8702c|kajal,bindi|age .2
 @lords

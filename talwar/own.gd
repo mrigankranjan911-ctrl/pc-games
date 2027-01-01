@@ -13,12 +13,13 @@ const BEARDS := [["Clean", 0, 0, 0, 0, 0, 0], ["Stubble", 0, 0, 0, 0, 1, 0], ["M
 const PIECES := [[], [], ["BeardLip"], ["BeardLip", "BeardCurl"], ["BeardLip", "BeardChin"], ["BeardLip", "BeardShort"], ["BeardLip", "BeardFull"], ["BeardLip", "BeardCurl", "BeardLong"]]
 ## The pictures on the ready-made hair
 const MANES := {
-	f = {ManeKnot = "rehmanpolanski_hair_bun_brown", ManeBraid = "braid01", ManeTwin = "elvs_double_mh_braid", ManeFrench = "elvs_french_braid_variation", ManeCoil = "elvs_reverse_french_braid_bun", ManePony = "ponytail01", ManeLong = "long01", ManeSleek = "culturalibre_hair_01", ManeCurl = "toigo_curled_under_bob", ManeBlunt = "toigo_blunt_bob", ManeAfro = "afro01"},
-	m = {ManeShort = "short01", ManeCrop = "short02", ManeSide = "short04", ManeSwept = "short03", ManeSlick = "culturalibre_hair_02", ManeTousled = "culturalibre_hair_05", ManeLong = "long01", ManeSleek = "culturalibre_hair_01", ManeAfro = "afro01", ManePony = "ponytail01", ManeTop = "rehmanpolanski_hair_bun_brown"}}
+	f = {ManeKnot = "rehmanpolanski_hair_bun_brown", ManeBraid = "braid01", ManeTwin = "elvs_double_mh_braid", ManeFrench = "elvs_french_braid_variation", ManeCoil = "elvs_reverse_french_braid_bun", ManePony = "ponytail01", ManeLong = "long01", ManeSleek = "culturalibre_hair_01", ManeCurl = "toigo_curled_under_bob", ManeBlunt = "toigo_blunt_bob",
+		ManeDrawn = "rehmanpolanski_hair_bun_brown", ManePlait = "braid01", ManePlaits = "elvs_double_mh_braid", ManeInvert = "toigo_inverted_bob", ManeFringe = "toigo_blunt_bob_with_bangs"},
+	m = {ManeShort = "short01", ManeCrop = "short02", ManeSide = "short04", ManeSwept = "short03", ManeSlick = "culturalibre_hair_02", ManeTousled = "culturalibre_hair_05", ManeLong = "long01", ManeSleek = "culturalibre_hair_01", ManePony = "ponytail01", ManeTop = "rehmanpolanski_hair_bun_brown", ManeInvert = "toigo_inverted_bob", ManeFringe = "toigo_blunt_bob_with_bangs", ManeKnot = "rehmanpolanski_hair_bun_brown", ManeDrawn = "rehmanpolanski_hair_bun_brown", ManePlait = "braid01"}}
 ## How the hair's worn, and the pieces of it. A veil goes over a knot; a turban covers all but what hangs at the neck.
 const LOCKS := {
-	m = [["Combed back", ["ManeSlick"]], ["Cropped", ["ManeCrop"]], ["To the shoulders", ["ManeSleek"]], ["Topknot", ["ManeTop"]], ["Curls", ["HairCurl"]], ["Shaved, one lock", ["HairLock"]], ["Shaved", []], ["Tousled", ["ManeTousled"]], ["Side locks", ["ManeShort", "NapeZulf"]], ["Tied back", ["ManePony"]], ["Half tied up", ["ManeSleek", "HairBun"]], ["Down the back", ["ManeLong"]], ["Matted locks", ["HairMat"]], ["Short, parted", ["ManeShort"]], ["Brushed back", ["ManeSide"]], ["Swept aside", ["ManeSwept"]]],
-	f = [["In a knot", ["ManeKnot"]], ["In a plait", ["ManeBraid"]], ["Loose", ["ManeLong"]], ["Knot and jasmine", ["ManeKnot", "Gajra"]], ["Two plaits", ["ManeTwin"]], ["Cut to the jaw", ["ManeBlunt"]], ["Coiled plait", ["ManeCoil"]], ["Plaited from the crown", ["ManeFrench"]], ["High tail", ["ManePony"]], ["Long and thick", ["ManeSleek"]], ["Half tied up", ["ManeLong", "HairBun"]], ["Plait and jasmine", ["ManeBraid", "GajraLow"]], ["Turned under", ["ManeCurl"]], ["Tight curls", ["ManeAfro"]]]}
+	m = [["Combed back", ["ManeSlick"]], ["Cropped", ["ManeCrop"]], ["To the shoulders", ["ManeSleek"]], ["Topknot", ["ManeTop"]], ["Curls", ["HairCurl"]], ["Shaved, one lock", ["HairLock"]], ["Shaved", []], ["Tousled", ["ManeTousled"]], ["Side locks", ["ManeShort", "NapeZulf"]], ["Tied back", ["ManePony"]], ["Half tied up", ["ManeSleek", "HairBun"]], ["Down the back", ["ManeLong"]], ["Matted locks", ["HairMat"]], ["Short, parted", ["ManeShort"]], ["Brushed back", ["ManeSide"]], ["Swept aside", ["ManeSwept"]], ["To the jaw", ["ManeInvert"]], ["Straight fringe", ["ManeFringe"]], ["Brushed back, side locks", ["ManeSlick", "NapeZulf"]], ["Knot at the nape", ["ManeKnot"]], ["One plait", ["ManeDrawn", "ManePlait"]]],
+	f = [["In a knot", ["ManeKnot"]], ["In a plait", ["ManeDrawn", "ManePlait"]], ["Loose", ["ManeLong"]], ["Knot and jasmine", ["ManeKnot", "Gajra"]], ["Two plaits", ["ManeDrawn", "ManePlaits"]], ["Cut to the jaw", ["ManeBlunt"]], ["Coiled plait", ["ManeCoil"]], ["Plaited from the crown", ["ManeFrench"]], ["High tail", ["ManePony"]], ["Long and thick", ["ManeSleek"]], ["Half tied up", ["ManeLong", "HairBun"]], ["Plait and jasmine", ["ManeDrawn", "ManePlait", "GajraLow"]], ["Turned under", ["ManeCurl"]], ["Tight curls", ["HairCurl"]], ["Plait and gold", ["ManeDrawn", "ManePlait", "GajraGold"]], ["Loose, with flowers", ["ManeLong", "GajraBand"]], ["Half tied, with flowers", ["ManeLong", "HairBun", "GajraBand"]], ["Plait and fringe", ["ManeBraid"]], ["Two plaits and fringe", ["ManeTwin"]], ["Short behind", ["ManeInvert"]], ["Straight fringe", ["ManeFringe"]]] }
 const MARKS := [["scar", "Scar"], ["tilak", "Tilak"], ["bindi", "Bindi"], ["kajal", "Kajal"], ["mole", "Mole"], ["tikka", "Brow jewel"]]
 const SHAPES := [
 	["Face", [["long", "Round to long"], ["full", "Thin to full"], ["jaw", "Jaw"], ["bones", "Cheekbones"], ["hollow", "Hollow cheeks"], ["chin", "Chin"], ["chinlong", "Chin length"], ["ears", "Ears"]]],
@@ -45,7 +46,7 @@ static func roll(sex: String, samaj: String, rng: RandomNumberGenerator) -> Dict
 	shape.east = snappedf(clampf(f[1] + rng.randfn() * 0.08, 0, 1), 0.05)
 	shape.south = snappedf(clampf(f[2] + rng.randfn() * 0.12, 0, 1), 0.05)
 	shape.age = snappedf(rng.randf() * 0.15, 0.05)
-	return {sex = sex, tone = rng.randi_range(f[3], f[4]), hair = 0 if samaj != "firangis" else rng.randi_range(1, 3), eye = rng.randi_range(0, 1) if rng.randf() < 0.85 else 2, beard = 0 if sex == "f" else rng.randi_range(1, 7), locks = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12][rng.randi() % 13] if sex == "f" else [0, 1, 2, 3, 4, 7, 8, 9, 10, 11, 13, 14][rng.randi() % 12], mark = ["kajal"] if sex == "f" else [], shape = shape}
+	return {sex = sex, tone = rng.randi_range(f[3], f[4]), hair = 0 if samaj != "firangis" else rng.randi_range(1, 3), eye = rng.randi_range(0, 1) if rng.randf() < 0.85 else 2, beard = 0 if sex == "f" else rng.randi_range(1, 7), locks = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12][rng.randi() % 13] if sex == "f" and rng.randf() < 0.6 else rng.randi_range(13, 20) if sex == "f" else [0, 1, 2, 3, 4, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20][rng.randi() % 18], mark = ["kajal"] if sex == "f" else [], shape = shape}
 
 
 static func hands(own: Dictionary) -> Color:
@@ -75,12 +76,12 @@ static func dress(parts: Dictionary, own: Dictionary, hat := "") -> void:
 	var how := clampi(int(own.get("locks", 0)), 0, LOCKS[own.sex].size() - 1)
 	var worn: Array = LOCKS[own.sex][how][1]
 	if hat != "" and not lady:
-		worn = [[], [], ["NapeLong"], [], [], [], [], [], ["NapeZulf"], ["NapeLong"], ["NapeLong"], ["NapeLong"], ["NapeLong"], [], [], []][how]
+		worn = [[], [], ["NapeLong"], [], [], [], [], [], ["NapeZulf"], ["NapeLong"], ["NapeLong"], ["NapeLong"], ["NapeLong"], [], [], [], ["NapeZulf"], [], ["NapeZulf"], [], ["ManePlait"]][how]
 		if not hat in HELMETS and how not in [5, 6] and not "NapeLong" in worn:
 			worn = worn + ["Nape"]
 	elif hat in HELMETS:      # pinned flat: a knot would stand out through the mail
 		worn = []
-	elif hat != "" and how in (range(1, 14) if hat == "veil" else [2, 5, 6, 7, 8, 9, 10, 12, 13]):
+	elif hat != "" and (hat == "veil" or not how in [0, 1, 3, 4, 11, 14]):
 		worn = ["ManeKnot"]
 	for id: String in parts:
 		if id.begins_with("Hair") or id.begins_with("Nape") or id.begins_with("Gajra") or id.begins_with("Mane"):
@@ -95,10 +96,10 @@ static func material(id: String, own: Dictionary, b: Array, lady: bool, hat: Str
 	# most ready-made hair covers the head by itself; drawn-back hair and curls need some painted under them
 	var how := clampi(int(own.get("locks", 0)), 0, LOCKS[own.sex].size() - 1)
 	var first: String = (LOCKS[own.sex][how][1] + [""])[0]
-	if hat != "" and lady and (hat in HELMETS or not first in ["ManeBraid", "ManeTwin"]):
+	if hat != "" and lady and (hat in HELMETS or hat == "veil" or not first in ["ManeKnot", "ManeDrawn"]):
 		first = "ManeKnot"
-	var back := first in ["ManeKnot", "ManePony", "ManeTop"]
-	var scalp := 0.30 if not lady and how in [5, 6] else 1.0 if back or first in ["ManeAfro", "HairCurl", "HairMat"] or (hat != "" and not lady) else 0.0
+	var back := first in ["ManeKnot", "ManeDrawn", "ManePony", "ManeTop"]
+	var scalp := 0.30 if not lady and how in [5, 6] else 1.0 if back or first in ["HairCurl", "HairMat"] or (hat != "" and not lady) else 0.0
 	var key := "%s%s%s%s%s%s%s%.2f%.1f%s" % [id, own.sex, tone.to_html(false), own.hair, own.eye, own.get("beard", 0), own.get("mark", []), age, scalp, back]
 	if mats.has(key):
 		return mats[key]
@@ -125,6 +126,7 @@ static func material(id: String, own: Dictionary, b: Array, lady: bool, hat: Str
 	m.set_shader_parameter("reach", b[6])
 	m.set_shader_parameter("old", clampf(age, 0.0, 1.0))
 	m.set_shader_parameter("scalp", scalp)
+	m.set_shader_parameter("haired", 0.0 if scalp > 0.0 and scalp < 0.5 else 1.0)
 	m.set_shader_parameter("drawn", 1.0 if back else 0.0)
 	m.set_shader_parameter("lady", 1.0 if lady else 0.0)
 	for k in MARKS:
@@ -140,9 +142,9 @@ static func material(id: String, own: Dictionary, b: Array, lady: bool, hat: Str
 	if id.begins_with("Mane"):
 		tex.call("t_mane", "mane_%s.webp" % MANES[own.sex][id])
 		tex.call("t_fine", "mane_toigo_blunt_bob.webp")
-		m.set_shader_parameter("puff", 1.0 if id == "ManeAfro" else 0.0)
-		m.set_shader_parameter("deep", 0.25 if id == "ManeAfro" else 0.75)
-		m.set_shader_parameter("fine", {ManeLong = Vector3(5, 0.95, 1.0), ManeTousled = Vector3(3, 1, 0.9), ManeSwept = Vector3(3, 1, 0.3), ManePony = Vector3(4, 1, 0.25)}.get(id, Vector3(1, 1, 0)))
+		m.set_shader_parameter("puff", 0.0)
+		m.set_shader_parameter("deep", 0.75)
+		m.set_shader_parameter("fine", {ManeLong = Vector3(3, 0.95, 1.0), ManeTousled = Vector3(3, 1, 0.9), ManeSwept = Vector3(3, 1, 0.3), ManePony = Vector3(4, 1, 0.25)}.get(id, Vector3(1, 1, 0)))
 	if strands:
 		tex.call("t_strand", "strand_short.png" if id.begins_with("Beard") else "strand_long.png")
 	return m
@@ -177,6 +179,7 @@ uniform float old;
 uniform float lady;
 uniform float scalp;
 uniform float drawn;
+uniform float haired;
 uniform float tilak;
 uniform float bindi;
 uniform float kajal;
@@ -191,21 +194,25 @@ void fragment() {
 	float s = strand(UV);
 	float aged = smoothstep(0.05, 0.85, old);
 	vec3 rel = mix(pow(texture(t_skin, UV).rgb, vec3(2.2)), pow(texture(t_old, UV).rgb, vec3(2.2)), aged) * 2.0;
+	rel = min(rel, mix(vec3(2.0), vec3(0.95), smoothstep(0.02, 0.25, textureLod(t_more, UV, 3.0).b)));      // the photo's teeth
 	// darker skin shows less red in the light places and keeps deeper creases
 	float deep = 1.0 - smoothstep(0.10, 0.45, tone.g);
 	rel = mix(rel, pow(rel, vec3(1.25)), deep);
-	vec3 c = rel * tone * 0.70;
+	rel = mix(rel, rel * mix(vec3(1.0), vec3(1.12, 0.86, 0.84), l.b), mix(0.45, 0.60, lady));      // colour in the cheeks, the nose and the ears
+	vec3 c = rel * tone * 0.72 * mix(vec3(1.0), vec3(0.78, 0.72, 0.68), smoothstep(0.24, 0.42, tone.g));      // fair skin in full sun isn't chalk
 	vec3 lip = mix(vec3(0.95, 0.72, 0.70), vec3(0.86, 0.50, 0.50), lady) * mix(tone, vec3(0.45, 0.24, 0.16), mix(0.30, 0.55, lady)) * clamp(dot(rel, vec3(0.45)), 0.35, mix(1.3, 0.95, lady));
-	c = mix(c, lip, m.b * 0.6);
+	c = mix(c, lip, m.b * mix(0.55, 0.80, lady));
 	float ao = COLOR.r;
+	// a soft shadow where hair lies on the skin
+	c *= 1.0 - 0.40 * haired * smoothstep(0.02, 0.75, textureLod(t_more, UV, 5.0).r);
 	c *= mix(vec3(0.62, 0.38, 0.32), vec3(1.0), ao);
 	float spots = l.r > 0.75 ? 1.0 : 0.0;
 	c = mix(c, vec3(0.55, 0.02, 0.02), spots * bindi);
 	c = mix(c, tone * 0.18, smoothstep(0.3, 0.5, l.r) * (1.0 - spots) * mole);
 	c = mix(c, vec3(0.62, 0.07, 0.03), smoothstep(0.3, 0.7, a.b) * tilak);
 	c = mix(c, min(tone * vec3(1.45, 1.05, 0.95), vec3(0.8)), a.g * scar * 0.8);
-	c *= 1.0 - m.g * kajal * 0.80;
-	float rough = max(h.g, h.b) * stubble;
+	c *= 1.0 - m.g * mix(0.22, 0.90, kajal) * mix(0.6, 1.0, lady);
+	float rough = max(smoothstep(0.15, 1.0, textureLod(t_hair, UV, 5.8).g), h.b) * stubble;      // stubble thins out towards the cheek
 	// a woman's brows are drawn a little fuller than the photo gives them, and always darker than fair hair
 	float brow = max(h.r * 0.92, smoothstep(0.10, 0.42, texture(t_hair, UV, 2.2).r) * (0.55 + 0.35 * s) * lady);
 	// down at the edge of the hair, so that it doesn't start at a line
@@ -216,12 +223,14 @@ void fragment() {
 	k = clamp(k * (1.0 - a.g * scar * 0.8), 0.0, 1.0);
 	float under = smoothstep(0.55, 0.95, m.r) * step(0.5, scalp);      // the skin beneath thick hair is as dark as the hair
 	k = max(k, under);
-	c = mix(c, hair_c * (0.65 + 0.7 * s) * (1.0 - mix(0.50, -0.25, drawn) * under) * (1.0 - 0.45 * lady * step(0.02, brow) * (1.0 - under)), k);
+	c = mix(c, hair_c * (0.65 + 0.7 * s) * (1.0 - mix(0.50, -0.80, drawn) * under) * (1.0 - 0.45 * lady * step(0.02, brow) * (1.0 - under)), k);
+	float mouth = step(0.995, UV.x);
+	c = mix(c, tone * vec3(0.30, 0.16, 0.14), mouth);
 	ALBEDO = lit(pow(c, vec3(0.4545)));
 	NORMAL_MAP = mix(texture(t_skin_n, UV).rgb, texture(t_old_n, UV).rgb, aged);
-	NORMAL_MAP_DEPTH = 0.9 + 0.5 * aged;
+	NORMAL_MAP_DEPTH = (0.40 + 0.7 * aged) * (1.0 - mouth);
 	ROUGHNESS = mix(mix(0.50, 0.36, m.b), 0.75, k);
-	SPECULAR = mix(0.38, 0.15, k) * mix(0.3, 1.0, ao) * (1.0 - 0.9 * under);
+	SPECULAR = mix(0.38, 0.15, k) * mix(0.3, 1.0, ao) * (1.0 - mix(0.9, 0.45, drawn) * under) * (1.0 - mouth);
 	BACKLIGHT = ALBEDO * vec3(0.30, 0.09, 0.05) * (1.0 - k);
 }
 ",
@@ -233,7 +242,10 @@ uniform vec3 eye_c;
 void fragment() {
 	vec3 t = texture(t_eye, UV).rgb;
 	vec3 white = vec3(0.60, 0.60 * mix(0.80, 1.0, t.g), 0.60 * mix(0.72, 0.96, t.g)) * t.r;
-	vec3 iris = eye_c * (0.25 + 2.6 * t.r * t.r);
+	float r = length(UV - 0.5) * 2.0;
+	// threads of colour, lighter low down where the light gathers, a dark rim and a black pupil
+	vec3 iris = eye_c * (0.9 + 4.2 * t.r * t.r) * mix(0.75, 1.7, smoothstep(-0.12, 0.16, UV.y - 0.5)) * (1.0 - 0.75 * smoothstep(0.31, 0.41, r));
+	iris *= smoothstep(0.13, 0.175, r) * 0.97 + 0.03;
 	vec3 c = mix(white, iris, t.b);
 	// the lids throw a shadow on the ball
 	vec2 d = UV - 0.5;
@@ -241,6 +253,9 @@ void fragment() {
 	ALBEDO = lit(pow(c, vec3(0.4545)));
 	ROUGHNESS = 0.12;
 	SPECULAR = 0.16;      // more than this and dark eyes turn grey with sky
+	// the glint that makes an eye look alive
+	vec3 off = reflect(-VIEW, NORMAL);
+	EMISSION = vec3(0.55, 0.53, 0.50) * smoothstep(0.965, 0.985, dot(off, normalize(vec3(-0.38, 0.52, 0.76)))) + vec3(0.06) * smoothstep(0.93, 0.99, dot(off, normalize(vec3(0.42, -0.30, 0.85))));
 }
 ",
 	Jewel = "
@@ -253,9 +268,9 @@ void fragment() {
 }
 ",
 	Lash = "
-render_mode cull_disabled, specular_disabled;
+render_mode cull_disabled, specular_disabled, alpha_to_coverage;
 uniform sampler2D t_lash : filter_linear_mipmap_anisotropic;
-void fragment() { ALBEDO = vec3(0.012, 0.009, 0.008); ALPHA = texture(t_lash, UV).a; ALPHA_SCISSOR_THRESHOLD = 0.5; }
+void fragment() { ALBEDO = vec3(0.012, 0.009, 0.008); ALPHA = texture(t_lash, UV).a; ALPHA_SCISSOR_THRESHOLD = 0.35; ALPHA_ANTIALIASING_EDGE = 0.25; ALPHA_TEXTURE_COORDINATE = UV * vec2(textureSize(t_lash, 0)); }
 ",
 	Hair = "
 render_mode cull_disabled, alpha_to_coverage;
@@ -316,7 +331,7 @@ void fragment() {
 	// the strands stand out a little
 	vec3 dx = dFdx(VERTEX); vec3 dy = dFdy(VERTEX); vec3 n = normalize(FRONT_FACING || puff > 0.5 ? NORMAL : -NORMAL);
 	vec3 r1 = cross(dy, n); vec3 r2 = cross(n, dx); float det = dot(dx, r1);
-	vec3 g = sign(det) * (dFdx(s) * r1 + dFdy(s) * r2) * 0.0009 * (1.0 - puff);
+	vec3 g = sign(det) * (dFdx(s) * r1 + dFdy(s) * r2) * 0.0009 * (1.0 - puff) * (1.0 - fine.z);
 	NORMAL = normalize(abs(det) * n - g);
 	ROUGHNESS = 0.62; SPECULAR = 0.05 + 0.13 * s;
 	AO = mix(0.55, 1.0, s);
