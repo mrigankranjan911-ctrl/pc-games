@@ -313,3 +313,66 @@
 > Put a well fund beside the workshop account. | The first contribution buys rope and a pulley. The water will come only after the digging is paid. | money -25, wealth 4, deed justice 1
 > Take a large commission from the distant court. | The workshop has months of work. The village gets wages now, but the commission sets the prices. | money 45, wealth 6, deed trade 1
 > Hold the bench open for small local repairs. | The cutters earn less, and nearby families can mend tools without travelling. | money -8, wealth 3, deed peace 2
+
+@ osian/1 x
+: Shah Kesar's salt well is yielding a bitter brine after a dry season. A caravan buyer offers to take the whole store at a low rate before the next rain.
+> Test the brine at two different wells. | The eastern well is still good. Shah Kesar can sell part of the stock and keep the better source working. | deed learning 2, path a
+> Sell half the salt now and hold the rest. | The caravan takes the clean sacks. The price is poor, but the village keeps a reserve. | money 20, goods salt -1, path b
+> Borrow against next season's salt. | The lender gives coin today and takes first claim on the next pans. | money 30, wealth 2, path b
+@ osian/2a x
+: The eastern well passed the test. Workers want the pans repaired before the wind dries the cracked channels further.
+> Hire masons to line the channels. | Brine reaches the pans without soaking into the ground. The masons want payment before moving on. | money -28, wealth 5
+> Ask the salt workers to repair one channel each. | The village spends less coin. Two pans will not be ready before the next market. | wait 2, wealth 3, deed peace 1
+> Use the good well for household water first. | The workers lose one salt day. The nearby families stop carrying water from far away. | wealth 2, deed justice 1
+@ osian/2b x
+: The advance has paid for grain and fuel. The lender's clerk has arrived to mark which pans will belong to him if the next crop fails.
+> Have the terms read aloud before signing. | The clerk removes one extra fee when the village points to the written sum. | deed justice 2, money -5
+> Offer the lender half the coming salt. | He accepts a fixed share and leaves the pans unmarked. | goods salt -1, deed trade 1
+> Repay part of the advance from household coin. | The debt shrinks. Several workers ask for a week's delay on their own rents. | money -20, morale -1
+@ osian/3 x
+: New brine is flowing. The village can mend the pans, pay off the advance or store salt for households still short of grain.
+> Repair the pans and post the salt measure. | Buyers see the standard before bargaining. Workers know their share before the sacks are loaded. | money -20, wealth 5, deed justice 1
+> Clear the debt and sell the next load. | The lender closes his book. Shah Kesar has less coin for repairs. | money 24, wealth 3, deed honour 1
+> Trade salt for grain with the caravan. | The caravan returns with food. The village keeps too little salt for its own winter stock. | goods salt -2, food 3, deed trade 1
+
+@ mandore/1 x
+: Godara Pema's grain cart has been delayed by a broken axle. The market clerk will hold the stall only until dusk, while the farmers say the axle was sold as sound.
+> Let the wheelwright inspect the axle before anyone pays. | The wood has split along an old knot. The seller agrees to replace it, though the market stall is lost. | deed justice 2, path a
+> Pay for a new axle and send the cart at once. | The grain reaches the clerk before dark. The wheelwright's bill will come after the market money. | money -18, goods grain 1, path b
+> Sell the grain from the roadside. | A passing buyer takes the load. Pema gets coin, but less than the stall price. | money 20, wealth 2, path b
+@ mandore/2a x
+: The seller brought a replacement axle. The wheelwright says the cart should carry a lighter load until the repaired joint dries.
+> Send two smaller loads tomorrow. | The market accepts both loads. The cart makes an extra trip and the driver misses supper at home. | wait 1, money -6
+> Sell only the grain that fits safely. | The clerk takes the smaller lot. Pema keeps the rest in the store for next week. | money 15, wealth 3
+> Ask the seller to pay the lost stall fee. | He pays part after the wheelwright backs the claim. The rest becomes a debt between neighbors. | money 10, deed justice 1
+@ mandore/2b x
+: The roadside buyer has paid. Another farmer says his axle came from the same seller and now makes a clicking sound.
+> Inspect the other carts before market day. | Three axles need a pin replaced. The seller agrees to supply the pins at cost. | money -10, deed learning 2
+> Let each driver choose whether to risk the road. | Two carts travel; one waits. Pema says the choice should have been made before dawn. | wait 1, deed honour 1
+> Buy a spare axle for the village store. | It costs more than a pin and less than a stranded harvest. The storekeeper records who may borrow it. | money -24, wealth 4
+@ mandore/3 x
+: Grain is moving again. The village can keep a spare axle, save for better carts or build a covered place to unload in rain.
+> Keep a spare axle and shared repair tools. | Drivers contribute a little each month. The wheelwright asks for a shelf that locks. | money -20, wealth 4, deed peace 1
+> Pool coin toward two stronger carts. | The loads grow larger. The farmers must agree on who gets the first market run. | money -35, wealth 6, deed trade 1
+> Build a covered grain bay by the road. | Grain stays dry at the stall. The market clerk charges rent for the ground. | money -25, wealth 5, food 1
+
+@ pali/1 x
+: Naik Lakha's salt caravan heard hoofbeats behind it on the Jodhpur road. The rear guard found a broken waterskin and no rider, but the load is intact.
+> Ask the next village about a missing rider. | A herder knows the horse and saw it turn toward the wells. The caravan waits while Lakha searches. | wait 1, deed peace 1, path a
+> Hire extra guards for the next stretch. | The guards agree to ride until the toll post. Their fee comes due before the salt sells. | money -25, path b
+> Split the salt into smaller carts and leave at dawn. | The loads are harder to seize. The slowest cart delays the whole line. | wait 1, wealth 2, path b
+@ pali/2a x
+: The rider was found at a well with a twisted ankle. He says the hoofbeats belonged to a loose pack horse, not bandits.
+> Pay the healer and let the rider rest. | He can walk tomorrow. Lakha gives him the lead rope and takes the rear position himself. | money -8, morale 2
+> Leave the rider with the well keeper. | The keeper agrees to watch him. The caravan moves, and Lakha sends back a meal. | food -1, deed peace 1
+> Turn the caravan back until the road is checked. | The salt is safe. Buyers in town complain when the load misses market. | wait 2, wealth -2
+@ pali/2b x
+: The hired guards found no raiders. They did find a toll collector using a private mark and charging each cart twice.
+> Compare receipts at the toll post. | The collector's second mark is not on the town roll. He returns the extra fee under witness. | money 14, deed justice 2
+> Pay one fee and send the rest by a side track. | The carts reach town with less salt than planned. A driver swears the side track is worse. | money -12, goods salt -1
+> Ask the guards to escort the next caravan too. | They agree, but the toll collector refuses to recognize their authority. | money -18, deed battle 1
+@ pali/3 x
+: Naik Lakha wants the next salt train to leave before dawn. The drivers ask for a water stop marked on the road and a clear toll price.
+> Mark the water stops and post the lawful fee. | Drivers can plan their loads. Lakha pays a boy to replace the faded boards each month. | money -12, wealth 5, deed justice 1
+> Send a smaller train with the recovered fee as reserve. | The load is light and the guards are paid. The town receives enough salt for the week. | goods salt 1, money 10, deed trade 1
+> Wait for a royal patrol to clear the road. | The patrol arrives late. The caravan leaves safely, after the best market day has passed. | wait 3, wealth -2
