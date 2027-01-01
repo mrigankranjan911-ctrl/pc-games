@@ -1,0 +1,302 @@
+# Sixty added courtship moments. Each answer has a success and a miss response.
+& garden | {n} takes a fallen leaf from the fountain and asks whether it is worth keeping.
+> [learned] It tells you what the tree gave up. | {n} turns it over and tucks it inside the book. ! "That's a lot for a leaf," says {n}, and drops it.
+> [coin] I'll buy you a fresher one. | "Buy me tea instead," says {n}, and finds the dry path. ! "Keep your coin. The gardener has leaves enough."
+> [hard] It is already dead. | {n} looks at the fountain. "So is the water, if you ask it that way." ! "You could have said nothing," says {n}.
+
+& garden | A gardener is trimming the hedge too close to the path. {n} moves the shears out of his reach.
+> [kind] Let him finish before we pass. | The gardener thanks {n} and leaves a wider gap. ! "He'll have to do it again tomorrow," says {n}, moving on.
+> [boast] My men can clear the whole hedge. | "And then the garden can admire your men," says {n}. ! {n} hands you the shears. "Start with that corner."
+> [coin] Pay him for the extra work. | He takes the coin and promises a path wide enough for two. ! "He wasn't asking us to pay," says {n}, though {she} pockets the receipt.
+
+& garden | {n} has found a bench in the shade and says it is the only seat in the garden that does not wobble.
+> [tease] We should test the others. | {n} gets up and tests every bench. One is worse; {n} makes you sit on it. ! "I knew you'd choose the wrong one," says {n}.
+> [honest] Then let's not move. | {n} rests a hand on the bench and stays. ! "I wanted to walk," says {n}, already standing.
+> [flatter] Even the bench knows good company. | {n} sits, then asks whether the bench has heard that line before. ! "The carpenter might believe you," says {n}.
+
+& garden | A pair of mynahs are arguing over a fig. {n} asks which one should keep it.
+> [learned] The one who found it should. | {n} nods. The larger bird steals it anyway. ! "You'd be a poor judge," says {n}, laughing.
+> [hard] Neither. Split it. | {n} breaks the fig and leaves half on the wall. Both birds take one piece. ! "You have divided fruit before," says {n}.
+> [coin] I'll buy another fig for each. | The seller has two. {n} pays for one before you can. ! "They have wings," says {n}. "They'll manage."
+
+& river | The boatman says the river is low enough to cross on foot. {n} has already taken off {her} shoes.
+> [brave] I'll go first. | The water comes to your knees. {n} laughs at the mud on your hem. ! "I thought you were going first," says {n}, testing the current.
+> [coin] Let's hire the boat anyway. | The boatman rows you across and asks for his full fare. ! "The water was not very deep," says {n}, paying half.
+> [tease] Your shoes are safer than mine. | {n} carries both pairs and splashes ahead. ! "Then keep them dry," says {n}, stepping in.
+
+& river | {n} spots a cracked pot rolling along the bank. A child is calling after it from the steps.
+> [kind] I'll fetch it. | You return it with river mud inside. The child keeps the pot and thanks {n}. ! {n} retrieves it while you check your sleeves.
+> [hard] Let the child learn to hold it. | The child catches the pot at the reeds. {n} says nothing until you are alone. ! "It was already cracked," says {n}. "Still, we could help."
+> [coin] I'll replace it. | The potter sells a sound one. The child carries it carefully beside {n}. ! "A repaired pot would have been enough," says {n}.
+
+& river | A ferryman is mending a net and keeps glancing at the sky.
+> [learned] What weather do you expect? | He points to the dark bank and asks you to wait an hour. ! "He has no reason to tell us," says {n}, watching the clouds.
+> [coin] Pay him to take us now. | He rows across before the wind rises. {n} keeps the fare receipt. ! The ferryman refuses the coin and ties the boat tighter.
+> [honest] Shall we wait with him? | {n} sits beside the net and helps untangle a knot. ! "I'd rather walk the bank," says {n}, looking for a path.
+
+& river | {n} has bought a paper boat from a child and is watching it drift toward the reeds.
+> [tease] It is taking the long road home. | {n} follows it along the bank and nearly steps in the water. ! "It needs a better captain," says {n}, turning back.
+> [brave] I'll get it before it sinks. | You retrieve it wet. {n} folds it again and gives it to the child. ! "Let it go," says {n}. "It had a good voyage."
+> [flatter] It has your sense of direction. | "Then it will reach the sea eventually," says {n}, and watches it disappear. ! "You have met my directions?" asks {n}.
+
+& roof | A kite has caught on the roof tiles. {n} asks whether the owner will climb after it.
+> [brave] I'll bring it down. | The boy at the gate lends a ladder and waits below. {n} holds it steady. ! "That ladder is too short," says {n}, already looking for another.
+> [coin] I'll pay the boy to fetch it. | He climbs safely and returns the kite. {n} gives him an extra coin. ! "He was hoping to climb," says {n}. "You paid him to wait."
+> [hard] The wind can keep it. | The kite tears free and lands in the courtyard. {n} collects it before the guard does. ! "Somebody's child will be upset," says {n}.
+
+& roof | {n} has brought a blanket to watch the evening sky, but the tiles are still warm.
+> [kind] We can sit in the doorway instead. | {n} spreads the blanket on the cool stone and offers you the better corner. ! "I wanted the roof," says {n}, and waits for the tiles to cool.
+> [tease] The roof has been sunbathing all day. | {n} laughs and tests the tiles with a palm. ! "You can tell it that," says {n}, shifting the blanket.
+> [coin] I'll buy a cooler blanket. | The seller has one. It is heavier than it looked and costs more than the stars. ! "Leave the blanket," says {n}. "Keep the money for supper."
+
+& roof | A watchman is asleep by the stair with his shoes neatly beside him.
+> [kind] Let him finish his watch in peace. | {n} steps quietly around him and leaves a cup of water nearby. ! {n} wakes him before you go up.
+> [hard] Wake him. | He sits up at once and apologizes for one breath. {n} tells him to take a proper rest later. ! "He has been on duty since noon," says {n}.
+> [coin] Give him a coin for tea. | He thanks you and returns to his post. {n} asks how much the tea costs. ! "He needs sleep more than tea," says {n}.
+
+& bazaar | {n} stops at a spice stall and asks the seller to name the pepper without looking at the jars.
+> [learned] Smell each one first. | The seller gets three right and admits the last jar is yesterday's mix. ! {n} lets the seller keep his dignity and buys a small packet.
+> [coin] I'll buy the whole shelf. | The seller starts calculating. {n} buys one jar and asks for a cloth wrap. ! "You do not need that much pepper," says {n}.
+> [tease] He will name them all after you. | The seller calls one jar "your lordship's sneeze." {n} buys it. ! "That one is cumin," says {n}.
+
+& bazaar | A tailor has pinned the wrong sleeve on {n}'s new coat and insists it is the latest cut.
+> [honest] The seam is on the wrong side. | The tailor unpins it and asks {n} to hold still. ! {n} turns the coat inside out and finds a second mistake.
+> [coin] Pay him to make it right. | He does, then offers to mend your sleeve too. ! "No extra fee," says {n}, and makes him undo the seam.
+> [hard] Leave it and let him sell the story. | The tailor keeps the claim. {n} leaves the coat on his counter. ! "I am not wearing a mistake to please him," says {n}.
+
+& bazaar | {n} picks up a brass cup with a dent in the bottom. The seller says it is a rare design.
+> [learned] It must pour badly. | The seller demonstrates. Water runs down his hand. {n} puts it back gently. ! The seller holds it upside down and stops talking.
+> [coin] I'll take it if the price is honest. | The seller lowers it by half. {n} pays and gives it to the cook. ! "It is still a dented cup," says {n}.
+> [tease] It has learned to drink sideways. | The seller laughs first and drops the price. {n} buys it for the camp. ! "You can explain the joke to the cook," says {n}.
+
+& ride | {n}'s saddle strap has loosened. The horse stops before the next turn and waits.
+> [kind] Let's check the strap before riding on. | {n} fixes it while you hold the reins. The horse accepts a piece of apple. ! "We can walk it to the post," says {n}, tightening the strap.
+> [brave] I'll ride back for a repair kit. | The horse turns neatly. {n} takes the kit and checks every buckle. ! "The horse was waiting for me," says {n}, walking beside it.
+> [coin] Hire a groom from the next village. | The groom repairs it and charges a fair fee. {n} asks him to teach the stable boy. ! The groom is busy. {n} ties a safe knot and rides slowly.
+
+& ride | A cloud of dust is coming down the road, and the scout says it may be a herd or a patrol.
+> [learned] Look for hoof width and pace. | The marks point to cattle. {n} asks the scout to warn the next well. ! "We should not guess at a distance," says {n}.
+> [brave] Ride out and find out. | It is a herd with one lame calf. {n} brings the calf to the shade. ! "We can wait until we see the dust settle," says {n}.
+> [hard] Take the side track and let it pass. | The road clears in an hour. {n} finds a better water stop on the side track. ! "You have left the scout to ask alone," says {n}.
+
+& ride | {n} asks whether you would rather ride fast or arrive with the saddle still on.
+> [tease] I can do both if the horse agrees. | The horse keeps a sensible pace. {n} says it has more judgment than either of you. ! "The horse has already chosen," says {n}, walking.
+> [honest] Arrive with you. | {n} shortens the route and saves the horse a mile. ! "That answer is kind," says {n}, "but the road is still long."
+> [boast] I have crossed worse roads before breakfast. | {n} asks the horse whether it has. The horse looks unconvinced. ! "The road does not know your record," says {n}.
+
+& music | The singer has forgotten the next verse and is looking straight at {n} for help.
+> [kind] Hum the tune with him. | {n} joins softly. The singer finds the verse and thanks you both after. ! {n} gives the singer the first word and lets him start again.
+> [tease] Make up a verse about the cook. | The singer takes the idea and makes the cook sound grand. {n} keeps the rhyme. ! "Don't make the cook a villain," says {n}.
+> [coin] Pay him to begin again. | He takes the coin and sings a different song. {n} asks for the missing verse another night. ! "Money cannot remember a line," says {n}.
+
+& music | The drum has slipped out of time with the singer. The drummer is glaring at the singer; the singer is glaring at the drum.
+> [learned] Let them find the same beat. | {n} taps the rhythm on the table. They follow it, then argue over who was late. ! The song ends without a shared beat. {n} says the argument had better rhythm.
+> [honest] The drum is early. | The drummer tries again and gets it right. {n} thanks him quietly. ! The singer says the drum is early too, then forgets his own verse.
+> [coin] Hire another drummer. | The replacement is worse and charges more. {n} gives the first drummer his seat back. ! "This one knows the song," says {n}.
+
+& hearth | {n} has set a bowl of lentils between you and is counting the cumin seeds.
+> [tease] You will be here till morning. | {n} says the count is important and hands you the spoon. ! "You would eat the seeds," says {n}.
+> [kind] I'll get another bowl for us. | {n} keeps the first bowl and smiles at the second. ! "There is enough here," says {n}, moving it closer.
+> [coin] I'll pay the cook for extra. | The cook brings flatbread and a larger bill. {n} folds the bill neatly. ! "He has already gone to sleep," says {n}.
+
+& hearth | The rain has put out the cookfire. {n} is warming both hands around an empty cup.
+> [brave] I'll find dry wood. | You return with splinters and a fire. {n} pours the first cup. ! "The wood's soaked through," says {n}, making room by the brazier.
+> [learned] Ash can keep an ember alive. | The cook finds one under the pot and coaxes it back. {n} asks you to explain the trick later. ! The pot is cold. {n} asks for a blanket instead.
+> [coin] Buy hot tea from the inn. | The cup is hot and the price higher than the rain. {n} drinks half. ! "We can wait for the fire," says {n}.
+
+& hearth | {n} asks whether you miss home more when it rains or when supper is late.
+> [honest] When someone else is waiting there. | {n} looks at the cup and takes a long drink. ! "I asked about rain and supper," says {n}, but stays.
+> [tease] I miss the cook most. | {n} says your home must have had a remarkable cook. ! "Then you should write to the cook," says {n}.
+> [flatter] I miss the person I am speaking to. | {n} asks whether that answer is always ready. ! "You miss me after one evening?" asks {n}.
+
+& garden | A stray puppy is asleep inside the watering pot. The gardener wants the pot back before morning.
+> [kind] Let it sleep and bring another pot. | The gardener lends a spare. {n} lays a cloth beside the puppy. ! "It will wake soon," says {n}, looking for a dry corner.
+> [coin] Pay for a basket to move it. | The basket seller brings one with a crooked handle. The puppy stays asleep through the move. ! "You could have used a shawl," says {n}.
+> [hard] Carry it out before the gardener sees. | The puppy wakes and follows you back. {n} laughs at your careful plan. ! "It was already here," says {n}.
+
+& garden | {n} finds a cracked tile with a blue flower painted on it.
+> [learned] The painter used two blues. | {n} turns the tile toward the light and asks which lasted longer. ! "It is a pretty flower," says {n}. "That will do."
+> [coin] I'll ask the mason to replace it. | The mason sets the tile aside for repair. {n} asks him to keep the flower. ! "It can stay cracked for a day," says {n}.
+> [tease] This is where the flower fell off. | {n} checks the tile for a missing petal and finds none. ! "You make up histories for broken things," says {n}.
+
+& river | The water has carried a sandal to the bank. {n} says it is too small for either of you.
+> [brave] I'll take it to the next landing. | The boatman recognizes it and carries it back upstream. ! {n} tosses it above the waterline and leaves a note.
+> [tease] Perhaps it belongs to the river. | {n} sets it on a stone like an offering to the current. ! "Somebody is missing a sandal," says {n}.
+> [coin] Buy a pair for whoever lost it. | The shoemaker has a pair in that size. {n} pays the boatman to ask around. ! "Find the owner first," says {n}.
+
+& river | The ferry has room for one more passenger, but the ferryman says the fare is doubled after sunset.
+> [honest] We can wait for the morning boat. | {n} spreads a shawl by the bank. The ferryman lowers his price when no one boards. ! "I wanted to get across tonight," says {n}.
+> [coin] Pay the fare and cross. | The boat moves before the moon clears the trees. The ferryman pockets the extra coin. ! "That is his rule," says {n}, and stays ashore.
+> [hard] Tell him the posted rate. | He checks the board and takes the proper fare. {n} watches him row without speaking. ! The board is on the other bank. {n} suggests morning.
+
+& roof | {n} has brought two cups of sherbet, but one has a crack that leaks onto the carpet.
+> [kind] Take the cracked cup yourself. | {n} hands you the sound one and says it is only fair. ! "We can share one cup," says {n}.
+> [coin] I'll buy a new cup. | The vendor brings a clay cup. The sherbet survives and the carpet is spared. ! "It is only sherbet," says {n}.
+> [tease] The cup is trying to leave. | {n} drinks quickly before the crack wins. ! "Then hold it upright," says {n}.
+
+& roof | The roof keeper says the ladder must be returned before the moon reaches the minaret.
+> [honest] Let's climb down now. | {n} returns the ladder and asks the keeper for another night. ! "I haven't seen the moon yet," says {n}.
+> [boast] I can climb down the drainpipe. | {n} points at your shoes and waits. ! "The ladder is still there," says {n}.
+> [coin] Pay him to leave it. | He accepts the coin and returns it after checking the knots. ! "He needs the ladder tomorrow," says {n}.
+
+& bazaar | A vendor claims his mangoes are sweet enough to settle a family argument.
+> [tease] Let him try one on us first. | The mango is sour; {n} gives it to the vendor's nephew. ! "You have volunteered us for his argument," says {n}.
+> [coin] Buy two and test the claim. | One is sweet and one is not. {n} asks for a refund on the second. ! "I can tell by the smell," says {n}, passing the stall.
+> [hard] Fruit cannot settle that argument. | The vendor admits the mangoes are only mangoes. {n} buys one anyway. ! "You sound like the uncle," says {n}.
+
+& bazaar | A seller is trying to close his stall while a customer is still asking about the price of one button.
+> [kind] Let them finish their bargain. | The customer buys two buttons. The seller gives {n} a nod before closing. ! "They will be here all night," says {n}, moving on.
+> [coin] Buy the button so he can close. | The seller closes early. {n} puts the button in a pocket and forgets why. ! "He can answer his customer," says {n}.
+> [learned] The customer is asking for a price, not a story. | The seller names it plainly. The customer pays and both go home. ! "Perhaps he needed the story too," says {n}.
+
+& bazaar | {n} stops to listen to a street reader reciting a long list of city taxes.
+> [learned] Ask him which tax changed this year. | He knows the date and the amount. {n} asks him to write it down. ! "I wanted to hear the whole list," says {n}.
+> [coin] Pay him to read it again tomorrow. | He agrees and offers a shorter list for half the price. ! "He has been reading since noon," says {n}.
+> [hard] No one remembers a tax by hearing it. | The reader asks you to try. {n} accepts the paper copy instead. ! "Somebody does," says {n}, and listens to the end.
+
+& ride | A sudden gust lifts dust across the track. {n} signals the riders to slow before the next turn.
+> [honest] We cannot see the stones. | The line slows and the horses stay sure-footed. {n} nods once. ! "Then look at the horse in front," says {n}.
+> [brave] I'll ride ahead and mark the path. | You find the turn and wave the line through. {n} asks for the dust in your teeth as proof. ! "Stay where I can see you," says {n}.
+> [boast] My horse knows this road. | The horse chooses the safer track. {n} says it has more sense than its rider. ! "The horse does not know you," says {n}.
+
+& ride | {n} has found a loose horseshoe near the milestone and asks whose horse is limping.
+> [learned] Check the nail holes and the mud. | The mark matches a grey mare from the rear group. {n} sends a groom back with the shoe. ! "We can ask the stable before guessing," says {n}.
+> [kind] I'll walk back and find the rider. | The rider is grateful and offers you a date cake. {n} takes half. ! "There are grooms for that," says {n}.
+> [coin] Give the horseshoe to the smith. | He recognizes the make and repairs it for a small fee. ! "It may be someone else's shoe," says {n}.
+
+& music | The singer asks the room for a word that rhymes with "lentil." {n} looks at the cook.
+> [tease] Tell him "mental." | The singer turns it into a verse about the cook's shopping. {n} laughs first. ! The cook says that is not a rhyme and keeps stirring.
+> [learned] Try the name of a village. | The singer finds a place name that fits. {n} asks him to use it in the next verse. ! "You made the verse into a map," says {n}.
+> [coin] Offer a rupee for the next rhyme. | The singer rhymes it with "lent it" and keeps the rupee. ! "He has heard worse offers," says {n}.
+
+& music | {n} asks the musician to play the song again, but slower this time.
+> [kind] Let the room quiet before he starts. | The music settles. {n} listens with one hand resting on the table. ! "He is waiting for the room," says {n}.
+> [honest] I liked the first version. | {n} admits the first version was rough and asks for it anyway. ! "Then ask for what you liked," says {n}.
+> [boast] I can keep the beat. | You do, loudly. The musician smiles and speeds up. ! The beat goes elsewhere. {n} rescues the cup from your hand.
+
+& any | {n} has forgotten the name of the street where the meeting began and asks you to guess.
+> [tease] The street with the good tea. | {n} remembers it at once and says you have described every street. ! "You were looking at the tea," says {n}.
+> [learned] Look for the tailor with the red awning. | You find the corner by its awning. {n} says the tailor has repainted it. ! "There was a tailor, but the awning was blue," says {n}.
+> [coin] Ask a porter for directions. | The porter leads you there and asks for a coin. {n} pays him. ! The porter points in three directions and takes no coin.
+
+& any | {n} asks if you ever keep a promise that nobody knows you made.
+> [honest] I try to keep the small ones. | {n} asks for an example and waits through the silence. ! "That was a careful answer," says {n}.
+> [boast] Every promise. | {n} names one you broke last week. ! "Then you must have a very short memory," says {n}.
+> [kind] I can keep one for you. | {n} asks you to bring a letter tomorrow. ! "Do not promise me something you cannot carry," says {n}.
+
+& any | A messenger has brought {n} a letter with the seal already broken.
+> [honest] Ask who opened it before reading. | The messenger admits the seal broke in the rain. {n} reads the letter anyway. ! {n} folds the letter and asks the messenger to leave.
+> [hard] Return it unopened. | The sender can seal it again. {n} thanks you for not guessing. ! "I need to know what it says," says {n}.
+> [coin] Pay the messenger for a fresh copy. | He returns with a copy and a dry seal. {n} compares both pages. ! "Coin won't repair trust," says {n}.
+
+& garden | The gardener has left a basket of fallen roses by the gate. {n} asks whether they should be taken home.
+> [kind] Ask if he wants them for compost. | He nods and gives {n} the basket. {n} takes one rose for the walk. ! "He has a use for them," says {n}, leaving the basket.
+> [coin] Pay for the whole basket. | The gardener sells it gladly. {n} picks one flower and hands the rest to the kitchen. ! "They were already fallen," says {n}.
+> [tease] They look like they gave up. | {n} says flowers are allowed to finish their day. ! "They are still useful," says {n}.
+
+& garden | {n} is trying to remember a garden she visited as a child and has only the smell of wet stone.
+> [honest] Tell me what you remember first. | {n} describes the well and the crooked door. The rest comes back slowly. ! "I thought the wall was higher," says {n}.
+> [learned] Smells keep more than pictures do. | {n} closes {her} eyes and remembers jasmine near the step. ! "You sound like a book," says {n}, but smiles.
+> [flatter] I will remember this place with you. | {n} asks which part you will remember. You have to think. ! "That is a large promise for a garden," says {n}.
+
+& garden | A gardener has put a clay cup upside down on a young sapling to keep the frost off.
+> [learned] The cup holds the night's warmth. | {n} checks the soil and asks the gardener how long it should stay. ! "It is a cup over a tree," says {n}. "Still, it may work."
+> [kind] Let us bring him a better cover. | The gardener finds a woven mat. The sapling stays covered and the cup returns to the kitchen. ! "He has managed with what he had," says {n}.
+> [coin] Buy a glass bell for the sapling. | The seller has one, but it is too large for the plant. ! "The tree needs time, not a bell," says {n}.
+
+& river | A reed flute is playing somewhere on the far bank. {n} asks whether you can hear the tune.
+> [honest] I can hear it, not place it. | {n} turns toward the sound and hums the last note. ! "The river carries it strangely," says {n}.
+> [brave] I'll find the player. | You find a shepherd and return with the tune. {n} asks you to hum it again. ! "You will miss the music if you chase it," says {n}.
+> [coin] Offer a coin for another song. | The shepherd plays once more and takes the coin. {n} remembers the tune better than you do. ! The shepherd cannot hear your offer over the water.
+
+& river | {n} has set a small flower on the water and watches it turn in the current.
+> [tease] It is taking the river road. | {n} names the villages it might pass. The flower catches in a reed. ! "You have made a whole journey of it," says {n}.
+> [kind] Shall we see where it reaches? | {n} walks the bank with you until it catches at the bend. ! "It will go on without us," says {n}.
+> [learned] The current is stronger near the stones. | {n} watches it pass the stones and asks how you knew. ! "You have explained the river away," says {n}.
+
+& river | The boat's awning is patched with three different colors. {n} asks which patch is newest.
+> [learned] The green one has sharper edges. | The boatman confirms it was sewn yesterday. {n} asks how much the patch cost. ! "You guessed by the color?" asks {n}.
+> [coin] Pay the boatman to mend the whole awning. | He names a fair price and asks for two dry days. ! "It keeps the rain off," says {n}. "It can wait."
+> [tease] The red one is winning. | {n} chooses the blue patch and declares the race tied. ! "They are all losing to the weather," says {n}.
+
+& roof | {n} has brought a small brass telescope and cannot get the hinge to stay open.
+> [learned] Loosen the screw a quarter turn. | The hinge holds. {n} points it at the moon and lets you look first. ! The screw falls into the carpet. {n} asks for a lamp.
+> [coin] Find a repairer tomorrow. | The repairer says it needs oil, not a new hinge. {n} makes you hold the tiny bottle. ! "It only needs patience," says {n}.
+> [tease] The moon is shy. | {n} points the telescope at the roof tiles instead. ! "Then it can stay shy," says {n}, folding the instrument.
+
+& roof | A pigeon has nested in the corner beside the stair. The keeper wants the nest moved before the next cleaning.
+> [kind] Leave it until the young can fly. | The keeper agrees to clean around it. {n} asks for a date to check again. ! "There is no need to disturb it tonight," says {n}.
+> [coin] Pay the keeper to clean another corner. | He agrees and brings a broom. {n} puts a dish of water near the nest. ! "A coin will not teach the bird to move," says {n}.
+> [hard] Move it now. | The keeper lifts the nest carefully. {n} watches the parent bird return. ! "We should have waited," says {n}.
+
+& roof | {n} asks you to choose between the city lights and the dark line of hills.
+> [honest] The hills are easier to look at. | {n} turns away from the city and sits beside you. ! "I wanted the city tonight," says {n}.
+> [flatter] The view is better from where you are. | {n} asks whether that is your answer or your escape. ! "Pick one of the two," says {n}.
+> [boast] I can name every light below. | You name three and invent the fourth. {n} keeps count. ! "You have named the same lamp twice," says {n}.
+
+& bazaar | The tea seller has run out of cups and offers you two bowls instead.
+> [kind] Share one bowl and wait for another. | {n} takes the smaller sip first. The seller finds a clean cup after all. ! "We can drink from the bowls," says {n}.
+> [tease] The bowls are more honest. | The tea is too hot and the bowls too wide. {n} laughs while you spill a little. ! "They are bowls," says {n}, trying one.
+> [coin] Buy the cups from the next stall. | The cups fit the tea and the seller keeps the bowls for lentils. ! "You have outfitted the whole stall," says {n}.
+
+& bazaar | {n} has bought a small packet of cardamom and is trying to guess how many pods are inside.
+> [learned] Count the weight, not the shape. | The seller brings a balance. {n} guesses within one pod. ! "You have turned a game into a lesson," says {n}.
+> [tease] Enough to ruin one sweet. | The cook says it will make two. {n} keeps one pod for tea. ! "You have insulted a good spice," says {n}.
+> [coin] Let's buy another packet and test it. | The second packet has fewer. {n} keeps the first and returns the second. ! "One packet is enough," says {n}.
+
+& bazaar | The street reader is reciting a poem while a goat nibbles the corner of his page.
+> [kind] Save the page before the goat eats the ending. | The reader takes it and gives the goat a leaf. {n} asks for the poem's title. ! The goat gets one corner; the reader keeps the rest.
+> [tease] The goat likes the first verse. | The reader says it has better taste than most patrons. {n} buys a copy. ! "It has eaten the page," says {n}.
+> [coin] Pay for the poem and a leaf for the goat. | The reader recites the ending again. The goat takes the leaf and leaves. ! "The goat did not ask for a poem," says {n}.
+
+& ride | {n} asks you to hold the reins while {she} ties a loose bundle to the saddle.
+> [kind] Take your time; the horse is steady. | {n} ties it twice and checks the knot. ! The horse steps aside. {n} takes the reins back.
+> [boast] I can hold any horse. | The horse turns to smell your sleeve. {n} asks if you can hold a bundle too. ! "It is the bundle that needs tying," says {n}.
+> [tease] The horse has other plans. | {n} finishes the knot while the horse noses your pocket. ! "It likes your food," says {n}.
+
+& ride | A farrier is hammering a shoe beside the road. {n} says the horse's hoof sounds wrong.
+> [learned] Let him test the shoe before we ride. | He finds a loose nail and fixes it. {n} pays for the inspection. ! The farrier says it is sound. {n} still checks the hoof herself.
+> [coin] Pay him to check both horses. | He does and finds one small crack. {n} asks for the old shoe back. ! "He has work already," says {n}.
+> [honest] We should listen to the horse. | It stamps twice. The farrier says it is asking for oats, not a new shoe. ! "You have heard it better than I have," says {n}.
+
+& ride | {n} finds a shortcut through an orchard, but a branch hangs low across the track.
+> [kind] Ask the owner before we pass. | The owner opens the gate and gives directions around the trees. ! {n} takes the longer road and keeps the branch intact.
+> [brave] I'll duck under first. | The branch catches your hat. {n} catches it before it falls. ! "The horses will not fit under it," says {n}.
+> [coin] Offer the owner a coin for the path. | He lets you through and asks you not to ride over the young trees. ! "He has a path already," says {n}.
+
+& music | The tabla player has a blister and is trying not to show it. {n} notices before the singer does.
+> [kind] Ask for a pause and a clean cloth. | The player rests his hand and returns for the last song. {n} keeps the cloth. ! {n} asks him quietly; he refuses a pause.
+> [coin] Pay him for the evening anyway. | He accepts the wage and plays the final beat with his other hand. ! "He should decide when to stop," says {n}.
+> [honest] Tell the singer what happened. | The singer shortens the set. The player thanks {n} after the room empties. ! "He has asked you to keep it quiet," says {n}.
+
+& music | {n} taps a rhythm on the table and asks you to remember it after the song ends.
+> [learned] Count the rests between the taps. | You repeat the pattern. {n} adds one tap and asks you to keep up. ! "The silence is part of it," says {n}.
+> [tease] It sounds like a horse at supper. | {n} changes the rhythm to hoofbeats. The singer begins a new verse. ! "You have made the horse hungry," says {n}.
+> [boast] I can remember a whole march. | You tap the first bars and lose the middle. {n} remembers it all. ! "That was a short march," says {n}.
+
+& any | {n} asks what you would do with a free morning and no messenger.
+> [honest] Sleep until the cook complains. | {n} says the cook would complain before dawn. You both choose a later hour. ! "I would go walking," says {n}.
+> [kind] Ask what you would like to do. | {n} names a market and a sweet shop. The morning is booked. ! "I have already decided," says {n}, amused.
+> [boast] Ride out beyond the river. | {n} says the horse has had enough of your plans. ! "The morning is free, not the horse," says {n}.
+
+& any | {n} has found a letter you wrote years ago and asks whether you still mean it.
+> [honest] I remember why I wrote it. | {n} asks what changed. You answer carefully, and the letter stays open. ! {n} folds the page without comment.
+> [learned] A promise has to be read again. | {n} points to the date and asks what you have done since. ! "It is a letter, not a lesson," says {n}.
+> [hard] I will not pretend I remember. | {n} accepts the answer and puts the letter away. ! "Then say what you do remember," says {n}.
+
+& any | The innkeeper brings one plate with two spoons and says the kitchen is short on dishes.
+> [tease] We have been promoted to one plate. | {n} chooses the better spoon. The innkeeper brings bread without being asked. ! "You can have the plate," says {n}.
+> [kind] Let us share and leave him a tip. | The innkeeper takes the coin and brings a second plate after all. ! "He is short of dishes, not kindness," says {n}.
+> [coin] I'll pay for another plate. | The cook finds one and charges for the washing too. {n} pays the extra fee. ! "We can eat together," says {n}.
+
+& any | {n} asks whether you would rather be remembered for a victory or for keeping your word.
+> [honest] For the word, if anyone noticed. | {n} says the person you promised should notice first. ! "A victory is easier to count," says {n}.
+> [brave] For the victory that protected someone. | {n} asks who you protected last time. The answer takes a moment. ! "I asked what you wanted remembered," says {n}.
+> [tease] For leaving on time. | {n} laughs and says that would be a rare achievement. ! "You have not managed it yet," says {n}.
+
+& any | A storm has trapped you both under a shop awning. The shopkeeper is counting the drops in a bowl.
+> [kind] Help him move the dry goods. | The goods are safe. The shopkeeper offers you both a towel. ! {n} helps him while you watch the road.
+> [learned] The bowl will overflow before the lane clears. | The shopkeeper moves it just in time. {n} asks where the water will go next. ! "It is only a bowl," says {n}, moving it herself.
+> [tease] The bowl is charging rent. | The shopkeeper says it has been doing so for years. {n} adds a coin to the joke. ! "The bowl is getting full," says {n}.
+
+
