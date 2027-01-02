@@ -516,6 +516,9 @@ func _city_menu(id: String) -> void:
 	_act(h, "Business", EstatePages.business.bind(self, id, _city_home.bind(id)), "Workshops, caravans of your own, loans, and improving the city if it's yours")
 	_act(h, "Armourers, tailors, jewellers and horse dealers", _armoury.bind(id, "weapon"), "Weapons, armour, court clothes, jewels and horses")
 	_act(h, "Hire soldiers", _hire.bind(id))
+	_act(h, "Powder and guns", ArmyPages.arsenal.bind(self, id), "Barrels of powder, and cannon where they're cast")
+	if home:
+		_act(h, "Barracks", ArmyPages.quarters.bind(self, id), "Leave men on your walls, or fetch them")
 	for l in Legends.here(w, id):
 		_act(box, "Ask about %s" % Legends.item(l).name, func(): Legends.visit(self, l)).add_theme_color_override("font_color", Color(Gear.RANK_COLOURS[9]))
 	_act(h, "Sarai: who's in town?", _people.bind(id))
@@ -615,18 +618,7 @@ func _deal(id: String, g: String, buying: bool) -> void:
 
 
 func _hire(id: String) -> void:
-	var st: Dictionary = w.s.cities[id]
-	var cul := w.realm_culture(st.realm)
-	var box := _page("Men looking for work", _scene("akhara", 260), "They're sitting outside the wrestling pit, pretending that they aren't waiting. You've room for %d more, and %d rupees." % [maxi(0, w.max_men() - w.men()), w.s.money])
-	for t in [1, 2]:
-		var cost := w.cost_of(cul, t) * 13 / 10
-		var n: int = st.hire if t == 1 else st.hire / 3
-		_act(box, "%s: %d here, %d rupees each, %d a week" % [World.data.troops[cul]["t%d" % t], n, cost, World.TIER_WAGE[t]], func():
-			w.s.money -= cost
-			st.hire -= 1 if t == 1 else 3
-			w.add_men(cul, t, 1)
-			_hire(id), "", n > 0 and w.s.money >= cost and w.men() < w.max_men())
-	_act(box, "Back", _city_home.bind(id))
+	ArmyPages.hire(self, id)
 
 
 func _people(id: String) -> void:
@@ -1083,7 +1075,7 @@ func village_menu(id: String) -> void:
 	if not tale.is_empty() and st.rel > -40:
 		_act(box, "%s wants a word" % v.head if st.tale.step == 0 else "See how %s's business went" % v.head, _tale.bind(id, tale), "This village has a story of its own, in three meetings")
 	var cul := "forest" if v.samaj == "forest" else w.realm_culture(realm)
-	var cost := w.cost_of(cul, 0)
+	var cost := w.cost_of(Army.first(cul))
 	var n: int = maxi(0, st.men + (2 if w.good("jats") else (-2 if w.bitter("jats") else 0)) + (clampi(w.awe_worn().n / 3, 0, 4) if w.in_armour() and st.men > 0 else 0))
 	_act(box, "Take on young men: %d willing, %d rupees each" % [n, cost], func():
 		var take := mini(mini(n, w.s.money / cost), w.max_men() - w.men())
@@ -1254,6 +1246,13 @@ func meet(pid: int) -> void:
 	var box := _page(p.name, pic, text)
 	if not p.has("van"):
 		_note(box, "%d men against your %d. %s" % [p.men, w.fit_men(), _odds_text(w.power(), w.party_power(p))])
+		var big: int = w.cannon_for({why = "party", party = pid, men = p.men})[1]
+		if big > 0:
+			_note(box, "You can see %s behind their line." % ("a cannon" if big == 1 else "%d cannon" % big), Kit.ROSE)
+		if w.raining():
+			_note(box, "It's raining. Matches will go out, and bowstrings stretch.", Color("8fb0dc"))
+		if w.powder_need() > w.s.powder and w.gunners() > 0:
+			_note(box, "You haven't enough powder. Some of your gunmen will have to use their swords.", Kit.ROSE)
 	if p.kind == "caravan":
 		EstatePages.on_road(self, box, p)
 	var spec := {why = "party", party = pid, men = p.men, q = p.q}
@@ -1322,11 +1321,8 @@ func storm(id: String, how := "tree") -> void:
 # --- Battle ----------------------------------------------------------------
 
 func _battle(foes: Array, place: String, title: String, alone := false) -> void:
-	var cul := {}
-	for t in w.s.troops:
-		cul = t
 	var spec := {
-		mine = [] if alone else w.my_line(120), theirs = foes, title = title, land = World.land_at(w.s.pos), place = place, seed = int(w.s.pos.x * 7 + w.s.pos.y * 13),
+		rain = w.raining(), cannon = w.cannon_for(fight), mine = [] if alone else w.my_line(160), theirs = foes, title = title, land = World.land_at(w.s.pos), place = place, seed = int(w.s.pos.x * 7 + w.s.pos.y * 13),
 		colours = [Color("c8262c") if w.my_realm() == "" else w.realm_colour(w.my_realm()), _foe_colour()],
 		hero = {sex = w.s.me.sex, gear = _my_gear(true), hp = w.s.hp, full = w.full_hp(), sword = w.s.skill.sword, turban = World.data.samaj[w.s.me.samaj].colour, name = w.s.me.name},
 	}
@@ -1384,9 +1380,15 @@ func _settle(r: Dictionary) -> void:
 		w.s.hp = clampf(r.hp, 15.0, w.full_hp())
 	var toll := w.after_battle(r, f.men, f.q)
 	var lines: Array = []
+	if toll.powder > 0:
+		lines.append("The guns used %d barrels of powder. %s" % [toll.powder, "You've %d left." % w.s.powder if w.s.powder > 0 else "That was the last of it."])
 	if r.get("kills", 0) > 0:
 		lines.append("You brought down %d yourself, with %d perfect blocks." % [r.kills, r.get("parries", 0)])
 	lines.append("%d of your men are dead, and %d are hurt." % [toll.dead, toll.hurt])
+	if r.won and f.get("their_cannon", 0) > 0 and w.s.cannon < ArmyPages.MOST_CANNON:
+		w.s.cannon += 1
+		w.s.powder += 3
+		lines.append("They've left a cannon behind, and three barrels to go with it. It's yours now.")
 	if not r.comps.is_empty():
 		lines.append("Hurt too: %s." % ", ".join(r.comps.map(func(c): return World.data.comps[c].name)))
 	var next: Callable = _after_road
@@ -1552,23 +1554,11 @@ func _warband() -> void:
 	var row := Kit.row(22)
 	box.add_child(row)
 	var left := _scroll(row, 420)
+	left.size_flags_stretch_ratio = 1.5
+	(left.get_parent() as Control).size_flags_stretch_ratio = 1.7
 	left.add_child(Kit.title("Soldiers", 20))
 	for t in w.s.troops:
-		var r := Kit.row(8)
-		left.add_child(r)
-		var l := Kit.label("%d  %s%s" % [t.n, w.troop_name(t), " (%d hurt)" % t.hurt if t.hurt else ""], 15)
-		l.size_flags_horizontal = SIZE_EXPAND_FILL
-		r.add_child(l)
-		if t.t < 3:
-			var n := w.can_upgrade(t)
-			r.add_child(Kit.button("Promote %d (%d)" % [n, w.upgrade_cost(t)] if n else "Training", func():
-				w.upgrade(t)
-				_warband(), "Costs %d rupees each. Battle and drill make men ready." % w.upgrade_cost(t), n > 0 and w.s.money >= w.upgrade_cost(t)))
-		r.add_child(Kit.button("Dismiss", func():
-			t.n -= 1
-			t.hurt = mini(t.hurt, t.n)
-			w.tidy()
-			_warband()))
+		ArmyPages.troop_row(self, left, t, _warband)
 	if w.s.troops.is_empty():
 		_note(left, "Nobody. Villages have young men, and cities have old soldiers.")
 	var mid := _scroll(row, 420)
@@ -1588,6 +1578,10 @@ func _warband() -> void:
 	_mood_sum(right, 262)
 	_act(right, "What does all that mean?", _mood.bind(_warband))
 	var f := _flow(box)
+	_act(f, "Order of battle", ArmyPages.order.bind(self, _warband), "Who stands where, and who stays behind")
+	_act(f, "Troop trees", ArmyPages.trees.bind(self, Army.units[w.s.troops[0].u].c if not w.s.troops.is_empty() else "turk", _warband), "Every soldier of nine peoples, and what each can become")
+	if w.s.powder > 0 or w.s.cannon > 0 or w.gunners() > 0:
+		f.add_child(Kit.label("%d barrels of powder%s. A battle uses %d" % [w.s.powder, ", %d cannon" % w.s.cannon if w.s.cannon else "", w.powder_need()], 14, Kit.ROSE if w.s.powder < w.powder_need() else Kit.DIM))
 	if not camping():
 		_act(f, "Make camp and walk round", _camp)
 	_act(f, "Your house", House.page.bind(self, _warband), "Who's at home, and where that is")
@@ -1864,7 +1858,12 @@ func _facts(slot: String, g: String) -> String:
 	var out: Array = []
 	match slot:
 		"weapon", "side":
-			if d.has("bow"):
+			if d.has("gun"):
+				out = ["Damage %d%s" % [d.hurt[0], " from each of %d bits" % int(d.pellets) if d.has("pellets") else ""], "%d shots" % d.shots, "%.0f seconds to load" % d.load, "good to %d paces" % int(d.far)]
+				if d.through > 0.5: out.append("mail hardly slows it")
+				if d.has("match"): out.append("no use in the rain")
+				if d.has("saddle"): out.append("can be loaded on a horse")
+			elif d.has("bow"):
 				out = ["Damage %d" % d.hurt[0], "%d arrows" % d.arrows] + (["quick to draw"] if d.slow < 0.9 else (["slow to draw"] if d.slow > 1.07 else []))
 			else:
 				out = ["Damage %d" % d.hurt.max(), "short" if d.reach < 0.75 else ("very long" if d.reach > 1.2 else "normal reach"), "fast" if d.slow < 0.97 else ("slow" if d.slow > 1.07 else "normal speed")]
@@ -1899,7 +1898,7 @@ func _versus(slot: String, g: String, garb_: String) -> Array:
 	if garb_ == "war":
 		match slot:
 			"weapon":
-				if not had.is_empty() and had.has("bow") == d.has("bow"):
+				if not had.is_empty() and had.has("bow") == d.has("bow") and had.has("gun") == d.has("gun"):
 					add.call("damage", d.hurt.max() - had.hurt.max(), 1.0)
 			"shield": add.call("strength", get_.call(d, "hp") - get_.call(had, "hp"), 0.1)
 			"horse":

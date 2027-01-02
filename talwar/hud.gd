@@ -126,6 +126,9 @@ func _cross(me: Fighter, mid: Vector2) -> void:
 	var pull := clampf(me.t / me.windup(), 0.0, 1.0) if me.state == Fighter.State.DRAW else 0.0
 	var gap := lerpf(26.0, 6.0, pull)
 	var c := GOLD if pull >= 1.0 else Color(INK, 0.85)
+	if me.weapon.has("gun") and not me.loaded:
+		c = Color(INK, 0.35)
+		draw_arc(mid, 20.0, -PI / 2.0, -PI / 2.0 + TAU * clampf(me.loading / me.weapon.load, 0.0, 1.0), 32, Color(GOLD, 0.8), 3.0, true)
 	for way in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
 		draw_line(mid + way * gap, mid + way * (gap + 9.0), Color(0, 0, 0, 0.6), 4.0)
 		draw_line(mid + way * gap, mid + way * (gap + 9.0), c, 2.0)
@@ -172,9 +175,9 @@ func _draw() -> void:
 		draw_texture_rect(vignette, Rect2(Vector2.ZERO, size), false, Color(1, 1, 1, hurt * 0.42))
 	# Compass
 	if me and me.alive():
-		if me.weapon.has("bow"):
+		if Gear.shoots(me.weapon):
 			_cross(me, mid)
-		for d in (0 if me.weapon.has("bow") else 4):
+		for d in (0 if Gear.shoots(me.weapon) else 4):
 			var on := false
 			var c := Color(1, 1, 1, 0.16)
 			if (me.state == Fighter.State.DRAW or me.state == Fighter.State.SWING) and me.dir == d:
@@ -199,8 +202,10 @@ func _draw() -> void:
 			_bar(Vector2(28, y), me.shield_hp / me.shield.hp, "Shield", Color("8a9aa8"))
 			y -= 22.0
 		var arms: String = me.weapon.name
-		if me.weapon.has("bow"):
-			arms += "   %d of %d arrows" % [me.arrows, me.quiver]
+		if Gear.shoots(me.weapon):
+			arms += "   %d of %d %s" % [me.arrows, me.quiver, "shots" if me.weapon.has("gun") else "arrows"]
+			if me.weapon.has("gun") and me.arrows > 0:
+				arms += "   loaded" if me.loaded else "   loading %d%%" % int(100.0 * me.loading / me.weapon.load)
 		if not me.other.is_empty():
 			arms += "      Q: " + me.other.name
 		_text(Vector2(28, y), arms, 15, Color(INK, 0.9))
@@ -219,8 +224,16 @@ func _draw() -> void:
 		draw_rect(Rect2(mid.x - gw / 2.0 - 2, 74, gw + 4, 12), Color(0, 0, 0, 0.55))
 		draw_rect(Rect2(mid.x - gw / 2.0, 76, gw * b.fort.door / 100.0, 8), Color("a5794a"))
 	if mine > 1 or b.fighters.size() > 2:
-		var line: String = "F1 Hold    F2 Follow    F3 Charge       Now: " + Battle.ORDER_NAMES[b.order]
-		_text(Vector2(size.x - 420, size.y - 32), line, 15, Color(INK, 0.85), HORIZONTAL_ALIGNMENT_RIGHT, 392)
+		for i in 4:
+			var g: int = i - 1
+			var n := b.in_group(g) if g >= 0 else b.in_group(0) + b.in_group(1) + b.in_group(2)
+			if n == 0 and g >= 0:
+				continue
+			var doing: String = Battle.ORDER_NAMES[b.orders[g]] if g >= 0 else ("" if b.orders[0] != b.orders[1] or b.orders[1] != b.orders[2] else Battle.ORDER_NAMES[b.orders[0]])
+			var mine_: bool = game.who == g
+			_text(Vector2(size.x - 420, size.y - 124 + i * 21), "%d  %s  %d   %s" % [i + 1, Battle.GROUPS[g] if g >= 0 else "Everybody", n, doing], 15, GOLD if mine_ else Color(INK, 0.7), HORIZONTAL_ALIGNMENT_RIGHT, 392)
+		var line: String = "F1 Hold    F2 Follow    F3 Charge" + ("    F4 " + ("Fire" if b.guns.hold_fire else "Hold fire") if b.in_group(1) > 0 else "")
+		_text(Vector2(size.x - 420, size.y - 30), line, 15, Color(INK, 0.85), HORIZONTAL_ALIGNMENT_RIGHT, 392)
 	if game.app.speedo:
 		_text(Vector2(size.x - 420, 28), "%d pictures a second, detail step %d of 6" % [Engine.get_frames_per_second(), Look.step + 1], 14, Color(INK, 0.8), HORIZONTAL_ALIGNMENT_RIGHT, 392)
 	for i in log_lines.size():

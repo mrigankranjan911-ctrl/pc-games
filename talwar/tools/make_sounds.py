@@ -44,3 +44,15 @@ for i, b in enumerate((880, 1010, 790)):         # a helmet rings
     save(f'helm{i}', x + 2 * band(rng.normal(size=len(t)), 1500, 6000) * np.exp(-t * 80) + 1.3 * np.sin(2 * np.pi * 140 * t) * np.exp(-t * 30), .8)
 t = T(.16); save('mark0', np.sin(2 * np.pi * 330 * t) * np.exp(-t * 42) + .6 * np.sin(2 * np.pi * 165 * t) * np.exp(-t * 30) + .4 * band(rng.normal(size=len(t)), 1200, 4000) * np.exp(-t * 130), .7)
 t = T(.5); save('mark1', np.sin(2 * np.pi * 98 * t) * np.exp(-t * 11) + .6 * np.sin(2 * np.pi * 196 * t) * np.exp(-t * 14) + .35 * np.sin(2 * np.pi * 392 * t) * np.exp(-t * 9), .7)
+# --- powder: a flat crack with a boom under it, rolling away over the plain
+def roll(x, t, far): return x + sum(np.roll(x, int(R * d)) * g * (np.arange(len(x)) > R * d) for d, g in ((.11, .22), (.23, .16), (.41, .10), (.66, .06))) * far
+for i in range(3):
+    t = T(1.5); n = rng.normal(size=len(t)); f = 78 - 8 * i
+    save(f'shot{i}', roll(2.6 * band(n, 700, 7000) * np.exp(-t * 55) + 2.2 * band(n, 90, 900) * np.exp(-t * 17) + 1.5 * np.sin(2 * np.pi * f * t * (1 - t * .25)) * np.exp(-t * 15), t, 1.3), .9)
+for i in range(2):
+    t = T(2.6); n = rng.normal(size=len(t)); f = 46 - 6 * i
+    save(f'cannon{i}', roll(2.0 * band(n, 300, 5000) * np.exp(-t * 26) + 2.6 * band(n, 40, 420) * np.exp(-t * 6.5) + 2.2 * np.sin(2 * np.pi * f * t * (1 - t * .15)) * np.exp(-t * 6), t, 1.6), .95)
+t = T(.5); n = rng.normal(size=len(t)); save('fizz', band(n, 2500, 9000) * np.exp(-((t - .16) / .13) ** 2) + 1.2 * band(n, 900, 3000) * np.exp(-t * 120), .5)
+for i in range(2):                               # the rod going home
+    t = T(.35); save(f'ram{i}', band(rng.normal(size=len(t)), 900, 4200) * (np.exp(-((t - .08) / .05) ** 2) * .5 + np.exp(-np.maximum(t - .2, 0) * 90) * (t > .2)) + .8 * np.sin(2 * np.pi * (420 - 60 * i) * t) * np.exp(-np.maximum(t - .2, 0) * 60) * (t > .2), .35)
+t = T(2.0); x = band(rng.normal(size=len(t) + R // 4), 900, 6500); k = np.linspace(0, 1, R // 4); y = x[:len(t)].copy(); y[:R // 4] = y[:R // 4] * k + x[len(t):] * (1 - k); save('rain', y, .22)

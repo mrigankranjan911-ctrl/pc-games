@@ -22,6 +22,8 @@ var shield := {}
 var shield_hp := 0.0
 var arrows := 0
 var quiver := 0               ## how many it holds
+var loaded := true           ## the gun
+var loading := 0.0           ## seconds of ramming done so far
 var weight := 0.0            ## slows him down
 var draw := 1.0              ## below 1, the bow's drawn quicker
 var horse: Horse
@@ -97,6 +99,8 @@ func enter(s: int) -> void:
 func attack(d: int) -> bool:
 	if state != State.READY and state != State.BLOCK and not (state == State.RECOVER and t > Combat.RECOVER * 0.5):
 		return false
+	if weapon.has("gun") and not (loaded and arrows > 0):
+		return false
 	dir = d
 	let_go = false
 	struck = false
@@ -113,7 +117,7 @@ func release(warning := 0.0) -> void:
 
 ## Seconds until this man's blow lands, or a large number if none is on its way.
 func lands_in() -> float:
-	if weapon.has("bow"):
+	if Gear.shoots(weapon):
 		return 99.0
 	if state == State.DRAW and let_go:
 		return maxf(maxf(tell, windup() - t), 0.0) + Combat.RELEASE * weapon.slow * Combat.CONTACT
@@ -151,6 +155,8 @@ func swing_part() -> float:
 
 
 func windup() -> float:
+	if weapon.has("gun"):
+		return Combat.GUN_LEVEL * (0.7 if weapon.has("hand") else 1.0)
 	return Combat.BOW_DRAW * weapon.slow * draw if weapon.has("bow") else Combat.WINDUP * weapon.slow
 
 
@@ -175,7 +181,7 @@ func swap() -> bool:
 
 
 func has_shield() -> bool:
-	return not shield.is_empty() and not weapon.has("bow")
+	return not shield.is_empty() and not Gear.shoots(weapon)
 
 
 func equip(o: Dictionary) -> void:
@@ -197,7 +203,9 @@ func equip(o: Dictionary) -> void:
 			draw -= d.get("draw", 0.0)
 	armour = minf(armour, 0.68)
 	weight = maxf(weight, -0.06)
-	arrows = maxi(weapon.get("arrows", 0), other.get("arrows", 0))
+	arrows = int(maxf(maxf(weapon.get("arrows", 0), other.get("arrows", 0)), maxf(weapon.get("shots", 0), other.get("shots", 0))))
+	loaded = true
+	loading = 0.0
 	quiver = arrows
 	if o.get("horse", "") != "":
 		horse = Horse.new(Gear.find("horse", o.horse), yaw)
@@ -209,7 +217,7 @@ func walk(wish: Vector2, dt: float) -> void:
 		wish = wish.normalized()
 	var top := 1.0
 	match state:
-		State.DRAW: top = 0.85
+		State.DRAW: top = 0.85 if not weapon.has("gun") else 0.35
 		State.SWING: top = 0.9
 		State.BLOCK: top = 0.62
 		State.STAGGER, State.REBOUND: top = 0.35
@@ -238,8 +246,8 @@ func turn_to(wanted: float, dt: float) -> void:
 		return
 	# In the saddle he turns at the waist, and always round by the horse's head, never through its tail.
 	# The bow's in his left hand, so he can shoot back over his left hip but not over his right.
-	var far_left := 2.6 if weapon.has("bow") else 2.1
-	var far_right := -1.75 if weapon.has("bow") else -2.2
+	var far_left := 2.6 if Gear.shoots(weapon) else 2.1
+	var far_right := -1.75 if Gear.shoots(weapon) else -2.2
 	var want := wrapf(wanted - horse.yaw, -PI, PI)
 	if want < far_right and want + TAU - far_left < far_right - want:
 		want = far_left
@@ -254,9 +262,11 @@ func tick(dt: float) -> void:
 	t += dt
 	guard_rest -= dt
 	tell -= dt
+	if not loaded:
+		_ram(dt)
 	match state:
 		State.DRAW:
-			if let_go and tell <= 0.0 and t >= windup() and not weapon.has("bow"):
+			if let_go and tell <= 0.0 and t >= windup() and not Gear.shoots(weapon):
 				enter(State.SWING)
 		State.SWING:
 			if t >= Combat.RELEASE * weapon.slow:
@@ -270,6 +280,18 @@ func tick(dt: float) -> void:
 		State.STAGGER:
 			if t >= Combat.STAGGER:
 				enter(State.READY)
+
+
+## Powder, ball, rod, match. Standing still is quickest, and only a short gun can be loaded in the saddle.
+func _ram(dt: float) -> void:
+	if not weapon.has("gun") or arrows <= 0 or state not in [State.READY, State.RECOVER]:
+		return
+	if horse and not weapon.has("saddle"):
+		return
+	loading += dt * (1.0 if vel.length() < 0.6 else 0.4) * (0.75 if horse else 1.0) * lerpf(0.82, 1.18, skill) / draw
+	if loading >= weapon.load:
+		loading = 0.0
+		loaded = true
 
 
 func swing_pose_at(part: float) -> Array:

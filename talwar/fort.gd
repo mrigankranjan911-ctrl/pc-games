@@ -138,7 +138,7 @@ func push(b: Battle, dt: float) -> String:
 	var want := 6
 	if crew.size() < want:
 		for f in b.fighters:
-			if f.team == 0 and f.alive() and not f.is_player and not f in crew and not f.weapon.has("bow") and not f.other.has("bow"):
+			if f.team == 0 and f.alive() and not f.is_player and not f in crew and not Gear.shoots(f.weapon) and not Gear.shoots(f.other):
 				crew.append(f)
 				if crew.size() >= want:
 					break
@@ -177,7 +177,7 @@ func post(b: Battle, f: Fighter) -> Vector3:
 		if i >= 0:
 			return ram_slot(i)
 		var n := f.id % 24
-		if f.weapon.has("bow") or f.other.has("bow"):
+		if Gear.shoots(f.weapon) or Gear.shoots(f.other):
 			return Vector3((n - 11.5) * 2.2, 0, -half.y - 27.0 - (f.id % 3) * 1.6)
 		return Vector3((n % 8 - 3.5) * 1.7 + (3.0 if n % 8 > 3 else -3.0), 0, minf(ram_z - 7.0, -half.y - 17.0) - (n / 8) * 1.8)
 	var k := f.id % 21

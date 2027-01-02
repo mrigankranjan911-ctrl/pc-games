@@ -47,7 +47,11 @@ func step(b: Battle, dt: float) -> Vector2:
 	var gap := me.pos.distance_to(target.pos)
 	_choose_weapon(gap)
 	if b.orders_apply(me) and gap > 3.2:
-		if b.order == Battle.Order.HOLD or (b.order == Battle.Order.FOLLOW and gap > 7.0):
+		var far: float = 0.0 if not Gear.shoots(me.weapon) or me.arrows <= 0 or b.guns.hold_fire and me.weapon.has("gun") else _far()
+		var o := b.order_of(me)
+		if gap < far and not (o == Battle.Order.FOLLOW and b.player.vel.length() > 1.5) and (b.station(me) as Vector3).distance_to(me.pos) < 1.4:
+			pass      # in his place, and somebody's in range
+		elif o == Battle.Order.HOLD or (o == Battle.Order.FOLLOW and gap > 7.0):
 			_idle()
 			return _travel(b, dt)
 	var d := target.pos - me.pos
@@ -58,7 +62,9 @@ func step(b: Battle, dt: float) -> Vector2:
 	elif target.horse and not me.horse:
 		me.pitch = 0.32
 	_defend(b, dt)
-	if me.weapon.has("bow"):
+	if me.weapon.has("gun"):
+		return _gunner(b, gap)
+	if Gear.shoots(me.weapon):
 		return _archer(b, gap, dt)
 	return _rider(b, gap, dt) if me.horse else _fight(b, gap)
 
@@ -66,23 +72,23 @@ func step(b: Battle, dt: float) -> Vector2:
 ## Where the siege wants him, or null if he should just fight.
 func _siege(b: Battle):
 	var f := b.fort
-	if target and (not f.in_sight(me, target) if me.weapon.has("bow") else not f.reachable(me, target)):
+	if target and (not f.in_sight(me, target) if Gear.shoots(me.weapon) else not f.reachable(me, target)):
 		target = null
 	if me.perch > 0.0:
 		return me.pos if target == null else null
 	if b.orders_apply(me) and not me in f.crew:
 		return null
 	if not f.is_open():
-		if target and (me.weapon.has("bow") or me.pos.distance_to(target.pos) < 5.0) and not me in f.crew:
+		if target and (Gear.shoots(me.weapon) or me.pos.distance_to(target.pos) < 5.0) and not me in f.crew:
 			return null
-		if me.other.has("bow") and me.arrows > 0:
+		if Gear.shoots(me.other) and me.arrows > 0:
 			me.swap()
 		return f.post(b, me)
 	if target == null:       # nobody in reach: go in, or wait for them
 		if me.team == 0:
 			return f.way(me.pos, Vector3(clampf(me.pos.x, -4.0, 4.0), 0, f.half.y - 34.0))
 		return f.post(b, me)
-	if me.weapon.has("bow"):
+	if Gear.shoots(me.weapon):
 		return null
 	var next := f.way(me.pos, target.pos)
 	return null if next == target.pos or me.pos.distance_to(target.pos) < 3.0 else next
@@ -164,6 +170,10 @@ func _fight(b: Battle, gap: float) -> Vector2:
 			block_left = 0.0
 			seen_threat = -1
 	var wary := seen_threat >= 0 and answer >= 0
+	# A spear's levelled before the horse arrives
+	var early := 0.95
+	if target.horse and me.weapon.has("long"):
+		early += clampf(target.vel.dot((me.pos - target.pos).normalized()), 0.0, 11.0) * 0.8
 	match me.state:
 		Fighter.State.DRAW:
 			move.y = 1.0 if gap > reach - 0.4 else 0.1
@@ -181,8 +191,8 @@ func _fight(b: Battle, gap: float) -> Vector2:
 		Fighter.State.SWING:
 			move.y = 0.7 if gap > 1.2 else 0.0
 		_:
-			if gap > reach + 0.95:
-				move.y = 1.0
+			if gap > reach + early:
+				move.y = 1.0 if not (target.horse and me.weapon.has("long") and gap < 16.0) else 0.0
 			elif next_attack <= 0.0 and not wary and b.may_attack(me, target) and me.attack(_choose()):
 				hold_for = rng.randf_range(0.0, 0.12) if rng.randf() < 0.55 else rng.randf_range(0.15, 0.6)
 				hold_for += (1.0 - me.skill) * rng.randf_range(0.05, 0.4)
@@ -208,9 +218,15 @@ func _choose_weapon(gap: float) -> void:
 	if me.other.is_empty():
 		return
 	var near := 4.5 if not me.horse else 5.5
-	if me.weapon.has("bow") and (gap < near or me.arrows <= 0):
+	if me.weapon.model == "pike" and gap < 1.5 and not target.horse or me.other.model == "pike" and gap > 3.4 and target.pos.distance_to(me.pos) > 3.4:
+		if me.swap():
+			me.t = Combat.RECOVER * 0.5
+		return
+	if me.weapon.has("gun") and me.arrows > 0 and me.loaded and gap < near and gap > 1.9 and me.state in [Fighter.State.READY, Fighter.State.DRAW]:
+		return      # one barrel first, in his face
+	if Gear.shoots(me.weapon) and (gap < near or me.arrows <= 0):
 		me.swap()
-	elif me.other.has("bow") and me.arrows > 0 and gap > near + 6.0:
+	elif Gear.shoots(me.other) and me.arrows > 0 and gap > near + (6.0 if not me.other.has("hand") or not me.loaded else 1.5) and not (me.other.has("gun") and me.horse and not me.loaded):
 		me.swap()
 
 
@@ -276,13 +292,46 @@ func _archer(b: Battle, gap: float, dt: float) -> Vector2:
 	return move
 
 
+func _far() -> float:
+	return minf(me.weapon.far * 1.25, 60.0) if me.weapon.has("gun") else 46.0
+
+
+func _gunner(b: Battle, gap: float) -> Vector2:
+	var far := _far()
+	var alone: bool = b.brains.size() < 6
+	match me.state:
+		Fighter.State.READY, Fighter.State.RECOVER:
+			if me.loaded and gap < far and next_attack <= 0.0 and me.arrows > 0 and not (b.guns.hold_fire and me.team == 0 and gap > 6.0) and me.attack(Combat.Dir.THRUST):
+				hold_for = rng.randf_range(0.15, 0.6) * (1.6 - me.skill)
+				var loose := lerpf(0.030, 0.007, me.skill)
+				spread = Vector2(rng.randfn(0.0, loose), rng.randfn(0.0, loose * 0.7))
+		Fighter.State.DRAW:
+			if not me.let_go and me.t > me.windup() and (gap < 9.0 or b.guns.said(me.team) and me.t > me.windup() + hold_for * 0.4 or alone and me.t > me.windup() + hold_for):
+				me.release(Combat.FUSE if me.weapon.has("match") else 0.02)
+				next_attack = rng.randf_range(0.1, 0.5)
+	if me.horse:      # up to within range, fire, away to load
+		var out := (me.pos - target.pos).normalized()
+		if me.loaded:
+			return steer(target.pos + out.rotated(Vector3.UP, 0.4 if id_side() else -0.4) * 11.0, 0.8)
+		return steer(me.pos + out * 20.0, 0.9 if gap < 24.0 else 0.1)
+	if me.perch > 0.0:
+		return Vector2.ZERO
+	if not me.loaded:
+		return Vector2(0, -0.6) if gap < 7.0 else Vector2.ZERO
+	return Vector2(0, 1.0) if gap > far - 5.0 and me.state != Fighter.State.DRAW else Vector2.ZERO
+
+
 func id_side() -> bool:
 	return me.id % 2 == 0
 
 
 ## Where to point the arrow: ahead of him, and up a little for the drop.
 func shot(from: Vector3) -> Vector3:
+	if target == null:
+		return me.forward()
 	var up := target.seat() + 1.15 + target.pos.y
+	if me.weapon.has("gun"):
+		return (target.pos + Vector3(0, target.seat() + 1.15, 0) - from).normalized().rotated(Vector3.UP, spread.x).rotated(me.right(), spread.y)
 	var time := from.distance_to(target.pos) / Combat.ARROW_SPEED
 	var to := Vector3(target.pos.x, 0, target.pos.z) + target.vel * time * lerpf(0.5, 1.0, me.skill) + Vector3(0, up + 4.9 * time * time, 0) - me.vel * 0.7 * time
 	var way := (to - from).normalized()

@@ -9,9 +9,11 @@ const FIELD := 58.0
 var fighters: Array[Fighter] = []
 var brains := {}
 var player: Fighter
-var order := Order.CHARGE
-var hold_at := Vector3.ZERO
-var hold_yaw := 0.0
+const GROUPS := ["Foot", "Shooters", "Horse"]
+var orders: Array[int] = [Order.CHARGE, Order.CHARGE, Order.CHARGE]      ## one for each group
+var hold_at := [Vector3.ZERO, Vector3.ZERO, Vector3.ZERO]
+var hold_yaw := [0.0, 0.0, 0.0]
+var _slots := {}              ## man -> his place among his group
 var events: Array[Dictionary] = []
 var time := 0.0
 var damage_to_player := 1.0
@@ -23,6 +25,7 @@ var rng := RandomNumberGenerator.new()
 var _near: Array[Fighter] = []
 var reserves := [[], []]      ## men still coming up the road, each a dictionary as World.soldier makes
 var cap := 28
+var guns := Gunfire.new(self)
 var level_skill := 0.0        ## added to the enemy, for the difficulty setting
 var _call := 0.0
 
@@ -78,23 +81,45 @@ func line_up_from(mine: Array, theirs: Array, hero: Dictionary, apart := 40.0) -
 	chest = me.pos + Vector3(3.0, 0, -5.0)
 	for team in 2:
 		var men: Array = (mine if team == 0 else theirs).duplicate()
-		var foot := men.filter(func(m): return m.get("gear", {}).get("horse", "") == "")
-		var riders := men.filter(func(m): return m.get("gear", {}).get("horse", "") != "")
-		var archers := foot.filter(func(m): return Gear.find("weapon", m.get("gear", {}).get("weapon", "talwar")).has("bow"))
-		men = foot.filter(func(m): return not m in archers) + archers
-		for i in riders.size():      # a wing on each side
-			men.insert(mini(i * 2, men.size()), riders[i])
-		var now := mini(men.size(), cap)
-		var across := mini(now, 14)
-		for i in now:
-			var x := (i % across - (across - 1) / 2.0) * 1.8
-			var z := (-1.0 if team == 0 else 1.0) * (apart / 2.0 + (i / across) * 2.4)
-			if men[i].get("gear", {}).get("horse", "") != "":
-				var r := riders.find(men[i])
-				x = (13.5 + (r / 2 % 5) * 2.4) * (1 if r % 2 else -1)
-				z = (-1.0 if team == 0 else 1.0) * (apart / 2.0 + 2.0 + (r / 10) * 4.0)
-			_recruit(team, men[i], Vector3(x + rng.randf_range(-0.3, 0.3), 0, z + rng.randf_range(-0.4, 0.4)))
-		reserves[team] = men.slice(now)
+		var line := {front = [], behind = [], left = [], right = [], late = []}
+		for m in men:
+			line[place_of(m, line)].append(m)
+		# However many there's room for, they're a fair sample of the whole
+		var all: Array = []
+		for p: String in ["front", "behind", "left", "right"]:
+			for i in line[p].size():
+				all.append([(i + 0.5) / line[p].size(), p, line[p][i]])
+		all.sort_custom(func(x, y): return x[0] < y[0])
+		var first := all.slice(0, cap)
+		reserves[team] = all.slice(cap).map(func(x): return x[2]) + line.late
+		if first.is_empty():      # everybody's waiting behind: then nobody is
+			first = line.late.slice(0, cap).map(func(m): return [0.0, "front", m])
+			reserves[team] = line.late.slice(cap)
+		var q := -1.0 if team == 0 else 1.0
+		var ranks := 0
+		for p: String in ["front", "behind"]:
+			var row := first.filter(func(x): return x[1] == p)
+			if p == "front":      # shields in the middle of the line, guns and pikes between them
+				row.sort_custom(func(x, y): return hash(x[2].get("roll", 0.0)) < hash(y[2].get("roll", 0.0)))
+			for i in row.size():
+				var n := mini(row.size() - (i / 14) * 14, 14)
+				var x := (i % 14 - (n - 1) / 2.0) * 1.8
+				_recruit(team, row[i][2], Vector3(x + rng.randf_range(-0.3, 0.3), 0, q * (apart / 2.0 + (ranks + i / 14) * 2.4) + rng.randf_range(-0.4, 0.4)))
+			ranks += ceili(row.size() / 14.0)
+		for p: String in ["left", "right"]:
+			var row := first.filter(func(x): return x[1] == p)
+			for i in row.size():
+				var out := (-q if p == "left" else q) * (15.5 + (i % 5) * 2.4)
+				_recruit(team, row[i][2], Vector3(out + rng.randf_range(-0.3, 0.3), 0, q * (apart / 2.0 + 2.0 + (i / 5) * 4.0)))
+
+
+## Where he stands: where you've put him, or where his kind usually goes.
+static func place_of(m: Dictionary, line: Dictionary) -> String:
+	if m.get("place", "") in line:
+		return m.place
+	if m.get("gear", {}).get("horse", "") != "":
+		return "left" if line.left.size() < line.right.size() else "right"
+	return "behind" if Gear.find("weapon", m.get("gear", {}).get("weapon", "talwar")).has("bow") else "front"
 
 
 var fort: Fort
@@ -132,11 +157,13 @@ func line_up_siege(f: Fort, mine: Array, theirs: Array, hero: Dictionary) -> voi
 	for i in up:
 		var d: Dictionary = line.pop_front()
 		d.gear = d.get("gear", {}).duplicate()
-		d.gear.merge({weapon = "bow", side = "talwar", shield = ""}, true)
+		if not Gear.find("weapon", d.gear.get("weapon", "talwar")).has("gun"):
+			d.gear.merge({weapon = "bow", side = "talwar", shield = ""}, true)
 		var x := (9.5 + (i / 2) * 3.4) * (1 if i % 2 else -1)
 		var a := _recruit(1, d, Vector3(x, f.wall_h, -f.half.y + 0.2))
 		a.perch = f.wall_h
 		a.arrows = 60
+		a.quiver = 60
 	var ground := mini(line.size(), cap - up)
 	for i in ground:
 		var g := _recruit(1, line[i], Vector3.ZERO)
@@ -187,6 +214,12 @@ func _dress(f: Fighter, d: Dictionary) -> void:
 	if d.has("gear"):
 		f.equip(d.gear)
 	f.armour = minf(f.armour + d.get("armour", 0.0), 0.8)
+	if d.get("dry", false) and (f.weapon.has("gun") or f.other.has("gun")):      # no powder
+		f.arrows = 0
+		f.quiver = 0
+		f.loaded = false
+		if f.weapon.has("gun") and not f.other.is_empty():
+			f.swap()
 	f.look = d
 
 
@@ -238,30 +271,66 @@ func winner() -> int:
 	return 0 if count(1) == 0 else -1
 
 
-func give(o: int) -> void:
-	order = o as Order
-	if player:
-		hold_at = player.pos
-		hold_yaw = player.yaw
+## who: a group, or -1 for everybody.
+func give(o: int, who := -1) -> void:
+	for g in 3:
+		if who >= 0 and g != who:
+			continue
+		orders[g] = o
+		if player:
+			hold_at[g] = player.pos
+			hold_yaw[g] = player.yaw
+
+
+## 0 foot, 1 anyone with a bow or a gun, 2 horse.
+func group(f: Fighter) -> int:
+	return 2 if f.horse else (1 if Gear.shoots(f.weapon) or Gear.shoots(f.other) else 0)
+
+
+func order_of(f: Fighter) -> int:
+	return orders[group(f)]
+
+
+func in_group(g: int) -> int:
+	var n := 0
+	for f in fighters:
+		if f.team == 0 and f.alive() and not f.is_player and group(f) == g:
+			n += 1
+	return n
 
 
 func orders_apply(f: Fighter) -> bool:
-	return player != null and player.alive() and f.team == player.team and order != Order.CHARGE
+	return player != null and player.alive() and f.team == player.team and order_of(f) != Order.CHARGE
 
 
 func station(f: Fighter):
 	if not orders_apply(f):
 		return null
-	var centre := hold_at if order == Order.HOLD else player.pos
-	var facing := hold_yaw if order == Order.HOLD else player.yaw
+	var g := group(f)
+	var hold := orders[g] == Order.HOLD
+	var centre: Vector3 = hold_at[g] if hold else player.pos
+	var facing: float = hold_yaw[g] if hold else player.yaw
 	var fwd := Vector3(sin(facing), 0, cos(facing))
 	var side := Vector3(-cos(facing), 0, sin(facing))
-	var slot := f.id - 1
-	return centre - fwd * (1.8 + (slot / 10) * 1.8) + side * ((slot % 10) - 4.5) * 1.5
+	if not _slots.has(f.id) or _slots[f.id][0] != g:
+		var used := {}
+		for id in _slots:
+			if _slots[id][0] == g and fighters[id].alive():
+				used[_slots[id][1]] = true
+		var n := 0
+		while used.has(n):
+			n += 1
+		_slots[f.id] = [g, n]
+	var slot: int = _slots[f.id][1]
+	if g == 2:      # a wing on each side of the foot
+		var q := 1.0 if slot % 2 else -1.0
+		return centre - fwd * (3.0 + (slot / 10) * 3.6) + side * q * (11.0 + (slot / 2 % 5) * 2.4)
+	return centre - fwd * (1.8 + (slot / 10) * 1.8 + (4.4 if g == 1 else 0.0)) + side * ((slot % 10) - 4.5) * 1.5
 
 
-func station_yaw(_f: Fighter) -> float:
-	return hold_yaw if order == Order.HOLD else player.yaw
+func station_yaw(f: Fighter) -> float:
+	var g := group(f)
+	return hold_yaw[g] if orders[g] == Order.HOLD else player.yaw
 
 
 func pick_target(me: Fighter) -> Fighter:
@@ -270,7 +339,7 @@ func pick_target(me: Fighter) -> Fighter:
 	for f in fighters:
 		if f.team == me.team or not f.alive():
 			continue
-		if fort and not (fort.in_sight(me, f) if me.weapon.has("bow") else fort.reachable(me, f)):
+		if fort and not (fort.in_sight(me, f) if Gear.shoots(me.weapon) else fort.reachable(me, f)):
 			continue
 		var s := me.pos.distance_to(f.pos) + absf(me.angle_to(f.pos)) * 0.6
 		var brain: Brain = brains.get(me.id)
@@ -315,7 +384,7 @@ func threat_to(me: Fighter) -> Fighter:
 		if f.team == me.team or (f.state != Fighter.State.DRAW and f.state != Fighter.State.SWING) or f.struck:
 			continue
 		var d := f.pos.distance_to(me.pos)
-		if f.weapon.has("bow") or d > f.reach() + 1.3 or absf(f.angle_to(me.pos)) > 0.8 or absf(me.angle_to(f.pos)) > 1.5:
+		if Gear.shoots(f.weapon) or d > f.reach() + 1.3 or absf(f.angle_to(me.pos)) > 0.8 or absf(me.angle_to(f.pos)) > 1.5:
 			continue
 		if f.state == Fighter.State.SWING:
 			if f.swing_part() > Combat.LIVE_TO:
@@ -331,6 +400,7 @@ func step(dt: float, wish := Vector2.ZERO, look := 0.0) -> void:
 	time += dt
 	mercy -= dt
 	_reinforce(dt)
+	guns.step(dt)
 	if fort:
 		_siege_step(dt)
 	for f in fighters:
@@ -352,8 +422,9 @@ func step(dt: float, wish := Vector2.ZERO, look := 0.0) -> void:
 		var before := f.swing_part() if f.state == Fighter.State.SWING else 0.0
 		var was := f.state
 		f.tick(dt)
-		if f.state == Fighter.State.DRAW and f.let_go and f.weapon.has("bow") and f.tell <= 0.0:
-			_shoot(f)
+		if f.state == Fighter.State.DRAW and f.let_go and Gear.shoots(f.weapon) and f.tell <= 0.0:
+			if f.weapon.has("gun"): guns.fire(f)
+			else: _shoot(f)
 		if f.state == Fighter.State.SWING:
 			if was != Fighter.State.SWING:
 				events.append({what = "swing", who = f})
@@ -382,7 +453,7 @@ func _shoot(f: Fighter) -> void:
 	var brain: Brain = brains.get(f.id)
 	if brain:
 		way = brain.shot(from)
-	arrows.append({pos = from, vel = way.normalized() * Combat.ARROW_SPEED * (0.45 + 0.55 * pull) + f.vel * 0.7, by = f, hurt = f.weapon.hurt[0] * (0.35 + 0.65 * pull * pull), life = 5.0, id = randi()})
+	arrows.append({pos = from, vel = way.normalized() * Combat.ARROW_SPEED * (0.45 + 0.55 * pull) + f.vel * 0.7, by = f, hurt = f.weapon.hurt[0] * (0.35 + 0.65 * pull * pull) * (0.82 if guns.rain else 1.0), life = 5.0, id = randi()})
 	events.append({what = "loose", who = f})
 
 
@@ -413,7 +484,7 @@ func _fly(dt: float) -> void:
 		elif hit:
 			a.life = 0.0
 			var facing := absf(hit.angle_to(hit.pos - a.vel))
-			if hit.has_shield() and facing < hit.shield.arc and where != "horse" and (hit.state == Fighter.State.BLOCK or (facing < 0.7 and rng.randf() < 0.3)):
+			if hit.has_shield() and facing < hit.shield.arc and where != "horse" and (hit.state == Fighter.State.BLOCK or (facing < 0.9 and rng.randf() < 0.5)):
 				_hurt_shield(hit, a.hurt * 0.5)
 				events.append({what = "block", who = by, on = hit, at = to, perfect = false, arrow = true})
 			else:
@@ -422,7 +493,7 @@ func _fly(dt: float) -> void:
 			a.life = 0.0
 			var whole := rng.randf() < 0.75 and not (fort and to.y >= 0.02)      # the rest have snapped
 			if whole:
-				lying.append({pos = Vector3(to.x, 0, to.z), n = 1, id = a.id})
+				lying.append({pos = Vector3(to.x, 0, to.z), n = 1, id = a.id, gun = false})
 			events.append({what = "stuck", who = by, at = to, way = a.vel.normalized(), id = a.id if whole else 0})
 		a.pos = to
 	arrows = arrows.filter(func(x): return x.life > 0.0)
@@ -438,12 +509,13 @@ var chest_left := 3
 func _gather() -> void:
 	if player == null or not player.alive() or player.quiver == 0 or player.arrows >= player.quiver or player.horse and absf(player.horse.v) > 4.5:
 		return
+	var gun := player.weapon.has("gun") or player.other.has("gun")
 	for a in lying:
-		if a.pos.distance_squared_to(player.pos) < 2.6:
+		if a.get("gun", false) == gun and a.pos.distance_squared_to(player.pos) < 2.6:
 			var n := mini(a.n, player.quiver - player.arrows)
 			player.arrows += n
 			a.n -= n
-			events.append({what = "gather", who = player, n = n, id = a.id, left = a.n})
+			events.append({what = "gather", who = player, gun = gun, n = n, id = a.id, left = a.n})
 			if player.arrows >= player.quiver:
 				break
 	lying = lying.filter(func(a): return a.n > 0)
@@ -460,7 +532,7 @@ func chest_has() -> String:
 	if chest_left <= 0:
 		return "empty"
 	var got: Array = []
-	if player.arrows < player.quiver: got.append("arrows")
+	if player.arrows < player.quiver: got.append("powder and shot" if player.weapon.has("gun") or player.other.has("gun") else "arrows")
 	if player.kit.get("shield", "") != "" and (player.shield.is_empty() or player.shield_hp < player.shield.hp * 0.7): got.append("a fresh shield")
 	return " and ".join(got) if not got.is_empty() else "nothing"
 
@@ -530,7 +602,7 @@ func _hurt_shield(o: Fighter, n: float) -> void:
 
 func _wound(f: Fighter, o: Fighter, amount: float, through: float, where: String, at: Vector3, push: Vector3, arrow := false) -> void:
 	if where == "horse":
-		o.horse.hp -= amount * 0.9
+		o.horse.hp -= amount * (2.2 if f.weapon.has("long") and not arrow else 0.9)
 		events.append({what = "horse_hit", who = f, on = o, at = at})
 		if o.horse.hp <= 0.0:
 			_unhorse(o)
@@ -554,7 +626,7 @@ func _wound(f: Fighter, o: Fighter, amount: float, through: float, where: String
 		o.vel += push * 0.8
 		f.kills += 1
 		if o.arrows > 3 and not o.is_player:      # what's left in his quiver
-			lying.append({pos = o.pos, n = clampi(o.arrows / 2, 2, 10), id = 0})
+			lying.append({pos = o.pos, n = clampi(o.arrows / 2, 2, 10), id = 0, gun = o.weapon.has("gun") or o.other.has("gun")})
 		if o.horse:
 			events.append({what = "loose_horse", who = o, horse = o.horse})
 			o.horse = null

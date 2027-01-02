@@ -27,6 +27,10 @@ const QUALITY := {
 		cracked = ["Cracked", -2, 0.35, {hurt = 0.80, slow = 1.08}], loose = ["Loose-strung", -1, 0.6, {hurt = 0.90}],
 		supple = ["Supple", 1, 1.6, {slow = 0.90}], strong = ["Strong", 1, 1.7, {hurt = 1.09}], tuned = ["Fine", 2, 2.4, {hurt = 1.09, arrows = "6"}],
 		master = ["Masterwork", 3, 3.8, {hurt = 1.15, slow = 0.92, arrows = "8"}]},
+	gun = {
+		rusty = ["Rusty", -2, 0.35, {hurt = 0.85, load = 1.25, aim = 1.5}], worn = ["Worn", -1, 0.6, {aim = 1.35}],
+		light = ["Light", 1, 1.6, {load = 0.88}], true_ = ["True", 1, 1.7, {aim = 0.65}], tempered = ["Coiled-steel", 2, 2.4, {hurt = 1.08, through = "0.08", aim = 0.8}],
+		master = ["Masterwork", 3, 3.8, {hurt = 1.12, load = 0.86, aim = 0.6, awe = "1"}]},
 	shield = {
 		cracked = ["Cracked", -2, 0.35, {hp = 0.60}], battered = ["Battered", -1, 0.6, {hp = 0.80}],
 		sturdy = ["Sturdy", 1, 1.6, {hp = 1.20}], braced = ["Reinforced", 2, 2.4, {hp = 1.45, weight = "0.01"}], royal = ["Royal", 3, 4.5, {hp = 1.40, awe = "2"}]},
@@ -90,10 +94,15 @@ static func base(id: String) -> String:
 	return id.get_slice(":", 0)
 
 
+## Bow or gun.
+static func shoots(w: Dictionary) -> bool:
+	return w.has("bow") or w.has("gun")
+
+
 ## Which qualities a thing can have.
 static func grade(d: Dictionary) -> String:
 	match d.slot:
-		"weapon": return "bow" if d.has("bow") else "blade"
+		"weapon": return "bow" if d.has("bow") else ("gun" if d.has("gun") else "blade")
 		"shield", "jewel", "horse": return d.slot
 	return "armour" if d.armour >= (0.10 if d.slot in ["coat", "hat"] else 0.03) and d.charm < 2 else "cloth"
 

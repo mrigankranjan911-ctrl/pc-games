@@ -48,6 +48,15 @@ sukaphaa|Sukaphaa's hengdang|hengdang|46 46 58 36|1.16|1.04|0.22|4600|legend, tw
 prithvibow|Prithviraj's bow|steelbow|56 56 56 56|0.6|0.92|0.36|4400|legend, bow, arrows 30, awe 3|rajput|He hit a man he couldn't see, by the sound of his voice. Speak softly near it.
 durgavati|The Rani's sang|sang|32 32 42 52|1.40|1.02|0.50|4100|legend, pole, long, awe 4|forest|Rani Durgavati of Garha held a pass with it, on an elephant, with an arrow in her.
 vajra|Vajra|mace|38 38 50 20|0.74|0.98|0.88|3800|legend, blunt, breaks 2.4, awe 3|southern eastern|The wrestlers of Puri use it for exercise. It takes two of them to put it away.
+pike|Long pike|pike|8 8 15 46|2.38|1.36|0.34|60|pole, long, two|firangi southern|Sixteen feet of ash or bamboo, with the point a long way from you. That's the whole idea.
+toradar|Toradar|toradar|82 82 82 82|0.6|1.0|0.60|260|gun, match, shots 16, load 8.0, far 55, aim 0.021|*|The matchlock of Hindustan. Light a cord, say a prayer, and keep your beard out of it.
+longgun|Jazail|longgun|96 96 96 96|0.6|1.0|0.70|640|gun, match, shots 14, load 9.5, far 85, aim 0.01|afghan turk hindustani deccani|As long as a door is high. It was made for shooting across valleys at people you know.
+musket|Firangi musket|musket|106 106 106 106|0.6|1.0|0.78|520|gun, match, shots 14, load 8.8, far 60, aim 0.02|firangi deccani|A ball the size of a plum. Mail's no help, and neither is the man behind.
+snaphaunce|Snaphaunce|musket|100 100 100 100|0.6|1.0|0.74|2400|gun, shots 16, load 6.8, far 62, aim 0.017, awe 1|firangi|Steel and flint, and no match to go out. It fires in the rain. There are kings who don't have one.
+carbine|Karol|carbine|70 70 70 70|0.6|1.0|0.52|380|gun, saddle, shots 12, load 6.4, far 32, aim 0.027|firangi turk deccani|A short gun with a wheel for a lock. You can load it on a horse, if the horse is patient.
+pistol|Tamancha|pistol|60 60 60 60|0.6|1.0|0.46|300|gun, hand, saddle, shots 8, load 5.4, far 18, aim 0.034, court|firangi turk deccani|A pistol, for the end of an argument. You get one word.
+sherbacha|Sher-bacha|sherbacha|30 30 30 30|0.6|1.0|0.34|410|gun, saddle, pellets 6, shots 10, load 7.6, far 15, aim 0.085|afghan turk|The lion's cub. Nails, gravel and bad intentions, out of a brass trumpet.
+sangram|Sangram|longgun|138 138 138 138|0.6|1.0|0.90|5600|legend, gun, match, shots 20, load 6.6, far 100, aim 0.004, awe 5|turk|Akbar named his favourite gun Battle. He fired it once at Chittor, at a man on the wall in good armour, and the siege was over.
 @shield id|name|model|health|arc|weight|price|traits|made in|text
 small|Buckler|small|70|1.0|0.02|30||*|A steel plate the size of a plate.
 hide|Hide dhal|hide|130|1.25|0.03|55||*|Buffalo hide and four brass bosses.

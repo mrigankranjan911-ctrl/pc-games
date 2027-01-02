@@ -6,9 +6,6 @@ extends RefCounted
 const START := 0.0                       ## 1 March 1658
 const PACE := 27.0                       ## map pixels a warband covers in a day, about 50 km
 const KM := 1.87                         ## kilometres in a map pixel
-const TIER_POWER := [1.0, 1.7, 2.8, 4.4]
-const TIER_COST := [8, 25, 65, 150]
-const TIER_WAGE := [1, 2, 4, 8]          ## rupees a week
 const TIER_SKILL := [0.12, 0.34, 0.58, 0.82]
 const LANDS := ["sea", "plains", "desert", "hills", "forest", "delta", "coast", "mountain"]
 const DEEDS := ["battle", "honour", "learning", "trade", "justice", "peace", "fame", "cruelty", "lies"]
@@ -441,6 +438,10 @@ func begin(hero: Dictionary, sd := 0) -> void:
 	s.pos = home.at + Vector2(0, 12)
 	s.path = []
 	s.at = hero.home
+	s.line = {}
+	s.powder = 0
+	s.cannon = 0
+	s.quarters = {}
 	add_men(data.realms[home.realm].culture, 0, 6)
 	if hero.has("story"):
 		Story.live(self)
@@ -544,13 +545,20 @@ func lord_name(id: String) -> String:
 
 # --- The warband -----------------------------------------------------------
 
+## tier: 0 raw, 1 trained, 2 good, 3 the best, in whatever shape this people's plain foot or horse take.
 func add_men(culture: String, tier: int, n: int) -> void:
+	add_unit(Army.was(culture, tier), n)
+
+
+func add_unit(u: String, n: int, xp := 0.0, hurt := 0) -> void:
 	for t in s.troops:
-		if t.c == culture and t.t == tier:
+		if t.u == u:
 			t.n += n
+			t.xp += xp
+			t.hurt += hurt
 			return
-	s.troops.append({c = culture, t = tier, n = n, hurt = 0, xp = 0.0})
-	s.troops.sort_custom(func(a, b): return a.t > b.t if a.t != b.t else a.c < b.c)
+	s.troops.append({u = u, c = Army.units[u].c, t = Army.units[u].rank, n = n, hurt = hurt, xp = xp})
+	s.troops.sort_custom(func(x, y): return x.t > y.t if x.t != y.t else x.u < y.u)
 
 
 func men() -> int:
@@ -587,7 +595,7 @@ func max_men() -> int:
 
 
 func troop_name(t: Dictionary) -> String:
-	return data.troops[t.c]["t%d" % t.t]
+	return Army.units[t.u].name
 
 
 func with_me() -> Array:
@@ -623,43 +631,143 @@ func stand(id: String, n: float) -> void:
 	s.samaj[id] = clampf(s.samaj[id] + n, 0, 100)
 
 
-func cost_of(culture: String, tier: int) -> int:
-	var c: float = TIER_COST[tier]
-	var who: String = data.troops[culture].samaj
+func cost_of(u: String) -> int:
+	var c := Army.cost(u)
+	var who: String = data.troops[Army.units[u].c].samaj
 	if who in ["rajputs", "afghans"]:
 		c *= 0.75 if good(who) else (1.25 if bitter(who) else 1.0)
 	return roundi(c)
 
 
-func upgrade_cost(t: Dictionary) -> int:
-	var c: float = TIER_COST[t.t + 1] * 0.45
-	return roundi(c * (0.75 if good("artisans") else (1.25 if bitter("artisans") else 1.0)))
-
-
-func xp_needed(tier: int) -> float:
-	return [30.0, 90.0, 220.0][tier]
+## What it costs to fit a man out as the next thing up.
+func upgrade_cost(to: String) -> int:
+	return maxi(4, roundi(Army.cost(to) * 0.45 * (0.75 if good("artisans") else (1.25 if bitter("artisans") else 1.0))))
 
 
 func can_upgrade(t: Dictionary) -> int:
-	return 0 if t.t >= 3 else mini(int(t.xp / xp_needed(t.t)), t.n)
+	return 0 if Army.next[t.u].is_empty() else mini(int(t.xp / Army.DRILL[t.t]), t.n - t.hurt)
 
 
-func upgrade(t: Dictionary) -> void:
-	var cost := upgrade_cost(t)
-	if can_upgrade(t) < 1 or s.money < cost:
-		return
-	s.money -= cost
-	t.n -= 1
-	t.xp -= xp_needed(t.t)
-	t.hurt = mini(t.hurt, t.n)
-	add_men(t.c, t.t + 1, 1)
+## Promotes as many as are ready and paid for, up to n. Returns how many.
+func upgrade(t: Dictionary, to: String, n := 1) -> int:
+	if not to in Army.next[t.u]:
+		return 0
+	n = mini(mini(n, can_upgrade(t)), s.money / upgrade_cost(to))
+	if n < 1:
+		return 0
+	s.money -= n * upgrade_cost(to)
+	t.n -= n
+	t.xp = maxf(0.0, t.xp - n * Army.DRILL[t.t])
+	add_unit(to, n)
 	tidy()
+	return n
+
+
+# --- Where they stand, powder, and men left behind ---
+
+func line_for(u: String) -> Dictionary:
+	return s.line.get(u, {place = Army.USUAL[Army.units[u].arm], stay = 0})
+
+
+func set_line(u: String, place: String, stay: int) -> void:
+	s.line[u] = {place = place, stay = maxi(0, stay)}
+
+
+func gunners() -> int:
+	var n := 0
+	for t in s.troops:
+		if Army.units[t.u].arm == "gun" or Army.carries_gun(t.u):
+			n += t.n - t.hurt
+	return n
+
+
+## Barrels for one battle: a barrel does for eight men, and a cannon eats one by itself.
+func powder_need() -> int:
+	return ceili(gunners() / 8.0) + int(s.cannon) + int(hero_gun())
+
+
+## The monsoon runs from the middle of June to the end of September. The rest of the year it's luck.
+func raining() -> bool:
+	var d := fmod(s.day, 365.0)
+	var land := land_at(s.pos)
+	var odds := 0.42 if d > 105 and d < 205 else 0.05
+	odds *= {desert = 0.2, delta = 1.3, coast = 1.3, forest = 1.15}.get(land, 1.0)
+	return (absi(hash(int(s.day) * 31 + int(s.pos.x / 60.0))) % 1000) / 1000.0 < odds
+
+
+## How many cannon each side brings: [yours, theirs]
+func cannon_for(f: Dictionary) -> Array:
+	var mine := mini(int(s.cannon), int(s.powder)) if f.why in ["party", "relief"] else 0
+	var his := 0
+	if f.why == "party":
+		var p := party(f.party)
+		if p.kind == "lord" and p.realm != "" and p.men >= 45 and realm_culture(p.realm) in ["turk", "deccani", "firangi", "hindustani"]:
+			his = clampi(int(p.men / 65), 1, 3)
+	elif f.why == "relief" and f.men >= 80:
+		his = 1
+	f.their_cannon = his
+	return [mine, his]
+
+
+func hero_gun() -> bool:
+	var g := gear()
+	return Gear.find("weapon", g.get("weapon", "talwar")).has("gun") or Gear.find("side", g.get("side", "")).has("gun")
+
+
+## What's left for the guns after a fight.
+func burn_powder(cannon_used := true) -> int:
+	var used := mini(s.powder, powder_need() - (0 if cannon_used else int(s.cannon)))
+	s.powder -= used
+	return used
+
+
+## Leaves men on the walls of your own city. They draw half pay, and the walls are that much stronger.
+func quarter(city: String, u: String, n: int) -> void:
+	for t in s.troops:
+		if t.u == u:
+			n = mini(n, t.n)
+			var xp: float = t.xp * n / maxf(1.0, t.n)
+			t.n -= n
+			t.xp -= xp
+			t.hurt = mini(t.hurt, t.n)
+			var q: Dictionary = s.quarters.get_or_add(city, {})
+			q[u] = q.get(u, 0) + n
+			s.cities[city].garrison += n
+			s.cities[city].full += n
+	tidy()
+
+
+func fetch(city: String, u: String, n: int) -> void:
+	var q: Dictionary = s.quarters.get(city, {})
+	n = mini(mini(n, q.get(u, 0)), max_men() - men())
+	if n < 1:
+		return
+	q[u] -= n
+	if q[u] <= 0:
+		q.erase(u)
+	if q.is_empty():
+		s.quarters.erase(city)
+	s.cities[city].garrison = maxi(10, s.cities[city].garrison - n)
+	s.cities[city].full = maxi(20, s.cities[city].full - n)
+	add_unit(u, n)
+
+
+func quartered(city: String) -> int:
+	var n := 0
+	for u in s.quarters.get(city, {}):
+		n += s.quarters[city][u]
+	return n
 
 
 func wages() -> int:
 	var w := 0
+	var pay := 0.0
 	for t in s.troops:
-		w += t.n * TIER_WAGE[t.t]
+		pay += t.n * Army.wage(t.u)
+	for c in s.quarters:
+		for u in s.quarters[c]:
+			pay += s.quarters[c][u] * Army.wage(u) * 0.5
+	w += roundi(pay)
 	for id in with_me():
 		w += 4 + int(data.comps[id].price) / 60
 	return int(w * (1.0 + s.get("wage", 0.0) / 100.0))
@@ -668,7 +776,7 @@ func wages() -> int:
 func power() -> float:
 	var p: float = 3.0 + s.skill.sword * 0.6
 	for t in s.troops:
-		p += (t.n - t.hurt) * TIER_POWER[t.t]
+		p += (t.n - t.hurt) * Army.power(t.u)
 	for id in with_me():
 		if s.comps[id].hurt <= 0.0:
 			p += float(data.comps[id].fight) / 24.0
@@ -709,6 +817,8 @@ func speed() -> float:
 		v *= 0.55
 	if good("marathas"): v *= 1.05
 	elif bitter("marathas"): v *= 0.95
+	if s.cannon > 0:
+		v *= 0.86 - 0.05 * s.cannon
 	return v
 
 
@@ -1436,6 +1546,9 @@ func take_city(c: String, by: String) -> void:
 	s.cities[c].realm = by
 	s.cities[c].siege = 0.0
 	s.cities[c].garrison = int(s.cities[c].full * 0.45)
+	if s.quarters.has(c):
+		tell("The %d men you'd left in %s are gone with it." % [quartered(c), data.cities[c].name], true)
+		s.quarters.erase(c)
 	Purse.sacked(self, c, was, by)
 	Factions.lost(self, was, by)
 	s.cities[c].wealth = maxf(8.0, s.cities[c].wealth - 14.0)
@@ -1948,9 +2061,20 @@ func my_line(cap_ := 60) -> Array:
 	out.append_array(comp_men(with_me().filter(func(id): return s.comps[id].hurt <= 0.0 and float(data.comps[id].fight) >= 30)))
 	for i in s.troops.size():
 		var t: Dictionary = s.troops[i]
-		for n in t.n - t.hurt:
-			if out.size() < cap_:
-				out.append(soldier(t.c, t.t, i))
+		var at := line_for(t.u)
+		for n in t.n - t.hurt - at.stay:
+			var m := Army.man(t.u, i)
+			m.place = at.place
+			out.append(m)
+	# Powder goes round until it's gone
+	var left: int = maxi(0, s.powder - int(s.cannon)) * 8
+	for d in out:
+		if Gear.find("weapon", d.gear.get("weapon", "")).has("gun") or Gear.find("side", d.gear.get("side", "")).has("gun"):
+			left -= 1
+			if left < 0:
+				d.dry = true
+	if out.size() > cap_:
+		out.resize(cap_)
 	for d in out:
 		d.skill = minf(d.skill + awe(), 0.97)
 	return out
@@ -1984,8 +2108,10 @@ func their_line(culture: String, n: int, q: float, chief := "") -> Array:
 	var out: Array = []
 	for i in n:
 		var roll := q * rng.randf_range(0.5, 1.55)
-		var tier := 0 if roll < 1.3 else (1 if roll < 2.1 else (2 if roll < 3.2 else 3))
-		out.append(soldier(culture, tier))
+		var u := Army.pick(culture, Army.rank_for(roll), rng)
+		if Army.mounted(u):      # a man on a horse counts for nearly two, so he's a greener man
+			u = Army.lesser(u, Army.rank_for(roll / 1.6), rng)
+		out.append(Army.man(u))
 	if chief != "" and not out.is_empty():
 		out[0] = {name = chief, troop = -1, skill = 0.72, turban = "d8b24a", chief = true, roll = rng.randf(), gear = {weapon = "damascus", shield = "steel", coat = "plate" if q > 1.5 else "mail", hat = "mughal", head = "m3", horse = "turki" if q > 1.4 else ""}}
 		for l in data.lords.values():
@@ -2025,7 +2151,7 @@ func after_battle(r: Dictionary, foe_men: int, foe_q: float) -> Dictionary:
 		s.morale = maxf(0, s.morale + warmth(-14.0))
 	add_xp(worth * (0.9 if r.won else 0.3) + r.get("kills", 0) * 5.0)
 	tidy()
-	return {dead = dead, hurt = hurt}
+	return {dead = dead, hurt = hurt, powder = burn_powder(r.has("kills"))}
 
 
 ## Settles a fight without the 3D battle.
@@ -2039,7 +2165,7 @@ func quick_fight(foe_men: int, foe_q: float, away := false) -> Dictionary:
 		var t: Dictionary = s.troops[i]
 		var n := 0
 		for k in t.n - t.hurt:
-			n += int(rng.randf() < hurt * [1.0, 0.85, 0.7, 0.5][t.t])
+			n += int(rng.randf() < hurt * [1.0, 0.9, 0.8, 0.7, 0.58, 0.46][t.t])
 		if n:
 			fallen[i] = n
 	var down: Array = with_me().filter(func(id): return s.comps[id].hurt <= 0 and rng.randf() < hurt * 0.4)
@@ -2139,6 +2265,7 @@ func effects(text: String) -> void:
 				if place == "": continue
 				var st: Dictionary = s.cities[place] if s.cities.has(place) else s.villages[place]
 				st.wealth = clampf(st.wealth + float(w[-1]), 0, 100)
+			"powder": s.powder = clampi(s.powder + int(w[1]), 0, 200)
 			"garrison": s.cities[w[1]].garrison = clampi(s.cities[w[1]].garrison + int(w[2]), 15, 900)
 			"war":
 				if s.realms[w[1]].alive and s.realms[w[2]].alive:
@@ -2199,6 +2326,15 @@ func save(path: String) -> bool:
 ## Saves from before a lord or a relative was written don't know them yet.
 func _catch_up() -> void:
 	Estate.catch_up(self)
+	if not s.has("line"):      # a save from before 1.9: the men become what they'd have been
+		s.line = {}
+		s.powder = 0
+		s.cannon = 0
+		s.quarters = {}
+		var old: Array = s.troops
+		s.troops = []
+		for t in old:
+			add_unit(Army.was(t.c, t.t), t.n, t.xp, t.hurt)
 	if not s.has("heard"):      # a save from before 1.8
 		s.heard = {}
 		if s.own != "" and s.get("home", "") == "":

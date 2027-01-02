@@ -6,9 +6,10 @@ static var COLOURS := [Color(0.85, 0.42, 0.06), Color(0.10, 0.30, 0.22)]
 
 ## Radius of each handle, in metres
 const GRIPS := {talwar = 0.0155, khanda = 0.0155, shamshir = 0.0155, spear = 0.013, axe = 0.014, mace = 0.013, bow = 0.013, katar = 0.012, pata = 0.012, lathi = 0.013, knife = 0.013, pesh = 0.013, khanjar = 0.013, zaghnal = 0.0125, bhuj = 0.013, shashpar = 0.0125,
-	greataxe = 0.0145, ballam = 0.014, sang = 0.0125, bhala = 0.0125, trishul = 0.0135, rapier = 0.0125, bamboobow = 0.014, steelbow = 0.013, ankus = 0.013}
+	greataxe = 0.0145, ballam = 0.014, sang = 0.0125, bhala = 0.0125, trishul = 0.0135, rapier = 0.0125, bamboobow = 0.014, steelbow = 0.013, ankus = 0.013,
+	toradar = 0.016, longgun = 0.016, musket = 0.0175, carbine = 0.0165, sherbacha = 0.0165, pistol = 0.015, pike = 0.0165}
 ## Where the left hand takes hold of a long one, measured along it from the right
-const SECOND := {hengdang = -0.16, greataxe = 0.30}
+const SECOND := {hengdang = -0.16, greataxe = 0.30, pike = -0.55, toradar = 0.40, longgun = 0.42, musket = 0.40, carbine = 0.34, sherbacha = 0.28}
 
 var f: Fighter
 var player: AnimationPlayer
@@ -76,7 +77,7 @@ func setup(fighter: Fighter) -> void:
 			if w.get("wear", 0.0) != 0.0:
 				for mi: MeshInstance3D in arms[w.model].find_children("*", "MeshInstance3D", true, false):
 					mi.set_instance_shader_parameter("wear", w.wear)
-	if f.arrows > 0:
+	if f.arrows > 0 and (f.weapon.has("bow") or f.other.has("bow")):
 		var q := _thing("arm_quiver", cloth)
 		_hang(q, "spine_02", Vector3(-0.12, 0.10, -0.17), Vector3(0.1, 0, -0.45))
 		arrow = _thing("arm_arrow", cloth)
@@ -112,7 +113,7 @@ func _hang(n: Node3D, bone: String, at: Vector3, turn: Vector3) -> void:
 ## Puts the weapon in use in his hand and the other on his belt or back.
 func _take() -> void:
 	held = f.weapon.model
-	both = f.weapon.has("pole") or f.weapon.has("two")
+	both = f.weapon.has("pole") or f.weapon.has("two") or f.weapon.has("gun") and not f.weapon.has("hand")
 	arm.punch = f.weapon.has("punch")
 	arm.sleeve = held == "pata"
 	for m: String in arms:
@@ -137,7 +138,7 @@ func _take() -> void:
 func _long(m: String) -> bool:
 	for w in [f.weapon, f.other]:
 		if not w.is_empty() and w.model == m:
-			return w.has("bow") or w.has("pole") or w.has("two")
+			return w.has("bow") or w.has("pole") or w.has("two") or w.has("gun") and not w.has("hand")
 	return false
 
 
@@ -347,6 +348,9 @@ func _arm(dt: float) -> void:
 	arm.drawn = false
 	var goal: Array = Combat.GUARD
 	var rate := 12.0
+	if f.weapon.has("gun") and not cheer:
+		_gun(dt)
+		return
 	match f.state:
 		Fighter.State.DRAW:
 			goal = Combat.pitched(Combat.DRAW[f.dir], f.pitch * 0.5)
@@ -386,6 +390,46 @@ func _arm(dt: float) -> void:
 	arm.astride = wrapf(f.yaw - f.horse.yaw, -PI, PI) if mount else 0.0
 	_other_hand(dt)
 	arm.pitch = lerpf(arm.pitch, f.pitch, 1.0 - exp(-dt * 12.0))
+
+
+var kick := 0.0             ## the shoulder takes it
+var level := 0.0             ## how far the gun's up
+
+func _gun(dt: float) -> void:
+	var hand: bool = f.weapon.has("hand")
+	var goal: Array = Combat.PISTOL_CARRY if hand else Combat.GUN_CARRY
+	var rate := 9.0
+	kick = move_toward(kick, 0.0, dt * 3.4)
+	var aiming := f.state == Fighter.State.DRAW
+	level = move_toward(level, 1.0 if aiming or kick > 0.3 else 0.0, dt * 5.0)
+	if aiming:
+		goal = Combat.pitched(Combat.PISTOL_AIM if hand else Combat.GUN_AIM, f.pitch)
+		rate = 15.0
+	elif kick > 0.0:
+		goal = Combat.pitched(Combat.PISTOL_KICK if hand else Combat.GUN_KICK, f.pitch)
+		rate = 32.0
+	elif not f.loaded and f.arrows > 0 and not mount and not hand and f.state == Fighter.State.READY and f.vel.length() < 0.6:
+		goal = Combat.GUN_RAM
+		rate = 6.0
+	arm.weight = move_toward(arm.weight, 0.55 if f.state == Fighter.State.STAGGER else 1.0, dt * 6.0)
+	shown = Combat.mix(shown, goal, 1.0 - exp(-dt * rate))
+	arm.pose = shown.duplicate()
+	var turn := wrapf(f.yaw - f.horse.yaw, -PI, PI) if mount else 0.0
+	arm.astride = turn
+	if mount:
+		var by := Basis(Vector3.UP, -turn)
+		for i in 3:
+			arm.pose[i] = by * shown[i]
+		arm.pose[3] = shown[3] - turn
+	arm.pitch = 0.0
+	arm.shaft = 0.0
+	if hand or mount and not aiming:
+		_left(Vector3(-0.06, 1.12, 0.36) if mount else Vector3(-0.30, 1.05, 0.22), Vector3(0.25, 0.9, 0.3), Vector3(0.2, 0.0, 1.0), 0.9 if mount else 0.0, dt, 14.0)
+		return
+	arm.shaft = SECOND.get(held, 0.38)
+	if goal == Combat.GUN_RAM:      # the rod, down and up
+		arm.shaft = 0.50 + 0.15 * sin(f.loading * 5.0)
+	_left(arm.pose[0] + arm.pose[1].normalized() * arm.shaft, arm.pose[1], Vector3(0.6, -0.2, 0.6), 0.95, dt, 14.0)
 
 
 ## The left hand: shield, spear shaft, reins, or nothing.

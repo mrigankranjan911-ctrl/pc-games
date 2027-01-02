@@ -98,7 +98,7 @@ func _folk() -> void:
 
 
 func _soldier(tr: Dictionary) -> Dictionary:
-	var d := World.soldier(tr.c, tr.t)
+	var d := Army.man(tr.u)
 	var g: Dictionary = d.gear.duplicate()
 	if g.get("hat", "") == "helmet":
 		g.hat = Gear.HAT_OF.get(_culture(), "plain")

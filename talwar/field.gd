@@ -64,6 +64,7 @@ var place := ""                 ## "village" or "city" puts buildings behind the
 var level := 0.0                ## flat out to here, for a town
 var colours := [Color(0.85, 0.42, 0.06), Color(0.10, 0.30, 0.22)]
 var L: Dictionary
+var wet := false              ## the monsoon
 var dusk: Array = []           ## the colours of the sky and the haze, if the sun's going down
 var grass: ShaderMaterial
 var noise := FastNoiseLite.new()
@@ -111,6 +112,9 @@ func _enter_tree() -> void:
 
 func _colours() -> void:
 	L = LANDS[land]
+	if wet:
+		L = L.duplicate()
+		L.merge({sky = Color(0.44, 0.50, 0.55), haze = Color(0.64, 0.69, 0.70), sun = Color(0.86, 0.90, 0.92), fog = L.fog * 2.0 + 0.002}, true)
 	if not dusk.is_empty():
 		L = L.duplicate()
 		L.merge({sky = dusk[0], haze = dusk[1], sun = Color(1.0, 0.76, 0.56), fog = L.fog * 1.2}, true)
@@ -153,6 +157,9 @@ func make(pace: Pace) -> void:
 func _light() -> void:
 	if dusk.is_empty():
 		Look.light(self, L, seed_)
+		if wet:
+			Look.lamp.light_energy *= 0.42
+			Look.air.ambient_light_energy *= 1.25
 		if place in ["town", "hamlet"]:      # pale walls and bare ground throw light back into the shade
 			Look.air.ambient_light_energy *= 1.5
 			var back := DirectionalLight3D.new()

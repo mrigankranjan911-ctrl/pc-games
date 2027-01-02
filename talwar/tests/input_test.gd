@@ -140,12 +140,12 @@ func _init() -> void:
 	game = app.scene
 	key(KEY_F1, true)
 	await frames(2)
-	check(game.battle.order == Battle.Order.HOLD, "F1 orders hold")
+	check(game.battle.orders[0] == Battle.Order.HOLD, "F1 orders hold")
 	key(KEY_F1, false)
 	await frames(200)
 	var near := 0
 	for f: Fighter in game.battle.fighters:
-		near += int(f.team == 0 and f.pos.distance_to(game.battle.hold_at) < 13.0)
+		near += int(f.team == 0 and f.pos.distance_to(game.battle.hold_at[0]) < 13.0)
 	check(near >= 8, "men stay where told (%d of 10)" % near)
 	app.title()
 	await frames(2)

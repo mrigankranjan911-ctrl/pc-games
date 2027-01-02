@@ -27,6 +27,8 @@ const HEAD_RADIUS := 0.17
 const SEAT := 0.66          ## how much higher a rider sits
 const ARROW_SPEED := 46.0
 const BOW_DRAW := 0.85      ## seconds to a full draw
+const GUN_LEVEL := 0.55     ## seconds to get the gun to the shoulder
+const FUSE := 0.10          ## between the trigger and the bang, with a match
 
 ## Each pose: hand, blade direction, cutting edge direction, turn of the chest (positive = to the right).
 const GUARD := [Vector3(0.27, 1.08, 0.33), Vector3(-0.12, 0.72, 0.68), Vector3(0, -0.6, 0.8), 0.15]
@@ -53,6 +55,14 @@ const BOW_READY := [Vector3(0.20, 1.02, 0.30), Vector3(0, 1, 0), Vector3(0, 0, 1
 const BOW_NOCK := [Vector3(-0.02, 1.44, 0.42), Vector3(0, 1, 0), Vector3(0, 0, 1), 0.75]
 const BOW_FULL := [Vector3(0.13, 1.53, -0.02), Vector3(0, 1, 0), Vector3(0, 0, 1), 1.10]
 const BOW_HAND := Vector3(-0.06, 1.47, 0.64)
+## A gun: carried across the body, levelled with the cheek on the stock, and stood on its butt to ram.
+const GUN_CARRY := [Vector3(0.17, 1.02, 0.24), Vector3(-0.50, 0.66, 0.56), Vector3(0.1, -0.66, 0.7), 0.45]
+const GUN_AIM := [Vector3(0.12, 1.47, 0.24), Vector3(0, 0.0, 1), Vector3(0, -1, 0), 0.80]
+const GUN_KICK := [Vector3(0.15, 1.50, 0.15), Vector3(0, 0.16, 1), Vector3(0, -1, 0.16), 0.90]
+const GUN_RAM := [Vector3(0.10, 0.84, 0.36), Vector3(-0.10, 0.97, 0.16), Vector3(0.1, -0.16, 0.97), 0.25]
+const PISTOL_CARRY := [Vector3(0.28, 1.14, 0.30), Vector3(-0.10, 0.80, 0.55), Vector3(0, -0.55, 0.8), 0.15]
+const PISTOL_AIM := [Vector3(0.17, 1.49, 0.58), Vector3(0, 0, 1), Vector3(0, -1, 0), -0.35]
+const PISTOL_KICK := [Vector3(0.18, 1.58, 0.50), Vector3(0, 0.5, 0.86), Vector3(0, -0.86, 0.5), -0.30]
 ## Which side the defender guards, seen by the defender.
 const PARRY := [
 	[Vector3(-0.27, 1.06, 0.36), Vector3(-0.12, 0.98, 0.15), Vector3(-0.8, 0, 0.6), -0.35],

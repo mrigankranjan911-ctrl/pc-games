@@ -1,0 +1,132 @@
+# Every soldier you can lead. A branch that reaches the sixth rank is what that people are famous for. One that stops early is what they're bad at.
+# id|people|arm|rank|name|from|weapon|second|shield|coat|hat|horse|skill more or less|text
+# arms: foot heavy pike bow gun horse lance horsebow
+turk1|turk|foot|1|Camp follower||stick/spear/talwar||/hide|kurta|plain/mughal||0|He came for the food and stayed for the noise.
+turkfoot2|turk|foot|2|Turani footman|turk1|talwar/spear||hide|jama|mughal||-4|He had a horse once. He'd like you to know that.
+turkgun2|turk|gun|2|Powder boy|turk1|toradar|stick||jama|plain||-4|Carries the match, the horn and the blame.
+turkrider2|turk|horse|2|Turani trooper|turk1|talwar/spear||hide|jama|mughal|tattu|2|Born in the saddle, and not very comfortable anywhere else.
+turkfoot3|turk|foot|3|Shamsherbaz|turkfoot2|shamshir/mace||hide/dyed|padded|coif/mughal||-4|A swordsman on foot, in an army that looks down on them. It does, literally.
+turkgun3|turk|gun|3|Tufangchi|turkgun2|toradar|talwar||padded|mughal||0|He can load in the dark, and says that he prefers to.
+turkbow3|turk|horsebow|3|Turani horse archer|turkrider2|turkbow|talwar||jama|mughal|tattu|4|He shoots backwards better than most people shoot.
+turkhorse3|turk|horse|3|Tabinan trooper|turkrider2|talwar/mace||dyed|padded|coif/mughal|turki|2|A captain's rider, with a captain's brand on his horse, so that nobody can hire it out twice.
+turkgun4|turk|gun|4|Banduqchi|turkgun3|toradar|talwar||padded|mughal||2|On the Emperor's own list, and paid nearly every month.
+turkbow4|turk|horsebow|4|Uzbek horse archer|turkbow3|turkbow|shamshir||mail|mughal/coif|turki|5|Three arrows in the air before the first one's landed.
+turkhorse4|turk|horse|4|Mansabdar's trooper|turkhorse3|shamshir/mace||steel|mail|helmet/coif|turki|3|Mail, a good horse, and a great many opinions about pay.
+turkgun5|turk|gun|5|Imperial matchlockman|turkgun4|longgun|shamshir||mail|mughal||4|From the Emperor's own hunting party. He's used to targets with antlers.
+turkbow5|turk|horsebow|5|Wala-shahi archer|turkbow4|turkbow|shamshir||jaushan|coif/plumed|turki|5|He guards the Emperor's person, from forty paces.
+turkhorse5|turk|horse|5|Ahadi|turkhorse4|shamshir/shashpar||steel|mail/brigandine|helmet|turki|4|A gentleman trooper who answers only to the Emperor, and not always promptly.
+turkbow6|turk|horsebow|6|Yakka of the bow|turkbow5|turkbow:strong|shamshir||brigandine|plumed|iraqi/turki|5|They say that he can take the ring off your finger. Don't offer.
+turkhorse6|turk|horse|6|Yakka of the guard|turkhorse5|shamshir:tempered/shashpar||steel|plate|plumed|iraqi/turki|5|One of the men who fight alone in front of the line, while two armies hold their breath.
+afghan1|afghan|foot|1|Hill boy||stick/spear/axe||/hide|kurta|afghan||2|He's been throwing stones at strangers since he was four.
+afghanfoot2|afghan|foot|2|Rohilla footman|afghan1|talwar/axe||hide|jama|afghan||2|He walks forty miles and asks what's for dinner.
+afghanbow2|afghan|bow|2|Hill archer|afghan1|bow|chhura||jama|afghan||-4|It was his grandfather's bow. His grandfather's asked for it back.
+afghangun2|afghan|gun|2|Goat-path gunman|afghan1|longgun|axe||jama|afghan||2|A gun longer than he is, and a hillside to rest it on.
+afghanfoot3|afghan|foot|3|Pathan swordsman|afghanfoot2|talwar/shamshir||hide/dyed|padded|afghan||2|He has a feud at home, and this is his holiday from it.
+afghanhorse3|afghan|horse|3|Pathan rider|afghanfoot2|talwar/spear||hide|padded|afghan|tattu/kabuli|0|Sells horses in peacetime. Some of them are his.
+afghangun3|afghan|gun|3|Yusufzai long gun|afghangun2|longgun|talwar||padded|afghan||3|He makes his own powder. Stand over there while he does.
+afghanfoot4|afghan|heavy|4|Afridi axeman|afghanfoot3|tabarzin/axe||hide/|jaushan|coif||2|He takes the door off first and knocks afterwards.
+afghanhorse4|afghan|horse|4|Lohani horseman|afghanhorse3|shamshir/talwar||dyed|mail|coif/afghan|kabuli|1|A merchant's son from a clan of merchants who've never once been robbed.
+afghangun4|afghan|gun|4|Afridi marksman|afghangun3|longgun|talwar||padded|afghan||5|He doesn't miss. He's just sometimes aiming at somebody else.
+afghanfoot5|afghan|heavy|5|Ghilzai champion|afghanfoot4|tabarzin/shamshir:sharp||steel|mail/jaushan|helmet||2|Every spring he comes down from the passes, and every spring they put the prices up.
+afghanhorse5|afghan|horse|5|Khan's brother|afghanhorse4|shamshir||steel|jaushan|helmet|kabuli/turki|2|There are eleven of them. Each is the favourite.
+afghangun5|afghan|gun|5|Watcher of the pass|afghangun4|longgun:tempered|talwar||leather|afghan||5|Armies have paid his clan to look the other way since before there were Mughals.
+afghangun6|afghan|gun|6|Eye of the Khyber|afghangun5|longgun:master|peshkabz||jaushan|afghan||7|You won't see him. That's the last thing you won't see.
+rajput1|rajput|foot|1|Clan boy||stick/talwar/spear||/hide|kurta|rajput||3|He knows the deeds of forty ancestors, and means to be the forty-first.
+rajputfoot2|rajput|foot|2|Thakur's man|rajput1|talwar/spear||hide|jama|rajput||3|He holds five fields for his sword, and thinks that it's a good price.
+rajputbow2|rajput|bow|2|Rajput bowman|rajput1|bow|talwar||jama|rajput||0|He'd rather be closer.
+rajputrider2|rajput|lance|2|Squire|rajput1|spear/bhala||hide|jama|rajput|tattu|4|He holds the horse, and talks to it about lances.
+rajputfoot3|rajput|foot|3|Rajput swordsman|rajputfoot2|khanda/talwar||dyed|padded|rajput||3|He polishes the khanda every evening, slowly, where people can see.
+rajputbow3|rajput|bow|3|Clan archer|rajputbow2|bow|talwar||padded|rajput||1|The old songs are full of archers. He mentions it.
+rajputgun3|rajput|gun|3|Fort gunman|rajputbow2|toradar|talwar||padded|rajput||-5|His father won't speak to him. He shot a boar at a hundred paces, and his father won't speak to him.
+rajputrider3|rajput|lance|3|Marwari lancer|rajputrider2|bhala|talwar|hide|padded|rajput|marwari|4|The horse is called Moti. He's been told not to cry in front of the men if anything happens.
+rajputfoot4|rajput|heavy|4|Khandait|rajputfoot3|khanda/tegha||steel/dyed|mail|zhelmet/rajput||4|He doesn't step back. It isn't courage, he says. It's manners.
+rajputbow4|rajput|bow|4|Hada archer|rajputbow3|steelbow|khanda||mail|rajput||2|From Bundi, where they paint elephants on the walls and shoot birds off the painted ones.
+rajputrider4|rajput|lance|4|Rathore lancer|rajputrider3|bhala|khanda|dyed|mail|zhelmet/rajput|marwari|5|There's an old saying that the Rathores are best on horseback. They started it, and they're right.
+rajputfoot5|rajput|heavy|5|Saffron-robed veteran|rajputfoot4|khanda:tempered/tegha||steel|plate/mail|zhelmet||4|He's dressed for a wedding. He puts that colour on when he doesn't expect to take it off.
+rajputrider5|rajput|lance|5|Kachhwaha lancer|rajputrider4|bhala:tempered|khanda|steel|mail/brigandine|helmet|marwari|5|He's ridden for the Emperor from Balkh to the Deccan, and his mother's still not impressed.
+rajputfoot6|rajput|heavy|6|Man of the last gate|rajputfoot5|khanda:master||steel|plate|zhelmet||5|When a fort falls, somebody opens the gate and walks out to meet them. This is who.
+rajputrider6|rajput|lance|6|Lancer of the sun|rajputrider5|bhala:master|khanda:sharp|steel|plate|plumed|kathiawari/marwari|7|The charge of the sun's own clan. People who've seen one from the front tend not to describe it.
+hindu1|hindustani|foot|1|Village levy||stick/spear/gandasa|||kurta|plain||0|The headman sent him. The headman's son had a cough.
+hindufoot2|hindustani|foot|2|Paik|hindu1|talwar/spear||hide|jama|plain||0|He runs beside horses for a living.
+hindubow2|hindustani|bow|2|Village bowman|hindu1|bow|stick||jama|plain||-3|Excellent against monkeys.
+hindugun2|hindustani|gun|2|Bhojpuri gunman|hindu1|toradar|stick||jama|plain||3|Everybody in his village has a gun. The tax man writes to ask permission first.
+hindufoot3|hindustani|foot|3|Purbiya swordsman|hindufoot2|talwar/khanda||hide/dyed|padded|plain||1|A wrestler, a singer and a fair cook. In that order, unless he's singing.
+hindupike3|hindustani|pike|3|Jat staff-man|hindufoot2|gandasa|||padded|plain||1|A farmer with a blade on a pole and a grudge about land rent.
+hindubow3|hindustani|bow|3|Awadh bowman|hindubow2|bow|talwar||padded|plain||-2|He's good, for an archer from a country of gunmen.
+hindugun3|hindustani|gun|3|Purbiya matchlockman|hindugun2|toradar|talwar||padded|plain||4|He signs on every winter at the fair, where the soldiers stand in rows like bullocks and check your teeth.
+hinduhorse3|hindustani|horse|3|Sayyid's rider|hindufoot2|talwar||dyed|padded|coif/mughal|tattu|0|From the twelve villages. He'll tell you which.
+hindufoot4|hindustani|heavy|4|Akhara champion|hindufoot3|gandasa/mace|||mail|coif||0|He drinks four litres of milk a day. Budget for it.
+hindugun4|hindustani|gun|4|Buxar gunman|hindugun3|toradar|talwar||padded|plain||5|Steady hands, a slow voice, and a wet rag round the lock when it rains.
+hinduhorse4|hindustani|horse|4|Barha rider|hinduhorse3|shamshir/talwar||steel|mail|helmet/coif|turki|3|In the van, by right. The Barhas have never let anybody else go first, and it's getting to be a small family.
+hindugun5|hindustani|gun|5|Purbiya veteran|hindugun4|longgun|talwar||mail|coif||5|He's served nine masters and buried seven, all of them politely.
+hinduhorse5|hindustani|horse|5|Barha hero|hinduhorse4|shamshir:sharp/tegha||steel|plate|helmet|turki|4|He laughs in a charge. Nobody's asked him why, because they've been busy.
+hindugun6|hindustani|gun|6|Hawkeye of Bhojpur|hindugun5|longgun:master|talwar:sharp||brigandine|coif||7|He put out a candle at eighty paces, at a wedding, on a bet. It was the bride's candle. He married her sister.
+deccani1|deccani|foot|1|Hill lad||stick/talwar/spear||/small|kurta|deccan||2|He can climb anything. It's how he met his wife.
+deccanfoot2|deccani|foot|2|Mavla|deccani1|talwar/ballam||small/hide|jama|deccan||4|He goes up a cliff at night with a rope and a lizard, and comes down with a fort.
+deccangun2|deccani|gun|2|Fort boy|deccani1|toradar|chhura||jama|deccan||0|Brought up on a hill with forty guns on it, and deaf in one ear.
+deccanhorse2|deccani|horse|2|Bargir|deccani1|talwar/spear||small|jama|deccan|bhimthadi|3|The horse is the state's. The saddlebags are his.
+deccanfoot3|deccani|foot|3|Mavla swordsman|deccanfoot2|dhup/talwar||small/dyed|padded|deccan/padcap||4|Small, quick and already behind you.
+deccangun3|deccani|gun|3|Deccani gunman|deccangun2|toradar|talwar||padded|deccan||1|The Sultans of Bijapur have cast guns for a hundred years. Some of it rubbed off.
+deccanhorse3|deccani|horse|3|Shiledar|deccanhorse2|talwar/firangi||dyed|padded|deccan|bhimthadi|4|His own horse, his own sword, and his own idea of which side he's on.
+deccanfoot4|deccani|foot|4|Pata swordsman|deccanfoot3|pata|||peti|padcap||4|He can cut a lemon on a man's palm, and there's never any shortage of people who want to watch.
+deccanheavy4|deccani|heavy|4|Habshi soldier|deccanfoot3|dhup/mace||steel|mail|coif||4|His father was sold at Mocha and died a captain of four hundred.
+deccangun4|deccani|gun|4|Karnataki gunman|deccangun3|toradar|talwar||peti|deccan||3|Two kings bid for him every season. He lets them.
+deccanhorse4|deccani|lance|4|Bhala rider|deccanhorse3|bhala|firangi|dyed|padded|deccan|bhimthadi|4|Twelve feet of bamboo, forty miles by breakfast, and nobody can say where he slept.
+deccanheavy5|deccani|heavy|5|Janjira guardsman|deccanheavy4|dhup:sharp/shashpar||steel|plate|helmet||5|From the sea fort that nobody's ever taken. He isn't smug about it. Much.
+deccangun5|deccani|gun|5|Bijapur sharpshooter|deccangun4|longgun|dhup||mail|deccan||4|He learnt on the walls, where you get a great deal of practice.
+deccanhorse5|deccani|lance|5|Paga horseman|deccanhorse4|bhala:tempered|pata|dyed|mail|deccan/helmet|bhimthadi/kathiawari|5|The King's own stable. They move at night, and they don't bring tents.
+deccanheavy6|deccani|heavy|6|Habshi guardsman|deccanheavy5|dhup:master||steel|plate|plumed||6|Kings of the Deccan sleep behind him. Some have slept very deeply.
+deccanhorse6|deccani|lance|6|Huzurat lancer|deccanhorse5|bhala:master|pata:sharp|steel|brigandine|helmet|kathiawari|6|He's gone before the drums start, and so is your treasury.
+south1|southern|foot|1|Rice-field levy||stick/spear/aruval|||mundu|plain||0|He's up to his knees in most things.
+southfoot2|southern|foot|2|Nayaka's footman|south1|aruval/spear||hide|leather|plain||3|Paid in rice, temple sweets and the odd silver coin.
+southpike2|southern|pike|2|Nayaka spearman|south1|pike|chhura||leather|plain||3|It's a very long spear. He's been asked to point it the other way indoors.
+southbow2|southern|bow|2|Palm-grove bowman|south1|bow|aruval||mundu|plain||1|As tall as he is, and made from the same tree as his house.
+southfoot3|southern|foot|3|Kalari swordsman|southfoot2|khanda/talwar||dyed/small|peti|plain||6|He's been oiled, bent and hit with sticks since he was seven. He recommends it.
+southpike3|southern|pike|3|Long spearman|southpike2|pike|talwar||peti|padcap||3|They stand four deep, and sing to keep in step.
+southbow3|southern|bow|3|Malabar bowman|southbow2|bow|aruval||leather|plain||2|He shoots from behind a coconut palm, and there are a lot of coconut palms.
+southgun3|southern|gun|3|Kallar gunman|southbow2|toradar|aruval||leather|plain||1|His clan's name means thief. They chose it themselves.
+southhorse3|southern|horse|3|Gingee horseman|southfoot2|talwar/spear||hide|peti|padcap|tattu|-5|The sea air's bad for horses, and the horses are bad for him.
+southfoot4|southern|foot|4|Kalari master|southfoot3|khanda:sharp||dyed|peti|padcap||7|He jumps over your shield. You'll say that it's not possible, from the ground.
+southpike4|southern|pike|4|Tanjore pikeman|southpike3|pike|khanda||peti|padcap||4|Horses come up to that line, look at it, and remember something they had to do.
+southgun4|southern|gun|4|Poligar gunman|southgun3|toradar|talwar||peti|padcap||2|He holds a mud fort, a tank and a grudge.
+southfoot5|southern|foot|5|Oath-sworn Nair|southfoot4|khanda:tempered||dyed|mail|padcap||7|He's sworn to die on the day his lord does, so he's very careful with his lord.
+southpike5|southern|pike|5|Spear of the temple gate|southpike4|pike:tempered|khanda||mail|helmet||5|He's carried the god's own umbrella. This is lighter.
+southfoot6|southern|foot|6|Chaver|southfoot5|khanda:master|katar|dyed|mail|helmet||9|Once in twelve years they walk into thirty thousand spears to kill one king. They've come within an arm's length.
+east1|eastern|foot|1|River levy||stick/spear/dao|||kurta|cap/plain||0|He can swim, row, fish and run. He'd put them in that order.
+eastpike2|eastern|pike|2|Bengal paik|east1|spear||cane|jama|cap||2|Paddy in the summer, spears in the winter.
+eastbow2|eastern|bow|2|Delta bowman|east1|bow|dao||jama|cap||0|The string's always damp. He's learnt to aim high.
+eastgun2|eastern|gun|2|Boat gunman|east1|toradar|dao||jama|cap||1|His gun's tied to the boat. So is he.
+eastfoot3|eastern|foot|3|Dhali|eastpike2|talwar/dao||cane/naga|padded|cap||2|A shield, a stick, a stilt dance and a terrible yell.
+eastbow3|eastern|bow|3|Kamta archer|eastbow2|bow|dao||padded|cap||1|He tips them with something. He won't say what, and washes his hands.
+eastgun3|eastern|gun|3|Ahom gunman|eastgun2|toradar|dao||padded|cap||3|The Ahoms make their own powder, and it's better than yours.
+eastpike3|eastern|pike|3|Manipuri spearman|eastpike2|spear|dao|cane|jama|cap||3|He came down from the hills with one spear and two opinions. He's kept both.
+eastpike4|eastern|pike|4|Naga spearman|eastpike3|ballam/spear|dao|naga|tigercoat|cap||3|He's come down from the hills for salt, and a look at your head.
+eastfoot4|eastern|heavy|4|Hengdang bearer|eastfoot3|hengdang|||mail|coif||3|The sword's as long as his leg, and it was in the family before the leg was.
+eastgun4|eastern|gun|4|River gunner|eastgun3|toradar|dao||peti|cap||4|He hit a moving boat from a moving boat, in the rain. He's not stopped talking about it.
+eastfoot5|eastern|heavy|5|Lion Gate guard|eastfoot4|hengdang/khanda||/steel|mail|helmet||4|He's stood at the door of the Lord of the World, and he wasn't impressed by your pass.
+eastgun5|eastern|gun|5|Hilai gunman|eastgun4|longgun|hengdang||mail|cap||4|The King's own guns. The King knows each by name, and some of the men.
+eastfoot6|eastern|heavy|6|Sword of the Swargadeo|eastfoot5|hengdang:master|||plate|helmet||6|Descended from heaven by a golden ladder, the King says. This man was holding the bottom.
+forest1|forest|foot|1|Forest boy||stick/ballam/axe|||kurta|none/plain||0|He's gone. No, he's behind you.
+forestbow2|forest|bow|2|Bhil tracker|forest1|bhilbow|axe||kurta|plain/none||5|He can tell you who passed, when, and what they'd had for lunch.
+forestfoot2|forest|foot|2|Gond axeman|forest1|axe/ballam||cane|kurta|plain||1|He cuts sal trees, and they're much harder than you.
+forestbow3|forest|bow|3|Bhil archer|forestbow2|bhilbow|axe||jama|plain||7|He uses his feet to draw it, for the big arrows. Don't stand there.
+forestfoot3|forest|pike|3|Gond spearman|forestfoot2|ballam|axe|madu|leather|plain||2|He's killed a tiger with that. It's a shorter story than you'd think.
+forestbow4|forest|bow|4|Bhil marksman|forestbow3|bhilbow:strong|axe||leather|plain||8|When a king's crowned in Mewar, a Bhil puts the mark on his forehead with his own blood. This is that family.
+forestfoot4|forest|heavy|4|Tiger-coat|forestfoot3|tabarzin/axe||madu|tigercoat|padcap||2|The coat's from a man-eater, and the man-eater was from a village that won't charge him for food.
+forestbow5|forest|bow|5|Arrow of the hills|forestbow4|bhilbow:tuned|axe||tigercoat|plain||9|He shoots, and then you hear the jungle go quiet. It's the wrong way round.
+forestbow6|forest|bow|6|The Raja's shadow|forestbow5|bhilbow:master|tegha||tigercoat|padcap||11|Nobody's met him. He's on the payroll, and the pay goes.
+firangi1|firangi|foot|1|Ship's boy||stick/talwar/chhura|||kurta|plain/hat||0|Lisbon threw him out at eleven. He's been throwing himself out of places since.
+firangifoot2|firangi|foot|2|Sailor|firangi1|talwar/axe||/small|jama|plain/hat||1|He's good on a rope, bad on a hill, and worse in an inn.
+firangigun2|firangi|gun|2|Arquebusier|firangi1|musket|chhura||jama|hat||4|He loads by numbers. There are twenty-eight, and he says them aloud.
+firangipike2|firangi|pike|2|Pike recruit|firangi1|pike|chhura||leather|hat||1|Sixteen feet of ash. He's broken three lamps.
+firangifoot3|firangi|foot|3|Topass swordsman|firangifoot2|firangi/rapier||target/small|leather|hat/morion||2|He wears a hat, and that's what the word means. He's from Chaul, and he's never seen Portugal.
+firangigun3|firangi|gun|3|Topass musketeer|firangigun2|musket|firangi||leather|hat||5|The heaviest gun in India, and a forked stick to rest it on.
+firangipike3|firangi|pike|3|Pikeman|firangipike2|pike|firangi||buff|morion||2|He plants the butt under his foot, leans, and waits for the horse to do the work.
+firangifoot4|firangi|heavy|4|Fidalgo|firangifoot3|rapier/firangi||target|buff|morion||4|A gentleman. It says so on a paper that he bought.
+firangigun4|firangi|gun|4|Musketeer of Goa|firangigun3|musket|rapier||buff|morion/hat||6|Fire, step back, load, step up. He does it in his sleep, and his wife has complained.
+firangipike4|firangi|pike|4|Old pikeman|firangipike3|pike|firangi||buff|morion||3|He's stood in the third rank for twenty years, behind a great many second ranks.
+firangihorse4|firangi|horse|4|Casado horseman|firangifoot3|firangi|pistol||buff|morion|tattu|-3|A married settler with a pistol, a pony and a cashew orchard to get back to.
+firangifoot5|firangi|heavy|5|Goa veteran|firangifoot4|rapier:sharp/firangi||target|mail|morion||4|He's had malaria, scurvy, the Dutch and two wives. Only the Dutch left.
+firangigun5|firangi|gun|5|Company musketeer|firangigun4|musket:tempered|rapier||buff|morion||7|He's been English, Dutch and Danish, depending on who was paying.
+firangipike5|firangi|pike|5|Tercio pikeman|firangipike4|pike:tempered|firangi||mail|morion||4|His grandfather stood in a square against the King of France. Nobody's told him that squares have gone out.
+firangigun6|firangi|gun|6|Fusilier of the Viceroy|firangigun5|snaphaunce|rapier:sharp||mail|morion||8|No match, no smoke before the shot, and rain doesn't matter. There are forty of these guns in Asia, and he sleeps with his.
