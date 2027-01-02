@@ -489,3 +489,663 @@
 : I have passage at dawn and the cook knows it.
 > [kind] Have a good voyage. | I will. The breakfast is included. | like 2
 > [turn away] Then this is goodbye. | Until the next port fails to feed me. | like 1
+
+@ gulrukh stranger
+: The archive door sticks. I keep the key.
+> [learned] What are you preserving? | Accounts, letters and the marks where someone scraped a name. | like 3
+> [boast] I could open it. | You could. You would not know what the paper says. | like -2
+
+@ gulrukh court1
+: My uncle has sent another letter about a match.
+> [honest] What do you want? | A room for the records before I answer any letter. | love 3
+> [coin] I can build it. | Build it where I can lock it. | like 2
+
+@ gulrukh court2 needs love 20
+: The pay chests are still missing. I want the books examined.
+> [learned] Let me read beside you. | Bring clean hands and no clerk. | love 4
+> [flatter] You're too clever to need help. | Clever is not a substitute for another pair of eyes. | love -2
+
+@ gulrukh family
+: My mother's house wants a match and a safe winter road.
+> [honest] Both deserve an answer. | The road first. I can wait for a letter. | like 4
+> [boast] I can promise both. | Then write both promises down. | love -1
+
+@ gulrukh secret needs like 40
+: I found two missing pay chests in the copy, not the ledger.
+> [learned] Show me the scrape marks. | I will. Do not touch the original. | like 4, learn secret
+> [hard] Name the thief now. | The books show the theft. They do not name the hand. | like -2
+
+@ gulrukh answer needs love 55
+: I want the archive and its key to remain mine.
+> [honest] Yes, with your work untouched. | Then yes. Put the archive clause in writing. | love 5
+> [leave] I cannot promise that. | Then no. Keep the key; I will keep my name. | love -2
+
+@ zahir stranger
+: The bridge broke under my mother's wool cart. I remember the sound.
+> [kind] Did anyone get hurt? | The mule. It still dislikes me. | like 4
+> [coin] I can pay for the bridge. | Pay the masons and the caravan hands. | like 2
+
+@ zahir court1
+: I want the west road repaired before anyone asks me to travel it.
+> [honest] That is fair. | I have seen promises arrive before stone. | love 3
+> [flatter] You deserve safer roads. | My mother deserves one. Start there. | like 3
+
+@ zahir court2 needs love 20
+: The caravan can move again. I am considering your offer.
+> [kind] Take your time. | I am. You are the one looking at the door. | love 3
+> [boast] You would be a fine husband. | I would be myself first. | love -2
+
+@ zahir family
+: My mother's people need a road and no surprise levy.
+> [coin] I will fund the repair. | Put the toll terms beside the repair. | like 3
+> [hard] A levy is necessary. | Then I will tell them before the cart leaves. | like -2
+
+@ zahir secret needs like 40
+: I paid a rival caravan's toll when their driver was injured.
+> [kind] You helped a stranger. | I helped a driver who could not stand. | like 4, learn secret
+> [learned] Why keep it quiet? | The other caravan was not asking for my name. | like 2
+
+@ zahir answer needs love 55
+: My road is the first thing I am asking you to share.
+> [honest] Yes. | Then we marry by agreement, and my mother's road stays hers. | love 5
+> [leave] Not yet. | Then not yet. I will not cross a bridge on a maybe. | love -2
+
+@ shirin stranger
+: I burned a letter because it carried a threat in polite words.
+> [learned] Who sent it? | Someone who thought I would be easier to frighten. | like 3
+> [hard] You should have kept proof. | I kept the envelope. The rest is ash. | like -1
+
+@ shirin court1
+: My cousin wants me to ride west. My father wants me here.
+> [honest] What do you want? | To ride before anyone turns my name into a treaty. | love 3
+> [boast] I can settle your cousin. | He is not the only one who needs settling. | love -2
+
+@ shirin court2 needs love 20
+: I will not let a marriage be used to start a feud.
+> [kind] Nor should you. | Good. I have had enough letters with sharp edges. | love 4
+> [flatter] Your courage could unite us. | My courage is not a seal for your bargain. | love -3
+
+@ shirin family
+: My house wants the west road kept open and my answer kept private.
+> [honest] Your answer is yours. | Then keep your messengers away until I send for one. | love 3
+> [coin] I can pay the cousin off. | That would make him think I was for sale. | like -4
+
+@ shirin secret needs like 40
+: The cousin who threatened me is still alive. I kept one letter.
+> [learned] Let me read it. | You may read it here, with me holding the page. | like 3, learn secret
+> [hard] I will confront him. | You will not use my name to begin another quarrel. | like -2
+
+@ shirin answer needs love 55
+: I want no marriage now. I want to ride west alone.
+> [honest] I accept your no. | Good. You can still help me find a safe road. | love 2
+> [hard] You owe your house an answer. | I gave one. It was no. | love -4
+
+@ manikya stranger
+: The inscription says the well was built by people whose names were left out.
+> [learned] Can you restore them? | I can restore the names the stone still holds. | like 4
+> [boast] Put mine first. | It is not your well. | like -2
+
+@ manikya court1
+: I have a copper text to finish and a patron who wants it shorter.
+> [kind] Keep every name. | I will. The stone has room if the patron has patience. | love 3
+> [coin] Pay for a second slab. | That would solve the stone, not the patron. | like 2
+
+@ manikya court2 needs love 20
+: You listened to the stonecutter when he corrected my reading.
+> [honest] He knew the line. | And you let him say so. I noticed. | love 4
+> [flatter] Your scholarship is unmatched. | The mason still has to lift the slab. | love -1
+
+@ manikya family
+: My father's house wants the inscription completed before the rains.
+> [learned] What will you write? | The workers' names beside the patron's. | like 3
+> [boast] I will make it famous. | It already stands beside the public well. | love -1
+
+@ manikya secret needs like 40
+: I paid the stonecutter's fine after he corrected the title.
+> [kind] He should not have paid it. | I know. He still needs the money back. | like 4, learn secret
+> [hard] The patron was insulted. | The title was wrong. That is not his fault. | like -2
+
+@ manikya answer needs love 55
+: I will marry if my work and my name remain mine.
+> [honest] Yes. | Then yes, and the inscription will carry both our names in their proper places. | love 5
+> [leave] I cannot offer that. | Then no. The stone can wait for a better answer. | love -2
+
+@ indrakumari stranger
+: The dye room is small. The accounts are exact.
+> [learned] What do you make? | Cloth in the shade of the river after rain. | like 3
+> [coin] I can buy the whole bolt. | The apprentices need their wages first. | like 1
+
+@ indrakumari court1
+: I pay two apprentices before I buy more dye.
+> [kind] That is a good order. | It keeps their families from waiting at the door. | love 3
+> [boast] I can pay all of them. | You can pay them. You cannot own the room. | love -2
+
+@ indrakumari court2 needs love 20
+: My second vat is ready. I will not close the shop to please a court.
+> [honest] Keep it open. | Then you may come after the day's work. | love 4
+> [flatter] You belong in a palace. | I belong where my workers can find me. | love -2
+
+@ indrakumari family
+: My house asks for a match. My apprentices ask when I return.
+> [kind] They can both have an answer. | The apprentices get one first. They are waiting now. | like 3
+> [hard] Leave the shop to your sister. | She has her own work. Do not assign it to her. | love -3
+
+@ indrakumari secret needs like 40
+: I have paid one apprentice since her father died.
+> [kind] She should not lose her place. | She will not. I told her to bring her sister too. | like 5, learn secret
+> [coin] I can take over the payments. | Pay for the second vat. I will manage the wages. | like 2
+
+@ indrakumari answer needs love 55
+: I will live with you if I can keep the dye room.
+> [honest] Yes. | Then yes. My sister keeps her own shop, and I keep mine. | love 5
+> [leave] I would need you to stop working. | Then no. I will not make my hands ornamental. | love -3
+
+@ rajlakshmi stranger
+: The west granary has a leak. I have the measurements.
+> [learned] Show me the roof. | Bring a ladder. The steward brought excuses. | like 4
+> [boast] I can command repairs. | Command the carpenter to look at the measurements. | like -1
+
+@ rajlakshmi court1
+: You came before the grain spoiled. That counts for something.
+> [honest] What else counts? | Keeping my tenant ledger out of your cousin's hands. | love 3
+> [coin] I will build another store. | Repair this one first. Grain cannot wait for grandeur. | like 2
+
+@ rajlakshmi court2 needs love 20
+: I want you to read the tenants' copy, not my cousin's.
+> [learned] Put both on the table. | I have. The ink on his is still wet. | love 4
+> [boast] I trust you. | Trust is easier when the figures agree. | love -1
+
+@ rajlakshmi family
+: My house wants the granaries full and the estate left in my hands.
+> [honest] Both are reasonable. | Then say that where the steward can hear. | like 3
+> [hard] Your cousin may govern it. | He may advise. The land stays mine. | love -3
+
+@ rajlakshmi secret needs like 40
+: I kept a second grain ledger for the tenants.
+> [learned] Show it to me. | Read it beside their copy. | like 5, learn secret
+> [hard] Destroy it. | No. The first ledger is the one that should be corrected. | like -4
+
+@ rajlakshmi answer needs love 55
+: I will marry if the estate remains under my hand.
+> [honest] Yes. | Then yes. I will meet your steward after we agree on the terms. | love 5
+> [leave] I cannot share that authority. | Then no. I have already learned what that costs. | love -3
+
+@ dolma stranger
+: That bale is pashm. The other is hair. Don't mix them.
+> [learned] Can you tell by touch? | You can, if you stop looking at the label. | like 4
+> [coin] I will buy both. | You can. The porter still gets the proper weight. | like 1
+
+@ dolma court1
+: A winter route is worth more than a compliment.
+> [honest] Then let's discuss the route. | First the wool stores, then the passes, then the talk. | love 3
+> [flatter] You make trade beautiful. | I make it pay. Beauty can wait. | love -1
+
+@ dolma court2 needs love 20
+: You asked where the wool came from before offering a price.
+> [kind] The porter should be paid too. | He carried it in snow. It is the least of the account. | love 4
+> [boast] I'll give you a better price. | Better for whom? | love -2
+
+@ dolma family
+: My father wants the wool account kept inside the family.
+> [honest] You should decide. | I will. My cousins may help, but they do not own the road. | like 4
+> [coin] I'll buy the stock. | Then you would own stock, not my work. | love -2
+
+@ dolma secret needs like 40
+: I paid the porter who warned me about mixed wool.
+> [kind] He earned it. | He did. His warning saved the whole load. | like 4, learn secret
+> [hard] You concealed the payment. | I concealed it from the man who cheated us. | like 2
+
+@ dolma answer needs love 55
+: I can marry you and keep my wool road.
+> [honest] Yes. | Then yes, and the porters stay in the account. | love 5
+> [leave] The road must belong to my house. | Then no. You may buy a bale somewhere else. | love -3
+
+@ tseringba stranger
+: The children have slate. They need a roof that does not leak.
+> [kind] I'll find timber. | Find a carpenter too. Timber cannot teach. | like 4
+> [boast] I'll build a college. | They need a school before a college. | like -1
+
+@ tseringba court1
+: I teach with broken slate. The children bring their own chalk.
+> [learned] What do they want to learn? | What the weather will do before the pass decides. | love 3
+> [coin] I'll pay the teacher. | I am the teacher. Pay for the roof. | like 2
+
+@ tseringba court2 needs love 20
+: I am not looking for a court seat. I am fixing the school roof.
+> [honest] Then I will help with the roof. | Bring the wood up before it snows. | love 4
+> [flatter] You would be a fine lord. | I would be a damp teacher. | love -1
+
+@ tseringba family
+: My family wants a winter match. The children want dry lessons.
+> [kind] The lessons come first. | Then we agree. The match can wait until spring. | like 4
+> [hard] A family duty comes first. | The children will be cold before the family hears of it. | love -3
+
+@ tseringba secret needs like 40
+: I spent my wool money on slate.
+> [kind] Keep teaching. | I will. The slate lasts longer than the wool. | like 4, learn secret
+> [coin] Take it from my purse. | I will take a roof. The slate is already bought. | like 3
+
+@ tseringba answer needs love 55
+: I do not want marriage. I want the school opened through winter.
+> [honest] Then no marriage. | Good. Bring the roof beams tomorrow. | love 2
+> [hard] You should make room for both. | I have made room. It is full of children. | love -4
+
+@ zangmo stranger
+: The grazing stone moved in the night. I moved it back.
+> [learned] Who shifted it? | My brother knows. He is avoiding this path. | like 3
+> [hard] Leave it where it is. | Then you can explain the missing grass to the herders. | like -2
+
+@ zangmo court1
+: Winter fodder is short. A marriage will not make hay.
+> [honest] What will? | A fair grazing line and a dry store. | love 3
+> [coin] I can buy fodder. | Buy it from the people who cut it. | like 2
+
+@ zangmo court2 needs love 20
+: You came to the cairn before speaking of a wedding.
+> [kind] It affects both houses. | It affects the animals first. | love 4
+> [flatter] You are always right. | No. I am right about this stone. | love 1
+
+@ zangmo family
+: My brother wants the boundary moved. The herders want it put back.
+> [honest] Walk it with both sides. | Bring a rope and leave the guards behind. | like 4
+> [hard] Give the land to your house. | My house is not the only one grazing here. | love -3
+
+@ zangmo secret needs like 40
+: I shifted the cairn back when my brother moved it at night.
+> [learned] Did he see you? | The dogs did. They were kinder about it. | like 4, learn secret
+> [hard] You broke family trust. | I kept the grazing trust. One of them had to survive. | like -1
+
+@ zangmo answer needs love 55
+: I will marry if the grazing line is heard in court.
+> [honest] Yes. | Then yes. We begin with the herders' testimony. | love 5
+> [leave] I will decide the boundary alone. | Then no. I will not marry a decree. | love -3
+
+@ kamli stranger
+: The petition is under my shawl. The furnace is not waiting.
+> [honest] We'll hear it now. | Good. The workers have waited since morning. | like 4
+> [boast] I can settle them. | They asked to be heard, not settled. | like -2
+
+@ kamli court1
+: I want a hearing for the iron workers.
+> [kind] Bring them in. | They are outside. They came together. | love 3
+> [coin] I can pay them now. | Pay what they are owed. The rest needs a hearing. | like 3
+
+@ kamli court2 needs love 20
+: You stayed until the last worker spoke.
+> [honest] They knew the furnace. | They knew the injury too. That was the part I needed heard. | love 4
+> [flatter] You speak well for them. | They speak for themselves when someone listens. | love 2
+
+@ kamli family
+: My sister says the hearing will make enemies.
+> [kind] It may also make it fair. | I can live with an honest enemy. | love 3
+> [hard] Let the matter go. | The furnace will not forget. | love -4
+
+@ kamli secret needs like 40
+: I hid the workers' petition in my shawl.
+> [learned] Why hide it? | The guard searched the petition box. He did not search me. | like 4, learn secret
+> [hard] You broke court rules. | They broke the workers' hands. Which rule first? | like -1
+
+@ kamli answer needs love 55
+: I will not marry while the workers are waiting for a ruling.
+> [honest] Then I will wait too. | Good. This is my answer for now. | love 2
+> [hard] The court can manage without you. | It already tried. No. | love -4
+
+@ ramdas stranger
+: The search party asked if I had seen a girl. I said the road was flooded.
+> [honest] Was it? | It was by the time they checked. | like 3
+> [hard] You lied to them. | Yes. I can still sleep. | like 2
+
+@ ramdas court1
+: My sisters need to come home before the rains.
+> [kind] What keeps them away? | A marriage debt someone else wrote down. | love 3
+> [coin] I can repay it. | First let us see the paper. | like 2
+
+@ ramdas court2 needs love 20
+: You asked for the debt note before offering money.
+> [learned] It might be false. | It is. The seal is from a dead clerk. | love 4
+> [boast] I could force them home. | Then they would be home without being safe. | love -2
+
+@ ramdas family
+: My house wants the sisters returned and the girl left alone.
+> [honest] Both are fair. | Keep the pursuers away until my sisters arrive. | like 4
+> [hard] The girl should answer for it. | She has already paid enough to run. | love -3
+
+@ ramdas secret needs like 40
+: I hid the girl in my granary and sent the searchers into floodwater.
+> [kind] She is safe now. | She is. She is also learning to keep accounts. | like 4, learn secret
+> [hard] That could have drowned them. | I sent them to a ford I knew was empty. | like -2
+
+@ ramdas answer needs love 55
+: I want a marriage where my sisters can visit without permission.
+> [honest] Yes. | Then yes. The granary stays open to them. | love 5
+> [leave] I want your house to myself. | Then no. My house is not a locked room. | love -4
+
+@ savitri stranger
+: The receipt is in the grain jar. The collector is in a hurry.
+> [learned] Is it the right receipt? | It has the seal and the date. He has neither. | like 4
+> [boast] I can make him wait. | The jar already did. | like 2
+
+@ savitri court1
+: My uncle wants me by the pots. The caravan wants straps mended.
+> [honest] Which do you choose? | The caravan. It pays the harness maker. | love 3
+> [flatter] You can do both. | I can. I refuse to do both for free. | like 4
+
+@ savitri court2 needs love 20
+: You asked how I would split the caravan profit.
+> [learned] What is your answer? | The drivers get a share before the house does. | love 4
+> [coin] I will double it. | Don't make a promise the drivers cannot verify. | love -2
+
+@ savitri family
+: My family wants the iron moving and my wages at home.
+> [honest] Your wages are yours. | Then say it while my uncle is listening. | like 3
+> [hard] Let him keep the account. | He can keep his. Mine stays in my hand. | love -3
+
+@ savitri secret needs like 40
+: I hid the last tax receipt in a grain jar.
+> [kind] It protected the caravan. | It protected the drivers from another levy. | like 4, learn secret
+> [learned] Will you show it? | After the collector has gone. | like 2
+
+@ savitri answer needs love 55
+: I will marry if my earnings stay under my name.
+> [honest] Yes. | Then yes. Keep the account in front of the drivers. | love 5
+> [leave] I need the money in my house. | Then no. I will not marry into an account I cannot read. | love -4
+
+@ mya stranger
+: The water moved the sandbar. The chart did not.
+> [learned] Can you show me? | Bring a leaf. It will point where the current pulls. | like 4
+> [boast] I know the channel. | Then you know not to boast beside it. | like -2
+
+@ mya court1
+: I want my tide map kept in the court library.
+> [honest] It should be there. | With the name of every boatwoman who helped. | love 3
+> [coin] I'll pay for a copy. | Pay the women who sounded the channel. | like 2
+
+@ mya court2 needs love 20
+: You asked the boatwomen to check the chart before you read it.
+> [kind] They know the water. | They know who gets stranded when a lord guesses. | love 4
+> [flatter] You are the best pilot. | I am the pilot who asked for help. | love -1
+
+@ mya family
+: My aunt wants a match with a captain who owns three boats.
+> [honest] Do you want him? | I want his map to be accurate. | love 2
+> [boast] I can outbid him. | I am not a boat you can win. | love -3
+
+@ mya secret needs like 40
+: I copied a chart after its captain forbade me.
+> [learned] Did it save a boat? | It did. The chart was useful; the order was foolish. | like 4, learn secret
+> [hard] Return it. | I returned the original. The copy stays with the boatwomen. | like 2
+
+@ mya answer needs love 55
+: No marriage. I will keep the tide chart and my boatwomen's names.
+> [honest] Then no marriage. | Good. You may still read the chart, if they agree. | love 2
+> [hard] We can decide after the wedding. | No. I decided before it. | love -5
+
+@ thazin stranger
+: The porter's tally is wrong. I have the first copy.
+> [learned] Who changed it? | Someone whose ink is cleaner than his hands. | like 4
+> [coin] I can pay the difference. | Pay the crew, then ask why the tally changed. | like 2
+
+@ thazin court1
+: My father's boats are in debt for a cargo they never carried.
+> [honest] Show me the tally. | I have both copies. The dock boys can read them. | love 3
+> [boast] I'll make the clerk admit it. | Let him admit it before the men whose wages he took. | like 3
+
+@ thazin court2 needs love 20
+: You brought the crew in before questioning the clerk.
+> [kind] They paid for this. | They paid twice. I won't make them wait for the third answer. | love 4
+> [hard] The clerk should speak alone. | Alone is how he changed the first tally. | love -2
+
+@ thazin family
+: My father wants the boats free of debt. The crew wants wages.
+> [honest] Both go on the record. | Yes. Put the crew's names first. | like 4
+> [coin] I will settle it quietly. | Quiet is where the missing wages went. | love -3
+
+@ thazin secret needs like 40
+: I kept the first tally after the clerk changed it.
+> [learned] Let the crew see it. | They will. I have carried it this far for that. | like 5, learn secret
+> [hard] Give it to the governor. | The governor can ask the dock boys himself. | like -1
+
+@ thazin answer needs love 55
+: I will marry if my crew can still call on me at the dock.
+> [honest] Yes. | Then yes. A marriage cannot close the dock door. | love 5
+> [leave] I need you at court every day. | Then no. The boats will need me more often. | love -3
+
+@ sawmyo stranger
+: The boat has rice for both banks. No names on the sacks.
+> [learned] Why no names? | Because hunger does not check a banner. | like 4
+> [hard] Pick a side. | I picked the river. It carries both. | like -3
+
+@ sawmyo court1
+: My son is posted away from home. I want him back before the next levy.
+> [kind] We can send a message. | Send it by water. The road has too many lists. | love 3
+> [boast] I can order his return. | Then order the levy to stop first. | love 1
+
+@ sawmyo court2 needs love 20
+: You asked how my son feels before offering to bring him home.
+> [honest] He should have a choice. | He does. I told him the boat leaves at dawn. | love 4
+> [flatter] A father knows best. | A father knows when the water is rising. | love 1
+
+@ sawmyo family
+: My house wants a truce that does not trade me for a boat.
+> [kind] No one should trade you. | Then tell both courts that in plain words. | love 4
+> [boast] I will protect you. | Protect my crew too. | like 3
+
+@ sawmyo secret needs like 40
+: I used my own rice store for the last boat.
+> [kind] The crew came home. | They did. They brought rice back for the next one. | like 5, learn secret
+> [coin] I'll replace the store. | Replace it at the market price, not the court price. | like 2
+
+@ sawmyo answer needs love 55
+: I will marry if my crew can refuse a dangerous crossing.
+> [honest] Yes. | Then yes. The crew's answer belongs on the manifest. | love 5
+> [hard] The order is mine to give. | Then no. You have answered for me already. | love -4
+
+@ sugala stranger
+: A clerk tried to burn the draft. I saved the copy.
+> [learned] What does it prove? | That the cutters' wages were changed after the seal. | like 4
+> [boast] I'll punish him. | Hear the cutters first. They know the missing sum. | like 2
+
+@ sugala court1
+: I want the cinnamon cutters heard in daylight.
+> [honest] Bring them in. | They are outside. One has a child asleep in a basket. | love 3
+> [hard] This can wait. | They have already waited through one harvest. | love -3
+
+@ sugala court2 needs love 20
+: You let the cutters speak before the court officials.
+> [kind] They knew the work. | And the lost wages. Both belonged in the room. | love 4
+> [flatter] You were very persuasive. | I carried the copy. They made the case. | love 2
+
+@ sugala family
+: My uncle wants the order kept quiet until the Dutch ship leaves.
+> [honest] The workers need the answer now. | Then read it aloud before the tide changes. | love 3
+> [coin] I'll pay the difference. | Pay the difference and name who withheld it. | like 3
+
+@ sugala secret needs like 40
+: I took the duplicate from the clerk's desk.
+> [learned] Can the seal be checked? | Yes. The wax still has the paper's fibers in it. | like 4, learn secret
+> [hard] You could be punished. | I know. The workers could be punished too. | like 3
+
+@ sugala answer needs love 55
+: I will marry if the cutters' petition stays in the court record.
+> [honest] Yes. | Then yes. The record will be public and complete. | love 5
+> [leave] It must stay private. | Then no. I will not build a household over a silenced case. | love -4
+
+@ muthu stranger
+: The cinnamon is sorted. The porters are not paid.
+> [honest] Pay the porters first. | Good. The ship can wait a little. | like 4
+> [coin] I'll buy the whole lot. | You can. Their wages still come first. | like 2
+
+@ muthu court1
+: My shed is nearly ready. I have paid the carriers already.
+> [kind] They should be paid. | They were here before the buyer was. | love 3
+> [boast] I will build you a larger one. | Let me finish this one with my own hands. | love 2
+
+@ muthu court2 needs love 20
+: You waited to see the carrier's receipt before asking for a price.
+> [learned] The receipt mattered. | To him. I know his children by name. | love 4
+> [flatter] You run an honest trade. | I run a trade where the men can check the sum. | love 3
+
+@ muthu family
+: My family says the shed should belong to a court household.
+> [hard] You built it. | My father paid for the roof. I paid the workers. | love 3
+> [coin] I'll buy their share. | Ask them what they want before you offer money. | like 2
+
+@ muthu secret needs like 40
+: I held the tally until every carrier was paid.
+> [kind] You protected them. | I protected the agreement. Their wages were written there. | like 4, learn secret
+> [hard] You delayed the ship. | By one tide. It arrived with its cargo. | like 2
+
+@ muthu answer needs love 55
+: I will live with you if my shed and its books stay in my hands.
+> [honest] Yes. | Then yes. My books come with me, and stay mine. | love 5
+> [leave] The books belong in my house. | Then no. My work is not part of your furniture. | love -4
+
+@ dhamma stranger
+: I have remedies written down. The healer says my handwriting is worse than my medicine.
+> [tease] Is it? | My writing is worse. His goats still recover. | like 3
+> [learned] What do you need? | Clean cloth and permission to keep learning. | like 4
+
+@ dhamma court1
+: I want a place at the monastery clinic, not a wedding date.
+> [honest] I can help arrange it. | Ask the healer. The patients decide if I stay. | love 3
+> [flatter] You would make a fine wife. | I might. That is not the question I asked. | love -3
+
+@ dhamma court2 needs love 20
+: You let me finish treating the boy before asking about my answer.
+> [kind] He needed you. | He needed the bandage. I needed the time. | love 4
+> [hard] You cannot delay forever. | I can delay until I am ready. | love -3
+
+@ dhamma family
+: My aunt wants me married. The healer wants another pair of hands.
+> [honest] What do you want? | The clinic. My aunt can ask me again in spring. | love 3
+> [coin] I will buy the clinic. | It is not for sale. The healer needs supplies. | like 2
+
+@ dhamma secret needs like 40
+: I spent my dowry money on bandages.
+> [kind] You chose your work. | I chose a patient. There is a difference. | like 4, learn secret
+> [hard] You may need the money later. | I may need the bandages today. | like 3
+
+@ dhamma answer needs love 55
+: I do not want marriage. I want a year at the clinic.
+> [honest] Then no. | Thank you. I will write the remedies down. | love 2
+> [hard] Your family needs an answer. | They have one. It is still no. | love -4
+
+@ anna stranger
+: This ledger is missing one month of wages.
+> [learned] Which month? | The one nobody wants to discuss. | like 4
+> [coin] I'll replace it. | Replace it and still ask where it went. | like 3
+
+@ anna court1
+: The warehouse boys can read the account. The factor cannot hide behind it.
+> [honest] Show them the figures. | They are already waiting. | love 3
+> [boast] I will confront your father. | Let the porters be in the room. | like 2
+
+@ anna court2 needs love 20
+: You checked the sums with the people who were underpaid.
+> [kind] Their wages belong to them. | Then let the ledger show their names. | love 4
+> [flatter] You are very principled. | I am tired of missing wages. | love 2
+
+@ anna family
+: My father wants my name on his account. I want the old tally restored.
+> [honest] We can restore it. | And the clerk signs beside the correction. | love 3
+> [hard] Let him handle the books. | He may handle his own. | love -3
+
+@ anna secret needs like 40
+: I kept a copy of the corrected ledger.
+> [learned] Let the workers see. | They already have. That is why the factor is angry. | like 4, learn secret
+> [hard] You risked your place. | It was their wages. I had already risked it. | like 3
+
+@ anna answer needs love 55
+: I will marry if my name is not used to hide another missing chest.
+> [honest] Yes. | Then yes. Your account and mine stay separate until we choose otherwise. | love 5
+> [leave] I cannot promise the court won't use it. | Then no. I will not be your receipt. | love -4
+
+@ elsje stranger
+: My fare home is in this book. The captain has not seen the book.
+> [honest] Is the fare yours? | Every coin. I counted them twice. | like 4
+> [coin] I can buy your passage. | I can buy a ticket. I choose the ship. | like -2
+
+@ elsje court1
+: I have enough money to leave. I want to know what this port needs first.
+> [learned] What do you think it needs? | A tally the foremen can check without asking permission. | love 3
+> [boast] I'll give you a title here. | A title is not a voyage. | love -3
+
+@ elsje court2 needs love 20
+: I can stay for a while. I will keep my purse and my passage.
+> [honest] Of course. | Good. The ticket is folded inside my book. | love 4
+> [flatter] You need not worry with me. | I do not hand over the book. | love -2
+
+@ elsje family
+: My brother wants me on the next ship. I want to choose the date.
+> [kind] You choose. | I will tell him after I finish this audit. | love 3
+> [hard] Family comes first. | It does. I am part of my family. | love -2
+
+@ elsje secret needs like 40
+: I hid my travel money inside a book binding.
+> [tease] Which book? | The one you will not borrow. | like 3, learn secret
+> [honest] It stays yours. | Then I can keep reading it. | like 4, learn secret
+
+@ elsje answer needs love 55
+: I will live with you if I can leave whenever I choose.
+> [honest] Yes. | Then yes. My passage stays paid and I decide when to use it. | love 5
+> [hard] That is not a household. | Then no. I will not build one without a door. | love -4
+
+@ pieterjunior stranger
+: I have the invoice. I have the money. I am looking for the man who wrote it.
+> [learned] Can we compare the books? | Bring a lamp. This ink is nearly gone. | like 4
+> [boast] I can find him. | Then do not ask me to hide the paper. | like -1
+
+@ pieterjunior court1
+: I want one ship's account under my seal.
+> [honest] What would you change? | I would put the porters on the first page. | love 3
+> [coin] I'll buy you a ship. | Buy me a crew that can leave safely. | like 2
+
+@ pieterjunior court2 needs love 20
+: You asked whether I corrected the false invoice. I paid it first.
+> [kind] That was honorable. | It was expensive. I am still glad. | love 4
+> [hard] You should have exposed the writer. | I saved the invoice. I will expose him when the crew is paid. | love 2
+
+@ pieterjunior family
+: My father wants me to inherit his ledger, not his debts.
+> [honest] You can choose your work. | Then I want a ship's account and my own seal. | love 3
+> [boast] I will make you a captain. | I asked for a ledger, not a title. | love -2
+
+@ pieterjunior secret needs like 40
+: I kept the false invoice so the crew could see who wrote it.
+> [learned] Show them now. | After they receive their wages. | like 4, learn secret
+> [hard] Burn it. | No. The paper is evidence. | like -3
+
+@ pieterjunior answer needs love 55
+: I want to marry if I can keep my accounts in my own hand.
+> [honest] Yes. | Then yes. My seal stays with me. | love 5
+> [leave] I will manage your books. | Then no. I would not marry my own clerk. | love -4
+
+@ roland stranger
+: I lent my fare to a porter. I still have the receipt.
+> [kind] Was it a loan? | It was. The receipt is so he can prove he paid me back. | like 4
+> [boast] I would have given it. | He asked for a loan, not a speech. | like -1
+
+@ roland court1
+: I know two channels and one ship that needs a crew.
+> [learned] Where would you sail? | Somewhere the captain tells the crew the destination first. | love 3
+> [flatter] You are a natural sailor. | I am a sailor who reads the sky. | love 2
+
+@ roland court2 needs love 20
+: I want a voyage where the crew knows the risk before casting off.
+> [honest] That is reasonable. | It should be ordinary. It rarely is. | love 4
+> [boast] I can command any ship. | Then tell the crew what the storm is doing. | love -2
+
+@ roland family
+: My mother wants me home. My brother wants my fare.
+> [kind] What do you want? | I want to sail once under my own account. | love 3
+> [coin] I will pay your fare. | Pay the porter first. He still has my coin. | like 1
+
+@ roland secret needs like 40
+: I wrote a false route in a ledger to keep the crew from being pressed.
+> [learned] Did they reach safety? | They did. The route is still false. | like 4, learn secret
+> [hard] You risked the cargo. | I risked a crew. I knew what I was doing. | like 2
+
+@ roland answer needs love 55
+: I do not want marriage. I want one voyage with a crew that can refuse.
+> [honest] Then no marriage. | Good. The ship leaves when the crew agrees. | love 2
+> [hard] You can do both. | You can. I choose the voyage. | love -4
