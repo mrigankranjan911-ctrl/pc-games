@@ -3,10 +3,10 @@ pirpatta|Pir Patta|thatta|12|0.7|herders|Jani Baloch|rice|flood|The old channel 
 kharochan|Kharochan|thatta|180|0.9|artisans|Lala Nathu|cotton|debt|Blue tile chips pay for the boatman's tea; the boatman keeps the best pieces.
 sujawal|Sujawal|thatta|270|0.8|herders|Mian Allah Dino|rice|bandits|The river hides a crossing at low water. The thieves know it; the tax boat does too.
 ramnagar|Ramnagar|benares|20|0.6|brahmins|Pandit Haridas|grain|feud|The temple bell shares a wall with the grain measure, so everyone hears both arguments.
-chunar|Chunar|benares|185|1.0|rajputs|Rai Govind|stone|tax|The quarry dust settles on the ghat before the tax clerk can find it.
+chunar|Chunar|benares|185|1.0|rajputs|Rai Govind|iron|tax|The quarry dust settles on the ghat before the tax clerk can find it.
 sarnath|Sarnath|benares|330|0.5|artisans|Kashi Nath|silk|debt|The loom runs late; the lender arrives early and calls that good management.
 dewas|Dewas|ujjain|35|0.6|herders|Rao Gopal|grain|drought|The well is deep and the queue is longer than the rope.
-tarana|Tarana|ujjain|150|0.8|banjaras|Bhanji|opium|bandits|The opium bales travel under millet sacks, which fools no one who can count.
+tarana|Tarana|ujjain|150|0.8|banjaras|Bhanji|spice|bandits|The opium bales travel under millet sacks, which fools no one who can count.
 mahidpur|Mahidpur|ujjain|265|0.7|rajputs|Kesri Bai|horses|feud|Two grazing families have moved the marker stones three times this month.
 machilipatnam|Mangi|masulipatnam|10|0.6|weavers|Linga Setti|cotton|debt|The painted cloth dries on the roof while the dyers argue about whose rain it is.
 ghantasala|Ghantasala|masulipatnam|195|0.8|artisans|Venkanna|rice|flood|Salt water reached the rice plots last season; the bund is patched with old sailcloth.
@@ -29,6 +29,6 @@ minbya|Minbya|mrauku|290|0.7|hills|Daw Hla|cotton|debt|The river takes a field e
 hanguranketa|Hanguranketa|kandy|20|0.9|hills|Dingiri Banda|rice|feud|The water channel crosses three gardens and one old dispute.
 gampola|Gampola|kandy|160|0.8|hills|Seneviratne|spice|tax|The cinnamon cutter pays the crown, the headman and the man who keeps the key.
 matale|Matale|kandy|280|0.7|hills|Appuhamy|spice|bandits|Pepper sacks vanish where the forest road folds around the hill.
-negombo|Negombo|colombo|15|0.8|firangis|Don Manuel|cinnamon|debt|The Dutch count the cinnamon, the fisherfolk count the boats, and both lists differ.
+negombo|Negombo|colombo|15|0.8|firangis|Don Manuel|spice|debt|The Dutch count the cinnamon, the fisherfolk count the boats, and both lists differ.
 kalutara|Kalutara|colombo|175|0.9|hills|Perera|rice|flood|At high water, the path to the store is a boat trip and the store is still locked.
 chilaw|Chilaw|colombo|290|1.0|hills|Fernando|salt|tax|The salt pans look empty from the road. The clerk has found them anyway.
