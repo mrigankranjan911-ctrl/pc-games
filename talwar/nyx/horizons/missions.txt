@@ -1,0 +1,144 @@
+# The four royal tasks of every kingdom. You get them by serving its ruler.
+# @ realm step | what to do | title
+# : what the ruler says    ~ what you find when it's done    > choice | what happens | changes
+
+@ persia 1 | go arghandab | Pomegranates before snow
+: "Take a sealed order to the canal head. The orchard owner says the water is his; the village says it was cut for all of them."
+~ The ditch keeper has two seals and one shovel. He asks which seal should open the gate.
+> Read both orders aloud | The farmers hear the dates differ by a week and hold the water until the governor answers. | deed justice 2, lord autar 3
+> Back the governor's seal | The gate opens today. The orchard loses a row of trees and the village remembers who chose. | lord autar 2, deed honour -1
+@ persia 2 | beat bandits 2 | The pass's unpaid guard
+: "Two caravans have been stripped near Spin Boldak. Find the men hiring the raiders and stop the next attack."
+~ The captured scout says a caravan factor hired them after losing a load to a bad count.
+> Take the factor to the governor | He keeps his account books and loses his guard contract. | deed justice 2, lord autar 3
+> Make him pay the caravan | The merchants are paid before sunset; the factor leaves town with his ledgers. | money 40, deed trade 1
+@ persia 3 | bring horses 4 | Horses for Kandahar
+: "The cavalry needs four sound horses, not four fine speeches. Buy from the winter market."
+~ The seller offers three fit mounts and a fourth with a swollen knee.
+> Pay for a fourth sound horse | The stable master accepts the string and the seller loses a buyer. | money -60, lord autar 3
+> Take the lame horse at a discount | It is cheap and useless for the first march. | money -25, deed trade 1
+@ persia 4 | fight kandahar 1 1.2 turks | A governor's empty chair
+: "A rival captain says the Shah has forgotten this fortress. Meet him before he turns that sentence into a standard."
+~ He came with a blade and four witnesses. They are now watching the two of you.
+> Win cleanly and let him go | He returns to his company with no new grievance. | deed honour 2, lord autar 4
+> Win and take his horse | The horse is sound. The witnesses say the duel was not. | renown 3, deed cruelty 1
+@ nepal 1 | go kirtipur | A cart and three tolls
+: "The hill cart has paid at each gate. Find which order authorizes the third toll."
+~ The gatekeepers produce two old notices and a fresh one copied in different ink.
+> Ask the town scribes to compare them | They find one seal is backwards and return the third payment. | deed justice 2, lord pratapmalla 3
+> Pay the toll and keep the road open | The cart reaches the market; the copyist keeps his fee. | money -12, deed trade 1
+@ nepal 2 | bring rice 5 | Rice for the courtyard
+: "The palace kitchens need rice for the winter guests. Buy from small growers as well as the large store."
+~ The large store can fill the order now. Small growers can fill it in two days at a better price.
+> Wait for the growers | They bring clean grain and receive coin directly. | wait 2, money -20, lord pratapmalla 3
+> Buy the store's rice | The kitchen is supplied before the guests arrive. | money -35, renown 2
+@ nepal 3 | beat bandits 2 | The narrow bridge
+: "A gang is taking tolls from carts on the ridge. Stop them without making the bridge unusable."
+~ The gang has stacked stones across the narrowest part and is asking each cart for a fee.
+> Clear the bridge and arrest the collector | The carts move again; the mason asks for payment to mend the edge. | deed justice 2, money -8
+> Pay for one day's passage | The market opens, but the gang stays on the ridge. | money -18, wait 1
+@ nepal 4 | fight kathmandu 1 1.1 hills | A question of succession
+: "A cousin has challenged the court's order and wants a public contest. Keep the dispute from becoming a household feud."
+~ The cousin offers a wrestling bout and asks that no sword be drawn.
+> Accept the agreed contest | The bout ends with both men standing and the crowd still talking. | deed honour 2, lord pratapmalla 3
+> Refuse and offer a hearing | The court hears the claim next week; the cousin is not pleased, but he comes. | wait 5, deed peace 2
+@ ladakh 1 | go basgo | Barley above the canal
+: "The village ditch is blocked by a fall of rock. The upper fields need water before the melt runs off."
+~ The workers can clear the stones today, but the mule path will be closed.
+> Send men to clear it | The upper fields get water; the traders wait below with their loads. | men -2, deed honour 2, lord deldan 2
+> Hire a crew from the next village | The path stays open and the work starts tomorrow. | money -10, wait 1
+@ ladakh 2 | bring grain 4 | Barley for the store
+: "Buy barley for the winter store from farms that still have seed for spring."
+~ One headman offers a full quantity, but his people say some of it is seed.
+> Weigh each household's share | The store gets less grain and the farmers keep their seed. | food 2, deed justice 2
+> Take the full load | The store fills. The next planting will be smaller. | food 5, deed honour -1
+@ ladakh 3 | beat bandits 1 | The frozen mule track
+: "A band has taken two pack animals near the frozen stream. Bring them back before the trail closes."
+~ The animals are found tied below a ledge, with the thieves gone.
+> Bring the animals down carefully | Both reach the village. The patrol loses half a day. | wait 1, deed mercy 1
+> Leave them and follow the tracks | The trail closes before you find the band. | wait 2, deed learning 1
+@ ladakh 4 | fight leh 1 1.1 hills | A boundary at the cairn
+: "Two herding households ask the court to settle a grazing line. Their witnesses disagree about where the old cairn stood."
+~ The eldest witness points to a stone half-buried under the snow.
+> Ask both families to uncover it | The cairn is found between the two lines, not on either one. | deed justice 2, lord deldan 2
+> Give the pasture to the larger herd | One family accepts. The smaller one leaves before the court meal. | lord deldan 1, deed cruelty 1
+@ bastar 1 | go chitrakot | Smoke at the furnace
+: "The furnace crew says a collector has taken their grain levy before the iron is sold. Ask for the receipt."
+~ The collector has a tally but no receipt for the crew's share.
+> Hold a hearing at the furnace | The workers show the tally and receive a dated copy. | deed justice 2, lord virsingh 3
+> Advance grain from the royal store | The crew returns to work today; the collector keeps his tally. | food -3, deed peace 1
+@ bastar 2 | bring iron 3 | Iron for the smiths
+: "Buy three loads of iron without pulling ore from the villages that are still smelting their own tools."
+~ Two workshops have stock. A third offers ore that has not been paid for.
+> Buy from the two workshops | The smiths get what they need, and the third seller keeps his ore. | money -30, deed trade 2
+> Take the unpaid ore at a discount | The price is low. The workers at that furnace stop the carts. | money -15, morale -2
+@ bastar 3 | beat bandits 2 | The forest track
+: "Caravans are being robbed where the forest track narrows. Find a way to keep them moving without clearing the whole grove."
+~ The thieves use a fallen tree as a gate and know the watch's schedule.
+> Change the watch and clear the track | The carts pass, and the grove stays standing. | men -2, deed honour 2
+> Burn a wider line through the grove | The road opens quickly; the neighboring hamlet loses shade and fuel. | wait 1, deed cruelty 2
+@ bastar 4 | fight bastar 1 1.2 forest | The chief's boundary
+: "A local chief says the new boundary cuts through his people's field. Meet him at the marker, not in my hall."
+~ He brings the old boundary stick and a list of houses that depend on the field.
+> Walk the line together | The marker is moved to the older ditch; both sides sign the change. | deed justice 2, lord virsingh 3
+> Keep the royal marker | The chief leaves the meeting and sends no grain to the next levy. | lord virsingh 2, deed honour -1
+@ arakan 1 | go ram | The ferry's new mouth
+: "The tide has moved the channel mouth. The rice ferry is stranded, and the pilot wants someone to pay for the new markers."
+~ The boatmen offer to place the markers if the harbor office pays for their lost day.
+> Pay the boatmen and mark the channel | The ferry runs again before dusk. | money -12, deed trade 2, lord sandathudhamma 3
+> Wait for the tide to show the route | The boat floats tomorrow; the rice stays on the far bank tonight. | wait 1, food -1
+@ arakan 2 | beat bandits 2 | Lanterns on the creek
+: "A pair of boats have been taking rice after dusk. Find their landing before the next tide."
+~ The landing is a storehouse rented by a factor who says the rice is his.
+> Check the marks on the sacks | The marks belong to three farmers. The factor gives them back under witness. | deed justice 2, lord sandathudhamma 2
+> Seize the storehouse | The rice is recovered, and the factor's crew scatters into the reeds. | food 3, deed cruelty 1
+@ arakan 3 | bring rice 6 | Rice for the fleet
+: "The boats need rice for the patrol. Buy it without leaving the villages hungry."
+~ The harbor has enough rice, but the price rose after the patrol order.
+> Buy from several growers at market price | The fleet is fed and the growers are paid directly. | money -40, food 3, deed trade 2
+> Take it from the royal store | The fleet sails today; the store must be filled before the next flood. | food -4, wait 2
+@ arakan 4 | fight mrauku 1 1.2 hills | Pilot's challenge
+: "A pilot accuses the harbor office of taking his boat for a patrol. Hear him before the court takes his license."
+~ The pilot produces a receipt with the wrong date and says the office changed it.
+> Compare the harbor book | The office returns his boat and fines the clerk who altered the date. | deed justice 2, lord sandathudhamma 3
+> Keep the boat until the patrol ends | The channel is watched, but the pilot loses his next cargo contract. | men 2, deed honour -1
+@ kandy 1 | go hanguranketa | Three gardens, one channel
+: "The headmen have blocked one another's water turns. Walk the channel before anyone cuts a bank."
+~ Each garden has a different record of the last turn.
+> Set the hours with all three households present | They agree to a week-long schedule and ask you to return after the harvest. | deed peace 2, lord rajasinha 3
+> Open the upper gate for the largest field | The grain may be saved there; the lower garden loses a day's water. | food 2, deed honour -1
+@ kandy 2 | bring spice 3 | Pepper for the king's store
+: "Buy pepper from growers who can show where it was cut. The store wants three loads."
+~ One broker has the quantity but no names for his growers.
+> Buy from named gardens | The loads arrive a day later and the growers receive the agreed price. | wait 1, money -25, deed honour 2
+> Buy the broker's stock | The store is full today; the broker won't name his suppliers. | money -18, deed trade 1
+@ kandy 3 | beat bandits 2 | Ridge road
+: "The hill road is being held for toll by armed men. Stop the charge without inviting a fight with the village."
+~ The village says the guards were hired after the last patrol took their animals.
+> Hear the village before arresting anyone | The animals are returned and the toll ends after a written settlement. | deed justice 2, deed peace 1
+> Break the toll post | The road opens; the village asks who will replace its lost animals. | men -1, deed cruelty 1
+@ kandy 4 | fight kandy 1 1.2 hills | A court challenge
+: "A noble says my treaty with the Dutch is a mistake. He asks for a public contest, and the court wants no blood."
+~ He chooses a staff and asks the herald to read both sides' terms.
+> Take the contest on those terms | He yields the staff and asks to speak again after the court meal. | deed honour 2, lord rajasinha 3
+> Refuse and hold a council | The nobles argue for a full afternoon; no one draws a weapon. | wait 1, deed peace 2
+@ dutch 1 | go negombo | Cinnamon in the wrong book
+: "A warehouse tally has more bark than the store. Take the book to Negombo and find the missing hands."
+~ The cutters have a separate tally showing two loads were weighed before the Company's clerk arrived.
+> Let the cutters show their record | The stores correct the weight and pay the missing wages. | deed justice 2, lord adrian 3
+> Seize the bark and question the crew | The warehouse is secure; the cutters leave before the next weighing. | goods spice 2, deed cruelty 1
+@ dutch 2 | bring spice 4 | Cargo for Colombo
+: "The ship needs four spice loads. Buy at the coast and record every hand that carried them."
+~ The merchant can supply all four, but his tally lists no carriers.
+> Hire porters by name and pay at loading | The ship loses an hour; each porter leaves with coin and a marked slip. | money -35, deed honour 2
+> Take the merchant's sealed tally | The cargo sails on time. The warehouse boys cannot check his figures. | money -25, deed trade 1
+@ dutch 3 | beat bandits 2 | The warehouse road
+: "A cart lost its spice load between the store and the quay. Find the thieves without closing the road."
+~ The sacks are hidden behind an abandoned store. The driver has already named the guards who left early.
+> Recover the goods and hear the driver | The guards lose a day's pay; the cart crew gets its cargo back. | goods spice 2, deed justice 2
+> Arrest the first men at the quay | The load is found, though the cart driver refuses to identify anyone else. | goods spice 2, renown 1
+@ dutch 4 | fight colombo 1 1.2 firangis | The tally dispute
+: "The harbor clerk says a local pilot changed his tide times. The pilot says the clerk cannot read the river."
+~ The pilot brings three boatmen who each remember the same tide.
+> Read the tide marks with the boatmen | The clerk corrects the schedule and the next ship waits safely outside. | deed learning 2, lord adrian 3
+> Keep the printed schedule | The Company boat leaves on time and scrapes the new sandbar. | men -1, deed honour -1
