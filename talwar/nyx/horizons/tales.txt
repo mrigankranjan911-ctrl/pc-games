@@ -1,0 +1,76 @@
+# Three linked meetings per village. Paths carry the first choice into the next meeting.
+@ pirpatta/1 x
+: Jani Baloch says the channel's back at dusk, and the rice sacks are sitting on a wet floor.
+> Move the sacks to the shrine platform. | Jani sends the boys first and keeps a tally; the shrine keeper wants the floor swept before dawn. | food -1, deed honour 1, path a
+> Pay boatmen to carry them inland. | Jani hires two boats at the evening rate. One crew asks for coin before the first sack moves. | money -18, path b
+> Leave the grain with the headman. | Jani locks the store and finds the lower wall already soft. | wait 1, food -2, path b
+@ pirpatta/2a x
+: By morning, the platform is dry. The shrine keeper wants the rice moved before the next tide.
+> Ask the boatwomen to mark a safe landing. | They choose a higher bank and ask Jani to pay the landing fee in daylight. | money -5, deed learning 1, path a
+> Sell a share to buy dry baskets. | The baskets arrive; the boatmen say the price was fair and the keepers say the share was too large. | money 8, food -1, path b
+> Tell the keeper the village needs the floor. | Jani makes the case himself. The keeper lends the room until the tide turns. | deed peace 1, path a
+@ pirpatta/2b x
+: One boat is late, and the lower wall has begun to sag.
+> Send the rice to a neighbor's store. | The neighbor opens his doors but writes down every sack. Jani keeps the copy. | food -1, deed honour 1, path a
+> Reinforce the wall with timber. | The carpenter asks for the money first, and the work starts before noon. | money -20, path b
+> Ask the boat crew to wait for low tide. | They wait, though the captain loses a day's hire and says so plainly. | wait 1, money -8, path b
+@ pirpatta/3a x
+: The village has dry rice again. The boatwomen want a marked landing for every harvest.
+> Pay for two landing markers. | Jani asks the boatwomen to set them and pays their crew the same day. | money -10, deed trade 2
+> Let the shrine keeper own the landing. | The keeper agrees to watch it, and Jani adds the promise to the village book. | deed peace 2, samaj herders 1
+> Keep using the old bank. | The sacks stay dry this week. No one can say where the next tide will put the channel. | food 2, wait 1
+@ pirpatta/3b x
+: The wall holds for now. Jani wants the store repaired before the water rises again.
+> Hire the carpenter for a full repair. | He raises the sill and gets paid in coin; Jani saves the receipt for the next collector. | money -35, deed honour 2
+> Share the repair with the neighbor. | The two headmen argue over the bill, then split it and agree to inspect the wall monthly. | money -18, deed peace 2
+> Spend the rice money on a new boat. | The boat arrives before the next tide. The store still needs work. | money -25, deed trade 1
+@ kharochan/1 x
+: Lala Nathu's cotton debt has reached the blue-tile kiln. The lender says the tiles can go as payment.
+> Keep the kiln's tiles and read the account. | Nathu lays the loan beside the kiln tally; the dates disagree by a month. | deed justice 2, wait 1, path a
+> Sell a small stack to clear the interest. | The lender takes the tiles and lowers the balance. The kiln crew loses a week's work. | money 15, deed trade 1, path b
+> Ask the lender for more time. | He agrees until the next ship arrives, and writes down Nathu's name as guarantor. | like -1, path b
+@ kharochan/2a x
+: The lender's clerk admits the interest was entered before the last payment.
+> Show the kiln workers the corrected figures. | Nathu reads the account aloud. The lender's clerk fixes the date in front of everyone. | deed justice 2, path a
+> Ask the port officer to witness the correction. | The officer seals both copies and charges a fee for the wax. | money -6, deed honour 1, path b
+> Leave the account with Nathu. | He keeps the corrected page and refuses to burn the old one. The lender leaves without his tiles. | deed honour 2, path a
+@ kharochan/2b x
+: The kiln crew has missed a week's work. The next ship is still outside the river mouth.
+> Offer the crew half the tile price. | They accept the cash and keep one kiln burning for the next order. | money -12, deed trade 1, path a
+> Ask the lender to wait for the ship. | He waits, but adds the cost of storing the tiles to his account. | money -8, path b
+> Send Nathu to sell cloth in the market. | He finds a buyer, though the cloth goes at the price of a rushed sale. | money 10, wait 1, path a
+@ kharochan/3a x
+: Nathu has a clear account and the kiln is working again.
+> Put both copies in the public chest. | The village can check the figures next season; the lender asks who will pay for the chest. | deed justice 2, money -4
+> Let the port officer keep the sealed copy. | The officer takes it, and the kiln crew keeps the original in its workroom. | deed honour 2
+> Spend the next tile order on the kiln roof. | The workers choose the repair and finish before the rains. | money -14, deed peace 1
+@ kharochan/3b x
+: The debt is smaller, though the lender still holds the kiln's old tiles.
+> Buy the tiles back at the stated price. | Nathu pays the amount on the corrected account and collects the stack himself. | money -20, deed trade 2
+> Let the lender keep the tiles as final payment. | The account closes; the kiln crew must find another order. | deed honour 1, money 12
+> Ask the crew to share the next sale. | They agree to a written split and get the kiln fire started again. | deed peace 2, wait 1
+@ sujawal/1 x
+: Mian Allah Dino says the crossing is visible, and the bandits are visible too.
+> Put a watch at the landing. | The watchmen miss a market morning but spot the first boat before it reaches the reeds. | morale -1, wait 1, path a
+> Hire a guard for one rice load. | The guard wants payment before he sees the crossing. The grain can still go. | money -16, path b
+> Ask both banks to share the watch. | The far bank agrees to send one rider after its own cart has crossed. | deed peace 1, path b
+@ sujawal/2a x
+: The watch has found a boy carrying one sack for men who promised him half a meal.
+> Return the sack and hear the boy. | He names the men who hired him; Allah Dino gives him food and asks him to show the patrol the path. | food -1, men 1, path a
+> Make the boy pay for the sack. | His family brings a goat instead. The hired men have already moved upstream. | food 1, deed justice -1, path b
+> Let him go without asking more. | The boy leaves. The sack is returned, but the men still know the crossing. | deed mercy 1, path b
+@ sujawal/2b x
+: The far bank has sent no rider. The next rice cart is due before noon.
+> Keep the guard on the crossing. | The guard stays, but charges for another day's work. | money -10, path a
+> Move the cart at night. | The cart crosses quietly and loses a wheel in the dark mud. | wait 1, food -1, path b
+> Ask the boy to guide it. | He will, if the watchmen go with him and his mother gets the pay first. | money -5, men 1, path a
+@ sujawal/3a x
+: The crossing is watched. The boy has begun walking with the patrol.
+> Pay him as a guide. | Allah Dino writes his name in the watch book and gives him a proper share. | money -6, deed honour 2
+> Send him home with the returned sack. | His mother takes the grain and tells the headman she will decide what he does next. | food 1, deed mercy 2
+> Ask the far bank to keep its rider all week. | The rider agrees, but wants the same watch schedule on both sides. | deed peace 2, wait 1
+@ sujawal/3b x
+: The cart reached market with a broken wheel. The crossing remains open.
+> Repair the wheel and mark the safe ford. | The carpenter works while Allah Dino asks both banks to witness the marker. | money -12, deed learning 2
+> Pay the guard to stay another week. | He stays, and the rice price holds. The village's coin runs low. | money -25, deed trade 1
+> Move the market route to the upper track. | The cart takes longer, but its driver says he can see the whole path. | wait 1, morale 1
