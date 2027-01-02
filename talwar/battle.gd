@@ -758,6 +758,9 @@ func _push_apart() -> void:
 	for i in n:
 		var a := fighters[i]
 		if not a.alive() or a.perch > 0.0:
+			if deck:      # whoever falls at the rail falls on this side of it
+				a.pos.x = clampf(a.pos.x, -Deck.HALF.x, Deck.HALF.x)
+				a.pos.z = clampf(a.pos.z, -Deck.HALF.y, Deck.HALF.y)
 			continue
 		for j in range(i + 1, n):
 			var b := fighters[j]
