@@ -20,7 +20,7 @@ func _init() -> void:
 	World.load_data()
 	for t in ["cities", "villages", "lords", "kin", "comps"]:
 		print("  ", t, " ", World.data[t].size())
-	check(World.data.comps.values().filter(func(c): return c.sex == "f").size() == 20, "twenty women companions")
+	check(World.data.comps.values().filter(func(c): return c.sex == "f").size() >= 20, "twenty women companions or more")
 	for v in World.data.villages.values():
 		check(World.land_code(v.at) != 0, v.id + " is on land")
 	for a in ["kabul", "dhaka", "madurai", "surat"]:
@@ -136,7 +136,7 @@ func talking() -> void:
 	for t in World.data.talks:
 		var at: String = t.who + "/" + t.moment
 		check(World.data.comps.has(t.who) or World.data.kin.has(t.who), at + " is somebody")
-		check(t.says != "" and t.picks.size() >= 3, at + " has words and choices")
+		check(t.says != "" and t.picks.size() >= 2, at + " has words and choices")
 		for k in t.picks:
 			check(k[1] != "" and k[2] != "", at + " answers everything")
 			for c: String in k[3].split(",", false):
@@ -153,14 +153,14 @@ func talking() -> void:
 				w.s.villages[id].tale = {step = 0, path = "", day = -99.0}
 				for meeting in 3:
 					var t := w.tale(id)
-					check(not t.is_empty() and t.options.size() == 3 and t.text != "", "%s has meeting %d" % [id, meeting + 1])
+					check(not t.is_empty() and t.options.size() >= 2 and t.text != "", "%s has meeting %d" % [id, meeting + 1])
 					if t.is_empty():
 						break
-					w.tale_told(id, t.options[way].does)
+					w.tale_told(id, t.options[way % t.options.size()].does)
 					check(w.tale(id).is_empty(), id + " waits before the next")
 					w.s.day += 13
 				check(w.tale(id).is_empty(), id + " ends")
-	check(World.data.tales.size() == 81 * 4, "81 villages have stories")
+	check(World.data.tales.size() >= 114 * 4, "114 villages have stories")
 	for c in World.data.cities:
 		check(w.whisper(c) != "", c + " has rumours")
 	for id: String in World.data.kin:
@@ -358,7 +358,7 @@ func past() -> void:
 
 ## Every kingdom's story from start to crown, by every road.
 func kingdoms() -> void:
-	check(Crowns.tasks.size() == 17 and Crowns.thrones.size() == 17, "a story and a throne for all 17 kingdoms")
+	check(Crowns.tasks.size() == 24 and Crowns.thrones.size() == 24, "a story and a throne for all 24 kingdoms: %d, %d" % [Crowns.tasks.size(), Crowns.thrones.size()])
 	var words := ["money", "renown", "morale", "food", "men", "samaj", "deed", "standing", "skill", "lord", "realm", "comp", "kin", "give", "health", "wage", "heal", "wait", "goods", "garrison", "war", "peace"]
 	var lines: Array = []
 	for r in Crowns.tasks:

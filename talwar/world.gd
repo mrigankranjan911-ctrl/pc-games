@@ -458,6 +458,7 @@ func _places() -> void:
 
 func begin(hero: Dictionary, sd := 0) -> void:
 	load_data()
+	_met.clear()
 	rng.seed = sd if sd else randi()
 	s = {
 		day = START, me = hero, money = 400, animals = 1, renown = 5, morale = 60.0, xp = 0, level = 1, points = 0,
@@ -500,6 +501,16 @@ func begin(hero: Dictionary, sd := 0) -> void:
 		s.renown += 25
 		s.money -= 200
 	Estate.catch_up(self)
+	Abroad.catch_up(self)
+	for i in 14:      # the roads and the sea are busy already
+		Abroad.stranger(self, Abroad.PLACES.keys()[i % 7], i % 3 > 0)
+	for p in s.parties:
+		p.wait = 0.0
+		p.path = p.path.slice(rng.randi() % maxi(1, p.path.size()))
+		if not p.path.is_empty(): p.pos = p.path[0]
+	for i in 6:
+		Abroad.coaster(self)
+		Abroad.pirates(self)
 	for i in 16:
 		spawn_bandits()
 	for i in 20:
@@ -826,7 +837,7 @@ func party_power(p: Dictionary) -> float:
 
 func load_max() -> int:
 	var n: float = 3 + s.animals * 2 + men() / 12.0
-	return int(n * (1.5 if good("banjaras") else (0.75 if bitter("banjaras") else 1.0)))
+	return int(n * (1.5 if good("banjaras") else (0.75 if bitter("banjaras") else 1.0))) + Abroad.hold(self)
 
 
 func load_now() -> int:
@@ -849,6 +860,8 @@ func eats() -> float:
 
 ## Pixels a day on easy ground. What the land does to it is pace_at().
 func speed() -> float:
+	if Abroad.afloat(self):
+		return Abroad.my_pace(self)
 	var v: float = PACE * (1.0 + best("scout") * 0.025) * (1.0 - minf(men(), 120) * 0.0016)
 	if load_now() > load_max():
 		v *= 0.55
@@ -874,6 +887,8 @@ func step(days: float) -> int:
 
 ## How fast this company goes here, as a part of its speed.
 func ease_at(p: Vector2) -> float:
+	if Abroad.afloat(self):
+		return 1.0
 	var v := Terrain.going(p, s.day)
 	match LANDS[Terrain.kind(p)]:
 		"forest": v *= 1.25 if good("forest") else (0.85 if bitter("forest") else 1.0)
@@ -895,6 +910,8 @@ func _move_me(days: float) -> void:
 			if s.path.is_empty() and s.get("goal", "") != "":
 				s.at = s.goal
 				s.goal = ""
+				if Abroad.afloat(self):
+					Abroad.land(self, s.at)
 				news.append({kind = "arrive", at = s.at})
 		else:
 			s.pos = s.pos.move_toward(to, go_)
@@ -903,16 +920,27 @@ func _move_me(days: float) -> void:
 ## Days on the road, for you, by the quickest way.
 func days_to(to: Vector2, from := Vector2.INF) -> float:
 	var a: Vector2 = from if from.is_finite() else s.pos
+	if Abroad.afloat(self) and not from.is_finite():
+		var on := Terrain.route(a, to, true)
+		return Terrain.days(a, on, speed(), true) * Terrain.TOP / 100.0 if not on.is_empty() else INF
 	var way := Terrain.route(a, to)
 	return Terrain.days(a, way, speed() * (0.65 if s.get("forage", false) else 1.0)) if not way.is_empty() else INF
 
 
 func go(to: Vector2, place := "") -> void:
+	if Abroad.afloat(self):
+		var why := Abroad.steer(self, to, place)
+		if why != "":
+			tell(why)
+		return
+	if place == "" and Terrain.salt(to):
+		tell("That's the sea. Ask at the harbour in %s for a ship." % data.cities[Abroad.near_port(self)].name)
+		return
 	if place == "" and land_code(to) == 0:
 		return
 	var way := Terrain.route(s.pos, to)
 	if way.is_empty():
-		tell("There's no way there from here over land.")
+		tell("There's no way there from here over land. Ships leave from the harbours, and the nearest is %s." % data.cities[Abroad.near_port(self)].name)
 		return
 	s.path = way
 	s.goal = place
@@ -927,9 +955,15 @@ func new_party(kind: String, at: Vector2, n: int, q: float) -> Dictionary:
 	return p
 
 
+var _met := {}      ## parties looked up before, by number. They only ever leave the map dead
+
 func party(id: int) -> Dictionary:
+	var was: Dictionary = _met.get(id, {})
+	if not was.is_empty() and was.men > 0:
+		return was
 	for p in s.parties:
 		if p.id == id:
+			_met[id] = p
 			return p
 	return {}
 
@@ -957,7 +991,7 @@ func spawn_caravan() -> void:
 	for i in 6:
 		var to: String = ids[rng.randi() % ids.size()]
 		var gap: float = data.cities[from].at.distance_to(data.cities[to].at)
-		if to == from or gap > 700.0 or at_war(s.cities[from].realm, s.cities[to].realm):
+		if to == from or gap > 700.0 or apart(data.cities[from].at, data.cities[to].at) or at_war(s.cities[from].realm, s.cities[to].realm):
 			continue
 		for g in data.goods:
 			var gain: float = (s.cities[to].mult[g] - s.cities[from].mult[g]) * sqrt(float(data.goods[g].price)) / (gap + 150.0)
@@ -1011,10 +1045,11 @@ func _move_parties(days: float) -> int:
 	for p in s.parties.duplicate():
 		if p.men <= 0:
 			continue
-		var pace: float = PACE * p.v * days * maxf(Terrain.going(p.pos, s.day), 0.12)
-		if p.kind == "bandits" and Terrain.kind(p.pos) in [3, 4, 5, 7]:      # it's their own rough country
+		var sea: bool = p.get("sea", false)
+		var pace: float = PACE * p.v * days * (Abroad.PACE * Abroad.wind(s.day) if sea else maxf(Terrain.going(p.pos, s.day), 0.12))
+		if p.kind == "bandits" and not sea and Terrain.kind(p.pos) in [3, 4, 5, 7]:      # it's their own rough country
 			pace *= 1.25
-		var me_near: float = p.pos.distance_to(s.pos)
+		var me_near: float = p.pos.distance_to(s.pos) if sea == Abroad.afloat(self) else INF
 		# Chasing or running from the player.
 		var chase := false
 		if s.at == "" and p.wait <= 0.0 and me_near < 62.0 and (p.kind == "bandits" or p.kind == "lord" and hostile(p.realm)):
@@ -1022,13 +1057,13 @@ func _move_parties(days: float) -> int:
 			var his := party_power(p)
 			if his > mine * 0.9:
 				var to: Vector2 = p.pos.move_toward(s.pos, pace * (0.92 if p.kind == "bandits" else 0.9))
-				if land_code(to) != 0:
+				if Terrain.salt(to) if sea else land_code(to) != 0:
 					chase = true
 					p.pos = to
 			elif his < mine * 0.5 and me_near < 30.0:
 				chase = true
 				var off: Vector2 = p.pos + (p.pos - s.pos).normalized() * pace * 0.85
-				if land_code(off) != 0:
+				if Terrain.salt(off) if sea else land_code(off) != 0:
 					p.pos = off
 		if not chase and not (p.kind == "caravan" and p.wait > 0.0):
 			var left := pace
@@ -1055,7 +1090,7 @@ func _move_parties(days: float) -> int:
 			s.path = []
 		else:
 			if s.path.is_empty() or s.path[-1].distance_to(h.pos) > 5.0:
-				s.path = Terrain.route(s.pos, h.pos)
+				s.path = Terrain.route(s.pos, h.pos, Abroad.afloat(self)) if Abroad.afloat(self) == h.get("sea", false) else []
 				if s.path.is_empty() and h.pos.distance_to(s.pos) >= 7.0:
 					tell("There's no way to reach them.")
 					s.hunt = -1
@@ -1065,7 +1100,9 @@ func _move_parties(days: float) -> int:
 
 
 func _arrived(p: Dictionary) -> void:
-	if p.kind == "caravan":
+	if Abroad.arrived(self, p):
+		pass
+	elif p.kind == "caravan":
 		Estate.arrived(self, p)
 	elif p.kind == "lord" and p.goal == "home":
 		s.lords[p.lord].men = p.men
@@ -1080,13 +1117,15 @@ func _new_day() -> void:
 	Mood.day(self)
 	_heal()
 	Estate.day(self)
+	Abroad.day(self)
 	Purse.rains(self)
 	if int(s.day) % 7 == 0:
 		_pay_day()
 		Estate.week(self)
 		Purse.week(self)
-		Factions.week(self)
 		Suitors.week(self)
+	elif int(s.day) % 7 == 3:
+		Factions.week(self)
 	_markets()
 	_lords()
 	_clashes()
@@ -1107,6 +1146,8 @@ func _new_day() -> void:
 	var gangs := 0
 	var carts := 0
 	for p in s.parties:
+		if p.get("sea", false) or p.has("far"):
+			continue
 		gangs += int(p.kind == "bandits")
 		carts += int(p.kind == "caravan")
 	if gangs < 14 + s.wild * 7 and rng.randf() < 0.5:
@@ -1139,13 +1180,25 @@ func _new_day() -> void:
 		s.next_event = s.day + rng.randf_range(7, 13) - s.wild * 2
 		var here := land_at(s.pos)
 		var near := near_city()
-		var pool: Array = data.events.filter(func(e): return (e.lands[0] == "any" or here in e.lands or "city" in e.lands and data.cities[near].at.distance_to(s.pos) < 45.0 or e.lands[0].begins_with("in:") and data.cities[near].realm in e.lands[0].substr(3).split("+") or e.lands[0].begins_with("tag:") and has_past(e.lands[0].substr(4)) or e.lands[0].begins_with("own:") and Estate.owns(self, e.lands[0].substr(4))) and not (e.id == "hearts" and has_past("hearts")) and s.day - s.seen.get(e.id, -999.0) > 90)
+		var ground: Array = []      # what's underfoot, for Nyx's events
+		if Abroad.afloat(self):
+			ground = ["land:sea"]
+			here = "sea"
+		else:
+			if Terrain.flag(s.pos, Terrain.PASS): ground.append("land:pass")
+			if Terrain.flag(s.pos, Terrain.RIVER): ground.append("land:river")
+			if Terrain.kind(s.pos) in [1, 2, 3, 4, 5, 6, 7] and LANDS[Terrain.kind(s.pos)] in ["forest", "desert"]:
+				ground.append("land:jungle" if LANDS[Terrain.kind(s.pos)] == "forest" else "land:desert")
+		var pool: Array = data.events.filter(func(e): return (e.lands[0] in ground or here != "sea" and (e.lands[0] == "any" or here in e.lands or "city" in e.lands and data.cities[near].at.distance_to(s.pos) < 45.0 or e.lands[0].begins_with("in:") and data.cities[near].realm in e.lands[0].substr(3).split("+") or e.lands[0].begins_with("tag:") and has_past(e.lands[0].substr(4)) or e.lands[0].begins_with("own:") and Estate.owns(self, e.lands[0].substr(4)))) and not (e.id == "hearts" and has_past("hearts")) and s.day - s.seen.get(e.id, -999.0) > 90)
 		if not pool.is_empty():
 			var e: Dictionary = pool[rng.randi() % pool.size()]
 			var mine := pool.filter(func(x): return x.lands[0].begins_with("tag:"))
 			var local := pool.filter(func(x): return x.lands[0].begins_with("in:"))
 			if not mine.is_empty() and rng.randf() < 0.2:
 				e = mine[rng.randi() % mine.size()]
+			elif not ground.is_empty() and rng.randf() < 0.45 and pool.any(func(x): return x.lands[0] in ground):
+				var there := pool.filter(func(x): return x.lands[0] in ground)
+				e = there[rng.randi() % there.size()]
 			elif not local.is_empty() and rng.randf() < 0.5:
 				e = local[rng.randi() % local.size()]
 			s.seen[e.id] = s.day
@@ -1163,7 +1216,7 @@ func forage_rate() -> float:
 
 
 func _forage() -> void:
-	if not s.get("forage", false) or s.at != "":
+	if not s.get("forage", false) or s.at != "" or Abroad.afloat(self):
 		return
 	s.larder = minf(s.get("larder", 0.0) + eats() * forage_rate(), eats() * 9.0)
 	if LANDS[Terrain.kind(s.pos)] in ["plains", "delta", "coast"]:      # it's somebody's field
@@ -1216,13 +1269,15 @@ func _heal() -> void:
 	var rate: float = 0.10 + best("heal") * 0.022
 	rate *= 1.0 + minf(0.5, s.get("mend", 0.0) * 0.02)      # healers' houses and hospitals
 	rate *= 2.0 if good("outside") else (0.7 if bitter("outside") else 1.0)
+	var drill: float = (0.12 + best("train") * 0.10) * (1.25 if good("turks") else (0.75 if bitter("turks") else 1.0))
+	var nurse: float = 1.0 + best("heal") * 0.1
 	for t in s.troops:
 		if t.hurt > 0:
 			var n: float = t.hurt * rate
 			t.hurt -= int(n) + int(rng.randf() < fmod(n, 1.0))
-		t.xp += t.n * (0.12 + best("train") * 0.10) * (1.25 if good("turks") else (0.75 if bitter("turks") else 1.0))
+		t.xp += t.n * drill
 	for id in s.comps:
-		s.comps[id].hurt = maxf(0.0, s.comps[id].hurt - 1.0 - best("heal") * 0.1)
+		s.comps[id].hurt = maxf(0.0, s.comps[id].hurt - nurse)
 
 
 func _pay_day() -> void:
@@ -1318,7 +1373,7 @@ func rumour(city: String) -> String:
 	for g in data.goods:
 		for c in s.cities:
 			var gap: float = data.cities[city].at.distance_to(data.cities[c].at)
-			if c == city or gap > 420.0:
+			if c == city or gap > 420.0 or apart(data.cities[city].at, data.cities[c].at):
 				continue
 			var gain: float = float(data.goods[g].price) * (s.cities[c].mult[g] - s.cities[city].mult[g]) / sqrt(gap)
 			if gain > top:
@@ -1364,11 +1419,15 @@ func _choose_road(id: String, p: Dictionary) -> void:
 	var home := seat(id)
 	if home == "":
 		return
+	if apart(p.pos, data.cities[home].at):      # he's taken a boat, and his men have taken several
+		p.pos = data.cities[home].at
 	if p.men < full * 0.45 or rng.randf() < 0.05:
 		p.goal = "home"
 		p.path = route(p.pos, data.cities[home].at)
 		return
 	var target: String = s.realms[st.realm].target if s.realms.has(st.realm) else ""
+	if target != "" and apart(p.pos, data.cities[target].at):
+		target = ""
 	if target != "" and data.lords[id].rank != "zamindar" or target != "" and rng.randf() < 0.3:
 		if p.pos.distance_to(data.cities[target].at) < 14.0:
 			return                       # already in the siege lines
@@ -1376,7 +1435,7 @@ func _choose_road(id: String, p: Dictionary) -> void:
 		p.path = route(p.pos, data.cities[target].at + Vector2(rng.randf_range(-10, 10), rng.randf_range(6, 11)))
 		return
 	# Otherwise patrol his own country.
-	var near: Array = data.villages.keys().filter(func(v): return s.cities[data.villages[v].city].realm == st.realm)
+	var near: Array = data.villages.keys().filter(func(v): return s.cities[data.villages[v].city].realm == st.realm and not apart(p.pos, data.villages[v].at))
 	if near.is_empty():
 		return
 	var v: String = near[rng.randi() % near.size()]
@@ -1387,11 +1446,16 @@ func _choose_road(id: String, p: Dictionary) -> void:
 func _clashes() -> void:
 	# Lords against lords and bandits.
 	var ps: Array = s.parties.filter(func(p): return p.kind != "caravan" and p.men > 0)
+	ps.sort_custom(func(x, y): return x.pos.x < y.pos.x)
 	for i in ps.size():
 		for j in range(i + 1, ps.size()):
 			var a: Dictionary = ps[i]
 			var b: Dictionary = ps[j]
+			if b.pos.x - a.pos.x > 18.5:      # everybody after this is further off still
+				break
 			if a.men <= 0 or b.men <= 0 or a.pos.distance_squared_to(b.pos) > 330.0:
+				continue
+			if a.get("sea", false) != b.get("sea", false):
 				continue
 			var fight: bool = (a.kind == "lord" and b.kind == "lord" and at_war(a.realm, b.realm)) or (a.kind != b.kind and rng.randf() < 0.5)
 			if fight:
@@ -1401,9 +1465,9 @@ func _clashes() -> void:
 		if b.kind != "bandits" or b.men <= 0:
 			continue
 		for c in s.parties:
-			if c.kind == "caravan" and c.men > 0 and c.pos.distance_squared_to(b.pos) < 500.0 and rng.randf() < 0.25:
+			if c.kind == "caravan" and c.men > 0 and c.get("sea", false) == b.get("sea", false) and c.pos.distance_squared_to(b.pos) < 500.0 and rng.randf() < 0.25:
 				if party_power(b) > party_power(c) * rng.randf_range(0.8, 1.4):
-					if c.good != "":
+					if c.good != "" and s.cities.has(c.goal):
 						s.cities[c.goal].mult[c.good] = minf(s.cities[c.goal].mult[c.good] * 1.12, 3.2)
 					c.men = 0
 					Estate.robbed(self, c)
@@ -1412,7 +1476,7 @@ func _clashes() -> void:
 				break
 		if b.path.is_empty() and rng.randf() < 0.4 and b.men > 0:
 			var to: Vector2 = b.home + Vector2.from_angle(rng.randf() * TAU) * 40.0
-			if land_code(to) != 0:
+			if Terrain.salt(to) if b.get("sea", false) else land_code(to) != 0:
 				b.path = [to]
 
 
@@ -1466,7 +1530,7 @@ func _realms() -> void:
 		var st: Dictionary = s.cities[c]
 		var outside := {}
 		for p in s.parties:
-			if p.kind == "lord" and p.men > 0 and at_war(p.realm, st.realm) and p.pos.distance_to(data.cities[c].at) < 16.0:
+			if p.kind == "lord" and p.men > 0 and p.pos.distance_squared_to(data.cities[c].at) < 256.0 and at_war(p.realm, st.realm):
 				outside[p.realm] = outside.get(p.realm, 0.0) + party_power(p)
 		if outside.is_empty():
 			st.siege = maxf(0.0, st.siege - 1.0)
@@ -2227,7 +2291,13 @@ func robbed() -> void:
 func beaten_party(p: Dictionary) -> int:
 	Crowns.beaten(self, p)
 	var loot := int(p.men * p.q * rng.randf_range(3.0, 6.0))
-	if p.kind == "caravan":
+	if p.has("far"):
+		loot = Abroad.plunder(self, p)
+		stand("banjaras", -8)
+		stand("khatris", -8)
+		like_realm(p.realm, -25)
+		deed("cruelty", 2)
+	elif p.kind == "caravan":
 		loot = 40
 		var n := mini(rng.randi_range(3, 6), maxi(0, load_max() - load_now()))
 		if n > 0:
@@ -2368,6 +2438,7 @@ func _catch_up() -> void:
 	var new: Array = data.cities.keys().filter(func(c): return not s.cities.has(c))
 	_places()
 	Estate.catch_up(self)
+	Abroad.catch_up(self)
 	if not new.is_empty():      # a save from before 2.0
 		tell("News from the edges of the map: %s. They were always there. You'd only to look." % list(new.map(func(c): return data.cities[c].name)), true)
 	if not s.has("line"):      # a save from before 1.9: the men become what they'd have been
@@ -2408,6 +2479,7 @@ func restore(path: String) -> bool:
 	if not d is Dictionary or d.get("version") != 2:
 		return false
 	s = d.s
+	_met.clear()
 	_catch_up()
 	rng.randomize()
 	return true

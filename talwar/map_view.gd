@@ -132,7 +132,7 @@ func sight() -> float:
 
 ## Whoever your ruler sent you after is always on the map: people tell you where they are.
 func seen(p: Dictionary) -> bool:
-	return p.men > 0 and (p.pos.distance_to(w.s.pos) < sight() or wanted(p))
+	return p.men > 0 and (p.pos.distance_to(w.s.pos) < sight() * (1.5 if p.get("sea", false) else 1.0) or wanted(p))
 
 
 func wanted(p: Dictionary) -> bool:
@@ -227,6 +227,50 @@ func _rider(p: Vector2, k: float, c: Color, coat: Color, moving: bool) -> void:
 	over.draw_colored_polygon(PackedVector2Array([o + Vector2(-2.5, -15) * k, o + Vector2(-11, -12.4) * k, o + Vector2(-2.5, -9.8) * k]), c)
 
 
+## A small ship, with one sail if she's a trader's and two if she's big.
+func _ship(p: Vector2, k: float, c: Color, sail: Color, moving: bool) -> void:
+	var dark := Color(0.10, 0.05, 0.04)
+	var roll := sin(clock * 2.2 + p.x * 0.03) * (0.10 if moving else 0.05)
+	over.draw_circle(p + Vector2(0, 5 * k), 8.0 * k, Color(0.9, 1, 1, 0.14))
+	over.draw_set_transform(p + Vector2(0, 4 * k), roll, Vector2.ONE)
+	for q in [[dark, 1.5], [Color(0.45, 0.27, 0.15), 0.0]]:
+		var g: float = q[1]
+		over.draw_colored_polygon(PackedVector2Array([Vector2(-10 * k - g, -3 * k - g), Vector2(11.5 * k + g * 1.6, -4.5 * k - g), Vector2(6 * k + g, 3 * k + g), Vector2(-6.5 * k - g, 3 * k + g)]), q[0])
+	over.draw_line(Vector2(0.5 * k, -3 * k), Vector2(0.5 * k, -19 * k), dark, 1.5)
+	over.draw_colored_polygon(PackedVector2Array([Vector2(-8.5 * k, -5 * k), Vector2(6.5 * k, -21.5 * k), Vector2(8.5 * k, -5.5 * k)]), dark)
+	over.draw_colored_polygon(PackedVector2Array([Vector2(-6 * k, -6.2 * k), Vector2(5.6 * k, -18.6 * k), Vector2(7.1 * k, -6.6 * k)]), sail)
+	over.draw_colored_polygon(PackedVector2Array([Vector2(0.5 * k, -19 * k), Vector2(-6.5 * k, -20.8 * k), Vector2(0.5 * k, -23 * k)]), c)
+	over.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+## Where the roads and the sea lanes leave the map.
+func _gates(view: Rect2) -> void:
+	for id in Abroad.PLACES:
+		var f: Dictionary = Abroad.PLACES[id]
+		var at := scr((f.gate as Vector2).clamp(Vector2(70, 46), SIZE - Vector2(70, 84)))
+		if not view.has_point(at):
+			continue
+		var t: String = "To %s" % f.name
+		if f.sea:
+			over.draw_arc(at, 9, 0, TAU, 20, Color(0.95, 0.92, 0.8, 0.8), 1.6, true)
+			for i in 4:
+				var d := Vector2.from_angle(TAU * i / 4.0)
+				over.draw_colored_polygon(PackedVector2Array([at + d * 15.0, at + d.orthogonal() * 3.2, at - d.orthogonal() * 3.2]), Color(0.95, 0.92, 0.8, 0.9))
+		else:
+			over.draw_line(at + Vector2(0, 10), at + Vector2(0, -14), Color(0.16, 0.09, 0.05), 4.0, true)
+			over.draw_colored_polygon(PackedVector2Array([at + Vector2(-15, -14), at + Vector2(10, -14), at + Vector2(17, -9), at + Vector2(10, -4), at + Vector2(-15, -4)]), Color(0.16, 0.09, 0.05))
+			over.draw_colored_polygon(PackedVector2Array([at + Vector2(-13.5, -12.5), at + Vector2(9.5, -12.5), at + Vector2(15, -9), at + Vector2(9.5, -5.5), at + Vector2(-13.5, -5.5)]), Color(0.80, 0.62, 0.38))
+		_text(at + Vector2(0, 30), t, 15, Kit.CREAM, Kit.semi)
+	if zoom > 1.1:
+		for c: String in Abroad.PORTS:      # an anchor by every harbour
+			var at := scr(World.data.cities[c].at) + Vector2(21, -4)
+			if view.has_point(at):
+				for q in [[Color(0.10, 0.05, 0.04, 0.9), 4.0], [Color(0.95, 0.92, 0.8), 1.8]]:
+					over.draw_line(at + Vector2(0, -6), at + Vector2(0, 7), q[0], q[1], true)
+					over.draw_line(at + Vector2(-4, -3), at + Vector2(4, -3), q[0], q[1], true)
+					over.draw_arc(at + Vector2(0, 1), 6.5, 0.35, PI - 0.35, 12, q[0], q[1], true)
+
+
 func _paint() -> void:
 	if w == null:
 		return
@@ -236,6 +280,7 @@ func _paint() -> void:
 		var r := 74.0 * zoom
 		over.draw_texture_rect(shade, Rect2(scr(World.data.cities[id].at) - Vector2(r, r), Vector2(r, r) * 2), false, Color(c, 0.62))
 	_written(view)
+	_gates(view)
 	# The road ahead
 	if not w.s.path.is_empty():
 		var from := scr(w.s.pos)
@@ -282,19 +327,23 @@ func _paint() -> void:
 		if pin.note != "":
 			_text(at + Vector2(0, 46), pin.note, 13, Kit.CREAM, Kit.body)
 	for p in w.s.parties:
-		if not seen(p) and not p.has("van"):      # your own men write to you
+		var own: bool = p.has("van") or p.has("venture")
+		if not seen(p) and not own:      # your own men write to you
 			continue
 		var at := scr(p.pos)
 		var c: Color = Color(0.25, 0.22, 0.2) if p.kind == "bandits" else w.realm_colour(p.realm)
-		_rider(at, 1.0, c.lightened(0.1), {bandits = Color(0.35, 0.18, 0.14), caravan = Color("ffcf3f") if p.has("van") else Color(0.86, 0.78, 0.6)}.get(p.kind, c.darkened(0.2)), not p.path.is_empty())
-		if p.has("van"):
+		if p.get("sea", false):
+			_ship(at, 1.0, c.lightened(0.1), Color("ffcf3f") if own else (Color(0.30, 0.24, 0.22) if p.kind == "bandits" else Color(0.95, 0.90, 0.78)), not p.path.is_empty())
+		else: _rider(at, 1.25 if p.has("far") else 1.0, c.lightened(0.1), {bandits = Color(0.35, 0.18, 0.14), caravan = Color("ffcf3f") if own else Color(0.86, 0.78, 0.6)}.get(p.kind, c.darkened(0.2)), not p.path.is_empty())
+		if own:
 			over.draw_arc(at + Vector2(0, 5), 9, 0, TAU, 20, Color(Kit.GOLD, 0.9), 1.6, true)
 		var foe: bool = p.kind == "bandits" or w.hostile(p.realm)
 		if zoom > 1.2 or hover.get("band", -1) == p.id or wanted(p):
 			_text(at + Vector2(0, 24 if wanted(p) else -20), ("%s, %d" % [p.name, p.men]) if hover.get("band", -1) == p.id or wanted(p) else str(p.men), 12, Kit.ROSE if foe else Kit.CREAM, Kit.body)
 	if w.s.at == "":
 		over.draw_arc(here + Vector2(0, 5), 11, 0, TAU, 24, Color(Kit.GOLD, 0.9), 2.0, true)
-	_rider(here, 1.35, Color("d8222c"), Color("f1e3c4"), not w.s.path.is_empty())
+	if Abroad.afloat(w): _ship(here, 1.45, Color("d8222c"), Color("f4e6c0"), not w.s.path.is_empty())
+	else: _rider(here, 1.35, Color("d8222c"), Color("f1e3c4"), not w.s.path.is_empty())
 	for id in w.s.cities:
 		var p := scr(World.data.cities[id].at)
 		if view.has_point(p):

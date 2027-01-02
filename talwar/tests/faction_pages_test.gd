@@ -69,6 +69,8 @@ func _init() -> void:
 		w.s.goods.grain = 5
 	w.s.at = "bijapur"
 	w.s.hp = 90.0
+	if w.s.realms.bijapur.alive and w.s.cities.bijapur.realm == "bijapur":
+		for id in Factions.lords(w, "bijapur"): w.s.lords[id].held = ""      # whoever was taken has been let go
 	c.close()
 	c._kingdoms()
 	await shot("1_realms")

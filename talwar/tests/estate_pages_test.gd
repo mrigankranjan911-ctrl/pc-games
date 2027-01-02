@@ -130,7 +130,7 @@ func _init() -> void:
 		press("Back")
 		await shot("12_met")
 		press("Ride on")
-	var other: Array = w.s.parties.filter(func(p): return p.kind == "caravan" and not p.has("van") and p.men > 0 and p.good != "")
+	var other: Array = w.s.parties.filter(func(p): return p.kind == "caravan" and not p.has("van") and not p.has("far") and not p.get("sea", false) and p.men > 0 and p.good != "")
 	c.meet(other[0].id)
 	w.s.money = 9000
 	w.s.goods = {grain = 1}

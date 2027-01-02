@@ -62,9 +62,9 @@ A king passes laws, picks governors and hears petitions. Rule badly and lords pl
 
 Things come in qualities, from rusty and torn to royal: the colour of the name tells you, and so do the numbers. You keep two sets of clothes under You, What you carry. The warrior's garb stops blows, and awe makes your men fight better. The courtier's garb gives charm, which adds to Charisma when you talk to people.
 
-Twenty things in the land have names of their own. Buy a storyteller a drink in any sarai, and he'll tell you where one is.
+Some thirty things in the land have names of their own. Buy a storyteller a drink in any sarai, and he'll tell you where one is.
 
-Every soldier starts at the bottom of his own people's tree, and you choose the branch. Warband, then Troop trees, shows all nine peoples: what each is famous for, and what they can't do at all. Press any name to see the man. Pikes stop horses, horses ride down guns and bows, guns go through mail, and plain foot with shields beats pikes. Order of battle says who stands where, who comes up later, and who stays behind. Barracks in your own city keeps men on half pay until you want them.
+Every soldier starts at the bottom of his own people's tree, and you choose the branch. Warband, then Troop trees, shows all ten peoples: what each is famous for, and what they can't do at all. Press any name to see the man. Pikes stop horses, horses ride down guns and bows, guns go through mail, and plain foot with shields beats pikes. Order of battle says who stands where, who comes up later, and who stays behind. Barracks in your own city keeps men on half pay until you want them.
 
 Guns eat powder: a barrel for every eight gunmen in each battle. Any city sells it, and Patna's is cheapest. Cannon are cast in the big cities. In the monsoon, from the middle of June to the end of September, matches go out.
 
@@ -73,6 +73,10 @@ Camp (the button at the top) puts up your tents. Everybody who rides with you is
 Hearts (the button at the top) lists everybody you might win: where they are, how they feel, what they like to hear, and what to do next. Answers they'd love carry two hearts. At 8 they'll meet you alone, for a walk, a boat or a ride. Singers in the sarais teach poems, and each person has a kind they love. At 40 you can ask a family for a marriage. At 60 you can stay the night.
 
 Estate (the button at the top) is what you own and owe. You needn't be a lord to start: Business, in any friendly city, sells you a workshop, lends you money, or loads a caravan of your own, which goes back and forth by itself and shows in gold on the map. More guards mean fewer robberies. Any village will let you farm its taxes for a year.
+
+Trade abroad pays more, takes longer, and doesn't always come home. Look for it under Business: Persia, Turkestan and Tibet by road from any friendly city, and the Gulf, the Red Sea, Malacca and Java from any port. Your goods show in gold until they go over the edge of the map, and come back the same way. Great caravans and foreign ships do the same, and they're rich. Robbing one makes you rich too, and nobody's friend.
+
+Ten cities have a harbour, marked with an anchor. Take passage, or buy a ship, and then sail her yourself or send her trading. Aboard, click a port or open water. Ceylon can only be reached by sea. You're told of a storm the day before, so make for a harbour. From June to September the wind's against you and the storms are worse. Against pirates, give them the guns first if you've powder, and then it's swords on two decks.
 
 Every village and city has a wealth. Yours grow with what you build there, light rents, trade and peace, and shrink with heavy rents, trouble and war. Rich places pay more, send more men and stock better things.
 
@@ -415,7 +419,7 @@ func _practice() -> void:
 	var v := _box("Practice fight", 800)
 	_pick(v, "How many", SIZES.map(func(s): return s[0]), practice.size, func(i): practice.size = i)
 	_pick(v, "Against", LEVELS.map(func(s): return s[0]), practice.level, func(i): practice.level = i)
-	_pick(v, "Where", LANDS.map(func(s): return World.cap(s)), practice.land, func(i): practice.land = i)
+	_pick(v, "Where", LANDS.map(func(s): return World.cap(s)) + ["Two ships"], practice.land, func(i): practice.land = i)
 	_pick(v, "You carry", PRACTICE_KIT.map(func(s): return s[0]), practice.get("kit", 0), func(i): practice.kit = i)
 	var peoples := ArmyPages.PEOPLE.map(func(p): return ArmyPages.PEOPLE_NAMES[p])
 	_pick(v, "Your men", peoples, practice.mine, func(i): practice.mine = i)
@@ -442,8 +446,10 @@ func start_practice() -> void:
 			if i:
 				a.append(Army.man(Army.pick(ArmyPages.PEOPLE[practice.mine], dice.randi_range(1, 3), dice)))
 	var guns: int = [0, 1, 3][practice.guns] if n > 1 else 0
+	var deck: bool = practice.land >= LANDS.size()
+	if deck: guns = 0      # they'd go through the deck
 	_clear()
-	fight({mine = a, theirs = b, rain = practice.rain == 1, cannon = [guns, guns], land = LANDS[practice.land], place = "", seed = randi() % 9999, title = "Beat him" if n == 1 else "Charge!",
+	fight({mine = a, theirs = b, rain = practice.rain == 1, cannon = [guns, guns], land = "coast" if deck else LANDS[practice.land], place = "deck" if deck else "", seed = randi() % 9999, title = "Beat him" if n == 1 else "Charge!",
 		hero = {hp = 100.0, sword = 3, turban = "c8262c", name = "You", gear = PRACTICE_KIT[practice.get("kit", 0)][1]}, harm = LEVELS[practice.level][2], warning = LEVELS[practice.level][3], at_once = LEVELS[practice.level][4], breather = LEVELS[practice.level][5], colours = [Color("c8262c"), Color("2f6f5a")]}, _practice_over)
 
 

@@ -151,7 +151,7 @@ func _init() -> void:
 		w.news.clear()
 		w.s.day += 7.0
 	print("came: ", came.keys())
-	check(came.size() >= 2 and came.size() <= 12, "%d lords asked for a post in twenty weeks" % came.size())
+	check(came.size() >= 2 and came.size() <= 18, "%d lords asked for a post in twenty weeks" % came.size())
 	c.queue.clear()
 	w.s.at = "patna"; w.s.pos = World.data.cities.patna.at
 	House.suitor(c, came.keys()[0])

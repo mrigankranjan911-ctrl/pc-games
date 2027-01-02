@@ -485,7 +485,7 @@
 @ ladakh 3 | beat bandits 1 | The frozen mule track
 : "A band has taken two pack animals near the frozen stream. Bring them back before the trail closes."
 ~ The animals are found tied below a ledge, with the thieves gone.
-> Bring the animals down carefully | Both reach the village. The patrol loses half a day. | wait 1, deed mercy 1
+> Bring the animals down carefully | Both reach the village. The patrol loses half a day. | wait 1, deed honour 1
 > Leave them and follow the tracks | The trail closes before you find the band. | wait 2, deed learning 1
 @ ladakh 4 | fight leh 1 1.1 hill | A boundary at the cairn
 : "Two herding households ask the court to settle a grazing line. Their witnesses disagree about where the old cairn stood."
@@ -512,7 +512,7 @@
 ~ He brings the old boundary stick and a list of houses that depend on the field.
 > Walk the line together | The marker is moved to the older ditch; both sides sign the change. | deed justice 2, lord virsingh 12
 > Keep the royal marker | The chief leaves the meeting and sends no grain to the next levy. | lord virsingh 8, deed honour -1
-@ arakan 1 | go ram | The ferry's new mouth
+@ arakan 1 | go ramree | The ferry's new mouth
 : "The tide has moved the channel mouth. The rice ferry is stranded, and the pilot wants someone to pay for the new markers."
 ~ The boatmen offer to place the markers if the harbor office pays for their lost day.
 > Pay the boatmen and mark the channel | The ferry runs again before dusk. | money -60, deed trade 2, lord sandathudhamma 12

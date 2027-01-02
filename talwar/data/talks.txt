@@ -7007,3 +7007,215 @@ Total output lines: 251
 : I do not want marriage. I want one voyage with a crew that can refuse.
 > [honest] Then no marriage. | Good. The ship leaves when the crew agrees. | love 2
 > [hard] You can do both. | You can. I choose the voyage. | love -4
+
+@ gulrukh married needs love 60
+: There's a room at the end of the passage with one window and a good dry wall. I've had a lock put on it. You'll notice that there are two keys.
+> [kind] Keep both. | I meant to. I only wanted to see whether you'd reach for one. | love 7
+> [tease] What's in there, state secrets? | Four hundred books, a lamp, and a chair that isn't comfortable for anybody but me. So, yes. | love 5
+> [honest] I'd like to be asked in, one day. | One day's today. Wipe your feet, and don't lick your thumb to turn a page. | love 6
+
+@ gulrukh lover needs love 60
+: My uncle has written. It's a polite letter. I held it up to the light, and he'd written the other one first and scraped it off.
+> [learned] What did the first one say? | That I'm no niece of his. The second says that he hopes I'm warm. I've decided to answer the second. | love 6
+> [kind] Are you warm? | Ask me again in January. But I like being asked. | love 5
+> [leave] You could still go back. | I could. I've checked the road. I've also checked the price of a cart, and I've put both away. | love 3
+
+@ zahir married needs love 60
+: My mother's caravan is two days late. It's always two days late. I've looked down the road eleven times, and I'd like you to know that I'm perfectly calm.
+> [kind] I'll look with you. | Then that's twelve. Bring the melon. If we're going to be foolish, we'll do it sitting down. | love 6
+> [tease] You've got the ledger upside down. | So I have. It's the same either way. She never writes anything down that she thinks would worry me. | love 5
+
+@ zahir lover needs love 60
+: There's a family in Kabul that still thinks I'm coming home to marry their daughter. I've told them three times. They keep sending apricots.
+> [honest] Tell them about me. | I did. That's when they sent the apricots that weren't ripe. | love 6
+> [tease] How are the apricots? | Excellent. That's what makes it so hard to end things cleanly. | love 4
+
+@ manikya married needs love 60
+: They've cut the wedding stone, and they've called you the lion of the four quarters. How many quarters have you actually been to?
+> [honest] Two and a half. | Then that's what it'll say. Nobody's ever read "two and a half" on a temple. They'll stop, and they'll read the rest. | love 7
+> [tease] I was hoping you wouldn't ask. | I've corrected my father in front of a hundred priests. You had no chance at all. | love 5
+
+@ manikya lover needs love 60
+: The valley's talking. An old priest told me that it'd be better for everybody if there were a stone with our names on it. I said that I'd think about the spelling.
+> [kind] Take as long as you like. | I will. A bad line in copper lasts six hundred years. People forget that when they're in a hurry. | love 6
+> [honest] I'd put my name on it tomorrow. | I know. That's why I'm the one who holds the chisel. | love 5
+
+@ indrakumari married needs love 60
+: The girls have moved the looms in. All nine of them. They tell me that you said that it'd be all right, and that you were asleep at the time.
+> [tease] I was very asleep. | They thought so. They asked you twice, to be fair to you. | love 6
+> [kind] It's a big house. They're welcome. | It's a loud house now. You'll hear it from the gate, and you'll know that somebody's home. | love 7
+
+@ indrakumari lover needs love 60
+: At court they've stopped calling me quiet. They've got another word now. I've decided that I prefer it, because at least somebody had to say it out loud.
+> [honest] I'm sorry it's fallen on you. | It hasn't fallen. I'm standing under it, with an umbrella, and a steady red one at that. | love 6
+> [hard] I could make them stop. | You could make them whisper. I've had whispering. Leave it. | love 4
+
+@ rajlakshmi married needs love 60
+: I've been round the grain stores. Yours are in order, except for the one where a family of owls has been keeping the accounts.
+> [tease] How are the figures? | Better than your steward's. They only take what they can carry, and they don't write it down as rats. | love 6
+> [kind] You needn't ride out every morning. | I know I needn't. That's what's so nice about it. | love 7
+
+@ rajlakshmi lover needs love 60
+: My cousin has asked what he may call you. I told him that he may call you by your name, and that I'd let him know if it changed.
+> [honest] Do you want it to change? | I've refused two men who knew what they wanted to be called. I'd like to enjoy one who hasn't asked. | love 6
+> [leave] Your family could make this hard. | They've been trying since I could walk. I'm still riding, and they're still on foot. | love 5
+
+@ dolma married needs love 60
+: Put your hand in this sack, and tell me what it is.
+> [honest] It's wool. | It's goat, yak, and some of a dog. You've just lost forty rupees. Put your hand in again. We'll do this every evening until you're fit to be let into a market. | love 7
+> [tease] It's a trap. | It is! Good. That's the first thing that I'd have taught you. The second's what it's worth. | love 6
+
+@ dolma lover needs love 60
+: The pass shuts in ten days. If I'm on this side of it then, I'm here until May. I thought that you ought to know that I can count.
+> [kind] Stay. I'd like a long winter. | You say that now. By March you'll know every story that I've got, and I'll be making them up. | love 7
+> [honest] What do your people need up there? | Forty loads, and somebody who doesn't lie about the snow. Send the loads. I'll be back before the ice, or I'll be back after it. | love 6
+
+@ tseringba married needs love 60
+: Six children came this morning, and there are four slates. I've cut one in half. The mathematics of it was the lesson.
+> [kind] I'll have slates sent. | Send them. And come one day and read to them, badly. They need to see a grown man sound out a word. | love 7
+> [learned] What does your weather book say? | That it'll be fine tomorrow. It's said so every day for a month. It's a very hopeful book, and I may have been holding it wrong. | love 5
+
+@ tseringba lover needs love 60
+: An abbot told me that I'd find it hard to keep two houses, one for teaching and one for you. I said that I'd only ever had half a roof, and that I was used to it.
+> [tease] Which half do I get? | The one without the hole. I'm not a monster. | love 6
+> [honest] I don't want to cost you the school. | You haven't. He's sent his nephew to us. He just doesn't want to be seen carrying him. | love 6
+
+@ zangmo married needs love 60
+: Your herdsmen say that you've got three hundred and twelve sheep. You've got three hundred and nine. I've spoken to the three men who each thought that they were the only one.
+> [tease] What did you do to them? | I asked each of them how the other two were. It's very quiet on that hill now. | love 7
+> [kind] You don't have to count them. | I know. Other people hum. | love 5
+
+@ zangmo lover needs love 60
+: I dreamt that somebody had moved a wall in the night, and that I was on the wrong side of it, and I couldn't tell which side was wrong.
+> [kind] You're on the side with the fire. | That's not an answer. It's warm, though. I'll sleep on it. | love 6
+> [honest] Would you put the wall back, if you could? | No. But I'd want it marked where it used to be. People should be able to see what they've crossed. | love 6
+
+@ kamli married needs love 60
+: There are two smiths and a widow in the yard. They've heard that you married me. They think that it means somebody will listen to them. I said that I'd find out.
+> [kind] Bring them in. And tea. | They take it with salt. So shall you, today. | love 7
+> [honest] I can't mend everything. | They know. They've never had anybody say so to their faces, and with a chair. Come on. | love 6
+
+@ kamli lover needs love 60
+: I've taken the petition out of my shawl. It's been in there for a year. I keep putting my hand up to see if it's crackling.
+> [tease] What's in there now? | Nothing. It's just a shawl. It's the strangest thing I own. | love 5
+> [honest] You did what you came for. | I did. So if I'm still here in the morning, you'll know that it's for some other reason. | love 7
+
+@ ramdas married needs love 60
+: My sisters are coming. All four. They'll say that they're staying for a week. I've had the granary cleared out.
+> [kind] They can stay as long as they like. | Don't ever say that where they can hear. They're already outside. | love 6
+> [tease] Should I hide? | In the granary. I know a good place behind the third bin. It's been used before, and nobody found her either. | love 7
+
+@ ramdas lover needs love 60
+: Somebody at the salt market asked me if I was spoken for. I said that I was. Then he asked who'd done the speaking, and I had to think.
+> [honest] I'd say it in front of anybody. | I thought so. I told him that it was still being discussed, and that he could have the salt at six. | love 6
+> [tease] Did you get a good price? | I always get a good price. I was hoping that you'd ask about the other thing. | love 5
+
+@ savitri married needs love 60
+: I've been through your straps. All of them. You've been riding to war on eleven knots and a piece of string.
+> [kind] Will you show me how? | Sit. Wax the thread, then pull as if you don't like it. There. That one'll outlast both of us. | love 7
+> [tease] It was good string. | It was my string. Your groom bought it from me last year, at double. | love 6
+
+@ savitri lover needs love 60
+: The caravan goes on Thursday, with my share in it. I could go too. I've never had anybody to mind whether I did.
+> [honest] I'd mind. | Good. I'll go anyway, and I'll be back by the new moon. But I'll drive faster. | love 7
+> [leave] Go. It's your life. | That's the right answer, and you said it beautifully, and I'd have liked one bad minute first. | love 4
+
+@ mya married needs love 60
+: I've drawn the house. Here's the door, here's the well, and this is the place where you walk up and down when you can't sleep. I've marked it as a tide.
+> [kind] I didn't know that you heard me. | I hear everything that goes in and out. It comes up to the window, stops, and turns at about two o'clock. | love 7
+> [learned] Is it to scale? | Everything except the well. I fell in love with the well. | love 5
+
+@ mya lover needs love 60
+: The pilot that they'd meant me for has run a ship on to a bar that I marked four years ago. My brother says that it's a judgement. I say that it's a sandbank.
+> [tease] Did anybody tell him about it? | I did. He said that a girl couldn't have been there. I expect that he's had time to look at it properly now. | love 7
+> [honest] Are you glad that you're here? | I read the leaves in the cup this morning. They were going round and round and not out. That's slack water. It's my favourite. | love 6
+
+@ thazin married needs love 60
+: Father's boats are out of debt. I took the dockmaster his own first copy, and read it to him slowly. He's remembered a great many things.
+> [kind] You should be proud. | I'm hungry. I've been angry since I was nineteen, and it turns out that I've been skipping breakfast. | love 7
+> [tease] Remind me not to owe you money. | You do. Eleven rupees, since March. I'm being patient, because you're pretty. | love 6
+
+@ thazin lover needs love 60
+: I told my crew. They've known since the rains. They had a bet on it, and the cook's bought a goat.
+> [tease] Who lost? | My father. He had you down for a fortnight. | love 6
+> [honest] Does he mind? | He minds that there's no feast. He's a simple man. If you ever come to our dock, come hungry, and don't explain anything. | love 6
+
+@ sawmyo married needs love 60
+: There's a letter from my boy. He's well. He's grown. He's spelt "father" wrong, and I've read it so many times that I think he may be right.
+> [kind] We'll bring him here. | Not as a favour that somebody can call in. Just a boy, on a boat, coming home. If you can do that, I'll tie it myself. | love 7
+> [tease] How does he spell it? | With a knot in the middle. I think that it's an ink blot. I prefer the knot. | love 5
+
+@ sawmyo lover needs love 60
+: I've been a guest in three courts, and a hostage in two of them. You can tell by the door. When I go to bed here, I've noticed that it opens from the inside.
+> [honest] It always will. | I know. I've tried it. Twice. I'm not ashamed of it, either. | love 7
+> [kind] Did you sleep well? | Like a man who's tried the door. | love 5
+
+@ sugala married needs love 60
+: On the fourth of last month you said, "I'll never interrupt you again." On the ninth you said, "Yes, but." I only mention it because I remember everything.
+> [tease] Yes, but... | The seventeenth. That's three. | love 6
+> [honest] I'm sorry. Go on. I'm listening. | I'd finished. I just wanted to hear you say that one again. I'll keep it with the others. | love 7
+
+@ sugala lover needs love 60
+: The clerk who tried to burn that order has written to my uncle about us. He's got the date wrong, and the house, and your height.
+> [tease] Is he tall, this man? | Magnificent. I'd quite like to meet him. You'll do, though. | love 6
+> [hard] I'll have a word with this clerk. | Don't. I've written back, and corrected it. There's nothing so frightening to a clerk as being told, "Otherwise accurate." | love 6
+
+@ muthu married needs love 60
+: This is the first quill out of my own shed. Smell it. No, not like that. Like a person who's paid for it.
+> [kind] It's wonderful. | It's the second grade. I've sent the first to market. I love you, but I'm not running a charity. | love 7
+> [honest] It smells like you. | It's the other way round. Thirty years of it. But go on. | love 7
+
+@ muthu lover needs love 60
+: The porters have asked me whether you're a good man. They carry for everybody, so they've a wide experience. I said that you pay on the day.
+> [tease] That's all you said? | You don't know porters. They've named a mule after you. | love 7
+> [honest] Is that enough for you? | It's where I start. I've known men with poems who paid in April. | love 5
+
+@ dhamma married needs love 60
+: There's an old woman at the gate who says that she can cure a fever with a lizard. I've asked her in. I think she's wrong about the lizard, but she's right about the bark that she boils it with.
+> [learned] Write down both. | I have. I've put the lizard in the margin, where it can run away. | love 7
+> [kind] Your house, your guests. | It's going to be rather a lot of guests. Some of them are coughing. | love 6
+
+@ dhamma lover needs love 60
+: Everybody had a plan for me. My father, my aunts, a monk with very clean hands. You're the first thing that I've done without a plan. I keep taking my own pulse.
+> [tease] How is it? | Quick. There's no remedy written down for it. I'd have to ask the old women, and they'd laugh. | love 6
+> [honest] You can still study. I'd never stop you. | I know. That's why I'm here and not over the wall. | love 7
+
+@ anna married needs love 60
+: I've done your accounts. I'm afraid that they're honest. I went over them twice, because I've never seen that before, and I didn't know what it was.
+> [tease] I can change, if you like. | Don't you dare. I've written "correct" at the bottom, in two languages, and I cried a little on the second one. | love 7
+> [kind] You don't have to check any more. | No. But I'd like to, on Sundays. Other people have a garden. | love 6
+
+@ anna lover needs love 60
+: The minister has preached about us. He didn't use names. He used our street, your horse and the colour of my hat.
+> [tease] Was it a good sermon? | Forty minutes. The sums in it were wrong, too. He's got the wages of sin at the old rate. | love 6
+> [honest] I could make it right, if you'd have me. | You could. Ask me when it isn't on account of him. I won't be entered in somebody else's column. | love 6
+
+@ elsje married needs love 60
+: I've taken the money out of the book binding. It's on the table. I've carried it for three years, in case I had to leave somewhere quickly.
+> [honest] Put it back. I want you to be able to. | Do you know, I was hoping you'd say that? I'll put it back. And then I shan't use it, and that'll be the whole point of it. | love 7
+> [tease] It's not very much. | It was enough to get to Batavia, and I'd have had to sing for my supper. I don't sing. So you see how serious I was. | love 5
+
+@ elsje lover needs love 60
+: There's a ship for Batavia on the tide. I know the captain. He asked me if I wanted the cabin, and I said that I'd let him know by supper.
+> [kind] Have supper with me, then. | That was the idea. I've already told him no. I only wanted to see your face, and it was worth every bit of it. | love 7
+> [leave] If you want it, take it. | You see, nobody's ever said that to me on a quay. They say it in parlours. All right. He can sail without me. | love 6
+
+@ pieterjunior married needs love 60
+: I've signed the manifest. With my own name. No seal, no "the younger". I made rather a blot of it, because my hand was shaking.
+> [kind] It's a fine signature. | It looks like a squid. But it's my squid. | love 7
+> [tease] Did you count the hold twice? | Once. I counted it once, and I was right. I've been walking round all day wanting to tell somebody. | love 6
+
+@ pieterjunior lover needs love 60
+: Father's written. He says that he didn't raise me to be a scandal. I've been thinking about it, and I don't believe that he raised me to be anything. He just forgot to send me home.
+> [kind] You're home now. | That's what I've put, at the bottom. I've crossed it out twice, and it's still there. | love 7
+> [honest] Will you answer him? | In the morning, when I'm rested. I've learnt not to sign things when I'm tired. | love 5
+
+@ roland married needs love 60
+: The wind's good, there's a tide at six, and for the first time in my life I've nowhere that I'd rather be. It's very awkward. I've packed.
+> [tease] Unpack, then. | I've been trying to. I keep finding that I'd put in two of everything. | love 7
+> [kind] Go, and come back. | That's all that a sailor's ever wanted anybody to say. Most of them die without hearing it. I'll bring you something silly. | love 6
+
+@ roland lover needs love 60
+: My sister's found out. She wrote me one line. It says, "I have checked, and you are happier." She'll have had it audited.
+> [tease] By whom? | By the warehouse boys. They get an orange for every good piece of evidence. | love 6
+> [honest] She's right, I hope. | The glass is rising, and the sea's flat as a plate. I don't trust it at all, and I wouldn't change it for anything. | love 6

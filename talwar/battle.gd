@@ -78,7 +78,7 @@ func line_up_from(mine: Array, theirs: Array, hero: Dictionary, apart := 40.0) -
 	me.max_hp = hero.get("full", 100.0)
 	me.hp = clampf(hero.get("hp", 100.0), 15.0, me.max_hp)
 	me.might = 1.0 + hero.get("sword", 1) * 0.04
-	chest = me.pos + Vector3(3.0, 0, -5.0)
+	chest = me.pos + Vector3(3.0, 0, -5.0) if not deck else Vector3(10.5, 0, -7.6)
 	for team in 2:
 		var men: Array = (mine if team == 0 else theirs).duplicate()
 		var line := {front = [], behind = [], left = [], right = [], late = []}
@@ -123,6 +123,7 @@ static func place_of(m: Dictionary, line: Dictionary) -> String:
 
 
 var fort: Fort
+var deck := false            ## on two ships, and not a field
 var garrison := 0
 
 ## Attackers under the walls, defenders behind the gate and along the top.
@@ -241,6 +242,8 @@ func _reinforce(dt: float) -> void:
 			continue
 		for i in mini(7, reserves[team].size()):
 			var at := Vector3((i - 3) * 1.9, 0, (-1.0 if team == 0 else 1.0) * 50.0)
+			if deck:      # up from below, by the cabin
+				at = Vector3(-12.5 + (i % 3) * 1.1, 0, (-1.0 if team == 0 else 1.0) * (3.0 + (i / 3) * 1.6))
 			if fort:
 				at = Vector3((i - 3) * 1.9, 0, -fort.half.y - 50.0) if team == 0 else Vector3((i - 3) * 1.2, 0, fort.half.y - 30.0)
 			var f := _recruit(team, reserves[team].pop_front(), at)
@@ -770,6 +773,15 @@ func _push_apart() -> void:
 				a.pos -= push * share
 				b.pos += push * (2.0 - share)
 		a.pos.y = 0.0
+		if deck:
+			for m: Vector2 in Deck.MASTS:
+				var off := Vector2(a.pos.x, a.pos.z) - m
+				if off.length() < 0.75:
+					off = m + (off.normalized() if off.length() > 0.01 else Vector2.RIGHT) * 0.75
+					a.pos = Vector3(off.x, 0, off.y)
+			a.pos.x = clampf(a.pos.x, -Deck.HALF.x, Deck.HALF.x)
+			a.pos.z = clampf(a.pos.z, -Deck.HALF.y, Deck.HALF.y)
+			continue
 		if fort:
 			continue
 		var flat := Vector2(a.pos.x, a.pos.z)

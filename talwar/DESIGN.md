@@ -2,9 +2,9 @@
 
 Mount & Blade: Warband, but richer, in the India of March 1658. Asked for by Mrigank on 30 Dec 2026. Free hand on design.
 
-## Where it stands: 1.9.0
+## Where it stands: 2.0.0
 
-All 17 kingdoms, from first steps to their thrones. You can start in any of the 27 cities, and every city and village can be walked in.
+All 24 kingdoms, from first steps to their thrones. You can start in any of the 38 cities, and every city and village can be walked in.
 
 - Agreed: sword fighting approved at 0.1.0. Straight through to 0.5 without stopping for approval. One kingdom end to end, then the rest.
 - 1.0.0: Mrigank, 31 Dec 2026: "lets do all the other kingdoms, right now. We will iterate as the time goes."
@@ -108,6 +108,12 @@ All 17 kingdoms, from first steps to their thrones. You can start in any of the 
   - Orders by group: 1 everybody, 2 foot, 3 shooters, 4 horse, then F1 to F3. F4 holds fire.
   - Fixed: street talk and news of lords shared one name in the save, so in 1.8 nobody in the street would talk in a new campaign, and a campaign from 1.7 showed no news of lords and missed its new levels and home city. Such saves repair themselves.
   - Not in: camel guns, guns on elephants, war elephants. There are no models for them.
+- 2.0.0: trade abroad, ships, and the edges of the map.
+  - Places: eleven cities (Kandahar, Thatta, Leh, Kathmandu, Benares, Ujjain, Bastar, Masulipatnam, Mrauk-U, Kandy, Colombo), 33 villages with stories, seven realms, 33 lords, twelve legends with their own songs, and a tenth troop tree, the hill people. Newar, Ladakhi and Arakanese towns have their own buildings (`far_landmarks.gd`). Old saves gain all of it (`World._places`). Written by Nyx, except 27 village stories and the rewritten legends, which are Claude's.
+  - Trade abroad (`abroad.gd`, `abroad_pages.gd`): Isfahan, Yarkand and Lhasa by road, and Gombroon, Mocha, Malacca and Batavia by sea. They aren't on the map: goods leave at a signpost, are away for weeks or months, and come back. Odds of loss are shown before you pay (1 to 60 in 100, by distance, guards, season and ship). Insurance costs 12% and pays back 85%. Clear profit at the start is roughly 30 to 200% on 1,000 rupees and 15 to 90% on 6,000, for two to eight months' wait, because a big cargo spoils its own price.
+  - Strangers: great caravans of 34 to 62 guards and foreign ships, coming and going by themselves, and bringing down prices where they land.
+  - Ships: ten ports. Passage by heads and days. Three kinds to buy (3,200 to 24,000 rupees), at most three. The wind carries you 2.6 times as fast as a horse, and 0.55 of that in the monsoon. Storms are announced a day ahead. A wreck puts you on the nearest beach without your cargo.
+  - Boarding (`deck.gd`): two ships lashed together, 13 a side at a time, no horses, and a broadside first if you've powder and a ship of your own. Ships' guns aren't fired by hand.
 
 ## What the player does, by stage
 
@@ -138,8 +144,9 @@ All 17 kingdoms, from first steps to their thrones. You can start in any of the 
 | --- | --- |
 | Directional melee, shields | Yes, but blocks are by timing |
 | Mounted fighting, archery | Yes. Guns and cannon too. Crossbows and throwing: not yet |
-| Troop trees | Yes, nine, with branches, and you choose who stands where |
-| Map, parties, bandits, trade | Yes, with real distances and prices that move |
+| Troop trees | Yes, ten, with branches, and you choose who stands where |
+| Map, parties, bandits, trade | Yes, with real distances and prices that move, and trade over the edge of the map |
+| Ships (not in Warband) | Yes: passage, your own, pirates, storms, and fights on deck |
 | Companions | Yes, with stories, traits, promises and nights by the fire |
 | Tournaments | Not yet |
 | Village and lord errands | Yes |
@@ -156,7 +163,7 @@ Claude owns the code and checks everything. Nyx (ChatGPT) writes people, talk, e
 
 ## Next
 
-Steps 3 and 4 of the political engine; 2.0: trade with Persia, ships and eleven cities; what you build showing in the streets; elephants; tournaments; her 110 origins.
+Steps 3 and 4 of the political engine; what you build showing in the streets; elephants; tournaments; her 110 origins.
 
 ## Still missing in the art
 

@@ -111,6 +111,14 @@ func _ready() -> void:
 	if town:
 		battle.line_up_siege(Fort.new(town.half, town.wall_h, town.street, town.M.solids, spec.siege.prep), spec.mine, spec.theirs, spec.hero)
 		_works()
+	elif spec.get("place", "") == "deck":
+		battle.deck = true
+		battle.cap = 13
+		for m: Dictionary in spec.mine + spec.theirs + [spec.hero]:      # the horses are in the hold
+			if m.get("gear", {}).get("horse", "") != "":
+				m.gear = m.gear.duplicate()
+				m.gear.horse = ""
+		battle.line_up_from(spec.mine, spec.theirs, spec.hero, 9.0)
 	else:
 		battle.line_up_from(spec.mine, spec.theirs, spec.hero, 12.0 if spec.mine.size() + spec.theirs.size() < 4 else 40.0)
 	battle.guns.rain = spec.get("rain", false)
@@ -909,5 +917,8 @@ func _camera(dt: float) -> void:
 	at += Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)) * 0.035 * shake * shake
 	cam.position = cam.position.lerp(at, 1.0 - exp(-dt * 26.0))
 	cam.look_at(cam.position + ahead)
+	if battle.deck:      # she rolls, a little
+		cam.rotation.z += sin(battle.time * 0.8) * 0.014
+		cam.position.y += sin(battle.time * 0.63) * 0.05
 	for v in views:   # nobody's back fills the screen
 		v.visible = v.f.is_player or cam.position.distance_squared_to(v.position + Vector3(0, 1.5, 0)) > 1.5

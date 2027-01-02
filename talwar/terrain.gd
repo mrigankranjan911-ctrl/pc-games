@@ -118,6 +118,21 @@ static func _cell(p: Vector2, on: AStarGrid2D = grid) -> Vector2i:
 	return c
 
 
+## The nearest dry land, however far out you are.
+static func _cell_wide(p: Vector2) -> Vector2i:
+	var c := Vector2i(int(p.x / CELL), int(p.y / CELL))
+	for r in range(1, 120, 2):
+		var best := Vector2i(-1, -1)
+		for i in r * 8:
+			var q := c + Vector2i(Vector2.from_angle(TAU * i / (r * 8.0)) * r)
+			if grid.is_in_boundsv(q) and not grid.is_point_solid(q):
+				best = q
+				break
+		if best.x >= 0:
+			return best
+	return c
+
+
 ## What a straight line costs, in days for somebody who covers one pixel a day on the easiest road, or INF if something's in the way.
 static func cost(a: Vector2, b: Vector2, afloat := false) -> float:
 	var n := int(a.distance_to(b) / 4.0) + 1

@@ -30,7 +30,7 @@ static func home(c: Campaign, back: Callable) -> void:
 	var lines := Estate.weekly(w)
 	var sum: int = lines.reduce(func(a, l): return a + l[1], 0)
 	var mine := Reign.mine(w) if w.s.own != "" else []
-	var something: bool = not (w.s.fiefs.is_empty() and w.s.leases.is_empty() and w.s.shops.is_empty() and w.s.vans.is_empty() and mine.is_empty())
+	var something: bool = not (w.s.fiefs.is_empty() and w.s.leases.is_empty() and w.s.shops.is_empty() and w.s.vans.is_empty() and mine.is_empty() and w.s.ventures.is_empty() and w.s.ships.is_empty())
 	var box := c._page("Your estate", null, "" if something else "You own what's on your back and what's under your saddle. Any friendly city will sell you a workshop, or load you a caravan: look for \"Business\" there. Any village will let you farm its taxes for a year.", 1060.0)
 	var two := Kit.row(28)
 	box.add_child(two)
@@ -49,7 +49,7 @@ static func home(c: Campaign, back: Callable) -> void:
 	var r := Kit.col(4)
 	two.add_child(r)
 	r.add_child(Kit.title("What you have", 19))
-	var v := c._scroll(r, clampf((mine.size() + w.s.fiefs.size() + w.s.leases.size() + w.s.shops.size()) * 52.0 + w.s.vans.size() * 74.0, 110.0, 390.0))
+	var v := c._scroll(r, clampf((mine.size() + w.s.fiefs.size() + w.s.leases.size() + w.s.shops.size()) * 52.0 + (w.s.vans.size() + w.s.ventures.size() + w.s.ships.size()) * 74.0, 110.0, 390.0))
 	for id in mine:
 		_place_row(c, v, id, home.bind(c, back))
 	for id in w.s.fiefs + w.s.leases.keys().filter(func(x): return not x in w.s.fiefs):
@@ -66,6 +66,7 @@ static func home(c: Campaign, back: Callable) -> void:
 		h.add_child(Icons.of("goods", w.party(x.party).get("good", "cotton") if w.party(x.party).get("good", "") != "" else "cotton", 38))
 		h.add_child(Kit.label(van_text(w, x), 14, Kit.CREAM, null, true))
 		c._act(h, "Orders", van.bind(c, x, home.bind(c, back))).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	AbroadPages.rows(c, v, home.bind(c, back))
 	if not something:
 		c._note(v, "Nothing yet.")
 	if w.s.debt > 0:
@@ -192,6 +193,8 @@ static func business(c: Campaign, id: String, back: Callable) -> void:
 			business(c, id, back))
 	var room: bool = w.s.vans.size() < Estate.most_vans(w)
 	c._act(box, "Send out a caravan of your own: %d rupees" % Estate.VAN_COST, van_to.bind(c, id, me), "Not from an enemy's city" if foe else ("" if room else "You've %d out already. More skill in Trade lets you run more" % w.s.vans.size()), room and not foe)
+	if not foe:
+		c._act(box, "Trade abroad: Persia, Turkestan, Tibet and over the sea", AbroadPages.markets.bind(c, id, me), "Bigger money, longer roads, and a real chance of never seeing it again")
 	for x in w.s.vans:
 		if x.a == id or x.b == id:
 			c._act(box, "Your caravan: %s" % Estate.van_name(x), van.bind(c, x, me))
@@ -233,7 +236,7 @@ static func van_to(c: Campaign, id: String, back: Callable) -> void:
 	var v := c._scroll(box, 420)
 	var ways: Array = []
 	for to in World.data.cities:
-		if to == id or w.hostile(w.s.cities[to].realm):
+		if to == id or w.hostile(w.s.cities[to].realm) or World.apart(World.data.cities[id].at, World.data.cities[to].at):
 			continue
 		var g := Estate.van_guess(w, id, to)
 		if g.days <= 28 and g.clear > 0:
@@ -397,7 +400,15 @@ static func on_road(c: Campaign, box: Control, p: Dictionary) -> void:
 				c._note(box, van_text(w, x), Kit.CREAM)
 				c._act(box, "Give them orders", van.bind(c, x, again))
 		return
+	if p.has("venture"):
+		for x in w.s.ventures:
+			if x.id == p.venture:
+				c._note(box, AbroadPages.venture_text(w, x), Kit.CREAM)
+		return
 	if p.good == "":
+		return
+	if p.has("far"):
+		AbroadPages.on_road(c, box, p)
 		return
 	var g: Dictionary = World.data.goods[p.good]
 	c._note(box, "They're carrying %s from %s to %s." % [g.name.to_lower(), World.data.cities[p.from].name if p.get("from", "") != "" else "far away", World.data.cities[p.goal].name])

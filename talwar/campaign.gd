@@ -131,7 +131,7 @@ func _process(dt: float) -> void:
 		if under != "":
 			foot.text = "%s.  Click to go there.  Space to wait.  F to %s." % [under, "stop foraging" if w.s.get("forage", false) else "forage"]
 	elif moving:
-		foot.text = "Riding through %s.  Hold Shift to go faster, Space to stop." % World.uncap(Terrain.words(w.s.pos, w.s.day))
+		foot.text = "Sailing, with the wind %s.  Hold Shift to go faster, Space to drop anchor." % ("against you" if Abroad.monsoon(w.s.day) else "behind you") if Abroad.afloat(w) else "Riding through %s.  Hold Shift to go faster, Space to stop." % World.uncap(Terrain.words(w.s.pos, w.s.day))
 	if not (moving or waiting or hold):
 		return
 	var met := w.step(minf(dt, 0.1) / DAY_SECS * fast)
@@ -150,7 +150,7 @@ func _place_tip(id: String) -> String:
 		_tip_of = [id, w.s.pos, w.days_to(at)]
 	var days: float = _tip_of[2]
 	if days == INF:
-		return "%s. There's no way there over land." % (World.data.cities[id].name if World.data.cities.has(id) else World.data.villages[id].name)
+		return ("%s isn't a port. Land somewhere and ride." if Abroad.afloat(w) else "%s. There's no way there over land, but ships go from the harbours.") % (World.data.cities[id].name if World.data.cities.has(id) else World.data.villages[id].name)
 	if World.data.cities.has(id):
 		return "%s, held by %s. About %.1f days away." % [World.data.cities[id].name, w.realm_name(w.s.cities[id].realm), days]
 	var v: Dictionary = World.data.villages[id]
@@ -209,7 +209,7 @@ func _unhandled_key_input(e: InputEvent) -> void:
 		elif not open:
 			app.pause_campaign()
 		get_viewport().set_input_as_handled()
-	elif e.keycode == KEY_F and not open and w.s.at == "":
+	elif e.keycode == KEY_F and not open and w.s.at == "" and not Abroad.afloat(w):
 		w.s.forage = not w.s.get("forage", false)
 		say("The men spread out to look for food. You're a third slower. The land here gives about %d in 100 of what they eat." % roundi(w.forage_rate() * 100.0) if w.s.forage else "The men fall in again. No more foraging.", true)
 	elif e.keycode == KEY_SPACE and not open:
@@ -228,6 +228,11 @@ func _ride(at: Vector2, place: String, band: int) -> void:
 	waiting = false
 	w.s.hunt = band
 	if band >= 0:
+		var wet: bool = w.party(band).get("sea", false)
+		if wet != Abroad.afloat(w) or wet and w.s.afloat.ship == 0:
+			w.s.hunt = -1
+			say("The captain won't chase anybody. He's been paid to go to %s." % Abroad.name_of(w.s.afloat.to) if wet and Abroad.afloat(w) else ("They're at sea, and you aren't. For that you need a ship of your own." if wet else "They're on land, and you aren't."))
+			return
 		w.s.at = ""
 		w.s.path = [w.party(band).pos]
 		return
@@ -356,6 +361,8 @@ func city(id: String) -> void:
 			_siege(id), "Surround it, build a ram, dig a mine, or wait till they're hungry", w.fit_men() >= 10)
 		_act(box, "Storm the gate now, with a felled tree", storm.bind(id, "tree"), "It's quick, and it's the dearest way in", w.fit_men() >= 10)
 		_act(box, "Slip in after dark and trade", _sneak.bind(id))
+		for x in Abroad.here(w, id):
+			_act(box, "Get back aboard %s" % x.name, AbroadPages.vessel.bind(self, x.id, city.bind(id)))
 		_act(box, "Ride on", _go_out)
 		return
 	_city_home(id)
@@ -514,6 +521,8 @@ func _city_menu(id: String) -> void:
 	var h := _flow(box)
 	_act(h, "Market", _market.bind(id))
 	_act(h, "Business", EstatePages.business.bind(self, id, _city_home.bind(id)), "Workshops, caravans of your own, loans, and improving the city if it's yours")
+	if Abroad.is_port(id):
+		_act(h, "Harbour", AbroadPages.harbour.bind(self, id, _city_home.bind(id)), "Take passage, buy a ship, or send one over the edge of the map")
 	_act(h, "Armourers, tailors, jewellers and horse dealers", _armoury.bind(id, "weapon"), "Weapons, armour, court clothes, jewels and horses")
 	_act(h, "Hire soldiers", _hire.bind(id))
 	_act(h, "Powder and guns", ArmyPages.arsenal.bind(self, id), "Barrels of powder, and cannon where they're cast")
@@ -1236,15 +1245,20 @@ func meet(pid: int) -> void:
 		return
 	var foe: bool = p.kind == "bandits" or p.kind == "lord" and w.hostile(p.realm)
 	var l: Dictionary = World.data.lords.get(p.lord, {})
-	var pic := _face(l) if not l.is_empty() else _scene("dacoits" if p.kind == "bandits" else "road", 250)
+	var sea: bool = p.get("sea", false)
+	var pic := _face(l) if not l.is_empty() else _scene(("pirates" if p.kind == "bandits" else "surat") if sea else ("dacoits" if p.kind == "bandits" else ("e_caravan" if p.has("far") else "road")), 250)
 	var text := ""
 	match p.kind:
 		"bandits" when Crowns.is_column(p): text = "Drums, a flag, and %d men who've seen yours. They're soldiers of %s, a long way inside somebody else's country, and they aren't going to go home because you ask." % [p.men, w.realm_name(p.realm)]
+		"bandits" when sea: text = "A low black ship, a lot of oars, and a man in the bow swinging something with hooks on it. \"Good morning,\" he shouts. \"We'd like to buy everything.\""
+		"caravan" when sea and not p.has("venture"): text = "She's sitting low in the water, which means that she's full. Her captain's looking at you through a brass tube, and wishing you were further away."
+		"caravan" when p.has("far"): text = "Two hundred camels with bells on, and a cook who's been to more countries than you can name. They aren't worried. They've %d guards, and they've met people like you before." % p.men
 		"bandits": text = "\"Your money, your bullocks and that nice coat. We'll leave you the boots.\""
-		"caravan": text = "Your own drivers. Somebody's holding the goat. \"All well, huzoor. Mostly.\"" if p.has("van") else "The guards have closed up round the bullocks. A fat man on a thin horse is smiling at you very hard."
+		"caravan": text = "Your own drivers. Somebody's holding the goat. \"All well, huzoor. Mostly.\"" if p.has("van") or p.has("venture") else "The guards have closed up round the bullocks. A fat man on a thin horse is smiling at you very hard."
 		"lord": text = "\"You're a long way from anywhere that likes you,\" says %s." % p.name if foe else "%s lifts a hand, and his column stops." % p.name
 	var box := _page(p.name, pic, text)
-	if not p.has("van"):
+	var own: bool = p.has("van") or p.has("venture")
+	if not own:
 		_note(box, "%d men against your %d. %s" % [p.men, w.fit_men(), _odds_text(w.power(), w.party_power(p))])
 		var big: int = w.cannon_for({why = "party", party = pid, men = p.men})[1]
 		if big > 0:
@@ -1256,10 +1270,12 @@ func meet(pid: int) -> void:
 	if p.kind == "caravan":
 		EstatePages.on_road(self, box, p)
 	var spec := {why = "party", party = pid, men = p.men, q = p.q}
-	if foe or p.kind == "caravan" and not p.has("van"):
+	if (foe or not own) and sea and not p.get("guns", false) and not Abroad.my_ship(w).is_empty():
+		if foe: _act(box, "Give them the guns first", AbroadPages.broadside.bind(self, p), "It takes two barrels of powder, and they'll shoot back", w.s.powder >= 2)
+	if foe or p.kind == "caravan" and not own:
 		_act(box, "Lead the attack" if foe else "Rob them", func():
 			fight = spec
-			_battle(w.their_line(w.realm_culture(p.realm) if p.realm != "" else "hindustani", p.men, p.q, p.name if p.lord != "" else ""), "", "Charge!"), "Fight it yourself")
+			_battle(w.their_line(w.realm_culture(p.realm) if p.realm != "" else "hindustani", p.men, p.q, p.name if p.lord != "" else ""), "deck" if sea else "", "Board them!" if sea else "Charge!"), "Fight it yourself" + (", on the deck. Nobody rides" if sea else ""))
 		_act(box, "Send the men in without you", func():
 			fight = spec
 			_settle(w.quick_fight(p.men, p.q, true)), "Quicker, and it costs more men", w.fit_men() > 0)
@@ -1376,6 +1392,8 @@ func _foe_colour() -> Color:
 
 func _settle(r: Dictionary) -> void:
 	var f := fight
+	if Abroad.afloat(w):
+		Abroad.scrape(w, w.rng.randf_range(3, 12))
 	if r.has("hp"):
 		w.s.hp = clampf(r.hp, 15.0, w.full_hp())
 	var toll := w.after_battle(r, f.men, f.q)
@@ -1402,6 +1420,8 @@ func _settle(r: Dictionary) -> void:
 			"party":
 				var p := w.party(f.party)
 				var what := "the column's money chest" if Crowns.is_column(p) else {caravan = "the caravan", bandits = "the gang", lord = "the column"}[p.kind] as String
+				if sea_fight(p): what = "the ship"
+				if p.has("far"): lines.append("And %s, from a long way off." % World.data.goods[p.good].name.to_lower())
 				lines.append("There are %d rupees in %s." % [w.beaten_party(p), what])
 			"village":
 				_helped(f.village, "%s\n\nThey've killed a goat for you. It's the only goat." % " ".join(lines), 6, "justice")
@@ -1461,6 +1481,9 @@ func _settle(r: Dictionary) -> void:
 	fight = {}
 	_digest_quiet()
 	_tell("Victory" if r.won else ("You ran" if r.get("fled", false) else "Beaten"), _scene("c_return" if r.won else "ravines", 260), "\n\n".join(lines), next)
+
+
+func sea_fight(p: Dictionary) -> bool: return p.get("sea", false)
 
 
 func _after_road() -> void:
@@ -2293,6 +2316,9 @@ func _camp() -> void:
 	if app.busy() or not fight.is_empty(): return
 	if camping():
 		_camp_list()
+		return
+	if Abroad.afloat(w):
+		say("Tents don't pitch well on a deck. Land first.", true)
 		return
 	if w.s.get("sneaking", false):
 		say("You're supposed to be a cloth merchant tonight. Cloth merchants don't pitch forty tents.", true)

@@ -83,6 +83,7 @@ static func owns(w: World, what: String) -> bool:
 		"van": return not w.s.vans.is_empty()
 		"shop": return not w.s.shops.is_empty()
 		"debt": return w.s.debt > 0
+		"ship": return not w.s.ships.is_empty()
 	return first(w, what) != ""
 
 
@@ -265,6 +266,8 @@ static func weekly(w: World) -> Array:
 		out.append(["Pay from %s%s" % [w.realm_name(w.s.serve), ", who can't pay" if w.s.realms[w.s.serve].owed > 0 else ""], service(w)])
 	for v in w.s.vans:
 		out.append(["Drivers and guards of the %s caravan" % van_name(v), -van_wage(v)])
+	if not w.s.ships.is_empty():
+		out.append(["Crews of your ships", -Abroad.keep(w)])
 	if w.s.debt > 0:
 		out.append(["Interest on %d rupees" % w.s.debt, -interest(w)])
 	out.append(["Your men and companions", -w.wages()])
@@ -437,15 +440,15 @@ static func arrived(w: World, p: Dictionary) -> void:
 		p.men = 0
 		return
 	send(w, p, p.goal, back, load_[0])
-	p.name = "%s caravan for %s" % [World.data.goods[load_[0]].name, World.data.cities[back].name]
+	p.name = "%s %s for %s" % [World.data.goods[load_[0]].name, "ship" if p.get("sea", false) else "caravan", World.data.cities[back].name]
 
 
 static func send(w: World, p: Dictionary, from: String, to: String, g: String) -> void:
 	p.from = from
 	p.goal = to
 	p.good = g
-	p.pos = World.data.cities[from].at
-	p.path = w.route(p.pos, World.data.cities[to].at)
+	p.pos = Abroad.dock(from) if p.get("sea", false) else World.data.cities[from].at
+	p.path = Abroad.lane(from, to) if p.get("sea", false) else w.route(p.pos, World.data.cities[to].at)
 	p.wait = w.rng.randf_range(0.6, 1.8) + extra(w.s.cities[from], "draw") * 0.3       # a night or two to load
 	if g != "":
 		w.s.cities[from].mult[g] = minf(w.s.cities[from].mult[g] * 1.04, 3.2)
@@ -453,6 +456,9 @@ static func send(w: World, p: Dictionary, from: String, to: String, g: String) -
 
 ## Bandits have caught somebody's bullocks.
 static func robbed(w: World, p: Dictionary) -> void:
+	if p.has("venture"):
+		Abroad.robbed(w, p)
+		return
 	if not p.has("van"):
 		return
 	for v in w.s.vans.duplicate():
@@ -588,7 +594,7 @@ static func van_guess(w: World, a: String, b: String) -> Dictionary:
 	var gangs := {}
 	for q in way:
 		for p in w.s.parties:
-			if p.kind == "bandits" and p.men > 0 and Geometry2D.get_closest_point_to_segment(p.pos, last, q).distance_to(p.pos) < 45.0:
+			if p.kind == "bandits" and p.men > 0 and not p.get("sea", false) and Geometry2D.get_closest_point_to_segment(p.pos, last, q).distance_to(p.pos) < 45.0:
 				gangs[p.id] = p.men
 		last = q
 	var days_ := Terrain.days(World.data.cities[a].at, way, World.PACE * VAN_PACE) + 1.2

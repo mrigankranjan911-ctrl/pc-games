@@ -30,14 +30,14 @@ func items() -> void:
 				made_ += 1
 				check(x.name != d.name and x.price > 0 and x.slot == slot, "%s:%s is a thing" % [id, q])
 				var changed := false
-				for k in ["hurt", "slow", "through", "arrows", "hp", "armour", "weight", "charm", "awe", "top", "turn"]:
+				for k in ["hurt", "slow", "through", "arrows", "hp", "armour", "weight", "charm", "awe", "top", "turn", "load", "aim"]:
 					changed = changed or x.get(k) != d.get(k)
 				check(changed or q in ["stained", "faded", "flawed"], "%s:%s is different" % [id, q])
 				if x.has("armour"):
 					check(x.armour <= 0.68, "%s:%s doesn't stop everything" % [id, q])
 	print("  %d things, and %d more with a quality" % [n, made_])
 	check(n >= 100, "more than a hundred things")
-	check(Legends.all.size() == 19, "nineteen legends")
+	check(Legends.all.size() >= 31, "%d legends" % Legends.all.size())
 	# A sharp one hits harder, and a soldier can carry anything
 	var a := Fighter.new()
 	a.equip({weapon = "talwar:sharp", shield = "hide:cracked", coat = "mail:master", hat = "helmet:lordly", hands = "dastana", boots = "greaves", horse = "marwari:champion"})

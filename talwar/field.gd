@@ -72,6 +72,8 @@ static var grass_level := 2     ## 0 off, 1 light, 2 full
 
 
 func height(x: float, z: float) -> float:
+	if place == "deck":
+		return 0.0
 	var r := sqrt(x * x + z * z)
 	var h: float = noise.get_noise_2d(x * 1.7, z * 1.7) * L.bumps * (smoothstep(-10.0, 30.0, r) if level == 0.0 else smoothstep(level, level + 25.0, r))
 	var far := smoothstep(66.0 + level, 210.0 + level, r)
@@ -131,6 +133,9 @@ func make(pace: Pace) -> void:
 	noise.fractal_octaves = 4
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_
+	if place == "deck":
+		Deck.build(self, rng)
+		return
 	var mask := _mask()
 	await pace.rest()
 	_ground(mask)
