@@ -1,0 +1,25 @@
+# id|about (love, jest, valour, wisdom, rain)|title|the poem, lines split by /
+thatta1|rain|Blue at the mouth|The river leaves its blue tiles under silt. / At dusk the boats ask the moon which channel is open.
+thatta2|jest|The patient tide|A clerk measured the tide with a ruler. / The tide returned the ruler, wetter and no wiser.
+benares1|wisdom|Brass cup|A brass cup takes the shape of the hand. / The hand forgets the price before the water cools.
+benares2|love|Morning steps|You came down to the river before the bells. / I kept your place by the wet stone.
+ujjain1|valour|Dust at Dharmat|The dust still knows the hoofbeats. / The field grows grain above the names.
+ujjain2|wisdom|The quiet instrument|A shadow crosses the measure at noon. / The patient eye waits until it returns.
+masul1|love|Painted cotton|You wore the cloth into the salt wind. / It kept the color; I kept the look.
+masul2|jest|Ship's account|The captain counted his cargo twice. / The sea charged him once for the counting.
+kandahar1|valour|The pass gate|Snow closed the gate without a guard. / We opened it with a mule and three bad jokes.
+kandahar2|rain|Red fruit|Rain reached the orchard in one narrow line. / Every pomegranate has heard the canal's name.
+kathmandu1|wisdom|Carved window|The window keeps the street in little pieces. / A king looks through and calls it one city.
+kathmandu2|jest|The toll keeper|He charged the cart for entering the bridge. / It had not crossed yet, but he was optimistic.
+leh1|rain|Barley under stone|The field drinks last week's snow. / The seed waits where the roof can hear it.
+leh2|valour|Warm mitten|The pass took one glove and nearly took the hand. / The guide brought both down by morning.
+bastar1|valour|Furnace bell|The iron glows red, then learns a shape. / The smith knows which part of the heat to trust.
+bastar2|wisdom|Forest boundary|The tree stood before the marker. / The marker will be gone before the tree.
+mrauku1|rain|Tide lantern|A lantern travels farther on water than a promise. / The pilot still checks both banks.
+mrauku2|love|Rice boat|Your boat came home at low tide. / I left a lamp where the creek turns.
+kandy1|love|Hill path|The path climbed until the coast went quiet. / Your footsteps kept the conversation.
+kandy2|jest|The pepper basket|I carried pepper uphill for the king. / The king asked why I was sneezing.
+colombo1|wisdom|Warehouse rain|Rain tapped every roof like a clerk. / The books stayed dry; the porters did not.
+colombo2|valour|The quay|A ship can hold a fort at sea. / A fort cannot hold the wind at the quay.
+road1|valour|Beyond the pass|A path climbed out of sight before the sun. / The mule came back with the day's work on its back.
+sea1|rain|Salt on the page|Rain blurred the captain's neat coast. / The pilot read the shore by its smell.
