@@ -1,0 +1,15 @@
+# id|name|sex|age|community|faith|portrait|city|trade|fight 0-100|skills|want|likes|hates|clashes with|price|text
+zohra|Zohra Daryai|f|29|turks|M|zohra|kandahar|Gunner|42|train 4,scout 3|gold|battle|lies|saffar|180|She learned to judge a match by smell and does not trust a man who calls damp powder unlucky.
+saffar|Saffar Quli|m|34|turks|M|saffar|kandahar|Courier|55|scout 5,talk 3|home|trade|cruelty|zohra|120|He carries letters through the pass in the lining of his boot and keeps the boot on at supper.
+bronze|Maya Shakya|f|27|hills|H|bronze|kathmandu|Bronze caster|38|trade 4,learn 3|learning|learning|cruelty|karma|160|Her bells ring clean because she listens to the mold before she pours.
+karma|Karma Tamang|m|31|hills|B|karma|kathmandu|Mountain guide|62|scout 8,train 2|peace|peace|lies|bronze|180|He has never been lost. He is tired of people asking him to prove it.
+dolkar|Dolkar Angmo|f|25|hills|B|dolkar|leh|Wool trader|30|trade 6,heal 2|trade|trade|cruelty|tsering|150|She can price raw wool in a snow squall and refuses to let anyone call that magic.
+tsering|Tsering Stobdan|m|36|hills|B|tsering|leh|Pass guide|65|scout 8,heal 2|peace|honour|lies|dolkar|200|He ties knots that can be undone with mittens on and speaks only when the weather changes.
+kamli|Kamli Bhatra|f|24|forest|H|kamli|bastar|Metal caster|35|learn 4,trade 3|learning|learning|cruelty|jogpal|150|She makes lost-wax brass figures and checks the furnace herself before dawn.
+jogpal|Jogpal Netam|m|33|forest|H|jogpal|bastar|Iron smelter|58|train 4,trade 4|trade|trade|lies|kamli|170|He can tell bad ore by its first sparks and dislikes orders from people who have never fed a furnace.
+mya|Mya Hnin|f|28|hills|B|mya|mrauku|Pilot|68|scout 7,trade 3|home|battle|cruelty|maung|240|She knows a tide that will float a rice boat and strand a warship.
+maung|Maung Kyaw|m|30|hills|B|maung|mrauku|Pilot|61|scout 7,train 3|peace|peace|lies|mya|220|A price is on his head for refusing to carry captives. He still knows the channels.
+dilani|Dilani Senanayake|f|32|hills|B|dilani|kandy|Physician|21|heal 8,learn 3|learning|learning|cruelty|senaka|210|She has treated a royal prisoner and remembers the guards' names as well as the fever.
+senaka|Senaka Bandara|m|39|hills|B|senaka|kandy|Scout|53|scout 6,train 3|home|peace|lies|dilani|190|He carried messages over the ridges before the Dutch took Colombo; he does not call a sea passage a road.
+elsje|Elsje Voss|f|24|firangis|X|elsje|colombo|Clerk|18|trade 7,learn 4|gold|learning|lies|adrian|140|She counts every barrel twice and has found that men only object to the second count.
+adrian|Jan de Wit|m|29|firangis|X|adrian|colombo|Sailor|57|scout 4,trade 4|home|trade|cruelty|elsje|130|He can splice a rope in rain and keeps a small list of ports where he is owed breakfast.
