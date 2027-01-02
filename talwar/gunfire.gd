@@ -115,6 +115,8 @@ func ball(f: Fighter, from: Vector3, way: Vector3, hurt: float, far: float, thro
 	end = from + way * near
 	if hit.perch > 0.0 and b.rng.randf() < 0.45:
 		return end
+	if hit.is_player:
+		hurt *= 0.75        # nobody can block what he can't see coming
 	hurt *= clampf(1.0 - (near - far) / far, 0.3, 1.0) if near > far else 1.0
 	var facing := absf(hit.angle_to(from))
 	if where != "horse" and hit.has_shield() and facing < hit.shield.arc and hit.state == Fighter.State.BLOCK:

@@ -10,7 +10,12 @@ const PRACTICE_KIT := [
 	["Bow", {weapon = "bow", side = "talwar", coat = "jama", hat = "rajput", head = "m1"}],
 	["Horse and sword", {weapon = "talwar", side = "spear", shield = "hide", coat = "mail", hat = "rajput", head = "m1", horse = "marwari"}],
 	["Horse and bow", {weapon = "turkbow", side = "talwar", coat = "padded", hat = "rajput", head = "m1", horse = "marwari"}],
+	["Matchlock", {weapon = "toradar", side = "talwar", coat = "padded", hat = "rajput", head = "m1"}],
+	["Firangi musket", {weapon = "musket", side = "rapier", coat = "buff", hat = "hat", head = "m1"}],
+	["Horse, sword and pistol", {weapon = "talwar", side = "pistol", coat = "mail", hat = "rajput", head = "m1", horse = "marwari"}],
+	["Pike", {weapon = "pike", side = "talwar", coat = "mail", hat = "rajput", head = "m1"}],
 ]
+const PRACTICE_GUNS := ["None", "One each", "Three each"]
 ## name, skill, share of the harm you take, how long a blow gives itself away, how many swing at you at once, the pause they leave you after a wound
 const LEVELS := [["Recruit", 0.15, 0.33, 0.60, 1, 1.3], ["Soldier", 0.36, 0.42, 0.50, 1, 1.4], ["Veteran", 0.78, 0.85, 0.32, 2, 0.4]]
 const PACES := [0.70, 0.84, 1.0]
@@ -26,7 +31,9 @@ With a shield: keep the right button held and it stays up, stopping blows, arrow
 Ring: when somebody swings at you a ring closes. Block as it shuts.
 Hits: a white cross means you cut him, grey that his armour took most of it, red a head or a kill, and a blue bar that he blocked. A red arc shows where a blow on you came from.
 Feint: press block while your sword is drawn back.
-Orders: F1 hold here, F2 follow me, F3 charge.
+Orders: F1 hold here, F2 follow me, F3 charge. Press 2 first to order only the foot, 3 the shooters, 4 the horse, and 1 for everybody again. F4 tells the guns to hold their fire, or to fire.
+With a gun: hold the left button to aim, and let go to fire. Then it loads itself while you stand still, and the ring shows how far along it is. Most can't be loaded in the saddle. Rain puts out a match, but not a flint.
+Cannon: your crews fire by themselves. Stand behind one and press E to lay it yourself: aim with the mouse, click to fire, and E to leave it.
 On a horse: W spurs him on, S reins him in, and Shift holds him to a trot. E gets you down when he's slow, and up again beside any horse without a rider. Q changes weapon.
 With a bow: hold the left button to draw, aim with the middle of the screen, and let go. From the saddle you can shoot ahead, to both sides, and back over your left hip. Walk over arrows in the ground, or a fallen archer, to pick them up. Your baggage, under the pennant where you started, has more, and a fresh shield (E).
 Cheats: Ctrl+X gives you 10,000 rupees, and Ctrl+H full health.
@@ -55,7 +62,11 @@ A king passes laws, picks governors and hears petitions. Rule badly and lords pl
 
 Things come in qualities, from rusty and torn to royal: the colour of the name tells you, and so do the numbers. You keep two sets of clothes under You, What you carry. The warrior's garb stops blows, and awe makes your men fight better. The courtier's garb gives charm, which adds to Charisma when you talk to people.
 
-Nineteen things in the land have names of their own. Buy a storyteller a drink in any sarai, and he'll tell you where one is.
+Twenty things in the land have names of their own. Buy a storyteller a drink in any sarai, and he'll tell you where one is.
+
+Every soldier starts at the bottom of his own people's tree, and you choose the branch. Warband, then Troop trees, shows all nine peoples: what each is famous for, and what they can't do at all. Press any name to see the man. Pikes stop horses, horses ride down guns and bows, guns go through mail, and plain foot with shields beats pikes. Order of battle says who stands where, who comes up later, and who stays behind. Barracks in your own city keeps men on half pay until you want them.
+
+Guns eat powder: a barrel for every eight gunmen in each battle. Any city sells it, and Patna's is cheapest. Cannon are cast in the big cities. In the monsoon, from the middle of June to the end of September, matches go out.
 
 Camp (the button at the top) puts up your tents. Everybody who rides with you is by the fire, and so are the cook and a barber. There's a barber in every sarai too.
 
@@ -121,7 +132,7 @@ var tune := AudioStreamPlayer.new()
 var blip := AudioStreamPlayer.new()
 var hero := {}
 var creator: Creator
-var practice := {size = 0, level = 1, land = 0}
+var practice := {size = 0, level = 1, land = 0, kit = 0, mine = 2, theirs = 1, guns = 0, rain = 0}
 
 
 func _ready() -> void:
@@ -406,6 +417,11 @@ func _practice() -> void:
 	_pick(v, "Against", LEVELS.map(func(s): return s[0]), practice.level, func(i): practice.level = i)
 	_pick(v, "Where", LANDS.map(func(s): return World.cap(s)), practice.land, func(i): practice.land = i)
 	_pick(v, "You carry", PRACTICE_KIT.map(func(s): return s[0]), practice.get("kit", 0), func(i): practice.kit = i)
+	var peoples := ArmyPages.PEOPLE.map(func(p): return ArmyPages.PEOPLE_NAMES[p])
+	_pick(v, "Your men", peoples, practice.mine, func(i): practice.mine = i)
+	_pick(v, "Their men", peoples, practice.theirs, func(i): practice.theirs = i)
+	_pick(v, "Cannon", PRACTICE_GUNS, practice.guns, func(i): practice.guns = i, ["", "Not in a duel", "Not in a duel"])
+	_pick(v, "Weather", ["Dry", "Rain"], practice.rain, func(i): practice.rain = i, ["", "Matchlocks misfire in the rain"])
 	_but(v, "Fight", start_practice)
 	_but(v, "Back", title)
 
@@ -415,12 +431,19 @@ func start_practice() -> void:
 	var tier: int = practice.level + 1
 	var a: Array = []
 	var b: Array = []
-	for i in n:
-		b.append(World.soldier("afghan", tier))
-		if i:
-			a.append(World.soldier("rajput", 2))
+	var dice := RandomNumberGenerator.new()
+	dice.randomize()
+	var foes: String = ArmyPages.PEOPLE[practice.theirs]
+	if n == 1:
+		b.append(Army.man(Army.was(foes, tier) if foes != "turk" else "turkfoot2"))
+	else:
+		for i in n:
+			b.append(Army.man(Army.pick(foes, clampi(tier + dice.randi_range(-1, 1), 0, 5), dice)))
+			if i:
+				a.append(Army.man(Army.pick(ArmyPages.PEOPLE[practice.mine], dice.randi_range(1, 3), dice)))
+	var guns: int = [0, 1, 3][practice.guns] if n > 1 else 0
 	_clear()
-	fight({mine = a, theirs = b, land = LANDS[practice.land], place = "", seed = randi() % 9999, title = "Beat him" if n == 1 else "Charge!",
+	fight({mine = a, theirs = b, rain = practice.rain == 1, cannon = [guns, guns], land = LANDS[practice.land], place = "", seed = randi() % 9999, title = "Beat him" if n == 1 else "Charge!",
 		hero = {hp = 100.0, sword = 3, turban = "c8262c", name = "You", gear = PRACTICE_KIT[practice.get("kit", 0)][1]}, harm = LEVELS[practice.level][2], warning = LEVELS[practice.level][3], at_once = LEVELS[practice.level][4], breather = LEVELS[practice.level][5], colours = [Color("c8262c"), Color("2f6f5a")]}, _practice_over)
 
 

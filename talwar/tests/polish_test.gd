@@ -143,6 +143,7 @@ func _init() -> void:
 		if w.s.cities[x].realm == "shuja": w.take_city(x, "mine")
 	check(not w.s.realms.shuja.alive, "Shuja's finished")
 	var came := {}
+	w.rng.seed = 5      # by chance it runs from 4 to 15
 	for i in 20:
 		Suitors.week(w)
 		for n in w.news:
@@ -163,9 +164,10 @@ func _init() -> void:
 	ReignPages.governors(c)
 	await shot("governors")
 	# An old save
-	w.s.erase("heard"); w.s.erase("home")
+	w.s.heard = [12345]; w.s.erase("home")      # 1.7 kept street talk under this name
 	w.s.level = 6; w.s.xp = 2500.0
 	w._catch_up()
 	check(w.s.level == 10 and w.s.home != "", "an old save: level 6 becomes %d, home %s" % [w.s.level, w.s.home])
+	check(w.s.heard is Dictionary and w.s.street_heard == [12345], "street talk and news of lords are kept apart")
 	print("POLISH TEST: %d wrong" % bad)
 	quit(mini(bad, 1))

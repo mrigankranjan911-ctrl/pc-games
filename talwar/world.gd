@@ -99,6 +99,7 @@ static func load_data() -> void:
 		data.rumours.get_or_add(l[0], []).append(l[1])
 	Story.read()
 	data.street = _by_kind("street")
+	data.guns = _by_kind("guns")
 	data.street_lands = {}      # land: {who: [lines]}
 	for l in Story._lines("street_lands"):
 		data.street_lands.get_or_add(l[0], {}).get_or_add(l[1], []).append(l[2])
@@ -226,9 +227,15 @@ func work_days(n: String) -> int:
 	var d: int = {ram = 3, guns = 6, mine = 14, friend = 4}[n]
 	if n == "mine":
 		d -= best("learn") / 2
-	elif n == "guns" and with_me().any(func(k): return k in ["manucci", "english"]):
-		d -= 2
+	elif n == "guns":
+		if with_me().any(func(k): return k in ["manucci", "english"]):
+			d -= 2
+		d = maxi(1, d - int(s.cannon))      # your own are already here
 	return d
+
+
+func work_cost(n: String) -> int:
+	return {ram = 40, guns = maxi(0, 600 - 200 * int(s.cannon)), mine = 150, friend = 260}[n]
 
 
 func would_yield(id: String) -> bool:
@@ -2335,6 +2342,9 @@ func _catch_up() -> void:
 		s.troops = []
 		for t in old:
 			add_unit(Army.was(t.c, t.t), t.n, t.xp, t.hurt)
+	if s.get("heard") is Array:      # street talk and news of lords once shared this name
+		s.street_heard = s.heard
+		s.erase("heard")
 	if not s.has("heard"):      # a save from before 1.8
 		s.heard = {}
 		if s.own != "" and s.get("home", "") == "":

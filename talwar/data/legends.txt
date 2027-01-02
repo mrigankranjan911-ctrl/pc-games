@@ -72,6 +72,12 @@
 : The treasurer shows you the box from across the room. "That's as near as it comes," he says, "to anybody who isn't the Emperor."
 > "And if I were?" (you have to be Emperor) | crown | renown 60 | You hold it up to the window, and there's a mountain in it, and light coming down the side. The treasurer says that every man who's owned it has died. You tell him that it's the same with shoes.
 
+@ sangram weapon agra
+~ "Akbar named his guns, the way you'd name a horse. The best one was called Battle. It's in the Agra armoury, in a wool sock, and they say that it still shoots a hand's breadth to the left of wherever you're lying about aiming."
+: The armourer carries it out in both arms. "He wrote down every shot," he says. "Nineteen thousand, near enough. The one at Chittor ended a siege." There's a clay pot on the far wall, no bigger than a fist, and it's clear that he isn't going to mention it until you do.
+> Load it, breathe out, and shoot the pot (Sword 7, for the steady hand) | skill sword 7 | deed fame 4, renown 30 | The pot's gone, and so is a good deal of the wall. The armourer looks at the hole for a while. "Left," he says. "He always corrected for it. So did you." He puts the sock back on and gives it to you. ! You've killed a pigeon that had nothing to do with it. "Come back," says the armourer kindly. He keeps the pigeon.
+> Pay for a year of the armoury's powder: 2,400 rupees | pay 2400 | samaj artisans 8, renown 20 | "Nobody buys us powder," says the armourer. "They buy us gilding." He signs the gun out to you in Akbar's own ledger, on the line under Akbar's.
+
 @ timurruby jewel agra
 ~ "The great red stone in the fort at Agra has emperors' names cut into it. It goes with the city. Whoever has the keys has the stone."
 : The keeper of the jewel house has a small file and a very steady hand. "It goes with the keys," he says. "It always has. I only do the lettering."

@@ -1,5 +1,5 @@
 class_name Legends
-## Nineteen things that aren't for sale. You hear of one in a sarai, go where it's kept, and earn it there.
+## Twenty things that aren't for sale. You hear of one in a sarai, go where it's kept, and earn it there.
 ## w.s.legends holds {id: {heard, won, rest}}; rest is the day when you may try again.
 
 const WAIT := 20.0

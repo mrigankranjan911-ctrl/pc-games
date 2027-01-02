@@ -69,7 +69,9 @@ func _folk() -> void:
 	kinds.shuffle()
 	var mates: Array = t.mates
 	for k in mini(mini(kinds.size(), mates.size()), 20):
-		_give_words(_add(mates[k].at, mates[k].face + rng.randf_range(-0.2, 0.2), _soldier(kinds[k]), ["sit-cross", "sit-ground-idle", "sit-cross-talk", "sit-ground-idle"][k % 4]), "camp")
+		var mate := _add(mates[k].at, mates[k].face + rng.randf_range(-0.2, 0.2), _soldier(kinds[k]), ["sit-cross", "sit-ground-idle", "sit-cross-talk", "sit-ground-idle"][k % 4])
+		mate.set_meta("arm", Army.units[kinds[k].u].arm)
+		_give_words(mate, "camp")
 	var cook: Dictionary = t.spots.cook
 	_key(cook.at, cook.face, "The cook", _look("m", "kurta"), c._pot.bind(c.close), "idle-talking")
 	var b: Dictionary = t.spots.barber

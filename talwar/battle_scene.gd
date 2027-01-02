@@ -114,8 +114,11 @@ func _ready() -> void:
 	else:
 		battle.line_up_from(spec.mine, spec.theirs, spec.hero, 12.0 if spec.mine.size() + spec.theirs.size() < 4 else 40.0)
 	battle.guns.rain = spec.get("rain", false)
+	if battle.fort and spec.siege.prep == "guns":
+		battle.fort.door = maxf(0.0, 30.0 - 10.0 * spec.siege.get("cannon", 0))      # your own guns have been at it too
 	if battle.guns.rain:
 		world.add_child(Rain.new())
+		_shout.call_deferred("rain")
 		var pour: AudioStreamWAV = load("res://assets/sounds/rain.wav")
 		pour.loop_mode = AudioStreamWAV.LOOP_FORWARD
 		pour.loop_end = int(pour.get_length() * pour.mix_rate)
@@ -653,6 +656,7 @@ func _show_events() -> void:
 			"word":
 				if e.team == 0:
 					hud.add_log(["Fire!", "Give fire!", "Now! Fire!"].pick_random(), Hud.GOLD)
+					_shout("volley")
 			"fire":
 				var way: Vector3 = e.way
 				smoke.shot(_lift(e.at), way, _lift(e.at) - way * 1.0, e.gun in ["pistol", "carbine"])
@@ -668,10 +672,14 @@ func _show_events() -> void:
 				_sound("fizz", e.at, 0.0 if who.is_player else -8.0)
 				if who.is_player:
 					hud.say("The match is wet. Nothing.", 1.6)
+				elif who.team == 0:
+					_shout("misfire")
 			"cannon":
 				smoke.cannon(_lift(e.at), e.way)
 				cannon[e.id].fired()
 				_sound("cannon", e.at, 9.0)
+				if battle.guns.cannon[e.id].team == 0:
+					_shout("cannon")
 				for i in mini(e.ends.size(), 4):
 					smoke.dust(_lift(Vector3(e.ends[i].x, 0.0, e.ends[i].z)), e.ends.size() == 1)
 				if me_near(e.at):
@@ -752,6 +760,16 @@ func _show_events() -> void:
 					elif e.on.is_player:
 						hud.say("You're down. Your men fight on. Hold Space to hurry.", 4.0)
 	battle.events.clear()
+
+
+## Somebody in your line has something to say about it. Once a fight for each kind of moment.
+var shouted := {}
+
+func _shout(moment: String) -> void:
+	if moment in shouted or not World.data.get("guns", {}).has(moment):
+		return
+	shouted[moment] = true
+	hud.add_log("\"%s\"" % (World.data.guns[moment] as Array).pick_random(), Hud.INK)
 
 
 func me_near(at: Vector3) -> bool:
@@ -836,6 +854,8 @@ func _process(dt: float) -> void:
 			v.mount.visible = v.visible or v.dead_for >= 0.0
 		if v.step_due and v.position.distance_squared_to(cam.position) < 200.0:
 			_sound("step", v.position, -14.0 if v.f.is_player else -19.0)
+		if v.f.loading > 0.0 and fmod(v.f.loading, 1.9) < dt and v.dead_for < 0.0 and v.position.distance_squared_to(cam.position) < 120.0:
+			_sound("ram", v.position + Vector3(0, 1.2, 0), -6.0 if v.f.is_player else -14.0)
 	for c in cannon:
 		c.sync(dt, field.height(c.c.pos.x, c.c.pos.z))
 	if battle.fort:

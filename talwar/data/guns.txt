@@ -1,0 +1,57 @@
+# What people say about guns, and what somebody shouts in a fight. From Nyx's horizons, trimmed.
+# who or moment|line
+gunner|A match is a promise made of cord. Keep it dry.
+gunner|Powder first, ball second, and no one leaning over the pan.
+gunner|That barrel is hot. It does not care who owns the horse.
+gunner|The gun is loaded. The captain is still deciding where to stand.
+gunner|A slow fuse gives you time to regret a fast order.
+gunner|The spare flints are wrapped in cloth, away from the powder.
+gunner|If the rammer comes back short, we stop and look.
+gunner|The cannon crew wants more hands, not another speech.
+archer|While they tend the match, the bow is already drawn.
+archer|My string hates rain and the gunner hates everything.
+archer|A bow bends quietly. That is not the same as safely.
+archer|I can loose three shafts before the smoke clears.
+archer|The arrow knows its target. The wind does not.
+archer|Keep the quiver under the cloth; wet feathers fly poorly.
+archer|I do not envy the man who stands behind a gun.
+archer|When the match goes out, the bow still has work.
+oldsword|The blade has never needed a pouch of powder.
+oldsword|I will believe in the gun when it can climb the wall alone.
+oldsword|It takes four men to carry that thing and one to miss.
+oldsword|Smoke makes a fine curtain for a man with a sword.
+oldsword|The gunner calls it range. I call it distance from the argument.
+oldsword|My sword is ready before his fuse.
+oldsword|I have seen a gun frighten a horse. I have seen a horse frighten a gunner.
+oldsword|Give me a door and a blade; keep the wheeled thunder.
+wife|The match is drying by the hearth. I will not feed it to the fire.
+wife|He promised he would return before the powder got damp.
+wife|I packed his clean shirt and his spare matchcord. He forgot both.
+wife|The gun went to war. The debt stayed home.
+wife|I know the sound of his shot. I do not know where it lands.
+wife|He says the cannon is quiet now. The roof says otherwise.
+wife|I sold two pots for powder and bought one back cracked.
+wife|The child thinks every thunderclap is his father.
+lord|A gun crew costs more when it is frightened.
+lord|I need the powder ledger before I need the victory report.
+lord|That cannon can break a gate. It cannot hold the street afterward.
+lord|A matchlock line needs room, dry ground and a captain who can count.
+lord|Do not fire at the fort until the sappers are clear.
+lord|Who paid the powder maker? Ask him before asking me.
+lord|The enemy has guns too. This is becoming an expensive conversation.
+lord|If the barrel is borrowed, write down whose cart brings it back.
+volley|The first rank kneels; the second waits for the smoke to lift.
+volley|Hold your fire until the flag drops, not until you feel brave.
+volley|A volley crosses the field; the dust answers before the men do.
+misfire|Do not strike the match twice against the same wet cord.
+misfire|A misfire buys a breath, not a second chance.
+misfire|The gunner's hands are steady; the powder is not.
+rain|The match is out. Cover the powder and keep the men under the bank.
+rain|Rain has taken the fuse. The archers are still in the field.
+rain|Wrap the matchcord inside the coat; the rain is looking for it.
+cannon|The fuse is cut. Clear the crew and mark the range again.
+cannon|Stand clear of the wheels! She jumps.
+cannon|One for the men in front, and one for the men behind them. Same ball.
+volley|Wait for it. Wait for it. I'll tell you when I'm frightened.
+mates|One in three of them goes off when it should. The trick's in not being the third.
+mates|I sleep beside my powder. My wife says that's where I'll die, and that she'd like notice.

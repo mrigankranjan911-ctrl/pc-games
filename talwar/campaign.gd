@@ -388,11 +388,11 @@ func _siege(id: String) -> void:
 		if n in k.ready:
 			_note(box, WORKS[n].done, Kit.GREEN)
 		elif k.work == "":
-			_act(box, "%s: %d rupees, %d days" % [WORKS[n].name, WORKS[n].cost, w.work_days(n)], func():
-				w.s.money -= WORKS[n].cost
+			_act(box, "%s: %d rupees, %d days" % [WORKS[n].name, w.work_cost(n), w.work_days(n)], func():
+				w.s.money -= w.work_cost(n)
 				k.work = n
 				k.left = w.work_days(n)
-				_siege(id), WORKS[n].tip, w.s.money >= WORKS[n].cost)
+				_siege(id), WORKS[n].tip + (". Your own cannon make it quicker and cheaper" if n == "guns" and w.s.cannon > 0 else ""), w.s.money >= w.work_cost(n))
 	var h := _flow(box)
 	_act(h, "Wait a day", _siege_days.bind(id, 1))
 	_act(h, "Wait five days", _siege_days.bind(id, 5))
@@ -1327,7 +1327,7 @@ func _battle(foes: Array, place: String, title: String, alone := false) -> void:
 		hero = {sex = w.s.me.sex, gear = _my_gear(true), hp = w.s.hp, full = w.full_hp(), sword = w.s.skill.sword, turban = World.data.samaj[w.s.me.samaj].colour, name = w.s.me.name},
 	}
 	if fight.why == "storm":
-		spec.siege = {city = fight.city, prep = fight.how, size = float(World.data.cities[fight.city].people)}
+		spec.siege = {city = fight.city, prep = fight.how, cannon = int(w.s.cannon), size = float(World.data.cities[fight.city].people)}
 		spec.land = World.data.cities[fight.city].land
 	fight.foes = foes
 	_leave_street()

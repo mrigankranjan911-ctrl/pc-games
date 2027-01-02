@@ -2,7 +2,7 @@
 
 Mount & Blade: Warband, but richer, in the India of March 1658. Asked for by Mrigank on 30 Dec 2026. Free hand on design.
 
-## Where it stands: 1.8.0
+## Where it stands: 1.9.0
 
 All 17 kingdoms, from first steps to their thrones. You can start in any of the 27 cities, and every city and village can be walked in.
 
@@ -99,6 +99,15 @@ All 17 kingdoms, from first steps to their thrones. You can start in any of the 
   - Saddle archery: the turn goes round by the horse's head, 150 degrees to the left and 100 to the right, because the bow's in the left hand. Before, it could stick on one side. The eyes follow the arrow.
   - Map (`terrain.gd`, `tools/topo_map.py`): real heights, seven kinds of land each with its own speed, mountains and sea that nobody can cross, passes, fords, ferries and roads. Everybody finds the fastest way. Rain slows the delta, snow the passes.
   - Foraging (F): a third slower, and the land feeds you: jungle best, desert hardly at all. In somebody's fields the village minds.
+- 1.9.0 (2 Jan 2027): gunpowder, and an army you design. Second of three builds.
+  - Trees (`data/trees.txt`, `army.gd`): nine peoples, 122 soldiers, ranks I to VI, eight arms (foot, heavy foot, pikes, bows, guns, horse, lancers, horse archers). A branch that reaches VI is what a people is famous for; one that stops at II or III is poor; some arms are missing altogether. Famous: Mughal horse and horse archers, Afghan jazails, Rajput heavy foot and lancers, Purbiya gunmen, Deccani heavy foot and lancers, southern foot, eastern heavy foot, forest bows, firangi musketeers. Buxar gunmen, pike blocks in the Carnatic and uniform Habshi heavy foot are this game's reading, not settled history for 1658.
+  - Pages (`army_pages.gd`, `figure.gd`): the trees, one soldier, promotion side by side, order of battle (front, behind, left, right, reserve, left in camp), barracks in your own city at half pay, powder and cannon.
+  - Guns (`gunfire.gd`): toradar, jazail, musket and snaphaunce, carbine, pistol, sher-bacha, and Akbar's Sangram as the twentieth legend. A ball lands at once and goes through mail. Men load standing still and fire in volleys. Matches go out in the rain (mid June to late September). Horses shy at the noise. A barrel of powder does for eight gunmen for one battle.
+  - Cannon: bought in twelve cities, four at most, or captured. Crews fire by themselves, or you lay one yourself (E). Your own make siege guns cheaper, quicker and better.
+  - Who beats whom, at equal strength and rank IV: pikes stop horse, horse and lancers ride down guns and bows, guns beat heavy foot, foot beats pikes. Rank II gunmen and pikes lose alone to plain foot, and need somebody in front of them. Armies of equal size and quality as kings field them: every pair of peoples four times over, averages from -0.23 (southern) to +0.19 (Mughal), and nobody wins against everybody (`tests/realm_balance.gd`).
+  - Orders by group: 1 everybody, 2 foot, 3 shooters, 4 horse, then F1 to F3. F4 holds fire.
+  - Fixed: street talk and news of lords shared one name in the save, so in 1.8 nobody in the street would talk in a new campaign, and a campaign from 1.7 showed no news of lords and missed its new levels and home city. Such saves repair themselves.
+  - Not in: camel guns, guns on elephants, war elephants. There are no models for them.
 
 ## What the player does, by stage
 
@@ -128,8 +137,8 @@ All 17 kingdoms, from first steps to their thrones. You can start in any of the 
 | In Warband | Here |
 | --- | --- |
 | Directional melee, shields | Yes, but blocks are by timing |
-| Mounted fighting, archery | Yes. Crossbows and throwing: not yet. Muskets: not yet |
-| Troop trees | Yes |
+| Mounted fighting, archery | Yes. Guns and cannon too. Crossbows and throwing: not yet |
+| Troop trees | Yes, nine, with branches, and you choose who stands where |
 | Map, parties, bandits, trade | Yes, with real distances and prices that move |
 | Companions | Yes, with stories, traits, promises and nights by the fire |
 | Tournaments | Not yet |
@@ -147,7 +156,7 @@ Claude owns the code and checks everything. Nyx (ChatGPT) writes people, talk, e
 
 ## Next
 
-Steps 3 and 4 of the political engine; what you build showing in the streets; matchlocks and elephants; tournaments; her 110 origins.
+Steps 3 and 4 of the political engine; 2.0: trade with Persia, ships and eleven cities; what you build showing in the streets; elephants; tournaments; her 110 origins.
 
 ## Still missing in the art
 

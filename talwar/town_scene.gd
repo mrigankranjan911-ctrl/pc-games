@@ -652,7 +652,7 @@ func _chat(p: Person, kind: String) -> void:
 	var pool: Array = World.data.street.get(kind, [])
 	if pool.is_empty():
 		return
-	var said: Array = w.s.get_or_add("heard", [])
+	var said: Array = w.s.get_or_add("street_heard", [])
 	var fresh := pool.filter(func(l): return not hash(l) in said)
 	if fresh.is_empty():
 		for l in pool:
@@ -671,6 +671,12 @@ func _chat(p: Person, kind: String) -> void:
 	var luck: Array = Estate.says(w, id).filter(func(l): return not hash(l) in said) if kind != "child" and World.data.fortunes.size() and (w.s.cities.has(id) or w.s.villages.has(id)) else []
 	if not luck.is_empty() and rng.randf() < 0.25:
 		fresh = luck
+	# Or guns. Everybody has an opinion about guns.
+	var arm: String = p.get_meta("arm", "")
+	var bang: String = ("gunner" if arm == "gun" else ("archer" if arm in ["bow", "horsebow"] else ["oldsword", "mates"][rng.randi() % 2])) if kind == "camp" else {soldier = ["gunner", "oldsword", "archer"][rng.randi() % 3], guard = "oldsword", widow = "wife"}.get(kind, "")
+	var guns: Array = World.data.guns.get(bang, []).filter(func(l): return not hash(l) in said)
+	if not guns.is_empty() and rng.randf() < (0.4 if arm in ["gun", "bow", "horsebow"] else 0.18):
+		fresh = guns
 	var l: String = fresh[rng.randi() % fresh.size()]
 	said.append(hash(l))
 	p.set_meta("says", l)

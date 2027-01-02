@@ -479,6 +479,8 @@ static func arsenal(c: Campaign, id: String) -> void:
 	var made: bool = id in FOUNDRIES and w.s.cities.has(id)
 	var box := c._page("Powder and guns", null, "A dark shed, a long way from the kitchens. Nobody here has a pipe, and only some of them have eyebrows.", 900)
 	c._note(box, "You have %d barrels of powder, %d cannon, and %d rupees. A battle would use %d barrels: one for every eight gunmen, and one for each cannon." % [w.s.powder, w.s.cannon, w.s.money, w.powder_need()], Kit.CREAM)
+	var said: Array = World.data.guns.lord
+	c._note(box, "The master of the guns is talking to somebody's treasurer. \"%s\"" % said[(int(w.s.day) + hash(id)) % said.size()])
 	var cost := powder_price(w, id)
 	var f := c._flow(box)
 	for n: int in [1, 5, 20]:
