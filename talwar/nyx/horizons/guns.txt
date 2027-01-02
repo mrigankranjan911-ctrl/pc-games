@@ -1,0 +1,86 @@
+# People talking about guns: who|line
+gunner|A match is a promise made of cord. Keep it dry.
+gunner|Powder first, ball second, and no one leaning over the pan.
+gunner|That barrel is hot. It does not care who owns the horse.
+gunner|The gun is loaded. The captain is still deciding where to stand.
+gunner|A slow fuse gives you time to regret a fast order.
+gunner|The spare flints are wrapped in cloth, away from the powder.
+gunner|If the rammer comes back short, we stop and look.
+gunner|The cannon crew wants more hands, not another speech.
+archer|While they tend the match, the bow is already drawn.
+archer|My string hates rain and the gunner hates everything.
+archer|A bow bends quietly. That is not the same as safely.
+archer|I can loose three shafts before the smoke clears.
+archer|The arrow knows its target. The wind does not.
+archer|Keep the quiver under the cloth; wet feathers fly poorly.
+archer|I do not envy the man who stands behind a gun.
+archer|When the match goes out, the bow still has work.
+oldsword|The blade has never needed a pouch of powder.
+oldsword|I will believe in the gun when it can climb the wall alone.
+oldsword|It takes four men to carry that thing and one to miss.
+oldsword|Smoke makes a fine curtain for a man with a sword.
+oldsword|The gunner calls it range. I call it distance from the argument.
+oldsword|My sword is ready before his fuse.
+oldsword|I have seen a gun frighten a horse. I have seen a horse frighten a gunner.
+oldsword|Give me a door and a blade; keep the wheeled thunder.
+wife|The match is drying by the hearth. I will not feed it to the fire.
+wife|He promised he would return before the powder got damp.
+wife|I packed his clean shirt and his spare matchcord. He forgot both.
+wife|The gun went to war. The debt stayed home.
+wife|I know the sound of his shot. I do not know where it lands.
+wife|He says the cannon is quiet now. The roof says otherwise.
+wife|I sold two pots for powder and bought one back cracked.
+wife|The child thinks every thunderclap is his father.
+lord|A gun crew costs more when it is frightened.
+lord|I need the powder ledger before I need the victory report.
+lord|That cannon can break a gate. It cannot hold the street afterward.
+lord|A matchlock line needs room, dry ground and a captain who can count.
+lord|Do not fire at the fort until the sappers are clear.
+lord|Who paid the powder maker? Ask him before asking me.
+lord|The enemy has guns too. This is becoming an expensive conversation.
+lord|If the barrel is borrowed, write down whose cart brings it back.
+
+# Five lines each for the battle moments: moment|line
+volley|The first rank kneels; the second waits for the smoke to lift.
+volley|Hold your fire until the flag drops, not until you feel brave.
+volley|The shot is away. Keep the line closed while the match burns.
+volley|A volley crosses the field; the dust answers before the men do.
+volley|Reload under cover. The next order will be late if you stare.
+misfire|The pan flashed and the barrel did not. Step aside and check it.
+misfire|Do not strike the match twice against the same wet cord.
+misfire|The charge is stuck. Clear the lane before anyone touches the rammer.
+misfire|A misfire buys a breath, not a second chance.
+misfire|The gunner's hands are steady; the powder is not.
+rain|The match is out. Cover the powder and keep the men under the bank.
+rain|Rain has taken the fuse. The archers are still in the field.
+rain|No shot until the pan is dry. The captain can wait with the rest of us.
+rain|Wrap the matchcord inside the coat; the rain is looking for it.
+rain|The powder turns to paste. The road turns to a river.
+elephant|The elephant heard the cannon before the driver did.
+elephant|Hold the shot until the elephant clears the line.
+elephant|A frightened elephant needs space. The gun needs space too.
+elephant|The beast is turning. Move the powder cart out of its path.
+elephant|Do not fire near the baggage animals unless the order is worth them.
+camelgun|The camel gun is set. Keep the animal's head away from the smoke.
+camelgun|The barrel is light enough to move, not light enough to ignore.
+camelgun|A zamburak shot can trouble a line. It will not break a fortress wall.
+camelgun|The camel has stopped. The gunner says the ground is soft.
+camelgun|Lower the barrel before the animal kneels; we learned that yesterday.
+cannon|The gun is aimed at the gate, not the people in the lane.
+cannon|The wheel sank in mud. Find timber before asking for another shot.
+cannon|The fuse is cut. Clear the crew and mark the range again.
+cannon|A cannon can open a wall and spend a week's wages in one breath.
+cannon|The ball struck stone. The masons will know by morning.
+
+# Evidence notes: subject|what is supported in 1658|source
+Purbiya and Buxar matchlockmen|Purbiyas served as foot matchlockmen; Buxar's later Baksariya specialization is especially documented in the 18th century, so do not make it a fixed 1658 caste identity.|Dirk H. A. Kolff, Naukar, Rajput, and Sepoy (Cambridge University Press, 1990); Pratyay Nath, War and the Non-Elite, Medieval History Journal 25 (2022).
+Turani horse archers|Mounted archery was a recognizable Central Asian/Timurid military practice, but Tūrānī was a flexible court and service identity; do not assign every Turani soldier the same weapon.|Oxford doctoral thesis, chapter on Tūrānī identity and mounted troopers: https://ora.ox.ac.uk/objects/uuid:db5c6a80-da54-48b0-b643-fd7bf98d4a08
+Rajput lancers|Rajput cavalry service is well attested; a lance is a plausible weapon, not an exclusive or universal Rajput marker.|Dirk H. A. Kolff, Naukar, Rajput, and Sepoy (Cambridge University Press, 1990).
+Barha Sayyids|Barha service traditions and cavalry charges belong to a lineage and its military households, not to all Sayyids or to a fixed gun unit.|Dirk H. A. Kolff, Naukar, Rajput, and Sepoy (Cambridge University Press, 1990); game-specific charge custom remains unsure.
+Maratha light horse|Maratha mounted forces were important, but 17th-century Deccan armies also used heavy cavalry, infantry and artillery; "light horse only" is misleading.|Stewart Gordon, The Marathas 1600–1818 (Cambridge University Press, 1993), ch. 2.
+Nair swordsmen|Early modern accounts describe Nāyars carrying swords, bows, arrows, bucklers and lances. These accounts do not establish a single uniform or universal 1658 role.|Duarte Barbosa, The Book of Duarte Barbosa (early 16th c.); Edgar Thurston, Castes and Tribes of Southern India, vol. V (1909), cited with period limits.
+Carnatic pikemen|A distinctive 1658 Carnatic pike formation is not established by the sources checked. Treat this as a local contingent or mark unsure.|unsure
+Habshi heavy infantry|Habshi soldiers held important military and political roles in the Deccan, but "heavy infantry" is not a safe universal equipment label.|Sultans of Deccan India, 1500–1700, Metropolitan Museum of Art (2015), essay on Habshis and military labor.
+Firangi gunners|European and other foreign specialists served in South Asian artillery, but a single standard "firangi gunner" kit is not supported.|Iqtidar Alam Khan, Gunpowder and Firearms: Warfare in Medieval India (Oxford University Press, 2004); exact 1658 unit makeup unsure.
+Ahom river guns|Ahom forces used firearms and cannon in the 17th century, while river war-boats carried light guns in the wider Bengal-Assam theatre; exact 1658 issue and boat fit is unsure.|Sanjeeb Kakoty, Science, Technology and Social Formation in Medieval Assam (Foundation Books/Cambridge, 2012); Pratyay Nath, States in India c.1300–1800, IGNOU, unit 13. Exact 1658 boat fit unsure.
+Zamburak camel guns|Safavid-era swivel guns called zanbūrak were mounted on camels; use as mobile field pieces, not siege cannon.|Encyclopaedia Iranica, Firearms i. History: https://www.iranicaonline.org/articles/firearms-i-history/
