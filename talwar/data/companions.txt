@@ -54,7 +54,7 @@ zohra|Zohra Daryai|f|29|turks|M|-|kandahar|Gunner|42|train 4,scout 3|gold|battle
 saffar|Saffar Quli|m|34|turks|M|-|kandahar|Courier|55|scout 5,talk 3|home|trade|cruelty|zohra|120|He carries letters through the pass in the lining of his boot and keeps the boot on at supper.
 bronze|Maya Shakya|f|27|hills|B|-|kathmandu|Bronze caster|38|trade 4,learn 3|learning|learning|cruelty|karma|160|Her bells ring clean because she listens to the mold before she pours.
 karma|Karma Tamang|m|31|hills|B|-|kathmandu|Mountain guide|62|scout 8,train 2|peace|peace|lies|bronze|180|He has never been lost. He is tired of people asking him to prove it.
-dolkar|Dolkar Angmo|f|25|hills|B|-|leh|Wool trader|30|trade 6,heal 2|trade|trade|cruelty|tsering|150|She can price raw wool in a snow squall and refuses to let anyone call that magic.
+dolkar|Dolkar Angmo|f|25|hills|B|-|leh|Wool trader|30|trade 6,heal 2|trade|trade|cruelty|tseringguide|150|She can price raw wool in a snow squall and refuses to let anyone call that magic.
 tseringguide|Tsering Stobdan|m|36|hills|B|-|leh|Pass guide|65|scout 8,heal 2|peace|honour|lies|dolkar|200|He ties knots that can be undone with mittens on and speaks only when the weather changes.
 kamlicaster|Budhri Bhatra|f|24|forest|H|-|bastar|Metal caster|35|learn 4,trade 3|learning|learning|cruelty|jogpaln|150|She makes lost-wax brass figures and checks the furnace herself before dawn.
 jogpaln|Jogpal Netam|m|33|forest|H|-|bastar|Iron smelter|58|train 4,trade 4|trade|trade|lies|kamlicaster|170|He can tell bad ore by its first sparks and dislikes orders from people who have never fed a furnace.

@@ -25,7 +25,7 @@ func _init() -> void:
 		var h := t.half
 		var views := {street = [Vector3(1.5, 1.75, -h.y + 14), Vector3(-1.5, 2.6, 0)], shop = [Vector3(-t.street + 5.5, 1.7, -h.y + 21), Vector3(-t.street - 0.5, 1.9, -h.y + 25)], square = [Vector3(3, 2.0, x - 17), Vector3(-6, 4, x + 10)], lane = [Vector3(t.street + 7.1 + 1.6, 1.7, -h.y + 12), Vector3(t.street + 7.1 + 1.9, 2.2, 0)], palace = [Vector3(3, 2.4, h.y - 42), Vector3(0, 7, h.y - 10)], air = [Vector3(26, 30, -h.y - 8), Vector3(-4, 0, 12)], big_a = [Vector3(-h.x + 26, 3.0, x - 3), Vector3(-h.x + 17, 5.5, x + 17)], big_b = [Vector3(h.x - 32, 3.0, x + 1), Vector3(h.x - 14, 5, x - 15)], inn = [Vector3(h.x - 14, 1.8, x + 6), Vector3(h.x - 19, 2, x + 24)]}
 		if not t.is_city:
-			views = {air = [Vector3(14, 11, -h.y - 4), Vector3(0, 1, 4)], street = [Vector3(5, 1.9, -12), Vector3(-4, 1.5, 6)]}
+			views = {air = [Vector3(14, 11, -h.y - 4), Vector3(0, 1, 4)], street = [Vector3(5, 1.9, -12), Vector3(-4, 1.5, 6)], shrine = [Vector3(-9, 2.2, -7), Vector3(-15, 1.8, -13)], in_ = [t.start + Vector3(0, 1.8, 0), Vector3(0, 1.5, 6)]}
 		var only := OS.get_environment("VIEWS")
 		for v: String in views:
 			if only != "" and not v in only.split(" "):

@@ -64,11 +64,15 @@ func _init() -> void:
 	await process_frame
 	app.practice.size = r.randi() % 2
 	var faiths := ["H", "M", "S", "J", "X"]
-	app.hero = {name = "Soak", sex = "f" if r.randf() < 0.4 else "m", age = 23, faith = faiths[r.randi() % 5], samaj = "rajputs", home = World.data.cities.keys()[r.randi() % 27], past = "soldier", face = "-", wild = r.randi() % 3}
+	app.hero = {name = "Soak", sex = "f" if r.randf() < 0.4 else "m", age = 23, faith = faiths[r.randi() % 5], samaj = "rajputs", home = World.data.cities.keys()[r.randi() % World.data.cities.size()], past = "soldier", face = "-", wild = r.randi() % 3}
 	app.begin()
 	var c = app.campaign
 	c.w.s.money = 60000
 	c.w.s.renown = 400.0
+	if a.size() > 2:       # a sailor: owns a ship, and is mostly at sea
+		var port: String = Abroad.PORTS[r.randi() % Abroad.PORTS.size()]
+		Abroad.buy(c.w, Abroad.SHIPS.keys()[r.randi() % 3], port)
+		c.w.s.pos = World.data.cities[port].at
 	var from := Time.get_ticks_msec()
 	for round_ in int(a[1]):
 		c = app.campaign
@@ -105,10 +109,30 @@ func _init() -> void:
 				press(c.top, ["Menu"])
 			continue
 		var x := r.randf()
+		if a.size() > 2 and x < 0.7:
+			var port: String = Abroad.PORTS[r.randi() % Abroad.PORTS.size()]
+			if Abroad.afloat(c.w):
+				trail.append("[steer to %s]" % port)
+				Abroad.steer(c.w, Abroad.dock(port), port)
+				for i in 40:
+					if not c.open and not c.street and not app.busy():
+						c._process(0.1)
+			else:
+				var mine: Array = c.w.s.ships.filter(func(v): return v.job == "" and v.port != "")
+				if mine.size():
+					trail.append("[board at %s]" % mine[0].port)
+					c.w.s.pos = World.data.cities[mine[0].port].at
+					Abroad.board(c.w, mine[0].port, "", mine[0])
+				else:
+					trail.append("[harbour %s]" % port)
+					c.w.s.pos = World.data.cities[port].at
+					c._ride(c.w.s.pos, port, -1)
+			await frames(2)
+			continue
 		if x < 0.2:
 			press(c.top)
 		elif x < 0.6:
-			var id: String = World.data.cities.keys()[r.randi() % 27] if r.randf() < 0.6 else World.data.villages.keys()[r.randi() % World.data.villages.size()]
+			var id: String = World.data.cities.keys()[r.randi() % World.data.cities.size()] if r.randf() < 0.6 else World.data.villages.keys()[r.randi() % World.data.villages.size()]
 			trail.append("[to %s]" % id)
 			c.w.s.pos = World.data.cities[id].at if World.data.cities.has(id) else World.data.villages[id].at
 			c._ride(c.w.s.pos, id, -1)

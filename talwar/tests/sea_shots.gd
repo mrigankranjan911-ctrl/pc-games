@@ -57,6 +57,10 @@ func _init() -> void:
 		w.go(World.data.cities.goa.at, "goa")
 		for i in 22: w.step(0.1)
 		w.news.clear()
+		c.close()
+		w.s.parties = w.s.parties.filter(func(p): return p.pos.distance_to(w.s.pos) > 160.0)
+		for i in 3: await process_frame
+		c.set_process(false)
 		for v in [["own", w.s.pos, 2.0], ["west", Vector2(500, 1150), 0.9], ["persia", Vector2(360, 640), 1.5], ["south", Vector2(1500, 2100), 0.9], ["bay", Vector2(1700, 1450), 1.3]]:
 			c.map.goal_zoom = v[2]
 			c.map.zoom = v[2]

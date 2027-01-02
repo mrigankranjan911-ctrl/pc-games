@@ -180,7 +180,8 @@ func talking() -> void:
 				had.append(id + "/" + t.moment)
 		check("stranger" in seen and "married" in seen and "lover" in seen and ("answer" in seen) == w.may_court(id), "%s talks in order: %s" % [id, seen])
 		w.s.kin[id] = kept
-	for id in World.data.people:
+	for id: String in World.data.comps:
+		check(World.data.comps.has(World.data.comps[id].clash) and World.data.comps[id].clash != id, id + " has a rival who exists")
 		var st: Dictionary = w.s.comps[id]
 		check(w.next_talk(id).get("moment", "") == "stranger", id + " starts as a stranger")
 		had.append(id + "/stranger")

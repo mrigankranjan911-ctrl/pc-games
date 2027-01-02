@@ -978,7 +978,7 @@ func _village() -> void:
 				continue
 			var d := (16.2 if i % 2 else 25.0) + rng.randf_range(-1.2, 1.2)
 			var at := Vector3(cos(a) * d, 0, sin(a) * d)
-			if at.distance_to(pond) < 12.5:
+			if at.distance_to(pond) < 12.5 or at.distance_to(shrine) < 7.6:
 				continue
 			_hut(at, -a - PI / 2.0 + rng.randf_range(-0.2, 0.2) * (2.5 if wild else 1.0), kind)
 			await pace.rest()
@@ -1588,6 +1588,9 @@ func _haystack(p: Vector3) -> void:
 
 func _shrine(p: Vector3) -> void:
 	var c := Color(0.92, 0.88, 0.80)
+	if S.kind in ["newar", "ladakhi", "arakan"] or of_city in ["kandy", "colombo"]:
+		_chorten(p)
+		return
 	M.box(p, Vector3(3.6, 0.6, 3.6), c.darkened(0.15), Masonry.STONE)
 	M.box(p + Vector3(0, 0.6, 0), Vector3(2.4, 2.1, 2.4), c)
 	M.arch(p + Vector3(-0.8, 0.6, 1.22), Vector3(1, 0, 0), Vector3(0, 0, 1), 1.6, 2.0, 0.9, 1.1, 0.4, 0.5, c, Masonry.PLASTER, Color(0.45, 0.16, 0.10), Color(0.80, 0.36, 0.16), 3)
@@ -1597,6 +1600,32 @@ func _shrine(p: Vector3) -> void:
 		M.dome(p + Vector3(0, 2.7, 0), 1.2, Color(0.50, 0.66, 0.54), 12)
 	M.solid(p, Vector3(3.6, 3.0, 3.6))
 
+
+
+## The small stupa at the edge of a Buddhist village, the way each country builds it.
+func _chorten(p: Vector3) -> void:
+	var white := Color(0.93, 0.91, 0.86)
+	var gold := Color(0.86, 0.64, 0.24)
+	var stone := Color(0.66, 0.62, 0.56)
+	match S.kind:
+		"ladakhi":     # steps, a pot and thirteen red rings
+			for i in 4:
+				M.box(p + Vector3(0, i * 0.42, 0), Vector3(3.6 - i * 0.5, 0.42, 3.6 - i * 0.5), white if i else stone, Masonry.PLASTER)
+			M.lathe(p + Vector3(0, 1.68, 0), [Vector2(0.75, 0), Vector2(1.05, 1.1), Vector2(0.55, 1.5)], 12, white, Masonry.PLASTER)
+			M.lathe(p + Vector3(0, 3.18, 0), [Vector2(0.36, 0), Vector2(0.12, 1.5), Vector2(0.3, 1.55), Vector2(0.0, 1.9)], 8, Color(0.66, 0.24, 0.16), Masonry.PLASTER)
+		"newar":       # a low dome, a square face, a gilded spire
+			M.box(p, Vector3(3.6, 0.5, 3.6), Color(0.60, 0.34, 0.26), Masonry.BRICK)
+			M.lathe(p + Vector3(0, 0.5, 0), [Vector2(1.55, 0), Vector2(1.5, 0.5), Vector2(1.1, 1.1), Vector2(0.4, 1.4)], 14, white, Masonry.PLASTER)
+			M.box(p + Vector3(0, 1.85, 0), Vector3(0.9, 0.6, 0.9), gold)
+			M.lathe(p + Vector3(0, 2.45, 0), [Vector2(0.5, 0), Vector2(0.1, 1.3), Vector2(0.24, 1.35), Vector2(0.0, 1.7)], 10, gold)
+		"arakan":      # one long bell of dark stone
+			M.lathe(p, [Vector2(1.8, 0), Vector2(1.8, 0.6), Vector2(1.45, 0.6), Vector2(1.4, 1.3), Vector2(0.9, 2.3), Vector2(0.5, 2.9), Vector2(0.18, 4.1), Vector2(0.0, 4.5)], 10, stone.darkened(0.1), Masonry.STONE)
+		_:             # a white bubble, a box and a needle
+			M.box(p, Vector3(3.6, 0.5, 3.6), stone, Masonry.STONE)
+			M.lathe(p + Vector3(0, 0.5, 0), [Vector2(1.6, 0), Vector2(1.6, 0.3), Vector2(1.4, 0.3), Vector2(1.45, 0.9), Vector2(1.0, 1.8), Vector2(0.35, 2.1)], 14, white, Masonry.PLASTER)
+			M.box(p + Vector3(0, 2.55, 0), Vector3(0.8, 0.45, 0.8), white)
+			M.lathe(p + Vector3(0, 3.0, 0), [Vector2(0.3, 0), Vector2(0.06, 1.2), Vector2(0.0, 1.4)], 8, white)
+	M.solid(p, Vector3(3.6, 3.0, 3.6))
 
 
 func _crops(at: Vector3) -> void:

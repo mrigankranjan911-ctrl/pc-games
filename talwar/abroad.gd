@@ -479,7 +479,10 @@ static func buy(w: World, kind: String, port: String) -> Dictionary:
 	for x in w.s.ships:
 		id = maxi(id, x.id + 1)
 	var taken: Array = w.s.ships.map(func(x): return x.name)
-	var x := {id = id, kind = kind, name = NAMES.filter(func(n): return not n in taken)[w.rng.randi() % (NAMES.size() - taken.size())], port = port, hull = d[4], job = ""}
+	var free: Array = NAMES.filter(func(n): return not n in taken)
+	if free.is_empty():
+		free = ["%s the %dth" % [NAMES[id % NAMES.size()], 2 + id / NAMES.size()]]
+	var x := {id = id, kind = kind, name = free[w.rng.randi() % free.size()], port = port, hull = d[4], job = ""}
 	w.s.money -= d[1]
 	w.s.ships.append(x)
 	return x

@@ -6,7 +6,7 @@ The Godot version for every game is in `GODOT_VERSION`.
 | Folder | What it is |
 | --- | --- |
 | `test-game` | A tiny game that proves the build and download path. Not a real game. |
-| `talwar` | Mount & Blade: Warband in the India of 1658. All 17 kingdoms, from first steps to the throne. |
+| `talwar` | Mount & Blade: Warband in the India of 1658. All 24 kingdoms, from first steps to the throne, with guns, ships and trade abroad. |
 
 ## Playing
 
