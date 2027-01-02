@@ -29,6 +29,6 @@ rajasinha|Rajasinha II|kandy|ruler|kandy|50|hills|B|rajasinha|110|cunning|peace|
 alakesh|Alakesh Mudali|kandy|great|kandy|43|hills|B|alakesh|68|solemn|land|He walks the ridge paths before rain and returns with one fewer sandal.
 bandara|Bandara Nilame|kandy|zamindar|kandy|36|hills|B|bandara|46|proud|honour|He thinks a court should hear the village before it hears the drummer.
 adrian|Adriaan van der Meyden|dutch|ruler|colombo|48|firangis|X|adrian|90|cold|trade|He governs the Company's Ceylon settlement as Colombo changes hands and accounting systems.
-hulft|Gerard Hulft|dutch|great|colombo|41|firangis|X|hulft|78|ambitious|battle|He died during the siege of Colombo in 1656; in this world, his company still argues over his unfinished orders.
+cornelis|Cornelis Voss|dutch|great|colombo|41|firangis|X|cornelis|78|ambitious|battle|He calls the Company's ledgers ships: each has cargo, leaks and a man swearing it is seaworthy.
 willem|Willem Coster|dutch|great|colombo|55|firangis|X|willem|60|careful|trade|He keeps cargo tallies in a hand so small that even the errors need a lens.
 pieter|Pieter van Rijn|dutch|zamindar|colombo|33|firangis|X|pieter|39|greedy|gold|He has a chest of cinnamon samples and no room left for another promise.
