@@ -27,11 +27,12 @@ Ring: when somebody swings at you a ring closes. Block as it shuts.
 Hits: a white cross means you cut him, grey that his armour took most of it, red a head or a kill, and a blue bar that he blocked. A red arc shows where a blow on you came from.
 Feint: press block while your sword is drawn back.
 Orders: F1 hold here, F2 follow me, F3 charge.
-On a horse: W spurs him on, S reins him in, and Shift holds him to a trot. Q changes weapon. With a bow, hold the left button to draw, aim with the middle of the screen, and let go.
+On a horse: W spurs him on, S reins him in, and Shift holds him to a trot. E gets you down when he's slow, and up again beside any horse without a rider. Q changes weapon.
+With a bow: hold the left button to draw, aim with the middle of the screen, and let go. From the saddle you can shoot ahead, to both sides, and back over your left hip. Walk over arrows in the ground, or a fallen archer, to pick them up. Your baggage, under the pennant where you started, has more, and a fresh shield (E).
 Cheats: Ctrl+X gives you 10,000 rupees, and Ctrl+H full health.
 In a street: E talks, Tab opens the town's menu, Shift runs, and L leaves.
 In a siege: stay with the ram or the gate crew until the gate's down, then get inside.
-On the map: click to ride. Drag or use W A S D to look round, and the wheel to zoom. Shift goes faster, Space waits, Esc is the menu."
+On the map: click to ride. F forages as you go. Drag or use W A S D to look round, and the wheel to zoom. Shift goes faster, Space waits, Esc is the menu."
 const HOW := "You start with a handful of men. Fight bandits, help villages, trade and take pay from lords until people know your name.
 
 Renown lets you lead more men and join a kingdom. An oath brings villages. Ask your ruler what he'd have you do: each of the 17 has four tasks, and what you choose changes his kingdom. A gold flag on the map shows where to go.
@@ -41,6 +42,12 @@ In every city you can walk through the palace gate to the throne room, and throu
 Your first six battles are the gentlest. After that they mean it. Settings has a slower pace for fights.
 
 There are three ways to a throne. Finish his tasks and be named his heir, take it at night with his own lords, or take a city by storm and call it yours. Every old throne has its own way of making a king.
+
+Mountains and the sea can't be crossed: your men find the passes, roads and fords by themselves, and the quickest way isn't always the shortest. Jungle, hills and sand are slow. Foraging (F) feeds you from the land.
+
+Work you've finished keeps for a year, and a steward pays if the lord's away. The Journal's gold names show on the map. Lords are shown where somebody last saw them, so talk to people of his realm for fresher news.
+
+Love never fades by itself. It falls only when you do something that person can't forgive. Whoever doesn't ride with you lives in your house, which you can buy in any friendly city.
 
 Men eat every day and are paid every week. They like more than one kind of food, and salt. Warband shows what lifts their spirits and what sinks them. Buy where a thing's made (green) and sell where it's wanted (gold).
 

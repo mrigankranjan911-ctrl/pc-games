@@ -11,6 +11,7 @@ var bank := 0.0
 var spine := -1
 var gone := -1.0            ## seconds since it lost its rider or its life
 var dead := false
+var waits := false          ## its rider got down, and it stands where he left it
 var at := Vector3.ZERO
 var beat := 0.0
 var beat_due := false
@@ -91,6 +92,11 @@ func wander(dt: float) -> void:
 	if dead:
 		if gone > 3.0:
 			player.active = false
+		return
+	if waits:
+		gone = 0.0
+		h.ride(Vector2.ZERO, dt)
+		sync(dt)
 		return
 	h.ride(Vector2(sin(gone * 0.7 + phase * 6.0) * 0.35, 0.8 if gone < 9.0 else (-0.2 if h.v > 0.3 else 0.0)), dt)
 	at += h.forward() * h.v * dt

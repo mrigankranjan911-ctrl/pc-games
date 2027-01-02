@@ -17,6 +17,9 @@ var moved := 0.0
 var hover := {}
 var clock := 0.0
 var shade: GradientTexture2D
+var names: Array = []          ## what's written on the map: [kind, name, at, size, slant]
+var ferries: PackedVector2Array = []
+var pin := {}                  ## a place somebody has told you about: {at, text, note}
 
 
 func _ready() -> void:
@@ -37,6 +40,61 @@ func _ready() -> void:
 	shade.gradient = Gradient.new()
 	shade.gradient.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
 	shade.gradient.colors = PackedColorArray([Color(1, 1, 1, 0.55), Color(1, 1, 1, 0.34), Color(1, 1, 1, 0)])
+
+
+	for l in Story._lines("map_labels"):
+		names.append([l[0], l[1], Vector2(float(l[2]), float(l[3])), float(l[4]), deg_to_rad(float(l[5]))])
+	Terrain.read()
+	for y in Terrain.tall:
+		for x in Terrain.wide:
+			var f := Terrain.bits[(y * Terrain.wide + x) * 3 + 2]
+			if f & Terrain.FORD and not f & Terrain.ROAD:
+				ferries.append(Vector2(x, y) * Terrain.CELL + Vector2(4, 4))
+
+
+## Puts a pin in the map and looks at it.
+func show_pin(at: Vector2, text: String, note := "") -> void:
+	pin = {at = at, text = text, note = note}
+	follow = false
+	goal_zoom = maxf(goal_zoom, 1.9)
+	zoom = goal_zoom
+	off = (size / 2.0 - at * zoom).clamp(size - SIZE * zoom, Vector2.ZERO)
+
+
+const INKS := {sea = Color(0.72, 0.86, 0.90, 0.75), range = Color(0.20, 0.12, 0.08, 0.80), land = Color(0.24, 0.15, 0.08, 0.62), river = Color(0.10, 0.22, 0.34, 0.85), pass_ = Color(0.30, 0.10, 0.06, 0.95)}
+
+func _written(view: Rect2) -> void:
+	for n in names:
+		var kind: String = n[0]
+		if kind == "river" and zoom < 1.25 or kind == "pass" and zoom < 1.45 or n[3] < 13 and zoom < 1.05:
+			continue
+		var at := scr(n[2])
+		if not view.has_point(at):
+			continue
+		var px := int(n[3] * clampf(zoom, 0.6, 2.2) * (0.72 if kind != "pass" else 0.62))
+		var t: String = n[1].to_upper() if kind in ["sea", "range"] else n[1]
+		var wide := Kit.head.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+		if kind == "pass":
+			var k := 0.8 + zoom * 0.25
+			for q in [[1.5, Color(0.95, 0.90, 0.78)], [0.0, INKS.pass_]]:
+				var g: float = q[0]
+				over.draw_colored_polygon(PackedVector2Array([at + Vector2(-8 * k - g, 4 * k + g), at + Vector2(-3.5 * k, -5 * k - g * 1.5), at + Vector2(1 * k + g, 4 * k + g)]), q[1])
+				over.draw_colored_polygon(PackedVector2Array([at + Vector2(-1 * k - g, 4 * k + g), at + Vector2(3.5 * k, -5 * k - g * 1.5), at + Vector2(8 * k + g, 4 * k + g)]), q[1])
+			_text(at + Vector2(0, 8 * k + px * 0.7), t, px + 2, Kit.CREAM, Kit.semi)
+			continue
+		over.draw_set_transform(at, n[4], Vector2.ONE)
+		var c: Color = INKS[kind]
+		if kind != "sea":
+			over.draw_string_outline(Kit.head, Vector2(-wide / 2.0, px * 0.35), t, HORIZONTAL_ALIGNMENT_LEFT, -1, px, 4, Color(0.96, 0.92, 0.78, 0.55))
+		over.draw_string(Kit.head, Vector2(-wide / 2.0, px * 0.35), t, HORIZONTAL_ALIGNMENT_LEFT, -1, px, c)
+		over.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	if zoom > 1.9:
+		for f in ferries:
+			var at := scr(f)
+			if view.has_point(at):
+				over.draw_arc(at + Vector2(0, -3), 7.0, 0.35, PI - 0.35, 12, Color(0.16, 0.09, 0.05), 4.0, true)
+				over.draw_line(at + Vector2(0, 3), at + Vector2(0, -8), Color(0.16, 0.09, 0.05), 1.6, true)
+				over.draw_colored_polygon(PackedVector2Array([at + Vector2(1, -8), at + Vector2(7, -1), at + Vector2(1, -1)]), Color(0.95, 0.88, 0.70))
 
 
 func _process(dt: float) -> void:
@@ -100,7 +158,7 @@ func _under(m: Vector2) -> Dictionary:
 func _gui_input(e: InputEvent) -> void:
 	if e is InputEventMouseButton:
 		if e.button_index == MOUSE_BUTTON_WHEEL_UP and e.pressed:
-			goal_zoom = minf(goal_zoom * 1.15, 3.4)
+			goal_zoom = minf(goal_zoom * 1.15, 4.4)
 		elif e.button_index == MOUSE_BUTTON_WHEEL_DOWN and e.pressed:
 			goal_zoom = maxf(goal_zoom / 1.15, maxf(size.x / SIZE.x, size.y / SIZE.y))
 		elif e.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]:
@@ -177,6 +235,7 @@ func _paint() -> void:
 		var c := w.realm_colour(w.s.cities[id].realm)
 		var r := 74.0 * zoom
 		over.draw_texture_rect(shade, Rect2(scr(World.data.cities[id].at) - Vector2(r, r), Vector2(r, r) * 2), false, Color(c, 0.62))
+	_written(view)
 	# The road ahead
 	if not w.s.path.is_empty():
 		var from := scr(w.s.pos)
@@ -216,6 +275,12 @@ func _paint() -> void:
 		var f := scr(Crowns.where(w, mine)) + Vector2(12, -16)
 		over.draw_line(f, f + Vector2(0, -24), Color("3a2412"), 3.0, true)
 		over.draw_colored_polygon(PackedVector2Array([f + Vector2(0, -25), f + Vector2(20, -19), f + Vector2(0, -12)]), Kit.GOLD)
+	if not pin.is_empty():
+		var at := scr(pin.at)
+		over.draw_arc(at, 15.0 + sin(clock * 3.0) * 3.0, 0, TAU, 32, Color(Kit.GOLD, 0.9), 2.5, true)
+		_text(at + Vector2(0, -26), pin.text, 17, Kit.GOLD, Kit.semi)
+		if pin.note != "":
+			_text(at + Vector2(0, 46), pin.note, 13, Kit.CREAM, Kit.body)
 	for p in w.s.parties:
 		if not seen(p) and not p.has("van"):      # your own men write to you
 			continue

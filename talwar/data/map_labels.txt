@@ -1,0 +1,66 @@
+# What's written on the map. kind|name|map x|map y|size|slant in degrees
+sea|The Arabian Sea|467|1581|30|0
+sea|The Bay of Bengal|1770|1699|30|0
+sea|The Laccadive Sea|989|2158|18|0
+sea|Palk Strait|1285|2017|10|-20
+range|The Himalaya|1483|809|24|24
+range|The Karakoram|1104|402|16|30
+range|The Hindu Kush|737|413|17|-25
+range|Tibet|1787|636|26|0
+range|Pir Panjal|1007|578|10|38
+range|The Sulaiman hills|700|776|12|78
+range|The Aravallis|918|1095|12|-58
+range|The Vindhyas|1196|1201|13|-8
+range|The Satpuras|1127|1315|12|-6
+range|The Sahyadri|942|1610|12|82
+range|The Nilgiris|1113|1936|9|0
+range|The Naga hills|2120|1066|11|-50
+range|The Arakan Yoma|2123|1418|11|80
+range|The Eastern Ghats|1466|1524|12|-42
+land|The Thar|800|977|20|0
+land|Gondwana|1351|1290|17|0
+land|The Doab|1256|974|12|38
+land|Panjab|892|736|15|0
+land|Sindh|634|1041|14|0
+land|Malwa|1104|1188|13|0
+land|Kathiawar|780|1315|13|0
+land|Khandesh|1007|1373|11|0
+land|The Deccan|1150|1515|20|0
+land|The Carnatic|1253|1910|12|70
+land|Malabar|1067|2006|10|65
+land|Orissa|1563|1364|13|0
+land|Bengal|1793|1173|17|0
+land|Assam|2045|1012|14|-15
+land|Awadh|1368|996|12|0
+land|Registan|450|763|13|0
+land|Makran|352|1060|13|0
+land|The Terai|1431|948|10|18
+land|Ceylon|1354|2118|12|0
+land|The Rann|737|1188|11|0
+land|Bundelkhand|1265|1117|11|0
+land|Berar|1179|1397|11|0
+land|Telingana|1259|1554|11|0
+land|Jharkhand|1603|1210|11|0
+land|Arakan|2051|1358|10|70
+river|Indus|642|939|12|-50
+river|Ganga|1359|1053|12|35
+river|Yamuna|1159|939|11|62
+river|Brahmaputra|1965|1057|12|0
+river|Narmada|1035|1287|11|-4
+river|Godavari|1202|1488|11|8
+river|Krishna|1136|1664|11|-8
+river|Kaveri|1196|1974|10|10
+river|Chambal|1070|1104|10|-50
+river|Satluj|915|792|10|-30
+river|Helmand|352|736|10|-45
+river|Chenab|909|656|9|-35
+pass|The Khyber|788|527|11|0
+pass|The Bolan|570|812|11|0
+pass|Zoji La|1041|513|11|0
+pass|Banihal|989|568|11|0
+pass|Bhor Ghat|920|1504|11|0
+pass|Thal Ghat|932|1448|11|0
+pass|Palghat|1107|1975|11|0
+pass|The Kuti road|1642|926|11|0
+pass|Chang La|1196|537|11|0
+pass|The An pass|2102|1434|11|0

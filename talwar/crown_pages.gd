@@ -51,7 +51,7 @@ static func task(c: Campaign, realm: String, back: Callable) -> void:
 		c._note(box, "You'll fight there alone." if int(a[2]) == 1 else "About %d men are waiting there, and they're good. You've got %d." % [int(a[2]), c.w.fit_men()])
 	elif a[0] == "go":
 		var far: float = c.w.s.pos.distance_to(Crowns.where(c.w, realm))
-		c._note(box, "%s is about %d days' ride." % [Crowns.place_name(a[1]), maxi(1, int(far / maxf(c.w.speed(), 1.0)))] if far > 16 else "You needn't go far.")
+		c._note(box, "%s is about %d days' ride." % [Crowns.place_name(a[1]), maxi(1, roundi(c.w.days_to(Crowns.where(c.w, realm))))] if far > 16 else "You needn't go far.")
 	elif a[0] == "beat":
 		var whose := "robbers" if a[1] == "bandits" else c.w.realm_name(a[1]) + "'s men"
 		c._note(box, "They're already in %s's country. A gold flag on the map will show you the nearest: click it, and you'll ride after them." % c.w.realm_name(realm))

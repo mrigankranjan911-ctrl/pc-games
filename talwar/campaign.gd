@@ -95,7 +95,7 @@ func refresh() -> void:
 	stat_labels.money.text = "%d rupees" % w.s.money
 	stat_labels.men.text = "%d of %d" % [w.men(), w.max_men()] + (" (%d hurt)" % (w.men() - w.fit_men()) if w.fit_men() < w.men() else "")
 	var fd := w.food_days()
-	stat_labels.food.text = "%d days" % int(fd)
+	stat_labels.food.text = "%d days%s" % [int(fd), ", foraging" if w.s.get("forage", false) else ""]
 	stat_labels.food.add_theme_color_override("font_color", Kit.ROSE if fd < 4 else Kit.CREAM)
 	stat_labels.renown.text = "%d renown" % int(w.s.renown)
 	stat_labels.morale.text = "spirits %d" % int(w.s.morale)
@@ -115,6 +115,8 @@ func _process(dt: float) -> void:
 		Depot.start(w.s.at if w.s.at != "" else str(w.s.get("goal", "")))
 	if open or app.busy() or street:
 		return
+	if not map.pin.is_empty() and map.pin.at.distance_to(w.s.pos) < 9.0:
+		map.pin = {}
 	var moving: bool = not w.s.path.is_empty() or w.s.get("hunt", -1) >= 0
 	var hold: bool = w.s.get("wait_until", 0.0) > w.s.day
 	var fast := 4.0 if Input.is_physical_key_pressed(KEY_SHIFT) else 1.0
@@ -124,6 +126,12 @@ func _process(dt: float) -> void:
 	elif map.hover.has("band") and not w.party(map.hover.band).is_empty():
 		var p := w.party(map.hover.band)
 		foot.text = "%s, %d men. %s" % [p.name, p.men, _odds_text(w.power(), w.party_power(p))]
+	elif map.hover.is_empty() and not moving and not waiting and not hold:
+		var under := Terrain.words((map.get_local_mouse_position() - map.off) / map.zoom, w.s.day)
+		if under != "":
+			foot.text = "%s.  Click to go there.  Space to wait.  F to %s." % [under, "stop foraging" if w.s.get("forage", false) else "forage"]
+	elif moving:
+		foot.text = "Riding through %s.  Hold Shift to go faster, Space to stop." % World.uncap(Terrain.words(w.s.pos, w.s.day))
 	if not (moving or waiting or hold):
 		return
 	var met := w.step(minf(dt, 0.1) / DAY_SECS * fast)
@@ -134,9 +142,15 @@ func _process(dt: float) -> void:
 		meet(met)
 
 
+var _tip_of: Array = ["", Vector2.INF, 0.0]
+
 func _place_tip(id: String) -> String:
 	var at: Vector2 = World.data.cities[id].at if World.data.cities.has(id) else World.data.villages[id].at
-	var days: float = w.s.pos.distance_to(at) / w.speed()
+	if _tip_of[0] != id or _tip_of[1].distance_to(w.s.pos) > 3.0:      # finding the way isn't free, so once will do
+		_tip_of = [id, w.s.pos, w.days_to(at)]
+	var days: float = _tip_of[2]
+	if days == INF:
+		return "%s. There's no way there over land." % (World.data.cities[id].name if World.data.cities.has(id) else World.data.villages[id].name)
 	if World.data.cities.has(id):
 		return "%s, held by %s. About %.1f days away." % [World.data.cities[id].name, w.realm_name(w.s.cities[id].realm), days]
 	var v: Dictionary = World.data.villages[id]
@@ -148,7 +162,7 @@ func _digest() -> void:
 		var n: Dictionary = w.news.pop_front()
 		match n.kind:
 			"news": say(n.text, n.get("big", false))
-			"arrive", "event", "captive", "left", "reign", "vow": queue.append(n)
+			"arrive", "event", "captive", "left", "reign", "vow", "suitor": queue.append(n)
 	if not open and not queue.is_empty():
 		var n: Dictionary = queue.pop_front()
 		match n.kind:
@@ -161,6 +175,7 @@ func _digest() -> void:
 			"event": event(n.event)
 			"captive": captive(n.id)
 			"reign": ReignPages.told(self, n.what)
+			"suitor": House.suitor(self, n.id)
 			"vow":
 				var o := Story.find(n.tag)
 				var box := _page({vow_kept = "A vow kept", vow_broken = "A vow broken"}.get(n.what, "Close now"), _my_face(), Story.vow_says(n.tag, n.what))
@@ -194,6 +209,9 @@ func _unhandled_key_input(e: InputEvent) -> void:
 		elif not open:
 			app.pause_campaign()
 		get_viewport().set_input_as_handled()
+	elif e.keycode == KEY_F and not open and w.s.at == "":
+		w.s.forage = not w.s.get("forage", false)
+		say("The men spread out to look for food. You're a third slower. The land here gives about %d in 100 of what they eat." % roundi(w.forage_rate() * 100.0) if w.s.forage else "The men fall in again. No more foraging.", true)
 	elif e.keycode == KEY_SPACE and not open:
 		if not w.s.path.is_empty() or waiting:
 			w.s.path = []
@@ -502,6 +520,7 @@ func _city_menu(id: String) -> void:
 		_act(box, "Ask about %s" % Legends.item(l).name, func(): Legends.visit(self, l)).add_theme_color_override("font_color", Color(Gear.RANK_COLOURS[9]))
 	_act(h, "Sarai: who's in town?", _people.bind(id))
 	_act(h, "Court", _court.bind(id))
+	_act(h, "Your house" if w.s.get("home", "") == id else "Houses for sale", House.page.bind(self, _city_home.bind(id)), "Whoever isn't riding with you lives there" if w.s.get("home", "") == id else "Somewhere for the people you love, that isn't a tent")
 	_act(h, "Who's here to court?", Courting.page.bind(self, _city_home.bind(id), id), "Everybody in the city who isn't spoken for, and is near your age")
 	_act(h, "Rest until morning", func():
 		w.s.path = []
@@ -793,6 +812,8 @@ func _court(id: String) -> void:
 	for lid in w.s.lords:
 		if w.s.lords[lid].held == st.realm:
 			_note(v, "In the cells: %s." % w.lord_name(lid))
+	Intel.hear(w, st.realm, w.s.pos)
+	_act(box, "Where is everybody?", _where.bind(st.realm, _court.bind(id)), "Where the lords of this realm were last seen. The clerks know, more or less")
 	_act(box, "Who wants what", FactionPages.court.bind(self, st.realm, _court.bind(id)), "The factions at this court, what they'll ask for, and a word in the king's ear")
 	_act(box, "Back", _city_home.bind(id))
 
@@ -801,13 +822,17 @@ func lord(id: String, back: Callable) -> void:
 	var l: Dictionary = World.data.lords[id]
 	var st: Dictionary = w.s.lords[id]
 	st.met = true
+	Intel.hear(w, st.realm, w.s.pos)
 	if not (st.party >= 0 and w.s.at != "") and _remark(id, "meet", lord.bind(id, back)):
 		return
 	var line := _greeting(id) if not (st.party >= 0 and w.s.at != "") else ""
 	var box := _page(l.name, _face(l), l.text + ("\n\n\"%s\"" % line if line != "" else ""))
 	_note(box, "%s%s, aged %d, %s. He leads up to %d men, and he thinks %s of you." % [{ruler = "Ruler", great = "Great noble", zamindar = "Zamindar"}[l.rank], " of " + w.realm_name(st.realm) if w.realm_name(st.realm) != w.lord_name(id) else "", int(l.age), World.FAITHS[l.faith], int(l.men), _rel_text(st.rel)])
 	if st.party >= 0 and w.s.at != "":
-		_note(box, "He's out with his men, so you're talking to his steward.")
+		_note(box, "He's out with his men, so you're talking to his steward. Last news of him: %s." % Intel.where(w, id)[1])
+		for q in w.s.quests.duplicate():
+			if q.get("lord", "") == id and q.get("done", false):
+				_act(box, "Tell him it's done: %s" % q.text, _paid.bind(q, back), "The steward has the money, and the seal")
 		_act(box, "Back", back)
 		return
 	if l.rank != "ruler" and st.held == "" and not st.get("retired", false):
@@ -887,19 +912,19 @@ func _task(id: String, back: Callable) -> void:
 		var gang := w.new_party("bandits", v.at + Vector2(14, 8), int(8 + w.s.renown / 12.0 + w.rng.randi() % 6), 1.2)
 		gang.home = v.at
 		gang.name = "The gang near %s" % v.name
-		q = {kind = "bandits", lord = id, pos = v.at, until = w.s.day + 30, text = "Clear the gang near %s for %s" % [v.name, l.name], pay = 120 + int(w.s.renown)}
-		text = "\"There's a gang near %s. They've stopped my rents twice, and the second time they gave me a receipt. Thirty days.\"" % v.name
+		q = {kind = "bandits", lord = id, gang = gang.id, pos = v.at, until = w.s.day + 120, text = "Clear the gang near %s for %s" % [v.name, l.name], pay = 120 + int(w.s.renown)}
+		text = "\"There's a gang near %s. They've stopped my rents twice, and the second time they gave me a receipt. I don't mind how long it takes you.\"" % v.name
 	elif pick == 1:
 		var others: Array = World.data.lords.values().filter(func(o): return o.id != id and w.s.lords[o.id].realm == w.s.lords[id].realm and o.city != l.city)
 		if others.is_empty():
 			others = World.data.lords.values().filter(func(o): return o.id != id and o.rank != "ruler")
 		var o: Dictionary = others[w.rng.randi() % others.size()]
-		q = {kind = "letter", lord = id, to = o.city, until = w.s.day + 60, pos = World.data.cities[o.city].at, text = "Take a letter from %s to %s" % [l.name, World.data.cities[o.city].name], pay = 70 + int(w.s.pos.distance_to(World.data.cities[o.city].at) / 3.0)}
+		q = {kind = "letter", lord = id, to = o.city, until = w.s.day + 150, pos = World.data.cities[o.city].at, text = "Take a letter from %s to %s" % [l.name, World.data.cities[o.city].name], pay = 70 + int(w.s.pos.distance_to(World.data.cities[o.city].at) / 3.0)}
 		text = "\"Take this to %s, in %s. It's sealed. I'll know.\"" % [o.name, World.data.cities[o.city].name]
 	else:
 		var g: String = World.data.cities[l.city].wants.keys()[w.rng.randi() % World.data.cities[l.city].wants.size()]
 		var n := 3 + w.rng.randi() % 3
-		q = {kind = "goods", lord = id, good = g, n = n, until = w.s.day + 70, pos = World.data.cities[l.city].at, text = "Bring %d loads of %s to %s in %s" % [n, World.data.goods[g].name.to_lower(), l.name, World.data.cities[l.city].name], pay = int(n * float(World.data.goods[g].price) * 1.9)}
+		q = {kind = "goods", lord = id, good = g, n = n, until = w.s.day + 180, pos = World.data.cities[l.city].at, text = "Bring %d loads of %s to %s in %s" % [n, World.data.goods[g].name.to_lower(), l.name, World.data.cities[l.city].name], pay = int(n * float(World.data.goods[g].price) * 1.9)}
 		text = "\"Can you find me %d loads of %s? I've a wedding, an army and a mother-in-law, and they all want it.\"" % [n, World.data.goods[g].name.to_lower()]
 	var box := _page(l.name, _face(l), text)
 	_note(box, "He'll pay %d rupees." % q.pay)
@@ -921,7 +946,7 @@ func _check_quests(place: String) -> void:
 			w.tell("Letter delivered. You're paid %d rupees." % q.pay, true)
 		elif q.kind == "goods" and q.has("lord") and World.data.lords[q.lord].city == place and w.s.goods.get(q.good, 0) >= q.n:
 			w.effects("goods %s -%d" % [q.good, q.n])
-			q.done = true
+			w.finished(q)
 	_check_promises(place)
 
 
@@ -1565,6 +1590,10 @@ func _warband() -> void:
 	var f := _flow(box)
 	if not camping():
 		_act(f, "Make camp and walk round", _camp)
+	_act(f, "Your house", House.page.bind(self, _warband), "Who's at home, and where that is")
+	_act(f, "Stop foraging" if w.s.get("forage", false) else "Forage as we ride", func():
+		w.s.forage = not w.s.get("forage", false)
+		_warband(), "A third slower. Here the land gives about %d in 100 of what you eat, or half as much again if you wait. Jungle's best, desert's hopeless. F does this on the map" % roundi(w.forage_rate() * 100.0 / (1.5 if w.s.path.is_empty() else 1.0)))
 	_act(f, "Close", _back_home)
 
 
@@ -1710,6 +1739,7 @@ func _my_companion(id: String) -> void:
 			app.sound("love")
 			_digest_quiet()
 			_tell("A wedding in camp", _scene("wedding", 280), "The cook does the garlands. The drummer does the speech. Somebody's horse eats part of the garlands, and part of the speech.", _my_companion.bind(id)), bar, bar == "")
+	House.buttons(self, box, id, _my_companion.bind(id))
 	_act(box, "It's time we parted", func():
 		if w.voice(id, "farewell") != "":
 			w.tell("%s: \"%s\"" % [c.name.split(" ")[0], w.voice(id, "farewell")])
@@ -1727,17 +1757,9 @@ func _my_love(id: String) -> void:
 	_note(box, "Your %s, of the house of %s. Wants %s, and is afraid of %s." % [_tie(id), World.data.lords[k.house].name, k.want, k.fear])
 	Courting.summary(self, box, id)
 	_sit(box, id, Courting.TALK_EVERY - (w.s.day - st.visit), _my_love.bind(id))
-	if st.get("rides", false):
+	if Courting.near(w, id):
 		Courting.buttons(self, box, id, _my_love.bind(id))
-		if not w.s.fiefs.is_empty() or w.s.own != "":
-			_act(box, "Stay at home and run the estate", func():
-				st.rides = false
-				_my_love(id))
-	else:
-		_note(box, "At home, running the estate better than you did.")
-		_act(box, "Ride with me again", func():
-			st.rides = true
-			_my_love(id))
+	House.buttons(self, box, id, _my_love.bind(id))
 	_act(box, "Back", _warband_or_camp)
 
 
@@ -1750,7 +1772,7 @@ func _you() -> void:
 	var a := Kit.col(5)
 	row.add_child(a)
 	a.add_child(Kit.title("Skills", 20))
-	_note(a, "Level %d. Points to spend: %d. Next level at %d, you have %d." % [w.s.level, w.s.points, int(60.0 * w.s.level * w.s.level), int(w.s.xp)])
+	_note(a, "Level %d. Points to spend: %d. Next level at %d, you have %d." % [w.s.level, w.s.points, ceili(World.xp_for(w.s.level + 1)), int(w.s.xp)])
 	for k in [["sword", "Sword", "You hit harder"], ["command", "Command", "8 more men, and one more companion"], ["trade", "Trade", "Better prices"], ["talk", "Talk", "Bargains, bribes and quarrels go your way"], ["charm", "Charisma", "People and families warm to you, and two more men follow you%s" % ("" if w.charm() == w.s.skill.charm else ". Your clothes add %d" % (w.charm() - w.s.skill.charm))], ["scout", "Scouting", "Ride faster, see further, get away"]]:
 		var r := Kit.row(8)
 		a.add_child(r)
@@ -2133,6 +2155,7 @@ func _kingdoms() -> void:
 		if id != "mine":
 			_note(t, "%s %s." % [World.cap(w.realm_name(id)), Purse.word(w, id)], Kit.ROSE if w.s.realms[id].owed > 0 else Kit.DIM)
 			_act(r, "His purse", PursePages.king.bind(self, id, _kingdoms)).size_flags_vertical = SIZE_SHRINK_CENTER
+			_act(r, "Where they are", _where.bind(id, _kingdoms)).size_flags_vertical = SIZE_SHRINK_CENTER
 			_act(r, "His lords", FactionPages.court.bind(self, id, _kingdoms)).size_flags_vertical = SIZE_SHRINK_CENTER
 		_note(t, "Holds %s.%s%s" % [", ".join(held), " At war with %s." % ", ".join(foes) if not foes.is_empty() else "", " Thinks %s of you." % _rel_text(w.s.realms[id].rel) if id != "mine" else ""], Kit.CREAM)
 	if w.s.own != "":
@@ -2156,8 +2179,13 @@ func _journal() -> void:
 	box.add_child(Kit.title("Promises", 20))
 	if w.s.quests.is_empty():
 		_note(box, "None. Lords at court usually need something.")
+	else:
+		_note(box, "Click any name in gold to see it on the map.")
 	for q in w.s.quests:
-		_note(box, "%s. %d days left.%s" % [q.text, int(q.until - w.s.day), " Done. Go and collect." if q.get("done", false) else ""], Kit.CREAM)
+		var t := "%s. %s" % [q.text, "Done. Go and collect, any time in the next %d days." % int(q.until - w.s.day) if q.get("done", false) else "%d days left." % int(q.until - w.s.day)]
+		if q.has("lord"):
+			t += " Last news of %s: %s." % [w.lord_name(q.lord), Intel.where(w, q.lord)[1]]
+		_links(box, t)
 	CrownPages.journal(self, box)
 	box.add_child(Kit.title("The road to the Peacock Throne", 20))
 	for n in w.throne_needs():
@@ -2165,8 +2193,88 @@ func _journal() -> void:
 	box.add_child(Kit.title("News", 20))
 	var v := _scroll(box, 190)
 	for l in w.s.log:
-		_note(v, "%s: %s" % [World.date(l[0]), l[1]])
+		_links(v, "%s: %s" % [World.date(l[0]), l[1]], Kit.DIM)
 	_act(box, "Close", _back_home)
+
+
+# --- Names you can click ---------------------------------------------------------
+
+static var _names: Array = []      # [what to look for, "city:agra"], longest first
+
+static func _all_names() -> Array:
+	if _names.is_empty():
+		for c in World.data.cities.values(): _names.append([c.name, "city:" + c.id])
+		for v in World.data.villages.values(): _names.append([v.name, "village:" + v.id])
+		for l in World.data.lords.values(): _names.append([l.name, "lord:" + l.id])
+		_names.sort_custom(func(a, b): return a[0].length() > b[0].length())
+	return _names
+
+
+## Text in which every city, village and lord is a link to the map.
+func _links(box: Control, text: String, c := Kit.CREAM) -> RichTextLabel:
+	var taken: Array = []
+	for n in _all_names():
+		var at := text.find(n[0])
+		while at >= 0:
+			var end: int = at + n[0].length()
+			var whole: bool = (at == 0 or not _letter(text[at - 1])) and (end >= text.length() or not _letter(text[end]))
+			if whole and not taken.any(func(x): return at < x[1] and end > x[0]):
+				taken.append([at, end, n[1]])
+			at = text.find(n[0], end)
+	taken.sort()
+	var out := ""
+	var last := 0
+	for x in taken:
+		out += text.substr(last, x[0] - last).replace("[", "[lb]") + "[url=%s][color=#%s]%s[/color][/url]" % [x[2], Kit.GOLD.to_html(false), text.substr(x[0], x[1] - x[0])]
+		last = x[1]
+	out += text.substr(last).replace("[", "[lb]")
+	var l := RichTextLabel.new()
+	l.bbcode_enabled = true
+	l.fit_content = true
+	l.scroll_active = false
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.size_flags_horizontal = SIZE_EXPAND_FILL
+	l.add_theme_font_override("normal_font", Kit.body)
+	l.add_theme_font_size_override("normal_font_size", 15)
+	l.add_theme_color_override("default_color", c)
+	l.mouse_filter = MOUSE_FILTER_PASS
+	l.text = out
+	l.meta_clicked.connect(func(m): show_place(str(m)))
+	box.add_child(l)
+	return l
+
+
+static func _letter(t: String) -> bool:
+	return t.to_lower() != t.to_upper()
+
+
+## Goes to the map, and puts a pin in it.
+func show_place(what: String) -> void:
+	var p := what.split(":")
+	if street:
+		if camping(): break_camp()
+		if w.s.at != "" and street: _go_out()
+	close()
+	waiting = false
+	match p[0]:
+		"city": map.show_pin(World.data.cities[p[1]].at, World.data.cities[p[1]].name, "%.1f days' ride" % w.days_to(World.data.cities[p[1]].at))
+		"village": map.show_pin(World.data.villages[p[1]].at, World.data.villages[p[1]].name, "%.1f days' ride" % w.days_to(World.data.villages[p[1]].at))
+		"lord":
+			var at := Intel.where(w, p[1])
+			map.show_pin(at[0], w.lord_name(p[1]), World.cap(at[1]))
+
+
+## A realm's lords, and where each was last seen.
+func _where(realm: String, back: Callable) -> void:
+	var box := _page("The lords of %s" % w.realm_name(realm), null, "What you've been told, and when. It gets better every time you talk to one of them, and older every day you don't.")
+	var v := _scroll(box, 440)
+	var ids: Array = w.s.lords.keys().filter(func(id): return w.s.lords[id].realm == realm)
+	ids.sort_custom(func(a, b): return w.s.get("heard", {}).get(a, [-99.0])[0] > w.s.get("heard", {}).get(b, [-99.0])[0])
+	for id in ids:
+		_person_row(v, World.data.lords[id], "%s: %s" % [w.lord_name(id), Intel.where(w, id)[1]], show_place.bind("lord:" + id))
+	if ids.is_empty():
+		_note(v, "There aren't any left.")
+	_act(box, "Back", back)
 
 
 # --- Camp ------------------------------------------------------------------------

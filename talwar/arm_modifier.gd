@@ -71,7 +71,7 @@ func _apply(sk: Skeleton3D) -> void:
 	var each := (turn - hips) / 3.0
 	for b in ["spine_01", "spine_02", "spine_03"]:
 		_spin(sk, b, Basis(Vector3.RIGHT, (lean - pitch * 0.35) / 3.0) * Basis(Vector3.UP, each))
-	_spin(sk, "neck_01", Basis(Vector3.UP, -turn * 0.85))
+	_spin(sk, "neck_01", Basis(Vector3.UP, -(turn - astride * weight) * 0.85))      # eyes on the target, not on the horse's ears
 
 	if punch:
 		_limb(sk, "_r", flip(pose[0]), flip(pose[2]).normalized(), flip(pose[1]), weight, -1.0, 0.5 if sleeve else 0.35, 0.25 if sleeve else 0.95)

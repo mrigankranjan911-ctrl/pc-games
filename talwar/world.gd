@@ -22,8 +22,6 @@ const TROUBLE := {
 const MONTHS := [["March", 31], ["April", 30], ["May", 31], ["June", 30], ["July", 31], ["August", 31], ["September", 30], ["October", 31], ["November", 30], ["December", 31], ["January", 31], ["February", 28]]
 
 static var data := {}                    ## read once: table name -> id -> row
-static var land_im: Image
-static var grid: AStarGrid2D
 
 var s := {}
 var rng := RandomNumberGenerator.new()
@@ -72,10 +70,7 @@ static func load_data() -> void:
 		c.at = Vector2(float(c.x), float(c.y))
 		c.makes = bag(c.makes)
 		c.wants = bag(c.wants)
-	land_im = (load("res://assets/map/land.png") as Texture2D).get_image()
-	if land_im.is_compressed():
-		land_im.decompress()
-	land_im.convert(Image.FORMAT_L8)
+	Terrain.read()
 	for v: Dictionary in data.villages.values():
 		var way := Vector2.UP.rotated(deg_to_rad(float(v.bearing)))
 		var from: Vector2 = data.cities[v.city].at
@@ -91,17 +86,6 @@ static func load_data() -> void:
 				break
 	for k: Dictionary in data.comps.values():
 		k.skills = bag(k.skills)
-	grid = AStarGrid2D.new()
-	grid.region = Rect2i(0, 0, land_im.get_width(), land_im.get_height())
-	grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
-	grid.update()
-	for y in land_im.get_height():
-		for x in land_im.get_width():
-			var k := land_im.get_pixel(x, y).r8
-			if k == 0:
-				grid.set_point_solid(Vector2i(x, y))
-			elif k == 7:
-				grid.set_point_weight_scale(Vector2i(x, y), 1.6)
 	data.events = _read_events()
 	data.voices = {}
 	for row in FileAccess.get_file_as_string("res://data/voices.txt").split("\n", false):
@@ -311,6 +295,13 @@ func promise(what: String, who: String) -> Dictionary:
 	return q
 
 
+## The work's done. You've a year to go and say so.
+func finished(q: Dictionary) -> void:
+	q.done = true
+	q.until = s.day + 365.0
+	tell("That's done: %s. You've a year to tell him, and his steward will do if he's away." % q.text, true)
+
+
 ## Is this promise kept, now that we're at this place?
 func promise_met(q: Dictionary, place: String) -> bool:
 	match q.kind:
@@ -385,12 +376,9 @@ static func _bars(line: String) -> Array:
 	return out
 
 
+## The kind of land, or 0 where nobody can stand: the sea, and the snows.
 static func land_code(p: Vector2) -> int:
-	var x := int(p.x / 8.0)
-	var y := int(p.y / 8.0)
-	if x < 0 or y < 0 or x >= land_im.get_width() or y >= land_im.get_height():
-		return 0
-	return land_im.get_pixel(x, y).r8
+	return Terrain.kind(p) if Terrain.open(p) else 0
 
 
 static func land_at(p: Vector2) -> String:
@@ -407,35 +395,10 @@ static func land_at(p: Vector2) -> String:
 	return LANDS[k] if k > 0 else "coast"
 
 
-## A way over land from a to b, as a list of points.
+## The quickest way over land from a to b, as a list of points. Straight on, if there's no way at all.
 static func route(a: Vector2, b: Vector2) -> Array:
-	var from := _dry(a)
-	var to := _dry(b)
-	var straight := true
-	var n := int(a.distance_to(b) / 8.0) + 1
-	for i in n:
-		if land_code(a.lerp(b, float(i) / n)) == 0:
-			straight = false
-			break
-	if straight:
-		return [b]
-	var pts := grid.get_id_path(from, to)
-	var out: Array = []
-	for i in range(3, pts.size() - 2, 3):
-		out.append(Vector2(pts[i]) * 8.0 + Vector2(4, 4))
-	out.append(b)
-	return out
-
-
-static func _dry(p: Vector2) -> Vector2i:
-	var c := Vector2i(clampi(int(p.x / 8), 0, grid.region.size.x - 1), clampi(int(p.y / 8), 0, grid.region.size.y - 1))
-	for r in 8:
-		for dy in range(-r, r + 1):
-			for dx in range(-r, r + 1):
-				var q := c + Vector2i(dx, dy)
-				if grid.is_in_boundsv(q) and not grid.is_point_solid(q):
-					return q
-	return c
+	var way := Terrain.route(a, b)
+	return way if not way.is_empty() else [b]
 
 
 # --- A new game ------------------------------------------------------------
@@ -447,7 +410,7 @@ func begin(hero: Dictionary, sd := 0) -> void:
 		day = START, me = hero, money = 400, animals = 1, renown = 5, morale = 60.0, xp = 0, level = 1, points = 0,
 		skill = {sword = 1, command = 1, trade = 1, talk = 1, scout = 1, charm = 1}, hp = 100.0,
 		goods = {grain = 2}, gear = start_gear(hero), bag = [], paid = {}, troops = [], comps = {}, kin = {}, lords = {}, realms = {}, cities = {}, villages = {}, parties = [], wars = {},
-		samaj = {}, deeds = {}, serve = "", rank = 0, fiefs = [], quests = [], log = [], next_party = 1, next_event = 4.0, truce = {}, own = "", emperor = false, camp_at = {}, reign = {}, wild = hero.get("wild", 1), seen = {},
+		samaj = {}, deeds = {}, serve = "", rank = 0, fiefs = [], quests = [], log = [], next_party = 1, next_event = 4.0, truce = {}, own = "", emperor = false, camp_at = {}, reign = {}, wild = hero.get("wild", 1), seen = {}, heard = {}, home = "",
 	}
 	for d in DEEDS:
 		s.deeds[d] = 0
@@ -506,6 +469,8 @@ func begin(hero: Dictionary, sd := 0) -> void:
 	for id in s.lords:
 		if data.lords[id].rank != "zamindar" and rng.randf() < 0.45:
 			ride_out(id)
+	Intel.day(self)
+	Intel.hear(self, home.realm, home.at)
 	tell("You ride out of %s with a sword, a few men and somebody else's horse. %s" % [home.name, "The old Emperor's ill, and his four sons are at war." if home.realm in ["dara", "aurangzeb", "shuja", "murad"] else "Far away in Agra the Emperor's ill, and his four sons are at war."])
 
 
@@ -737,17 +702,13 @@ func eats() -> float:
 	return (men() + with_me().size() + 1) * 0.12 * (0.75 if good("herders") else (1.25 if bitter("herders") else 1.0))
 
 
+## Pixels a day on easy ground. What the land does to it is pace_at().
 func speed() -> float:
 	var v: float = PACE * (1.0 + best("scout") * 0.025) * (1.0 - minf(men(), 120) * 0.0016)
 	if load_now() > load_max():
 		v *= 0.55
 	if good("marathas"): v *= 1.05
 	elif bitter("marathas"): v *= 0.95
-	var land := land_at(s.pos)
-	if land in ["hills", "forest", "mountain"]:
-		v *= 0.95 if good("forest") else (0.7 if bitter("forest") else 0.82)
-	if land in ["hills", "delta"]:
-		v *= 1.12 if good("hills") else (0.88 if bitter("hills") else 1.0)
 	return v
 
 
@@ -764,28 +725,49 @@ func step(days: float) -> int:
 	return met
 
 
+## How fast this company goes here, as a part of its speed.
+func ease_at(p: Vector2) -> float:
+	var v := Terrain.going(p, s.day)
+	match LANDS[Terrain.kind(p)]:
+		"forest": v *= 1.25 if good("forest") else (0.85 if bitter("forest") else 1.0)
+		"hills", "mountain", "delta": v *= 1.12 if good("hills") else (0.88 if bitter("hills") else 1.0)
+	return maxf(v, 0.12) * (0.65 if s.get("forage", false) else 1.0)
+
+
 func _move_me(days: float) -> void:
-	var left := speed() * days
-	while left > 0.0 and not s.path.is_empty():
+	var left := days                     # in days, because every mile costs something different
+	while left > 0.0001 and not s.path.is_empty():
 		var to: Vector2 = s.path[0]
 		var d: float = s.pos.distance_to(to)
-		if d <= left:
+		var v := speed() * ease_at(s.pos)
+		var go_ := minf(minf(d, 5.0), v * left)
+		left -= go_ / v
+		if d - go_ < 0.01:
 			s.pos = to
-			left -= d
 			s.path.remove_at(0)
 			if s.path.is_empty() and s.get("goal", "") != "":
 				s.at = s.goal
 				s.goal = ""
 				news.append({kind = "arrive", at = s.at})
 		else:
-			s.pos = s.pos.move_toward(to, left)
-			left = 0.0
+			s.pos = s.pos.move_toward(to, go_)
+
+
+## Days on the road, for you, by the quickest way.
+func days_to(to: Vector2, from := Vector2.INF) -> float:
+	var a: Vector2 = from if from.is_finite() else s.pos
+	var way := Terrain.route(a, to)
+	return Terrain.days(a, way, speed() * (0.65 if s.get("forage", false) else 1.0)) if not way.is_empty() else INF
 
 
 func go(to: Vector2, place := "") -> void:
 	if place == "" and land_code(to) == 0:
 		return
-	s.path = route(s.pos, to)
+	var way := Terrain.route(s.pos, to)
+	if way.is_empty():
+		tell("There's no way there from here over land.")
+		return
+	s.path = way
 	s.goal = place
 	s.at = ""
 
@@ -882,7 +864,9 @@ func _move_parties(days: float) -> int:
 	for p in s.parties.duplicate():
 		if p.men <= 0:
 			continue
-		var pace: float = PACE * p.v * days
+		var pace: float = PACE * p.v * days * maxf(Terrain.going(p.pos, s.day), 0.12)
+		if p.kind == "bandits" and Terrain.kind(p.pos) in [3, 4, 5, 7]:      # it's their own rough country
+			pace *= 1.25
 		var me_near: float = p.pos.distance_to(s.pos)
 		# Chasing or running from the player.
 		var chase := false
@@ -890,8 +874,10 @@ func _move_parties(days: float) -> int:
 			var mine := power()
 			var his := party_power(p)
 			if his > mine * 0.9:
-				chase = true
-				p.pos = p.pos.move_toward(s.pos, pace * (0.92 if p.kind == "bandits" else 0.9))
+				var to: Vector2 = p.pos.move_toward(s.pos, pace * (0.92 if p.kind == "bandits" else 0.9))
+				if land_code(to) != 0:
+					chase = true
+					p.pos = to
 			elif his < mine * 0.5 and me_near < 30.0:
 				chase = true
 				var off: Vector2 = p.pos + (p.pos - s.pos).normalized() * pace * 0.85
@@ -921,7 +907,11 @@ func _move_parties(days: float) -> int:
 			s.hunt = -1
 			s.path = []
 		else:
-			s.path = [h.pos] if h.pos.distance_to(s.pos) < 60.0 else route(s.pos, h.pos)
+			if s.path.is_empty() or s.path[-1].distance_to(h.pos) > 5.0:
+				s.path = Terrain.route(s.pos, h.pos)
+				if s.path.is_empty() and h.pos.distance_to(s.pos) >= 7.0:
+					tell("There's no way to reach them.")
+					s.hunt = -1
 			if h.pos.distance_to(s.pos) < 7.0:
 				met = h.id
 	return met
@@ -949,6 +939,7 @@ func _new_day() -> void:
 		Estate.week(self)
 		Purse.week(self)
 		Factions.week(self)
+		Suitors.week(self)
 	_markets()
 	_lords()
 	_clashes()
@@ -976,9 +967,18 @@ func _new_day() -> void:
 	if carts < 26 and rng.randf() < 0.9:
 		spawn_caravan()
 	for q in s.quests.duplicate():
-		if s.day > q.until:
+		if q.has("gang") and not q.get("done", false) and not s.parties.any(func(p): return p.id == q.gang and p.men > 0):
+			s.quests.erase(q)      # somebody else got there first, and nobody thinks the worse of you
+			if q.has("lord"):
+				tell("Somebody else has dealt with it: %s. %s doesn't hold it against you." % [q.text, lord_name(q.lord)])
+			else:
+				tell("Somebody else has dealt with it: %s." % q.text)
+				promise_kept(q)
+		elif s.day > q.until:
 			s.quests.erase(q)
 			tell("Too late: %s" % q.text)
+			if q.get("done", false):
+				continue
 			if q.has("lord"):
 				like_lord(q.lord, -8)
 			elif q.has("who"):
@@ -986,6 +986,7 @@ func _new_day() -> void:
 					s.kin[q.who].love -= 8.0
 				else:
 					s.comps[q.who].like -= 8.0
+				tell("%s was counting on you. %s -8." % [person(q.who).name.split(" ")[0], "Love" if s.kin.has(q.who) else "Trust"])
 				deed("lies", 0.5)
 	if s.at == "" and s.day >= s.next_event:
 		s.next_event = s.day + rng.randf_range(7, 13) - s.wild * 2
@@ -1005,9 +1006,30 @@ func _new_day() -> void:
 	s.hp = minf(full_hp(), s.hp + (9.0 + best("heal") * 2.0) * (1.0 + s.get("mend", 0.0) / 100.0))
 	Story.watch_vow(self)
 	Crowns.day(self)
+	Intel.day(self)
+
+
+## What the land gives today, as a part of what the company eats.
+func forage_rate() -> float:
+	var land: String = LANDS[Terrain.kind(s.pos)]
+	return Terrain.FORAGE.get(land, 0.0) * (1.0 + best("scout") * 0.05) * (1.25 if land == "forest" and good("forest") else 1.0) * (1.5 if s.path.is_empty() else 1.0)
+
+
+func _forage() -> void:
+	if not s.get("forage", false) or s.at != "":
+		return
+	s.larder = minf(s.get("larder", 0.0) + eats() * forage_rate(), eats() * 9.0)
+	if LANDS[Terrain.kind(s.pos)] in ["plains", "delta", "coast"]:      # it's somebody's field
+		for v in data.villages:
+			if data.villages[v].at.distance_to(s.pos) < 22.0 and not v in s.fiefs:
+				s.villages[v].rel -= 1
+				if not s.get("told_forage", false):
+					s.told_forage = true
+					tell("The people of %s are watching your men in their fields. They'll like you a little less each day. Nobody owns the jungle." % data.villages[v].name, true)
 
 
 func _eat() -> void:
+	_forage()
 	var need := eats()
 	var larder: float = s.get("larder", 0.0)
 	while larder < need:
@@ -1154,7 +1176,7 @@ func rumour(city: String) -> String:
 			var gain: float = float(data.goods[g].price) * (s.cities[c].mult[g] - s.cities[city].mult[g]) / sqrt(gap)
 			if gain > top:
 				top = gain
-				text = "%s fetches %d rupees a load in %s, %d days away. It's %d here." % [data.goods[g].name, price(c, g, false), data.cities[c].name, ceili(gap / maxf(speed(), 5.0)), price(city, g, true)]
+				text = "%s fetches %d rupees a load in %s, %d days away. It's %d here." % [data.goods[g].name, price(c, g, false), data.cities[c].name, ceili(days_to(data.cities[c].at, data.cities[city].at)), price(city, g, true)]
 	return text
 
 
@@ -1395,6 +1417,10 @@ static func cap(t: String) -> String:
 	return t.left(1).to_upper() + t.substr(1)
 
 
+static func uncap(t: String) -> String:
+	return t.left(1).to_lower() + t.substr(1)
+
+
 func gap_between(a: String, b: String) -> float:
 	var d := INF
 	for x in s.cities:
@@ -1419,6 +1445,8 @@ func take_city(c: String, by: String) -> void:
 		if data.villages[v].city == c and by != my_realm():
 			s.fiefs.erase(v)
 			tell("You've lost the village of %s with it." % data.villages[v].name)
+	if s.get("home", "") == c and hostile(by):
+		House.lost(self)
 	if s.realms.has(was) and not s.cities.values().any(func(x): return x.realm == was):
 		_fall(was)
 
@@ -1438,6 +1466,9 @@ func _fall(r: String) -> void:
 			var to: String = s.cities[data.lords[id].city].realm
 			if data.lords[id].rank == "ruler":
 				s.lords[id].held = to
+			elif to == "mine":      # they'll come and ask, one by one
+				s.lords[id].mood = minf(s.lords[id].mood, 30.0)
+				s.get_or_add("suitors", {}).erase(id)
 			else:
 				s.lords[id].realm = to
 				var p := party(s.lords[id].party) if s.lords[id].party >= 0 else {}
@@ -1474,8 +1505,11 @@ func deed(kind: String, n := 1.0) -> void:
 		var k: Dictionary = s.kin[id]
 		if k.met and data.kin[id].likes == kind:
 			k.love = minf(100, k.love + n * 0.8)
-		elif k.met and data.kin[id].hates == kind:
-			k.love = maxf(-50, k.love - n * 2.5)
+		elif k.met and data.kin[id].hates == kind and k.love > -50.0:
+			var less := minf(n * 2.5, 6.0)
+			k.love = maxf(-50, k.love - less)
+			if less >= 1.0 and k.love > 5.0:
+				tell("%s has heard what you did, and can't forgive %s. Love -%d." % [data.kin[id].name.split(" ")[0], kind, roundi(less)])
 
 
 func leave(id: String) -> void:
@@ -1484,12 +1518,20 @@ func leave(id: String) -> void:
 	tell("%s has left you." % data.comps[id].name, true)
 
 
+## All the experience it takes to be at this level. The first ones come in an afternoon. Each after that takes a quarter more than the last.
+static func xp_for(level: int) -> float:
+	return 100.0 * (pow(1.25, level - 1) - 1.0)
+
+
 func add_xp(n: float) -> void:
 	s.xp += n
-	while s.xp >= 60.0 * s.level * s.level:
+	var up := 0
+	while s.xp >= xp_for(s.level + 1):
 		s.level += 1
 		s.points += 1
-		tell("You've learnt something. There's a skill point to spend under You.", true)
+		up += 1
+	if up > 0:
+		tell("%s. You've %d skill point%s to spend under You." % ["You're level %d" % s.level if up == 1 else "%s levels at once! You're level %d" % [cap(["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][mini(up, 9)]), s.level], s.points, "" if s.points == 1 else "s"], true)
 
 
 func add_renown(n: float) -> void:
@@ -1596,6 +1638,7 @@ func wed(id: String, pay: bool) -> void:
 	else:
 		s.comps[id].bond = "wed"
 		tell("You've married %s, in front of the whole camp." % data.comps[id].name, true)
+	_jealous(id)
 	s.morale = minf(100, s.morale + 15)
 	add_renown(10 if pay else 4)
 
@@ -1605,6 +1648,7 @@ func take_lover(id: String) -> void:
 	if s.kin.has(id):
 		s.kin[id].state = "lover"
 		s.kin[id].rides = true
+		_jealous(id)
 		var h: String = data.kin[id].house
 		if s.emperor:
 			tell("%s has come to live at your court. Her house has decided to be honoured." % data.kin[id].name, true)
@@ -1614,6 +1658,7 @@ func take_lover(id: String) -> void:
 			tell("%s has left home to ride with you. The house of %s is calling it an insult." % [data.kin[id].name, lord_name(h)], true)
 	else:
 		s.comps[id].bond = "lover"
+		_jealous(id)
 		tell("You and %s share a tent now. The camp's pretending that it hasn't noticed." % data.comps[id].name)
 
 
@@ -1621,21 +1666,28 @@ func lover_needs(id: String) -> float:
 	return (55.0 if s.emperor else 85.0) if s.kin.has(id) else 55.0
 
 
+## Love stays where it is. Only something you've done can lower it.
 func _household() -> void:
-	var all := spouses() + lovers()
-	for id in all:
+	for id in spouses() + lovers():
 		var st: Dictionary = s.kin[id] if s.kin.has(id) else s.comps[id]
-		var together: bool = st.get("rides", false) or st.get("state", "") == "with"
-		if not together or s.day - st.get("night", s.day) > 40:
-			if rng.randf() < 0.15:
-				st.love = maxf(0, st.love - 1)
-		if st.love < 15 and rng.randf() < 0.05:
+		if st.love < 10 and rng.randf() < 0.04:
 			if s.kin.has(id):
 				st.state = "gone"
 			else:
 				st.bond = ""
 				leave(id)
 			tell("%s has gone, and left a very short letter." % person(id).name, true)
+
+
+## A rival under the same roof: the others mind once, when it happens, and say so.
+func _jealous(new_one: String) -> void:
+	for o in spouses() + lovers():
+		if o == new_one:
+			continue
+		var n := -6.0 if has_past("hearts") else -4.0
+		var st: Dictionary = s.kin[o] if s.kin.has(o) else s.comps[o]
+		st.love = maxf(0.0, st.love + n)
+		tell("%s has heard about you and %s. Love %d." % [person(o).name.split(" ")[0], person(new_one).name.split(" ")[0], int(n)])
 
 
 ## An evening together. The game looks away.
@@ -1646,10 +1698,6 @@ func evening(id: String, camp := true) -> String:
 	st.night = s.day
 	st.love = minf(100, st.love + 4)
 	s.morale = minf(100, s.morale + 2)
-	for o in spouses() + lovers():
-		if o != id and heart(o) > 30 and rng.randf() < (0.6 if has_past("hearts") else 0.35):
-			var ot: Dictionary = s.kin[o] if s.kin.has(o) else s.comps[o]
-			ot.love -= 3
 	if not camp:
 		return ["The lamp goes out. Much later a watchman calls the hour, and gets it wrong.", "You talk until the birds start, and then you don't talk.", "Somebody has locked the door, and neither of you remembers which of you it was.", "There's one candle, and then there isn't. In the morning the whole house is very careful to be looking at something else."][rng.randi() % 4]
 	return ["The lamp goes out. In the morning somebody's left your boots outside the tent, side by side, to be tactful.", "You talk until the watch changes, and then you don't talk.", "The flap's tied. Your captain finds something to do on the other side of camp.", "There's laughing for a while, then the lamp's out. You're late to the march, and nobody says a word."][rng.randi() % 4]
@@ -1683,6 +1731,8 @@ func found(name_: String, city: String) -> void:
 	s.serve = ""
 	s.rank = 0
 	take_city(city, "mine")
+	if s.get("home", "") == "":
+		s.home = city
 	Reign.begin(self)
 	if s.realms.has(was) and s.realms[was].alive:
 		s.wars[pair("mine", was)] = s.day
@@ -1973,7 +2023,7 @@ func after_battle(r: Dictionary, foe_men: int, foe_q: float) -> Dictionary:
 		deed("battle", 1 + worth / 60.0)
 	else:
 		s.morale = maxf(0, s.morale + warmth(-14.0))
-	add_xp(worth * (0.9 if r.won else 0.3) + r.get("kills", 0) * 4.0)
+	add_xp(worth * (0.9 if r.won else 0.3) + r.get("kills", 0) * 5.0)
 	tidy()
 	return {dead = dead, hurt = hurt}
 
@@ -2042,10 +2092,10 @@ func beaten_party(p: Dictionary) -> int:
 				like_realm(s.cities[r].realm, 1)
 		deed("justice", 1)
 		for q in s.quests.duplicate():
-			if q.get("gang", -1) == p.id:
+			if q.get("gang", -1) == p.id and q.has("who"):
 				tell("%s: %s" % [person(q.who).name.split(" ")[0], promise_kept(q)], true)
-			elif q.kind == "bandits" and p.pos.distance_to(q.pos) < 90:
-				q.done = true
+			elif q.kind == "bandits" and not q.get("done", false) and (q.gang == p.id if q.has("gang") else p.pos.distance_to(q.pos) < 90):
+				finished(q)
 	p.men = 0
 	s.money += loot
 	return loot
@@ -2149,6 +2199,18 @@ func save(path: String) -> bool:
 ## Saves from before a lord or a relative was written don't know them yet.
 func _catch_up() -> void:
 	Estate.catch_up(self)
+	if not s.has("heard"):      # a save from before 1.8
+		s.heard = {}
+		if s.own != "" and s.get("home", "") == "":
+			for c in s.cities:
+				if s.cities[c].realm == "mine" and (s.get("home", "") == "" or float(data.cities[c].people) > float(data.cities[s.home].people)):
+					s.home = c
+		for q in s.quests:
+			if q.get("done", false):
+				q.until = s.day + 365.0
+		# What you'd learnt counts on the new curve too, but for four levels at most
+		s.xp = clampf(s.xp, xp_for(s.level), xp_for(s.level + 4))
+		add_xp(0.0)
 	for id in data.lords:
 		if not s.lords.has(id):
 			var l: Dictionary = data.lords[id]

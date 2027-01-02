@@ -1,0 +1,12 @@
+# The places of 2.0, for the roads: id|name|map x|map y|
+thatta|Thatta|622|1142|
+benares|Benares|1466|1112|
+ujjain|Ujjain|1062|1242|
+masulipatnam|Masulipatnam|1358|1664|
+kandahar|Kandahar|496|702|
+kathmandu|Kathmandu|1597|958|
+leh|Leh|1161|529|
+bastar|Bastar|1407|1494|
+mrauku|Mrauk-U|2040|1400|
+colombo|Colombo|1293|2206|
+kandy|Kandy|1335|2186|

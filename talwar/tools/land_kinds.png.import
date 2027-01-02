@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cogcid2w5y1x6"
-path="res://.godot/imported/land.png-a74ac2b24b072913f1828de14e53f8d5.ctex"
+uid="uid://dmdpr12n2n4aw"
+path="res://.godot/imported/land_kinds.png-b32272774cf017e5411793163294e9a1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/map/land.png"
-dest_files=["res://.godot/imported/land.png-a74ac2b24b072913f1828de14e53f8d5.ctex"]
+source_file="res://tools/land_kinds.png"
+dest_files=["res://.godot/imported/land_kinds.png-b32272774cf017e5411793163294e9a1.ctex"]
 
 [params]
 

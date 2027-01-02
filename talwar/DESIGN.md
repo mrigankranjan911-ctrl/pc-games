@@ -2,7 +2,7 @@
 
 Mount & Blade: Warband, but richer, in the India of March 1658. Asked for by Mrigank on 30 Dec 2026. Free hand on design.
 
-## Where it stands: 1.7.3
+## Where it stands: 1.8.0
 
 All 17 kingdoms, from first steps to their thrones. You can start in any of the 27 cities, and every city and village can be walked in.
 
@@ -88,6 +88,17 @@ All 17 kingdoms, from first steps to their thrones. You can start in any of the 
   - Lag (`look.gd`): six steps of detail, chosen by watching the time each picture takes. Graphics built into the processor start on step 4.
 - 0.7.0: the people were redone after Mrigank called their looks a problem ("necks are too long, and they just don't look human"). Bodies, hands and faces now come from one real human model with photo skin, in the game and in the character editor. Cities were left alone: "fine for now".
 - Riding and bows: at most 3 rounds of fixes after Mrigank plays them. Used: 0. Fallback: horses for travel and charges only, and fights on foot.
+- 1.8.0 (2 Jan 2027): eight points of polish after a long campaign on 1.7.3, and a map that matters. First of three builds: 1.9 is gunpowder and troop trees, 2.0 is foreign trade, ships and eleven cities.
+  - Promises: finished work keeps for 365 days and a steward pays if the lord's away. If somebody else beats the gang, the promise closes without a malus.
+  - Love never fades by itself. It falls only for a deed that person hates (6 at most), a rival (4, or 6 for the jealous past) or a broken promise, and the game says why.
+  - Your house (`house.gd`): a home city, free in your own cities, 300 rupees elsewhere. Whoever doesn't ride with you lives there. If it's taken they escape to the nearest friendly city.
+  - Lords' whereabouts (`intel.gd`): where each was last seen, and when. Talking to a lord or visiting a court gives news of his realm; the further off a lord is, the older the news. Names in the journal are links that put a pin on the map.
+  - Levels: reaching level L takes 100 x (1.25^(L-1) - 1) in all, and a kill is worth 5. Thirty kills take a beginner to level 5, and a level-15 man nowhere. Old saves gain four levels at most.
+  - Lords who come to you (`suitors.gd`): weekly, two at most, scored by a fallen or losing king, a home city in your hands, low mood, liking, your standing and empty posts. They ask for a city, a village or an oath. A button fills every empty post.
+  - Battle: arrows can be picked up from the ground and from fallen archers, and a baggage chest at your starting place refills the quiver and shield three times. E gets you off a slow horse and onto any loose one.
+  - Saddle archery: the turn goes round by the horse's head, 150 degrees to the left and 100 to the right, because the bow's in the left hand. Before, it could stick on one side. The eyes follow the arrow.
+  - Map (`terrain.gd`, `tools/topo_map.py`): real heights, seven kinds of land each with its own speed, mountains and sea that nobody can cross, passes, fords, ferries and roads. Everybody finds the fastest way. Rain slows the delta, snow the passes.
+  - Foraging (F): a third slower, and the land feeds you: jungle best, desert hardly at all. In somebody's fields the village minds.
 
 ## What the player does, by stage
 

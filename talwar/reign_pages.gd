@@ -55,6 +55,11 @@ static func governors(c: Campaign) -> void:
 		var g: String = w.s.reign.gov.get(city, "")
 		var who: String = "nobody" if g == "" else (World.data.comps[g].name if World.data.comps.has(g) else w.lord_name(g))
 		c._act(v, "%s: %s" % [World.data.cities[city].name, who], choose.bind(c, city), "%d men on the walls" % w.s.cities[city].garrison)
+	var none := Suitors.empty(w).size()
+	c._act(box, "Fill every empty post for me", func():
+		var n := Suitors.fill_posts(w)
+		c.say("%d posts filled.%s" % [n, "" if none == n else " There aren't enough lords for the rest. More will come: they always do, when there's land."], true)
+		governors(c), "The best of your lords who has nothing to do. %d cities have nobody" % none, none > 0)
 	c._act(box, "Back", rule.bind(c))
 
 

@@ -584,14 +584,12 @@ static func van_guess(w: World, a: String, b: String) -> Dictionary:
 	var there := best_load(w, a, b, VAN_CAPITAL)
 	var back := best_load(w, b, a, VAN_CAPITAL)
 	var way: Array = w.route(World.data.cities[a].at, World.data.cities[b].at)
-	var gap := 0.0
 	var last: Vector2 = World.data.cities[a].at
 	var gangs := {}
 	for q in way:
-		gap += last.distance_to(q)
 		for p in w.s.parties:
 			if p.kind == "bandits" and p.men > 0 and Geometry2D.get_closest_point_to_segment(p.pos, last, q).distance_to(p.pos) < 45.0:
 				gangs[p.id] = p.men
 		last = q
-	var days_ := gap / (World.PACE * VAN_PACE) + 1.2
+	var days_ := Terrain.days(World.data.cities[a].at, way, World.PACE * VAN_PACE) + 1.2
 	return {out = there[0], home = back[0], clear = int(there[1] + back[1]), days = ceili(days_), gangs = gangs.size(), biggest = gangs.values().max() if not gangs.is_empty() else 0}

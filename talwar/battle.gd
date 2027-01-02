@@ -75,6 +75,7 @@ func line_up_from(mine: Array, theirs: Array, hero: Dictionary, apart := 40.0) -
 	me.max_hp = hero.get("full", 100.0)
 	me.hp = clampf(hero.get("hp", 100.0), 15.0, me.max_hp)
 	me.might = 1.0 + hero.get("sword", 1) * 0.04
+	chest = me.pos + Vector3(3.0, 0, -5.0)
 	for team in 2:
 		var men: Array = (mine if team == 0 else theirs).duplicate()
 		var foot := men.filter(func(m): return m.get("gear", {}).get("horse", "") == "")
@@ -116,6 +117,7 @@ func line_up_siege(f: Fort, mine: Array, theirs: Array, hero: Dictionary) -> voi
 	me.max_hp = h.get("full", 100.0)
 	me.hp = clampf(h.get("hp", 100.0), 15.0, me.max_hp)
 	me.might = 1.0 + h.get("sword", 1) * 0.04
+	chest = me.pos + Vector3(-4.0, 0, 2.0)
 	garrison = theirs.size()
 	var up := 0
 	if f.prep != "friend":
@@ -360,6 +362,7 @@ func step(dt: float, wish := Vector2.ZERO, look := 0.0) -> void:
 		if f.horse and f.horse.v > 4.0:
 			_trample(f)
 	_fly(dt)
+	_gather()
 	_push_apart()
 
 
@@ -417,9 +420,86 @@ func _fly(dt: float) -> void:
 				_wound(by, hit, a.hurt * by.might, by.weapon.get("through", 0.1), where, to, a.vel.normalized() * 0.5, true)
 		elif to.y < 0.02 or fort and fort.stops(to):
 			a.life = 0.0
-			events.append({what = "stuck", who = by, at = to, way = a.vel.normalized()})
+			var whole := rng.randf() < 0.75 and not (fort and to.y >= 0.02)      # the rest have snapped
+			if whole:
+				lying.append({pos = Vector3(to.x, 0, to.z), n = 1, id = a.id})
+			events.append({what = "stuck", who = by, at = to, way = a.vel.normalized(), id = a.id if whole else 0})
 		a.pos = to
 	arrows = arrows.filter(func(x): return x.life > 0.0)
+
+
+# --- What lies about ---------------------------------------------------------
+
+var lying: Array[Dictionary] = []      ## arrows to pick up: {pos, n, id}
+var chest := Vector3.INF               ## your baggage, where you started
+var chest_left := 3
+
+## You pick up what you walk over, or what you can lean down to from a slow horse.
+func _gather() -> void:
+	if player == null or not player.alive() or player.quiver == 0 or player.arrows >= player.quiver or player.horse and absf(player.horse.v) > 4.5:
+		return
+	for a in lying:
+		if a.pos.distance_squared_to(player.pos) < 2.6:
+			var n := mini(a.n, player.quiver - player.arrows)
+			player.arrows += n
+			a.n -= n
+			events.append({what = "gather", who = player, n = n, id = a.id, left = a.n})
+			if player.arrows >= player.quiver:
+				break
+	lying = lying.filter(func(a): return a.n > 0)
+
+
+func by_chest() -> bool:
+	return player != null and player.alive() and chest != Vector3.INF and player.pos.distance_to(chest) < 3.0
+
+
+## What the chest would do for you now, or nothing.
+func chest_has() -> String:
+	if not by_chest():
+		return ""
+	if chest_left <= 0:
+		return "empty"
+	var got: Array = []
+	if player.arrows < player.quiver: got.append("arrows")
+	if player.kit.get("shield", "") != "" and (player.shield.is_empty() or player.shield_hp < player.shield.hp * 0.7): got.append("a fresh shield")
+	return " and ".join(got) if not got.is_empty() else "nothing"
+
+
+func open_chest() -> bool:
+	if chest_has() in ["", "empty", "nothing"]:
+		return false
+	chest_left -= 1
+	player.arrows = player.quiver
+	if player.kit.get("shield", "") != "":
+		player.shield = Gear.find("shield", player.kit.shield)
+		player.shield_hp = player.shield.hp
+	events.append({what = "chest", who = player})
+	return true
+
+
+## Down from the saddle. The horse waits where you leave it.
+func dismount(f: Fighter) -> Horse:
+	if f.horse == null or not f.alive() or absf(f.horse.v) > 3.2 or f.state not in [Fighter.State.READY, Fighter.State.BLOCK, Fighter.State.RECOVER]:
+		return null
+	var h := f.horse
+	h.v = 0.0
+	f.horse = null
+	f.vel = Vector3.ZERO
+	f.pos -= h.forward().cross(Vector3.UP) * 0.85      # by the left stirrup
+	f.enter(Fighter.State.RECOVER)
+	events.append({what = "down", who = f, horse = h})
+	return h
+
+
+func mount_up(f: Fighter, h: Horse, at: Vector3) -> bool:
+	if f.horse or not f.alive() or h.hp <= 0.0 or f.pos.distance_to(at) > 2.8 or f.state not in [Fighter.State.READY, Fighter.State.BLOCK, Fighter.State.RECOVER]:
+		return false
+	f.horse = h
+	h.v = 0.0
+	f.pos = Vector3(at.x, f.pos.y, at.z)
+	f.vel = Vector3.ZERO
+	f.enter(Fighter.State.RECOVER)
+	return true
 
 
 # --- Blows -------------------------------------------------------------------
@@ -473,6 +553,8 @@ func _wound(f: Fighter, o: Fighter, amount: float, through: float, where: String
 		o.enter(Fighter.State.DEAD)
 		o.vel += push * 0.8
 		f.kills += 1
+		if o.arrows > 3 and not o.is_player:      # what's left in his quiver
+			lying.append({pos = o.pos, n = clampi(o.arrows / 2, 2, 10), id = 0})
 		if o.horse:
 			events.append({what = "loose_horse", who = o, horse = o.horse})
 			o.horse = null

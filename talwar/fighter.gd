@@ -21,6 +21,7 @@ var other := {}              ## the second weapon, on the belt or the back
 var shield := {}
 var shield_hp := 0.0
 var arrows := 0
+var quiver := 0               ## how many it holds
 var weight := 0.0            ## slows him down
 var draw := 1.0              ## below 1, the bow's drawn quicker
 var horse: Horse
@@ -197,6 +198,7 @@ func equip(o: Dictionary) -> void:
 	armour = minf(armour, 0.68)
 	weight = maxf(weight, -0.06)
 	arrows = maxi(weapon.get("arrows", 0), other.get("arrows", 0))
+	quiver = arrows
 	if o.get("horse", "") != "":
 		horse = Horse.new(Gear.find("horse", o.horse), yaw)
 
@@ -231,9 +233,18 @@ func turn_to(wanted: float, dt: float) -> void:
 		rate = 4.0 if is_player else 2.5
 	elif state == State.STAGGER:
 		rate *= 0.4
-	yaw = rotate_toward(yaw, wanted, rate * dt)
-	if horse:      # nobody can face backwards in the saddle
-		yaw = horse.yaw + clampf(wrapf(yaw - horse.yaw, -PI, PI), -2.1, 2.1)
+	if not horse:
+		yaw = rotate_toward(yaw, wanted, rate * dt)
+		return
+	# In the saddle he turns at the waist, and always round by the horse's head, never through its tail.
+	# The bow's in his left hand, so he can shoot back over his left hip but not over his right.
+	var far_left := 2.6 if weapon.has("bow") else 2.1
+	var far_right := -1.75 if weapon.has("bow") else -2.2
+	var want := wrapf(wanted - horse.yaw, -PI, PI)
+	if want < far_right and want + TAU - far_left < far_right - want:
+		want = far_left
+	var now := clampf(wrapf(yaw - horse.yaw, -PI, PI), far_right, far_left)
+	yaw = wrapf(horse.yaw + move_toward(now, clampf(want, far_right, far_left), rate * dt), -PI, PI)
 
 
 func tick(dt: float) -> void:

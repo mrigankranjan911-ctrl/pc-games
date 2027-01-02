@@ -200,10 +200,13 @@ func _draw() -> void:
 			y -= 22.0
 		var arms: String = me.weapon.name
 		if me.weapon.has("bow"):
-			arms += "   %d arrows" % me.arrows
+			arms += "   %d of %d arrows" % [me.arrows, me.quiver]
 		if not me.other.is_empty():
 			arms += "      Q: " + me.other.name
 		_text(Vector2(28, y), arms, 15, Color(INK, 0.9))
+		var can: String = game.offer()
+		if can != "":
+			_text(Vector2(0, size.y - 34), can, 18, GOLD, HORIZONTAL_ALIGNMENT_CENTER, size.x)
 	# Numbers left
 	var mine := b.count(0)
 	var theirs := b.count(1)

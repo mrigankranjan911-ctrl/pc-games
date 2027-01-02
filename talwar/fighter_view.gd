@@ -185,6 +185,22 @@ func unhorse() -> HorseView:
 	return m
 
 
+## Up into a saddle.
+func remount(m: HorseView) -> void:
+	mount = m
+	m.rotation.z = 0.0
+	_close_hands()
+	fall_from = -Combat.SEAT
+	clip = ""
+
+
+func raise_shield() -> void:
+	if shield_model == null and not f.shield.is_empty():
+		var dye: Color = Color(f.look.get("turban", "")) if f.look.get("turban", "") != "" else COLOURS[f.team]
+		shield_model = _thing("shield_" + f.shield.model, People.cloth(Color.WHITE, dye, dye))
+		_take()
+
+
 func _play(c: String, speed: float, blend := 0.18) -> void:
 	if clip != c:
 		clip = c
@@ -367,6 +383,7 @@ func _arm(dt: float) -> void:
 		for i in 3:
 			arm.pose[i] = by * shown[i]
 		arm.pose[3] = shown[3] - turn
+	arm.astride = wrapf(f.yaw - f.horse.yaw, -PI, PI) if mount else 0.0
 	_other_hand(dt)
 	arm.pitch = lerpf(arm.pitch, f.pitch, 1.0 - exp(-dt * 12.0))
 
@@ -436,6 +453,7 @@ func _bow(dt: float) -> void:
 	arm.pose = shown.duplicate()
 	var turn := wrapf(f.yaw - f.horse.yaw, -PI, PI) if mount else 0.0
 	var by := Basis(Vector3.UP, -turn)
+	arm.astride = turn
 	if mount:
 		for i in 3:
 			arm.pose[i] = by * shown[i]

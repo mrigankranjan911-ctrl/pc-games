@@ -112,6 +112,7 @@ func _ready() -> void:
 		battle.brains[battle.player.id] = Brain.new(battle.player, 5)
 	for f in battle.fighters:
 		_view(f)
+	_baggage()
 	look = battle.player.yaw
 	playing = true
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -230,6 +231,7 @@ func _view(f: Fighter) -> void:
 
 var strays: Array = []       ## horses without riders
 var flying := {}             ## arrow id -> model
+var on_ground := {}          ## arrow id -> model, for the ones you can pick up
 
 func _lose_horse(who: Fighter, dead: bool) -> void:
 	var m := views[who.id].unhorse()
@@ -285,6 +287,78 @@ func _exit_tree() -> void:
 	if app.scene == null or app.scene == self:      # the next fight may already have the mouse
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
+
+## The horse nearest you that would let you up.
+func _spare_horse() -> HorseView:
+	var best: HorseView = null
+	var near := 2.8
+	for m: HorseView in strays:
+		if not m.dead and m.visible and m.h.hp > 0.0 and absf(m.h.v) < 3.0 and m.at.distance_to(battle.player.pos) < near:
+			near = m.at.distance_to(battle.player.pos)
+			best = m
+	return best
+
+
+## What E would do now.
+func offer() -> String:
+	var me := battle.player
+	if me == null or not me.alive() or over:
+		return ""
+	var c := battle.chest_has()
+	if c == "empty": return "Your baggage: empty"
+	if c not in ["", "nothing"]: return "E  Take %s from your baggage" % c
+	if me.horse: return "E  Get down" if absf(me.horse.v) <= 3.2 else ""
+	if _spare_horse(): return "E  Mount"
+	return ""
+
+
+func use() -> void:
+	var me := battle.player
+	if battle.open_chest():
+		return
+	if me.horse:
+		var h := battle.dismount(me)
+		if h == null:
+			hud.say("He's going too fast to get down. Rein him in with S.", 1.6)
+			return
+		var m := views[me.id].unhorse()
+		m.at = m.position * Vector3(1, 0, 1)
+		m.waits = true
+		strays.append(m)
+		hud.say("On foot. He'll wait here for you.", 1.4)
+		return
+	var s := _spare_horse()
+	if s and battle.mount_up(me, s.h, s.at):
+		strays.erase(s)
+		s.waits = false
+		s.gone = -1.0
+		views[me.id].remount(s)
+		hud.say("In the saddle", 1.0)
+
+
+func _baggage() -> void:
+	if battle.chest == Vector3.INF:
+		return
+	var m := Masonry.new()
+	var o := Vector3.ZERO
+	m.box(o, Vector3(1.15, 0.5, 0.62), Color("6b4426"), Masonry.WOOD)
+	m.box(o + Vector3(0, 0.5, 0), Vector3(1.20, 0.12, 0.66), Color("7d5230"), Masonry.WOOD)
+	for x in [-0.42, 0.42]:
+		m.box(o + Vector3(x, 0, 0), Vector3(0.07, 0.64, 0.68), Color("b08d3c"), Masonry.PLASTER)
+	for i in 9:      # bundles of arrows leaning on it
+		var at := Vector3(0.74 + (i % 3) * 0.05, 0.0, -0.16 + (i / 3) * 0.09)
+		m.beam(at, at + Vector3(-0.14, 0.86, 0.02 * (i % 3)), 0.014, Color("c9b07a"))
+		m.box(at + Vector3(-0.14, 0.82, 0.02 * (i % 3)), Vector3(0.03, 0.12, 0.03), Color("e8dcc0"), Masonry.PLASTER)
+	m.beam(Vector3(-0.9, 0, 0.3), Vector3(-0.9, 2.5, 0.3), 0.035, Color("5a3a20"))      # a pennant, so you can find it
+	m.quad(Vector3(-0.9, 2.45, 0.3), Vector3(-0.2, 2.2, 0.3), Vector3(-0.2, 2.2, 0.3), Vector3(-0.9, 1.95, 0.3), Vector3.BACK, field.colours[0], Masonry.PLASTER)
+	m.quad(Vector3(-0.9, 1.95, 0.3), Vector3(-0.2, 2.2, 0.3), Vector3(-0.2, 2.2, 0.3), Vector3(-0.9, 2.45, 0.3), Vector3.FORWARD, field.colours[0], Masonry.PLASTER)
+	var n := Node3D.new()
+	world.add_child(n)
+	m.meshes(n)
+	n.position = battle.chest + Vector3(0, field.height(battle.chest.x, battle.chest.z), 0)
+
+
+var picked := 0              ## since the last pause in picking up
 
 func _finish() -> void:
 	over = true
@@ -346,6 +420,8 @@ func _unhandled_input(e: InputEvent) -> void:
 		if battle.player.swap():
 			hud.say(battle.player.weapon.name, 0.8)
 			_sound("whoosh", battle.player.pos + Vector3(0, 1.2, 0), -14.0)
+	if e is InputEventKey and e.pressed and not e.echo and e.physical_keycode == KEY_E:
+		use()
 	if e is InputEventKey and e.pressed and not e.echo and battle.fighters.size() > 2:
 		var o: int = {KEY_F1: Battle.Order.HOLD, KEY_F2: Battle.Order.FOLLOW, KEY_F3: Battle.Order.CHARGE}.get(e.keycode, -1)
 		if o >= 0:
@@ -500,8 +576,22 @@ func _show_events() -> void:
 				var n := _arrow_model()
 				_point(n, e.at + Vector3(0, field.height(e.at.x, e.at.z), 0) + e.way * 0.1, e.way)
 				stuck.append(n)
+				if e.get("id", 0) != 0:
+					on_ground[e.id] = n
 				if stuck.size() > 90:
 					stuck.pop_front().queue_free()
+			"gather":
+				picked += e.n
+				hud.say("%d arrow%s picked up" % [picked, "" if picked == 1 else "s"], 1.2)
+				_sound("step", who.pos, -8.0)
+				if on_ground.has(e.id) and is_instance_valid(on_ground[e.id]):
+					stuck.erase(on_ground[e.id])
+					on_ground[e.id].queue_free()
+				on_ground.erase(e.id)
+			"chest":
+				views[who.id].raise_shield()
+				hud.say("Arrows, and a strap that holds. %s" % ["The chest's empty now.", "There's enough for one more visit.", "There's enough for two more."][battle.chest_left], 2.5)
+				_sound("clang", who.pos + Vector3(0, 0.6, 0), -10.0)
 			"horse_hit":
 				_sound("flesh", e.at, 1.0 if mine else -6.0)
 				hits.burst("dust" if app.janta else "drops", _lift(e.at), Vector3.UP)
@@ -613,8 +703,10 @@ func _process(dt: float) -> void:
 	if not playing or paused:
 		return
 	_arrows(dt)
+	if hud.note_left <= 0.0:
+		picked = 0
 	for m: HorseView in strays:
-		if m.gone < 25.0:
+		if m.gone < 40.0:
 			m.wander(dt)
 			m.position = m.at + Vector3(0, field.height(m.at.x, m.at.z), 0)
 		elif not m.dead:

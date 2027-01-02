@@ -116,8 +116,10 @@ static func stage(love: float) -> String:
 static func near(w: World, id: String) -> bool:
 	if w.s.comps.has(id):
 		var st: Dictionary = w.s.comps[id]
-		return st.state == "with" or st.state == "" and st.city == w.s.at
+		return st.state == "with" or st.state in ["", "home"] and st.city == w.s.at
 	var k: Dictionary = w.s.kin[id]
+	if k.state in ["wed", "lover"] and not k.get("rides", false):
+		return w.s.get("home", "") == w.s.at and w.s.at != ""
 	return k.get("rides", false) or World.data.lords[World.data.kin[id].house].city == w.s.at
 
 
@@ -153,6 +155,8 @@ static func hopes(w: World) -> Array:
 
 
 static func where(w: World, id: String) -> String:
+	if w.s.comps.has(id) and w.s.comps[id].state == "home" or w.s.kin.has(id) and w.s.kin[id].state in ["wed", "lover"] and not w.s.kin[id].get("rides", false):
+		return "at home in %s" % House.name_(w) if w.s.get("home", "") != "" else "staying with friends, until you find a house"
 	if w.s.comps.has(id):
 		return "rides with you" if w.s.comps[id].state == "with" else "is out with your caravan" if w.s.comps[id].state == "van" else "at the sarai in %s" % World.data.cities[w.s.comps[id].city].name
 	if w.s.kin[id].get("rides", false):
@@ -403,7 +407,7 @@ static func page(c: Campaign, back: Callable, only := "") -> void:
 	var v := c._scroll(box, 470)
 	if only == "":
 		for id in w.spouses() + w.lovers():
-			c._person_row(v, w.person(id), "%s, your %s. %s" % [w.person(id).name, c._tie(id), World.cap(where(w, id))] if w.s.kin.has(id) else "%s, your %s" % [w.person(id).name, c._tie(id)], (c._my_companion if w.s.comps.has(id) else c._my_love).bind(id))
+			c._person_row(v, w.person(id), "%s, your %s. %s. Love %d" % [w.person(id).name, c._tie(id), World.cap(where(w, id)), int(w.heart(id))], (c._my_companion if w.s.comps.has(id) else c._my_love).bind(id))
 	var met := all.filter(func(id): return state(w, id).get("met", false) or state(w, id).love > 0)
 	met.sort_custom(func(a, b): return w.heart(a) > w.heart(b))
 	for id in met + all.filter(func(x): return not x in met).slice(0, 12 if only == "" else 99):
@@ -419,6 +423,8 @@ static func page(c: Campaign, back: Callable, only := "") -> void:
 		var go: Callable = c._my_companion.bind(id) if w.s.comps.has(id) and w.s.comps[id].state == "with" else (c.companion.bind(id, w.s.at) if w.s.comps.has(id) else c.kin.bind(id, page.bind(c, back, only)))
 		var b := c._act(r, "Go and see %s" % fill(w, id, "{them}"), go, "" if here else World.cap(where(w, id)), here)
 		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	if only == "":
+		c._act(box, "Your house", House.page.bind(c, page.bind(c, back)), "Where they stay when they don't ride with you")
 	c._act(box, "Back", back)
 
 
