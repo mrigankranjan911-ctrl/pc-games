@@ -1,0 +1,491 @@
+# Conversations for new horizons. Format follows talwar/data/talks.txt.
+@ zohra stranger
+: You smell like you brought your own powder.
+> [honest] I brought questions. | Better. Powder is heavy. | like 3
+> [boast] I brought a victory. | Then you can carry the rest of us. | like -2
+
+@ zohra road1
+: The pass wind is turning. Put the match inside your coat.
+> [learned] How do you know? | The snow's moving sideways. | like 4
+> [boast] I ride through worse. | The match does not ride. | like -2
+
+@ zohra road2
+: The garrison wants a new gun crew before the thaw.
+> [kind] You could train them. | I could. They need wages first. | like 4
+> [coin] I'll cover it. | Write the names down. No lump sum. | like 2
+
+@ zohra trouble
+: The powder sacks are damp. The captain says fire anyway.
+> [hard] Stop the drill. | I will. Tell the captain the match said so. | like 5, deed honour 1
+> [boast] Let him try one. | He can try it himself. | like -3
+
+@ zohra secret needs like 40
+: I took a powder ration home once. My mother had no fuel.
+> [kind] You fed your family. | She used it for the stove. I still hate the smell. | like 4, learn secret
+> [hard] Replace it from your pay. | I already did. I wanted you to know. | like 1
+
+@ zohra quarrel
+: Saffar calls a powder cask a letter with a loud ending.
+> [tease] He writes badly. | He writes safely. The cask is another matter. | like 2
+> [hard] Make him carry the next one. | He'll carry it. Then we both lose the road. | like -1
+
+@ zohra parting
+: The crew has moved its wages to another camp.
+> [kind] Come back when it changes. | If it changes, I will hear. | like 1
+> [turn away] Then we are done. | We were done before you counted the sacks. | like -2
+
+@ saffar stranger
+: I have a letter for you, unless your name changed at the gate.
+> [honest] It did not. | Shame. I practiced the other one. | like 3
+> [coin] Pay first. | The road was paid. You are still being considered. | like -2
+
+@ saffar road1
+: My boot is loose. No, the letter is safe.
+> [kind] Sit down and fix it. | I can walk crooked for another mile. | like 4
+> [boast] I'll take the letter. | Then you'll take the boot too. | like -3
+
+@ saffar road2
+: A widow at the ford says onions are cheaper east.
+> [learned] Is she right? | She is a widow. She has counted every onion. | like 2
+> [tease] You believe a market woman? | I believe a hungry one. | like -1
+
+@ saffar trouble
+: Two riders ask for the sealed message. They have knives.
+> [brave] Let them ask twice. | I was hoping you would say that. | like 5
+> [coin] Give it over. | I carried it too far to sell it cheap. | like -4
+
+@ saffar secret needs like 40
+: The courier's daughter still has the letter he died carrying.
+> [kind] Have you seen her? | I leave flour at her door. She thinks it's the miller's. | like 5, learn secret
+> [hard] Tell her the truth. | She needs flour more than a confession. | like -1
+
+@ saffar quarrel
+: Zohra wants powder to explain itself.
+> [tease] Could you translate? | Damp powder says nothing. Zohra hears it anyway. | like 2
+> [hard] You lose letters too. | I lose letters in better weather. | like -2
+
+@ saffar parting
+: They want me to carry a lie to the widow.
+> [kind] Leave it with me. | I did. It is in your saddle bag. | like 1
+> [turn away] Then carry it. | I will. You'll hear the answer first. | like -2
+
+@ bronze stranger
+: Don't lean on the mold. It has more patience than I do.
+> [honest] Show me what you're making. | A bell. The last one cracked in frost. | like 4
+> [boast] I know craft. | Then you know where not to stand. | like -2
+
+@ bronze road1
+: That roof needs a gutter before the rains.
+> [learned] Who will build it? | The people under it, if they get paid. | like 4
+> [coin] I'll buy the timber. | The carpenter still needs his fee. | like 2
+
+@ bronze road2
+: The apprentice burned his thumb and says the metal bit him.
+> [tease] Did you correct him? | I gave him a bandage. The lecture is cooling. | like 3
+> [hard] He should pay for carelessness. | He will. The furnace takes a day's work. | like -2
+
+@ bronze trouble
+: The patron wants his name inside the bell.
+> [honest] Ask the workers first. | I did. They said put the patron outside. | like 5
+> [coin] Charge for the extra letters. | That is how the mold gets crowded. | like -1
+
+@ bronze secret needs like 40
+: I kept a failed mold because my aunt's thumbprint is in it.
+> [kind] Keep it. | I have. It sits by the good one. | like 5, learn secret
+> [learned] Can it be repaired? | The clay can. The print cannot. | like 2
+
+@ bronze quarrel
+: Karma says the pass is safe for him.
+> [tease] Is he wrong? | He is right. It is everyone else I worry about. | like 3
+> [hard] Trust the guide. | I do. I don't trust his weather. | like -1
+
+@ bronze parting
+: The bell is cooling. The workers can finish without my name on it.
+> [kind] You can stay too. | My aunt's furnace is waiting. | like 1
+> [turn away] Go, then. | I was already walking. | like -2
+
+@ karma stranger
+: You're asking if I'm lost. I'm not.
+> [tease] I had not asked. | Then we are off to a promising start. | like 3
+> [boast] I never lose people. | Try a mule in fog. | like -2
+
+@ karma road1
+: The left mule's shoe has been loose since breakfast.
+> [honest] I'll tell the driver. | Tell him before the mule does. | like 4
+> [hard] It can walk. | So can a broken cart. | like -1
+
+@ karma road2
+: The cloud is lowering. We should cross before it sits down.
+> [learned] Is there a second crossing? | There was one yesterday. | like 3
+> [boast] We can beat it. | Clouds do not race. They wait. | like -2
+
+@ karma trouble
+: The salt train wants the high pass. The snow bridge is gone.
+> [hard] Turn them back. | Good. I was tired of saying it gently. | like 5
+> [coin] Pay extra guides. | They cannot guide over air. | like -3
+
+@ karma secret needs like 40
+: Once, I was lost for half a day. The map was right.
+> [tease] That must hurt. | It was a very quiet half day. | like 4, learn secret
+> [boast] I would have found the way. | You were not there. That helped. | like -2
+
+@ karma quarrel
+: Bronze wants to name the bell after herself.
+> [honest] It was her work. | The workers poured it. The bell can carry both names. | like 4
+> [tease] Call it Karma's bell. | Then nobody will come to the temple. | like -2
+
+@ karma parting
+: The mule boys have work, and I don't like this trail.
+> [kind] We can take another. | You can. I have checked the one you are leaving. | like 1
+> [turn away] Farewell. | Take the left fork. It is less bad. | like -1
+
+@ dolkar stranger
+: Touch the bale after you know who owns it.
+> [honest] Who owns this one? | The porter. I only priced it. | like 4
+> [coin] I can buy it. | Then you owe the porter, not me. | like -2
+
+@ dolkar road1
+: The wool's damp on the bottom. Lift it before the rain.
+> [kind] I'll find the porter. | He is under the second bale. | like 3
+> [hard] It can dry later. | It can rot sooner. | like -2
+
+@ dolkar road2
+: A merchant offers twice the price for the pale bundle.
+> [learned] Why? | He says it is fine pashm. It is mostly goat. | like 5
+> [coin] Take the offer. | I would, if I wanted a quick enemy. | like -2
+
+@ dolkar trouble
+: The tax man wants to weigh every sack behind closed doors.
+> [hard] Bring the scales outside. | I'll bring two. His can be wrong in public. | like 5
+> [coin] Pay the fee. | There is no fee. There is only his hand. | like -3
+
+@ dolkar secret needs like 40
+: I marked one bale heavy to cover a widow's short payment.
+> [kind] You did right. | I did what I could weigh. | like 4, learn secret
+> [hard] That was theft. | Then take the cost from my account. | like -3
+
+@ dolkar quarrel
+: Tsering says the road is closed whenever the sky turns grey.
+> [tease] Is it? | Sometimes the road is open and the mule is not. | like 3
+> [hard] He knows the pass. | Yes. I know the price of a delay. | like -1
+
+@ dolkar parting
+: My scale is packed. I have a buyer who pays in coin.
+> [kind] Safe travels. | Keep the receipt. It keeps the buyer honest. | like 1
+> [turn away] Go. | I will. The wool stays with me. | like -1
+
+@ tseringguide stranger
+: If the pass is open, I say so. It is not.
+> [honest] Then we'll wait. | Good. Waiting is cheaper than digging. | like 4
+> [boast] I can cross it. | I have heard that from the snow. | like -3
+
+@ tseringguide road1
+: The birds have dropped low. Wind is coming down.
+> [learned] How long? | Long enough for your ears to freeze. | like 3
+> [boast] We have a schedule. | The weather has not seen it. | like -2
+
+@ tseringguide road2
+: That bridge is yesterday's bridge. The river moved.
+> [hard] Turn around. | I have already turned the mule. | like 5
+> [coin] We can pay a local guide. | I am the local guide. | like -3
+
+@ tseringguide trouble
+: The merchant says he will cross with or without us.
+> [brave] Let him choose. | He chose. The mule boys did not. | like -2
+> [hard] Keep the boys here. | They are here. I am keeping the merchant too. | like 4
+
+@ tseringguide secret needs like 40
+: I left a traveler once. He had threatened the mule boys.
+> [honest] Was that the right choice? | They came back alive. I sleep with that answer. | like 4, learn secret
+> [kind] You protected them. | I did. I would do it again. | like 5, learn secret
+
+@ tseringguide quarrel
+: Dolkar wants the porter to carry another bale.
+> [hard] Find another porter. | I have. He is eating. Let him finish. | like 4
+> [coin] Pay for the extra load. | The porter has refused the extra load. | like 1
+
+@ tseringguide parting
+: I am checking the ridge before the snow comes.
+> [kind] Take a warm coat. | I already took the warm one. | like 1
+> [turn away] I won't stop you. | I did not ask you to. | like -2
+
+@ kamlicaster stranger
+: I cast bells. I do not make them behave.
+> [learned] How do you get the pitch right? | I listen before I pour. | like 4
+> [boast] My voice is better. | It has less copper in it. | like -2
+
+@ kamlicaster road1
+: The furnace crew wants its pay before the new ore.
+> [honest] Fair. | It is the same answer they gave me. | like 4
+> [coin] Take this purse. | I will count it in front of them. | like 2
+
+@ kamlicaster road2
+: The ore cart lost a wheel near the stream.
+> [hard] Send the men back. | They are already looking for the axle. | like -2
+> [kind] I'll help lift it. | Good. Keep your fingers clear. | like 4
+
+@ kamlicaster trouble
+: They call my work a hobby until the bell rings.
+> [hard] Then stop making their bells. | The temple is not the people who dismiss me. | like -2
+> [kind] Let them hear the workers' names. | I have carved the names under the rim. | like 5
+
+@ kamlicaster secret needs like 40
+: My teacher died before I could tell her the last figure was mine.
+> [kind] You can say it now. | I do. The furnace hears me. | like 4, learn secret
+> [learned] Keep her mark on it. | I did. It is beside mine. | like 3, learn secret
+
+@ kamlicaster quarrel
+: Jogpal says iron is honest.
+> [tease] Is it? | No. The furnace just makes the lie bright. | like 3
+> [learned] What makes a good pour? | A steady hand, dry clay, and fewer spectators. | like 4
+
+@ kamlicaster parting
+: The apprentices can finish the mold without me.
+> [kind] They learned from you. | They learned to ask before they pour. | like 2
+> [turn away] Then go. | I am going to check on them. | like -1
+
+@ jogpal stranger
+: The iron is cooling. You can speak after it stops glowing.
+> [honest] I'll wait. | You may be the first. | like 4
+> [boast] I command here. | The furnace did not hear you. | like -2
+
+@ jogpal road1
+: That bellows has a leak. Hear the hiss?
+> [learned] Can we mend it? | If the leather is not already dust. | like 3
+> [hard] Work through it. | The furnace can wait. Men cannot. | like -2
+
+@ jogpal road2
+: The collector has taken the crew's grain.
+> [hard] We'll get it back. | Bring the receipt first. Then we can argue cleanly. | like 5
+> [coin] Buy them another sack. | Do both. The collector can still be wrong. | like 2
+
+@ jogpal trouble
+: The village will not pay the levy twice.
+> [honest] They should not have to. | I will walk the collector to the ledger. | like 4
+> [boast] Take the grain by force. | Try that and I leave before the first sack. | like -5
+
+@ jogpal secret needs like 40
+: I gave our last sack to a sick family before I left.
+> [kind] You had no choice. | I had a choice. It was the least ugly one. | like 5, learn secret
+> [hard] The crew paid for it. | They ate too. They know. | like 1
+
+@ jogpal quarrel
+: Kamli says the workers should sign the bell.
+> [kind] They poured it. | Then the names go under the rim, where rain can't steal them. | like 4
+> [hard] The patron paid. | The patron did not lift the mold. | like -2
+
+@ jogpal parting
+: The crew has work and I am not their captain.
+> [kind] Stay if you want. | I want to go home before the furnace cools again. | like 1
+> [turn away] Then go. | I have my boots. | like -1
+
+
+@ myahnin stranger
+: The tide has moved since the map was drawn.
+> [honest] Which way do we go? | Follow the floating leaves until the water argues back. | like 4
+> [boast] I know rivers. | This one knows itself. | like -2
+
+@ myahnin road1
+: A rice boat is low in the water. Someone packed it badly.
+> [hard] Shift the sacks. | I already shifted the two worst ones. | like 3
+> [coin] Pay for another boat. | The boatman is right here. Ask him first. | like 2
+
+@ myahnin road2
+: A warship would scrape bottom at this channel.
+> [learned] Could it pass at high tide? | It could. It would not leave. | like 4
+> [boast] Let it try. | You can explain the wreck to the pilot. | like -3
+
+@ myahnin trouble
+: They want me to carry a crew of captives upriver.
+> [hard] Refuse. | I did. They sent the price after me. | like 5
+> [coin] I'll settle the price. | Settle the captives free first. | like 2
+
+@ myahnin secret needs like 40
+: I sold a false chart to a slaver and stole his real one back.
+> [kind] Where is the true chart? | With the boatwomen. They can read it better. | like 5, learn secret
+> [hard] That could have killed people. | I checked every channel before I used it. | like -1
+
+@ myahnin quarrel
+: Maung says the channel changed.
+> [tease] Did it? | Yes. He was the only one watching. | like 3
+> [hard] Then you both know it. | He knows the river. I know the tide. | like 4
+
+@ myahnin parting
+: My own boat is nearly paid off.
+> [kind] I'll miss the route. | The river will keep it. You can visit. | like 1
+> [turn away] Then go. | That was the plan. | like -1
+
+@ maung stranger
+: The boat is gone. The debt remains. It is a tidy arrangement.
+> [kind] Who took it? | A man with a seal. The boat had no seal. | like 3
+> [coin] I'll repay it. | Pay the boatwright, not me. | like 4
+
+@ maung road1
+: That bend carries more water than the map admits.
+> [learned] How do you know? | I can see the foam. I am not guessing. | like 3
+> [boast] I can steer. | Then hold the pole. | like 2
+
+@ maung road2
+: The dock boys saved us a place beside a goat.
+> [tease] Better than a court. | The goat has fewer rules. | like 4
+> [hard] Move it. | I asked. It declined. | like -1
+
+@ maung trouble
+: The captain wants me to take people as cargo.
+> [hard] No. | I already said no. Say it louder if you like. | like 5
+> [coin] What will it cost? | The boat, perhaps. The people, nothing. | like -2
+
+@ maung secret needs like 40
+: I wrote a captive's name down before I let him go.
+> [kind] Did he get home? | A boy at the dock recognized it. He did. | like 5, learn secret
+> [learned] Why keep the name? | So the man is not only the cargo he escaped. | like 4, learn secret
+
+@ maung quarrel
+: Mya remembers every channel. She forgets the crew has to sleep.
+> [tease] Have you told her? | She has heard it. The tide does not care. | like 3
+> [hard] Then you choose the schedule. | I choose the people. The tide chooses the rest. | like 4
+
+@ maung parting
+: My debt is paid. The boatwright kept his word.
+> [kind] Good. | He got a new roof too. That is better. | like 2
+> [turn away] We part here. | At the bend, where the water is honest. | like 1
+
+@ dilani stranger
+: Tell me where it hurts before you tell me who sent you.
+> [honest] My shoulder. | Show me. We can discuss your employer after. | like 4
+> [boast] Nothing hurts me. | Then you will not mind the needle. | like -1
+
+@ dilani road1
+: You are coughing from the cook fire.
+> [learned] Can you tell from here? | The smoke is in your eyes and your pride. | like 3
+> [tease] Is it serious? | Only if you plan to breathe all day. | like 2
+
+@ dilani road2
+: The cook's herbs are not for the horse.
+> [hard] Tell him yourself. | I did. The horse listened. | like 3
+> [coin] Buy more herbs. | I need clean water first. | like 2
+
+@ dilani trouble
+: A guard says the prisoner gets no bandage.
+> [hard] The prisoner gets one. | Good. Keep the guard out of my room. | like 5
+> [coin] I'll pay for it. | The bandage is cheap. The guard is the cost. | like -1
+
+@ dilani secret needs like 40
+: I treated a prisoner after my order said to stop.
+> [kind] You treated a patient. | I did. I also kept the record private. | like 5, learn secret
+> [hard] Would you do it again? | Before you finish the question. | like 4, learn secret
+
+@ dilani quarrel
+: Senaka turns every ridge into a message.
+> [tease] Is it one? | Sometimes it is just a ridge with wet socks. | like 3
+> [learned] Why does that bother you? | People hide behind messages. Fever does not. | like 4
+
+@ dilani parting
+: I am setting up a clinic in the valley.
+> [kind] You can come with us. | The patients cannot ride after you. | like 2
+> [turn away] Then stay. | I had already chosen the door. | like 1
+
+@ senaka stranger
+: You have a map. I have a path. Both need checking.
+> [learned] Show me yours. | Walk behind me and do not step on the cairns. | like 4
+> [boast] I know the hills. | The hills do not know you. | like -2
+
+@ senaka road1
+: That ridge is quiet because the shepherds went home early.
+> [honest] Why? | A snow line crossed their grazing ground. | like 4
+> [boast] We can press on. | You can. They already did. | like -3
+
+@ senaka road2
+: The bell from that monastery means rain below us.
+> [learned] How far below? | Far enough that the lower ferry will be busy. | like 3
+> [coin] We can hire a new guide. | You may. The old guide is still speaking. | like -2
+
+@ senaka trouble
+: They want the guide's name for the patrol list.
+> [hard] Leave it blank. | I will. The patrol can ask the mountain. | like 4
+> [coin] Pay the clerk. | He wants a name, not money. | like -1
+
+@ senaka secret needs like 40
+: I burned a message rather than point soldiers at a village guide.
+> [kind] You protected him. | I protected the path he keeps open. | like 5, learn secret
+> [hard] It may have mattered. | It did. He is still alive. | like 4, learn secret
+
+@ senaka quarrel
+: Dilani asks each patient their name. She remembers them all.
+> [tease] That is her work. | It is. I am glad she does it. | like 3
+> [hard] You sound worried. | A name travels faster than a mule. | like -1
+
+@ senaka parting
+: My mother has a roof that needs help.
+> [kind] Go home. | I was going. The roof can wait one day. | like 1
+> [turn away] Goodbye. | Take the lower ridge. It is dry. | like 2
+
+@ elsjeclerk stranger
+: Your barrel count and your story differ by one.
+> [honest] Which one is wrong? | The barrel count is written down. | like 3
+> [boast] I know my cargo. | Then you will enjoy the correction. | like -2
+
+@ elsjeclerk road1
+: The ledger ink is running. The wages are still missing.
+> [hard] Find the clerk. | I did. He ran faster than the ink. | like 4
+> [coin] I can replace the wages. | Replace them, then investigate the book. | like 3
+
+@ elsjeclerk road2
+: A porter was paid twice. He says it was an accident.
+> [tease] Was it? | He has a good face for accidents. | like 2
+> [learned] Check the tally. | Already done. He was owed the first one. | like 4
+
+@ elsjeclerk trouble
+: They want a clean account with a missing month.
+> [hard] Refuse. | I did. They asked me to make it cleaner. | like 5
+> [coin] Pay someone else. | They will still need a figure to blame. | like -2
+
+@ elsjeclerk secret needs like 40
+: I kept a duplicate of the corrected ledger.
+> [learned] Can I see it? | If you read it where the porters can see too. | like 4, learn secret
+> [kind] You did right. | I did what the book required. | like 3, learn secret
+
+@ elsjeclerk quarrel
+: Jan counts meals while I count barrels.
+> [tease] Who wins? | He does. Meals arrive sooner. | like 2
+> [hard] Tell him the numbers. | He knows the numbers. He dislikes the answer. | like 3
+
+@ elsjeclerk parting
+: The books balance. My passage is booked.
+> [kind] Safe voyage. | I have the receipt. It is safer than a blessing. | like 2
+> [turn away] Then go. | The tide is already waiting. | like 1
+
+@ jandewit stranger
+: Is there a ship, or are we studying the shore?
+> [honest] There is a ship. | Then we can stop studying. | like 3
+> [boast] I own one. | Does it float? | like -1
+
+@ jandewit road1
+: The rope has one good splice and two bad stories.
+> [learned] Show me the splice. | That is the only part I believe. | like 3
+> [boast] I can fix it. | Keep your fingers clear and I will watch. | like 2
+
+@ jandewit road2
+: Breakfast is late. The tide is early.
+> [tease] Which is worse? | The tide can leave without us. Breakfast usually does. | like 4
+> [hard] Eat later. | Easy to say when you are not hungry. | like -2
+
+@ jandewit trouble
+: The captain says the storm is a day's sail away.
+> [learned] Is it? | It is in the sky already. | like 4
+> [boast] Sail through. | I will, if you tell the crew first. | like -2
+
+@ jandewit secret needs like 40
+: I still write to the crew that left me ashore.
+> [kind] Do they answer? | Sometimes. They send recipes, not apologies. | like 4, learn secret
+> [tease] Why keep writing? | They owe me breakfast. | like 3, learn secret
+
+@ jandewit quarrel
+: Elsje counts barrels. I count meals.
+> [tease] Which count matters? | Hers, when the cargo is missing. Mine, when the cook is late. | like 3
+> [learned] Can they both be right? | At different times. That is the problem. | like 2
+
+@ jandewit parting
+: I have passage at dawn and the cook knows it.
+> [kind] Have a good voyage. | I will. The breakfast is included. | like 2
+> [turn away] Then this is goodbye. | Until the next port fails to feed me. | like 1
