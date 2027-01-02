@@ -15,8 +15,11 @@
 
 Village crop keys in `villages.txt` use existing `goods.txt` IDs. Quarry stone is represented as iron for compatibility; opium and cinnamon are represented as spice. These are engine-data compromises, not claims that the goods are identical.
 
-## Remaining from HORIZONS.md
+## Completion
 
-- Part 2: linked tales are complete for 6 of 33 villages; 27 village arcs remain.
-- Parts 3–6 are complete and pushed: realms, missions, thrones, legends, poems, rumours, road/ship events, gun lines, and source notes.
-- Part 7: all 33 lord portraits have been generated, cropped to 960×1120, and visually reviewed locally. They are not pushed yet. The GitHub connector available here cannot write binary blobs without the current tree SHA; branch history exposes commit SHA but not its tree SHA. The remaining 70 portraits/scenes/city paintings are not generated.
+All seven HORIZONS parts are complete and pushed to `nyx/horizons`.
+- 33 villages have three linked tales each; the writing checker reports 100% unique phrases (1,151/1,151).
+- Part 7 has 103 image assets: 69 character portraits, 11 city views, 7 court rooms, and 16 scenes. Character art is 960×1120 JPG; wide art is 1536×864 JPG.
+- Wide art is in `landscapes/`; the companion portrait for Jogpal is in `companions/jogpal.jpg`. These folders resolve ID collisions: lord and companion both use `jogpal`, and the lords `thatta`, `benares`, and `ujjain` share names with cities.
+- Age and some regional succession dates remain approximate as noted above. Commodity IDs are compatibility mappings only.
+
