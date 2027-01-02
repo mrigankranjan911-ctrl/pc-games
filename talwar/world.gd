@@ -68,6 +68,7 @@ static func load_data() -> void:
 		c.makes = bag(c.makes)
 		c.wants = bag(c.wants)
 	Terrain.read()
+	Terrain.mark_isle(data.cities.colombo.at)
 	for v: Dictionary in data.villages.values():
 		var way := Vector2.UP.rotated(deg_to_rad(float(v.bearing)))
 		var from: Vector2 = data.cities[v.city].at
@@ -405,7 +406,55 @@ static func route(a: Vector2, b: Vector2) -> Array:
 	return way if not way.is_empty() else [b]
 
 
+## Is there water between them?
+static func apart(a: Vector2, b: Vector2) -> bool:
+	return Terrain.isle(a) != Terrain.isle(b)
+
+
 # --- A new game ------------------------------------------------------------
+
+## Everybody and everywhere that this save hasn't got yet: all of them in a new game, and the new ones in an old save.
+func _places() -> void:
+	var old: Array = s.cities.keys()
+	for id in data.realms:
+		if s.realms.has(id):
+			continue
+		s.realms[id] = {rel = 0, alive = true, target = "", think = rng.randf_range(4, 20)}
+		for o in data.realms[id].wars.split(",", false):
+			if not s.realms.has(o) or s.realms[o].alive:
+				s.wars[pair(id, o)] = START if old.is_empty() else s.day
+	for id in data.cities:
+		var c: Dictionary = data.cities[id]
+		if not s.cities.has(id):
+			var whose: String = c.realm
+			if not s.realms[whose].alive:      # its old masters are gone, so it went to somebody near by
+				var d := INF
+				for o in old:
+					if s.cities[o].realm != "mine" and data.cities[o].at.distance_to(c.at) < d:
+						d = data.cities[o].at.distance_to(c.at)
+						whose = s.cities[o].realm
+				if not s.realms[whose].alive:
+					whose = "mine"
+			var strong := int(60 + sqrt(float(c.people)) * 9)
+			s.cities[id] = {realm = whose, garrison = strong, full = strong, mult = {}, rel = 0, siege = 0.0, hire = 6 + int(sqrt(float(c.people)) / 2.0), talk = -99.0}
+		for g in data.goods:
+			if not s.cities[id].mult.has(g):
+				s.cities[id].mult[g] = base_mult(c, g) * rng.randf_range(0.88, 1.14)
+	for id in data.villages:
+		if not s.villages.has(id):
+			s.villages[id] = {rel = 0, men = rng.randi_range(3, 8), burnt = -99.0, trouble = data.villages[id].trouble, quest = ""}
+	for id in data.lords:
+		if not s.lords.has(id):
+			var l: Dictionary = data.lords[id]
+			s.lords[id] = {rel = 0, realm = l.realm if s.realms[l.realm].alive else s.cities[l.city].realm, men = int(l.men), held = "", met = false, party = -1, wait = rng.randf_range(0, 12), visit = -99.0}
+	for id in data.kin:
+		if not s.kin.has(id):
+			s.kin[id] = {love = 0, met = false, state = "", visit = -99.0, secret = false}
+	for id in data.comps:
+		if not s.comps.has(id):
+			s.comps[id] = {state = "", like = 30, love = 0, hurt = 0.0, met = false, talk = -99.0, secret = false, city = data.comps[id].city}
+
+
 
 func begin(hero: Dictionary, sd := 0) -> void:
 	load_data()
@@ -421,26 +470,7 @@ func begin(hero: Dictionary, sd := 0) -> void:
 	for id in data.samaj:
 		s.samaj[id] = int(data.samaj[id].start)
 	s.samaj[hero.samaj] += 15
-	for id in data.realms:
-		var r: Dictionary = data.realms[id]
-		s.realms[id] = {rel = 0, alive = true, target = "", think = rng.randf_range(4, 20)}
-		for o in r.wars.split(",", false):
-			s.wars[pair(id, o)] = START
-	for id in data.cities:
-		var c: Dictionary = data.cities[id]
-		var stock := {}
-		for g in data.goods:
-			stock[g] = base_mult(c, g) * rng.randf_range(0.88, 1.14)
-		s.cities[id] = {realm = c.realm, garrison = int(60 + sqrt(float(c.people)) * 9), full = int(60 + sqrt(float(c.people)) * 9), mult = stock, rel = 0, siege = 0.0, hire = 6 + int(sqrt(float(c.people)) / 2.0), talk = -99.0}
-	for id in data.villages:
-		s.villages[id] = {rel = 0, men = rng.randi_range(3, 8), burnt = -99.0, trouble = data.villages[id].trouble, quest = ""}
-	for id in data.lords:
-		var l: Dictionary = data.lords[id]
-		s.lords[id] = {rel = 0, realm = l.realm, men = int(l.men), held = "", met = false, party = -1, wait = rng.randf_range(0, 12), visit = -99.0}
-	for id in data.kin:
-		s.kin[id] = {love = 0, met = false, state = "", visit = -99.0, secret = false}
-	for id in data.comps:
-		s.comps[id] = {state = "", like = 30, love = 0, hurt = 0.0, met = false, talk = -99.0, secret = false, city = data.comps[id].city}
+	_places()
 	var home: Dictionary = data.cities[hero.home]
 	s.pos = home.at + Vector2(0, 12)
 	s.path = []
@@ -1486,7 +1516,7 @@ func _council(r: String, st: Dictionary) -> void:
 				continue
 			var near := INF
 			for h in s.cities:
-				if s.cities[h].realm == r:
+				if s.cities[h].realm == r and not apart(data.cities[h].at, data.cities[c].at):
 					near = minf(near, data.cities[h].at.distance_to(data.cities[c].at))
 			var v: float = mine / (s.cities[c].garrison * 1.6 + 30.0) / (near + 160.0) * rng.randf_range(0.7, 1.3)
 			if v > score:
@@ -1543,7 +1573,7 @@ func gap_between(a: String, b: String) -> float:
 	for x in s.cities:
 		if s.cities[x].realm == a:
 			for y in s.cities:
-				if s.cities[y].realm == b:
+				if s.cities[y].realm == b and not apart(data.cities[x].at, data.cities[y].at):
 					d = minf(d, data.cities[x].at.distance_to(data.cities[y].at))
 	return d
 
@@ -1964,7 +1994,9 @@ func awe() -> float:
 const CRAFTS := {kabul = ["afghan", "turk"], lahore = ["turk", "afghan", "hindustani"], multan = ["afghan", "hindustani"], srinagar = ["turk", "hindustani"], delhi = ["turk", "hindustani", "rajput"], agra = ["turk", "hindustani", "rajput"],
 	patna = ["eastern", "hindustani"], rajmahal = ["eastern", "hindustani"], dhaka = ["eastern", "turk"], cuttack = ["eastern", "southern"], udaipur = ["rajput"], jodhpur = ["rajput"], amber = ["rajput", "turk"],
 	ahmedabad = ["hindustani", "rajput"], surat = ["hindustani", "firangi", "turk"], burhanpur = ["deccani", "turk"], aurangabad = ["turk", "deccani"], deogarh = ["forest", "hindustani"], rajgad = ["deccani", "rajput"], bijapur = ["deccani", "turk"],
-	golconda = ["deccani", "southern"], goa = ["firangi", "deccani"], srirangapatna = ["southern", "deccani"], madurai = ["southern"], calicut = ["southern", "firangi"], madras = ["firangi", "southern"], garhgaon = ["eastern", "forest"]}
+	golconda = ["deccani", "southern"], goa = ["firangi", "deccani"], srirangapatna = ["southern", "deccani"], madurai = ["southern"], calicut = ["southern", "firangi"], madras = ["firangi", "southern"], garhgaon = ["eastern", "forest"],
+	thatta = ["hindustani", "afghan"], benares = ["hindustani", "eastern"], ujjain = ["rajput", "hindustani"], masulipatnam = ["deccani", "firangi", "southern"], kandahar = ["turk", "afghan"], kathmandu = ["hill", "eastern"], leh = ["hill", "turk"],
+	bastar = ["forest", "southern"], mrauku = ["eastern", "firangi"], kandy = ["southern"], colombo = ["firangi", "southern"]}
 
 
 ## What a city's armourers have this week: big cities stock better things.
@@ -2295,7 +2327,8 @@ func tale(id: String) -> Dictionary:
 	var had: Dictionary = s.villages[id].get_or_add("tale", {step = 0, path = "", day = -99.0})
 	if had.step >= 3 or had.step > 0 and s.day - had.day < 12.0:
 		return {}
-	return data.tales.get("%s/%d%s" % [id, had.step + 1, had.path if had.step == 1 else ""], {})
+	var which := "%s/%d" % [id, had.step + 1]      # some third meetings are the same whichever way you got there
+	return data.tales.get(which, data.tales.get(which + had.path, {}))
 
 
 func tale_told(id: String, does: String) -> void:
@@ -2332,7 +2365,11 @@ func save(path: String) -> bool:
 
 ## Saves from before a lord or a relative was written don't know them yet.
 func _catch_up() -> void:
+	var new: Array = data.cities.keys().filter(func(c): return not s.cities.has(c))
+	_places()
 	Estate.catch_up(self)
+	if not new.is_empty():      # a save from before 2.0
+		tell("News from the edges of the map: %s. They were always there. You'd only to look." % list(new.map(func(c): return data.cities[c].name)), true)
 	if not s.has("line"):      # a save from before 1.9: the men become what they'd have been
 		s.line = {}
 		s.powder = 0
@@ -2357,20 +2394,9 @@ func _catch_up() -> void:
 		# What you'd learnt counts on the new curve too, but for four levels at most
 		s.xp = clampf(s.xp, xp_for(s.level), xp_for(s.level + 4))
 		add_xp(0.0)
-	for id in data.lords:
-		if not s.lords.has(id):
-			var l: Dictionary = data.lords[id]
-			s.lords[id] = {rel = 0, realm = l.realm if s.realms[l.realm].alive else s.cities[l.city].realm, men = int(l.men), held = "", met = false, party = -1, wait = 6.0, visit = -99.0}
-	for g in data.goods:
-		for c in s.cities:
-			if not s.cities[c].mult.has(g):
-				s.cities[c].mult[g] = base_mult(data.cities[c], g)
 	for id in data.samaj:
 		if not s.samaj.has(id):
 			s.samaj[id] = int(data.samaj[id].start)
-	for id in data.kin:
-		if not s.kin.has(id):
-			s.kin[id] = {love = 0, met = false, state = "", visit = -99.0, secret = false}
 
 
 func restore(path: String) -> bool:

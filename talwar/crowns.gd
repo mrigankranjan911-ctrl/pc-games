@@ -416,4 +416,4 @@ static func _inherit(w: World, realm: String, strict: int) -> void:
 
 
 static func _kingdom(realm: String) -> String:
-	return {dara = "Hindustan", aurangzeb = "the Deccan", shuja = "Bengal", murad = "Gujarat", maratha = "Swarajya", firangi = "Portuguese India", english = "Madras", ahom = "Assam", gond = "Deogarh"}.get(realm, World.data.realms[realm].name)
+	return {dara = "Hindustan", aurangzeb = "the Deccan", shuja = "Bengal", murad = "Gujarat", maratha = "Swarajya", firangi = "Portuguese India", english = "Madras", ahom = "Assam", gond = "Deogarh", nepal = "the valley of Nepal", dutch = "Dutch Ceylon"}.get(realm, World.data.realms[realm].name)

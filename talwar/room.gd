@@ -64,7 +64,7 @@ func lamp(at: Vector3, power := 1.0, reach := 7.0, col := Color(1.0, 0.72, 0.42)
 func _stone() -> int:
 	match S.kind:
 		"mughal", "rajput": return Masonry.MARBLE
-		"maratha", "forest", "ahom", "malabar", "eastern": return Masonry.WOOD
+		"maratha", "forest", "ahom", "malabar", "eastern", "newar", "ladakhi", "arakan": return Masonry.WOOD
 	return Masonry.ASHLAR
 
 
@@ -227,7 +227,7 @@ func _yard(x0: float, side: float, l: float) -> void:
 	var t: Array = []
 	for q: float in [-0.7, 0.05, 0.72]:
 		t.append(Vector3(mid + side * 1.4, y, q * l))
-	_trees(t, "palm" if S.kind in ["southern", "malabar", "firangi", "eastern", "ahom"] else "neem", 0.9)
+	_trees(t, "palm" if S.kind in ["southern", "malabar", "firangi", "eastern", "ahom", "arakan"] else "neem", 0.9)
 
 
 func _walls_round(h: Vector2, y: float, c: Color, code: int) -> void:
@@ -331,7 +331,7 @@ func _throne_seat(gold: Color, stone: Color, code: int) -> void:
 		M.quad(t + Vector3(x0, 0.54, 0.70), t + Vector3(x1, 0.54, 0.70), t + Vector3(x1, 0.54 + y.call(x1), 0.74), t + Vector3(x0, 0.54 + y.call(x0), 0.74), Vector3(0, 0, -1), gold if i % 2 else gold.lightened(0.10), Masonry.CARVED)
 	seats.append({at = t + Vector3(0, 0.65, 0.05), face = PI, throne = true})
 	# the canopy
-	if S.kind in ["ahom", "forest", "malabar", "firangi"]:
+	if S.kind in ["ahom", "forest", "malabar", "firangi", "newar", "ladakhi", "arakan"]:
 		if S.kind != "firangi":        # a round state umbrella
 			M.box(t + Vector3(0, 0, 0.82), Vector3(0.05, 3.2, 0.05), gold, Masonry.METAL)
 			M.lathe(t + Vector3(0, 2.75, 0.55), [Vector2(1.25, 0.0), Vector2(1.28, 0.12), Vector2(0.9, 0.45), Vector2(0.4, 0.66), Vector2(0.0, 0.78)], 16, tint, Masonry.BROCADE, 0.12)

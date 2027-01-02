@@ -1699,3 +1699,614 @@
 > Keep a vat register and buy from two growers. | The clerk can count each open vat. Dyers split their orders and do not wait on one supplier. | money -18, wealth 5, deed justice 2
 > Pay the tax on output and keep the old supply route. | The rate is fair. The ferry seller remains the only source for dye plants. | wealth 3, deed honour 1
 > Share a reserve of dye plants among the weaving houses. | Small vats can start on time. Each house contributes a little after selling its silk. | goods silk -1, deed peace 2, wealth 4
+# --- The lands of 2.0. Written by Nyx, edited by Claude.
+@ pirpatta/1 x
+: Jani Baloch says the channel's back at dusk, and the rice sacks are sitting on a wet floor.
+> Move the sacks to the shrine platform. | Jani sends the boys first and keeps a tally; the shrine keeper wants the floor swept before dawn. | food -1, deed honour 1, path a
+> Pay boatmen to carry them inland. | Jani hires two boats at the evening rate. One crew asks for coin before the first sack moves. | money -36, path b
+> Leave the grain with the headman. | Jani locks the store and finds the lower wall already soft. | wait 1, food -2, path b
+@ pirpatta/2a x
+: By morning, the platform is dry. The shrine keeper wants the rice moved before the next tide.
+> Ask the boatwomen to mark a safe landing. | They choose a higher bank and ask Jani to pay the landing fee in daylight. | money -10, deed learning 1, path a
+> Sell a share to buy dry baskets. | The baskets arrive; the boatmen say the price was fair and the keepers say the share was too large. | money 16, food -1, path b
+> Tell the keeper the village needs the floor. | Jani makes the case himself. The keeper lends the room until the tide turns. | deed peace 1, path a
+@ pirpatta/2b x
+: One boat is late, and the lower wall has begun to sag.
+> Send the rice to a neighbor's store. | The neighbor opens his doors but writes down every sack. Jani keeps the copy. | food -1, deed honour 1, path a
+> Reinforce the wall with timber. | The carpenter asks for the money first, and the work starts before noon. | money -40, path b
+> Ask the boat crew to wait for low tide. | They wait, though the captain loses a day's hire and says so plainly. | wait 1, money -16, path b
+@ pirpatta/3a x
+: The village has dry rice again. The boatwomen want a marked landing for every harvest.
+> Pay for two landing markers. | Jani asks the boatwomen to set them and pays their crew the same day. | money -20, deed trade 2
+> Let the shrine keeper own the landing. | The keeper agrees to watch it, and Jani adds the promise to the village book. | deed peace 2, samaj herders 1
+> Keep using the old bank. | The sacks stay dry this week. No one can say where the next tide will put the channel. | food 2, wait 1
+@ pirpatta/3b x
+: The wall holds for now. Jani wants the store repaired before the water rises again.
+> Hire the carpenter for a full repair. | He raises the sill and gets paid in coin; Jani saves the receipt for the next collector. | money -70, deed honour 2
+> Share the repair with the neighbor. | The two headmen argue over the bill, then split it and agree to inspect the wall monthly. | money -36, deed peace 2
+> Spend the rice money on a new boat. | The boat arrives before the next tide. The store still needs work. | money -50, deed trade 1
+@ kharochan/1 x
+: Lala Nathu's cotton debt has reached the blue-tile kiln. The lender says the tiles can go as payment.
+> Keep the kiln's tiles and read the account. | Nathu lays the loan beside the kiln tally; the dates disagree by a month. | deed justice 2, wait 1, path a
+> Sell a small stack to clear the interest. | The lender takes the tiles and lowers the balance. The kiln crew loses a week's work. | money 30, deed trade 1, path b
+> Ask the lender for more time. | He agrees until the next ship arrives, and writes down Nathu's name as guarantor. | like -1, path b
+@ kharochan/2a x
+: The lender's clerk admits the interest was entered before the last payment.
+> Show the kiln workers the corrected figures. | Nathu reads the account aloud. The lender's clerk fixes the date in front of everyone. | deed justice 2, path a
+> Ask the port officer to witness the correction. | The officer seals both copies and charges a fee for the wax. | money -12, deed honour 1, path b
+> Leave the account with Nathu. | He keeps the corrected page and refuses to burn the old one. The lender leaves without his tiles. | deed honour 2, path a
+@ kharochan/2b x
+: The kiln crew has missed a week's work. The next ship is still outside the river mouth.
+> Offer the crew half the tile price. | They accept the cash and keep one kiln burning for the next order. | money -24, deed trade 1, path a
+> Ask the lender to wait for the ship. | He waits, but adds the cost of storing the tiles to his account. | money -16, path b
+> Send Nathu to sell cloth in the market. | He finds a buyer, though the cloth goes at the price of a rushed sale. | money 20, wait 1, path a
+@ kharochan/3a x
+: Nathu has a clear account and the kiln is working again.
+> Put both copies in the public chest. | The village can check the figures next season; the lender asks who will pay for the chest. | deed justice 2, money -8
+> Let the port officer keep the sealed copy. | The officer takes it, and the kiln crew keeps the original in its workroom. | deed honour 2
+> Spend the next tile order on the kiln roof. | The workers choose the repair and finish before the rains. | money -28, deed peace 1
+@ kharochan/3b x
+: The debt is smaller, though the lender still holds the kiln's old tiles.
+> Buy the tiles back at the stated price. | Nathu pays the amount on the corrected account and collects the stack himself. | money -40, deed trade 2
+> Let the lender keep the tiles as final payment. | The account closes; the kiln crew must find another order. | deed honour 1, money 24
+> Ask the crew to share the next sale. | They agree to a written split and get the kiln fire started again. | deed peace 2, wait 1
+@ sujawal/1 x
+: Mian Allah Dino says the crossing is visible, and the bandits are visible too.
+> Put a watch at the landing. | The watchmen miss a market morning but spot the first boat before it reaches the reeds. | morale -1, wait 1, path a
+> Hire a guard for one rice load. | The guard wants payment before he sees the crossing. The grain can still go. | money -32, path b
+> Ask both banks to share the watch. | The far bank agrees to send one rider after its own cart has crossed. | deed peace 1, path b
+@ sujawal/2a x
+: The watch has found a boy carrying one sack for men who promised him half a meal.
+> Return the sack and hear the boy. | He names the men who hired him; Allah Dino gives him food and asks him to show the patrol the path. | food -1, men 1, path a
+> Make the boy pay for the sack. | His family brings a goat instead. The hired men have already moved upstream. | food 1, deed justice -1, path b
+> Let him go without asking more. | The boy leaves. The sack is returned, but the men still know the crossing. | deed honour 1, path b
+@ sujawal/2b x
+: The far bank has sent no rider. The next rice cart is due before noon.
+> Keep the guard on the crossing. | The guard stays, but charges for another day's work. | money -20, path a
+> Move the cart at night. | The cart crosses quietly and loses a wheel in the dark mud. | wait 1, food -1, path b
+> Ask the boy to guide it. | He will, if the watchmen go with him and his mother gets the pay first. | money -10, men 1, path a
+@ sujawal/3a x
+: The crossing is watched. The boy has begun walking with the patrol.
+> Pay him as a guide. | Allah Dino writes his name in the watch book and gives him a proper share. | money -12, deed honour 2
+> Send him home with the returned sack. | His mother takes the grain and tells the headman she will decide what he does next. | food 1, deed honour 2
+> Ask the far bank to keep its rider all week. | The rider agrees, but wants the same watch schedule on both sides. | deed peace 2, wait 1
+@ sujawal/3b x
+: The cart reached market with a broken wheel. The crossing remains open.
+> Repair the wheel and mark the safe ford. | The carpenter works while Allah Dino asks both banks to witness the marker. | money -24, deed learning 2
+> Pay the guard to stay another week. | He stays, and the rice price holds. The village's coin runs low. | money -50, deed trade 1
+> Move the market route to the upper track. | The cart takes longer, but its driver says he can see the whole path. | wait 1, morale 1
+
+@ ramnagar/1 x
+: Pandit Haridas says the bell and the grain measure share a wall. Their keepers share no patience.
+> Set a single dawn schedule for both. | Haridas writes the hours on the door; the temple cook says the measure must stay open later. | deed peace 1, path a
+> Move the grain measure to the market shed. | The cart takes half a day. The market keeper wants a fee for the dry floor. | money -16, wait 1, path b
+> Let each keeper choose. | The bell rings late and the grain queue starts early; the arguments meet in the lane. | morale -1, path b
+@ ramnagar/2a x
+: The posted hours have helped. The temple cook wants grain for the morning meal.
+> Sell the temple a measured share. | Haridas checks the weight and writes the price beside the bell schedule. | money 16, deed trade 1, path a
+> Give grain for the meal. | The cook thanks the farmers, then asks whether next week's bowl can be promised too. | food -2, deed honour 1, path b
+> Ask the keepers to trade hours. | They make a new schedule with the cook and the miller both present. | deed peace 2, path a
+@ ramnagar/2b x
+: The market shed is dry, but the new keeper has charged the farmers twice.
+> Ask for the first receipt. | Haridas finds it folded inside the grain book. The second fee is struck out. | deed justice 2, path a
+> Pay once more and move on. | The queue clears; the keeper adds the fee to next month's notice. | money -12, path b
+> Bring the farmers to speak together. | They agree on one spokesman and wait until the keeper appears. | wait 1, deed peace 1, path a
+@ ramnagar/3a x
+: Haridas has a schedule that both keepers can read.
+> Keep the dawn hours through harvest. | The farmers agree, provided the measure remains open after the bell. | deed honour 2
+> Give the schedule to the village council. | The council copies it onto the store door; the ink survives the first rain. | deed learning 1, money -4
+> Let the cook set the meal hour. | The meal moves later and the grain queue thins. | food -1, morale 2
+@ ramnagar/3b x
+: The farmers have paid one fee and got a second notice.
+> Appeal before the next market. | The keeper brings the wrong book. Haridas points to the missing receipt. | deed justice 2, wait 1
+> Collect the fee from every household. | The measure reopens, but the poorest farmers leave their seed grain untouched. | food -2, deed cruelty 1
+> Move the measure back beside the bell. | The keeper loses the fee; the cook complains about the noise at dawn. | deed peace 1, morale -1
+@ chunar/1 x
+: Rai Govind says quarry dust covered the ghat steps. The tax clerk says the stones are taxable twice.
+> Ask the quarry and ghat workers to count together. | They agree on the number of carts, then dispute who owns the broken chips. | deed justice 1, path a
+> Pay one tax to keep the road open. | The clerk takes the coin and leaves a second notice folded under his ledger. | money -30, path b
+> Close the quarry until the account is clear. | The ghat stays cleaner. The stonecutters lose a day's work. | wait 1, path b
+@ chunar/2a x
+: The joint count shows three loads of chips were charged as full blocks.
+> Bring the count to the clerk. | Rai Govind lays out the weights. The clerk corrects the account but keeps his fee. | deed justice 2, path a
+> Sell the chips to the ghat mason. | The mason buys them for steps and gives the quarry crew a fair price. | money 24, deed trade 1, path b
+> Leave the chips as road fill. | The cart track improves; the quarry owner asks who approved the use. | deed peace 1, path a
+@ chunar/2b x
+: The quarry is closed. The stonecutters have asked for wages before returning.
+> Reopen after a witnessed count. | The workers return and put the broken chips in a separate stack. | money -10, deed honour 1, path a
+> Pay the crew from the ghat fund. | The steps will wait for repairs, but the cutters go home with wages. | money -36, deed peace 1, path b
+> Let the owner settle with them. | He promises payment after the next sale. The crew asks for that promise in writing. | wait 1, path b
+@ chunar/3a x
+: The clerk's account is corrected. The ghat mason wants the next batch of chips.
+> Agree on a price in front of the crew. | The mason pays the cutters directly and takes only the sound pieces. | money 20, deed trade 2
+> Use chips to mend the ghat steps. | The mason lays them before the next crowd arrives; the quarry crew gets food and wages. | food -1, deed honour 2
+> Store them until the rains pass. | The chips stay dry, though the mason finds another supplier. | wait 1, deed learning 1
+@ chunar/3b x
+: The crew has gone home. The ghat fund is short and the quarry remains shut.
+> Ask the mason to advance wages. | He agrees for one day's work and records the amount against the next stone order. | money -16, deed trade 1
+> Take the owner's written promise to court. | The court schedules a hearing after harvest; the workers keep the promise in hand. | wait 5, deed justice 2
+> Find a smaller quarry crew. | They accept lower wages, and the old crew hears of it by supper. | money 12, deed cruelty 1
+@ sarnath/1 x
+: Kashi Nath's silk loom is behind on its note. The lender has arrived before the cloth is dry.
+> Ask to see the note and the loom account. | Kashi lays both papers out. The lender has charged interest on a payment already made. | deed justice 2, path a
+> Sell the unfinished cloth. | The buyer takes a discount and wants the warp included in the price. | money 26, path b
+> Send the lender away until the cloth is ready. | He goes, leaving his servant to sit by the loom and count each shuttle. | morale -1, path b
+@ sarnath/2a x
+: The lender agrees the payment was missed in his book, not in Kashi's purse.
+> Record the correction before witnesses. | Two weavers sign the margin and Kashi keeps a clean copy. | deed honour 2, path a
+> Pay the balance and close the note. | The lender accepts the correct sum; Kashi has little left for silk thread. | money -20, path b
+> Ask for a week to finish the cloth. | The lender grants it and asks for the new account in writing. | wait 1, path a
+@ sarnath/2b x
+: The unfinished cloth has a buyer. The loom's lender wants a share before it leaves.
+> Pay the loom workers first. | The lender accepts the remainder, though he writes down the delay. | money -14, deed honour 1, path a
+> Sell the warp with the cloth. | The buyer pays more but the loom will sit idle until new thread arrives. | money 36, wait 2, path b
+> Ask the lender to buy the cloth himself. | He offers less than the market and insists the note be closed today. | money 10, path b
+@ sarnath/3a x
+: Kashi has a corrected note and a week to finish the silk.
+> Let the weavers sign the next account. | They add a line for wages before the lender's share. | deed justice 2, deed trade 1
+> Pay for a dry room for the cloth. | The silk stays clean through the rain and sells at the expected price. | money -12, deed trade 2
+> Leave the account between Kashi and lender. | They settle it privately; Kashi keeps the copy in his own chest. | deed honour 1
+@ sarnath/3b x
+: The note is smaller. The loom is quiet while the thread is replaced.
+> Buy thread for the loom workers. | The weavers return and make a new bolt on their own schedule. | money -24, deed trade 2
+> Ask the buyer for an advance. | He pays for the next bolt and asks for first choice at market. | money 30, deed trade 1
+> Let the loom rest through the rains. | The workers take other jobs; the lender returns after the road dries. | wait 3, morale -1
+# The twenty-seven she hadn't got to. By Claude.
+@ dewas/1 x
+: The queue at the well starts before dawn, and by noon it's got a quarrel in it. Rao Gopal's put his own pot at the front every day for a month. It hasn't got him in it. It's just the pot.
+> Move the pot to the back. | There's a silence, and then somebody starts to laugh, and it goes all the way down the line. | deed justice 2, path a
+> Dig: lend them your men for a day. | They go down eleven feet and find wet sand, a shoe, and no explanation for the shoe. | wait 1, path b
+@ dewas/2a x
+: Gopal's taken it well. He stands in the line now, and talks the whole time, and people have started to let him go first to make it stop.
+> "Then put him to work. Let him count the pots." | He's good at it. He's so good at it that the quarrels stop, and so does most of the conversation. | deed peace 2
+> Buy them a second rope and a wheel: 50 rupees | It's twice as fast. Gopal says that he'd been about to suggest it. | money -50, samaj herders 2
+@ dewas/2b x
+: The wet sand's gone dry. An old herdswoman says that the tank on the hill used to feed the well, until somebody's buffalo fell through the wall of it.
+> Mend the tank. | It's three days of mud, and the buffalo comes to look. | wait 2, deed trade 1, samaj herders 3
+> Ask whose buffalo. | It was Gopal's. He mends the wall himself, at night, and everybody pretends that it's a mystery. | deed justice 1
+@ dewas/3 x
+: There's water. It isn't much, but it's sweet, and they've kept you the first pot.
+> Drink it. | It tastes of stone and a little of shoe. You tell them that it's the best in Malwa. | morale 3, renown 10
+> Pass it to the back of the line. | It goes from hand to hand to a small girl, who drinks all of it and asks if there's any more. | deed honour 2, renown 10
+
+@ tarana/1 x
+: Bhanji's opium goes to Surat under millet sacks. The bandits have worked this out. They've started to buy millet.
+> Send your men with the next load. | The road's quiet. Two men by a dry tree put their hands up before anybody's asked them to. | wait 1, deed battle 1, path a
+> Put millet in the opium sacks. | They steal it. You'd give a good deal to have been there when they lit it. | deed fame 1, path b
+@ tarana/2a x
+: One of the two's called Ratna, and he was a carter until Bhanji's brother sold his bullocks for a debt. He says so to Bhanji's brother, who's found something to look at on the ground.
+> "Give him the cart, and pay him to drive it." | He's the only carter in Malwa who knows where every bandit sleeps. | deed honour 2, samaj banjaras 3
+> Take him to the kotwal. | The kotwal thanks you, and the bullocks are never mentioned. | deed justice 1, money 40
+@ tarana/2b x
+: The bandits are insulted. They've sent a note, which says that there's such a thing as honest dealing. They'd like to talk.
+> Hear them out. | They'll guard the road for a tenth. Bhanji pays a fifth to the men who don't. | deed trade 2, morale 1
+> Meet them, and bring everybody. | There are nine of them, and they count your men twice. They've decided to try Gujarat. | deed battle 2
+@ tarana/3 x
+: The road's safe, and Bhanji wants to show you the poppy fields. They're white as a shroud, all the way to the hills. "My father grew wheat," he says. "You could eat it."
+> "Then keep a field of wheat." | He plants it next to the house. It's the worst field he's got, and he's very proud of it. | deed honour 2, food 4
+> Take a bale for your trouble. | It's wrapped in a millet sack. Old habits. | goods opium 1
+
+@ mahidpur/1 x
+: The boundary stones have moved again. Kesri Bai's found a hoofprint by one of them and a slipper by another. "The horse," she says, "I can understand."
+> Set the stones yourself, with both families watching. | It takes a day, a rope and four grandfathers. | deed justice 2, path a
+> Sit up tonight and watch. | It's a clear night. At the third hour a stone goes by, with somebody's legs under it. | wait 1, path b
+@ mahidpur/2a x
+: The stones are where they ought to be. Now the grass is better on one side, and the horses can't read.
+> Share the good grass: odd days and even. | Nobody's ever been so careful about the calendar. The horses get fat on both. | deed peace 2
+> Sell the strip and split the money. | A Bohra buys it, for a stable. Both families agree that he paid too much, and it's the first thing they've agreed on since the flood. | deed trade 2, samaj rajputs 1
+@ mahidpur/2b x
+: The legs belong to Kesri Bai's nephew. He's in love with the girl on the other side, and he thought that if the fields were joined up, the families might be.
+> Tell Kesri Bai. | She sits down. "I thought it was about the grass," she says. "We've been fighting about grass." | deed peace 2
+> Help him move it back, and say nothing. | You carry one end. He talks about her the entire way. | deed honour 1, samaj rajputs 2
+@ mahidpur/3 x
+: There's going to be a wedding, and they want the stones in the middle of it: the tent's on both sides of the line.
+> Ride in the groom's party. | The horses are better behaved than the uncles. | morale 3, samaj rajputs 2
+> Give them a mare for the good grass: 120 rupees | She's called Seema, the boundary, and she won't stay on either side of it. | money -120, renown 20, samaj rajputs 4
+
+@ mangi/1 x
+: The cloth painters dry their work on the roofs. Yesterday the blue one ran into the red one below, and now Linga Setti owes for two cloths and has got one, in purple.
+> "Try selling the purple." | A Persian buys it before you've finished your sentence. He'd like forty more. | deed trade 2, path a
+> Settle it between the two dyers. | The blue pays for the rain and the red pays for the roof. It's nonsense, and they're both satisfied. | deed peace 1, path b
+@ mangi/2a x
+: Forty purple cloths. Nobody in Mangi knows how they did it the first time. They've been pouring buckets on each other for a week.
+> Pay for the spoiled cloth while they learn: 80 rupees | On the thirty-first try an old woman adds a handful of iron filings, and doesn't tell anybody for a day, to enjoy it. | money -80, samaj weavers 4
+> Ask the rain's advice. Put it back on the roof. | It rains on the Thursday. It's perfect. | deed learning 1, wait 1
+@ mangi/2b x
+: The lender's heard that there's money in cloth again. He's come to sit in Linga Setti's doorway, and he's brought lunch.
+> Pay him to go and sit somewhere else: 90 rupees | He packs up the lunch. He leaves a mango, as a gesture. | money -90, samaj weavers 3
+> Look at his sums. | He's charged interest on the lunches. | deed justice 2
+@ mangi/3 x
+: They've painted you a cloth. It's the whole village, very small, with the rain coming, and everyone on the roofs, pulling.
+> Hang it in your tent. | The men come in to find themselves things to complain about, and they stay to look. | morale 4
+> Sell it for them to the Persian. | He weeps, and then he pays. The village mends every roof it's got. | deed trade 2, samaj weavers 3
+
+@ ghantasala/1 x
+: The sea came into the rice last year, and the bund's been patched with a Dutch sail. Venkanna's very fond of the sail. "It's the only part that doesn't leak," he says.
+> Lend your men to raise the bund. | They raise it a yard. They find three crabs, an anchor and somebody's wedding pot. | wait 1, path a
+> Buy more sailcloth: 45 rupees | The Dutch storekeeper asks what sort of ship it's for. "A slow one," says Venkanna. | money -45, path b
+@ ghantasala/2a x
+: The bund's sound, but the salt's in the soil, and the rice comes up yellow and sorry for itself.
+> Flood the field from the river, twice, and let it drain. | The old men say that it's wasteful. The old women say that it's what their mothers did. | deed learning 2
+> Grow salt this year. | It sells. Venkanna looks at it, all white in the sun, and says that it's like a rice field's ghost. | deed trade 2
+@ ghantasala/2b x
+: There's a storm coming. The sail's filled, and it's pulling. The bund's trying to go to Batavia.
+> Cut it loose. | It goes up like a great tired bird. The bund holds without it. You all feel rather foolish. | deed battle 1
+> Hold on to it. | Nineteen people and a rope, all night. In the morning you're four feet further east and the rice is dry. | morale 2, samaj artisans 3
+@ ghantasala/3 x
+: The harvest's in. It isn't big, and it's a bit salt, and the whole village insists that this is how they like it.
+> Eat two bowls. | You drink eleven cups of water and praise every grain. | food 5, morale 1
+> Pay for a stone bund: 160 rupees | It'll be there when the sea gets tired. They nail a piece of the sail to it, for luck. | money -160, renown 20, samaj artisans 4
+
+@ repalle/1 x
+: The weigh house at Repalle has three stones. One's for buying, one's for selling, and one's for the tax man. Subba Nayak calls them the brothers, and says that the middle one's honest.
+> Break the other two. | It makes a very satisfying noise. Two merchants remember that they're wanted at home. | deed justice 2, path a
+> Weigh the tax man's share on the buying stone. | It's the first time that anybody's seen him do a sum twice. | money 30, path b
+@ repalle/2a x
+: One honest stone, and a line of carts a mile long, because word's got round. Subba Nayak hasn't sat down since Tuesday.
+> Hire him two clerks: 40 rupees | They're brothers, and they don't speak. The sums are perfect. | money -40, deed trade 2
+> Let the carters weigh each other's. | It's slow, loud and completely fair. | deed peace 1, samaj herders 2
+@ repalle/2b x
+: The tax man's come back with a stone of his own. It's got a royal seal on it, and, if you look closely, some lead.
+> Show him the lead in front of everyone. | He's amazed. He's shocked. He's halfway to Golconda. | deed justice 2, renown 10
+> Talk to him alone. | He's got five daughters and a master who takes half. He files the lead off while you hold the lamp. | deed honour 2
+@ repalle/3 x
+: They've set the honest stone in the wall of the weigh house, where a child can reach it, and they've asked you to say what should be carved on it.
+> "Nothing. Let them check it." | They check it every market day. It's become a sort of game. | deed justice 2
+> "The weight, and the year." | The year's wrong by one. The weight's right to a grain. | deed trade 2, renown 10
+
+@ arghandab/1 x
+: Malik Dawud's pomegranates are dying by the row. The canal starts in a governor's orchard, and it's a very green orchard.
+> Ride up and open the sluice. | There's a gardener asleep on it. He wakes up when his feet get cold. | deed battle 1, path a
+> Ask the governor's steward for his hours. | He's got a beautiful chart. Arghandab's on it, at midnight, in winter. | deed peace 1, path b
+@ arghandab/2a x
+: The water's come down, and so has a man with a stick, to ask who opened it. The whole village's standing behind you, looking at the sky.
+> "I did." | He thinks about it. He's got a stick, and you've got an army. He agrees that it was stiff and wanted opening. | deed honour 2
+> Feed him. | He goes home with forty pomegranates, and he's forgotten what it was about. | food -2, deed peace 2
+@ arghandab/2b x
+: The steward would be glad to change the chart. He'd be glad for about sixty rupees.
+> Pay him: 60 rupees | Arghandab's moved to dawn. He rubs out midnight with bread, very carefully. | money -60, path a
+> Show the governor the chart. | He hadn't known that there was one. He'd wondered why his steward had such a good horse. | deed justice 2
+@ arghandab/3 x
+: The trees have come back. Dawud cuts a pomegranate with his thumbs and gives you half. "Every one's got a seed from Paradise in it," he says. "So you've got to finish it. In case."
+> Finish it. | So do your men, one each, in total silence, for an hour. | morale 4
+> Take a load for the road. | They're packed in straw, each one like a lamp. | goods fruit 2
+
+@ spinboldak/1 x
+: Khan Karim's cousin keeps the toll, his other cousin robs whoever doesn't pay it, and a third sells them back their own goods at the next well. "It's a family business," says the Khan. "We had a fourth cousin. He was honest. We don't know what he did."
+> "One toll, one time, and a receipt." | He's never heard of a receipt. He likes it. It looks like something you could charge for. | deed trade 2, path a
+> Go and have a word with the second cousin. | He's sitting on a rock with a long gun and a cold. He'd much rather be indoors. | deed battle 1, path b
+@ spinboldak/2a x
+: The receipts are a success. They're so much of a success that somebody's selling false ones, and they're better written.
+> Hire the forger as your clerk. | It's the fourth cousin. He cries a little. | deed honour 1, deed trade 2
+> Change the seal. | It's now the Khan's thumb. Nobody can copy it, because nobody can believe it. | deed justice 1, samaj afghans 3
+@ spinboldak/2b x
+: He says that he'd stop, but what would he live on? He shoots well. He's just never been pointed at anything useful.
+> Take him and his lads on. | There are four of them, and they bring their own blankets. | men 4
+> Have the Khan pay him to guard the road. | It costs less than the robberies did. They work it out on their fingers and look at each other. | deed peace 2, samaj afghans 3
+@ spinboldak/3 x
+: A caravan's come through from Isfahan, and not one thing's been stolen. Everybody in the village has come out to look at it. They're not sure how they feel.
+> Drink tea with them about it. | By the third pot it's the finest thing that the family's ever done. | morale 2, samaj afghans 3
+> Ask the caravan for a present, for the record. | It's a good knife and a bag of dried mulberries. Karim frames the receipt. | money 90, deed fame 1
+
+@ panjwayi/1 x
+: Two camps, one ditch. Ustad Rahim says that his grandfather dug it. The other camp says that their grandfather let him.
+> Find somebody older than both of them. | She's ninety, and she says that her mother dug it, while the two grandfathers argued. | deed learning 1, path a
+> Measure the water, and split it. | You use a pot, a stick and the sun. Both of them watch the stick as if it might run away. | deed justice 2, path b
+@ panjwayi/2a x
+: Now she wants paying for it. She's worked it out. It comes to a hundred and six sheep.
+> "Give her the first water every spring." | She's first at the ditch each morning with a very small jug, taking her time. | deed honour 2
+> Give her twenty sheep yourself: 110 rupees | She names them after people who owe her an apology. | money -110, renown 15
+@ panjwayi/2b x
+: Somebody's moved the stick.
+> Put in a stone one. | It takes six men to lift it. It'll take seven to move it, and the seventh would have to come from the other camp. | wait 1, deed peace 1
+> Ask the children who did it. | Everybody did it. Everybody, on different nights. It's ended up where it started. | deed peace 2
+@ panjwayi/3 x
+: They've dug a second ditch. They did it together, in nine days, and now they're arguing about what to call it.
+> Name it after the old woman. | She comes to see it. "It's crooked," she says, and she's delighted. | deed honour 2, renown 10
+> Help them finish the last stretch. | The water comes down brown, then grey, then clear, with a duck on it. | wait 1, food 4, samaj turks 2
+
+@ budhanilkantha/1 x
+: There's a god asleep in the water at Budhanilkantha, cut out of one black stone, lying on a bed of snakes. He's been asleep for a thousand years, in spite of Jaya Shakya and his neighbours, who've been shouting over the spring since breakfast.
+> "Quietly. You'll wake him." | They look at the pool. They go on, in whispers, and it's surprising how much less there is to say. | deed peace 1, path a
+> Count the houses and share out the hours. | It comes to nineteen houses, two monasteries and a man who isn't from there but likes the water. | deed justice 2, path b
+@ budhanilkantha/2a x
+: The whispering's lasted a week. Now one of the monasteries has dug a little channel by night, so quietly that everybody's rather impressed.
+> Make them fill it in. | They do, and they plant flowers on it, in the shape of a channel. | deed justice 1
+> Let it stay, and give the other one the same. | There are two channels, and the god's still got plenty. He hasn't moved. | deed peace 2, samaj hills 2
+@ budhanilkantha/2b x
+: The King hasn't come to see the spring, and he never will. They say that if a king looks at the sleeping god, he'll die. It's made it hard to get a ruling.
+> Go to court and describe it to him. | He listens with his eyes shut, in case. He grants the hours, in verse. | lord pratapmalla 3, deed learning 1
+> Settle it here, and leave kings out. | "Much the best," says Jaya Shakya. "He'd only put up an inscription." | deed honour 1, samaj hills 2
+@ budhanilkantha/3 x
+: They've made you a place at the edge of the pool at dawn, when they put the flowers on him.
+> Sit there a while. | The water's black and the marigolds go round very slowly. Somebody's left you tea. | heal 20, morale 2
+> Leave an offering for the spring: 50 rupees | It goes into the wall of the tank. It's a good wall. He'll sleep through that, too. | money -50, samaj hills 4
+
+@ kirtipur/1 x
+: The road up to Kirtipur's one cart wide, and there are three men on it who each collect the toll. Bhakta Malla's one of them. "I'm the real one," he says. So do the others.
+> Put them in one hut. | They share a lamp, a stool and a tin box. By evening they're playing dice for it. | deed peace 1, path a
+> Ask which of them mends the road. | It's very quiet. Then an old man with a basket of stones puts up his hand. He's never collected anything. | deed justice 2, path b
+@ kirtipur/2a x
+: The box is always short. Each of them's told you, privately, which of the others it is.
+> Count it in front of all three, every night. | It's never short again. None of them mentions it. | deed justice 1
+> Give the box to one of their mothers. | She's got a stick, and she can hear a coin through a wall. | deed trade 2
+@ kirtipur/2b x
+: The old man's called Kanchha, and he's mended that road for forty years because he lives at the bottom of it and the stones fall on his house.
+> Pay him the toll. | He buys a mule for the stones. Then he sits on the wall, and looks up, and waits for one to dare. | deed honour 2, samaj hills 3
+> Build him a wall: 70 rupees | It takes the next stone full in the face, and it holds. He pats it. | money -70, samaj hills 4
+@ kirtipur/3 x
+: The cotton's going down and the salt's coming up, and it's only one toll. They've whitewashed the hut. Kirtipur's never been taken by anybody, they tell you, and never been so easy to visit.
+> "Keep it that way. Both of them." | They laugh. Later you hear that they've mended the gate as well. | deed peace 2, renown 10
+> Buy their cotton. | It's rough, and it's warm, and it smells of smoke. | money -50, goods cotton 2
+
+@ panauti/1 x
+: Every summer the river brings Panauti a new layer of black mud, and nobody can find their fields. Nanda Jyapu's been digging for his since Monday. He's found two of his brother's.
+> Lend your men with the spades. | They find the field, a plough, and a goat that's extremely glad to see them. | wait 1, path a
+> Draw a map of who had what. | Everybody's field turns out to have been bigger than it was. The valley would need to be in Tibet. | deed learning 1, path b
+@ panauti/2a x
+: The mud's the best soil that anybody's ever seen. Nanda's worried. If the rice is that good, people will notice.
+> "Then sell it where nobody knows you." | It goes to Leh, on mules, and comes back as salt. | deed trade 2
+> "Good. Let them." | The whole valley comes for seed. He's become a great man by accident, and he hides from it in the barn. | samaj hills 4
+@ panauti/2b x
+: There's a piece of ground left over that's on nobody's map. Both bridges want it, and so does the ferryman, and he's got no use for either.
+> Plant it for whoever's flooded next. | It's known as the Mud's Share. It's never once been stolen from. | deed honour 2, food 2
+> Auction it. | The ferryman wins. He puts a chair on it. | deed trade 1, money 30
+@ panauti/3 x
+: The festival's tomorrow. They pull the gods through the mud on a great cart, with ropes, and everyone falls over, and it's all quite deliberate.
+> Take a rope. | You fall over eleven times. You've never been so popular. | morale 4, samaj hills 3
+> Watch from the bridge. | The cart goes off its wheel into the river. It happens every year, and the gods seem to look forward to it. | deed honour 1, morale 2
+
+@ basgo/1 x
+: The water for Basgo comes off a glacier, along a ledge as wide as a boot. A rock's come down on it. Tashi Dorje can hear the water stopping from his bed.
+> Go up with them and shift it. | It's a long way up, and there's very little air, and the rock doesn't want to go. Then it does. | wait 1, samaj hills 3, path a
+> Pay for a mason and powder: 65 rupees | The bang goes round the valley six times. A lama comes out to see who wants him. | money -65, path b
+@ basgo/2a x
+: There's water, but it freezes at night, and the ledge splits. Tashi's wife says that in her village they fed the ditch straw.
+> Try the straw. | It looks like a very long bird's nest, and it doesn't freeze. | deed learning 2
+> Put a man on the ledge with a lamp. | He sings to stay awake. He's dreadful. Nobody would stop him for the world. | deed honour 1, morale 2
+@ basgo/2b x
+: The powder's opened a crack in the old fort's wall, and there's a painted room behind it that nobody knew about, with a blue Buddha forty feet high, looking patient.
+> Tell the monastery. | They bring butter lamps and go quiet. The blue's as bright as the day that it was done. | deed learning 2, samaj hills 4
+> Mend the wall, and leave a door. | "He's waited this long," says Tashi. "He can have visitors on Thursdays." | money -40, samaj hills 4
+@ basgo/3 x
+: The barley's up. It's green, in a place where nothing else is, and people walk out in the evening just to stand next to it.
+> Stand next to it. | The wind goes through it. Nobody says anything, and it's the best conversation that you've had all month. | heal 20, morale 2
+> Ask for seed to take south. | They give you a bag, and a good deal of advice. | food 4, deed trade 1
+
+@ stakna/1 x
+: Lobsang Angmo's got the finest pashm in the valley and last winter's debt. The trader from Srinagar's been waiting for the one to go down in price because of the other. He's very comfortable. He's brought a cushion.
+> Lend her the money: 80 rupees | She pays him off to the last copper, and then tells him the new price. He sits up. | money -80, path a
+> Find another buyer. | There's a Yarkandi at the inn in Leh. He hadn't known that he wanted wool. | deed trade 2, path b
+@ stakna/2a x
+: She wants to pay you back in goats.
+> Take two goats. | They eat a map, a tent rope and part of a letter from your steward. It was only asking for money. | food 3, morale 1
+> "Pay me when the goats have paid you." | She comes all the way to your camp to do it, in spring, with the interest worked out on a string of knots. | money 95, deed honour 2
+@ stakna/2b x
+: The Yarkandi and the Kashmiri are bidding against each other. They've both forgotten what the wool's for. Lobsang's put the kettle on.
+> Let it run. | It's the highest price since her grandmother's day. They shake hands, and both look ill. | deed trade 2, samaj hills 2
+> Get them to share it. | Half goes over the mountains, and half goes to the looms. She's got two customers now, and neither of them's brought a cushion. | deed peace 2
+@ stakna/3 x
+: You can see the monastery from her door, on its rock in the river like a ship with nowhere to go. She's made you something for your neck out of the under-wool. It weighs nothing at all.
+> Wear it. | You forget that it's there until you take it off, and then it's winter. | morale 2, heal 15
+> Order twenty bales for the looms at Srinagar: 190 rupees | She writes it down in knots. | money -190, goods pashm 1, samaj hills 4
+
+@ alchi/1 x
+: The monks at Alchi have got a garden, and Tsering Dolma's got barley, and they've got one stream. The abbot says that the apricots were planted by a saint. "Then let him water them," says Tsering Dolma.
+> Sit down with the two of them. | It takes three pots of butter tea. You aren't sure which of you gave in, but it seems to be settled. | deed peace 2, path a
+> Look at the old wall. | There's a second sluice in it, packed with four hundred years of mud and one very startled frog. | deed learning 1, path b
+@ alchi/2a x
+: The stream's shared, and now the abbot would like some advice. The paint's coming off the walls inside. There's a whole heaven in there, each god no bigger than your thumb, and the damp's got in.
+> Pay for the roof: 100 rupees | They're up there for a month with clay and willow. The heaven dries out. | money -100, samaj hills 5
+> Send for a painter from Kathmandu. | He looks at the walls for a day without opening his box. "I'll only hold up what's there," he says. "I'm not such a fool as to improve it." | deed learning 2
+@ alchi/2b x
+: The second sluice works. There's so much water that the barley field's got a pond in it, and the frog's moved in with his relations.
+> Dig a tank below. | It waters a third field, which belongs to somebody who hasn't complained yet. | wait 1, deed trade 2
+> Close it halfway, and mark the place. | A line on the stone, and a small picture of a frog. | deed justice 1, samaj hills 2
+@ alchi/3 x
+: There are apricots all over the roofs, drying, so that the village looks from above as if it's been set out with lamps.
+> Trade for a few loads. | They go a long way on a march. So do the stones: your men have been firing them at each other since Leh. | money -40, goods fruit 2
+> Ask to see the painted gods. | The abbot holds the lamp. They've all got different faces, and one of them looks exactly like Tsering Dolma. Neither of you mentions it. | deed learning 2, heal 10
+
+@ chitrakot/1 x
+: At Chitrakot the whole river falls off the edge of the forest, and behind the noise Mangu Manjhi's clan makes iron. The next clan makes it too, from the same hill. They've each broken the other's furnace, and they're each very polite about it.
+> Divide the hill. | You walk the line with a drum in front and a drum behind. It's respected. You can hear exactly where it is. | deed peace 2, path a
+> Buy from both for the same price: 75 rupees | Neither can understand how the other came by such a good customer. | money -75, goods iron 1, path b
+@ chitrakot/2a x
+: They've given the hill's best seam to the goddess, so that neither has to lose it. Now somebody's been digging in the goddess.
+> Set a watch. | It's a bear. It's after the termites. Everybody agrees that she'd want it to have them. | wait 1, samaj forest 3
+> Ask the priest whose fault it is. | He goes into a trance, and the goddess says that she'd like a goat and a new roof. She's very exact about the roof. | deed honour 1, food -1
+@ chitrakot/2b x
+: The two smiths have found out. They've come to see you together. They want to know which iron's better.
+> "I can't tell them apart." | They're appalled. They go off shoulder to shoulder, to make something that you can. | deed trade 1, samaj forest 3
+> Have your armourer test them both. | They break at the same blow. He shakes both their hands. | deed learning 1, samaj forest 2
+@ chitrakot/3 x
+: There's one furnace now, as tall as a man, and the two clans work the bellows by turns. They've asked you to light it.
+> Light it. | It roars like the falls. By dawn there's a lump of iron the size of a calf, and it's everybody's. | renown 15, samaj forest 4
+> Ask for a tenth of the iron for your men. | It comes every moon, on somebody's head, and there's always a jungle fowl with it. | goods iron 2
+
+@ dharamgarh/1 x
+: The low field at Dharamgarh's under water, and the high field's like a drum. Joga Bhatra's got a family on each. They eat together every night, and it's very tense.
+> Cut steps in the hill, and lead the water across. | It's four days' digging. The families race each other, and then they have to be separated. | wait 2, samaj forest 3, path a
+> Have the low field lend the high one rice. | They write nothing down. They put pebbles in a gourd. | deed peace 1, path b
+@ dharamgarh/2a x
+: The water's reached the high field. It's brought fish. The low family says that they're their fish.
+> "Whoever's feet are wet." | It settles it. There are two families in one field, trousers up, all laughing, catching nothing. | deed peace 2, food 2
+> Dig a pond in the middle. | It belongs to the fish. | deed honour 1, samaj forest 2
+@ dharamgarh/2b x
+: There are a great many pebbles in the gourd, and some of them are new, and some of them have got lighter.
+> Empty it, and start again. | There's a long breath, and then somebody brings out the mahua, which is how you know that a debt's over. | deed honour 2, morale 2
+> Count them out fairly, and see it paid. | It's eleven baskets. It's paid by midday, and the gourd goes back to being a gourd. | deed justice 2
+@ dharamgarh/3 x
+: The rain's on time. Both fields are the same green, and you can't see where one stops. They want you to have the first rice.
+> Cook it with them. | It's red, and it tastes of smoke and nuts. Your cook asks what they put in it. They say rain. | food 5, morale 2
+> Ask them for a tracker or two instead. | Three of them have packed already. | men 3
+
+@ kondagaon/1 x
+: The brass casters of Kondagaon make a thing in wax, wrap it in clay, and pour the metal in. The wax is lost and the horse is found. The tax man wants his share on the metal when it's bought, when it's poured, and when it's sold. "He'll want it on the wax next," says Sukru Netam.
+> One tax, when it's sold. | The tax man counts on his fingers, and finds that he's got two left over. | deed justice 2, path a
+> Ask him to try casting something. | He makes a dog. It's got five legs. He's extraordinarily proud of it. | deed learning 1, path b
+@ kondagaon/2a x
+: They've got metal to spare now, and somebody in Masulipatnam who'll take all the horses that they can make, as long as they're all the same.
+> "Then he'd better buy bricks." | Sukru laughs until he has to sit down. They sell him twelve, all different, at double. | deed trade 2, samaj forest 2
+> Take the order. | They make forty horses, all the same. On the last night somebody gives one of them a smile, and nobody will say who. | money 80, deed trade 1
+@ kondagaon/2b x
+: The tax man's been back every day. He hasn't asked for anything. He'd like to know how you stop the tail falling off.
+> Let him stay and learn. | He's resigned. He sends the Raja his seal, and a dog. | deed honour 1, samaj forest 4
+> Send him home with his dog. | He collects half of what he used to. He says that he hadn't understood that it was difficult. | deed justice 2
+@ kondagaon/3 x
+: They've made one of you. It's a hand high, on a horse, with a great deal of nose.
+> "It's perfect." | It is, too. It's exactly how you feel when you're riding downhill. | morale 3, samaj forest 3
+> Order one for every man in your company: 120 rupees | They're all different. Each man's sure that his is the good-looking one. | money -120, morale 6, samaj forest 4
+
+@ ramree/1 x
+: The creek's moved, and it's taken the landing with it. U San, the ferryman, rows to where the village was, out of respect, and then to where it is.
+> Build a landing on the new bank. | They drive the posts at low water, by lamplight, with the crabs looking on. | wait 1, samaj hills 2, path a
+> Ask where the creek will go next. | He shows you, with a wet finger, on the floor of the boat. It goes through three houses and a monastery. | deed learning 1, path b
+@ ramree/2a x
+: The landing's done, and a Portuguese boat's tied up at it. They buy rice, and they've been asking how many young men live here.
+> Send them off, now. | They go without their rice. They don't argue, and that tells you what they came for. | deed battle 1, samaj hills 4
+> Ask them aboard your own boat to talk. | They leave behind a chain with forty rings on it. U San melts it down for nails. | deed justice 2, samaj hills 3
+@ ramree/2b x
+: The monastery's eight posts and a roof. The abbot says that it's moved before.
+> Carry it. | It takes two hundred people, one under every inch, like a beetle with a great many legs. The abbot rides inside, chanting, and is only sick once. | deed honour 2, samaj hills 4
+> Bank the creek with bamboo: 60 rupees | The creek's offended, and it goes the other way, into a field that wanted it. | money -60, deed trade 2
+@ ramree/3 x
+: There's rice on the new field, and a new mouth to the creek, and U San's asked you to name it.
+> "Call it after the abbot." | He says that it's a lot of water for one old man. He rows across it twice. | deed honour 2, renown 10
+> "It'll only move." | He thinks that this is very wise, and it's what the place is called from then on: It'll Only Move. | deed learning 2, morale 1
+
+@ kyauktaw/1 x
+: They come at dusk, rowing softly, each with a lantern, just like the fishermen. Maung Tun's stopped lighting his own. "I might rob myself," he says.
+> Hang out two lanterns on every honest boat. | The third night, a boat comes up with one. There are eleven men waiting for it. | deed battle 2, path a
+> Wait for them on the water. | It's black and very quiet, and then it's loud. | wait 1, deed battle 1, path b
+@ kyauktaw/2a x
+: One of the men in the boat's from the village. He was carried off as a boy, and he's been rowing for them since. His mother knew him by his cough.
+> Let him go home. | She hasn't let go of his sleeve for three days. He eats with the other hand. | deed honour 2, samaj hills 4
+> Ask him where the rest of them sleep. | He takes you there. He's had eleven years to learn the way. | deed battle 2, renown 15
+@ kyauktaw/2b x
+: They've left a boat, and it's a fine one, long and lean, with a dragon on it. Everybody's got a reason why it should be his.
+> Give it to the village as a guard boat. | Maung Tun paints the dragon's eyes again, so that it'll know whose side it's on. | samaj hills 3, deed honour 1
+> Sell it in Mrauk-U. | It buys nets for everybody, and a bell. | money 60, deed trade 1
+@ kyauktaw/3 x
+: The river's full of lanterns tonight, hundreds of them, each on a leaf with a bit of candle. It's for the Buddha, and for anybody who's still out.
+> Float one. | It goes off among the rest. You lose sight of it almost at once, and keep looking. | heal 20, morale 2
+> Pay for the oil all year: 75 rupees | They hang a lamp at the landing, and the boats steer by it. | money -75, samaj hills 4, renown 10
+
+@ minbya/1 x
+: The river takes Daw Hla's fields a yard at a time, and the lender takes the crop off what's left. "I know where I am with the river," she says.
+> Go through the lender's book. | He's been charging her rent on land that's under water. | deed justice 2, path a
+> Move her to higher ground. | There's a hill. There's also a cobra on it, who was there first, and they come to an understanding. | samaj hills 2, path b
+@ minbya/2a x
+: The lender says that the land's still there. It's only got a river on top.
+> "Then you'd better farm it." | It's signed over to him in full: nine acres, with fish. | deed justice 2, morale 1
+> Pay half, and close the book: 55 rupees | Daw Hla ties it up with a hair ribbon and throws it in the river. "There," she says. "Now it's got everything." | money -55, samaj hills 3
+@ minbya/2b x
+: The hill's dry and poor, but cotton likes it. She's never grown cotton. She's been looking at it with her arms folded.
+> Bring a weaver up from the town to show her. | The weaver's a widower. He's come back twice to check on the cotton, and it isn't even up yet. | deed learning 1, samaj weavers 2
+> Buy the first crop now: 50 rupees | She's never been paid beforehand. She waters it with a cup, plant by plant. | money -50, samaj hills 3
+@ minbya/3 x
+: She's sent you a length of cloth. It's striped like the river, and if you hold it up, there's a small crooked place in the weave, a yard from the edge.
+> "What's this?" | "That's my old field," she says. | deed honour 2, morale 2
+> Have a flag made of it. | It looks like nobody else's. In a wind, it runs. | morale 3, renown 10
+
+@ hanguranketa/1 x
+: The channel goes through three gardens. The family at the top takes what it likes. The family at the bottom gets what's left, and a good many leaves. Dingiri Banda's in the middle, and he gets both of them shouting.
+> Walk it from top to bottom with all three. | By the second garden they're pointing out each other's jak trees. | deed peace 1, path a
+> Cut a stone with a notch for each. | There are three notches, all the same. The top family says that theirs looks smaller. | deed justice 2, path b
+@ hanguranketa/2a x
+: The bottom family's got leeches, the top family's got a leopard, and the middle family's got the King's tax man, who wants to see the channel too.
+> Show him the leopard. | He's satisfied with the gardens from where he is. | morale 2, deed fame 1
+> Show him the channel, and let him count. | He's a Kandyan, and he can't leave a badly laid channel alone. He's in it to the knees by noon. | deed trade 2, samaj hills 2
+@ hanguranketa/2b x
+: Somebody's put a frog in the top notch. Everyone says that it got in by itself.
+> Widen all three. | The frog's got room now, and so has the water. | deed peace 2
+> Make the top family clean the channel this year. | They find the frog's whole family, two knives and a wedding ring that was lost in the old King's time. | deed justice 1, samaj hills 2
+@ hanguranketa/3 x
+: They're having a feast to say that it's over. All three gardens have cooked the same curry, and you've got to say whose is best.
+> "I'll need to try them again." | You try them again until nightfall. It's agreed that you're very thorough. | morale 4, food 2
+> "The middle one." | Dingiri Banda stands up, sits down, and stands up again. It's the first thing that he's ever won. | samaj hills 4
+
+@ gampola/1 x
+: Peeling cinnamon's a whole family's work. The crown takes its share, and then the headman, and then the man who keeps the key of the store. Seneviratne's worked out that his family gets the smell.
+> Get rid of the man with the key. | There wasn't a lock. | deed justice 2, path a
+> Sell a bale for him in Colombo. | The Dutch pay nine times what the crown does. Seneviratne asks you to say it again. | deed trade 2, path b
+@ gampola/2a x
+: With one hand out of the sack, the headman's wondering about his own. He's a decent man. He just never thought of it as taking.
+> Let him keep a smaller share, for work. | He's mending the store roof. He's singing. | deed honour 1, samaj hills 2
+> Talk to him about Colombo's prices. | He goes very still, and then he goes and gets his knife and starts to peel. | deed trade 2
+@ gampola/2b x
+: The King's men have heard about Colombo. Selling to the Dutch is a beating for the first time and a river for the second.
+> Speak to the Dissava for him. | He sniffs the bark. "I never smelled this," he says, and keeps a stick of it. | deed honour 1, samaj hills 3
+> Pay the fine: 85 rupees | Seneviratne sends you a stick of cinnamon every month. You never see who brings it. | money -85, samaj hills 4
+@ gampola/3 x
+: They've let you try the knife. The bark's got to come off in one long curl, as thin as a letter. Yours comes off like a fence.
+> Keep trying. | By evening you've got one good quill and nine fingers. It's been a wonderful day. | deed learning 2, morale 2
+> Buy a bale: 300 rupees | It makes every other thing that you own smell of weddings. | money -300, goods cinnamon 1, samaj hills 2
+
+@ matale/1 x
+: The road to Matale folds round the hill like a dropped ribbon, and every time it folds, a sack of pepper gets lost. Appuhamy's put bells on the sacks. Now he can hear them going.
+> Put your men at the second bend. | Somebody comes down a creeper, very gracefully, into your sergeant's arms. | deed battle 1, path a
+> Follow the bells. | Two miles into the jungle there's a clearing and a very well-seasoned supper. | wait 1, path b
+@ matale/2a x
+: He's a Vedda, from the deep forest. He didn't know that it belonged to anybody. It was just going by.
+> Trade him pepper for honey. | It's the blackest honey that you've ever seen. Matale's mad for it. | deed trade 2, samaj forest 3
+> Show him the road, and ask him to keep it. | Nobody's ever been lost there since. Sometimes there's a deer hung at the bend, wrapped in leaves. | deed peace 2, samaj forest 3
+@ matale/2b x
+: There are fourteen of them round the fire, and they're Kandyan soldiers who haven't been paid since the last war. They stand up when they see you. One of them's still got his drum.
+> Hire them. | They fall in without being told. The drummer hasn't forgotten a thing. | men 6, food -2
+> Tell Appuhamy to hire them as his guards. | It's cheaper than bells. | deed peace 2, samaj hills 2
+@ matale/3 x
+: The old rock temple above the village is where the monks first wrote the Buddha's words down, on palm leaves, in a year of famine, so that they shouldn't be lost with the people who knew them.
+> Ask how long it took. | "They'd been saying it by heart for four hundred years," says the monk. "So it was mostly a matter of finding enough leaves." | deed learning 3
+> Leave money for the library: 80 rupees | They write your name on a leaf, and it's put with the rest, near the ants. | money -80, renown 15, samaj hills 3
+
+@ negombo/1 x
+: The Dutch have counted Negombo's cinnamon and got a hundred and four bales. The fishermen counted the boats that took it and got a hundred and nine. Don Manuel's been asked to explain the difference, and he's hiding in the church.
+> Count it again with everyone there. | It's a hundred and nine. The Dutch clerk was ashamed to say that he'd fallen asleep. | deed justice 2, path a
+> Get Don Manuel out of the church. | He's behind St Peter. He only wants to know if anybody's angry. | deed honour 1, path b
+@ negombo/2a x
+: The clerk'll lose his place if it's reported. He's nineteen, he's from Zeeland, and he's got a fever and a parrot.
+> Say nothing. | He learns the fishermen's names. He's the only one who ever has. | deed honour 2, samaj firangis 2
+> Report it. | They send another one, and he doesn't sleep at all. Everybody misses the parrot. | deed justice 1, samaj firangis 1
+@ negombo/2b x
+: He's borrowed on next year's catch, and last year's, and some fish that he's only heard about.
+> Pay the worst of it: 75 rupees | He kisses your hand, both your sergeants and the priest. | money -75, samaj firangis 3
+> Make him sell the big boat. | He and his brother row the little one. He's thinner, and he owes nothing, and he whistles. | deed trade 1, deed justice 1
+@ negombo/3 x
+: It's St Anne's day. They've put her in a boat with two hundred candles and taken her out to look at the sea. The Dutch have forbidden it. The Dutch clerk's holding the rope.
+> Go out with them. | The wax drips on your boots. Everybody sings, in four languages, and it's nearly the same song. | morale 3, samaj firangis 3
+> Stand with the Dutch captain, and talk to him about guns. | He keeps his back to the water for an hour, and he knows perfectly well. | deed peace 2
+
+@ kalutara/1 x
+: When the river's high, you've got to row to the rice store. It's locked, and the key's with a man who's afraid of boats.
+> Row out and bring him. | He keeps his eyes shut the whole way, and he opens the door by feel. | wait 1, path a
+> Break the lock. | It's the third one this year. Perera's got a box of them. | food 2, path b
+@ kalutara/2a x
+: He'd like to give the key to somebody else. It's been in his family for six generations, and every one of them was sick in that boat.
+> Find him a boatman's daughter to hand it to. | She wears it round her neck, and she's never late. | deed trade 1, samaj hills 2
+> Move the store up the hill. | They carry it up in baskets, one grain after another, like ants who've been told something. | wait 1, deed honour 1, samaj hills 3
+@ kalutara/2b x
+: The Dutch want to know who broke it. It's their lock, they say, on their store, with Kalutara's rice in it.
+> "Then you can carry it out next time." | The lieutenant looks at the river, and the boat, and his boots. He gives them the key. | deed justice 2
+> Pay for the lock: 20 rupees | It's entered in a book in Colombo, in a beautiful hand, under Floods. | money -20, samaj firangis 2
+@ kalutara/3 x
+: The river's gone down and left a beach in the middle of the village, and a boat in a tree. Perera's decided to leave it there. It'll save time.
+> Help him put steps up to it. | It's the best house in Kalutara. There's a queue to be flooded in it. | morale 3, samaj hills 2
+> Share out the rice while it's dry. | Everybody takes it home above the line that's on all their walls. | food 4, deed honour 1
+
+@ chilaw/1 x
+: The salt pans at Chilaw look empty from the road, and that's on purpose: Fernando throws sand over them when he sees a hat. The clerk's stopped wearing a hat.
+> Get them a fair rate, so they can stop hiding it. | The clerk's been raking sand out of his ledger for a year. He'd sign anything. | deed trade 2, path a
+> Buy the salt yourself, tonight: 30 rupees | You load it by the moon. Everything's white, and nobody's got a shadow. | money -30, goods salt 3, path b
+@ chilaw/2a x
+: The rate's agreed, and now the pans shine like a tray of mirrors, and the flamingos have come. They stand in the salt and look down at themselves.
+> Leave them be. | They eat nothing that anybody wants. The clerk's asked for a longer posting. | deed peace 1, morale 2
+> Have the children shoo them off. | The children try. By evening, the children are standing on one leg. | morale 2, samaj hills 1
+@ chilaw/2b x
+: The clerk's found the cart tracks. They go in a straight line to your camp.
+> "I like salt." | He looks at forty bullock loads of it. "So I see," he says, and he writes down something else. | deed fame 1, samaj hills 2
+> Pay him the tax on it: 25 rupees | He's so surprised that he gives you change. | money -25, deed honour 2
+@ chilaw/3 x
+: There's an old king's temple here that the Portuguese pulled down twice, and the village's putting it back up, for the third time, a stone at a time, on Sundays, after Mass.
+> Carry a stone. | It's heavier than it looks. Fernando crosses himself and then, to be on the safe side, does the other thing too. | deed honour 2, samaj hills 3
+> Give them lime for the walls: 60 rupees | They burn it out of sea shells. It's very white. You could see it from a ship. | money -60, renown 15, samaj hills 3

@@ -242,3 +242,85 @@ any|The stable cat has been appointed inspector of horses and has rejected every
 any|A silver anklet makes no sound except when its owner is trying to sleep.
 any|A stack of old letters grows taller whenever two brothers agree about anything.
 any|A red turban is said to make the wearer taller, though only in the account book.
+# --- The lands of 2.0. Written by Nyx, edited by Claude.
+thatta|A boatman says the old channel is filling with silt; he is asking for work with a shovel.
+thatta|The blue tiles in the western store came from a kiln that no longer has a roof.
+thatta|One captain swears he reached Basra in fewer days than his ledger shows.
+thatta|A rice merchant says the tide has moved the mouth of the river again.
+thatta|The port fee changed yesterday. The clerk says the old fee was a rumor.
+thatta|A quiet ship has been buying water and refusing to say where it is bound.
+benares|A brass seller says one of his weights was blessed by a king; it is exactly the same as the others.
+benares|The pandits are arguing over a Persian translation and have forgotten to eat.
+benares|A silk house has taken on three apprentices after the last loom broke.
+benares|Someone saw a court poet carrying his own inkstone through the mud.
+benares|The ghat steps will be repaired when the mason and the tax clerk stop sharing a wall.
+ujjain|The field near Dharmat has been planted again. The ploughman says the horses still start at drums.
+ujjain|An opium broker offers a price that is good only if you do not ask for a receipt.
+ujjain|The observatory clerk predicts rain. The sky has not yet read the notice.
+ujjain|A caravan paid for a pass that was already open.
+ujjain|A horse seller claims his gelding can count. The horse has refused to confirm.
+masulipatnam|A Persian ship is due with the winter winds, according to a man who has been saying so since autumn.
+masulipatnam|The painted cotton order has twice the pattern and half the deadline.
+masulipatnam|A dyer claims the blue survived the sea. The cloth is still on shore.
+masulipatnam|The harbor office has changed a cargo mark; three clerks have copied it three different ways.
+masulipatnam|A sailor is looking for a cook who can make rice without telling the ship's captain.
+kandahar|The pass is open for one more day, says the muleteer who has not crossed it.
+kandahar|A stable boy can tell which horses came from the west by their shoes.
+kandahar|The governor's store has grain, but not enough sacks to carry it.
+kandahar|A caravan clerk has been counting the same four camels since breakfast.
+kandahar|The orchard canal belongs to everyone until the water reaches the last field.
+kathmandu|A bronze caster has a bell mold with the patron's name left out.
+kathmandu|The bridge toll is being collected on both sides by men who do not know each other.
+kathmandu|A school has asked for roof beams. The carpenter has asked for the school account.
+kathmandu|The court's newest poem is about a mule that refused a royal road.
+kathmandu|A merchant says the salt road is shorter if you leave before the map is finished.
+leh|A wool trader has found a bale with goat hair and a very confident label.
+leh|The barley store will last through winter if nobody counts the guards as mouths.
+leh|A guide says the pass is closed, then offers to show you where the snow begins.
+leh|A monastery has repaired a roof with wood from a cart that never arrived.
+leh|A local king's messenger is waiting for a letter from a valley beyond the pass.
+leh|Someone is selling warm mittens in pairs; the second one costs extra.
+bastar|The furnace crew wants wages before another load of ore.
+bastar|A brass bell rings cleanly because the caster let the mold cool overnight.
+bastar|The forest track is open, except where the fallen tree is collecting tolls.
+bastar|A boundary marker has moved. The tree beside it has not.
+bastar|A collector has asked for tax on iron that is still under the ground.
+bastar|A village council has sent a petition tied to a tool handle.
+mrauku|The tide has moved the ferry landing by a field and a half.
+mrauku|A rice boat has returned with more water in the hull than rice in the hold.
+mrauku|The pilot guild has a channel map nobody can agree to copy.
+mrauku|A harbor clerk says the ships are late; the tide says the clerk is early.
+mrauku|Someone has paid a boatman to carry an empty chest upriver.
+mrauku|The market is full of rice and short of dry baskets.
+kandy|The court sent a message to the coast; the messenger came back with salt on his shoes.
+kandy|A pepper grower says the ridge road is watched by men who know his name.
+kandy|The channel through the garden is older than the argument about it.
+kandy|A court musician has asked the guard to stop drumming during the melody.
+kandy|A village headman wants his testimony heard before the king's dinner.
+kandy|The Dutch have kept the port and the king has kept the hills.
+colombo|The warehouse tally is missing two names and one load.
+colombo|A porter says cinnamon smells different when the clerk has not weighed it.
+colombo|The governor has asked for a cargo report before breakfast.
+colombo|The quay gate shuts at dusk, but the tide keeps coming in.
+colombo|One clerk has begun writing the porters' wages in a larger hand.
+colombo|A ship's captain has sent a receipt for a meal he has not yet eaten.
+any|A ship's cook says the storm is two days away; the gulls say it is already here.
+any|The captain charted a new channel. The pilot refuses to sail it until the water agrees.
+any|A ship came back with its anchor and without the man who sold it.
+any|The ferry has a new fee for horses that can swim.
+any|A sailor swears he saw a forest on the horizon. The pilot says it was land.
+any|The harbor bell rang twice, but the ship has not left the quay.
+any|A boat has been hired to carry a single letter across the bay.
+any|The pass opened at noon and closed at one. The merchants argue over which hour counts.
+any|A guide says the snow bridge is safe for a mule, not the mule's opinion.
+any|The mountain road has a missing marker and a very confident map.
+any|A caravan is waiting for a pass to clear; the camels have started a separate meeting.
+any|A porter brought a pine branch down from the pass and says the snow is still falling.
+any|Someone marked a forest trail with red cloth; the monkeys have moved every marker.
+any|The patrol found a new path through the trees and a very old argument at its end.
+any|A woodcutter says the grove is quiet. The birds have all gone somewhere else.
+any|The forest track is passable if nobody brings a cart and everybody brings patience.
+any|A ship's manifest lists three barrels and a goat. The goat is not cargo, according to the goat.
+any|A pass guide has sent his boots down ahead to find out whether the snow is deep.
+any|The forest guard knows every tree by name and every tax collector by face.
+any|A boat has been waiting for fair wind so long that the cook has started charging rent.

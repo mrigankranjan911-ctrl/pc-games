@@ -122,3 +122,58 @@
 ^ "Three nobles choose a king here," says Jayadhwaj. "I've asked them. The first one said yes. The second one said yes. The third one said, 'Does this one snore?'" He nods to the clerk. The clerk turns to a new page, and writes one line, and everyone in the room bows to the book before they bow to you.
 ! There's a pillow. It's tradition. The king looks at it, and then at you. "You were supposed to ask the other three first," he says, quite kindly. The clerk's writing.
 ~ You plant a tree at Charaideo, where the first king planted his. You go up to the lion seat with a sword in one hand and a small god in the other, and you aren't allowed to say what's in the box. The clerk reads out the first line of the book, from four hundred years ago, and the last line, which is you.
+# --- The lands of 2.0. Written by Nyx, edited by Claude.
+@ persia | The Governor's Seat at Kandahar | Governor | Governor | darbar | crowning | city kandahar, renown 300, samaj turks 55, money 2500, deed battle 8 | garrison 0.35, income 0.96, standing -0.1
+: The governor's hall has a map of the pass, two locked supply rooms and a letter from Shah Abbas II. The Shah is still Shah; the person here keeps Kandahar supplied.
+= Orders arrive from Isfahan, while the garrison asks for bread today. The seat brings more letters than authority.
+^ Autar Khan lays the pass key on the table. "The Shah appoints his governors. I recommend the person who already knows where the grain is."
+! The garrison opens the gate for your rival. The supply clerks have copied the same order twice, and neither copy has a seal.
+~ A clerk reads the Shah's appointment. The gunners salute the governor's flag, then ask who is paying for the powder.
+
+
+@ nepal | The Malla Court at Kathmandu | King of Kathmandu | Queen of Kathmandu | darbar | title | city kathmandu, renown 260, samaj hills 55, money 1500, deed learning 8 | standing 0.3, income 1.05, lords -0.15
+: The court looks across carved windows to the valley. Pratap Malla has a poem in one hand and a list of bridge repairs in the other.
+= The court hears petitions in turns; the toll keepers hear them again at the gate.
+^ Pratap asks the scribes to read your record aloud. "A ruler should know what people will repeat tomorrow."
+! One cousin says the succession order was copied wrongly. Three scribes have three versions.
+~ A Newar priest performs the court rite and the town announces the new ruler from the square.
+
+
+@ ladakh | The Palace at Leh | Gyalpo | Gyalmo | hillfort | title | city leh, renown 220, samaj hills 55, deed peace 8 | villages 0.5, traders 0.3, garrison -0.15
+: The palace looks down over a valley of roofs and barley plots. Deldan Namgyal's clerks keep a list of passes that may close before the next messenger arrives.
+= The court shares authority with local chiefs and monasteries; winter narrows what any order can reach.
+^ Deldan gives you a pass key and asks you to keep the valley fed before you ask it for men.
+! A messenger reaches the palace after the pass closes. A rival has already told the lower valley that the king is gone.
+~ The court calls the new ruler before the snows. The storekeeper asks for the winter account before the musicians begin.
+
+
+@ bastar | The Seat at Bastar | Raja | Rani | hillfort | title | city bastar, renown 220, samaj forest 65, lords 1 | villages 0.6, low 0.3, income 0.88
+: The hall is open to the forest air. A chief has brought a boundary stick, and the royal clerk has brought a tax roll.
+= Chiefs answer to the court unevenly; a written order travels only as far as the path stays open.
+^ Virsingh Deo asks you to settle a dispute in the field before he lets you speak from the seat.
+! The forest chiefs do not gather. Someone has announced a levy before the court has named a ruler.
+~ The drums sound at the capital. The chiefs want the boundary terms read aloud before they swear.
+
+
+@ arakan | The Palace on the Tide at Mrauk-U | King of Arakan | Queen of Arakan | b_ahom | title | city mrauku, renown 290, samaj hills 50, money 2500, lords 2 | traders 0.4, garrison 0.15, standing -0.3
+: The palace gates open toward a canal. Sanda Thudhamma's harbor clerks report the tide, the rice store and the ships asking for entry.
+= Pilots and port officers matter as much as the land captains; a channel can strand an army.
+^ The king asks you to bring the pilot guild and the rice factors into one room. "If they agree, I can sleep."
+! The harbor bell rings during the court's count. Two captains claim the same channel and both have armed crews.
+~ The court names the ruler while pilots mark the safe channel outside the gate.
+
+
+@ kandy | The Hill Throne at Kandy | King of Kandy | Queen of Kandy | darbar | title | city kandy, renown 300, samaj hills 55, deed honour 10, lords 1 | garrison 0.30, standing 0.3, traders -0.3
+: Rajasinha II receives reports from the coast. A Dutch ship is still visible from the ridge, though it cannot be reached by road.
+= Chiefs and monasteries carry their own authority. A promise made in the hills must survive the next tide.
+^ Rajasinha says, "Colombo is theirs today. Do not call that a lasting settlement." He asks you to keep the interior supplied.
+! The court's gate closes before the coastal messenger arrives. A minister says the king has already chosen someone else.
+~ The new ruler is proclaimed in the hill court. The coast sends no representative; the empty chair is noted.
+
+
+@ dutch | The Company's Seat at Colombo | Governor | Governor | b_firangi | embassy | city colombo, renown 260, samaj firangis 60, money 5000, skill trade 4 | income 1.15, traders 0.5, standing -0.5
+: The hall is a counting room with a map pinned over the account books. Adriaan van der Meyden asks for the cargo total before he asks your name.
+= The Company rewards a full warehouse and a quiet quay. Local obligations do not fit neatly in its books.
+^ The governor offers you the seal after you settle the porters' wages and the fleet's supply account.
+! The seal is in a locked chest. The guard has the key, the clerk has the order, and both say the other has it.
+~ The Company flag rises over the quay. The local headmen wait to hear which promises will be written into the new account.

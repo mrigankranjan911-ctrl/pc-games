@@ -378,7 +378,7 @@
 : There's a [woman|man] at the well who laughs at your jokes before you've finished them. [She|He] asks where you're riding, and how many you are, and whether the powder's kept dry. [She|He] has very fine eyes. [She|He] also has a very fine horse, for somebody who's fetching water.
 > Tell [her|him] everything | It's the best evening you've had in a year. In the morning the well's empty, the horse is gone, and so's the paymaster's box. [She|He]'s left you the ribbon off it. "For your drawer," says the note. | money -160, morale -5, skill charm 1
 > Tell [her|him] a great many things that aren't true | You've got four hundred men, you say, and a plague. [She|He] listens very carefully. Two days later a band of forty robbers is seen going the other way, fast. | renown 5, morale 6, deed lies 1
-> Ask who's paying [her|him] | [She|He] stops laughing. It's a better face without it. "A man who's got my brother," [she|he] says. You get the brother out through a window. Nobody laughs at your jokes, all the way home, and it's very peaceful. | renown 8, deed mercy 2, money -20
+> Ask who's paying [her|him] | [She|He] stops laughing. It's a better face without it. "A man who's got my brother," [she|he] says. You get the brother out through a window. Nobody laughs at your jokes, all the way home, and it's very peaceful. | renown 8, deed honour 2, money -20
 
 @ p_hearts2 tag:hearts
 : A letter's come. It's eleven pages long, it smells of roses, and it's from somebody in the last town but two. [She|He]'d like to know what you meant by "for ever". So would [her|his] three brothers, who've brought it.
@@ -1125,3 +1125,409 @@
 > Compare the permit with the register. | The guard used an old list. The cart passes and the gate captain corrects his copy. | standing 3, deed justice 2
 > Wave the cart through and review the guard's posting. | The widow reaches the market. The guard gets reassigned before the evening shift. | standing 2, deed honour 1
 > Make her pay the fee again and refund it later. | The gate clears quickly. The widow leaves her cart and sends for a witness. | money 20, standing -3, deed cruelty 1
+# --- The lands of 2.0. Written by Nyx, edited by Claude.
+@ h_pass_ice land:pass
+: The snow bridge has cracked. A mule train is already on it.
+> Call the drivers back | The last mule turns before the ice gives way. The market loses a day. | wait 1, morale -1
+> Send one guide ahead | He crosses and marks a narrow line; each cart must unload first. | morale -1, wait 1
+> Try the old lower track | It is open, but the lead mule slips into deep snow. | food -1, wait 1
+@ h_pass_bell land:pass
+: A bell rings from a ridge where no watch post is listed.
+> Send a scout to answer | A shepherd comes down asking for his missing yak. | wait 1, deed peace 1
+> Keep to the marked path | The bell stops. Your men spend the next mile looking uphill. | morale -1
+> Fire a warning shot | The echo returns twice; the powder is gone and no one appears. | powder -1, renown 1
+@ h_pass_cairn land:pass
+: A cairn has been rebuilt across the cart track overnight.
+> Ask the herders who moved it | They agree to shift it if both grazing lines are marked. | wait 1, deed peace 1
+> Knock it down | The track opens; the herders close the spring below it. | morale -2, deed cruelty 1
+> Go around the cairn | The detour costs half a day and one wheel. | wait 1, money -24
+@ h_pass_mule land:pass
+: A mule has planted its feet at a narrow bend and refuses the drop.
+> Unload its pack | The mule moves. The pack owner complains that the cloth is dusty. | wait 1, morale 1
+> Pull it by the bridle | The mule comes forward; the handler's wrist is sprained. | wait 1, food -1
+> Wait for it to decide | It decides at sunset. The pass is colder by then. | wait 1, morale -1
+@ h_pass_fog land:pass
+: Fog has swallowed the next marker. The guide says the path forks below.
+> Stay with the guide | The party reaches the lower marker without losing a horse. | wait 1, morale 1
+> Send two riders to check | One returns with the route; one returns with a broken saddle. | wait 1, money -16
+> Choose the wider fork | It ends at a shepherd's wall. He asks who will repair it. | money -20, deed honour 1
+@ h_pass_frost land:pass
+: Frost has sealed a spring on the route. The water skins are low.
+> Melt snow over a small fire | The men drink; the smoke can be seen from the ridge. | food -1, morale 2
+> Ration what remains | The column keeps moving, and the weakest mule falls behind. | morale -2, wait 1
+> Buy water from the post | The keeper charges the caravan rate and fills every skin. | money -30, morale 1
+@ h_pass_goat land:pass
+: A goat has wedged itself under the gate beam. The gatekeeper is laughing.
+> Lift the beam | The goat bolts uphill and the gatekeeper stops laughing. | morale -1, wait 1
+> Pay the keeper to coax it | He gets the goat out and charges you for the rope. | money -8
+> Take the upper footpath | The men pass single file while the carts wait below. | wait 1, morale -1
+@ h_pass_snowfall land:pass
+: Snow begins falling sideways; the next caravan is coming down.
+> Share the shelter | The two columns fit, but the horses must stand outside. | morale 2, food -1
+> Let them pass first | Your column waits while the merchants bring their loads through. | wait 1, deed honour 1
+> Push ahead before it deepens | The rear guard loses sight of the front for a short while. | wait 1, morale -2
+@ h_pass_stone land:pass
+: A stonefall blocks the road. One boulder is still moving.
+> Clear the smaller stones by hand | The path opens at dusk, and the crew asks for food. | food -2, wait 1
+> Use powder to break the boulder | The pass echoes all evening; loose stones still cover the track. | powder -1, wait 1
+> Turn back to the last post | The column reaches shelter before dark and loses a day's march. | wait 1, morale 1
+@ h_pass_rope land:pass
+: A rope bridge has lost one side rope. The toll keeper says it held yesterday.
+> Tie a new rope before crossing | The keeper lends the rope and adds the cost to the toll book. | money -16, deed honour 1
+> Cross one at a time | The first group makes it; the second waits for a repair. | wait 1, morale -1
+> Take the ford below | The water reaches the saddlebags and soaks the letters. | food -1, deed lies 1
+@ h_pass_letter land:pass
+: A courier has dropped a sealed letter in the snow and asks you not to read it.
+> Return it unopened | He gives you the sender's name and hurries downhill. | deed honour 1, renown 1
+> Ask what it concerns | He tells you the route, then regrets telling you. | deed learning 1, like -1
+> Keep it for the court | The seal stays whole; the courier runs after you until the next post. | morale -1, deed lies 1
+@ h_pass_shepherd land:pass
+: A shepherd's flock fills the narrow path. His lamb has caught a hoof in a cart rut.
+> Stop the carts and free it | The shepherd clears the road and gives the drivers dried cheese. | wait 1, food 1
+> Pay him to move the flock | He takes the coin and moves them without helping the lamb. | money -10, deed honour -1
+> Move the carts around the flock | One wheel breaks on loose rock. | money -28, wait 1
+@ h_pass_lantern land:pass
+: A lantern is moving ahead of you, though the path is empty.
+> Follow at a distance | It leads to a post where a keeper has fallen asleep. | wait 1, deed peace 1
+> Call out before moving | The keeper answers and asks you to relight his signal. | powder -1, renown 1
+> Ignore it and keep marching | The next caravan misses the turn and camps in the open. | morale -1, deed honour -1
+@ h_pass_saddle land:pass
+: A saddle strap has snapped on the steepest section.
+> Unload the horse | The horse rests, and the rider carries the letter down by hand. | morale -1, wait 1
+> Stitch it with spare leather | The strap holds, though the saddle sits crooked. | money -6, morale 1
+> Borrow a pack saddle | The post lends one and writes your name in its book. | deed honour 1, wait 1
+@ h_pass_rival land:pass
+: Two caravans have arrived at the same narrow pass from opposite ends.
+> Ask both leaders to set an order | They agree on a sequence after each names a witness. | deed peace 2, wait 1
+> Let the faster caravan through | It passes; the other leader records your colors. | renown 1, deed honour -1
+> Send your troops through first | The caravans retreat to shelter and the road clears slowly. | morale -1, wait 2
+
+@ h_jungle_sap land:jungle
+: A tree has been cut across the trail; sap is still running from the stump.
+> Ask the woodcutters to clear it | They ask for a day's wage before touching the trunk. | money -20, wait 1
+> Cut a path around it | The detour bruises the pack animals but keeps the crew moving. | wait 1, morale -1
+> Follow the fresh axe marks | They lead to a hamlet that says the timber was taken without leave. | deed justice 1, wait 1
+@ h_jungle_bees land:jungle
+: Bees have built a hive in the hollow of a fallen tree.
+> Send the honey gatherers ahead | They return with honey and three stings. | food 1, wait 1
+> Go around the tree | The pack train loses an hour and a wheel scrapes bark. | wait 1, money -8
+> Smoke the hive | The bees leave; so does every bird within earshot. | food -1, deed cruelty 1
+@ h_jungle_footprints land:jungle
+: Fresh footprints cross the trail, then vanish at a wall of roots.
+> Send a scout up the slope | A hunter comes down with a snare and a question about your camp. | wait 1, deed peace 1
+> Keep the column close | No one is lost, though the rear guard complains about the pace. | morale -1
+> Leave a food bundle and go | The hunter takes it after dark. The trail stays quiet. | food -1, deed honour 1
+@ h_jungle_spring land:jungle
+: The spring is muddy; someone has washed a dye pot upstream.
+> Find the dyers | They offer a clean pool farther along if you help carry the pot. | morale -1, wait 1
+> Boil the water | The column drinks late but avoids the worst of the mud. | food -1, morale 1
+> Take the water as it is | Two soldiers spend the evening sick. | wait 1, food -1
+@ h_jungle_elephant land:jungle
+: An elephant has pulled its rope loose and is eating the camp's grain.
+> Ask the mahout to approach | He calms it, then charges for the grain it ate. | food -2, money -10
+> Scatter the sacks away | The elephant leaves; half the camp's meal is trampled. | food -3
+> Keep still and wait | The elephant finishes one sack and wanders back to the trees. | food -2, morale 1
+@ h_jungle_forage land:jungle
+: The army needs fodder, and the village says its dry grass is for winter.
+> Buy the cut grass | The headman sells a measured stack and records the payment. | money -24, deed trade 1
+> Gather from the forest floor | The animals eat, but the village's leaf beds are disturbed. | food 2, deed honour -1
+> Send the herd farther away | The grazing is better; the drivers lose the afternoon. | wait 1, morale -1
+@ h_jungle_rain land:jungle
+: Rain has washed away the trail markers and made the roots slick.
+> Tie cloth to the trees | The scouts mark the path and spend their own spare cloth. | money -8, morale 1
+> Halt under the canopy | The column stays dry enough; the pack animals do not. | food -1, wait 1
+> Follow the stream downhill | It reaches a village and a longer road. | wait 2, deed learning 1
+@ h_jungle_cage land:jungle
+: A small cage hangs from a branch. There is a bird inside and no owner nearby.
+> Open it and leave seed | The bird flies; the seed was saved for the march. | food -1, deed honour 1
+> Search for the trapper | A boy comes forward and asks for the cage back. | deed peace 1, wait 1
+> Take the cage to camp | The bird quiets; the boy follows your tracks until dark. | renown -1, deed cruelty 1
+@ h_jungle_hut land:jungle
+: Smoke rises from a hut beside the trail, but no one answers the call.
+> Leave a bowl by the door | A woman returns after the column passes and takes the food. | food -1, deed honour 1
+> Enter and search for water | The hut is empty, the water pot is not. | deed honour -1
+> Send a scout around back | He finds a hidden path and a farmer carrying a sick child. | wait 1, deed peace 1
+@ h_jungle_rope land:jungle
+: A vine has been tied across the path at neck height.
+> Cut it and look for the maker | A hunter asks for the snare rope back. | deed justice 1, wait 1
+> Duck under it | The front party passes; the baggage cart catches and tears a cover. | money -12
+> Turn off the trail | The detour ends at a stream that has risen overnight. | wait 1, morale -1
+@ h_jungle_fruit land:jungle
+: A troop of monkeys has taken the fruit from the pack basket.
+> Let them keep it | The animals retreat, and the cook changes the day's meal. | food -1, deed honour 1
+> Clap and drive them away | The fruit falls into mud; the basket survives. | food -2
+> Wait until they move | They leave at noon, after eating the best fruit. | wait 1, food -1
+@ h_jungle_axe land:jungle
+: A woodcutter says the trail belongs to his village and asks for a toll.
+> Ask the village council | The headman shows a paper naming a repair levy, not a road fee. | deed justice 2, wait 1
+> Pay the stated toll | The carts pass and the woodcutter shares the money with his crew. | money -16, deed trade 1
+> Refuse and keep marching | The trail is clear; the next bridge has no planks. | morale -1, wait 1
+@ h_jungle_cough land:jungle
+: A soldier is coughing after sleeping beside a stagnant pool.
+> Move the camp and boil water | The cook finds a higher clearing and starts a new fire. | food -1, wait 1
+> Leave him with the village healer | The healer agrees if someone carries medicine back later. | wait 1, deed peace 1
+> Keep the column moving | He falls behind before the next ridge. | wait 1, morale -1
+@ h_jungle_drums land:jungle
+: A drum answers your march from somewhere among the trees.
+> Send a drummer to answer | A hunting party appears and asks you to stop near their traps. | deed peace 2, wait 1
+> March quietly | The drum goes silent; the rear guard loses the rhythm. | morale -1
+> Fire a signal shot | The echo answers, and a hidden patrol moves away. | powder -1, renown 1
+@ h_jungle_bridge land:jungle
+: A log bridge is crowded with villagers carrying baskets in both directions.
+> Let the villagers cross first | They clear the bridge and point out a firmer landing. | wait 1, deed honour 1
+> Send the carts across now | One wheel slips; the villagers catch the load before it reaches water. | money -20, food -1
+> Split the column at both banks | The bridge holds, but half the men wait out of sight. | wait 1, morale -1
+
+@ h_river_ferry land:river
+: The ferry is carrying a wedding party and has room for your men only if the carts wait.
+> Let the wedding cross first | They reach the far bank and send back cakes for the ferry crew. | wait 1, food 1
+> Pay for a second boat | The carts cross without delaying the wedding. | money -36, deed trade 1
+> Ask the party to wait | The boat leaves half full and the bride's uncle remembers the insult. | renown -1, wait 1
+@ h_river_pole land:river
+: The ferryman's pole has split. The current is slow but wide.
+> Find a new pole | A village boy brings one from the mill yard and asks it back tomorrow. | wait 1, deed honour 1
+> Lash the split pole | It holds for one crossing, then bends near the far bank. | money -8, wait 1
+> Wade the shallows | The men cross; the pack animals need a longer way around. | food -1, wait 1
+@ h_river_net land:river
+: A fishing net is stretched across the ferry approach.
+> Ask the fishers to lift it | They clear the lane but ask compensation for a torn float. | money -10, deed peace 1
+> Cut the net | The boat gets through; the fishers take your mark to the headman. | deed cruelty 1, renown -1
+> Use the upper landing | The landing is muddy and far from the road. | wait 1, money -6
+@ h_river_flood land:river
+: Water is rising against the ferry post. The keeper has stopped taking carts.
+> Move the carts to higher ground | The loads stay dry, though the men miss the afternoon crossing. | wait 1, food 1
+> Offer a higher fare | The keeper takes the coin and ferries two carts before the water rises. | money -30, wait 1
+> Cross the smaller boats first | The boats make it across; one load of grain is left behind. | food -2, deed honour 1
+@ h_river_sick land:river
+: A passenger on the ferry is feverish and has no family with him.
+> Find a healer on this bank | The healer treats him and asks the ferry crew to keep watch. | money -12, deed peace 1
+> Give him a dry place on your cart | He reaches the next village, and your men sleep outside the shelter. | morale -1, deed honour 1
+> Leave him at the ferry post | The keeper says he will not be alone, but asks for food. | food -1, deed honour -1
+@ h_river_cargo land:river
+: A barge has lost a crate. The owner says it contains only paper.
+> Help fish it out | It is paper, damp but legible; the owner pays the boat crew. | wait 1, money 12
+> Check the crate mark | It belongs to a school and contains lesson sheets. | deed justice 1, wait 1
+> Keep the barge moving | The crate drifts downstream. The owner writes your name in his book. | renown -1
+@ h_river_crocodile land:river
+: A crocodile is resting on the far landing beside the ferry rope.
+> Wait for it to move | It slides off at midday, and the ferryman laughs at the delay. | wait 1, morale 1
+> Make noise from the bank | The animal moves; so does the ferry crew. | morale -1, money -10
+> Use the opposite landing | The path is steep but clear. | morale -1, wait 1
+@ h_river_bridge land:river
+: The bridge keeper says a plank has been carried off for a funeral pyre.
+> Find replacement timber | The carpenter sells a plank and asks you to carry it. | money -14, wait 1
+> Use the ferry instead | The bridge stays closed and the ferry makes two extra trips. | wait 1, money -10
+> Take the missing plank from a store | The bridge opens; the storekeeper asks for a receipt. | deed honour -1, renown -1
+@ h_river_baby land:river
+: A boatwoman is trying to cross with a newborn and no dry cloth.
+> Give her a blanket | She reaches the other side warm; the camp uses a spare wrap. | wait 1, deed honour 1
+> Ask the ferry to wait for a calmer current | The boatwoman chooses to cross when she is ready. | wait 1, deed peace 1
+> Offer passage on your boat | She accepts, and the crew clears room among the packs. | food -1, deed honour 1
+@ h_river_mud land:river
+: The lower bank is mud deep enough to swallow a wheel.
+> Lay brushwood for the carts | The village brings branches and asks that the path be left usable. | wait 1, deed peace 1
+> Unload and carry the goods | The goods cross safely; the men make another trip for the packs. | wait 1, morale -1
+> Pull the cart with horses | The wheel comes free, but the harness needs repair. | money -20, wait 1
+@ h_river_singer land:river
+: A singer is performing on the ferry roof while the pilot tries to work.
+> Let the song finish | The pilot waits until the last verse and then asks for a fee. | money -6, morale 2
+> Ask for quiet until landing | The singer agrees and starts again on shore. | deed honour 1, morale 1
+> Pay the singer to perform at camp | The ferry clears quickly; the camp gets a song after dark. | money -12, morale 2
+@ h_river_current land:river
+: The current has turned since the morning crossing.
+> Ask the pilot to test it | He poles one empty boat across and marks a safer line. | wait 1, deed learning 1
+> Send the strongest boat first | It makes the crossing but loses one oar. | money -16, wait 1
+> Wait for the evening slack | The water settles and the ferry takes the whole column. | wait 1, morale 1
+
+@ h_desert_well land:desert
+: The well rope is frayed, and the next watering place is a day's march away.
+> Buy a new rope from the keeper | He charges the caravan rate and knots it himself. | money -16, food 1
+> Use a spare harness strap | The bucket rises, but the pack train needs another repair. | money -8, morale 1
+> Ration water and continue | The column moves faster; the animals drink less than they need. | food -2, wait 1
+@ h_desert_mirage land:desert
+: A pool shines ahead, though the guide says there is no water there.
+> Trust the guide | The men pass the glare and reach a dry camp before dusk. | morale -1
+> Send a rider to check | The rider returns thirsty with a torn saddle strap. | wait 1, money -10
+> March toward the shine | The trail bends east and costs half a day's water. | food -2, wait 1
+@ h_desert_wind land:desert
+: A wall of dust is moving toward the caravan. The camels smell it first.
+> Cover the water skins | The skins stay clean; the cloth takes the sand. | money -8, food 1
+> Turn the animals headfirst | The camels hold, though one pack slips loose. | morale -1, wait 1
+> Push through before it arrives | The column saves time and loses two baskets of grain. | food -2, morale -1
+@ h_desert_camel land:desert
+: A camel kneels in the road and refuses to rise while its load is on.
+> Unpack it and check the straps | A water jar has cracked under the weight. | food -1, wait 1
+> Bring the handler over | He loosens the girth and asks for a day's wage. | money -12, morale 1
+> Divide the load between animals | The camel stands; another animal now carries too much. | wait 1, food -1
+@ h_desert_caravan land:desert
+: A caravan asks to share your shade, though its guards have drawn their bows.
+> Offer a place for the night | Their leader lowers the bows and shares dates with the camp. | food 1, deed peace 1
+> Keep your camp separate | The caravan makes its own shelter across the track. | morale -1
+> Demand their weapons first | They turn away, and their scouts watch your camp from the ridge. | wait 1, renown -1
+@ h_desert_salt land:desert
+: Salt has crusted over the water barrel's seam.
+> Scrape the seam clean | The barrel holds; the cook loses a small sack of salt. | food -1, wait 1
+> Trade for a fresh barrel | A merchant agrees after you pay his porter too. | money -24, food 1
+> Wrap the barrel in cloth | The leak slows but does not stop. | food -1, money -6
+@ h_desert_lizard land:desert
+: A lizard has slipped into the flour sack and the cook refuses to reach in.
+> Tip the flour onto a cloth | The lizard escapes and the flour is gritty. | food -1, morale 1
+> Give the sack to the animal keeper | He fishes it out and keeps the flour for the camels. | food -1, deed honour 1
+> Throw the sack away | The camp eats dates tonight and complains at dawn. | food -2, morale -1
+@ h_desert_marker land:desert
+: A stone marker points toward a route your guide says was abandoned.
+> Check the inscription | It names a well that was filled after a flood. | deed learning 1, wait 1
+> Follow the marker | The path is shorter but ends at a dry basin. | food -2, wait 1
+> Follow the guide's track | He leads the column to a working well and asks no fee. | deed honour 1, morale 1
+
+@ h_sea_rope land:sea
+: A deck rope has snapped and is trailing beside the rudder.
+> Bring the ship alongside a buoy | The crew repairs the rope with the current slowed. | wait 1, money -16
+> Cut the loose end and tie it short | The rudder still turns; the captain loses a length of good rope. | money -8, morale 1
+> Keep sail and steer with the oar | The ship reaches calmer water, but the oar cracks. | morale -1, wait 1
+@ h_sea_gulls land:sea
+: Gulls are following the ship. The cook says they know where fish are.
+> Let the cook set a line | He catches enough for supper and gives the crew the best pieces. | food 2, morale 1
+> Follow the birds toward land | The pilot finds a reef before the lookout does. | wait 1, deed learning 1
+> Ignore the birds | The ship keeps its course; the cook serves beans again. | morale -1
+@ h_sea_cargo land:sea
+: A crate has come loose below deck and is knocking against the hull.
+> Lash it before the next wave | The crate is secure; two sailors lose an hour's sleep. | morale -1, wait 1
+> Open it and lighten the hold | It contains spare sailcloth, useful for the storm ahead. | morale 1, deed learning 1
+> Let it move until morning | The crate breaks a plank and the carpenter asks for tools. | money -24
+@ h_sea_storm land:sea
+: A storm is building off the bow. The captain wants to keep the paid passage.
+> Lower the sail and wait it out | The ship rides low through the worst of it. | wait 1, morale 1
+> Turn toward the nearest harbor | The ship reaches shelter but owes a harbor fee. | money -40, wait 1
+> Keep the course | The crew holds the line; one barrel breaks loose below deck. | food -1, wait 1
+@ h_sea_fog land:sea
+: Fog has covered the water and the pilot cannot see the coast.
+> Sound the bell at intervals | A harbor bell answers from far off. | wait 1, deed learning 1
+> Drop anchor | The ship stays in place until the wind changes. | wait 1, morale -1
+> Follow another ship's wake | It leads to a fishing boat and an angry captain. | renown -1, money -6
+@ h_sea_sick land:sea
+: The cook has fallen ill and the crew has started arguing about the galley.
+> Let the physician take over | The cook rests; the physician serves boiled rice without complaint. | food -1, morale 1
+> Put a sailor on the fire | He burns the first pot and gets the second right. | food -2, wait 1
+> Buy a meal at the next port | The crew eats on shore, and the ship loses its tide. | money -20, wait 1
+@ h_sea_compass land:sea
+: The compass needle is trembling. The pilot says a nail has come loose nearby.
+> Move the iron cargo | The needle settles after the crates are shifted. | morale -1, wait 1
+> Use the sun until noon | The ship holds direction while the sky stays clear. | wait 1, deed learning 1
+> Ask the captain to trust the coast | The coast is hidden, and the captain asks you to take responsibility. | morale -2
+@ h_sea_dolphin land:sea
+: Dolphins are running beside the bow. The sailors say the water will change.
+> Ask the pilot to read the current | He changes course by a little and avoids a shoal. | deed learning 1, wait 1
+> Race the dolphins | The crew laughs until the wind catches the sail. | wait 1, morale 1
+> Keep the ship steady | The dolphins leave. The water stays calm. | morale 1
+@ h_sea_message land:sea
+: A small boat is signaling from the water, but no flag can be seen.
+> Lower a lantern and ask their need | They ask for a tow to the next harbor. | wait 1, deed honour 1
+> Keep distance and report the boat | The ship passes safely; the small boat follows at a distance. | renown 1, morale -1
+> Send a line without boarding | The boat ties on and is towed behind you. | wait 1, money -8
+@ h_sea_sail land:sea
+: A tear has opened in the sail. The wind is still useful.
+> Mend it with spare cloth | The sail holds, though the patch pulls unevenly. | money -10, wait 1
+> Reduce sail and continue | The ship is slower but easier to steer. | wait 1, morale 1
+> Borrow a sail from the second mast | The crew rigs it before dusk and saves the crossing. | wait 1, deed honour 1
+@ h_sea_whale land:sea
+: A whale has surfaced near the ship and the crew is trying to see its tail.
+> Keep everyone clear of the rail | The whale passes without touching the hull. | morale 2
+> Turn the ship to follow | The captain allows one turn and then orders the sail back. | wait 1, morale 1
+> Throw food to draw it closer | The cook objects to wasting stores; the whale does not notice. | food -1, morale -1
+@ h_sea_tar land:sea
+: A barrel of tar has leaked across the deck near the cook fire.
+> Move the fire and mop the boards | The deck is safe, but the evening meal is late. | wait 1, food -1
+> Cover the tar with sand | The crew works quickly and tracks sand into every cabin. | morale -1, money -4
+> Throw the barrel overboard | The leak stops; the owner wants compensation at port. | money -24, deed cruelty 1
+@ h_sea_squall land:sea
+: A squall hits from behind and pushes the ship faster than the rudder can answer.
+> Take down the upper sail | The ship steadies; the crew has to haul it by hand. | men -1, morale 1
+> Lash the wheel and ride it | The ship stays straight, though the deck cargo shifts. | food -1, wait 1
+> Steer into the wind | The turn is slow and leaves the ship soaked. | wait 1, morale -1
+@ h_sea_fish land:sea
+: A net is tangled in the ship's wake. Someone is pulling the other end.
+> Slow down and help the fisher | The net is freed and the fisher shares a basket of fish. | food 1, wait 1
+> Cut the net loose | The ship moves on; the fisher shouts your name across the water. | renown -1
+> Tow the net to shore | The fisherman ties it aboard and gives a small salvage fee. | money 8, wait 1
+@ h_sea_ledger land:sea
+: The captain's cargo ledger is wet and one line has run into another.
+> Copy it before the ink spreads | The clerk saves the weights, but the ship waits while he writes. | wait 1, deed honour 1
+> Dry it near the galley | The page curls but the words remain. | food -1
+> Ask the merchant to remember | He remembers his own cargo and forgets the neighboring crate. | deed learning 1, money -6
+@ h_sea_prayer land:sea
+: The crew asks for a quiet hour before the night watch.
+> Give them the deck in turns | The watches keep running and the crew rests in small groups. | morale 2, wait 1
+> Keep the schedule unchanged | The ship stays on time, but the next watch is short-handed. | wait 1, morale -1
+> Ask the captain to lead a song | The crew sings until the wind shifts. | morale 2, deed peace 1
+@ h_sea_lighthouse land:sea
+: A shore lantern flashes twice, then goes dark.
+> Ask the pilot to check the chart | He identifies a shoal and shifts the course. | deed learning 1, wait 1
+> Answer with your own lantern | A second signal comes from another shore. | powder -1, renown 1
+> Ignore the signal | The ship continues, though the lookout keeps watching the black shore. | morale -1
+@ h_sea_food land:sea
+: The provisions are low and the next port is farther than the captain said.
+> Ask the cook to ration honestly | The crew gets smaller meals and a clear count. | food -2, morale 1
+> Buy fish from a passing boat | The boat sells enough for a day and wants the money now. | money -16, food 2
+> Cut the ration without notice | The crew finds out at supper and asks who took the extra portion. | morale -2
+@ h_sea_anchor land:sea
+: The anchor has caught a reef and the chain is pulling hard.
+> Pay out more chain | The anchor settles and the captain records the extra wear. | money -12, wait 1
+> Cut the chain free | The ship moves on; the anchor stays under the water. | money -36, wait 1
+> Use the boat to free it | Two sailors row down and loosen the fluke. | wait 1, morale 1
+@ h_sea_stars land:sea
+: Clouds hide the stars the pilot uses to check the night course.
+> Sail by the compass | The ship holds a steady line and loses no time. | morale 1
+> Anchor until dawn | The night passes without a mistake; the tide turns against you. | wait 1
+> Ask a sailor who knows these waters | He corrects the course by memory and asks for a proper wage. | money -10, deed honour 1
+
+@ h_ownship_smoke own:ship
+: Smoke rises from a low island beside your trading ship. No harbor mark appears on the chart.
+> Send a small boat to ask | A family has a cooking fire and a broken mast; they ask for a tow. | wait 1, deed honour 1
+> Keep watch from the deck | The smoke disappears at dusk; the crew keeps the ship offshore. | morale -1
+> Offer water by line | The islanders send a basket of fruit and a warning about rocks. | food 1, deed peace 1
+@ h_ownship_crate own:ship
+: A crate marked as spice is lighter than the cargo book says.
+> Open it with the factor present | It holds stones and a note naming the seller. | deed justice 1, renown 1
+> Leave it sealed for port | The factor agrees and asks for the ship's seal on the report. | deed honour 1
+> Drop it overboard | The missing weight is gone; the factor will ask about it later. | deed lies 1, morale -1
+@ h_ownship_stowaway own:ship
+: A deckhand finds a child asleep behind the water barrels.
+> Wake the child and ask their name | The child is a fisher's daughter looking for her uncle's boat. | food -1, deed honour 1
+> Keep the child in the galley | The cook gives them a bowl and the captain demands an account. | food -1, renown -1
+> Put the child ashore at the next island | The crew rows carefully and finds a safe landing. | wait 1, deed honour 1
+@ h_ownship_sail own:ship
+: Your spare sail has been cut along one seam while the ship was out of sight of land.
+> Stitch it before raising | The crew repairs the cloth and loses the morning wind. | wait 1, money -10
+> Sail with the tear | The ship moves, but the tear widens in a gust. | wait 1, morale -1
+> Ask the factor who last handled it | He names a deckhand who says the seam was already weak. | deed justice 1, wait 1
+@ h_ownship_fish own:ship
+: A line of fish has gathered under the hull. The cook wants to lower nets.
+> Let the crew fish for an hour | They bring up enough for supper and mend one torn net. | food 2, wait 1
+> Keep the ship moving | The fish fall behind and the cargo schedule holds. | morale -1
+> Trade with a passing skiff | The fishers exchange their catch for salt and a length of rope. | goods salt -1, food 2
+@ h_ownship_fire own:ship
+: A cook fire will not stay lit in the wind. The ship's cook wants a sheltered corner.
+> Build a wind screen from spare boards | The fire holds and the carpenter records the boards as used. | money -8, morale 1
+> Eat cold stores tonight | The crew complains, but the meal is ready before dark. | food -1, morale -1
+> Ask another ship for coals | A passing crew sends a covered pot and asks for a favor later. | deed peace 1, wait 1
+@ h_ownship_rum own:ship
+: The lookout smells spirits in a water cask that should hold fresh water.
+> Pour it out and mark the cask | The crew loses a day's water but the next ship knows the mark. | food -1, deed honour 1
+> Ask the deckhands who filled it | One admits a joke and scrubs the cask clean. | morale -1, deed justice 1
+> Keep it for trade | The merchant pays for the spirits and asks no questions. | money 16, deed trade 1
+@ h_ownship_signal own:ship
+: A lantern flashes from a ship that is keeping pace beyond bowshot.
+> Answer with a plain signal | The other ship turns away after a short exchange. | morale 1
+> Change course toward the coast | The ship falls behind and disappears into the dark. | wait 1, deed honour 1
+> Fire a warning shot | The other ship breaks away; the crew spends one powder charge. | powder -1, renown 1
+@ h_ownship_ledger own:ship
+: The ship's ledger shows a cargo sale that no one remembers making.
+> Ask each crew member separately | A porter admits he moved the load but did not sell it. | deed justice 1, wait 1
+> Demand the factor's seal | He produces it, though the wax is newer than the entry. | deed learning 1, like -1
+> Tear out the page | The argument ends for tonight; the account remains wrong. | deed lies 1, morale 1
+@ h_ownship_storm own:ship
+: The ship is out of sight of land when the wind changes and the deck goes black.
+> Lash the cargo and lower sail | The ship rides the squall; one barrel breaks loose below. | wait 1, food -1
+> Turn toward the last known coast | The pilot finds a harbor at dawn, and the fee is steep. | money -50, wait 1
+> Keep full sail and pray for wind | The ship runs fast until a mast line snaps. | money -36, morale -2

@@ -130,3 +130,16 @@ firangifoot5|firangi|heavy|5|Goa veteran|firangifoot4|rapier:sharp/firangi||targ
 firangigun5|firangi|gun|5|Company musketeer|firangigun4|musket:tempered|rapier||buff|morion||7|He's been English, Dutch and Danish, depending on who was paying.
 firangipike5|firangi|pike|5|Tercio pikeman|firangipike4|pike:tempered|firangi||mail|morion||4|His grandfather stood in a square against the King of France. Nobody's told him that squares have gone out.
 firangigun6|firangi|gun|6|Fusilier of the Viceroy|firangigun5|snaphaunce|rapier:sharp||mail|morion||8|No match, no smoke before the shot, and rain doesn't matter. There are forty of these guns in Asia, and he sleeps with his.
+hill1|hill|foot|1|Porter's boy||stick/khukuri|||kurta|plain/none||1|He carried a door over a pass once. Somebody had ordered it.
+hillfoot2|hill|foot|2|Khas footman|hill1|khukuri/spear||cane|kurta|topi/plain||3|He thinks that the plains are where hills go when they're tired.
+hillbow2|hill|bow|2|Hunter of the snows|hill1|bow|khukuri||chuba|karakul||1|He can wait behind a rock for two days. He prefers it to most company.
+hillfoot3|hill|foot|3|Magar swordsman|hillfoot2|khukuri/kora||hide/cane|padded|topi/plain||5|He's half your size until he starts.
+hillpike3|hill|pike|3|Gate guard of Bhadgaon|hillfoot2|spear||hide|padded|topi||0|There's a gold gate, and he's stood in front of it for nine years. He's never been through.
+hillgun3|hill|gun|3|Lama's gunman|hillbow2|toradar|khukuri||chuba|karakul||-5|The gun's got two antelope horns to rest on. He'd sooner have the antelope.
+hillbow3|hill|bow|3|Ladakhi archer|hillbow2|turkbow|khukuri||chuba|karakul||2|They shoot at every wedding, at a target the size of a plate. The groom's side's expected to lose.
+hillhorse3|hill|horsebow|3|Changpa rider|hillbow2|bow|khukuri||chuba|karakul|tangun|-2|He grew up on the high plain, in a tent, with nothing in front of him for a week in any direction.
+hillfoot4|hill|heavy|4|Old khukuri|hillfoot3|khukuri:sharp/kora||steel/rhino|mail|coif/topi||6|Ask him how many. He'll say that he wasn't counting, and his friends will say it for him.
+hillbow4|hill|bow|4|Archer of the nine-storey palace|hillbow3|turkbow:tuned|khukuri||padded|karakul||4|He shoots from the roof. He says that the arrows enjoy the drop.
+hillhorse4|hill|horsebow|4|Yarkand road rider|hillhorse3|turkbow|talwar||padded|karakul|tangun/turki|1|He's been over the Karakoram eleven times, and he can tell you the names of the dead horses in order.
+hillfoot5|hill|heavy|5|Gorkhali|hillfoot4|khukuri:tempered||steel|mail/brigandine|coif||8|From a small hill with a small king on it. They say that they'll have the whole valley one day. Everybody laughs, but not near them.
+hillfoot6|hill|heavy|6|The last man on the pass|hillfoot5|khukuri:master||steel|plate|topi||10|The army came up in the morning. He was sitting on a rock. They've found another way round.

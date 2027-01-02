@@ -97,11 +97,11 @@ func _city() -> void:
 	await pace.rest()
 	# Trodden earth between the houses, and paving
 	_floor(Vector3(0, 0.012, 0), Vector2(half.x - 1.0, hz - 1.0), Masonry.EARTH, M.ground)
-	var paved := Masonry.STREET if S.kind in ["mughal", "eastern", "ahom", "firangi", "maratha", "forest"] and land != "mountain" else Masonry.SETTS
+	var paved := Masonry.STREET if S.kind in ["mughal", "eastern", "ahom", "firangi", "maratha", "forest", "newar", "arakan"] and (land != "mountain" or S.kind == "newar") else Masonry.SETTS
 	_floor(Vector3(0, 0.03, 0), Vector2(street + 1.0, hz - 1.0), paved)
 	var cross := lerpf(-4.0, 6.0, rng.randf())
 	_floor(Vector3(0, 0.035, cross), Vector2(half.x - 5.0, 5.0), paved)
-	var water: bool = id == "delhi" or (id != "" and land == "mountain")
+	var water: bool = id in ["delhi", "srinagar"]
 	if water:     # water down the middle of the street
 		for part: Array in [[-hz + 18.0, cross - 6.0], [cross + 6.0, hz - 34.0]]:
 			var c: float = (part[0] + part[1]) / 2.0
@@ -182,7 +182,7 @@ func _city() -> void:
 		if S.square == "four_towers" and absf(p.x) < 7.0:
 			continue
 		trees.append(p)
-	_trees(trees, "palm" if S.kind in ["southern", "malabar", "firangi", "eastern"] else "neem")
+	_trees(trees, "palm" if S.kind in ["southern", "malabar", "firangi", "eastern", "arakan"] else "neem")
 
 
 ## Is this on the ground of the mosque, the temple or the sarai?
@@ -332,6 +332,8 @@ func _skin() -> int:
 	match S.kind:
 		"eastern": return Masonry.BRICK if rng.randf() < 0.5 else Masonry.OLD
 		"forest", "ahom": return Masonry.MUD
+		"newar": return Masonry.BRICK
+		"arakan": return Masonry.WOOD
 		"deccani": return [Masonry.PLASTER, Masonry.OLD, Masonry.RUBBLE][rng.randi() % 3]
 	return Masonry.OLD if rng.randf() < 0.35 else Masonry.PLASTER
 
@@ -930,8 +932,8 @@ func _sarai(p: Vector3) -> void:
 
 # --- The village -------------------------------------------------------------
 
-const HUTS := {mughal = "mud", hill = "mud", rajput = "round", deccani = "flat", maratha = "tile", forest = "painted", southern = "tile", malabar = "tile", eastern = "curved", ahom = "stilts", firangi = "tile"}
-const TREE_OF := {mughal = "broad", hill = "broad", deccani = "babul", maratha = "broad", southern = "palm", malabar = "palm", firangi = "palm", eastern = "palm", rajput = "babul", forest = "sal", ahom = "palm"}
+const HUTS := {mughal = "mud", hill = "mud", rajput = "round", deccani = "flat", maratha = "tile", forest = "painted", southern = "tile", malabar = "tile", eastern = "curved", ahom = "stilts", firangi = "tile", newar = "tile", ladakhi = "flat", arakan = "stilts"}
+const TREE_OF := {mughal = "broad", hill = "broad", deccani = "babul", maratha = "broad", southern = "palm", malabar = "palm", firangi = "palm", eastern = "palm", rajput = "babul", forest = "sal", ahom = "palm", newar = "broad", arakan = "palm"}
 
 
 func _village() -> void:

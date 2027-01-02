@@ -1,6 +1,6 @@
 class_name Army
 extends RefCounted
-## The soldiers of nine peoples: what each can become, what he carries, what he costs, and where he stands in your line.
+## The soldiers of ten peoples: what each can become, what he carries, what he costs, and where he stands in your line.
 
 const ARMS := {foot = "Foot", heavy = "Heavy foot", pike = "Pikes and spears", bow = "Bowmen", gun = "Gunmen", horse = "Horse", lance = "Lancers", horsebow = "Horse archers"}
 const ARM_ORDER := ["foot", "heavy", "pike", "bow", "gun", "horse", "lance", "horsebow"]
@@ -88,7 +88,7 @@ static func none(people: String) -> Array:
 ## A unit from before there were trees: people and one of four ranks.
 static func was(people: String, tier: int) -> String:
 	var ids: Array = trees[people]
-	var arm: String = {turk = "horse", afghan = "foot", rajput = "foot", hindustani = "foot", deccani = "foot", southern = "foot", eastern = "foot", forest = "foot", firangi = "foot"}[people]
+	var arm: String = {turk = "horse", afghan = "foot", rajput = "foot", hindustani = "foot", deccani = "foot", southern = "foot", eastern = "foot", forest = "foot", firangi = "foot", hill = "foot"}[people]
 	for want in range(OLD[mini(tier, 3)], -1, -1):
 		for id in ids:
 			if units[id].rank == want and units[id].arm in ([arm, "heavy"] if arm == "foot" else [arm]):

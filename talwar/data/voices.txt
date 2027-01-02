@@ -1544,3 +1544,116 @@ captain|beaten|You have the landing. My ship is beyond your small guns.
 captain|mercy|I will sail with the crew and leave the cargo list behind.
 captain|ransom|The Company will pay after the captain signs the receipt.
 captain|emperor|I will salute the throne if the harbor lets the ship leave.
+# --- The lands of 2.0. Written by Nyx, edited by Claude.
+zohra|hello|Keep the powder dry and the conversation shorter.
+zohra|road1|The pass smells like wet wool today.
+zohra|road2|A match will lie to you once. Smoke won't.
+zohra|pleased|You paid the crew before you counted the shot.
+zohra|angry|You gave the gunners damp powder and called it weather.
+zohra|hurt|Tie that cloth tight. The bullet is not waiting.
+zohra|quarrel|Saffar keeps letters underfoot, then asks why one got lost.
+zohra|farewell|I'll find a dry roof. You can keep the grand one.
+saffar|hello|I know a road out. It costs one honest answer.
+saffar|road1|Boot's loose. Letter's safe. Priorities are clear.
+saffar|road2|The widow's boy says onions are cheaper east. He is not a reliable witness.
+saffar|pleased|You paid her before asking where the letter went.
+saffar|angry|That was a false seal. I know because I carried it.
+saffar|hurt|Hold my boot. Don't ask why it's wet.
+saffar|quarrel|Zohra thinks powder tells the truth. It only tells you who lit it.
+saffar|farewell|I'm taking the road with fewer questions.
+bronze|hello|The bell has a crack. You have a face like someone who wants to buy it.
+bronze|road1|That village roof will need new guttering by monsoon.
+bronze|road2|I can hear a bad mold from here. Your horse is chewing it.
+bronze|pleased|You asked the workers who made the bell.
+bronze|angry|A patron's name is not a casting method.
+bronze|hurt|Give me the kettle. Hot water can wait; the cloth cannot.
+bronze|quarrel|Karma says a pass is safe. He means safe for him.
+bronze|farewell|I have a furnace to mind and an apprentice who thinks fire is polite.
+karma|hello|The pass is open. My mood is not.
+karma|road1|That mule's left shoe is talking to the stones.
+karma|road2|I was never lost. The map was taking a rest.
+karma|pleased|You waited for the slowest animal.
+karma|angry|You sent them up after I said the snow had settled.
+karma|hurt|Sit on the pack. It is warmer than the ground.
+karma|quarrel|Bronze wants to name a bell after herself. It already has a name.
+karma|farewell|I can guide my own feet now.
+dolkar|hello|If you touch that bale, at least learn the price first.
+dolkar|road1|Wool gets damp before a man admits it's raining.
+dolkar|road2|That porter is carrying two loads. One is yours.
+dolkar|pleased|You weighed the bales where everyone could see.
+dolkar|angry|You counted my stock without opening the sacks.
+dolkar|hurt|No, I won't sell the bandage. Sit still.
+dolkar|quarrel|Tsering calls every road closed once the sky turns grey.
+dolkar|farewell|I found a buyer who pays in coin, not promises.
+tseringguide|hello|I have never been lost. Ask something useful.
+tseringguide|road1|Wind is coming downhill. The birds know first.
+tseringguide|road2|Your map puts the bridge where the river used to be.
+tseringguide|pleased|You asked before crossing.
+tseringguide|angry|You ordered the mule boys into the whiteout.
+tseringguide|hurt|Keep the boot on. The snow has no manners.
+tseringguide|quarrel|Dolkar calls every sack hers until I find the porter.
+tseringguide|farewell|I am going up to check the weather. Alone.
+kamlicaster|hello|Don't touch the wax. It took me all morning to make it look easy.
+kamlicaster|road1|A good furnace needs a patient bellows and a rude foreman.
+kamlicaster|road2|The river's lower. We can bring ore down before dusk.
+kamlicaster|pleased|You paid the smelters first.
+kamlicaster|angry|You called the furnace theirs when it failed and yours when it worked.
+kamlicaster|hurt|Fetch water, not a priest. I know what burned.
+kamlicaster|quarrel|Jogpal says iron is honest. He has never sold a crooked hinge.
+kamlicaster|farewell|The mold is set. I can finish without a commander.
+jogpaln|hello|That iron came out red. The tax collector came out empty.
+jogpaln|road1|Bellows leather's split. Hear the hiss?
+jogpaln|road2|The forest takes a cart axle personally.
+jogpaln|pleased|You paid the furnace crew their whole share.
+jogpaln|angry|You took grain from the village that fed the fire.
+jogpaln|hurt|Lean on me. The iron can cool without us.
+jogpaln|quarrel|Kamli makes pretty things. The mine still needs a roof.
+jogpaln|farewell|The crew has work. You have enough men.
+myahnin|hello|That water is shallow. Your boat is expensive.
+myahnin|road1|The tide is late. The fish are keeping their own clock.
+myahnin|road2|A warship draws a map for every pirate watching.
+myahnin|pleased|You paid the boatmen before the cargo tally.
+myahnin|angry|You ordered me to carry people who never agreed to sail.
+myahnin|hurt|Press there. I have patched worse on a moving deck.
+myahnin|quarrel|Maung says the channel changed. It changed while he was looking.
+myahnin|farewell|I know a channel you don't. That is enough reason to go.
+maung|hello|My boat is gone. My debt is not. Keep up.
+maung|road1|This river bends when the rain is in a mood.
+maung|road2|The dock boys have saved you a place. It is beside the goat.
+maung|pleased|You let the captives choose their own shore.
+maung|angry|You called them cargo in front of me.
+maung|hurt|A clean rag. I can still row with one hand.
+maung|quarrel|Mya remembers every channel. She forgets the rest of us need sleep.
+maung|farewell|My debt's paid. My road is mine.
+dilani|hello|Tell me where it hurts before you tell me who you serve.
+dilani|road1|That cough is from smoke, not the cold.
+dilani|road2|The herbs in this pouch are for the cook, not the horse.
+dilani|pleased|You let the prisoner keep the bandage.
+dilani|angry|I treat wounds. I do not certify your story.
+dilani|hurt|Hold still. The needle is smaller than your opinion.
+dilani|quarrel|Senaka calls every ridge path a message. Some are just paths.
+dilani|farewell|I am opening a clinic. The patients cannot ride after you.
+senaka|hello|You have a map. I have a way through. One of us is useful.
+senaka|road1|The ridge is quiet. Too quiet to be a ridge.
+senaka|road2|That bell means rain below us, not here.
+senaka|pleased|You let the guide keep his name out of the report.
+senaka|angry|You asked me to point out a village for the soldiers.
+senaka|hurt|I can walk. Just stop narrating it.
+senaka|quarrel|Dilani asks everyone's name. One day someone will answer honestly.
+senaka|farewell|My family needs a road with fewer orders.
+elsjeclerk|hello|I counted the barrels. Your story is one short.
+elsjeclerk|road1|The ledger ink is running. The numbers are not.
+elsjeclerk|road2|A porter was paid twice. That is either kindness or a mistake.
+elsjeclerk|pleased|You posted the tally where the porters could read it.
+elsjeclerk|angry|You asked me to hide the missing wages.
+elsjeclerk|hurt|I have paper. You have a cut. We can solve one.
+elsjeclerk|quarrel|Jan repairs rope. Then he writes down who owes him breakfast.
+elsjeclerk|farewell|The books balance. I am leaving before they learn to argue.
+jandewit|hello|Is there a ship, or are we still admiring the shore?
+jandewit|road1|That rope has one good splice and two bad opinions.
+jandewit|road2|Breakfast is late. The tide is early. Again.
+jandewit|pleased|You told the crew where we were headed.
+jandewit|angry|A storm is not a surprise if the sky has been shouting.
+jandewit|hurt|Use the clean side. There is a clean side.
+jandewit|quarrel|Elsje counts barrels. I count meals. We both think I win.
+jandewit|farewell|I'm shipping out. If there's breakfast, I'll be there.

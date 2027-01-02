@@ -16,3 +16,11 @@ calicut|Calicut|6fb39c|weak|.3|southern|calicut|firangi|The Zamorin's port. It's
 firangi|the Portuguese|d8d2c0|weak|.4|firangi|goa|calicut|Golden Goa. The gold's coming off, and the Dutch are just outside.
 english|the English Company|b8b0d8|weak|.1|firangi|madras||Three dozen clerks, one fort and a chaplain. Nobody's worried about them.
 ahom|the Ahoms|7f6fc0|moderate|.6|eastern|garhgaon|shuja|Kings of the Brahmaputra. The Mughals have come upriver many times. The river sent them back.
+# --- The lands of 2.0. Written by Nyx, edited by Claude.
+persia|Persia|8f2942|strong|.35|turk|kandahar||The Shah's furthest fortress, and the one that three Mughal armies couldn't take back. Isfahan is forty days off, and it sends advice.
+nepal|Kathmandu|c24b36|moderate|.3|hill|kathmandu||Three Malla kings share one valley, and they're all related. Pratap Malla has the biggest square and writes the most poetry, and he'll tell you which he's prouder of.
+ladakh|Ladakh|537b9a|weak|.2|hill|leh||A thin kingdom in thin air. It lives on one road, one kind of goat and the patience of both.
+bastar|Bastar|71824a|moderate|.4|forest|bastar||Forest, iron and a goddess. The Raja rules as far as his drums can be heard, and after that it's a matter of asking nicely.
+arakan|Arakan|cda847|moderate|.5|eastern|mrauku|shuja|A golden city behind a maze of tides. Its boats have raided Bengal for fifty years, and some of the people it took are its best poets now.
+kandy|Kandy|8c5a83|moderate|.4|southern|kandy|dutch|A king in a hill forest, who asked the Dutch in to throw the Portuguese out. They did, and they stayed. He's thinking about that.
+dutch|the Dutch Company|384d66|strong|.4|firangi|colombo|kandy|The Company took Colombo two years ago. It counts everything, it forgives nothing under three stuivers, and it's the best navy in these seas.

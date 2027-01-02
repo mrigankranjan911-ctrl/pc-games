@@ -8,7 +8,7 @@ static func ruler(w: World, realm: String) -> Dictionary:
 
 
 ## Several kingdoms share a painting of their crowning.
-const CROWNING := {mewar = "rajput", marwar = "rajput", amber = "rajput", bijapur = "deccan", golconda = "deccan", mysore = "south", madurai = "south", calicut = "malabar"}
+const CROWNING := {mewar = "rajput", marwar = "rajput", amber = "rajput", bijapur = "deccan", golconda = "deccan", mysore = "south", madurai = "south", calicut = "malabar", kandy = "malabar", bastar = "gond", arakan = "ahom"}
 
 static func pic_of(realm: String, crowning := false) -> String:
 	var own := "crown_" + CROWNING.get(realm, realm) as String if crowning else "court_" + realm

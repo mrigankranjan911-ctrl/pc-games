@@ -43,6 +43,11 @@ func _init() -> void:
 		s.shadow_enabled = l[2] > 1.0
 		s.directional_shadow_max_distance = 12.0
 		view.add_child(s)
+	if not want.is_empty() and want[0] == "legends":      # pictures for the legends that nobody has painted
+		for id: String in want.slice(1):
+			await legend(id)
+		quit()
+		return
 	for g: String in World.data.goods:
 		await shoot("goods_" + g, func(): _good(g), Vector3(0.55, 0.62, -1.0), 1.12)
 	for w: String in Gear.WEAPONS:
@@ -118,6 +123,67 @@ func shoot(name_: String, build: Callable, from: Vector3, room: float) -> void:
 	im.fix_alpha_edges()
 	im.save_webp(out + "/" + name_ + ".webp", true, 0.88)
 	stage.queue_free()
+	await process_frame
+
+
+## One of them on a cloth, by lamplight.
+func legend(id: String) -> void:
+	var l: Dictionary = Legends.all[id]
+	want = ["nothing"]
+	stage = Node3D.new()
+	view.add_child(stage)
+	M = Masonry.new()
+	match l.slot:
+		"shield": _part("shield_" + Gear.SHIELDS[id].model, Color("a3301f"))
+		"horse": _horse(id)
+		_: _weapon(id)
+	for i in 2: await process_frame
+	var box := AABB()
+	var first := true
+	for m: VisualInstance3D in stage.find_children("*", "VisualInstance3D", true, false):
+		var b := m.global_transform * m.get_aabb()
+		box = b if first else box.merge(b)
+		first = false
+	var mid := box.get_center()
+	var big := maxf(box.size.x, box.size.y) * 0.5
+	var back := Node3D.new()
+	view.add_child(back)
+	var C := Masonry.new()
+	var horse: bool = l.slot == "horse"
+	var dye: Color = {thatta = Color(0.10, 0.28, 0.44), benares = Color(0.52, 0.10, 0.16), masulipatnam = Color(0.44, 0.14, 0.12), kandahar = Color(0.38, 0.22, 0.14), kathmandu = Color(0.20, 0.10, 0.10), leh = Color(0.46, 0.14, 0.12), bastar = Color(0.20, 0.28, 0.16), mrauku = Color(0.50, 0.12, 0.10), kandy = Color(0.62, 0.42, 0.12), colombo = Color(0.16, 0.20, 0.34), surat = Color(0.22, 0.16, 0.30)}.get(l.city, Color(0.5, 0.15, 0.12))
+	var away := Vector3(0, 0, 1)
+	if l.slot == "shield": away = Vector3(-1, 0, 0) if box.size.x < box.size.z else Vector3(0, 0, -1)
+	var r := Vector3.UP.cross(away)
+	if horse:
+		C.quad(mid + Vector3(-9, -mid.y, -9), mid + Vector3(9, -mid.y, -9), mid + Vector3(9, -mid.y, 9), mid + Vector3(-9, -mid.y, 9), Vector3.UP, Color(0.50, 0.38, 0.26), Masonry.EARTH)
+	else:
+		var o := mid + away * (maxf(0.12, (box.size * away).length() * 0.5) + 0.03)
+		for i in 7:      # folds
+			var x0 := (i - 3.5) * big * 0.9
+			var x1 := x0 + big * 0.9
+			var z0 := away * big * (0.06 if i % 2 else 0.0)
+			var z1 := away * big * (0.0 if i % 2 else 0.06)
+			C.quad(o + r * x0 + Vector3(0, big * 2.2, 0) + z0, o + r * x1 + Vector3(0, big * 2.2, 0) + z1, o + r * x1 - Vector3(0, big * 2.2, 0) + z1, o + r * x0 - Vector3(0, big * 2.2, 0) + z0, -away, dye, Masonry.BROCADE)
+	C.meshes(back)
+	view.size = Vector2i(900, 600)
+	cam.fov = 26
+	var from := (Vector3(-0.75, 0.16, 1.0) if horse else -away + r * 0.22 + Vector3(0, 0.16, 0)).normalized()
+	cam.position = mid + from * (box.size.length() * 0.5 if horse else big * 1.16) / tan(deg_to_rad(13.0))
+	cam.look_at(mid)
+	for s: DirectionalLight3D in view.find_children("*", "DirectionalLight3D", true, false):
+		s.look_at_from_position(Vector3.ZERO, -from.rotated(Vector3.UP, 0.7 if s.shadow_enabled else -1.0) - Vector3(0, 0.7 if s.shadow_enabled else 0.2, 0))
+		s.light_energy = 1.5 if s.shadow_enabled else 0.35
+	for i in 5: await process_frame
+	await RenderingServer.frame_post_draw
+	var im := view.get_texture().get_image()
+	im.convert(Image.FORMAT_RGB8)
+	for y in 600:      # darker at the edges, like a lamp
+		for x in 900:
+			var d := Vector2((x - 420) / 560.0, (y - 270) / 400.0).length()
+			im.set_pixel(x, y, im.get_pixel(x, y) * Color(1.06, 1.0, 0.90) * clampf(1.25 - d * 0.75, 0.25, 1.1))
+	im.save_jpg(out + "/" + id + ".jpg", 0.9)
+	stage.queue_free()
+	back.queue_free()
 	await process_frame
 
 
@@ -305,6 +371,45 @@ func _good(g: String) -> void:
 				M.lathe(p, [Vector2(0, 0), Vector2(s * 0.95, s * 0.75)], 8, cols[i].darkened(0.35), Masonry.PLAIN)
 				M.lathe(p + Vector3(0, s * 0.75, 0), [Vector2(s * 0.95, 0), Vector2(s * 0.60, s * 0.42)], 8, cols[i], Masonry.PLAIN)
 				M.lathe(p + Vector3(0, s * 1.17, 0), [Vector2(s * 0.60, 0), Vector2(0, 0.001)], 8, cols[i].lightened(0.35), Masonry.PLAIN)
+		"opium":      # balls of it, wrapped in petals, in a crate
+			M.box(Vector3(0, 0, 0), Vector3(0.62, 0.16, 0.46), Color(0.48, 0.32, 0.19), Masonry.WOOD)
+			for i in 11:
+				_ball(Vector3((i % 4) * 0.145 - 0.215 + (0.07 if i > 7 else 0.0), 0.13 if i < 8 else 0.235, (i / 4 % 2) * 0.17 - 0.085 + (0.085 if i > 7 else 0.0)), 0.078, Color(0.30, 0.17, 0.09).lightened(rng.randf() * 0.10), Masonry.EARTH, 11)
+			for q: float in [-0.24, 0.24]:
+				M.box(Vector3(0, 0, q), Vector3(0.64, 0.21, 0.025), Color(0.56, 0.39, 0.24), Masonry.WOOD)
+		"cinnamon":   # quills, tied
+			for i in 19:
+				var ring := 0 if i == 0 else (1 if i < 7 else 2)
+				var a := i * TAU / (6.0 if ring == 1 else 12.0)
+				var at := Vector3(0, 0.16 + sin(a) * ring * 0.055, cos(a) * ring * 0.055)
+				M.beam(at - Vector3(0.34 + rng.randf() * 0.03, 0, 0), at + Vector3(0.34 + rng.randf() * 0.03, 0, 0), 0.050, Color(0.62, 0.34, 0.16).lightened(rng.randf() * 0.14), Masonry.WOOD)
+			for x: float in [-0.18, 0.18]:
+				M.beam(Vector3(x - 0.02, 0.16, 0), Vector3(x + 0.02, 0.16, 0), 0.29, Color(0.84, 0.74, 0.52), Masonry.THATCH)
+		"pashm":      # a great soft bale, tied with rope
+			M.lathe(Vector3.ZERO, [Vector2(0.24, 0), Vector2(0.33, 0.09), Vector2(0.28, 0.20), Vector2(0.34, 0.32), Vector2(0.24, 0.46), Vector2(0, 0.50)], 14, Color(0.90, 0.85, 0.76), Masonry.CLOTH)
+			M.lathe(Vector3(0, 0.185, 0), [Vector2(0.295, 0), Vector2(0.295, 0.03)], 14, Color(0.44, 0.30, 0.18), Masonry.THATCH)
+			for i in 9:
+				var a := i * 2.4
+				_ball(Vector3(sin(a) * 0.055 * sqrt(i), 0.44 - 0.006 * i, cos(a) * 0.055 * sqrt(i)), 0.07, Color(0.95, 0.91, 0.84), Masonry.PLAIN)
+		"carpets":    # two rolls and one laid out
+			for i in 7:
+				M.box(Vector3(0, 0, -0.16), Vector3(0.84 - i * 0.10, 0.012 + i * 0.003, 0.56 - i * 0.075), [Color(0.48, 0.06, 0.08), Color(0.90, 0.78, 0.54), Color(0.10, 0.14, 0.34), Color(0.90, 0.78, 0.54), Color(0.56, 0.08, 0.08), Color(0.12, 0.30, 0.26), Color(0.90, 0.72, 0.34)][i], Masonry.BROCADE if i % 2 == 0 else Masonry.PLAIN)
+			for i in 2:
+				var z := 0.24 + i * 0.16
+				M.beam(Vector3(-0.40, 0.09, z), Vector3(0.40, 0.09, z), 0.16, [Color(0.60, 0.10, 0.10), Color(0.14, 0.20, 0.44)][i], Masonry.BROCADE)
+				for x: float in [-0.41, 0.41]:
+					M.beam(Vector3(x - 0.012, 0.09, z), Vector3(x + 0.012, 0.09, z), 0.15, Color(0.93, 0.84, 0.64), Masonry.PLAIN)
+		"porcelain":
+			var w := Color(0.95, 0.96, 0.98)
+			var b := Color(0.13, 0.24, 0.62)
+			M.lathe(Vector3(-0.16, 0, 0), [Vector2(0.09, 0), Vector2(0.20, 0.14), Vector2(0.22, 0.28), Vector2(0.12, 0.44), Vector2(0.075, 0.50), Vector2(0.12, 0.60), Vector2(0.10, 0.60)], 22, w, Masonry.PLAIN)
+			for q: Array in [[0.10, 0.176, 0.014], [0.27, 0.2235, 0.03], [0.34, 0.187, 0.014], [0.49, 0.084, 0.02]]:
+				M.lathe(Vector3(-0.16, q[0], 0), [Vector2(q[1], 0), Vector2(q[1] + 0.002, q[2])], 22, b, Masonry.PLAIN)
+			for i in 8:
+				var a := TAU * i / 8.0
+				_ball(Vector3(-0.16 + cos(a) * 0.205, 0.165, sin(a) * 0.205), 0.030, b, Masonry.PLAIN, 7)
+			M.lathe(Vector3(0.24, 0, -0.10), [Vector2(0.06, 0), Vector2(0.07, 0.03), Vector2(0.18, 0.12), Vector2(0.21, 0.17), Vector2(0.19, 0.17), Vector2(0.0, 0.10)], 22, w, Masonry.PLAIN)
+			M.lathe(Vector3(0.24, 0.135, -0.10), [Vector2(0.189, 0), Vector2(0.200, 0.018)], 22, b, Masonry.PLAIN)
 		"horses":
 			var v := HorseView.new()
 			v.setup(Horse.new(Gear.HORSES.marwari, 0.0), "a3301f")

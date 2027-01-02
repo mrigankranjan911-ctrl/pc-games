@@ -1,7 +1,7 @@
 """The campaign map, from real heights and real rivers. Writes assets/map/relief.jpg (4800 wide), assets/map/terrain.png (what it's like to travel there) and data/roads.txt.
 python tools/topo_map.py <folder with M.npy, fit.json, rivers.geojson, lakes.geojson, land.geojson>
 M.npy is AWS Terrain Tiles, zoom 7, from x 83 to 99 and y 47 to 62, as metres. The rest is Natural Earth, 1:10m. fit.json places longitude and latitude on the map.
-terrain.png, one dot for 8 map pixels: red = the kind of land, green = speed in hundredths (0: no way through), blue = 1 road, 2 river, 4 pass, 8 ford or ferry."""
+terrain.png, one dot for 8 map pixels: red = the kind of land, green = speed in hundredths (0: no way through), blue = 1 road, 2 river, 4 pass, 8 ford or ferry, 16 the sea."""
 import sys, json, math, heapq, random, re
 import numpy as np, scipy.ndimage as nd
 from PIL import Image, ImageDraw, ImageFilter
@@ -86,12 +86,13 @@ for y in range(GH - 1):
         if g[y, x] and g[y + 1, x + 1] and not g[y, x + 1] and not g[y + 1, x]: river[y, x + 1] = kind[y, x + 1] != SEA
         if g[y, x + 1] and g[y + 1, x] and not g[y, x] and not g[y + 1, x + 1]: river[y, x] = kind[y, x] != SEA
 flags = np.zeros_like(kind); flags[river] |= 2
+wet, _ = nd.label(frac < .5); flags[wet == np.bincount(wet[wet > 0]).argmax()] |= 16      # salt water, and not a lake
 # --- Passes: where the mountains let you through -------------------------------------
 PASSES = {'Khyber': [(69.17, 34.53), (70.45, 34.42), (71.1, 34.1), (71.58, 34.0), (72.25, 33.9)], 'Bolan': [(68.1, 28.6), (67.75, 29.35), (67.3, 29.85), (67.0, 30.2), (66.4, 30.95), (65.7, 31.6)],
     'Ghazni road': [(65.7, 31.6), (66.9, 32.1), (68.4, 33.55), (69.0, 34.2), (69.17, 34.53)], 'Pir Panjal': [(74.1, 32.9), (74.35, 33.35), (74.6, 33.65), (74.8, 34.08)], 'Baramula': [(74.8, 34.08), (74.3, 34.2), (73.5, 34.3), (73.1, 33.8), (72.9, 33.6)],
     'Zoji La': [(74.8, 34.08), (75.47, 34.28), (75.75, 34.43), (76.12, 34.55), (76.9, 34.35), (77.58, 34.16)], 'Hetauda': [(85.0, 27.2), (85.05, 27.45), (85.31, 27.71)], 'Kuti': [(85.31, 27.71), (85.95, 27.95), (85.98, 28.16), (86.1, 28.45)],
     'Bhor Ghat': [(73.2, 18.85), (73.4, 18.76), (73.7, 18.6)], 'Palghat': [(75.9, 10.8), (76.65, 10.78), (77.1, 10.85)], 'Thal Ghat': [(73.3, 19.5), (73.55, 19.72), (73.85, 19.95)], 'Changla': [(77.58, 34.16), (78.2, 33.95), (78.9, 33.8)],
-    'Herat road': [(65.7, 31.6), (64.3, 31.75), (62.2, 32.4), (61.0, 32.9)], 'An': [(93.2, 20.6), (94.0, 19.95), (94.6, 20.1)]}
+    'Karakoram': [(77.58, 34.16), (77.75, 34.75), (77.85, 35.52), (77.6, 36.1), (77.45, 36.9), (77.25, 37.6)], 'Herat road': [(65.7, 31.6), (64.3, 31.75), (62.2, 32.4), (61.0, 32.9)], 'An': [(93.2, 20.6), (94.0, 19.95), (94.6, 20.1)]}
 def solid(g):      # no corners to cut: a real line for somebody walking in four directions
     g = g.copy()
     for y in range(GH - 1):
@@ -116,6 +117,8 @@ for n, (x, y) in city.items():
         for b in range(j - 1, j + 2):
             if kind[a, b] == SEA and (a, b) == (i, j): kind[a, b] = COAST
             if kind[a, b] != SEA: speed[a, b] = max(speed[a, b], 72)
+# Where the roads go off the edge of the game: Isfahan, Yarkand and Lhasa are that way
+for n, p in {'isfahan': (61.0, 32.9), 'yarkand': (77.25, 37.6), 'lhasa': (86.1, 28.45)}.items(): city[n] = xy(*p); print(n, city[n])
 def way(a, b):      # the cheapest line for a road: flat, dry, and glad of a road that's there
     s = (int(a[1] / 8), int(a[0] / 8)); e = (int(b[1] / 8), int(b[0] / 8)); best = {s: 0}; come = {}; q = [(0, s)]
     while q:
@@ -139,7 +142,7 @@ ROADS = {'The Grand Trunk Road': 'kabul lahore delhi agra benares patna rajmahal
     'The Kashmir road': 'lahore srinagar leh', 'The Nepal road': 'patna kathmandu', 'The Mewar road': 'ahmedabad udaipur ujjain', 'The Golconda road': 'aurangabad golconda', 'The Burhanpur road': 'surat burhanpur', 'The forest track': 'deogarh bastar cuttack', 'The Gond road': 'burhanpur deogarh benares', 'The river road': 'dhaka garhgaon',
     'The Arakan shore': 'dhaka mrauku', 'The Bengalis\' ferry': 'srirangapatna madras', 'The Kandyan path': 'colombo kandy', 'The Calicut pass': 'calicut srirangapatna'}
 ROADS['The Carnatic road'] = ROADS.pop("The Bengalis' ferry")
-ROADS['The Ghazni road'] = 'kabul kandahar'
+ROADS['The Ghazni road'] = 'kabul kandahar'; ROADS['The Isfahan road'] = 'kandahar isfahan'; ROADS['The Yarkand road'] = 'leh yarkand'; ROADS['The Lhasa road'] = 'kathmandu lhasa'
 roads = []
 for n, t in ROADS.items():
     t = t.split(); full = []

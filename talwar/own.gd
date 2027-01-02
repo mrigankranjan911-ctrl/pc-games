@@ -28,7 +28,7 @@ const SHAPES := [
 	["Where from", [["north", "Khyber"], ["east", "Himalaya"], ["south", "Deccan"], ["age", "Weather"]]],
 ]
 ## Where people mostly start: khyber, himalaya, deccan, lightest tone, darkest tone
-const FROM := {turks = [.7, .3, 0, 0, 2], afghans = [.9, 0, 0, 0, 2], sayyids = [.6, 0, 0, 1, 3], firangis = [1, 0, 0, 0, 0], rajputs = [.4, 0, 0, 2, 4], jats = [.4, 0, .1, 2, 4], khatris = [.4, 0, 0, 1, 3], brahmins = [.3, 0, .1, 1, 5], marathas = [0, 0, .35, 3, 5], forest = [0, .2, .5, 4, 6]}
+const FROM := {turks = [.7, .3, 0, 0, 2], afghans = [.9, 0, 0, 0, 2], sayyids = [.6, 0, 0, 1, 3], firangis = [1, 0, 0, 0, 0], rajputs = [.4, 0, 0, 2, 4], jats = [.4, 0, .1, 2, 4], khatris = [.4, 0, 0, 1, 3], brahmins = [.3, 0, .1, 1, 5], marathas = [0, 0, .35, 3, 5], forest = [0, .2, .5, 4, 6], hills = [.1, .75, 0, 1, 4], nayaks = [0, 0, .7, 4, 6]}
 
 const HELMETS := ["helmet", "padcap", "coif", "plumed"]
 

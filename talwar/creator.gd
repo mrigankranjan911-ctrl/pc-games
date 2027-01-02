@@ -158,7 +158,7 @@ func _you(v: Control) -> void:
 	app._pick(v, "The world is", ["Calm", "Normal", "Wild"], hero.wild, func(i): hero.wild = i, ["Fewer shocks, gentler blows", "", "More trouble, harder fights"])
 
 
-const LANDS := {"The north" = ["dara"], "Bengal and Assam" = ["shuja", "ahom"], "Rajputana" = ["mewar", "marwar", "amber"], "Gujarat" = ["murad"], "The Deccan" = ["aurangzeb", "maratha", "bijapur", "golconda", "gond"], "The far south" = ["mysore", "madurai", "calicut"], "The foreign ports" = ["firangi", "english"]}
+const LANDS := {"The north" = ["dara"], "Bengal and the east" = ["shuja", "ahom", "arakan"], "Rajputana" = ["mewar", "marwar", "amber"], "Gujarat" = ["murad"], "The Deccan" = ["aurangzeb", "maratha", "bijapur", "golconda", "gond", "bastar"], "The far south" = ["mysore", "madurai", "calicut", "kandy"], "The mountains" = ["persia", "ladakh", "nepal"], "The foreign ports" = ["firangi", "english", "dutch"]}
 
 var paint_of := ""          ## whose paintings are on show; "" means your own people's
 

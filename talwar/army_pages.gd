@@ -2,11 +2,11 @@ class_name ArmyPages
 extends RefCounted
 ## Troop trees, promotions, the order of battle, the powder store, and men left on your walls. c is the campaign screen.
 
-const PEOPLE := ["turk", "afghan", "rajput", "hindustani", "deccani", "southern", "eastern", "forest", "firangi"]
-const PEOPLE_NAMES := {turk = "Mughal", afghan = "Afghan", rajput = "Rajput", hindustani = "Hindustani", deccani = "Deccani", southern = "Southern", eastern = "Eastern", forest = "Forest", firangi = "Firangi"}
+const PEOPLE := ["turk", "afghan", "rajput", "hindustani", "deccani", "southern", "eastern", "forest", "hill", "firangi"]
+const PEOPLE_NAMES := {turk = "Mughal", afghan = "Afghan", rajput = "Rajput", hindustani = "Hindustani", deccani = "Deccani", southern = "Southern", eastern = "Eastern", forest = "Forest", hill = "Hill", firangi = "Firangi"}
 const ARM_COLOURS := {foot = "c9b48a", heavy = "d98a5a", pike = "a9b86a", bow = "7fbf8f", gun = "e6a04a", horse = "8fb0dc", lance = "b79be6", horsebow = "79c9d0"}
 const WHERE := {turk = "Delhi, Agra, Lahore and Kabul", afghan = "Kabul and the north-west", rajput = "Rajasthan", hindustani = "villages of the Ganga plain", deccani = "Bijapur, Golconda, Pune and the Deccan", southern = "the far south",
-	eastern = "Bengal and Assam", forest = "forest villages", firangi = "Goa and the firangi ports"}
+	eastern = "Bengal and Assam", forest = "forest villages", hill = "Nepal and Ladakh", firangi = "Goa and the firangi ports"}
 const ROMAN := ["I", "II", "III", "IV", "V", "VI"]
 const FAMOUS := Color("ff9d4d")
 
@@ -463,7 +463,7 @@ static func hire(c: Campaign, id: String) -> void:
 	c._act(f, "Back", c._city_home.bind(id))
 
 
-const FOUNDRIES := ["agra", "delhi", "lahore", "burhanpur", "aurangabad", "bijapur", "golconda", "goa", "dhaka", "patna", "surat", "ahmedabad"]
+const FOUNDRIES := ["agra", "delhi", "lahore", "burhanpur", "aurangabad", "bijapur", "golconda", "goa", "dhaka", "patna", "surat", "ahmedabad", "kandahar", "masulipatnam", "colombo", "benares"]
 const MOST_CANNON := 4
 
 static func powder_price(w: World, id: String) -> int:

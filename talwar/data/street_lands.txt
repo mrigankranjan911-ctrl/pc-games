@@ -398,3 +398,46 @@ gujarat|widow|My shop sells indigo and pays rent in coin. Both stain the fingers
 gujarat|widow|The well keeper says my turn is tomorrow. My field disagrees today.
 gujarat|widow|I bought a cart with my own savings. The road has not asked permission.
 gujarat|widow|The broker says widows do not haggle. I have made him repeat that twice.
+# --- The lands of 2.0. Written by Nyx, edited by Claude.
+persia|seller|Fine wool, clean weights. I can only promise one of those before breakfast.
+persia|guard|Keep your hands out of the powder store and your questions on the road.
+persia|child|The snow eats the footprints. I drew them again on the wall.
+persia|farmer|The canal reaches my field when the governor's orchard is asleep.
+persia|priest|The candle is for the traveler who has not arrived yet.
+persia|widow|My late husband lent to three captains. I have receipts from four.
+nepal|seller|Copper bowls, bell metal, and a lid that fits if you stop staring at it.
+nepal|guard|The cart waits below. The toll waits above. They are both patient.
+nepal|child|I know the king's horse by the sound of its shoes.
+nepal|farmer|The water is shared by custom. The argument is shared by everyone.
+nepal|priest|The manuscript has survived a leak, a fire and my nephew.
+nepal|widow|My loom still works. It has fewer opinions than the court.
+ladakh|seller|Raw wool today. Finished shawl after the pass stops snowing.
+ladakh|guard|You may cross when the mule agrees with the weather.
+ladakh|child|The ice sings before it breaks. I am learning the tune.
+ladakh|farmer|We store barley where the roof is low and the snow is high.
+ladakh|priest|The butter lamp is steady. The wind has not yet been asked.
+ladakh|widow|My son is on the pass. The kettle stays warm until he returns.
+bastar|seller|Iron tools, brass bells. The furnace decides which is ready.
+bastar|guard|A trail is not a road because a captain drew it.
+bastar|child|The sal leaves shake before the rain comes down.
+bastar|farmer|The forest gave us this field. The tax man did not.
+bastar|priest|The offering is rice. The drummer has already asked for a second bowl.
+bastar|widow|My husband's tools are mine until the furnace crew says otherwise.
+arakan|seller|Rice in one boat, salt in another. Don't ask the tide to keep accounts.
+arakan|guard|The channel is open. The sandbar has changed its mind.
+arakan|child|My uncle's boat came back with a fish bigger than his story.
+arakan|farmer|The field is below the water now. It will be a field again.
+arakan|priest|The lamp is covered. The river wind has no respect for oil.
+arakan|widow|He left by boat and sent coin by a pilot I have never met.
+kandy|seller|Pepper, cinnamon, and a basket that belongs to the porter.
+kandy|guard|A ridge path is narrow. A royal order can still block it.
+kandy|child|The palace drum woke me. I thought it was thunder, but it had rhythm.
+kandy|farmer|The channel feeds three terraces; the first man to close it will meet the other two.
+kandy|priest|The procession road is swept. The rain has other plans.
+kandy|widow|My brother keeps the land. I keep the boundary stones where they were.
+dutch|seller|The measure is correct. The clerk is checking whether the measure agrees.
+dutch|guard|The gate closes at dusk. The tide does not wait for the schedule.
+dutch|child|The ship has more ropes than our street has doors.
+dutch|farmer|They count the spice twice and the hands once.
+dutch|priest|The bell is small. It reaches the warehouses before the sermon does.
+dutch|widow|They have taxed the boat, the net and the fish. I still have the soup.

@@ -20,3 +20,8 @@ shawls|Shawls|460|0
 saffron|Saffron|620|0
 pearls|Pearls|800|0
 gems|Gems|1200|0
+pashm|Pashm wool|210|0
+opium|Opium|340|0
+cinnamon|Cinnamon|520|0
+carpets|Persian carpets|700|0
+porcelain|Porcelain|850|0

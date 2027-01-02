@@ -8,3 +8,4 @@ southern|nayaks|Rice-field levy|Nayaka's footman|Kalari swordsman|Oath-sworn Nai
 eastern|weavers|River levy|Bengal paik|Eastern swordsman|Lion Gate guard
 forest|forest|Forest boy|Bhil tracker|Gond axeman|Raja's shadow
 firangi|firangis|Ship's boy|Sailor|Topass swordsman|Goa veteran
+hill|hills|Porter's boy|Khas footman|Magar swordsman|Old khukuri

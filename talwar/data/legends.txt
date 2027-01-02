@@ -118,3 +118,76 @@
 : The horse looks at you over the rail for a long time, as if it's trying to remember where it saw you. "I don't choose," says the breeder. "I used to. It was embarrassing."
 > Get on (Sword 5: it's mostly holding on) | skill sword 5 | renown 40, samaj herders 6 | You come back an hour later from a different direction, with a branch in your hair. The horse isn't even breathing hard. It puts its nose in your hand. "Well," says the breeder. "That's that." ! You come back an hour later, on foot. The horse got back before you did. | health -2
 > Outride his four sons, who are armed | fight rajput 4 3.0 The breeder's sons | renown 40 | "They'll be sore," says the breeder, "but they'll be quiet." The horse has watched the whole thing, and it walks over by itself.
+
+# --- The lands of 2.0. Nyx's twelve, written again by Claude.
+@ sindhugun weapon thatta
+~ "At Thatta there's a ferryman with a gun under his bed that's got half a mosque on it. Blue tile. He says that the river gave it to him, twice."
+: He takes up a floor tile, and there it is, wrapped in a net. "It went down with a nobleman," he says. "I dived for it. I gave it back to his son, and he went down too. I thought, no. That's enough."
+> Dive for the third time: it's in the river, he says, and he's only got the net. (Scouting 6) | skill scout 6 | renown 40, samaj herders 6 | You come up with mud in your ears and both hands full. It's dry. You sit in the boat and look at it, the two of you, until it's dark. ! It's all brown down there, and something large goes past, thinking. You come up with an oar. | health -3
+> Pay for a new ferry, with the name of his choice: 1,700 rupees | pay 1700 | samaj herders 10, deed justice 2 | He calls it after the gun. Then he gives you the gun. "I won't need it now," he says. "I'll just shout the name."
+
+@ gangabow weapon benares
+~ "A boy in Benares shot an arrow right across the Ganga. His mother's got the bow, and she's using it to dry chillies."
+: She's a fletcher, and she's alone. "He joined a prince," she says. "I don't know which one. They're all princes." The bow's over the hearth with a string of chillies on it, and it's as light as a reed.
+> "Show me how it's drawn." (Scouting's in the eye: 5) | skill scout 5 | samaj artisans 8, renown 30 | She corrects your elbow, your feet and your breathing. Your arrow goes up into the white, and it doesn't come down on this side. She's quiet. Then she takes off the chillies, one at a time. ! It lands in a boat. There's some shouting. "He missed the first time as well," she says. "He went away and thought about it." | renown -2
+> Find out where her son is. (needs the brahmins' goodwill at 65; they write the letters) | samaj brahmins 65 | deed honour 4, renown 30 | He's alive. He's a cook, in Patna, and he's been ashamed to say so. She laughs until she has to hold on to the door. "Take it," she says. "Take it, he never could aim."
+
+@ kshipra horse ujjain
+~ "There's a grey mare at Ujjain who won't go on to the field at Dharmat. She walks to the edge and looks. Everyone who's bought her has sent her back. I'd want to know what she's looking at."
+: The groom's combing her with his fingers. "She isn't afraid," he says. "I've seen afraid. She's waiting." She turns her head and looks at you, for rather a long time.
+> Ride her there, and get down, and wait with her. | fight rajput 9 2.6 The men she was waiting for | deed honour 5, renown 50 | They were deserters, robbing the burnt ground before there's even been a battle on it. She went at them like weather. When it's over she walks on to the field by herself, all the way across, and comes back to you.
+> Buy her from the temple that owns her: 2,300 rupees | pay 2300 | samaj rajputs 5, samaj brahmins 5 | The priest counts it. "She isn't ours, you know," he says. "She just comes in when it rains." The groom's packed his blanket already.
+
+@ widowpair weapon masulipatnam
+~ "Dona Ines at Masulipatnam, the gunsmith's widow. Two partners robbed her. She made two pistols. One partner's dead. Now and then people offer her money for them, and she asks where they're from."
+: She's small and neat, and she's got one of them in a sewing basket. "I don't want to sell these," she says. "I want to finish with them. It isn't the same thing."
+> "Where is he?" | duel firangi Her husband's other partner | deed justice 6, renown 40 | She comes to look at him, and she doesn't say anything to him, and she doesn't have to. On the way home she gives you the basket. There's some good thread in it too.
+> Persuade her to leave him to the Shahbandar. (Talk 6) | skill talk 6 | deed honour 4, samaj firangis 6 | It takes until the lamps are lit. "He's old now, isn't he?" she says at last. "I hadn't thought of that. I've only been thinking of him as he was." She pushes the basket across the table. ! "You're very kind," she says, and she threads a needle. "Come back when you've been robbed." | samaj firangis -2
+
+@ zamburak weapon kandahar
+~ "You know the camel guns? At Kandahar there was one so bad-tempered that the camel sat down and wouldn't get up. So they cut the gun short. They should've kept the camel, and shot the gun."
+: The master gunner's got no eyebrows. "She's called the Wasp," he says. "Everybody wants her. I let them fire her once, for nothing." He moves quite a long way back.
+> Fire her. | skill sword 5 | renown 40, samaj turks 6, deed battle 3 | When the smoke clears you're still on your feet, and the target isn't, and nor's the wall. The gunner's grinning, all over his bare face. "Well," he says, "she likes somebody." ! You're on your back. There's a very blue sky, with a ringing noise in it. The gunner's face comes over the edge. "No," he says, "but that was better than most." | health -4
+> Bring a word from the governor. (needs Autar Khan's friendship at 55) | lord autar 55 | renown 30 | "The Khan signed this?" He reads it again. "He's never let anybody take so much as a horseshoe out of here. What did you do for him?" He doesn't wait to be told. He's wrapping her up before anyone changes their mind.
+
+@ bhairav weapon kathmandu
+~ "In the square at Kathmandu there's a black stone god with six arms and a garland of heads. They take their witnesses there to swear. He's got a real knife. I've seen it. I wasn't lying at the time, thank God."
+: He's twice as tall as a man, and somebody's polished his teeth. The magistrate's got a stool next to him. "You may ask him for it," he says. "You touch his foot, and say why you want it. If it's true, take it. I ought to mention last year's man."
+> Touch his foot, and tell the truth. (Talk 7) | skill talk 7 | deed honour 6, renown 50 | You'd had something prepared. What comes out is much shorter, and you hadn't known it until you heard it. Nobody in the square says anything. The knife's loose in the stone hand, and it's warm. ! You begin well, and then you hear yourself. So does the magistrate. He takes you gently by the elbow and moves you out from under the arm. | renown -5
+> "The King put me up to it." (needs Pratap Malla's friendship at 65) | lord pratapmalla 65 | lord pratapmalla 5, renown 30 | The King comes himself and recites at the god, in Sanskrit, for an hour and a half. You could swear that the hand opens to make him stop.
+
+@ snowbow weapon leh
+~ "A man walked into Leh over the white pass, in January. That's not possible, so they asked him how. He'd had a bow, he said, and he hadn't been alone, and he'd rather not go into it."
+: He's very old, and his hands are black at the tips. The bow's hung on the wall, as far from the stove as it'll go. "It doesn't like to be warm," he says. "Don't ask me to go up there. But if you went, and you came back, then you'd know, and there'd be two of us."
+> Go up to the white pass. | fight hill 8 3.0 The ones who wait on the pass | renown 60, deed battle 4, samaj hills 6 | They were only men. They'd been robbing the dead for years, in white furs, and the old man had taken them for something else. You tell him. He's quiet, and then he starts to cry, and it's forty years of it. He takes the bow down himself.
+> Sit with him all night. (Talk 5) | skill talk 5 | deed honour 4, samaj hills 6 | He tells you, towards morning. It isn't a long story. When it's over, he sleeps, with the stove on, for the first time in years, and his daughter puts the bow in your hands and shuts the door quietly. ! He talks about barley. He talks about barley for nine hours. | wait 1
+
+@ danteshwari shield bastar
+~ "They cast a shield at Bastar, in one pour, for the goddess. When the Raja's enemies come, somebody hits it, and nobody's ever needed it for anything else."
+: It hangs in a doorway, and the priest walks round it, not under. "You can't buy it," he says. "You can't win it. She lends it." He looks you up and down. "She's lent it to worse."
+> "Ask her." (needs the forest people's goodwill at 75) | samaj forest 75 | samaj forest 5, renown 40 | The drums go on all night. About dawn the priest opens his eyes, and he speaks in somebody else's voice, and she's brief. He doesn't remember it. He does ask why you've gone so pale.
+> Bring the Raja iron for the temple doors: 1,900 rupees | pay 1900 | samaj forest 10, lord virsingh 10 | The doors take a month. When they're hung, they shut without a sound, and the shield falls off its hook and rolls out into the yard, and stops at your feet. The priest looks at it. "Well, that's plain enough," he says.
+
+@ tideblade weapon mrauku
+~ "The king of Arakan's got a sword that makes the river go down. My cousin's seen it. He says that it goes up again afterwards, mind you, and that they're very careful about when."
+: The keeper of the boats has it in a box of red lacquer. He shows you a stick with marks on it, and he puts his finger to his lips. "We've got the tide tables from a Dutchman," he says. "Don't tell the King. I don't think that he knows."
+> "I'll fight your best man for it, at low water." | duel eastern The captain of the King's Japanese guard | renown 50, deed honour 4 | He kneels, and he wipes the blade, and he gives it to you with both hands. He says something. The keeper translates it as "about time." He's been eleven years in this country and hates the food.
+> Keep quiet about the stick. (needs King Sanda Thudhamma's friendship at 55) | lord sandathudhamma 55 | lord sandathudhamma 5, renown 30 | The King gives it to you himself, on the royal barge, and asks you to show him. The keeper looks at the sky and holds up four fingers, then three, then two. You draw it. The river goes down. The King's delighted. He winks.
+
+@ toothspear weapon kandy
+~ "Up in Kandy they've got a tooth of the Buddha's, and a spear that walks next to it. The Portuguese came for the tooth. They burned one, in Goa, with a pestle and an archbishop. It was the wrong tooth."
+: The guardian's a young man with a very straight back. "The spear goes where the danger is," he says. "We used to think that the danger was here." He looks down through the trees, towards the coast.
+> "Let me walk beside her, at the Perahera." (Scouting 6) | skill scout 6 | deed honour 5, samaj hills 8, renown 40 | There are a hundred elephants and ten thousand torches, and one man in the crowd with his hand in his shirt. You get there first. Nobody even sees. The guardian did. He holds out the spear, over the man's head, to you. ! The elephant takes your hat, and after that it's very hard to look dangerous. | morale -2
+> Ask the King. (needs Rajasinha's friendship at 65) | lord rajasinha 65 | lord rajasinha 5, renown 30 | He's feeding a parrot. "Everybody who comes here with something in his hand, I keep," he says. "You come with nothing, and you want something. That's new." He laughs for a long time. Then he lets you leave, and the whole court watches you do it.
+
+@ receipt weapon colombo
+~ "The Dutch Governor in Colombo's got a gun on his wall that's never been fired, with the receipt next to it in a frame. It's worth more than the fort. It says so, on the receipt."
+: Governor van der Meyden stands in front of it with his hands behind his back. "Four hundred and twelve guilders," he says. "I can't fire it. If it were to be scratched, I'd have to write to Amsterdam."
+> Offer him four times the receipt, with a receipt: 3,200 rupees | pay 3200 | lord adrian 8, samaj firangis 5 | He writes it in three copies. He's never looked happier. When you leave, he's hanging your receipt in the frame, on the same nail, and he's quite happy with it.
+> Win a shooting match for it. (Sword and steady hands: 7) | skill sword 7 | renown 40, lord cornelis 6 | You put a ball through a playing card, edge on, at sixty paces. Captain Voss says a word that isn't in the Company's book of words. The Governor takes down the gun himself, and holds on to the strap a moment longer than he has to. ! The card's very well, thank you. You've hit the flag. It's got to be entered. | money -60
+
+@ cameback weapon surat
+~ "There's a short gun for sale in Surat. Again. I bought it myself, in Multan, when I was young, and I had it a month. Don't ask me where my other ear is."
+: The seller's sweating. "It's cheap," he says. "It's very cheap." Behind him there are three men who've been leaning on the same wall, you think, since you came into the bazaar.
+> Buy it, and go home by the darkest way there is. | fight turk 7 2.8 The brothers who sell it | deed justice 5, renown 50 | So that's how it comes back. They'd got a book, with nineteen names in it, and a twentieth line ruled and ready. You keep the gun. You send the book to the kotwal.
+> Pay what it's really worth: 1,500 rupees | pay 1500 | samaj khatris 4, renown 20 | Nobody's ever done that. He looks at the money, and he looks at the three men, and they look at each other. "We could open a shop," says one of them. The gun's stayed where it is ever since.

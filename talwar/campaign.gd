@@ -1579,7 +1579,7 @@ func _warband() -> void:
 	_act(right, "What does all that mean?", _mood.bind(_warband))
 	var f := _flow(box)
 	_act(f, "Order of battle", ArmyPages.order.bind(self, _warband), "Who stands where, and who stays behind")
-	_act(f, "Troop trees", ArmyPages.trees.bind(self, Army.units[w.s.troops[0].u].c if not w.s.troops.is_empty() else "turk", _warband), "Every soldier of nine peoples, and what each can become")
+	_act(f, "Troop trees", ArmyPages.trees.bind(self, Army.units[w.s.troops[0].u].c if not w.s.troops.is_empty() else "turk", _warband), "Every soldier of ten peoples, and what each can become")
 	if w.s.powder > 0 or w.s.cannon > 0 or w.gunners() > 0:
 		f.add_child(Kit.label("%d barrels of powder%s. A battle uses %d" % [w.s.powder, ", %d cannon" % w.s.cannon if w.s.cannon else "", w.powder_need()], 14, Kit.ROSE if w.s.powder < w.powder_need() else Kit.DIM))
 	if not camping():

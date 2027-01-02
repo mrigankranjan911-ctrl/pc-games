@@ -156,8 +156,11 @@ const WEAR := {
 	eastern = {f = ["f_sari"], m = ["m_dhoti", "m_kurta", "m_jama"], hats = ["cap", "plain", "", "cap"], veil = 0.45, heads = ["m7", "m5", "m1", "m12"], women = ["f2", "f4"], cloth = ["f4ecd8", "e8dcc0", "b8c0b0", "8a9a9a"], dyes = ["f0e8d6", "c8262c", "2a5a7a", "d9a441", "3f7d6e"]},
 	ahom = {f = ["f_sari", "f_sari", "f_jama"], m = ["m_dhoti", "m_dhoti", "m_kurta"], hats = ["plain", "plain", ""], veil = 0.0, heads = ["m1", "m8", "m7"], women = ["f1", "f4"], cloth = ["d8b86a", "e8dcc0", "c9a45a", "f0e8d6"], dyes = ["d8b04a", "c89a3a", "8a1f2a", "2a2a3a", "e8dcc0"]},
 	firangi = {f = ["f_sari", "f_sari", "f_jama"], m = ["m_dhoti", "m_kurta", "m_jama"], hats = ["hat", "", "plain", "cap"], veil = 0.35, heads = ["m5", "m7", "m12", "m6"], women = ["f2", "f4", "f3"], cloth = ["f0e8d6", "2a2a30", "5a3a2a", "d8cdb4"], dyes = ["2a4a7a", "8a1f2a", "f0e8d6", "2f6a4a", "c98a2a"]},
+	newar = {f = ["f_sari", "f_sari", "f_jama"], m = ["m_kurta", "m_jama", "m_kurta"], hats = ["cap", "cap", "plain", "cap"], veil = 0.0, heads = ["m1", "m8", "m7", "m9"], women = ["f1", "f4"], cloth = ["d8cdb4", "b8a888", "8a7a62", "e8dcc0"], dyes = ["7a1a22", "2a2a30", "a3301f", "c98a2a", "3a4a3a"]},
+	ladakhi = {f = ["f_jama"], m = ["m_jama", "m_jama", "m_padded"], hats = ["karakul", "cap", "karakul"], veil = 0.0, heads = ["m8", "m9", "m1"], women = ["f1", "f3"], cloth = ["6a2a30", "7a3a2a", "5a4a3a", "8a6a4a"], dyes = ["7a1f2a", "3a2a5a", "2f5a7a", "c98a2a", "a3301f"]},
+	arakan = {f = ["f_sari", "f_sari", "f_jama"], m = ["m_dhoti", "m_dhoti", "m_jama"], hats = ["plain", "", "plain"], veil = 0.0, heads = ["m8", "m1", "m9", "m7"], women = ["f1", "f4"], cloth = ["e8dcc0", "d8b86a", "c9a45a", "b85a3a"], dyes = ["c8262c", "d9a441", "2a5a5a", "7a2a4a", "e8a04a"]},
 }
-const WEAR_OF := {kabul = "afghan", ahmedabad = "gujarat", surat = "gujarat", burhanpur = "deccani", aurangabad = "deccani"}
+const WEAR_OF := {kabul = "afghan", ahmedabad = "gujarat", surat = "gujarat", burhanpur = "deccani", aurangabad = "deccani", kandahar = "afghan", benares = "mughal", ujjain = "maratha"}
 
 
 ## The country a city belongs to, in clothes, talk and building.

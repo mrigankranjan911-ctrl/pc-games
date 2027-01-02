@@ -48,8 +48,8 @@ const QUALITY := {
 		spirited = ["Spirited", 1, 1.7, {top = 1.06}], champion = ["Champion", 3, 3.4, {top = 1.09, hp = 1.18, turn = 1.05}]}}
 const RANK_COLOURS := {-2: "9a8f86", -1: "b5a89a", 0: "e8c878", 1: "8fc98a", 2: "7fb4e6", 3: "c79af0", 9: "ff9d4d"}
 
-const HAT_OF := {turk = "mughal", afghan = "afghan", rajput = "rajput", hindustani = "plain", deccani = "deccan", southern = "plain", eastern = "cap", forest = "plain", firangi = "hat"}
-const FACES_OF := {turk = ["m3", "m9", "m11", "m8"], afghan = ["m3", "m11", "m9", "m2"], rajput = ["m1", "m2", "m10", "m11", "m8"], hindustani = ["m1", "m7", "m8", "m2", "m10", "m12"], deccani = ["m7", "m5", "m10", "m2", "m12"], southern = ["m7", "m12", "m10", "m5"], eastern = ["m8", "m7", "m9", "m12"], forest = ["m7", "m12", "m5"], firangi = ["m6"]}
+const HAT_OF := {turk = "mughal", afghan = "afghan", rajput = "rajput", hindustani = "plain", deccani = "deccan", southern = "plain", eastern = "cap", forest = "plain", firangi = "hat", hill = "topi"}
+const FACES_OF := {turk = ["m3", "m9", "m11", "m8"], afghan = ["m3", "m11", "m9", "m2"], rajput = ["m1", "m2", "m10", "m11", "m8"], hindustani = ["m1", "m7", "m8", "m2", "m10", "m12"], deccani = ["m7", "m5", "m10", "m2", "m12"], southern = ["m7", "m12", "m10", "m5"], eastern = ["m8", "m7", "m9", "m12"], forest = ["m7", "m12", "m5"], firangi = ["m6"], hill = ["m8", "m1", "m9", "m7"]}
 
 
 
@@ -213,7 +213,7 @@ static func total(what: String, set_: Dictionary, here := "") -> Dictionary:
 	return {n = n, why = why, style = best}
 
 
-const STYLE_NAMES := {turk = "Mughal", afghan = "Afghan", rajput = "Rajput", hindustani = "Hindustani", deccani = "Deccani", southern = "southern", eastern = "eastern", forest = "Gond", firangi = "firangi"}
+const STYLE_NAMES := {turk = "Mughal", afghan = "Afghan", rajput = "Rajput", hindustani = "Hindustani", deccani = "Deccani", southern = "southern", eastern = "eastern", forest = "Gond", hill = "hill", firangi = "firangi"}
 
 ## What a soldier of this people and rank carries. roll: 0 to 1, so the same man always gets the same things.
 static func outfit(culture: String, tier: int, roll: float) -> Dictionary:
@@ -279,6 +279,13 @@ static func outfit(culture: String, tier: int, roll: float) -> Dictionary:
 			o.weapon = "spear" if n % 3 else (["dao", "dao", "kora", "hengdang"][tier])
 			o.shield = "" if o.weapon == "hengdang" else (("naga" if n % 4 == 3 else "cane") if tier < 3 and tier > 0 else o.shield)
 			if n % 4 == 1: o.merge({side = "talwar", weapon = "bow"}, true)
+		"hill":
+			if tier == 0: o.weapon = "khukuri" if n % 2 else "stick"
+			else: o.weapon = "kora" if n % 4 == 0 and tier > 1 else "khukuri"
+			if tier < 3: o.shield = "cane" if n % 2 and tier else o.shield
+			if n % 3 == 1 and tier < 3: o.coat = "chuba"
+			if n % 4 == 1 and tier: o.merge({side = "khukuri", weapon = "turkbow" if tier > 1 else "bow"}, true)
+			if tier == 3 and n % 5 == 0: o.horse = "tangun"
 		"hindustani":
 			if tier in [1, 2] and n % 4 == 1: o.merge({side = "talwar", weapon = "bow"}, true)
 			if tier == 3 and n % 2: o.horse = "tattu"

@@ -80,3 +80,37 @@ kanchi|Kanchipuram|madras|240|0.7|weavers|Saliyar Muthu|silk|feud|A thousand tem
 charaideo|Charaideo|garhgaon|80|0.3|hills|Deodhai Phu|silk|none|The kings sleep here, under grass hills, with their elephants and their cooks. Nobody asked the cooks.
 majuli|Majuli|garhgaon|300|0.6|brahmins|Satradhikar Madhav|rice|flood|An island of monks who sing all day. It's smaller each year.
 sualkuchi|Sualkuchi|garhgaon|250|1.1|weavers|Tanti Rupai|silk|tax|The silk here's gold without being dyed. The clerk's put that down as a kind of tax evasion.
+# --- The lands of 2.0. Written by Nyx, edited by Claude.
+pirpatta|Pir Patta|thatta|12|0.7|herders|Jani Baloch|rice|flood|The old channel dries by noon and returns after dark with somebody's nets.
+kharochan|Kharochan|thatta|180|0.9|artisans|Lala Nathu|cotton|debt|Blue tile chips pay for the boatman's tea; the boatman keeps the best pieces.
+sujawal|Sujawal|thatta|270|0.8|herders|Mian Allah Dino|rice|bandits|The river hides a crossing at low water. The thieves know it; the tax boat does too.
+ramnagar|Ramnagar|benares|20|0.6|brahmins|Pandit Haridas|grain|feud|The temple bell shares a wall with the grain measure, so everyone hears both arguments.
+chunar|Chunar|benares|185|1.0|rajputs|Rai Govind|iron|tax|The quarry dust settles on the ghat before the tax clerk can find it.
+sarnath|Sarnath|benares|330|0.5|artisans|Kashi Nath|silk|debt|The loom runs late; the lender arrives early and calls that good management.
+dewas|Dewas|ujjain|35|0.6|herders|Rao Gopal|grain|drought|The well is deep and the queue is longer than the rope.
+tarana|Tarana|ujjain|150|0.8|banjaras|Bhanji|opium|bandits|The opium bales travel under millet sacks, which fools no one who can count.
+mahidpur|Mahidpur|ujjain|265|0.7|rajputs|Kesri Bai|horses|feud|Two grazing families have moved the marker stones three times this month.
+mangi|Mangi|masulipatnam|10|0.6|weavers|Linga Setti|cotton|debt|The painted cloth dries on the roof while the dyers argue about whose rain it is.
+ghantasala|Ghantasala|masulipatnam|195|0.8|artisans|Venkanna|rice|flood|Salt water reached the rice plots last season; the bund is patched with old sailcloth.
+repalle|Repalle|masulipatnam|280|0.7|herders|Subba Nayak|sugar|tax|The weigh house has three stones and four prices, depending on who is asking.
+arghandab|Arghandab|kandahar|5|0.5|herders|Malik Dawud|fruit|drought|Pomegranate trees survive on a canal that begins under someone else's orchard.
+spinboldak|Spin Boldak|kandahar|190|1.1|afghans|Khan Karim|horses|bandits|Every caravan has a cousin here, and every cousin knows the toll.
+panjwayi|Panjwayi|kandahar|300|0.8|turks|Ustad Rahim|grain|feud|The ditch is shared by two camps who remember the same water differently.
+budhanilkantha|Budhanilkantha|kathmandu|10|0.6|hills|Jaya Shakya|rice|feud|The spring feeds two monasteries and a row of houses that have never agreed on whose turn it is.
+kirtipur|Kirtipur|kathmandu|190|0.5|hills|Bhakta Malla|cotton|tax|The hill road is narrow enough for one cart and wide enough for three toll claims.
+panauti|Panauti|kathmandu|275|0.9|hills|Nanda Jyapu|grain|flood|The river leaves silt on the fields and arguments on the bridge.
+basgo|Basgo|leh|15|0.7|hills|Tashi Dorje|grain|drought|The canal is cut into the slope by hand; the mule path is cut by falling rock.
+stakna|Stakna|leh|170|0.5|hills|Lobsang Angmo|pashm|debt|Wool waits for a buyer while the note for last winter keeps gaining lines.
+alchi|Alchi|leh|300|1.0|hills|Tsering Dolma|pashm|feud|The barley fields share water with a monastery garden and a very old wall.
+chitrakot|Chitrakot|bastar|25|0.7|forest|Mangu Manjhi|iron|feud|The furnace smoke wakes the village before the drum does.
+dharamgarh|Dharamgarh|bastar|145|1.0|forest|Joga Bhatra|rice|drought|A little rain fills the low field, then leaves the high one asking why.
+kondagaon|Kondagaon|bastar|280|0.9|forest|Sukru Netam|iron|tax|The brass casters owe a levy on metal they have not yet sold.
+ramree|Ramree|mrauku|10|0.6|hills|U San|rice|flood|A tidal creek has moved its mouth. The ferryman calls it a new village.
+kyauktaw|Kyauktaw|mrauku|180|0.8|hills|Maung Tun|rice|bandits|The boats come in at dusk, when every lantern looks like a cousin.
+minbya|Minbya|mrauku|290|0.7|hills|Daw Hla|cotton|debt|The river takes a field each year; the lender takes the harvest first.
+hanguranketa|Hanguranketa|kandy|20|0.9|hills|Dingiri Banda|rice|feud|The water channel crosses three gardens and one old dispute.
+gampola|Gampola|kandy|160|0.8|hills|Seneviratne|cinnamon|tax|The cinnamon cutter pays the crown, the headman and the man who keeps the key.
+matale|Matale|kandy|280|0.7|hills|Appuhamy|pepper|bandits|Pepper sacks vanish where the forest road folds around the hill.
+negombo|Negombo|colombo|15|0.8|firangis|Don Manuel|cinnamon|debt|The Dutch count the cinnamon, the fisherfolk count the boats, and both lists differ.
+kalutara|Kalutara|colombo|175|0.9|hills|Perera|rice|flood|At high water, the path to the store is a boat trip and the store is still locked.
+chilaw|Chilaw|colombo|290|1.0|hills|Fernando|salt|tax|The salt pans look empty from the road. The clerk has found them anyway.

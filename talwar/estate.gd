@@ -36,7 +36,7 @@ const SHOPS := {
 	paper = ["A paper mill", 600, "paper", 1.2, 58, []],
 	vats = ["Indigo vats", 640, "indigo", 1, 84, ["plains", "desert", "hills", "delta"]],
 	silk = ["Silk looms", 1100, "silk", 0.7, 270, []],
-	shawl = ["A shawl house", 1300, "shawls", 0.7, 340, ["srinagar", "lahore", "kabul", "delhi", "agra"]],
+	shawl = ["A shawl house", 1300, "shawls", 0.7, 340, ["srinagar", "lahore", "kabul", "delhi", "agra", "leh"]],
 }
 const RENT := ["Light", "What's usual", "Heavy"]
 const RENT_TIMES := [0.70, 1.0, 1.40]

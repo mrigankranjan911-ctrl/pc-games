@@ -49,3 +49,18 @@ bijli|Bijli|f|23|banjaras|H|bijli|jodhpur|Banjara guide|42|trade 5,scout 6,talk 
 revati|Revati Gond|f|23|forest|H|revati|deogarh|Raja's granddaughter|72|scout 7|justice|justice|cruelty|mubarak|240|She'd like a word about the elephants. They're not yours.
 ketaki|Ketaki|f|23|outside|H|ketaki|garhgaon|Elephant-keeper|44|heal 4,train 3|peace|peace|cruelty|e_siam|160|She's got a tusker called Moti who'll do anything for her, and nothing for you.
 rampyari|Rampyari Godara|f|21|jats|H|rampyari|udaipur|Camel-breeder|54|scout 5,trade 3|home|peace|lies|ayla|140|A desert girl. She can smell water, and liars.
+# --- The lands of 2.0. Written by Nyx, edited by Claude.
+zohra|Zohra Daryai|f|29|turks|M|-|kandahar|Gunner|42|train 4,scout 3|gold|battle|lies|saffar|180|She learned to judge a match by smell and does not trust a man who calls damp powder unlucky.
+saffar|Saffar Quli|m|34|turks|M|-|kandahar|Courier|55|scout 5,talk 3|home|trade|cruelty|zohra|120|He carries letters through the pass in the lining of his boot and keeps the boot on at supper.
+bronze|Maya Shakya|f|27|hills|B|-|kathmandu|Bronze caster|38|trade 4,learn 3|learning|learning|cruelty|karma|160|Her bells ring clean because she listens to the mold before she pours.
+karma|Karma Tamang|m|31|hills|B|-|kathmandu|Mountain guide|62|scout 8,train 2|peace|peace|lies|bronze|180|He has never been lost. He is tired of people asking him to prove it.
+dolkar|Dolkar Angmo|f|25|hills|B|-|leh|Wool trader|30|trade 6,heal 2|trade|trade|cruelty|tsering|150|She can price raw wool in a snow squall and refuses to let anyone call that magic.
+tseringguide|Tsering Stobdan|m|36|hills|B|-|leh|Pass guide|65|scout 8,heal 2|peace|honour|lies|dolkar|200|He ties knots that can be undone with mittens on and speaks only when the weather changes.
+kamlicaster|Budhri Bhatra|f|24|forest|H|-|bastar|Metal caster|35|learn 4,trade 3|learning|learning|cruelty|jogpaln|150|She makes lost-wax brass figures and checks the furnace herself before dawn.
+jogpaln|Jogpal Netam|m|33|forest|H|-|bastar|Iron smelter|58|train 4,trade 4|trade|trade|lies|kamlicaster|170|He can tell bad ore by its first sparks and dislikes orders from people who have never fed a furnace.
+myahnin|Shwe Yin|f|28|hills|B|-|mrauku|Pilot|68|scout 7,trade 3|home|battle|cruelty|maung|240|She knows a tide that will float a rice boat and strand a warship.
+maung|Maung Kyaw|m|30|hills|B|-|mrauku|Pilot|61|scout 7,train 3|peace|peace|lies|myahnin|220|A price is on his head for refusing to carry captives. He still knows the channels.
+dilani|Dilani Senanayake|f|32|hills|B|-|kandy|Physician|21|heal 8,learn 3|learning|learning|cruelty|senaka|210|She has treated a royal prisoner and remembers the guards' names as well as the fever.
+senaka|Senaka Bandara|m|39|hills|B|-|kandy|Scout|53|scout 6,train 3|home|peace|lies|dilani|190|He carried messages over the ridges before the Dutch took Colombo; he does not call a sea passage a road.
+elsjeclerk|Griet Janssen|f|24|firangis|X|-|colombo|Clerk|18|trade 7,learn 4|gold|learning|lies|jandewit|140|She counts every barrel twice and has found that men only object to the second count.
+jandewit|Jan de Wit|m|29|firangis|X|-|colombo|Sailor|57|scout 4,trade 4|home|trade|cruelty|elsjeclerk|130|He can splice a rope in rain and keeps a small list of ports where he is owed breakfast.

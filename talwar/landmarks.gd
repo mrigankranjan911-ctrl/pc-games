@@ -3,9 +3,10 @@ class_name Landmarks
 
 ## Which building tradition each city follows. The rest are Mughal, by the lie of the land.
 const KIND_OF := {udaipur = "rajput", jodhpur = "rajput", amber = "rajput", bijapur = "deccani", golconda = "deccani", rajgad = "maratha", deogarh = "forest", srirangapatna = "southern", madurai = "southern",
-	calicut = "malabar", goa = "firangi", madras = "firangi", rajmahal = "eastern", dhaka = "eastern", cuttack = "eastern", garhgaon = "ahom"}
+	calicut = "malabar", goa = "firangi", madras = "firangi", rajmahal = "eastern", dhaka = "eastern", cuttack = "eastern", garhgaon = "ahom",
+	benares = "rajput", ujjain = "rajput", masulipatnam = "deccani", kathmandu = "newar", leh = "ladakhi", bastar = "forest", mrauku = "arakan", kandy = "malabar", colombo = "firangi"}
 ## Ports where the foreign companies keep a street of their own.
-const QUARTER := ["surat", "calicut", "dhaka", "madras"]
+const QUARTER := ["surat", "calicut", "dhaka", "madras", "masulipatnam", "mrauku"]
 
 ## rise: how pointed the arches are (0 = a flat beam). roof: flat, tile, thatch or curved. kiosks: little domes on walls and roofs. up: heights an upper floor can have.
 const STYLES := {
@@ -27,6 +28,12 @@ const STYLES := {
 		rise = 0.0, cusps = 0, roof = "thatch", steep = 1.2, kiosks = 0.0, balcony = 0.0, up = [0.0, 0.0, 0.0, 2.6], palace = "timber", a = "long_hall", b = "dol", square = "tank"},
 	firangi = {wall = Color(0.72, 0.62, 0.50), wall_code = 1, house = [Color(0.93, 0.91, 0.86), Color(0.90, 0.74, 0.46), Color(0.62, 0.74, 0.80), Color(0.84, 0.54, 0.42), Color(0.94, 0.92, 0.88)], trim = Color(0.95, 0.94, 0.90), dome = Color(0.72, 0.36, 0.24), wood = Color(0.24, 0.36, 0.30), pave = Color(0.70, 0.62, 0.52),
 		rise = 0.9, round = true, cusps = 0, roof = "tile", kiosks = 0.0, balcony = 0.5, up = [2.8, 3.0, 3.0, 5.8], palace = "viceroy", a = "church", b = "warehouse", square = "cross"},
+	newar = {wall = Color(0.60, 0.33, 0.24), wall_code = 9, house = [Color(0.68, 0.36, 0.25), Color(0.62, 0.32, 0.23), Color(0.74, 0.44, 0.32)], trim = Color(0.34, 0.20, 0.12), dome = Color(0.90, 0.70, 0.28), wood = Color(0.28, 0.17, 0.10), pave = Color(0.56, 0.38, 0.30),
+		rise = 0.0, cusps = 0, roof = "tile", kiosks = 0.0, balcony = 0.7, up = [2.8, 2.8, 5.6, 5.6], palace = "newar", a = "stupa", b = "pagoda", square = "pagodas"},
+	ladakhi = {wall = Color(0.70, 0.60, 0.48), wall_code = 6, house = [Color(0.95, 0.93, 0.87), Color(0.90, 0.86, 0.78), Color(0.84, 0.76, 0.64)], trim = Color(0.46, 0.20, 0.14), dome = Color(0.90, 0.70, 0.28), wood = Color(0.34, 0.20, 0.12), pave = Color(0.64, 0.57, 0.48),
+		rise = 0.0, cusps = 0, roof = "flat", kiosks = 0.0, balcony = 0.45, up = [0.0, 2.8, 2.8, 5.6], palace = "leh", a = "chortens", b = "gompa", square = "chorten"},
+	arakan = {wall = Color(0.45, 0.42, 0.37), wall_code = 1, house = [Color(0.56, 0.38, 0.25), Color(0.66, 0.50, 0.34), Color(0.50, 0.33, 0.22)], trim = Color(0.62, 0.40, 0.22), dome = Color(0.90, 0.70, 0.28), wood = Color(0.32, 0.19, 0.12), pave = Color(0.54, 0.47, 0.39),
+		rise = 0.0, cusps = 0, roof = "thatch", steep = 1.3, kiosks = 0.0, balcony = 0.2, up = [0.0, 2.6, 2.6], palace = "pyatthat", a = "bells", b = "ordination", square = "tank"},
 }
 ## Small changes, so that no two cities of one style are the same colour.
 const OWN := {
@@ -38,6 +45,12 @@ const OWN := {
 	srirangapatna = {house = [Color(0.88, 0.84, 0.74), Color(0.80, 0.70, 0.56), Color(0.86, 0.80, 0.64)], gopura = Color(0.92, 0.84, 0.66)},
 	cuttack = {b = "deul", house = [Color(0.80, 0.52, 0.38), Color(0.86, 0.78, 0.62), Color(0.70, 0.46, 0.34)], wall = Color(0.62, 0.42, 0.33), wall_code = 1},
 	madras = {wall = Color(0.82, 0.78, 0.70), house = [Color(0.94, 0.93, 0.89), Color(0.90, 0.86, 0.76), Color(0.86, 0.80, 0.70)], a = "chapel"},
+	benares = {house = [Color(0.88, 0.70, 0.50), Color(0.80, 0.56, 0.42), Color(0.92, 0.84, 0.70), Color(0.84, 0.64, 0.56)], wall = Color(0.80, 0.60, 0.44), a = "mosque"},
+	ujjain = {house = [Color(0.84, 0.74, 0.60), Color(0.74, 0.66, 0.58), Color(0.90, 0.80, 0.62)], wall = Color(0.58, 0.52, 0.46), b = "basalt"},
+	masulipatnam = {house = [Color(0.94, 0.92, 0.86), Color(0.86, 0.76, 0.62), Color(0.72, 0.80, 0.82)], wall = Color(0.62, 0.54, 0.46), b = "warehouse"},
+	bastar = {house = [Color(0.66, 0.42, 0.30), Color(0.58, 0.40, 0.30), Color(0.74, 0.56, 0.40)]},
+	kandy = {house = [Color(0.95, 0.94, 0.90), Color(0.92, 0.88, 0.78), Color(0.88, 0.78, 0.62)], wall = Color(0.90, 0.88, 0.82), a = "dagoba", b = "tooth", square = "tank"},
+	colombo = {house = [Color(0.95, 0.94, 0.90), Color(0.92, 0.82, 0.56), Color(0.90, 0.72, 0.52), Color(0.94, 0.90, 0.82)], wall = Color(0.64, 0.50, 0.40), a = "chapel"},
 }
 const DARK := Color(0.15, 0.10, 0.08)
 const TILE := Color(0.52, 0.355, 0.285)
@@ -80,7 +93,9 @@ static func build(t: Town, what: String, p: Vector3, k: float) -> void:
 		"church": _church(t, p, 1.0)
 		"chapel": _church(t, p, 0.72)
 		"warehouse": _warehouse(t, p)
-		_: push_error("no such landmark: " + what)
+		_:
+			if not FarLandmarks.build(t, what, p, k):
+				push_error("no such landmark: " + what)
 
 
 static func square(t: Town, what: String, p: Vector3) -> void:
@@ -114,7 +129,9 @@ static func square(t: Town, what: String, p: Vector3) -> void:
 			M.box(p + Vector3(0, 2.0, 0), Vector3(0.28, 3.4, 0.28), c)
 			M.box(p + Vector3(0, 4.3, 0), Vector3(1.7, 0.28, 0.28), c)
 			M.solid(p, Vector3(4.4, 1.0, 4.4))
-		_: t._fountain(p)
+		_:
+			if not FarLandmarks.square(t, what, p):
+				t._fountain(p)
 
 
 ## A roof on a house: b is the middle of the top of its walls.
@@ -748,6 +765,8 @@ static func palace(t: Town, c: Vector3) -> void:
 	var M := t.M
 	var S := t.S
 	var u := Vector3.UP
+	if FarLandmarks.palace(t, c):
+		return
 	match S.palace:
 		"tiers":           # a cliff of balconies
 			for i in 4:
