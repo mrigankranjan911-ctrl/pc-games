@@ -1,0 +1,34 @@
+# id|name|realm|rank (ruler, great, zamindar)|city|age|community|faith|portrait or -|men|temper|wants|text
+thatta|Mian Raza|dara|zamindar|thatta|41|sayyids|M|thatta|42|measured|trade|He can hear a ship's depth in the sound its anchor makes.
+rahimthatta|Malik Rahim|dara|great|thatta|53|turks|M|rahimthatta|75|cautious|peace|He remembers when the Indus ran closer to the old quay. He still sends a boy to check.
+benares|Raja Kalyan Das|dara|zamindar|benares|44|rajputs|H|benares|48|patient|learning|The ghats are crowded at dawn and his tax ledgers are crowded at dusk.
+jugal|Pandit Jugal Kishore|dara|great|benares|50|brahmins|H|jugal|62|learned|learning|He lends brass weights to merchants, then checks whether they came back.
+ujjain|Rao Kesari Singh|dara|zamindar|ujjain|39|rajputs|H|ujjain|51|proud|honour|He was near Dharmat when the armies met, and has not called it a victory.
+sultanali|Sultan Ali Beg|dara|great|ujjain|57|turks|M|sultanali|70|wary|peace|He keeps a clean stable and a very untidy account of who owes him.
+masul|Mir Saeed|golconda|great|masulipatnam|46|turks|M|masul|88|shrewd|trade|He knows a Persian ship by its rigging and a bad bargain by the first compliment.
+appanna|Appanna Nayak|golconda|zamindar|masulipatnam|42|nayaks|H|appanna|59|stubborn|land|The dyers bring him cloth samples; he sends the finest one to his sister.
+autar|Autar Khan|persia|ruler|kandahar|45|turks|M|autar|130|hard|land|Safavid records place the Georgian ghulam Autar Khan in Kandahar after Mehrab Khan's death. His exact age is unknown.
+qoli|Qoli Beg|persia|great|kandahar|38|turks|M|qoli|74|restless|battle|He measures a horse's worth by how calmly it stands near a cannon.
+mehrali|Mir Ali Khan|persia|great|kandahar|52|turks|M|mehrali|65|proud|trade|He has learned that a snowed pass can ruin a silk account faster than a thief.
+shahverdi|Shahverdi Beg|persia|zamindar|kandahar|47|turks|M|shahverdi|44|patient|land|He counts fodder before men. The men complain until the snow comes.
+pratapmalla|Pratap Malla|nepal|ruler|kathmandu|43|hills|H|pratapmalla|95|clever|learning|An inscription of his reign was cut in 1657. He can argue over a verse while the carpenters wait.
+bhimsen|Bhimsen Thapa|nepal|great|kathmandu|49|hills|H|bhimsen|63|wary|honour|He knows which bridge can carry a loaded cart and which one only carries promises.
+ratnadas|Ratna Das|nepal|great|kathmandu|36|hills|H|ratnadas|57|merry|trade|He sells salt by weight and stories by the hour. Both prices change.
+lalit|Lalit Malla|nepal|zamindar|kathmandu|31|hills|H|lalit|38|jealous|land|He prefers carved windows to carved-up borders, though the two keep meeting.
+deldan|Deldan Namgyal|ladakh|ruler|leh|40|hills|B|deldan|70|patient|peace|He rules Ladakh from 1642. The passes close without asking his opinion.
+tsering|Tsering Angchuk|ladakh|great|leh|44|hills|B|tsering|58|solemn|trade|He can tell raw pashm from finished shawl wool by touch, even through gloves.
+stobdan|Stobdan Dorje|ladakh|zamindar|leh|36|hills|B|stobdan|31|kind|peace|He sends barley uphill before he sends a complaint downhill.
+virsingh|Virsingh Deo|bastar|ruler|bastar|35|forest|H|virsingh|64|proud|land|Bastar's royal line puts Virsingh Deo on the throne in 1654. The forest keeps its own ledgers.
+jogpal|Jogpal Manjhi|bastar|great|bastar|48|forest|H|jogpal|55|patient|peace|He settles a boundary by walking it with both families and the same pair of tired sandals.
+dharam|Dharam Nayak|bastar|zamindar|bastar|32|nayaks|H|dharam|37|restless|trade|He sends iron south and brings back salt. The oxen think the route is unfair.
+sandathudhamma|Sanda Thudhamma|arakan|ruler|mrauku|21|hills|B|sandathudhamma|100|watchful|land|He took the throne in 1652. The tide charts are kept nearer than the family tree.
+minhset|Min Hset|arakan|great|mrauku|45|hills|B|minhset|72|shrewd|trade|He can bargain in a market where three currencies change hands before breakfast.
+thiri|Thiri Kyaw|arakan|great|mrauku|39|hills|B|thiri|61|brave|battle|His pilots know every shoal. He trusts them more than his own map.
+sawmin|Saw Min|arakan|zamindar|mrauku|34|hills|B|sawmin|40|hard|land|He keeps rice dry and arguments wet, until the boats arrive.
+rajasinha|Rajasinha II|kandy|ruler|kandy|50|hills|B|rajasinha|110|cunning|peace|The Dutch took Colombo with his help, then kept it. He remembers the second half of every bargain.
+alakesh|Alakesh Mudali|kandy|great|kandy|43|hills|B|alakesh|68|solemn|land|He walks the ridge paths before rain and returns with one fewer sandal.
+bandara|Bandara Nilame|kandy|zamindar|kandy|36|hills|B|bandara|46|proud|honour|He thinks a court should hear the village before it hears the drummer.
+adrian|Adriaan van der Meyden|dutch|ruler|colombo|48|firangis|X|adrian|90|cold|trade|He governs the Company's Ceylon settlement as Colombo changes hands and accounting systems.
+hulft|Gerard Hulft|dutch|great|colombo|41|firangis|X|hulft|78|ambitious|battle|He died during the siege of Colombo in 1656; in this world, his company still argues over his unfinished orders.
+willem|Willem Coster|dutch|great|colombo|55|firangis|X|willem|60|careful|trade|He keeps cargo tallies in a hand so small that even the errors need a lens.
+pieter|Pieter van Rijn|dutch|zamindar|colombo|33|firangis|X|pieter|39|greedy|gold|He has a chest of cinnamon samples and no room left for another promise.
