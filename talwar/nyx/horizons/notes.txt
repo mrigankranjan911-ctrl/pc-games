@@ -18,4 +18,5 @@ Village crop keys in `villages.txt` use existing `goods.txt` IDs. Quarry stone i
 ## Remaining from HORIZONS.md
 
 - Part 2: linked tales are complete for 6 of 33 villages; 27 village arcs remain.
-- Parts 3–7 remain: seven realm court/task/throne sets; 12 legends, 24 poems and 80 rumours; 80 road/ship events; 70 gun dialogue lines plus source page; and 103 requested paintings.
+- Parts 3–6 are complete and pushed: realms, missions, thrones, legends, poems, rumours, road/ship events, gun lines, and source notes.
+- Part 7: all 33 lord portraits have been generated, cropped to 960×1120, and visually reviewed locally. They are not pushed yet. The GitHub connector available here cannot write binary blobs without the current tree SHA; branch history exposes commit SHA but not its tree SHA. The remaining 70 portraits/scenes/city paintings are not generated.
