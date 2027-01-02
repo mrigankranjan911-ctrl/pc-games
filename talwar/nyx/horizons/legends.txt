@@ -1,0 +1,50 @@
+# The legendary things. @ id slot city | ~ what you hear | : what you find | > way to get it.
+# > what you do | what it takes | what it does to the world | success ! failure | failure effect
+@ indusmatch weapon thatta
+~ A matchlock lies under a blue tile in a boatman's store. It has crossed the river more often than its owner.
+: The boatman will trade it if the porters receive their unpaid wages first.
+> Pay the porters, then ask for the gun | pay 90 | deed justice 2 | The porters count each coin and the boatman hands over the matchlock. ! The boatman closes the store and keeps the gun. | like -2
+@ benaresbow weapon benares
+~ A bamboo bow is said to have sent a shaft across the Ganga without touching the ferry rope.
+: Its keeper is a widowed fletcher who asks why the court wants another bow.
+> Offer to repair the ferry rope first | skill trade 5 | deed honour 2 | The ferry is safe, and the fletcher lends you the bow for the campaign. ! The fletcher says your hands are for swords. | like -2
+@ ujjainhorse horse ujjain
+~ A grey mare at Ujjain knows the road to Dharmat and stops at the field's edge.
+: Her groom says she is not a trophy; she belongs to the household that feeds her.
+> Pay the groom and the stable hands | pay 160 | deed trade 1 | The mare is sold with her feed account and a letter from the stable. ! The groom refuses your purse. | like -1
+@ masulpistols weapon masulipatnam
+~ A pair of wheellock pistols arrived by sea. The factor says they were fired only once; the marks say twice.
+: A ship's carpenter offers the pair in exchange for a safe berth and his unpaid wages.
+> Settle the crew's wages | pay 220 | deed justice 2 | The carpenter gives you both pistols and the ship leaves before the tide turns. ! The crew refuses to unload another crate. | morale -2
+@ kandahbarrel weapon kandahar
+~ A camel gun's barrel has been cut down and stored beside the pass. The muleteers call it a cannon with a travel problem.
+: The gunner wants the barrel carried on a camel and tested at the range.
+> Bring powder and a camel | goods horses 1 | deed battle 2 | The test shot lands in the old target bank; the gunner lets you keep the barrel. ! The camel bolts and the crew claims the barrel is cursed. | morale -1
+@ kathmandukhukuri weapon kathmandu
+~ A khukuri with a carved wooden grip is kept by a bridge carpenter, not a soldier.
+: He asks you to mend the bridge before he will show the blade.
+> Repair the bridge rail | skill trade 4 | deed honour 2 | The carts cross safely and the carpenter offers the knife. ! He says a promise without timber is just wind. | like -1
+@ lehsnowbow weapon leh
+~ The bow's horn was repaired after a winter crossing. Its owner says it shoots well only when the hands are warm.
+: A guide will lend it if the pass patrol returns his missing mule.
+> Find the mule before snowfall | go basgo | deed justice 2 | The mule comes back and the guide gives you the bow with a wool case. ! The snow closes the path before the mule is found. | wait 2
+@ bastarbell shield bastar
+~ A bell-shaped brass shield was made for a dancer, then used to stop a falling tool.
+: The caster says it can be sold, but the furnace crew needs the sale money.
+> Buy it at the crew's price | pay 75 | deed trade 2 | The crew splits the money and the caster wraps the shield in cloth. ! The caster keeps it until the crew agrees. | like -1
+@ mrauktide weapon mrauku
+~ A short blade from a pilot's boat is said to have cut a rope before the tide took the crew.
+: The pilot will part with it if you return his boat's missing compass.
+> Recover the compass from the harbor store | skill scout 5 | deed honour 2 | The pilot checks the needle, then gives you the blade. ! The storekeeper says the compass was never logged. | like -2
+@ kandyspice weapon kandy
+~ A small ceremonial spear once marked the boundary of a cinnamon garden. The garden is now divided by a channel.
+: Both families claim the spear and neither wants the channel closed.
+> Let both families decide its keeping | deed peace 2 | samaj hills 3 | They set the spear at the shared channel and let you carry it on loan. ! The families hide the spear before the court arrives. | wait 1
+@ colomboflint weapon colombo
+~ A flintlock pistol is kept in a warehouse chest with its own tiny receipt.
+: The clerk wants the missing porter names added to the book before the lock is opened.
+> Find the names and settle their pay | pay 120 | deed justice 2 | The pistol is handed over with the corrected ledger. ! The clerk seals the chest again. | like -2
+@ wanderingmatch weapon any
+~ A firangi matchlock keeps turning up in markets a month after its owner leaves.
+: The current seller says he bought it from a man who owed three ferrymen.
+> Pay the ferrymen and test the match | pay 110 | deed honour 2 | The ferrymen are paid and the gun fires cleanly at the range. ! The seller vanishes before the match is lit. | renown -1
