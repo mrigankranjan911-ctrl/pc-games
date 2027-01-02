@@ -114,7 +114,7 @@ All 24 kingdoms, from first steps to their thrones. You can start in any of the 
   - Strangers: great caravans of 34 to 62 guards and foreign ships, coming and going by themselves, and bringing down prices where they land.
   - Ships: ten ports. Passage by heads and days. Three kinds to buy (3,200 to 24,000 rupees), at most three. The wind carries you 2.6 times as fast as a horse, and 0.55 of that in the monsoon. Storms are announced a day ahead. A wreck puts you on the nearest beach without your cargo.
   - Boarding (`deck.gd`): two ships lashed together, 13 a side at a time, no horses, and a broadside first if you've powder and a ship of your own. Ships' guns aren't fired by hand.
-  - People: 21 relatives and 14 companions more. Nyx wrote their courting and secrets; what the relatives say once married or living with you, twelve legends and 27 village stories are Claude's. Until her paintings come, they have game-drawn faces.
+  - People: 22 relatives and 14 companions more. Nyx wrote their courting and secrets; what the relatives say once married or living with you, twelve legends and 27 village stories are Claude's. Until her paintings come, they have game-drawn faces.
   - Buddhist villages have their own stupas, and no house stands on a village shrine (it did in most round villages before).
 
 ## What the player does, by stage

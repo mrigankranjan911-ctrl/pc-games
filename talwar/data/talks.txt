@@ -6408,32 +6408,32 @@ Total output lines: 251
 > [honest] Yes. | Then we marry by agreement, and my mother's road stays hers. | love 5
 > [leave] Not yet. | Then not yet. I will not cross a bridge on a maybe. | love -2
 
-@ mahin stranger
+@ mahinbegum stranger
 : I burned a letter because it carried a threat in polite words.
 > [learned] Who sent it? | Someone who thought I would be easier to frighten. | like 3
 > [hard] You should have kept proof. | I kept the envelope. The rest is ash. | like -1
 
-@ mahin court1
+@ mahinbegum court1
 : My cousin wants me to ride west. My father wants me here.
 > [honest] What do you want? | To ride before anyone turns my name into a treaty. | love 3
 > [boast] I can settle your cousin. | He is not the only one who needs settling. | love -2
 
-@ mahin court2 needs love 20
+@ mahinbegum court2 needs love 20
 : I will not let a marriage be used to start a feud.
 > [kind] Nor should you. | Good. I have had enough letters with sharp edges. | love 4
 > [flatter] Your courage could unite us. | My courage is not a seal for your bargain. | love -3
 
-@ mahin family
+@ mahinbegum family
 : My house wants the west road kept open and my answer kept private.
 > [honest] Your answer is yours. | Then keep your messengers away until I send for one. | love 3
 > [coin] I can pay the cousin off. | That would make him think I was for sale. | like -4
 
-@ mahin secret needs like 40
+@ mahinbegum secret needs like 40
 : The cousin who threatened me is still alive. I kept one letter.
 > [learned] Let me read it. | You may read it here, with me holding the page. | like 3, learn secret
 > [hard] I will confront him. | You will not use my name to begin another quarrel. | like -2
 
-@ mahin answer needs love 55
+@ mahinbegum answer needs love 55
 : I want no marriage now. I want to ride west alone.
 > [honest] I accept your no. | Good. You can still help me find a safe road. | love 2
 > [hard] You owe your house an answer. | I gave one. It was no. | love -4
@@ -7219,3 +7219,13 @@ Total output lines: 251
 : My sister's found out. She wrote me one line. It says, "I have checked, and you are happier." She'll have had it audited.
 > [tease] By whom? | By the warehouse boys. They get an orange for every good piece of evidence. | love 6
 > [honest] She's right, I hope. | The glass is rising, and the sea's flat as a plate. I don't trust it at all, and I wouldn't change it for anything. | love 6
+
+@ mahinbegum married needs love 60
+: I rode to the first milestone on the Isfahan road this morning, and then I came back. Nobody had told me to do either.
+> [kind] Was it a good ride? | The best. I'd never turned round before because I wanted to. The horse didn't know what to make of it. | love 7
+> [tease] You might have left a note. | I did. It's under your saddle. I sewed it in, and you'll never find the seam. | love 6
+
+@ mahinbegum lover needs love 60
+: My father's been told. He's counted up the men he'd have to send to fetch me, and then the men that he can spare, and he's written to ask how the weather is.
+> [honest] What will you tell him? | That it's clear, and that the road's open both ways. He'll read it four times, and then he'll sleep. | love 6
+> [hard] Let him send them. | No. You'd fight them, and somebody would put my name to it. We'll have them in for melons. | love 5

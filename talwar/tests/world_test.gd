@@ -180,6 +180,12 @@ func talking() -> void:
 				had.append(id + "/" + t.moment)
 		check("stranger" in seen and "married" in seen and "lover" in seen and ("answer" in seen) == w.may_court(id), "%s talks in order: %s" % [id, seen])
 		w.s.kin[id] = kept
+	for f: String in ["kin", "companions", "lords", "cities", "villages", "people"]:      # one id, one person: a second would quietly replace the first
+		var ids := {}
+		for line in FileAccess.get_file_as_string("res://data/%s.txt" % f).split("\n"):
+			if "|" in line and not line.begins_with("#"):
+				check(not ids.has(line.get_slice("|", 0)), "%s has only one %s" % [f, line.get_slice("|", 0)])
+				ids[line.get_slice("|", 0)] = true
 	for id: String in World.data.comps:
 		check(World.data.comps.has(World.data.comps[id].clash) and World.data.comps[id].clash != id, id + " has a rival who exists")
 		var st: Dictionary = w.s.comps[id]
