@@ -1,0 +1,8 @@
+# id|name|colour|power (strong, moderate, weak)|aggression 0-1|soldiers|capital|at war with, at the start|cause
+persia|Safavid Persia|8f2942|strong|.5|turks|kandahar|-|Kandahar is a governor's seat; Shah Abbas II remains the sovereign.
+nepal|Kathmandu Malla|c24b36|moderate|.3|hills|kathmandu|-|Pratap Malla's court balances poetry, tolls and neighboring Malla rivals.
+ladakh|Ladakh|537b9a|weak|.2|hills|leh|-|High passes and a small harvest limit the king's reach.
+bastar|Bastar|71824a|moderate|.4|forest|bastar|-|The royal house depends on local chiefs and forest routes.
+arakan|Mrauk-U|cda847|moderate|.5|hills|mrauku|dutch|Tidal trade and military pressure meet in the same harbor.
+kandy|Kandy|8c5a83|moderate|.4|hills|kandy|dutch|The king helped the Dutch take Colombo, then watched them keep it.
+dutch|Dutch Company|384d66|strong|.5|firangis|colombo|kandy|The Company holds Colombo and counts every cargo twice.
