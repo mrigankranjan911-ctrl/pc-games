@@ -1,0 +1,21 @@
+# Research notes and remaining work
+
+## Historical checks
+
+- Kandahar: Kandahar passed to Safavid Shah Abbas II in 1649. Encyclopaedia Iranica identifies Autar Khan, a Georgian ghulam, as governor after Mehrab Khan; his birth date is not established here. The game row uses an approximate age only because the lord schema requires a number. https://www.iranicaonline.org/articles/kandahar-from-the-mongol-invasion-through-the-safavid-era/
+- Kathmandu: Pratap Malla was reigning in 1658. Cambridge's JRAS article gives 1641–1674; an older Nepal history records inscriptions through 1657 and a death in 1689. The reign end is disputed; his precise age is not established. https://www.cambridge.org/core/journals/journal-of-the-royal-asiatic-society/article/abs/new-evidence-for-the-jagannatha-cult-inseventeenth-century-nepal/01F5088D8E9BD962254A86766EDDB786 and https://gsl.lbsnaa.gov.in/opac-tmpl/bootstrap/Books/103347.pdf#page=33
+- Leh: Deldan Namgyal ruled from 1642; the Cambridge Himalaya article and Janet Rizvi's *Ladakh: Crossroads of High Asia* give 1642–1694. His birth year is not established. https://himalaya.socanth.cam.ac.uk/collections/journals/jbs/pdf/JBS_26_01.pdf#page=6
+- Bastar: a recent article in *Man in India* lists Virsingh Deo as ruler 1654–1680. https://www.arfjournals.com/image/catalog/Journals%20Papers/MII/2022/No.%203-4/05.pdf#page=4
+- Mrauk-U: Sanda Thudhamma took the throne in 1652. The age 21 is approximate, based on a reported 1637 birth. https://sejarah-nusantara.anri.go.id/media/userdefined/pdf/rulersinasiav7.pdf#page=10
+- Kandy: Rajasinha II was king in 1658; the University of Ceylon history gives 1634–1687, while other references give a 1608 birth and accession in 1629/1634. Age 50 is therefore approximate. https://sutlib2.sut.ac.th/ebook/H177512.pdf#page=167
+- Colombo: Adriaan van der Meyden was governor during the Dutch capture of Colombo in 1656 and remained in office in 1658. His precise birth year is uncertain. https://www.vocsite.nl/geschiedenis/handelsposten/ceylon/ and https://www.vocsite.nl/geschiedenis/biografie/207/
+- Gerard Hulft died during the 1656 siege of Colombo and is not included as a living 1658 lord.
+
+## Implementation note
+
+Village crop keys in `villages.txt` use existing `goods.txt` IDs. Quarry stone is represented as iron for compatibility; opium and cinnamon are represented as spice. These are engine-data compromises, not claims that the goods are identical.
+
+## Remaining from HORIZONS.md
+
+- Part 2: linked tales are complete for 6 of 33 villages; 27 village arcs remain.
+- Parts 3–7 remain: seven realm court/task/throne sets; 12 legends, 24 poems and 80 rumours; 80 road/ship events; 70 gun dialogue lines plus source page; and 103 requested paintings.
